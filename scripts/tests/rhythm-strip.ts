@@ -3,6 +3,8 @@ import { rhythmClasses } from "../../src/schema";
 import { ECG_SCALE, largeBoxSec, pxPerSec, secondsToPx, smallBoxSec } from "../../src/visuals/primitives/graphPaper";
 import { renderRhythmStripSvg, rhythmStripModule, selfCheckRhythmStrip } from "../../src/visuals/kinds/rhythmStrip";
 import type { RhythmClass, RhythmStripVisual } from "../../src/types";
+import * as rhythmRenderer from "../../src/visuals/kinds/rhythmStrip";
+import { runMobitzWaveformTests } from "./mobitz-waveform";
 
 const assert = (condition: unknown, message: string) => {
   if (!condition) throw new Error(message);
@@ -176,4 +178,5 @@ assert(
 );
 assert(selfCheckRhythmStrip(baseSpec, questionWithMeta({})).length === 0, "non-pacer rhythm strips must no-op in selfCheck");
 
+runMobitzWaveformTests(rhythmRenderer);
 console.log("rhythm-strip tests passed");
