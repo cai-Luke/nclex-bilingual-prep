@@ -86,25 +86,26 @@ Applies to work orders authored from 2026-08-27 forward; earlier ones are not re
 
 The one carve-out is content, not code. Learner-facing clinical material keeps its existing provenance routing under P5 and the standing invariant on promoted `opus*`-prefixed case IDs, under which Claude-authored items route to a non-Claude reviewer. That governs the content surface only and says nothing about who may implement a spec.
 
-### Current routing — reviewed 2026-11-20
+### Current routing — reviewed 2026-11-27
 
 Operational state, not a project invariant. Update it when the roster changes or when observed model behavior changes. This table is expected to go stale and is maintained rather than abstracted.
 
-Codex lanes name a model family; each row lists that family's current generation (exact CLI IDs: `gpt-6-luna`, `gpt-6.2-sol`, `gpt-6.2-astra`), checked against the live Codex `model/list` on 2026-11-20. Availability and the newest-generation default follow the user-scope Codex roster in `~/.claude/CLAUDE.md`. Older generations that are still selectable are not routes here unless Luke names them for that work order. Historical work orders keep the model names they were issued with.
+Codex lanes name a model family; each row lists that family's current generation (exact CLI IDs: `gpt-6-luna`, `gpt-6.2-sol`, `gpt-6.2-astra`), checked against the live Codex `model/list` on 2026-11-20. Claude Code lanes likewise name the current generation (exact ID: `claude-opus-5-5`), reviewed 2026-11-27. Availability and the newest-generation default follow the user-scope Codex roster in `~/.claude/CLAUDE.md`. Older generations that are still selectable are not routes here unless Luke names them for that work order. Historical work orders keep the model names they were issued with.
 
 | Seat / model | Route here when |
 |---|---|
 | Codex / GPT-6 Luna | Tightly bounded mechanical implementation: enumerated edits with quoted anchors, mechanical refactors, scaffolding against a fixed matrix. |
 | Codex / GPT-6.2 Sol | Residual judgment: an anchor that may have drifted, a decision the spec deliberately leaves open, multi-file coherence, or a step whose correct action depends on what the implementer finds in source. |
 | Codex / GPT-6.2 Astra | **Provisional high-judgment/orchestration lane.** Use for explicit trials where difficult multi-file reasoning, long-horizon recovery, or bounded delegation may help. Do not displace the established Luna/Sol/Claude Code routes by default until reviewed Project Shrimp implementation evidence supports permanent rerouting. Delegation remains governed by `AGENTS.md`; selecting Astra or a high-effort mode does not create checker independence or expand task authority. |
-| Claude Code / Claude Sonnet 5 | Default Claude Code lane. Looser spec, implementer expected to fill gaps sensibly; work where reading the surrounding code matters more than recognizing the problem shape. |
-| Claude Code / Claude Opus 5 | Judgment-heavy or coherence-critical work where a passing build does not guarantee correct logic — schema, grading, promotion routing, anything touching a data contract. |
+| Claude Code / Claude Opus 5.5 | Default Claude Code lane (owner, 2026-11-27). Covers both looser specs, where the implementer is expected to fill gaps sensibly and reading the surrounding code matters more than recognizing the problem shape, and judgment-heavy or coherence-critical work where a passing build does not guarantee correct logic — schema, grading, promotion routing, anything touching a data contract. |
 
 Deliberately unrouted, so a future reader knows the gaps are choices:
 
 - **GPT-6.1 Terra** — bounded work goes to Luna and judgment work to Sol; nothing currently sits between them. A routing call, not an assessment of the model.
-- **Claude Haiku 4.5** — not routed to at any tier. Version bumps do not reopen this lane.
-- **Claude Fable 5** — closed by access rather than by judgment. Safeguards routing intercepts biology-adjacent requests, which covers effectively this whole project's content surface, so the lane has never been usable here in practice. Revisit if that changes.
+- **Claude Sonnet 5.5** — not routed by default. Opus 5.5 has covered the default lane at a small usage difference, with no observed need for Sonnet (owner, 2026-11-27). A routing call, not an assessment of the model; Luke may name it for a work order.
+- **Claude Haiku 5.5** — not routed to at any tier. Version bumps do not reopen this lane.
+- **Claude Fable 5.2** — closed by access rather than by judgment. Its additional biology safeguards intercept biology-adjacent requests, which covers effectively this whole project's content surface, so the lane has never been usable here in practice. Revisit if that changes.
+- **Claude Mythos 5.2** — not publicly available; listed only so its absence reads as a fact, not an oversight.
 
 If a work order **intended to be mechanical** cannot be assigned to Luna without adding judgment calls, that is a signal it is under-specified — tighten it, or route to Sol deliberately rather than by default. A work order that was never meant to be bounded simply goes to Sol.
 
