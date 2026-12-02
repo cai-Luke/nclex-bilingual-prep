@@ -3001,3 +3001,75 @@ Widened scan (13 banks, per-occurrence identity comparison): 143 occurrences in 
 `census:check` exits 0 without regeneration. `provenance:banks`: exit 0, 1967 dated and 0 undated entries; only `generatedAt` and `inputGitSha` changed (2+/2−); restored to the HEAD blob (`cmp` 0, porcelain empty) and not committed.
 
 **Learner history:** every unit is a text-only change to existing `.en`/`.zh` strings. No key changed, no ID moved, no option or record was added, removed or reordered, so no learner history is affected.
+
+## INT-R2-6 — R2 later wave 2: B-2 C3/C4 return-1 positional-reference repairs (R-D), canonical integration (2026-12-01)
+
+Executes the frozen INT-R2-6 work order (`AgentCommons/shrimp-dogfooding-reconciliation-2026-11-20-r1/r2-orders/INT-R2-6-R-D-RETURNS-CANONICAL-INTEGRATION.md`,
+sha256 `1bcb789b51bf6bf1cc244fcffb5882daee03f6d5e44d704d05a45bd15dab0c2d`) on owner launch (launch text `r2-orders/R2-ARCHITECT-LAUNCH-INT-R2-6-PUB-R2-7-REV2-2026-12-01.md`,
+sha256 `27d09d118951a4e299dbb662896d0c3697e2f4643e306010796df3b88c76e51c`).
+Governing: `REPAIR_DISPATCH_R2.md` (`2e517450…504d`) CT-1 to CT-12 and §5; the B-2 order (`3c890d4a…05f2`); AM-7 to AM-12 (`348e4355…9ce8`, `e1b315c7…268d`, `6a669523…7966`);
+the B-2 C3/C4 returns order `R2-ARCHITECT-RETURNS-1-B2-C3-C4-2026-12-01.md` (`03787845…d1a7`; §1 is the owner-authorized counterpart scope); procedural precedent INT-R2-5 REV1 and its acceptance (`9d4ff30f…ed00`).
+P2 spec conformance and scope: architect seat (Claude Opus 5.5, claude.ai), `R2-ARCHITECT-K-RD-P2-AND-INT-R2-6-SCOPE-2026-12-01.md` (`ec70079f…2426`); architect terminals `B2_C3_C4_RETURN_1_P2_ELIGIBLE_4_HELD_0`, `INT_R2_6_SCOPE_4_UNITS_STACKED_ON_4423D27`.
+Integrator: Claude Code / Claude Opus 5.5 (`claude-opus-5-5`), high effort, session `66b22244-8bdb-4f53-be22-ab207c264236` (fresh, no prior R2 role; pre-evidence
+literal search for its own ID across the R2 evidence, reconciliation and scratch trees: zero matches; no delegation) — mechanical integration only. This seat
+discharges no content review: content rests on the K-RD checker (CT-5(c): delta-scoped to the declared surface); conformance rests on the architect.
+**Base (stacked, scope record §3):** `claude/r2-int-r2-5` = `4423d27da088f4231e800572935c76853f53df02` (INT-R2-5, accepted, not yet published), whose single parent is `origin/main` = `a622da547a4bfeaa909634e6fb36f414f6098151` (PUB-R2-6) at launch.
+This entry's commit has the single parent `4423d27`; PUB-R2-7 REV2 publishes both integrations together.
+Worktree `Project Shrimp R2-INT-R2-6 worktree`, branch `claude/r2-int-r2-6`. Evidence: `scratch/dogfood-r2-2026-11-20/INT-R2-6/`. Unit table `INT-R2-6-UNITS.json` `9e0f9e94…4574`, verified by script before any write into `UNITS-VERIFIED.json` `00de14e0…78a8`.
+
+**Bound records** (`scratch/dogfood-r2-2026-11-20/`; native `shasum -a 256`; every freeze verified with `shasum -c` from its own directory, all lines OK at the order's entry counts): `B-2/FREEZE-B2.sha256` `4bca2e70…66a4` (24/24), `B-2/C3/producer/PRODUCER-FREEZE.sha256` `864f044b…12da` (84/84), `B-2/C3/checker/CHECKER-FREEZE.sha256` `7084837b…58db` (72/72), `B-2/C4/producer/PRODUCER-FREEZE.sha256` `08622621…684b` (52/52), `B-2/C4/checker/CHECKER-FREEZE.sha256` `4b8625b3…01d2` (39/39), `B-2/C3/return-1/RETURN-FREEZE.sha256` `38cb2cd6…d8b7` (110/110), `B-2/C4/return-1/RETURN-FREEZE.sha256` `0b04ba50…3581` (82/82), `B-2/C3/checker/return-1/CHECKER-RETURN-FREEZE.sha256` `111f1665…f9e8` (92/92), `B-2/C4/checker/return-1/CHECKER-RETURN-FREEZE.sha256` `3ebafe16…e05c` (86/86), `INT-R2-5/RECEIPT-EVIDENCE.sha256` `d8eb0839…d429` (934/934).
+Return commits (each with its single listed parent, only its tranche's held-unit patch files modified, and an empty `banks/` diff): C3 `9ef2e86` ← `c69b3d0`, C4 `a0713e7` ← `9ef2e86`.
+
+**Integrated units** — 4 of 4 same-ID, same-position, text-only repairs in `banks/gemini-canonical.json`; no ID added or retired; applied serially in unit-table `order` (1–4); no unit skipped.
+Every unit's patch file is committed under `scripts/patches/` as a byte-copy of its return-1 source blob. The round-1 versions of these four files were never materialized.
+
+*B-2 C3 return 1 (R-D; P4 positional-reference rewrites, B-2R, with owner-authorized counterpart edits; Claude route).* Return commit `9ef2e86ba5c8b5c75d0eb111aa79c2f75352c999` (parent `c69b3d0ba76d350c6f2d80389520ab5b367db51b`); producer Claude Code / Claude Opus 5.5 `266d9ca2-adfd-4530-a1e6-b19cf0635c0c` (R-D, authorized fresh fallback); checker Codex `gpt-6.2-astra` high `01a222c4-20ed-7942-aacc-8b9cedf83615` (K-RD, resumed); checker terminal `B2_C3_RETURN_1_CHECK_COMPLETE_ACCEPT_3_HOLD_0`.
+
+| # | ID (bank) | Finding class | Producer / checker | Ops | Parity | Disposition | Held field | Authorized counterpart | Bank sha256 after unit |
+|---:|---|---|---|---:|---|---|---|---|---|
+| 1 | `gemini_jun05_a_sata_diabetes_sick_day_24` (`gemini-canonical`) | B-2R reference rewrite, return 1 | Opus `266d9ca2…` / Astra `01a222c4-20ed…` | 2 | strict parity, no warnings | ACCEPT | `rationale.correct.zh` (replaced) | `rationale.correct.en` | `7d4d14ae…3831` |
+| 2 | `gen_psi_batch2_04` (`gemini-canonical`) | B-2R reference rewrite, return 1 | Opus `266d9ca2…` / Astra `01a222c4-20ed…` | 2 | strict parity, no warnings | ACCEPT | `rationale.correct.zh` (replaced) | `rationale.correct.en` | `21df0a04…b0c5` |
+| 3 | `trad_batchC_13` (`gemini-canonical`) | B-2R reference rewrite, return 1 | Opus `266d9ca2…` / Astra `01a222c4-20ed…` | 2 | strict parity, no warnings | ACCEPT_WITH_NOTES | `rationale.correct.en` (carried) | `rationale.correct.zh` | `7b9d6f69…d334` |
+
+- `gemini_jun05_a_sata_diabetes_sick_day_24`: authorized counterpart clause (returns order §1, `OWNER_AUTHORIZED_COUNTERPART`): `rationale.correct.en`, the hydration clause only (restates the stored hydration option's content: what the client drinks); the accepted notification edit is byte-unchanged.
+- `gen_psi_batch2_04`: authorized counterpart clause (returns order §1, `OWNER_AUTHORIZED_COUNTERPART`): `rationale.correct.en`, the first-action clause only (names the stored action: moving the other patients to a safe area away from the agitated patient); the other accepted label edits are byte-unchanged.
+- `trad_batchC_13`: authorized counterpart clause (returns order §1, `OWNER_AUTHORIZED_COUNTERPART`): `rationale.correct.zh`, the deferred-procedures clause only (the parenthesized deictic and letter replaced by the two deferred procedures as stored-option content); resolves OOS-C3-3.
+
+*B-2 C4 return 1 (R-D; P4 positional-reference rewrites, B-2R, with owner-authorized counterpart edits; Claude route).* Return commit `a0713e7648fa3d1d85aaac4c96076b8df6837c9e` (parent `9ef2e86ba5c8b5c75d0eb111aa79c2f75352c999`); producer Claude Code / Claude Opus 5.5 `266d9ca2-adfd-4530-a1e6-b19cf0635c0c` (R-D, authorized fresh fallback); checker Codex `gpt-6.2-astra` high `01a222c4-20ed-7942-aacc-8b9cedf83615` (K-RD, resumed); checker terminal `B2_C4_RETURN_1_CHECK_COMPLETE_ACCEPT_1_HOLD_0`.
+
+| # | ID (bank) | Finding class | Producer / checker | Ops | Parity | Disposition | Held field | Authorized counterpart | Bank sha256 after unit |
+|---:|---|---|---|---:|---|---|---|---|---|
+| 4 | `trad_pa_17` (`gemini-canonical`) | B-2R reference rewrite, return 1 | Opus `266d9ca2…` / Astra `01a222c4-20ed…` | 2 | strict parity, no warnings | ACCEPT | `rationale.correct.en` (carried) | `rationale.correct.zh` | `cac0cff2…4e28` |
+
+- `trad_pa_17`: authorized counterpart clause (returns order §1, `OWNER_AUTHORIZED_COUNTERPART`): `rationale.correct.zh`, the clause naming dry skin and constipation only (the parenthesized deictic and letter removed); resolves OOS-C4-1.
+
+**Out-of-scope findings:**
+- Resolved by this integration: OOS-C3-3 (`trad_batchC_13`, `rationale.correct.zh` deferred-procedures clause) and OOS-C4-1 (`trad_pa_17`, `rationale.correct.zh` dry-skin/constipation clause).
+- Retained, open and not repaired here: RD-OOS-1 (`trad_batchC_13`, the zh twin of OOS-C3-4 after the auscultation clause), OOS-C3-4 (`trad_batchC_13`, the English "(this option)" after the auscultation clause; the reason for the `ACCEPT_WITH_NOTES`), OOS-C4-2 (`trad_pa_17`, terminology), and OOS-C3-5 (stray spaces).
+- Not commissioned: ROUTE_HELD B-2 items, the B-3 population, F-1, and every other NF-*/OOS finding.
+
+**Bank sha256** (before at `4423d27` → after integration):
+- `banks/gemini-canonical.json`: `8bd3cb1e96a86f28b2797b2fde972547014160f04dd087d3bd40041d359e9579` → `cac0cff250b1e421f756884f9a0b7add0a59dff6d054420502e04bd1b03e4e28` (4 units; equals the scope record's predicted value: yes). The other twelve banks are byte-identical to `4423d27`.
+
+**Gates** (baseline at `4423d27` → integrated; exit codes):
+
+| Gate | Baseline | Integrated |
+|---|---:|---:|
+| `validate-bank` | 0 | 0 |
+| `audit` | 0 | 0 |
+| `audit-references` | 0 | 0 |
+| `audit-references-widened` | 1 | 1 |
+| `test-visuals` | 0 | 0 |
+| `test-grading` | 0 | 0 |
+| `test-audit-references` | 0 | 0 |
+| `test-schema-bank` | 0 | 0 |
+| `test-bank-provenance` | 0 | 0 |
+| `tsc` | 0 | 0 |
+| `build` | 0 | 0 |
+| `census-check` | 0 | 0 |
+
+`audit:references:widened` exits 1 at base and after (pre-existing). Text-only proof: 8 changed leaves = 8 applied ops, all `rationale.correct.en`/`.zh` strings; leaf structure unchanged; only landed records differ; record order, envelope and `meta` unchanged; no other bank changed.
+Widened scan (13 banks, per-occurrence identity comparison): 49 occurrences in 10 items → 35 in 6; every occurrence of a landed row gone (14 → 0); 0 new; all others identical. The remaining occurrences are residual known references outside these repairs (the B-3 population and the like), not repaired here.
+`census:check` exits 0 without regeneration. `provenance:banks`: exit 0, 1967 dated and 0 undated entries; only `generatedAt` and `inputGitSha` changed (2+/2−); restored to the HEAD blob (`cmp` 0, porcelain empty) and not committed.
+
+**Learner history:** every unit is a text-only change to existing `rationale.correct.en`/`.zh` strings. No key changed, no ID moved, no option or record was added, removed or reordered, so no learner history is affected.
