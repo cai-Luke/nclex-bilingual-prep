@@ -2694,3 +2694,310 @@ for D-2 — with the leaf structure unchanged; in each bank only the unit record
 
 Exposure and benchmark: pre-repair hashes of all 68 units are recorded in `UNITS.json` (both conventions). `PROJECT-HISTORY.md` publication is
 deferred to the PUB-R2-5 seat. Local commit only — not pushed, merged or deployed.
+
+## INT-R2-5 — R2 later wave 2: D-2 zh-only repairs (T09–T13, T17–T25), D-2 return-1 units (T03, T04, T14–T16), B-2 C3/C4 positional-reference repairs, and B-2 C2 return-1 under owner exception EX-KRC-1, canonical integration (2026-12-01)
+
+Executes the frozen superseding INT-R2-5 REV1 work order (`AgentCommons/shrimp-dogfooding-reconciliation-2026-11-20-r1/r2-orders/INT-R2-5-LATER-WAVE-2-CANONICAL-INTEGRATION-REV1.md`,
+sha256 `9fab4356f43c6fefd23bc389022295858cb118b60e7e5a1d00f81e2816f17c04`) on owner launch (launch text `r2-orders/R2-ARCHITECT-LAUNCH-INT-R2-5-PUB-R2-7-REV1-2026-12-01.md`,
+sha256 `4f1a4c79ced41405294ceea4aa0cc1c68ab99d2ef8032e14a416aecd8cdc4d8a`). The superseded order `INT-R2-5-LATER-WAVE-2-CANONICAL-INTEGRATION.md` (`8d77be55…8f60`) was not executed.
+Governing: `REPAIR_DISPATCH_R2.md` (`2e517450…504d`) CT-1 to CT-12 and §5; the D-2 order (`f3ff0690…c22b`) and the B-2 order (`3c890d4a…05f2`);
+AM-7 to AM-10 (`348e4355…9ce8`; AM-8 is the mandate), the managed-worktree amendment (`e1b315c7…268d`), AM-12 (`6a669523…7966`),
+the returns order (`8fcd99f9…f8b6`), and owner exception EX-KRC-1 (`R2-OWNER-EXCEPTION-EX-KRC-1-2026-12-01.md`, `af6aaca7…506b`; §1, §5 and §7 are integration conditions).
+P2 spec conformance: architect seat (Claude Opus 5.5, claude.ai), `R2-ARCHITECT-LATER-WAVE-2-P2-CONFORMANCE-AND-INT-SCOPE-2026-12-01.md`
+(`30dfbd56…a278`), `R2-ARCHITECT-EX-KRC-1-P2-CONFORMANCE-AND-WAVE-INCLUSION-2026-12-01.md` (`0fdbc7d2…c3a5`) and
+`R2-ARCHITECT-K-RD-EXCLUSION-AND-SUPERSEDING-SCOPE-2026-12-01.md` (`85605c9f…3836`); architect terminals `LATER_WAVE_2_P2_ELIGIBLE_130_HELD_4`, `INT_R2_5_SCOPE_130_UNITS`, `K_RD_EXCLUDED_INFRA_4`, `LATER_WAVE_2_SUPERSEDING_SCOPE_130_UNITS`.
+Integrator: Claude Code / Claude Opus 5.5 (`claude-opus-5-5`), high effort, session `04794867-b7d9-4929-9d05-1fe11cff8ec7` (fresh, no prior R2 role; pre-evidence
+literal search for its own ID across the R2 evidence, reconciliation and scratch trees: zero matches; no delegation) — mechanical integration only. This seat
+discharges no content review: content rests on the tranche checkers (CT-5(c): delta-scoped), and for the four EX-KRC-1 units on the owner exception; conformance rests on the architect.
+Worktree `Project Shrimp R2-INT-R2-5 worktree`, branch `claude/r2-int-r2-5`, base `origin/main` = `a622da547a4bfeaa909634e6fb36f414f6098151` (PUB-R2-6; equals the expected base, no drift).
+Evidence: `scratch/dogfood-r2-2026-11-20/INT-R2-5/`. Unit table `INT-R2-5-UNITS.json` `47884479…1ee8`, verified by script before any write into `UNITS-VERIFIED.json` `18444ba7…5f31`.
+
+**Bound records** (`scratch/dogfood-r2-2026-11-20/`; native `shasum -a 256`; every freeze verified with `shasum -c` from its own directory, all lines OK at the scope record §2 entry counts):
+`D-2/FREEZE.sha256` `050e402e…5792`, `D-2/ROUTES.json` `7287b4e8…d58f`, `B-2/FREEZE-B2.sha256` `4bca2e70…66a4`, `B-2/TRANCHES-B2.json` `2f9d7de4…b8e3`;
+producer, checker and return freezes (44): `D-2/T09/producer/PRODUCER-FREEZE.sha256` `db2549d2…fed1`, `D-2/T09/checker/CHECKER-FREEZE.sha256` `f031de57…491e`, `D-2/T10/producer/PRODUCER-FREEZE.sha256` `77da2b0e…a3b2`, `D-2/T10/checker/CHECKER-FREEZE.sha256` `a5ea09a0…f32d`, `D-2/T11/producer/PRODUCER-FREEZE.sha256` `276ba069…e455`, `D-2/T11/checker/CHECKER-FREEZE.sha256` `a6669d69…760a`, `D-2/T12/producer/PRODUCER-FREEZE.sha256` `70934865…522d`, `D-2/T12/checker/CHECKER-FREEZE.sha256` `6b16700a…f49f`, `D-2/T13/producer/PRODUCER-FREEZE.sha256` `5f1cc7d9…8e61`, `D-2/T13/checker/CHECKER-FREEZE.sha256` `0cab2a24…0824`, `D-2/T17/producer/PRODUCER-FREEZE.sha256` `ec279624…bfb3`, `D-2/T17/checker/CHECKER-FREEZE.sha256` `fe4a84a9…5cdd`, `D-2/T18/producer/PRODUCER-FREEZE.sha256` `a28c03e6…3074`, `D-2/T18/checker/CHECKER-FREEZE.sha256` `f1a1587b…16fe`, `D-2/T19/producer/PRODUCER-FREEZE.sha256` `d8a66270…2ee7`, `D-2/T19/checker/CHECKER-FREEZE.sha256` `09e8f23e…ffbb`, `D-2/T20/producer/PRODUCER-FREEZE.sha256` `29c9fe71…1564`, `D-2/T20/checker/CHECKER-FREEZE.sha256` `a8c6787a…734e`, `D-2/T21/producer/PRODUCER-FREEZE.sha256` `c6e22960…192f`, `D-2/T21/checker/CHECKER-FREEZE.sha256` `65628847…0666`, `D-2/T22/producer/PRODUCER-FREEZE.sha256` `394c759d…1367`, `D-2/T22/checker/CHECKER-FREEZE.sha256` `98d195af…13d1`, `D-2/T23/producer/BLOCKED-EVIDENCE.sha256` `0ca7f288…74e4`, `D-2/T23/producer-2/PRODUCER-FREEZE.sha256` `f106cc3b…40a6`, `D-2/T23/checker/CHECKER-FREEZE.sha256` `a72f2b4b…f0b4`, `D-2/T24/producer/PRODUCER-FREEZE.sha256` `64220b0b…3732`, `D-2/T24/checker/CHECKER-FREEZE.sha256` `4cc81ac0…7018`, `D-2/T25/producer/PRODUCER-FREEZE.sha256` `c05da1ba…d16e`, `D-2/T25/checker/CHECKER-FREEZE.sha256` `98a5aab7…c188`, `D-2/T03/return-1/RETURN-FREEZE.sha256` `5b8a368a…185c`, `D-2/T03/checker/return-1/CHECKER-RETURN-FREEZE.sha256` `9ef7332c…26e8`, `D-2/T04/return-1/RETURN-FREEZE.sha256` `fa33d0d2…4ad0`, `D-2/T04/checker/return-1/CHECKER-RETURN-FREEZE.sha256` `7cf6f05b…dad6`, `D-2/T14/return-1/RETURN-FREEZE.sha256` `331bfb76…79fe`, `D-2/T14/checker/return-1/CHECKER-RETURN-FREEZE.sha256` `75b4930d…e79c`, `D-2/T15/return-1/RETURN-FREEZE.sha256` `c3bdaaca…466c`, `D-2/T15/checker/return-1/CHECKER-RETURN-FREEZE.sha256` `3bc06608…cc2f`, `D-2/T16/return-1/RETURN-FREEZE.sha256` `b4ba6e2b…7ba4`, `D-2/T16/checker/return-1/CHECKER-RETURN-FREEZE.sha256` `60be5754…3216`, `B-2/C3/producer/PRODUCER-FREEZE.sha256` `864f044b…12da`, `B-2/C3/checker/CHECKER-FREEZE.sha256` `7084837b…58db`, `B-2/C4/producer/PRODUCER-FREEZE.sha256` `08622621…684b`, `B-2/C4/checker/CHECKER-FREEZE.sha256` `4b8625b3…01d2`, `B-2/C2/return-1/RETURN-FREEZE.sha256` `aaeb7db6…4f24`.
+The T14–T16 `checker/return-1` freezes' `private/replay/scripts/patch-raw.ts` symlink resolved natively (case A; the fallback was not used).
+Patch commits (each with exactly its single scope-record §5 parent, only its listed `scripts/patches/*.ts` paths, and an empty `banks/` diff):
+D2-T09 `c94aaca` ← `0488897` (9), D2-T10 `7ab7939` ← `c94aaca` (4), D2-T11 `b622d67` ← `7ab7939` (6), D2-T12 `35981d9` ← `0488897` (7), D2-T13 `7c15eed` ← `35981d9` (10), D2-T17 `fc34f02` ← `0488897` (5), D2-T18 `cdbaabc` ← `fc34f02` (7), D2-T19 `3ba0838` ← `cdbaabc` (7), D2-T20 `a3865fa` ← `0488897` (4), D2-T21 `c4338f4` ← `a3865fa` (4), D2-T22 `a3bec71` ← `c4338f4` (13), D2-T23 `1e3dfb6` ← `a622da5` (11), D2-T24 `e5402ed` ← `1e3dfb6` (7), D2-T25 `81b5c2d` ← `0488897` (2), D2-T03R `f992cfa` ← `9e6a297` (2), D2-T04R `64f0ed3` ← `f992cfa` (1), D2-T14R `57a76d5` ← `e0973bd` (1), D2-T15R `0bb444e` ← `57a76d5` (2), D2-T16R `9637ca6` ← `0bb444e` (1), B2-C3 `1affa6b` ← `0488897` (25), B2-C4 `c69b3d0` ← `1affa6b` (2), B2-C2R `793cba8` ← `28bead0` (4).
+
+**Integrated units** — 130 of 130 same-ID, same-position, text-only repairs; no ID added or retired; applied serially in unit-table `order` (1–130); no unit skipped.
+A D-2 unit is one parent with all of its leaves. Every unit's patch file is committed under `scripts/patches/`: 129 byte-copies of their source blobs and one generated rider (below).
+
+*D-2 T09 (zh-only meaning repairs; Astra route).* Patch commit `c94aacae8f90bc7602588be93a200d64f6056141`; producer Codex `gpt-6.2-astra` high `01a21cfd-a2ea-7882-85ea-092bfdf17b2a`; checker Claude Code / Claude Opus 5.5 `0e434eba-85f2-47ed-b45d-c13c6d34497c`; checker terminal `D2_T09_CHECKER_COMPLETE_ACCEPT_10_HELD_0`.
+
+| # | ID (bank) | Finding class | Producer / checker | Ops | Parity | Disposition | Bank sha256 after unit |
+|---:|---|---|---|---:|---|---|---|
+| 1 (unit 01) | `gpt_2026_06_16_case_postpartum_preeclampsia_severe_01` (`gpt-canonical`) | D-2 zh delta | Astra `01a21cfd-a2ea…` / Opus `0e434eba…` | 1 | zh-only, 1 expected warning | ACCEPT | `1226a469…d33f` |
+| 2 (unit 02) | `gpt_2026_07_03_2114_t1_04_heparin_rate_highlight` (`gpt-canonical`) | D-2 zh delta | Astra `01a21cfd-a2ea…` / Opus `0e434eba…` | 4 | zh-only, 4 expected warnings | ACCEPT | `7b31cf40…04f5` |
+| 3 (unit 03) | `gpt_2026_07_03_2114_t1_05_alcohol_withdrawal_dropdown` (`gpt-canonical`) | D-2 zh delta | Astra `01a21cfd-a2ea…` / Opus `0e434eba…` | 3 | zh-only, 3 expected warnings | ACCEPT_WITH_NOTES | `5b8deed3…aa12` |
+| 4 (unit 04) | `gpt_2026_07_03_2114_t2_04_kcl_duration_fib` (`gpt-canonical`) | D-2 zh delta | Astra `01a21cfd-a2ea…` / Opus `0e434eba…` | 1 | zh-only, 1 expected warning | ACCEPT | `aaf4bb87…3f3e` |
+| 5 (unit 05) | `gpt_2026_07_03_2114_t2_05_palliative_dyspnea_dropdown` (`gpt-canonical`) | D-2 zh delta | Astra `01a21cfd-a2ea…` / Opus `0e434eba…` | 5 | zh-only, 5 expected warnings | ACCEPT_WITH_NOTES | `6f8fd3f9…2a5a` |
+| 6 (unit 06) | `gpt_2026_07_03_2114_t3_dka_highlight_acid_base_01` (`gpt-canonical`) | D-2 zh delta | Astra `01a21cfd-a2ea…` / Opus `0e434eba…` | 7 | zh-only, 7 expected warnings | ACCEPT | `0fcc7e7a…e078` |
+| 7 (unit 07) | `gpt_2026_07_03_2114_t3_fetal_cloze_late_deceleration_05` (`gpt-canonical`) | D-2 zh delta | Astra `01a21cfd-a2ea…` / Opus `0e434eba…` | 7 | zh-only, 7 expected warnings | ACCEPT_WITH_NOTES | `da4a3eab…00c3` |
+| 8 (unit 08) | `gpt_2026_07_03_2114_t3_hypoglycemia_cloze_rule15_06` (`gpt-canonical`) | D-2 zh delta | Astra `01a21cfd-a2ea…` / Opus `0e434eba…` | 1 | zh-only, 1 expected warning | ACCEPT_WITH_NOTES | `c4e186aa…1963` |
+| 9 (unit 09) | `gpt_2026_07_03_2114_t3_insulin_correction_fib_04` (`gpt-canonical`) | D-2 zh delta | Astra `01a21cfd-a2ea…` / Opus `0e434eba…` | 3 | zh-only, 3 expected warnings | ACCEPT_WITH_NOTES | `bc0d612f…8311` |
+
+*D-2 T10 (zh-only meaning repairs; Astra route).* Patch commit `7ab79390fca6e5158116ba72f040b4f53faf9b17`; producer Codex `gpt-6.2-astra` high `01a21cfd-a2ea-7882-85ea-092bfdf17b2a`; checker Claude Code / Claude Opus 5.5 `0e434eba-85f2-47ed-b45d-c13c6d34497c`; checker terminal `D2_T10_CHECKER_COMPLETE_ACCEPT_5_HELD_0`.
+
+| # | ID (bank) | Finding class | Producer / checker | Ops | Parity | Disposition | Bank sha256 after unit |
+|---:|---|---|---|---:|---|---|---|
+| 10 (unit 01) | `gpt_case_acute_hemolytic_transfusion_reaction_01` (`gpt-canonical`) | D-2 zh delta | Astra `01a21cfd-a2ea…` / Opus `0e434eba…` | 1 | zh-only, 1 expected warning | ACCEPT | `cd63ea65…4b83` |
+| 11 (unit 02) | `gpt_case_aki_2026_06_16_case_prerenal_aki_hyperkalemia_01` (`hard-cases-canonical`) | D-2 zh delta | Astra `01a21cfd-a2ea…` / Opus `0e434eba…` | 4 | zh-only, 4 expected warnings | ACCEPT_WITH_NOTES | `287469ef…fb7c` |
+| 12 (unit 03) | `gpt_case_caregiver_role_strain_dementia_01_bowtie` (`gpt-canonical`) | D-2 zh delta | Astra `01a21cfd-a2ea…` / Opus `0e434eba…` | 8 | zh-only, 8 expected warnings | ACCEPT_WITH_NOTES | `60196766…c799` |
+| 13 (unit 04) | `gpt_case_client_advocacy_refusal_01_bowtie` (`gpt-canonical`) | D-2 zh delta | Astra `01a21cfd-a2ea…` / Opus `0e434eba…` | 3 | zh-only, 3 expected warnings | ACCEPT | `7b89d019…7641` |
+
+*D-2 T11 (zh-only meaning repairs; Astra route).* Patch commit `b622d67fbb0c930c7efb67fdd5f5844b69aa4d49`; producer Codex `gpt-6.2-astra` high `01a21cfd-a2ea-7882-85ea-092bfdf17b2a`; checker Claude Code / Claude Opus 5.5 `0e434eba-85f2-47ed-b45d-c13c6d34497c`; checker terminal `D2_T11_CHECKER_COMPLETE_ACCEPT_6_HELD_0`.
+
+| # | ID (bank) | Finding class | Producer / checker | Ops | Parity | Disposition | Bank sha256 after unit |
+|---:|---|---|---|---:|---|---|---|
+| 14 (unit 01) | `gpt_case_gbs_respiratory_compromise_01` (`hard-cases-canonical`) | D-2 zh delta | Astra `01a21cfd-a2ea…` / Opus `0e434eba…` | 5 | zh-only, 5 expected warnings | ACCEPT | `4a08bd6a…290a` |
+| 15 (unit 02) | `gpt_case_lateral_incivility_01_bowtie` (`gpt-canonical`) | D-2 zh delta | Astra `01a21cfd-a2ea…` / Opus `0e434eba…` | 4 | zh-only, 4 expected warnings | ACCEPT_WITH_NOTES | `4b1e18e0…d6a0` |
+| 16 (unit 03) | `gpt_case_major_burn_inhalation_fluid_creep_01` (`hard-cases-canonical`) | D-2 zh delta | Astra `01a21cfd-a2ea…` / Opus `0e434eba…` | 7 | zh-only, 7 expected warnings | ACCEPT_WITH_NOTES | `6c112a25…4d8a` |
+| 17 (unit 04) | `gpt_case_opioid_recovery_relapse_risk_01_bowtie` (`gpt-canonical`) | D-2 zh delta | Astra `01a21cfd-a2ea…` / Opus `0e434eba…` | 2 | zh-only, 2 expected warnings | ACCEPT_WITH_NOTES | `a1037fd9…31ff` |
+| 18 (unit 05) | `gpt_case_overdue_preventive_screening_01_bowtie` (`gpt-canonical`) | D-2 zh delta | Astra `01a21cfd-a2ea…` / Opus `0e434eba…` | 4 | zh-only, 4 expected warnings | ACCEPT_WITH_NOTES | `ab16e5e3…7ed4` |
+| 19 (unit 06) | `gpt_case_pressure_injury_prevention_mobility_01` (`gpt-canonical`) | D-2 zh delta | Astra `01a21cfd-a2ea…` / Opus `0e434eba…` | 5 | zh-only, 5 expected warnings | ACCEPT | `382a241c…4c0c` |
+
+*D-2 T12 (zh-only meaning repairs; Astra route).* Patch commit `35981d90cf1585d609242ad6a3e7b57b09f4f458`; producer Codex `gpt-6.2-astra` high `01a21d02-e572-7040-b20a-530a229cda49`; checker Claude Code / Claude Opus 5.5 `2b3d23cf-40dd-44ef-9c00-cb35d5cab600`; checker terminal `D2_T12_CHECKER_COMPLETE_ACCEPT_12_HELD_0`.
+
+| # | ID (bank) | Finding class | Producer / checker | Ops | Parity | Disposition | Bank sha256 after unit |
+|---:|---|---|---|---:|---|---|---|
+| 20 (unit 01) | `gpt_case_variceal_hemorrhage_cirrhosis_2026_06_16_01` (`hard-cases-canonical`) | D-2 zh delta | Astra `01a21d02-e572…` / Opus `2b3d23cf…` | 3 | zh-only, 3 expected warnings | ACCEPT_WITH_NOTES | `c5089d8a…7645` |
+| 21 (unit 04) | `gpt_deepen_2026_06_23_bow_02` (`gpt-canonical`) | D-2 zh delta | Astra `01a21d02-e572…` / Opus `2b3d23cf…` | 1 | zh-only, 1 expected warning | ACCEPT | `51fd0550…fbad` |
+| 22 (unit 08) | `gpt_pharm_easy_medium_2026_06_21_a_bowtie_insulin_hypoglycemia_06` (`gpt-canonical`) | D-2 zh delta | Astra `01a21d02-e572…` / Opus `2b3d23cf…` | 3 | zh-only, 3 expected warnings | ACCEPT | `cbb87a21…048e` |
+| 23 (unit 09) | `gpt_pharm_easy_medium_2026_06_21_a_highlight_cefazolin_allergy_08` (`gpt-canonical`) | D-2 zh delta | Astra `01a21d02-e572…` / Opus `2b3d23cf…` | 6 | zh-only, 6 expected warnings | ACCEPT | `3226c0ea…2ba3` |
+| 24 (unit 10) | `gpt_pharm_easy_medium_2026_06_21_a_highlight_warfarin_rec_07` (`gpt-canonical`) | D-2 zh delta | Astra `01a21d02-e572…` / Opus `2b3d23cf…` | 9 | zh-only, 9 expected warnings | ACCEPT | `4ceba4d1…6801` |
+| 25 (unit 11) | `gpt_pharm_easy_medium_2026_06_21_a_matrix_anticoagulant_teach_10` (`gpt-canonical`) | D-2 zh delta | Astra `01a21d02-e572…` / Opus `2b3d23cf…` | 7 | zh-only, 7 expected warnings | ACCEPT | `da012649…59d5` |
+| 26 (unit 12) | `gpt_pharm_easy_medium_2026_06_21_a_mc_allergy_hold_12` (`gpt-canonical`) | D-2 zh delta | Astra `01a21d02-e572…` / Opus `2b3d23cf…` | 4 | zh-only, 4 expected warnings | ACCEPT_WITH_NOTES | `b28a2ae5…1d15` |
+
+*D-2 T13 (zh-only meaning repairs; Astra route).* Patch commit `7c15eed183298a3822c46d4fc6618d7fcfca6935`; producer Codex `gpt-6.2-astra` high `01a21d02-e572-7040-b20a-530a229cda49`; checker Claude Code / Claude Opus 5.5 `2b3d23cf-40dd-44ef-9c00-cb35d5cab600`; checker terminal `D2_T13_CHECKER_COMPLETE_ACCEPT_11_HELD_0`.
+
+| # | ID (bank) | Finding class | Producer / checker | Ops | Parity | Disposition | Bank sha256 after unit |
+|---:|---|---|---|---:|---|---|---|
+| 27 (unit 01) | `gpt_pharm_easy_medium_2026_06_21_a_sata_naloxone_teaching_11` (`gpt-canonical`) | D-2 zh delta | Astra `01a21d02-e572…` / Opus `2b3d23cf…` | 9 | zh-only, 9 expected warnings | ACCEPT | `7861e24d…cbc7` |
+| 28 (unit 02) | `gpt_pharm_easy_medium_2026_06_21_b_fib_insulin_infusion_rate_01` (`gpt-canonical`) | D-2 zh delta | Astra `01a21d02-e572…` / Opus `2b3d23cf…` | 1 | zh-only, 1 expected warning | ACCEPT_WITH_NOTES | `de318b95…88a7` |
+| 29 (unit 03) | `gpt_pharm_easy_medium_2026_06_21_b_fib_vancomycin_rate_02` (`gpt-canonical`) | D-2 zh delta | Astra `01a21d02-e572…` / Opus `2b3d23cf…` | 1 | zh-only, 1 expected warning | ACCEPT | `aaa6b7ee…54e0` |
+| 30 (unit 04) | `gpt_pharm_easy_medium_2026_06_21_b_highlight_apixaban_bleeding_rec_07` (`gpt-canonical`) | D-2 zh delta | Astra `01a21d02-e572…` / Opus `2b3d23cf…` | 8 | zh-only, 8 expected warnings | ACCEPT_WITH_NOTES | `e5715003…cd59` |
+| 31 (unit 05) | `gpt_pharm_easy_medium_2026_06_21_b_highlight_gentamicin_toxicity_08` (`gpt-canonical`) | D-2 zh delta | Astra `01a21d02-e572…` / Opus `2b3d23cf…` | 4 | zh-only, 4 expected warnings | ACCEPT | `9f92a579…0036` |
+| 32 (unit 06) | `gpt_pharm_easy_medium_2026_06_21_b_matrix_patient_teaching_safety_10` (`gpt-canonical`) | D-2 zh delta | Astra `01a21d02-e572…` / Opus `2b3d23cf…` | 3 | zh-only, 3 expected warnings | ACCEPT_WITH_NOTES | `9a95768a…7fe8` |
+| 33 (unit 07) | `gpt_r1_regen_case_celiac_01_bowtie` (`hard-cases-canonical`) | D-2 zh delta | Astra `01a21d02-e572…` / Opus `2b3d23cf…` | 2 | zh-only, 2 expected warnings | ACCEPT_WITH_NOTES | `5186f6ba…9ca8` |
+| 34 (unit 08) | `gpt_r1_regen_case_celiac_01` (`hard-cases-canonical`) | D-2 zh delta | Astra `01a21d02-e572…` / Opus `2b3d23cf…` | 2 | zh-only, 2 expected warnings | ACCEPT_WITH_NOTES | `5d357b77…0f85` |
+| 35 (unit 09) | `gpt_stroke_2026_06_16_case_acute_ischemic_stroke_warfarin_01_bowtie` (`hard-cases-canonical`) | D-2 zh delta | Astra `01a21d02-e572…` / Opus `2b3d23cf…` | 6 | zh-only, 6 expected warnings | ACCEPT | `9359bee6…19c1` |
+| 36 (unit 10) | `gemini_hpm_ngn_2026_06_22_q8` (`gemini-canonical`) | D-2 zh delta | Astra `01a21d02-e572…` / Opus `2b3d23cf…` | 1 | zh-only, 1 expected warning | ACCEPT_WITH_NOTES | `31493329…d031` |
+
+*D-2 T17 (zh-only meaning repairs; Astra route).* Patch commit `fc34f02a5380e204bcef3e94de0b75f90a97971b`; producer Codex `gpt-6.2-astra` high `01a21ef8-0808-7e10-b328-ba811353371f`; checker Claude Code / Claude Opus 5.5 `0f2b9815-de39-4e46-ac56-8898525807a4`; checker terminal `D2_T17_CHECKER_COMPLETE_ACCEPT_16_HELD_0`.
+
+| # | ID (bank) | Finding class | Producer / checker | Ops | Parity | Disposition | Bank sha256 after unit |
+|---:|---|---|---|---:|---|---|---|
+| 37 (unit 02) | `gpt_2026_07_03_2114_t1_06_dka_fluid_fib` (`gpt-canonical`) | D-2 zh delta | Astra `01a21ef8-0808…` / Opus `0f2b9815…` | 1 | zh-only, 1 expected warning | ACCEPT | `ad782f05…57eb` |
+| 38 (unit 03) | `gpt_2026_07_03_2114_t2_01_cdiff_spores_bowtie` (`gpt-canonical`) | D-2 zh delta | Astra `01a21ef8-0808…` / Opus `0f2b9815…` | 7 | zh-only, 7 expected warnings | ACCEPT_WITH_NOTES | `12960f75…9c0c` |
+| 39 (unit 04) | `gpt_2026_07_03_2114_t2_02_imminent_suicide_bowtie` (`gpt-canonical`) | D-2 zh delta | Astra `01a21ef8-0808…` / Opus `0f2b9815…` | 1 | zh-only, 1 expected warning | ACCEPT | `18f62dae…404a` |
+| 40 (unit 06) | `gpt_2026_07_03_2114_t2_06_pph_sequence_or` (`gpt-canonical`) | D-2 zh delta | Astra `01a21ef8-0808…` / Opus `0f2b9815…` | 4 | zh-only, 4 expected warnings | ACCEPT_WITH_NOTES | `974eb277…204c` |
+| 41 (unit 07) | `gpt_2026_07_03_2114_t3_post_thyroidectomy_hypocalcemia_highlight_03` (`gpt-canonical`) | D-2 zh delta | Astra `01a21ef8-0808…` / Opus `0f2b9815…` | 8 | zh-only, 8 expected warnings | ACCEPT_WITH_NOTES | `1f288d7c…f475` |
+
+*D-2 T18 (zh-only meaning repairs; Astra route).* Patch commit `cdbaabcc6c3b9c2caf5f65b59c592aa425ace216`; producer Codex `gpt-6.2-astra` high `01a21ef8-0808-7e10-b328-ba811353371f`; checker Claude Code / Claude Opus 5.5 `0f2b9815-de39-4e46-ac56-8898525807a4`; checker terminal `D2_T18_CHECKER_COMPLETE_ACCEPT_13_HELD_0`.
+
+| # | ID (bank) | Finding class | Producer / checker | Ops | Parity | Disposition | Bank sha256 after unit |
+|---:|---|---|---|---:|---|---|---|
+| 42 (unit 03) | `gpt_balance5_2026_07_16_dc_psychotropic_medications_09` (`gpt-canonical`) | D-2 zh delta | Astra `01a21ef8-0808…` / Opus `0f2b9815…` | 2 | zh-only, 2 expected warnings | ACCEPT | `b1c5ec9a…0d8a` |
+| 43 (unit 04) | `gpt_balance5_2026_07_16_hl_psychotropic_medications_10` (`gpt-canonical`) | D-2 zh delta | Astra `01a21ef8-0808…` / Opus `0f2b9815…` | 2 | zh-only, 2 expected warnings | ACCEPT_WITH_NOTES | `f3514085…424d` |
+| 44 (unit 05) | `gpt_balance5_2026_07_16_mx_parenteral_nutrition_11` (`gpt-canonical`) | D-2 zh delta | Astra `01a21ef8-0808…` / Opus `0f2b9815…` | 3 | zh-only, 3 expected warnings | ACCEPT_WITH_NOTES | `401b4d0b…7296` |
+| 45 (unit 09) | `gpt_case_acute_hemolytic_transfusion_reaction_01_bowtie` (`gpt-canonical`) | D-2 zh delta | Astra `01a21ef8-0808…` / Opus `0f2b9815…` | 1 | zh-only, 1 expected warning | ACCEPT_WITH_NOTES | `00029019…dddb` |
+| 46 (unit 11) | `gpt_case_gallstone_pancreatitis_01_bowtie` (`hard-cases-canonical`) | D-2 zh delta | Astra `01a21ef8-0808…` / Opus `0f2b9815…` | 1 | zh-only, 1 expected warning | ACCEPT | `0f9184e2…1b3d` |
+| 47 (unit 12) | `gpt_case_gap_2026_06_11_case_family_coping_chronic_diagnosis_08` (`gpt-canonical`) | D-2 zh delta | Astra `01a21ef8-0808…` / Opus `0f2b9815…` | 1 | zh-only, 1 expected warning | ACCEPT_WITH_NOTES | `d87272ac…640c` |
+| 48 (unit 13) | `gpt_case_gap_2026_06_11_case_grief_depression_safety_10` (`gpt-canonical`) | D-2 zh delta | Astra `01a21ef8-0808…` / Opus `0f2b9815…` | 1 | zh-only, 1 expected warning | ACCEPT_WITH_NOTES | `b3abfe4b…cf42` |
+
+*D-2 T19 (zh-only meaning repairs; Astra route).* Patch commit `3ba08381d9c015f248adae180b21184b7095cfa8`; producer Codex `gpt-6.2-astra` high `01a21ef8-0808-7e10-b328-ba811353371f`; checker Claude Code / Claude Opus 5.5 `0f2b9815-de39-4e46-ac56-8898525807a4`; checker terminal `D2_T19_CHECKER_COMPLETE_ACCEPT_8_HELD_0`.
+
+| # | ID (bank) | Finding class | Producer / checker | Ops | Parity | Disposition | Bank sha256 after unit |
+|---:|---|---|---|---:|---|---|---|
+| 49 (unit 02) | `gpt_case_gap_2026_06_11_case_chronic_self_management_07` (`gpt-canonical`) | D-2 zh delta | Astra `01a21ef8-0808…` / Opus `0f2b9815…` | 1 | zh-only, 1 expected warning | ACCEPT_WITH_NOTES | `3c00b48f…bddd` |
+| 50 (unit 01) | `gpt_case_gap_2026_06_11_case_post_stroke_outpatient_rehab_09` (`gpt-canonical`) | D-2 zh delta | Astra `01a21ef8-0808…` / Opus `0f2b9815…` | 1 | zh-only, 1 expected warning | ACCEPT_WITH_NOTES | `88f9c243…ea06` |
+| 51 (unit 03) | `gpt_case_gbs_respiratory_compromise_01_bowtie` (`hard-cases-canonical`) | D-2 zh delta | Astra `01a21ef8-0808…` / Opus `0f2b9815…` | 2 | zh-only, 2 expected warnings | ACCEPT_WITH_NOTES | `19084723…3e7c` |
+| 52 (unit 05) | `gpt_case_major_burn_inhalation_fluid_creep_01_bowtie` (`hard-cases-canonical`) | D-2 zh delta | Astra `01a21ef8-0808…` / Opus `0f2b9815…` | 1 | zh-only, 1 expected warning | ACCEPT_WITH_NOTES | `3d8a4d60…41c8` |
+| 53 (unit 06) | `gpt_case_mass_casualty_start_triage_01_bowtie` (`gpt-canonical`) | D-2 zh delta | Astra `01a21ef8-0808…` / Opus `0f2b9815…` | 1 | zh-only, 1 expected warning | ACCEPT | `81042489…8384` |
+| 54 (unit 07) | `gpt_case_neutropenic_fever_nadir_01` (`gpt-canonical`) | D-2 zh delta | Astra `01a21ef8-0808…` / Opus `0f2b9815…` | 1 | zh-only, 1 expected warning | ACCEPT_WITH_NOTES | `cf54ac1e…9d60` |
+| 55 (unit 08) | `gpt_case_nurse_provider_conflict_01_bowtie` (`gpt-canonical`) | D-2 zh delta | Astra `01a21ef8-0808…` / Opus `0f2b9815…` | 2 | zh-only, 2 expected warnings | ACCEPT_WITH_NOTES | `c488a217…f3ca` |
+
+*D-2 T20 (zh-only meaning repairs; Astra route).* Patch commit `a3865fa8b9393f74327da2f7ccf6f974e36dd42e`; producer Codex `gpt-6.2-astra` high `01a21ef9-3dc5-7f11-9258-897e5582717a`; checker Claude Code / Claude Opus 5.5 `92368b7e-311f-4fa4-9c11-8cf296820636`; checker terminal `D2_T20_CHECKER_COMPLETE_ACCEPT_5_HELD_0`.
+
+| # | ID (bank) | Finding class | Producer / checker | Ops | Parity | Disposition | Bank sha256 after unit |
+|---:|---|---|---|---:|---|---|---|
+| 56 (unit 02) | `gpt_case_pe_2026_06_16_case_pulmonary_embolism_01_bowtie` (`hard-cases-canonical`) | D-2 zh delta | Astra `01a21ef9-3dc5…` / Opus `92368b7e…` | 2 | zh-only, 2 expected warnings | ACCEPT_WITH_NOTES | `0e3d2076…1f99` |
+| 57 (unit 03) | `gpt_case_premium_2026_06_10_case04_pressure_injury_rehab` (`gpt-canonical`) | D-2 zh delta | Astra `01a21ef9-3dc5…` / Opus `92368b7e…` | 1 | zh-only, 1 expected warning | ACCEPT_WITH_NOTES | `f648e874…6dc6` |
+| 58 (unit 04) | `gpt_case_premium_next_case_ipv_safety_planning_06` (`gpt-canonical`) | D-2 zh delta | Astra `01a21ef9-3dc5…` / Opus `92368b7e…` | 1 | zh-only, 1 expected warning | ACCEPT | `50db91cc…8c39` |
+| 59 (unit 05) | `gpt_case_premium_next_case_rehab_pressure_bowel_02` (`gpt-canonical`) | D-2 zh delta | Astra `01a21ef9-3dc5…` / Opus `92368b7e…` | 1 | zh-only, 1 expected warning | ACCEPT_WITH_NOTES | `f83ef56c…b9a1` |
+
+*D-2 T21 (zh-only meaning repairs; Astra route).* Patch commit `c4338f43b0ad72bd1603249d17d49215ffe6d9a8`; producer Codex `gpt-6.2-astra` high `01a21ef9-3dc5-7f11-9258-897e5582717a`; checker Claude Code / Claude Opus 5.5 `92368b7e-311f-4fa4-9c11-8cf296820636`; checker terminal `D2_T21_CHECKER_COMPLETE_ACCEPT_5_HELD_0`.
+
+| # | ID (bank) | Finding class | Producer / checker | Ops | Parity | Disposition | Bank sha256 after unit |
+|---:|---|---|---|---:|---|---|---|
+| 60 (unit 01) | `gpt_case_svc_syndrome_01` (`gpt-canonical`) | D-2 zh delta | Astra `01a21ef9-3dc5…` / Opus `92368b7e…` | 2 | zh-only, 2 expected warnings | ACCEPT | `6340fed0…6422` |
+| 61 (unit 02) | `gpt_case_taco_vs_trali_01` (`gpt-canonical`) | D-2 zh delta | Astra `01a21ef9-3dc5…` / Opus `92368b7e…` | 5 | zh-only, 5 expected warnings | ACCEPT_WITH_NOTES | `d19f7dab…d2be` |
+| 62 (unit 03) | `gpt_case_variceal_hemorrhage_cirrhosis_2026_06_16_01_bowtie` (`hard-cases-canonical`) | D-2 zh delta | Astra `01a21ef9-3dc5…` / Opus `92368b7e…` | 2 | zh-only, 2 expected warnings | ACCEPT | `6ded9dbe…0e61` |
+| 63 (unit 04) | `gpt_case_warfarin_mvr_2026_06_11_01` (`gpt-canonical`) | D-2 zh delta | Astra `01a21ef9-3dc5…` / Opus `92368b7e…` | 1 | zh-only, 1 expected warning | ACCEPT | `a69edb1a…6023` |
+
+*D-2 T22 (zh-only meaning repairs; Astra route).* Patch commit `a3bec71306989e4489cc93ba00757b0abff696c5`; producer Codex `gpt-6.2-astra` high `01a21ef9-3dc5-7f11-9258-897e5582717a`; checker Claude Code / Claude Opus 5.5 `92368b7e-311f-4fa4-9c11-8cf296820636`; checker terminal `D2_T22_CHECKER_COMPLETE_ACCEPT_20_HELD_0`.
+
+| # | ID (bank) | Finding class | Producer / checker | Ops | Parity | Disposition | Bank sha256 after unit |
+|---:|---|---|---|---:|---|---|---|
+| 64 (unit 02) | `gpt_deepen_2026_06_22_bow_04` (`gpt-canonical`) | D-2 zh delta | Astra `01a21ef9-3dc5…` / Opus `92368b7e…` | 1 | zh-only, 1 expected warning | ACCEPT | `e847a0c2…38f3` |
+| 65 (unit 07) | `gpt_deepen_2026_06_23_bcc_04` (`gpt-canonical`) | D-2 zh delta | Astra `01a21ef9-3dc5…` / Opus `92368b7e…` | 1 | zh-only, 1 expected warning | ACCEPT_WITH_NOTES | `a64e1809…04f3` |
+| 66 (unit 08) | `gpt_deepen_2026_06_23_bow_01` (`gpt-canonical`) | D-2 zh delta | Astra `01a21ef9-3dc5…` / Opus `92368b7e…` | 1 | zh-only, 1 expected warning | ACCEPT_WITH_NOTES | `26f581f4…5137` |
+| 67 (unit 09) | `gpt_deepen_2026_06_23_bow_03` (`gpt-canonical`) | D-2 zh delta | Astra `01a21ef9-3dc5…` / Opus `92368b7e…` | 1 | zh-only, 1 expected warning | ACCEPT | `5b773708…3499` |
+| 68 (unit 10) | `gpt_deepen_2026_06_23_bow_04` (`gpt-canonical`) | D-2 zh delta | Astra `01a21ef9-3dc5…` / Opus `92368b7e…` | 3 | zh-only, 3 expected warnings | ACCEPT_WITH_NOTES | `7db61e7f…9a10` |
+| 69 (unit 11) | `gpt_deepen_2026_06_23_bow_05` (`gpt-canonical`) | D-2 zh delta | Astra `01a21ef9-3dc5…` / Opus `92368b7e…` | 1 | zh-only, 1 expected warning | ACCEPT | `d7338988…d809` |
+| 70 (unit 12) | `gpt_deepen_2026_06_23_bow_06` (`gpt-canonical`) | D-2 zh delta | Astra `01a21ef9-3dc5…` / Opus `92368b7e…` | 2 | zh-only, 2 expected warnings | ACCEPT | `1412cbb3…5989` |
+| 71 (unit 13) | `gpt_deepen_2026_06_23_bow_07` (`gpt-canonical`) | D-2 zh delta | Astra `01a21ef9-3dc5…` / Opus `92368b7e…` | 1 | zh-only, 1 expected warning | ACCEPT | `6101dcad…60fa` |
+| 72 (unit 14) | `gpt_deepen_2026_06_23_bow_08` (`gpt-canonical`) | D-2 zh delta | Astra `01a21ef9-3dc5…` / Opus `92368b7e…` | 1 | zh-only, 1 expected warning | ACCEPT | `b6d97f2a…acd9` |
+| 73 (unit 15) | `gpt_deepen_2026_06_23_bow_09` (`gpt-canonical`) | D-2 zh delta | Astra `01a21ef9-3dc5…` / Opus `92368b7e…` | 1 | zh-only, 1 expected warning | ACCEPT | `3f4334b1…9ebb` |
+| 74 (unit 16) | `gpt_deepen_2026_06_23_bow_10` (`gpt-canonical`) | D-2 zh delta | Astra `01a21ef9-3dc5…` / Opus `92368b7e…` | 1 | zh-only, 1 expected warning | ACCEPT | `3802bdec…c2b7` |
+| 75 (unit 19) | `gpt_format10b_rapid_shallow_breathing_index` (`gpt-canonical`) | D-2 zh delta | Astra `01a21ef9-3dc5…` / Opus `92368b7e…` | 3 | zh-only, 3 expected warnings | ACCEPT | `aab814c1…7e67` |
+| 76 (unit 20) | `gpt_format10c_occupational_sharps_hiv_pep_sequence` (`gpt-canonical`) | D-2 zh delta | Astra `01a21ef9-3dc5…` / Opus `92368b7e…` | 1 | zh-only, 1 expected warning | ACCEPT | `2d473ed6…0414` |
+
+*D-2 T23 (zh-only meaning repairs; Astra route; producer-2 evidence only).* Patch commit `1e3dfb629bde45328940e8aa0036b4e1430d5a0b`; producer Codex `gpt-6.2-astra` high `01a22017-d125-72f2-a67f-9ca8e3a0b58a`; checker Claude Code / Claude Opus 5.5 `c951b1d0-a9ad-4e2b-9d94-bf2652e144e0`; checker terminal `D2_T23_CHECKER_COMPLETE_ACCEPT_20_HELD_0`.
+
+| # | ID (bank) | Finding class | Producer / checker | Ops | Parity | Disposition | Bank sha256 after unit |
+|---:|---|---|---|---:|---|---|---|
+| 77 (unit 06) | `gpt_format8b_abg_specimen_workflow` (`gpt-canonical`) | D-2 zh delta | Astra `01a22017-d125…` / Opus `c951b1d0…` | 1 | zh-only, 1 expected warning | ACCEPT_WITH_NOTES | `9a5be12a…30a1` |
+| 78 (unit 07) | `gpt_format8b_doxorubicin_extravasation` (`gpt-canonical`) | D-2 zh delta | Astra `01a22017-d125…` / Opus `c951b1d0…` | 2 | zh-only, 2 expected warnings | ACCEPT | `0c408631…6093` |
+| 79 (unit 08) | `gpt_format8b_toddler_unknown_ingestion` (`gpt-canonical`) | D-2 zh delta | Astra `01a22017-d125…` / Opus `c951b1d0…` | 3 | zh-only, 3 expected warnings | ACCEPT_WITH_NOTES | `0487cf73…b703` |
+| 80 (unit 10) | `gpt_format9a_npwt_escalation` (`gpt-canonical`) | D-2 zh delta | Astra `01a22017-d125…` / Opus `c951b1d0…` | 1 | zh-only, 1 expected warning | ACCEPT | `028aa606…e8b0` |
+| 81 (unit 14) | `gpt_gap_2026_06_12_nonmcq_balanced_b_case_interpreter_consent_02` (`gpt-canonical`) | D-2 zh delta | Astra `01a22017-d125…` / Opus `c951b1d0…` | 2 | zh-only, 2 expected warnings | ACCEPT_WITH_NOTES | `d0b98ba4…08a4` |
+| 82 (unit 15) | `gpt_pharm_easy_medium_2026_06_21_a_bowtie_opioid_sedation_05` (`gpt-canonical`) | D-2 zh delta | Astra `01a22017-d125…` / Opus `c951b1d0…` | 2 | zh-only, 2 expected warnings | ACCEPT | `36704314…28cb` |
+| 83 (unit 16) | `gpt_pharm_easy_medium_2026_06_21_a_fib_cefazolin_rate_03` (`gpt-canonical`) | D-2 zh delta | Astra `01a22017-d125…` / Opus `c951b1d0…` | 1 | zh-only, 1 expected warning | ACCEPT_WITH_NOTES | `5d8622f7…0b5c` |
+| 84 (unit 17) | `gpt_pharm_easy_medium_2026_06_21_a_fib_kcl_rate_04` (`gpt-canonical`) | D-2 zh delta | Astra `01a22017-d125…` / Opus `c951b1d0…` | 1 | zh-only, 1 expected warning | ACCEPT_WITH_NOTES | `92b3bb53…e29c` |
+| 85 (unit 18) | `gpt_pharm_easy_medium_2026_06_21_b_bowtie_vancomycin_infusion_reaction_06` (`gpt-canonical`) | D-2 zh delta | Astra `01a22017-d125…` / Opus `c951b1d0…` | 1 | zh-only, 1 expected warning | ACCEPT_WITH_NOTES | `c64e5052…5619` |
+| 86 (unit 19) | `gpt_pharm_easy_medium_2026_06_21_b_fib_acetaminophen_peds_volume_04` (`gpt-canonical`) | D-2 zh delta | Astra `01a22017-d125…` / Opus `c951b1d0…` | 1 | zh-only, 1 expected warning | ACCEPT | `a5e05bd8…7195` |
+| 87 (unit 20) | `gpt_pharm_easy_medium_2026_06_21_b_fib_morphine_volume_03` (`gpt-canonical`) | D-2 zh delta | Astra `01a22017-d125…` / Opus `c951b1d0…` | 1 | zh-only, 1 expected warning | ACCEPT | `e7cb9dad…9876` |
+
+*D-2 T24 (zh-only meaning repairs; Astra route).* Patch commit `e5402eda933d021835a9cdac3e4a7ab3b23fe721`; producer Codex `gpt-6.2-astra` high `01a22017-d125-72f2-a67f-9ca8e3a0b58a`; checker Claude Code / Claude Opus 5.5 `c951b1d0-a9ad-4e2b-9d94-bf2652e144e0`; checker terminal `D2_T24_CHECKER_COMPLETE_ACCEPT_10_HELD_0`.
+
+| # | ID (bank) | Finding class | Producer / checker | Ops | Parity | Disposition | Bank sha256 after unit |
+|---:|---|---|---|---:|---|---|---|
+| 88 (unit 01) | `gpt_pharm_easy_medium_2026_06_21_b_matrix_iv_infusion_safety_09` (`gpt-canonical`) | D-2 zh delta | Astra `01a22017-d125…` / Opus `c951b1d0…` | 2 | zh-only, 2 expected warnings | ACCEPT | `162436d1…fbe6` |
+| 89 (unit 02) | `gpt_pharm_easy_medium_2026_06_21_b_sata_transfusion_reaction_11` (`gpt-canonical`) | D-2 zh delta | Astra `01a22017-d125…` / Opus `c951b1d0…` | 1 | zh-only, 1 expected warning | ACCEPT | `39eab22e…e16b` |
+| 90 (unit 03) | `gpt_pph_2026_06_16_case_01_bowtie` (`hard-cases-canonical`) | D-2 zh delta | Astra `01a22017-d125…` / Opus `c951b1d0…` | 2 | zh-only, 2 expected warnings | ACCEPT_WITH_NOTES | `4b4dbd2a…1b6e` |
+| 91 (unit 05) | `iot_fluid_challenge_output_divergence` (`visual-canonical`) | D-2 zh delta | Astra `01a22017-d125…` / Opus `c951b1d0…` | 1 | zh-only, 1 expected warning | ACCEPT | `18b2884a…6d09` |
+| 92 (unit 06) | `iot_furosemide_late_partial_reversal` (`visual-canonical`) | D-2 zh delta | Astra `01a22017-d125…` / Opus `c951b1d0…` | 1 | zh-only, 1 expected warning | ACCEPT | `83ee9557…0a16` |
+| 93 (unit 07) | `iot_furosemide_positive_to_negative_crossover` (`visual-canonical`) | D-2 zh delta | Astra `01a22017-d125…` / Opus `c951b1d0…` | 1 | zh-only, 1 expected warning | ACCEPT | `91a24ed1…8934` |
+| 94 (unit 09) | `trad_batchB_14` (`gemini-canonical`) | D-2 zh delta | Astra `01a22017-d125…` / Opus `c951b1d0…` | 5 | zh-only, 5 expected warnings | ACCEPT_WITH_NOTES | `68845b7b…8418` |
+
+*D-2 T25 (zh-only meaning repairs; Claude route).* Patch commit `81b5c2d96d36797fd27cae390b864b54249ec661`; producer Claude Code / Claude Opus 5.5 `2d4a9feb-37e6-45b8-9542-d1f4e1987d0b`; checker Codex `gpt-6.2-astra` high `01a222c4-3ef7-7930-89a0-5a4df74bbc11`; checker terminal `D2_T25_CHECKER_COMPLETE_ACCEPT_3_HELD_0`.
+
+| # | ID (bank) | Finding class | Producer / checker | Ops | Parity | Disposition | Bank sha256 after unit |
+|---:|---|---|---|---:|---|---|---|
+| 95 (unit 01) | `trad_pa_21` (`gemini-canonical`) | D-2 zh delta | Opus `2d4a9feb…` / Astra `01a222c4-3ef7…` | 2 | zh-only, 2 expected warnings | ACCEPT | `007af473…a516` |
+| 96 (unit 02) | `trad_ppt_08` (`gemini-canonical`) | D-2 zh delta | Opus `2d4a9feb…` / Astra `01a222c4-3ef7…` | 1 | zh-only, 1 expected warning | ACCEPT | `65b3b991…70b7` |
+
+*D-2 T03 return 1 (R-A; Astra route).* Patch commit `f992cfaf6be184f6adb3db55440cf334539cffcd`; producer Codex `gpt-6.2-astra` high `01a21634-b0b3-73c2-a5fe-9aef11d486dc`; checker Claude Code / Claude Opus 5.5 `8fb40c4f-f01c-48b3-87d3-a6a18927f459`; checker terminal `D2_T03_RETURN_1_CHECK_COMPLETE_ACCEPT_2_HELD_0`.
+
+| # | ID (bank) | Finding class | Producer / checker | Ops | Parity | Disposition | Bank sha256 after unit |
+|---:|---|---|---|---:|---|---|---|
+| 97 (unit 01) | `gpt_2026_06_19_case_ici_pneumonitis_01` (`gpt-canonical`) | D-2 zh delta, return 1 | Astra `01a21634-b0b3…` / Opus `8fb40c4f…` | 22 | zh-only, 22 expected warnings | ACCEPT | `cd9938d5…5844` |
+| 98 (unit 04) | `gpt_case_caregiver_role_strain_dementia_01` (`gpt-canonical`) | D-2 zh delta, return 1 | Astra `01a21634-b0b3…` / Opus `8fb40c4f…` | 19 | zh-only, 19 expected warnings | ACCEPT_WITH_NOTES | `a9984251…673b` |
+
+*D-2 T04 return 1 (R-A; Astra route).* Patch commit `64f0ed391a8427153262fb97a3d0dc893a4c5d2e`; producer Codex `gpt-6.2-astra` high `01a21634-b0b3-73c2-a5fe-9aef11d486dc`; checker Claude Code / Claude Opus 5.5 `8fb40c4f-f01c-48b3-87d3-a6a18927f459`; checker terminal `D2_T04_RETURN_1_CHECK_COMPLETE_ACCEPT_1_HELD_0`.
+
+| # | ID (bank) | Finding class | Producer / checker | Ops | Parity | Disposition | Bank sha256 after unit |
+|---:|---|---|---|---:|---|---|---|
+| 99 (unit 03) | `gpt_case_lateral_incivility_01` (`gpt-canonical`) | D-2 zh delta, return 1 | Astra `01a21634-b0b3…` / Opus `8fb40c4f…` | 22 | zh-only, 22 expected warnings | ACCEPT | `27f109f0…3dc4` |
+
+*D-2 T14 return 1 (R-B; Claude route).* Patch commit `57a76d521280f4003c6cf43658c85638879c9a4e`; producer Claude Code / Claude Opus 5.5 `97126f95-893c-4f4e-85cf-abcf6482a8ca`; checker Codex `gpt-6.2-astra` high `01a21a6e-c7e5-7480-abb1-0b9470df944e`; checker terminal `D2_T14_RETURN_1_CHECK_COMPLETE_ACCEPT_1_HELD_0`.
+
+| # | ID (bank) | Finding class | Producer / checker | Ops | Parity | Disposition | Bank sha256 after unit |
+|---:|---|---|---|---:|---|---|---|
+| 100 (unit 19) | `gemini_d10_07` (`gemini-canonical`) | D-2 zh delta, return 1 | Opus `97126f95…` / Astra `01a21a6e-c7e5…` | 1 | zh-only, 1 expected warning | ACCEPT | `aba4c387…b4ae` |
+
+*D-2 T15 return 1 (R-B; Claude route).* Patch commit `0bb444eca32865ac9a3b6a13b45c80c97e2dff7a`; producer Claude Code / Claude Opus 5.5 `97126f95-893c-4f4e-85cf-abcf6482a8ca`; checker Codex `gpt-6.2-astra` high `01a21a6e-c7e5-7480-abb1-0b9470df944e`; checker terminal `D2_T15_RETURN_1_CHECK_COMPLETE_ACCEPT_2_HELD_0`.
+
+| # | ID (bank) | Finding class | Producer / checker | Ops | Parity | Disposition | Bank sha256 after unit |
+|---:|---|---|---|---:|---|---|---|
+| 101 (unit 09) | `gemini_gap_case_hypertension_lifestyle_02` (`gemini-canonical`) | D-2 zh delta, return 1 | Opus `97126f95…` / Astra `01a21a6e-c7e5…` | 1 | zh-only, 1 expected warning | ACCEPT | `af68cebf…cf1c` |
+| 102 (unit 14) | `gemini_hl_sic_precautions_06` (`gemini-canonical`) | D-2 zh delta, return 1 | Opus `97126f95…` / Astra `01a21a6e-c7e5…` | 1 | zh-only, 1 expected warning | ACCEPT | `9e83f24e…c437` |
+
+*D-2 T16 return 1 (R-B; Claude route).* Patch commit `9637ca602cfab735696494c3946476592c5fd742`; producer Claude Code / Claude Opus 5.5 `97126f95-893c-4f4e-85cf-abcf6482a8ca`; checker Codex `gpt-6.2-astra` high `01a21a6e-c7e5-7480-abb1-0b9470df944e`; checker terminal `D2_T16_RETURN_1_CHECK_COMPLETE_ACCEPT_1_HELD_0`.
+
+| # | ID (bank) | Finding class | Producer / checker | Ops | Parity | Disposition | Bank sha256 after unit |
+|---:|---|---|---|---:|---|---|---|
+| 103 (unit 12) | `gemini_ppt_ngn_2026_06_22_q8` (`gemini-canonical`) | D-2 zh delta, return 1 | Opus `97126f95…` / Astra `01a21a6e-c7e5…` | 3 | zh-only, 3 expected warnings | ACCEPT | `a48fb4c6…ebf7` |
+
+*B-2 C3 (P4 positional-reference rewrites, B-2R; Claude route).* Patch commit `1affa6bad735e9b2c72a291eee5b60cf7f0ca3f3`; producer Claude Code / Claude Opus 5.5 `70ae5041-56ca-4301-8718-4ebe45563cc4`; checker Codex `gpt-6.2-astra` high `01a222c4-20ed-7942-aacc-8b9cedf83615`; checker terminal `B2_C3_CHECK_COMPLETE_ACCEPT_22_HOLD_3`.
+
+| # | ID (bank) | Finding class | Producer / checker | Ops | Parity | Disposition | Bank sha256 after unit |
+|---:|---|---|---|---:|---|---|---|
+| 104 | `gemini_jun05_a_or_trach_suction_51` (`gemini-canonical`) | B-2R reference rewrite | Opus `70ae5041…` / Astra `01a222c4-20ed…` | 2 | strict parity, no warnings | ACCEPT | `773bf001…5734` |
+| 105 | `gemini_jun05_a_or_transfusion_reaction_05` (`gemini-canonical`) | B-2R reference rewrite | Opus `70ae5041…` / Astra `01a222c4-20ed…` | 1 | zh-only, 1 expected warning | ACCEPT | `bba7adf0…f765` |
+| 106 | `gemini_jun05_a_sata_bowel_elimination_20` (`gemini-canonical`) | B-2R reference rewrite | Opus `70ae5041…` / Astra `01a222c4-20ed…` | 2 | strict parity, no warnings | ACCEPT | `4532c215…4ca2` |
+| 107 | `gemini_jun05_a_sata_gerd_lifestyle_44` (`gemini-canonical`) | B-2R reference rewrite | Opus `70ae5041…` / Astra `01a222c4-20ed…` | 3 | zh-only, 1 expected warning | ACCEPT_WITH_NOTES | `f425dbfb…8987` |
+| 108 | `gemini_jun05_a_sata_joint_protection_49` (`gemini-canonical`) | B-2R reference rewrite | Opus `70ae5041…` / Astra `01a222c4-20ed…` | 2 | strict parity, no warnings | ACCEPT | `834c1fb7…a1ab` |
+| 109 | `gemini_jun05_a_sata_ocd_interventions_43` (`gemini-canonical`) | B-2R reference rewrite | Opus `70ae5041…` / Astra `01a222c4-20ed…` | 2 | strict parity, no warnings | ACCEPT | `f7e83a1d…8bed` |
+| 110 | `gemini_jun05_a_sata_pacemaker_41` (`gemini-canonical`) | B-2R reference rewrite | Opus `70ae5041…` / Astra `01a222c4-20ed…` | 2 | strict parity, no warnings | ACCEPT_WITH_NOTES | `c66cae72…996e` |
+| 111 | `gemini_jun05_a_sata_preeclampsia_31` (`gemini-canonical`) | B-2R reference rewrite | Opus `70ae5041…` / Astra `01a222c4-20ed…` | 2 | strict parity, no warnings | ACCEPT | `2285ea9e…df5c` |
+| 112 | `gemini_jun05_a_sata_seizure_precautions_34` (`gemini-canonical`) | B-2R reference rewrite | Opus `70ae5041…` / Astra `01a222c4-20ed…` | 2 | strict parity, no warnings | ACCEPT | `cbd7fdaa…09a5` |
+| 113 | `gen_bcc_batch1_9` (`gemini-canonical`) | B-2R reference rewrite | Opus `70ae5041…` / Astra `01a222c4-20ed…` | 2 | strict parity, no warnings | ACCEPT_WITH_NOTES | `8f58fb11…d1bc` |
+| 114 | `gen_bcc_batch2_8` (`gemini-canonical`) | B-2R reference rewrite | Opus `70ae5041…` / Astra `01a222c4-20ed…` | 2 | strict parity, no warnings | ACCEPT_WITH_NOTES | `cdb79c3e…dafc` |
+| 115 | `gen_hpm_batch1_2` (`gemini-canonical`) | B-2R reference rewrite | Opus `70ae5041…` / Astra `01a222c4-20ed…` | 2 | strict parity, no warnings | ACCEPT | `77d62fcd…b3d4` |
+| 116 | `gen_rrp_batch1_08` (`gemini-canonical`) | B-2R reference rewrite | Opus `70ae5041…` / Astra `01a222c4-20ed…` | 2 | strict parity, no warnings | ACCEPT_WITH_NOTES | `bc6fab2c…c770` |
+| 117 | `trad_batchB_08` (`gemini-canonical`) | B-2R reference rewrite | Opus `70ae5041…` / Astra `01a222c4-20ed…` | 2 | strict parity, no warnings | ACCEPT | `770911e0…698f` |
+| 118 | `trad_batchB_21` (`gemini-canonical`) | B-2R reference rewrite | Opus `70ae5041…` / Astra `01a222c4-20ed…` | 2 | strict parity, no warnings | ACCEPT | `2d0777c5…8cde` |
+| 119 | `trad_batchC_08` (`gemini-canonical`) | B-2R reference rewrite | Opus `70ae5041…` / Astra `01a222c4-20ed…` | 2 | strict parity, no warnings | ACCEPT | `60067e19…d7c6` |
+| 120 | `trad_batchC_11` (`gemini-canonical`) | B-2R reference rewrite | Opus `70ae5041…` / Astra `01a222c4-20ed…` | 2 | strict parity, no warnings | ACCEPT | `d8f82abb…9003` |
+| 121 | `trad_batchC_12` (`gemini-canonical`) | B-2R reference rewrite | Opus `70ae5041…` / Astra `01a222c4-20ed…` | 2 | strict parity, no warnings | ACCEPT | `fd032aca…bae3` |
+| 122 | `trad_batchC_21` (`gemini-canonical`) | B-2R reference rewrite | Opus `70ae5041…` / Astra `01a222c4-20ed…` | 2 | strict parity, no warnings | ACCEPT | `22ddff5c…9c56` |
+| 123 | `trad_batchC_22` (`gemini-canonical`) | B-2R reference rewrite | Opus `70ae5041…` / Astra `01a222c4-20ed…` | 2 | strict parity, no warnings | ACCEPT | `e9a9f98f…6ac6` |
+| 124 | `trad_batchC_24` (`gemini-canonical`) | B-2R reference rewrite | Opus `70ae5041…` / Astra `01a222c4-20ed…` | 1 | en-only, 1 expected warning | ACCEPT | `4033a912…194f` |
+| 125 | `trad_pa_13` (`gemini-canonical`) | B-2R reference rewrite | Opus `70ae5041…` / Astra `01a222c4-20ed…` | 2 | strict parity, no warnings | ACCEPT | `fe15d63a…e2c1` |
+
+*B-2 C4 (P4 positional-reference rewrites, B-2R; Claude route).* Patch commit `c69b3d0ba76d350c6f2d80389520ab5b367db51b`; producer Claude Code / Claude Opus 5.5 `70ae5041-56ca-4301-8718-4ebe45563cc4`; checker Codex `gpt-6.2-astra` high `01a222c4-20ed-7942-aacc-8b9cedf83615`; checker terminal `B2_C4_CHECK_COMPLETE_ACCEPT_1_HOLD_1`.
+
+| # | ID (bank) | Finding class | Producer / checker | Ops | Parity | Disposition | Bank sha256 after unit |
+|---:|---|---|---|---:|---|---|---|
+| 126 | `trad_pa_25` (`gemini-canonical`) | B-2R reference rewrite | Opus `70ae5041…` / Astra `01a222c4-20ed…` | 1 | en-only, 1 expected warning | ACCEPT_WITH_NOTES | `7557f62b…1f25` |
+
+*B-2 C2 return 1 under owner exception EX-KRC-1.* Source commit `793cba8e6757c3661100e8730ffbcf8c7393f99c` (parent `28bead0ed96a0dca896de4c26b3782a473947ab7`); producer Claude Code / Claude Opus 5.5 `469e3bbe-48a9-4ee1-b220-8154da9ee5fb` (`B-2/C2/return-1/RETURN-MANIFEST.json` .producer); no CT-5(b) checker; disposition `OWNER_EXCEPTION_ACCEPT (EX-KRC-1)` (the four K-RC dispositions close `SUPERSEDED_BY_EX-KRC-1`).
+
+| # | ID (bank) | Finding class | Producer / checker | Ops | Parity | Disposition | Bank sha256 after unit |
+|---:|---|---|---|---:|---|---|---|
+| 127 | `gemini_d9_04` (`gemini-canonical`) | B-2R reference rewrite, return 1 | Opus `469e3bbe…` / none (EX-KRC-1) | 2 | strict parity, no warnings | OWNER_EXCEPTION_ACCEPT (EX-KRC-1) | `66cf8011…e79f` |
+| 128 | `gemini_jun05_a_matrix_cardiac_cath_18` (`gemini-canonical`) | B-2R reference rewrite, return 1 | Opus `469e3bbe…` / none (EX-KRC-1) | 2 | strict parity, no warnings | OWNER_EXCEPTION_ACCEPT (EX-KRC-1) | `7cf36c05…83e6` |
+| 129 | `gemini_jun05_a_mc_ibd_diet_46` (`gemini-canonical`) | B-2R reference rewrite, return 1 | Opus `469e3bbe…` / none (EX-KRC-1) | 1 | zh-only, 1 expected warning | OWNER_EXCEPTION_ACCEPT (EX-KRC-1) | `e6936080…d269` |
+| 130 | `gemini_jun05_a_or_thyroid_storm_40` (`gemini-canonical`) | B-2R reference rewrite, return 1 | Opus `469e3bbe…` / none (EX-KRC-1) | 1 | zh-only, 1 expected warning | OWNER_EXCEPTION_ACCEPT (EX-KRC-1) | `8bd3cb1e…9579` |
+
+- `gemini_d9_04`: Accepted by owner exception EX-KRC-1. No CT-5(b) independent checker. Producer: Claude Opus 5.5 (R-C return-1, 793cba8). Non-certifying advisory: Gemini Neon 53c9e492 (original-author family). Architect native verification: NATIVE-PROOFS.txt 29acb5eb….
+- `gemini_jun05_a_matrix_cardiac_cath_18`: Accepted by owner exception EX-KRC-1. No CT-5(b) independent checker. Producer: Claude Opus 5.5 (R-C return-1, 793cba8). Non-certifying advisory: Gemini Neon 53c9e492 (original-author family). Architect native verification: NATIVE-PROOFS.txt 29acb5eb….
+- `gemini_jun05_a_mc_ibd_diet_46`: Accepted by owner exception EX-KRC-1. No CT-5(b) independent checker. Producer: Claude Opus 5.5 (R-C return-1, 793cba8). Non-certifying advisory: Gemini Neon 53c9e492 (original-author family). Architect native verification: NATIVE-PROOFS.txt 29acb5eb….
+- `gemini_jun05_a_or_thyroid_storm_40`: Accepted by owner exception EX-KRC-1. No CT-5(b) independent checker. Producer: Claude Opus 5.5 (R-C return-1, 793cba8). Non-certifying advisory: Gemini Neon 53c9e492 (original-author family). Architect native verification: NATIVE-PROOFS.txt 29acb5eb….
+- Rider `gemini_jun05_a_mc_ibd_diet_46` (NF-C2-1, EX-KRC-1 §5): `scripts/patches/2026-11-26-r2b-c2-gemini_jun05_a_mc_ibd_diet_46-nfc21-rider.ts` (sha256 `160e4879b1c7098100a0bd31207915ba949445c5c443c9c746c5b23ea9ed6726`) was generated by `INT-R2-5-GEN-NFC21-RIDER.mts` (`39da904b…3e15`) from the 793cba8 blob (`2010d9347d5f1abb288881ed5cbbb5e67842d1eb8435054f9b24b84303759840`); it applies **op 2 of the 793cba8 blob only**. Op 1 landed in INT-R2-4 (the 28bead0 file, on `main`, byte-unchanged). The two-op 793cba8 blob was never run or materialized.
+
+**Not integrated (by ID):**
+- Held/excluded B-2 C3/C4 units, `EXCLUDED_INFRA_MANAGED_WORKTREE_AND_FETCH` for this wave (K-RD): `gemini_jun05_a_sata_diabetes_sick_day_24`, `gen_psi_batch2_04`, `trad_batchC_13`, `trad_pa_17`. Their round-1 patch files in `1affa6b`/`c69b3d0` and their return-1 commits `9ef2e86ba5c8b5c75d0eb111aa79c2f75352c999` (C3) and `a0713e7648fa3d1d85aaac4c96076b8df6837c9e` (C4) were not materialized.
+- NO_CHANGE / NO_CHANGE_CONFIRMED parents (no patch), 48 in total: T09: `gpt_balance6a_2026_07_16_dc_abg_acid_base_12`; T10: `gpt_case_gap_2026_06_11_case_anticoag_bleeding_06`; T12: `gpt_casepilot_2026_07_19_d_case`, `gpt_deepen_2026_06_22_b_pharm_07`, `gpt_format15_aa_gradient_fib`, `gpt_format9a_pretransfusion_discrepancies`, `gpt_gap_jun11_or_sbar_handoff_01`; T13: `gemini_jun05_a_mc_dysphagia_29`; T17: `gpt_2026_06_13_case_delirium_uti_01`, `gpt_2026_07_03_2114_t2_03_ect_recovery_dropdown`, `gpt_2026_08_30_1642_t1_01_two_challenge`, `gpt_2026_08_30_1642_t1_02_caregiver_willingness`, `gpt_2026_08_30_1642_t1_06_opioid_constipation_prevention`, `gpt_2026_09_12_0609_t1_04`, `gpt_2026_09_12_0609_t2_02`, `gpt_2026_09_12_0609_t3_03`, `gpt_2026_09_12_0609_t3_05`, `gpt_balance2_2026_07_15_bt_abg_acid_base_interpretation_18`, `gpt_balance2_2026_07_15_dc_client_advocacy_02_r2`; T18: `gpt_balance2_2026_07_15_dc_standard_precautions_hygiene_15`, `gpt_balance5_2026_07_16_dc_abg_acid_base_16`, `gpt_balance6a_2026_07_16_dc_client_advocacy_01`, `gpt_balance6a_2026_07_16_dc_confidentiality_hipaa_05`, `gpt_balance6b_2026_07_16_mx_conflict_resolution_03`, `gpt_case_aki_2026_06_16_case_prerenal_aki_hyperkalemia_01_bowtie`; T19: `gpt_case_hipaa_disclosure_breach_01_bowtie`; T20: `gpt_case_opus5_cdi_immunocompromised_01`; T21: `gpt_deepen_2026_06_22_b_pharm_04`; T22: `gpt_deepen_2026_06_22_b_pharm_06`, `gpt_deepen_2026_06_22_bow_09`, `gpt_deepen_2026_06_22_bow_10`, `gpt_deepen_2026_06_22_bow_11`, `gpt_deepen_2026_06_22_bow_12`, `gpt_fmtgap_2026_07_14_fib_siadh_12`, `gpt_fmtgap_2026_07_14_fib_suicide_direct_13`; T23: `gpt_format11a_immune_ttp`, `gpt_format11b_cockcroft_gault_crcl`, `gpt_format14_pack_years_fib`, `gpt_format8a_car_t_ice_score`, `gpt_format8a_haloperidol_qtcf`, `gpt_format8c_salicylate_mixed_disorder`, `gpt_format9b_pn_glucose_infusion_rate`, `gpt_fresh_2026_06_22_pharm_01`, `gpt_fresh_2026_06_22_pharm_04`; T24: `gpt_u6_matrix_cloze_2026_06_09_cloze_hhs_18`, `opus12_case_inpatient_suicide_risk_01`, `trad_batchC_25`; T25: `trad_ppt_22`.
+- ROUTE_HELD parents, NF-* findings other than the NF-C2-1 rider, and B-3 / F-1: not commissioned. B-2 A1 is already live (INT-R2-2 / PUB-R2-3).
+
+**Bank sha256** (before at base → after integration):
+- `banks/gemini-canonical.json`: `61e1ae3229ca8d8ec36267a976d82e7fbe534a2c9707802e0795ca9cb3f5666b` → `8bd3cb1e96a86f28b2797b2fde972547014160f04dd087d3bd40041d359e9579` (35 units; equals the scope record's predicted value: yes).
+- `banks/gpt-canonical.json`: `18f063a5de202dbeb0ee7e0e080dbce140c8931dc4f41abc87c0982a42ab4845` → `27f109f07ccd5ec35094faa1f3e3049605aaa1cbb4b3241e7cce09b81c763dc4` (79 units; equals the scope record's predicted value: yes).
+- `banks/hard-cases-canonical.json`: `ab1ec1f9aa7f74a1b56bbe551b000ba6005984c7c79ae8d5c5a31869e4922b96` → `4b4dbd2abac5c9be48767ee67d8b219a849e1e4391d07a757530c8c563bc1b6e` (13 units; equals the scope record's predicted value: yes).
+- `banks/visual-canonical.json`: `32a4704447fdca6bc27e561751b7faefb0f2c73d6ea08542fa6c567ed89891c4` → `91a24ed112655a24e6ccdb9e6fc072f59e95fe1353ce7bbd89f528f42ea78934` (3 units; equals the scope record's predicted value: yes).
+
+**Gates** (baseline at base → integrated; exit codes):
+
+| Gate | Baseline | Integrated |
+|---|---:|---:|
+| `validate-bank` | 0 | 0 |
+| `audit` | 0 | 0 |
+| `audit-references` | 0 | 0 |
+| `audit-references-widened` | 1 | 1 |
+| `test-visuals` | 0 | 0 |
+| `test-grading` | 0 | 0 |
+| `test-audit-references` | 0 | 0 |
+| `test-schema-bank` | 0 | 0 |
+| `test-bank-provenance` | 0 | 0 |
+| `tsc` | 0 | 0 |
+| `build` | 0 | 0 |
+| `census-check` | 0 | 0 |
+
+`audit:references:widened` exits 1 at base and after (pre-existing). Text-only proof: 370 changed leaves = 370 applied ops, all `.en`/`.zh` strings; leaf structure unchanged; D-2 and D-2 return units changed `.zh` only; only landed records differ; record order, envelope and `meta` unchanged; no other bank changed.
+Widened scan (13 banks, per-occurrence identity comparison): 143 occurrences in 36 items → 49 in 10; every occurrence of a landed row gone (94 → 0); 0 new; all others identical, including the four held C3/C4 items (14 → 14). EX-KRC-1 §7.5: each integrated EX-KRC-1 unit scans 0 (pre-integration 12).
+`census:check` exits 0 without regeneration. `provenance:banks`: exit 0, 1967 dated and 0 undated entries; only `generatedAt` and `inputGitSha` changed (2+/2−); restored to the HEAD blob (`cmp` 0, porcelain empty) and not committed.
+
+**Learner history:** every unit is a text-only change to existing `.en`/`.zh` strings. No key changed, no ID moved, no option or record was added, removed or reordered, so no learner history is affected.
