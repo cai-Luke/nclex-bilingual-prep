@@ -52,6 +52,14 @@ The committed NGN item-type set is complete. Rationale/dyad scoring and an expli
 
 > Milestones dated **2026-06-23 and earlier** are archived in [`Archive/PROJECT-HISTORY-ARCHIVE.md`](Archive/PROJECT-HISTORY-ARCHIVE.md). Only the current arc (2026-06-24 onward) is kept here.
 
+### R2 Later Wave 2 Chinese-Meaning and Reference Repairs: Publication Candidate (Dec 2)
+
+This entry was written in the commit prepared as a fast-forward of `main` from `a622da547a4bfeaa909634e6fb36f414f6098151`, and it describes that publication candidate. Deployment is verified only after `main` moves; its result is recorded in the local publication receipt, not here.
+
+The candidate carries INT-R2-5 `4423d27da088f4231e800572935c76853f53df02` and INT-R2-6 `cff27dda75e44231ecdf8bf7d171cda2ff6d8e55`: 134 more units from the November dogfooding review, corrected in place under their existing IDs. Ninety-six items or case studies gain Chinese wording where English had been left untranslated, and seven units held back from the first wave now carry reworked Chinese. In 31 items, explanation references that the review flagged for pointing to answer options by letter, ordinal or internal ID now name the option's content instead. These repairs cover only the flagged references: other known references of this kind, including a few in items repaired here, were outside their scope and remain recorded for later work. Every change was checked by an independent model except four of those reference repairs, which the owner accepted by a one-off exception after mechanical verification; the ledger records which. No answer key changed, and no ID is added or retired. Per-item details, seats and checks are in the [INT-R2-5](BANK-REVIEW-LEDGER.md#int-r2-5--r2-later-wave-2-d-2-zh-only-repairs-t09t13-t17t25-d-2-return-1-units-t03-t04-t14t16-b-2-c3c4-positional-reference-repairs-and-b-2-c2-return-1-under-owner-exception-ex-krc-1-canonical-integration-2026-12-01) and [INT-R2-6](BANK-REVIEW-LEDGER.md#int-r2-6--r2-later-wave-2-b-2-c3c4-return-1-positional-reference-repairs-r-d-canonical-integration-2026-12-01) ledger entries. Counts in [BANK-CENSUS.md](BANK-CENSUS.md) are unchanged.
+
+Findings recorded during the review but not commissioned remain outside the candidate.
+
 ### R2 Case Client Record on Phones: Publication Candidate (Nov 27)
 
 This entry was written in the commit prepared as a fast-forward of `main` from `e03a631dcea00e3da7bf2e7a72bdbe8823ed6a69`, and it describes that publication candidate. Deployment is verified only after `main` moves; its result is recorded in the local publication receipt, not here.
