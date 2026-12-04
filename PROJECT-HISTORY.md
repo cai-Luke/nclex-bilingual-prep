@@ -52,6 +52,14 @@ The committed NGN item-type set is complete. Rationale/dyad scoring and an expli
 
 > Milestones dated **2026-06-23 and earlier** are archived in [`Archive/PROJECT-HISTORY-ARCHIVE.md`](Archive/PROJECT-HISTORY-ARCHIVE.md). Only the current arc (2026-06-24 onward) is kept here.
 
+### R3 Wave 1 Targeted Repairs: Publication Candidate (Dec 4)
+
+This entry was written in the commit prepared as a fast-forward of `main` from `ff2ffffc1ca0eaf0ef00605f6987dcc18082e002`, and it describes that publication candidate. Deployment is verified only after `main` moves; its result is recorded in the local publication receipt, not here.
+
+The candidate carries INT-R3-W1-1 `ea844a52e714f9068f97e09f908f355f02e0ccff`: 33 repairs drawn from the findings the R2 review left unrouted, chosen because each could make a question unfair to the learner, and corrected in place under their existing IDs. In 18 items, Chinese-mode answer cues are removed, mostly where the form of the Chinese in a choice set (bare English, glossed English or Chinese only) singled out the keyed options. In nine, a rationale, stem, exhibit or option no longer contradicts another part of the same item or a current clinical source. In four, Chinese wording that changed the meaning of the English is corrected, and in two, references to answer options now name the option's content instead of a letter, position or internal ID. Every repair was checked by an independent model from a different family than the one that produced it. No answer key changed, and no ID is added or retired. Per-item details, seats and checks are in the [INT-R3-W1-1](BANK-REVIEW-LEDGER.md#int-r3-w1-1--r3-wave-1-targeted-learner-harm-repairs-canonical-integration-2026-12-03) ledger entry. Counts in [BANK-CENSUS.md](BANK-CENSUS.md) are unchanged.
+
+Units still under return, check or production, and findings recorded for later triage, remain outside the candidate.
+
 ### R2 Later Wave 2 Chinese-Meaning and Reference Repairs: Publication Candidate (Dec 2)
 
 This entry was written in the commit prepared as a fast-forward of `main` from `a622da547a4bfeaa909634e6fb36f414f6098151`, and it describes that publication candidate. Deployment is verified only after `main` moves; its result is recorded in the local publication receipt, not here.
