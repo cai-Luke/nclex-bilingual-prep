@@ -3285,3 +3285,82 @@ Widened scan (13 banks, per-occurrence identity comparison): 35 occurrences in 6
 `census:check` exits 0 without regeneration, before and after this entry. `provenance:banks`: exit 0, 1967 dated, 0 undated entries; only `generatedAt` and `inputGitSha` changed (2+/2−); restored to the HEAD blob (`cmp` 0) and not committed.
 
 **Learner history:** every unit is a same-ID, in-place text change to existing `en`/`zh` strings. No key changed, no ID moved, no option or record was added, removed or reordered, so no learner history is affected.
+
+## INT-R3-W2-1 — R3 wave 2 (first integration): targeted learner-harm repairs, canonical integration (2026-12-06)
+
+Executes the INT-R3-W2-1 work order (`scratch/repair-r3-2026-12-02/R3-CLOSEOUT-2026-12-06/INT-R3-W2-1-CANONICAL-INTEGRATION.md`,
+sha256 `5f5217383a7bb2057171a44ec18b09fa1ebbdc9b4f475a29b4a3b40c37190a3d`) under AM-R3-6 §1 and §2.5 (architect-authorized; `R3-AMENDMENT-AM-R3-6.md` `8890b72b…a6c0`), with the AM-R3-5 §5 CT-2a execution clarification bound (`219ab804…fd86`). AM-R3-1 §1 is satisfied: both W1 integrations are published (PUB-R3-W1-1 at `46ca804`, PUB-R3-W1-2 at `588be5e`).
+Governing: the INT-R3-W1-1 order (`b4ac0ee9…96d0`) §1–§4 except where this order or INT-R3-W1-2 differs; the INT-R3-W1-2 order (`a7dfb9d5…ce1c`) for its differences (seat, concurrency, storage, CT-2a), and its receipt (`5b756ab4…44fb`) as procedural precedent; through them R3-DISPATCH §5, `REPAIR_DISPATCH_R2.md` §5, AM-8, AM-12(c)–(g), R3-R §0, AM-R3-1 §1 and §3.
+P2 spec conformance and eligibility: architect seat (Claude Opus 5.5), closeout pass 4 §1 `R3-CLOSEOUT-2026-12-05/R3-ARCHITECT-CLOSEOUT-4-T10-P2-2026-12-05.md` (`c9e48c0a…ba6c`) for U049, U050, U052, U061 and U062 (T10);
+closeout pass 5 §1 `R3-CLOSEOUT-2026-12-05/R3-ARCHITECT-CLOSEOUT-5-T09-P2-2026-12-05.md` (`7278c4ba…bc78`) for U085 (T09).
+Integrator: Claude Code / Claude Opus 5.5 (`claude-opus-5-5`), high effort, session `b7fba1ba-c8a5-4490-bc00-194450e60558` (fresh, no prior R2, R3 or NEON role; pre-evidence
+literal search for its own ID across `Project Shrimp/scratch` and `AgentCommons`: zero matches; not the INT-R3-W1-1, INT-R3-W1-2, PUB-R3-W1-1 or PUB-R3-W1-2 seat, nor any producer or checker of these units; no delegation) — mechanical integration only.
+This seat discharges no content review: content rests on each unit's independent checker (CT-5); conformance rests on the architect.
+**Base:** `B` = `origin/main` = `588be5e2d3397beea3c6867000cf6525902bdcdb` (PUB-R3-W1-2 live) at launch. This entry's commit has the single parent `B`.
+Worktree `Project Shrimp INT-R3-W2-1 worktree`, branch `claude/int-r3-w2-1`. Evidence: `scratch/repair-r3-2026-12-02/INT-R3-W2-1/`. Unit table `INT-R3-W2-1-UNITS.json` `ed5dfdab…c3e7`, verified by script before any write into `UNITS-VERIFIED.json` `29433686…34ab`; per-item STALE test at `B`: 0 stale.
+Concurrency: before the baseline, no agent or tooling process had a cwd under another worktree; MINI-STORAGE-04 had returned (`MINI_STORAGE_04_PARTIAL_SAFE_RECOVERY`, `4e460eb1…25c3`) with every list-H worktree intact; storage ≥ 10 GB free before any bank write.
+
+**Bound records** (`scratch/repair-r3-2026-12-02/R3-R/`; native `shasum -a 256`; every freeze verified with `shasum -c` from its own directory, all lines OK, and its sha256 equal to the unit table's): `T10/producer/PRODUCER-FREEZE.sha256` `0465fe9d…fb21` (3936/3936), `T10/checker/CHECKER-FREEZE.sha256` `17a25c91…7545` (97/97), `T09/producer/PRODUCER-FREEZE.sha256` `e714654c…d234` (78/78), `T09/checker/CHECKER-FREEZE.sha256` `21e651a2…aecb` (44/44). Architect dry run `R3-CLOSEOUT-2026-12-06/int-r3-w2-1-dryrun/DRYRUN.sha256` `1e2d53c4…0959` (39/39).
+Source commits (each with its single recorded parent; each unit's patch blob at its commit hashes to the unit table's `sourceBlobSha256`; each patch path is `A` in its commit and absent at `B`): `f165034` ← `ff2ffff`, `cae993b` ← `ff2ffff`.
+
+**Integrated units** — 6 of 6 same-ID, in-place repairs: 1 in `banks/device-canonical.json`, 2 in `banks/gemini-canonical.json`, 2 in `banks/hard-cases-canonical.json`, 1 in `banks/visual-canonical.json`; no ID added or retired; applied serially in unit-table `order` (1–6: U049, U050, U052, U061, U062, U085); no unit skipped.
+Every landed unit's patch file is committed under `scripts/patches/` as a byte-copy of its source blob. Each run used `--allow-canonical` (no row requires `--strict-parity`) with the reason `INT-R3-W2-1: R3-R <tranche> <unit> <disposition> + architect P2 (<p2Record>)`.
+
+*T10 (class K; Claude produced, Codex checked; W2).* Commit `f165034630f2462552bfdfff8b606d836cdf41c5` (parent `ff2ffffc1ca0eaf0ef00605f6987dcc18082e002`; the commit adds nine patches; only these five are integrated); producer Claude Opus 5.5 (`claude-opus-5-5`) `47d8af05-ae41-4115-8cb2-b471acdb6c5e`; checker Codex `gpt-6.2-astra` high `01a24624-17fd-7213-a636-9a4822426b57`; checker terminal `R3R_T10_CHECKER_COMPLETE_ACCEPT_6_HELD_4`; P2 closeout pass 4 §1 (`c9e48c0a…ba6c`).
+
+| # | Unit | ID (bank) | Class | Ops | Parity | Disposition | Changed leaves | Learner history | Bank sha256 after unit |
+|---:|---|---|---|---:|---|---|---|---|---|
+| 1 | U049 | `cs_sepsis_shock_01` (`hard-cases-canonical`) | K | 5 | 1 × `caseStudy.exhibits[0].content: en edited, zh untouched` | ACCEPT_WITH_NOTES | 3 en, 2 zh | ID, key unchanged | `b56ab327…5734` |
+| 2 | U050 | `dev_pca_lockout_max_demands_01` (`device-canonical`) | K | 7 | none | ACCEPT_WITH_NOTES | 3 en, 3 zh, 1 other (`/meta/visual_justification`) | ID, key unchanged | `45c0eed3…c7da` |
+| 3 | U052 | `ekg_b2_mc_07` (`visual-canonical`) | K | 4 | none | ACCEPT_WITH_NOTES | 2 en, 2 zh | ID, key unchanged | `b659eaef…b9f9` |
+| 4 | U061 | `gemini_b8_02` (`gemini-canonical`) | K | 2 | none | ACCEPT_WITH_NOTES | 1 en, 1 zh | ID, key unchanged | `a15b07df…a176` |
+| 5 | U062 | `gemini_c10_04` (`gemini-canonical`) | K | 2 | none | ACCEPT | 1 en, 1 zh | ID, key unchanged | `924c4473…9b6a` |
+
+*T09 (class G; Codex produced, Claude checked; W2).* Commit `cae993b880c0d2d1219686746d1d328be87a3992` (parent `ff2ffffc1ca0eaf0ef00605f6987dcc18082e002`; the commit adds only the U085 patch); producer Codex `gpt-6.2-astra` high `01a24021-f669-74f2-9caa-b21c5bcd7be9`; checker Claude Opus 5.5 (`claude-opus-5-5`) `a9bfd09b-9db9-4414-a47f-5f5a02fc1bb7`; checker terminal `R3R_T09_CHECKER_COMPLETE_ACCEPT_2_HELD_0`; P2 closeout pass 5 §1 (`7278c4ba…bc78`).
+
+| # | Unit | ID (bank) | Class | Ops | Parity | Disposition | Changed leaves | Learner history | Bank sha256 after unit |
+|---:|---|---|---|---:|---|---|---|---|---|
+| 6 | U085 | `opus12_case_inpatient_suicide_risk_01` (`hard-cases-canonical`) | G | 4 | none | ACCEPT_WITH_NOTES | 2 en, 2 zh | ID, key unchanged | `1b218b4c…7cfd` |
+
+**Not integrated** (AM-R3-1 §3):
+- Returning (production paused by the owner): U005 (narrow second return), U010 (T06b return-1), U051, U059, U066, U067 (T10 return-1).
+- Retiring (owner-approved, pending its order): U014.
+- Held: U009, U039, U040, U041 (W1); U076, U086, U087, U088, U089 (W2).
+- Closed, no change: U064 (T10), U077 (T09).
+- Paused tranches: T08, T11, T12, T14.
+- Skipped by this integration: none.
+Out-of-scope findings and notes recorded by the producers and checkers stay with later triage (AM-R3-6 §3); none is repaired here.
+
+**Bank sha256** (before at `B` → after integration):
+- `banks/device-canonical.json`: `b9a8ab194fe1f06ee32f88a4367ffe365a6ecdd33ef534756d164b5f5db08b8b` → `45c0eed3b759fe1773a0f1f3bf0213b873c1df152f1353f9cf145e679e90c7da` (1 unit; equals the unit table's `expectedIfAllLand`: yes).
+- `banks/gemini-canonical.json`: `38c22881da18b470569d30f03d7201bf61f9e007ac8b6c1814f2063ce0dd1a3d` → `924c4473c33d8b82046c4e438e4d7f4abc25b7309eccc5405d1d2ca0b4ef9b6a` (2 units; equals the unit table's `expectedIfAllLand`: yes).
+- `banks/hard-cases-canonical.json`: `5f80b5c753affd46f9c79656bf50145b58000e026ab5141b944feb90be136eaf` → `1b218b4c371e7dc6d5ab12fd96466ed1009f90d8615c4f593a1e085dfe827cfd` (2 units; equals the unit table's `expectedIfAllLand`: yes).
+- `banks/visual-canonical.json`: `91a24ed112655a24e6ccdb9e6fc072f59e95fe1353ce7bbd89f528f42ea78934` → `b659eaefebee95f1917b7f81ee988d8d6ed650a7d5c12faecd732593740fb9f9` (1 unit; equals the unit table's `expectedIfAllLand`: yes).
+The other 9 banks are byte-identical to `B`.
+
+**Gates** (baseline at `B` → integrated; exit codes):
+
+| Gate | Baseline | Integrated |
+|---|---:|---:|
+| `validate-bank` | 0 | 0 |
+| `audit` | 0 | 0 |
+| `audit-references` | 0 | 0 |
+| `audit-references-widened` | 1 | 1 |
+| `test-visuals` | 0 | 0 |
+| `test-grading` | 0 | 0 |
+| `test-audit-references` | 0 | 0 |
+| `test-schema-bank` | 0 | 0 |
+| `test-bank-provenance` | 0 | 0 |
+| `test-case-completeness` | 0 | 0 |
+| `test-audit-stage-refs` | 0 | 0 |
+| `tsc` | 0 | 0 |
+| `build` | 0 | 0 |
+| `census-check` | 0 | 0 |
+
+`audit:references:widened` exits 1 at base and after (pre-existing). `audit` exits 0 at both ends, and its output is byte-identical to the baseline (`cmp` 0; the unit table's `expectedAuditAdvisoryDelta` is null).
+Changed-leaf proof: 24 changed leaves across 6 units (11 zh, 12 en, 1 other); for every unit the set equals its checker's record and lies inside its declared surface; no structural change; only landed records differ; record order, envelope and bank-level `meta` unchanged; only the four banks above changed.
+English leaves changed in U049(T10), U050(T10), U052(T10), U061(T10), U062(T10), U085(T09), each within its checker's record and accepted by that checker. U049's exhibit edit is English-only by declaration (`/caseStudy/exhibits/0/content/en`), the order's one expected parity warning.
+Widened scan (13 banks, per-occurrence identity comparison): 35 occurrences in 6 items → 35 in 6, identical occurrence for occurrence; no unit item carries an occurrence. The remaining occurrences are residual known references outside this order.
+`census:check` exits 0 without regeneration, before and after this entry. `provenance:banks`: exit 0, 1967 dated, 0 undated entries; only `generatedAt` and `inputGitSha` changed (2+/2−); restored to the HEAD blob (`cmp` 0) and not committed.
+
+**Learner history:** every unit is a same-ID, in-place change to existing string leaves (`en`/`zh` text, and in U050 the item-level `meta.visual_justification` string). No key changed, no ID moved, no option or record was added, removed or reordered, so no learner history is affected.
