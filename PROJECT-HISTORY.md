@@ -52,6 +52,21 @@ The committed NGN item-type set is complete. Rationale/dyad scoring and an expli
 
 > Milestones dated **2026-06-23 and earlier** are archived in [`Archive/PROJECT-HISTORY-ARCHIVE.md`](Archive/PROJECT-HISTORY-ARCHIVE.md). Only the current arc (2026-06-24 onward) is kept here.
 
+### R3 Wave 2 Targeted Repairs: Publication Candidate (Dec 6)
+
+This entry was written in the commit prepared as a fast-forward of `main` from `588be5e2d3397beea3c6867000cf6525902bdcdb`, and it describes that publication candidate. Deployment is verified only after `main` moves; its result is recorded in the local publication receipt, not here.
+
+The candidate carries INT-R3-W2-1 `9918d4d16195d9d4134f1a78d1271fbabe147670`: six wave-2 repairs, corrected in place under their existing IDs.
+- **An ECG item** no longer describes the rhythm's saw-tooth baseline in its stem and caption, which gave the answer away.
+- **A PCA calculation** now explains that the maximum is limited by both the lockout interval and the one-hour limit.
+- **A septic-shock case study** now has an English exhibit that agrees with the Chinese on the client's orientation, a corrected Sepsis-3 note, and a stem that restates the initial lab values it relies on.
+- **A suicide-risk case study** has a clearer first-part stem and option.
+- **Two psychiatric rationales** are corrected: a Chinese rationale now names transference rather than projection, and neuroleptic malignant syndrome is attributed to dopamine-receptor blockade rather than dopamine depletion.
+
+Every repair was checked by an independent model from a different family than the one that produced it. No answer key changed, and no ID is added or retired. Per-item details, seats and checks are in the [INT-R3-W2-1](BANK-REVIEW-LEDGER.md#int-r3-w2-1--r3-wave-2-first-integration-targeted-learner-harm-repairs-canonical-integration-2026-12-06) ledger entry. Counts in [BANK-CENSUS.md](BANK-CENSUS.md) are unchanged.
+
+Units still under return, owner decision or a paused tranche, and findings recorded for later triage, remain outside the candidate.
+
 ### R3 Wave 1 Targeted Repairs, Second Integration: Publication Candidate (Dec 5)
 
 This entry was written in the commit prepared as a fast-forward of `main` from `46ca8040b47dbc18a7c500ffb15da8819c69ff83`, and it describes that publication candidate. Deployment is verified only after `main` moves; its result is recorded in the local publication receipt, not here.
