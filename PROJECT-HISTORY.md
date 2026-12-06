@@ -52,6 +52,14 @@ The committed NGN item-type set is complete. Rationale/dyad scoring and an expli
 
 > Milestones dated **2026-06-23 and earlier** are archived in [`Archive/PROJECT-HISTORY-ARCHIVE.md`](Archive/PROJECT-HISTORY-ARCHIVE.md). Only the current arc (2026-06-24 onward) is kept here.
 
+### R3 Wave 1 Targeted Repairs, Second Integration: Publication Candidate (Dec 5)
+
+This entry was written in the commit prepared as a fast-forward of `main` from `46ca8040b47dbc18a7c500ffb15da8819c69ff83`, and it describes that publication candidate. Deployment is verified only after `main` moves; its result is recorded in the local publication receipt, not here.
+
+The candidate carries INT-R3-W1-2 `a5affa34903ace466bc9fdc8556161ede8e55bf1`: five more wave-1 repairs that finished their returns or checks after the first publication, corrected in place under their existing IDs. In two case-study items, Chinese-mode answer cues are removed, where the keyed choice alone showed a Latin name or abbreviation. In two items, the scenario now supports the keyed answer: a case study's handoff, timing and stem agree with each other, and a cardiogenic-shock question now states the blood pressure and perfusion findings that make its key the best choice. In one, a Chinese rationale now describes the test correctly. Every repair was checked by an independent model from a different family than the one that produced it. No answer key changed, and no ID is added or retired. Per-item details, seats and checks are in the [INT-R3-W1-2](BANK-REVIEW-LEDGER.md#int-r3-w1-2--r3-wave-1-second-integration-targeted-learner-harm-repairs-canonical-integration-2026-12-05) ledger entry. Counts in [BANK-CENSUS.md](BANK-CENSUS.md) are unchanged.
+
+Units still under return or owner decision, wave-2 repairs awaiting their own integration, and findings recorded for later triage remain outside the candidate.
+
 ### R3 Wave 1 Targeted Repairs: Publication Candidate (Dec 4)
 
 This entry was written in the commit prepared as a fast-forward of `main` from `ff2ffffc1ca0eaf0ef00605f6987dcc18082e002`, and it describes that publication candidate. Deployment is verified only after `main` moves; its result is recorded in the local publication receipt, not here.
