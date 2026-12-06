@@ -3204,3 +3204,84 @@ Widened scan (13 banks, per-occurrence identity comparison): 35 occurrences in 6
 `census:check` exits 0 without regeneration, before and after this entry. `provenance:banks`: exit 0, 1967 dated, 0 undated entries; only `generatedAt` and `inputGitSha` changed (2+/2−); restored to the HEAD blob (`cmp` 0, porcelain empty) and not committed.
 
 **Learner history:** every unit is a same-ID, in-place text change to existing `en`/`zh` or glossary strings. No key changed, no ID moved, no option or record was added, removed or reordered, so no learner history is affected.
+
+## INT-R3-W1-2 — R3 wave 1 (second integration): targeted learner-harm repairs, canonical integration (2026-12-05)
+
+Executes the INT-R3-W1-2 work order (`scratch/repair-r3-2026-12-02/R3-CLOSEOUT-2026-12-05/INT-R3-W1-2-CANONICAL-INTEGRATION.md`,
+sha256 `a7dfb9d58ac5d23b8f8124e09ea85342618b4781cea2becbba385b1c5ad7ce1c`) under AM-R3-6 §1 and §2.5 (architect-authorized; `R3-AMENDMENT-AM-R3-6.md` `8890b72b…a6c0`), with the AM-R3-5 §5 CT-2a execution clarification bound (`219ab804…fd86`).
+Governing: the INT-R3-W1-1 order (`b4ac0ee9…96d0`) §1–§4 except where this order differs, and its receipt (`678de59a…842d`) as procedural precedent; through them R3-DISPATCH §5, `REPAIR_DISPATCH_R2.md` §5, AM-8, AM-12(c)–(g), R3-R §0, AM-R3-1 §1 and §3.
+P2 spec conformance and eligibility: architect seat (Claude Opus 5.5), closeout pass 1 §3 `R3-CLOSEOUT-2026-12-04/R3-ARCHITECT-CLOSEOUT-1-2026-12-04.md` (`865324d2…cd83`) for U029, U006 and U007;
+closeout pass 3 §1 `R3-CLOSEOUT-2026-12-05/R3-ARCHITECT-CLOSEOUT-3-2026-12-05.md` (`7d1fe5f9…617c`) for U013 and U043, with its §4 final unit table (superseding pass 2's 3-unit table, `33385265…c846`).
+Integrator: Claude Code / Claude Opus 5.5 (`claude-opus-5-5`), high effort, session `9948c807-9fca-46f8-8519-d7fb222ce274` (fresh, no prior R2, R3 or NEON role; pre-evidence
+literal search for its own ID across `Project Shrimp/scratch` and `AgentCommons`: zero matches; not the INT-R3-W1-1 or PUB-R3-W1-1 seat, nor any producer or checker of these units; no delegation) — mechanical integration only.
+This seat discharges no content review: content rests on each unit's independent checker (CT-5); conformance rests on the architect.
+**Base:** `B` = `origin/main` = `46ca8040b47dbc18a7c500ffb15da8819c69ff83` (PUB-R3-W1-1 live) at launch. This entry's commit has the single parent `B`.
+Worktree `Project Shrimp INT-R3-W1-2 worktree`, branch `claude/int-r3-w1-2`. Evidence: `scratch/repair-r3-2026-12-02/INT-R3-W1-2/`. Unit table `INT-R3-W1-2-UNITS-r2.json` `56f217cf…4678`, verified by script before any write into `UNITS-VERIFIED.json` `232399f0…3a7f`.
+Concurrency: before the baseline, no agent or tooling process had a cwd under another worktree; storage ≥ 10 GB free before any bank write.
+
+**Bound records** (`scratch/repair-r3-2026-12-02/R3-R/`; native `shasum -a 256`; every freeze verified with `shasum -c` from its own directory, all lines OK, and its sha256 equal to the unit table's): `T03/return-1/producer/RETURN-FREEZE.sha256` `f336c247…2812` (46/46), `T03/return-1/checker/CHECKER-FREEZE.sha256` `6b8bef5e…e5a1` (21/21), `T07b/producer/PRODUCER-FREEZE.sha256` `d51b1b9f…0cfd` (76/76), `T07b/checker/CHECKER-FREEZE.sha256` `34ba3810…ef41` (21/21), `T05/return-1/producer/RETURN-FREEZE.sha256` `da629734…4ae3` (133/133), `T05/return-1/checker/CHECKER-FREEZE.sha256` `1c33ae7e…e402` (30/30). Architect dry run r2 `R3-CLOSEOUT-2026-12-05/int-r3-w1-2-dryrun-r2/DRYRUN.sha256` `5444a2b0…e188` (30/30).
+Source commits (each with its single recorded parent; each unit's patch blob at its commit hashes to the unit table's `sourceBlobSha256`): `a7391cd` ← `8c0e48c`, `0c445e4` ← `ff2ffff`, `02f3087` ← `484f6a4`, `484f6a4` ← `ff2ffff`. U029 and U013 are `M` in their return commits (round 1 never landed, so each path is new at `B`); U043's blob at `02f3087` is unchanged from `484f6a4`.
+
+**Integrated units** — 5 of 5 same-ID, in-place repairs: 1 in `banks/gpt-canonical.json`, 2 in `banks/gemini-canonical.json`, 2 in `banks/hard-cases-canonical.json`; no ID added or retired; applied serially in unit-table `order` (1–5: U029, U006, U007, U013, U043); no unit skipped.
+Every landed unit's patch file is committed under `scripts/patches/` as a byte-copy of its source blob. Each run used `--allow-canonical` (no row requires `--strict-parity`) with the reason `INT-R3-W1-2: R3-R <tranche> <unit> <disposition> + architect P2 (<p2Record>)`.
+
+*T03 return-1 (class K; Codex produced, Claude checked; AM-R3-6 §2.3 return).* Commit `a7391cd0752b80f4178a4fb3d6825e181f1fd375` (parent `8c0e48c58a33c6e2e54091bdedcab0305935afd4`); producer Codex `gpt-6.2-astra` high `01a23d49-a734-7b50-a125-d89ae60c7873`; checker Claude Opus 5.5 (`claude-opus-5-5`) `628c341f-0396-470f-829c-e04bfd068a76`; checker terminal `R3R_T03_RETURN_1_CHECK_COMPLETE_ACCEPT_1_HELD_0`; P2 closeout pass 1 §3 (`865324d2…cd83`).
+
+| # | Unit | ID (bank) | Class | Ops | Parity | Disposition | Changed leaves | Learner history | Bank sha256 after unit |
+|---:|---|---|---|---:|---|---|---|---|---|
+| 1 | U029 | `gpt_case_lateral_incivility_01` (`gpt-canonical`) | K | 12 | 2 × `zh edited, en untouched` | ACCEPT_WITH_NOTES | 5 en, 7 zh | ID, key unchanged | `3245f170…a289` |
+
+*T07b (class C; Claude produced, Codex checked; AM-R3-5 §2 ruling C).* Commit `0c445e441b396772f8107e852105f1861ef7267a` (parent `ff2ffffc1ca0eaf0ef00605f6987dcc18082e002`); producer Claude Opus 5.5 (`claude-opus-5-5`) `a20d688a-6b41-4e16-8e7a-d4008a1f7b09`; checker Codex `gpt-6.2-astra` high `01a23d49-7411-7dd1-b1e1-5e76310ecb9e`; checker terminal `R3R_T07b_CHECKER_COMPLETE_ACCEPT_3_HELD_0`; P2 closeout pass 1 §3 (`865324d2…cd83`).
+
+| # | Unit | ID (bank) | Class | Ops | Parity | Disposition | Changed leaves | Learner history | Bank sha256 after unit |
+|---:|---|---|---|---:|---|---|---|---|---|
+| 2 | U006 | `cs_ckd_01` (`hard-cases-canonical`) | C | 1 | 1 × `zh edited, en untouched` | ACCEPT | 1 zh | ID, key unchanged | `5540d956…8201` |
+| 3 | U007 | `cs_copd_01` (`hard-cases-canonical`) | C | 1 | 1 × `zh edited, en untouched` | ACCEPT | 1 zh | ID, key unchanged | `5f80b5c7…6eaf` |
+
+*T05 return-1 (classes K, Z; Claude produced, Codex checked; AM-R3-6 §2.3 return).* Commit `02f30870722310830a12ad61cba5c37e20af0633` (parent `484f6a4025a8ba9d401a1621390393a806c65ed1`); U043 materialized from `484f6a4025a8ba9d401a1621390393a806c65ed1` (parent `ff2ffffc1ca0eaf0ef00605f6987dcc18082e002`); producer Claude Opus 5.5 (`claude-opus-5-5`) `1377a7c3-a25a-44f0-8df6-a358f2b03f06`; checker Codex `gpt-6.2-astra` high `01a2461b-9541-7951-9652-a511b30d76e4`; checker terminal `R3R_T05_RETURN_1_CHECK_COMPLETE_ACCEPT_2_HELD_2`; P2 closeout pass 3 §1 (`7d1fe5f9…617c`).
+
+| # | Unit | ID (bank) | Class | Ops | Parity | Disposition | Changed leaves | Learner history | Bank sha256 after unit |
+|---:|---|---|---|---:|---|---|---|---|---|
+| 4 | U013 | `gemini_d9_09` (`gemini-canonical`) | K | 3 | 1 × `zh edited, en untouched` | ACCEPT_WITH_NOTES | 1 en, 2 zh | ID, key unchanged | `d6145db4…ed8b` |
+| 5 | U043 | `trad_ppt_08` (`gemini-canonical`) | Z | 2 | 2 × `zh edited, en untouched` | ACCEPT | 2 zh | ID, key unchanged | `38c22881…1a3d` |
+
+**Not integrated** (AM-R3-1 §3):
+- Owner disposition after a second HOLD: U005, U014.
+- Returning: U010 (T06b; round-1 HOLD).
+- Held: U009, U039, U040, U041 (W1); U076, U086, U087, U088, U089 (W2).
+- W2, pending W2 integration: T09, T10, T11 and later.
+- Skipped by this integration: none.
+Out-of-scope findings and notes recorded by the producers and checkers stay with later triage (AM-R3-6 §3); none is repaired here.
+
+**Bank sha256** (before at `B` → after integration):
+- `banks/gemini-canonical.json`: `20d951e1147d7dd0ecdf1c8bc6e92633d18b6adfab7e11c0e68359b0ffe6424f` → `38c22881da18b470569d30f03d7201bf61f9e007ac8b6c1814f2063ce0dd1a3d` (2 units; equals the unit table's `expectedIfAllLand`: yes).
+- `banks/gpt-canonical.json`: `b7d0ccae8542c4dc3480e5344aec428b249068ddb5c1bf64e6ae6253c20bc386` → `3245f170883876d14a90b6ba87d620ae135bf389f519e582494a05299adba289` (1 unit; equals the unit table's `expectedIfAllLand`: yes).
+- `banks/hard-cases-canonical.json`: `db608398f268bb132f95bf4297e6a5793e4b1d949f48ac89f8a9e07324c1f311` → `5f80b5c753affd46f9c79656bf50145b58000e026ab5141b944feb90be136eaf` (2 units; equals the unit table's `expectedIfAllLand`: yes).
+The other 10 banks are byte-identical to `B`.
+
+**Gates** (baseline at `B` → integrated; exit codes):
+
+| Gate | Baseline | Integrated |
+|---|---:|---:|
+| `validate-bank` | 0 | 0 |
+| `audit` | 0 | 0 |
+| `audit-references` | 0 | 0 |
+| `audit-references-widened` | 1 | 1 |
+| `test-visuals` | 0 | 0 |
+| `test-grading` | 0 | 0 |
+| `test-audit-references` | 0 | 0 |
+| `test-schema-bank` | 0 | 0 |
+| `test-bank-provenance` | 0 | 0 |
+| `test-case-completeness` | 0 | 0 |
+| `test-audit-stage-refs` | 0 | 0 |
+| `tsc` | 0 | 0 |
+| `build` | 0 | 0 |
+| `census-check` | 0 | 0 |
+
+`audit:references:widened` exits 1 at base and after (pre-existing). `audit` exits 0 at both ends; its output equals the baseline except for exactly the unit table's `expectedAuditAdvisoryDelta`: 944 advisory text-hygiene finding(s) in 114 top-level item(s) across 4 of 13 file(s) (from 942 in 113), +2 advisory TH7 `en-curly-double-quote` findings in `gpt_case_lateral_incivility_01` (TH7 352 → 354 in 56 → 57 items; `gpt-canonical` listed items 64 → 65; Related IDs gains the item). Not blocking; proven by deriving the expected log from the baseline and `cmp` 0.
+Changed-leaf proof: 19 changed leaves across 5 units (13 zh, 6 en, 0 glossary text fields); for every unit the set equals its checker's replay record; no structural change; only landed records differ; record order, envelope and `meta` unchanged; only the three banks above changed.
+English leaves changed only in U029(T03 return-1), U013(T05 return-1), each within its checker's replay record and accepted by that checker.
+Widened scan (13 banks, per-occurrence identity comparison): 35 occurrences in 6 items → 35 in 6, identical occurrence for occurrence; no unit item carries an occurrence. The remaining occurrences are residual known references outside this order.
+`census:check` exits 0 without regeneration, before and after this entry. `provenance:banks`: exit 0, 1967 dated, 0 undated entries; only `generatedAt` and `inputGitSha` changed (2+/2−); restored to the HEAD blob (`cmp` 0) and not committed.
+
+**Learner history:** every unit is a same-ID, in-place text change to existing `en`/`zh` strings. No key changed, no ID moved, no option or record was added, removed or reordered, so no learner history is affected.
