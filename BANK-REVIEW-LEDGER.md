@@ -3390,7 +3390,7 @@ Widened scan (13 banks, per-occurrence identity comparison): 35 occurrences in 6
 
 ## BL-07 — Chinese script cue and positional references (2026-12-08)
 
-**Status:** Candidate. Producer Codex Team B BL-07. Independent reviewer Team A (Claude Code), result pending.
+**Status:** Accepted in independent review at `3f050dc`. Producer Codex Team B BL-07. Reviewer Team A, Claude Code (Opus 5.5) reviewer subagent. U009, U076 and U088 accepted. The [per-unit review](https://github.com/cai-Luke/nclex-bilingual-prep/pull/117#issuecomment-7529190868) records the exact bilingual comparisons and sources.
 
 | Unit | Canonical item | Bounded repair and producer evidence |
 |---|---|---|
