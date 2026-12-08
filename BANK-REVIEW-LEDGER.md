@@ -3390,7 +3390,9 @@ Widened scan (13 banks, per-occurrence identity comparison): 35 occurrences in 6
 
 ## MAINT-2026-12-08 — BL-09 / R3 T11 bilingual repairs
 
-**Producer:** Codex Team B, BL-09. **Independent reviewer:** Team A pending. **Result:** Nine candidates for bilingual and source review. U060 remains held as `needs-human-clinical-review`.
+**Producer:** Codex Team B, BL-09 GPT-6 subagent. **Independent reviewer:** Team A, Claude Code (Opus 5.5), through its reviewer and lead. **Result:** U058, U063, U065, U068, U070, U071, U072, U073 and U090 accepted at `d33e7ed`. U070 acceptance applies to this PR's changes. U060 remains held as `needs-human-clinical-review`. [Per-unit review](https://github.com/cai-Luke/nclex-bilingual-prep/pull/116#issuecomment-7529199129) · [Final verdict](https://github.com/cai-Luke/nclex-bilingual-prep/pull/116#issuecomment-7533748444).
+
+**Provenance attestation:** The producer independently drafted U065, U068 and U071 from the current bank, intake findings and contemporary sources. It read the previous producer's `RESUME-STATE.md` and directory listing. It did not open the previous T11 candidate patches, draft files or exact after-values. Team A confirmed that the matching leaves do not affect the independence of its review. [Attestation](https://github.com/cai-Luke/nclex-bilingual-prep/pull/116#issuecomment-7533739596).
 
 | Unit | Candidate scope | Source for the changed wording |
 |---|---|---|
