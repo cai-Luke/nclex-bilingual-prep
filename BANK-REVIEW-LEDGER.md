@@ -3364,3 +3364,17 @@ Widened scan (13 banks, per-occurrence identity comparison): 35 occurrences in 6
 `census:check` exits 0 without regeneration, before and after this entry. `provenance:banks`: exit 0, 1967 dated, 0 undated entries; only `generatedAt` and `inputGitSha` changed (2+/2−); restored to the HEAD blob (`cmp` 0) and not committed.
 
 **Learner history:** every unit is a same-ID, in-place change to existing string leaves (`en`/`zh` text, and in U050 the item-level `meta.visual_justification` string). No key changed, no ID moved, no option or record was added, removed or reordered, so no learner history is affected.
+
+## MAINT-2026-12-08 — Case-study stage gating repair (structural) and ordered_response starting order (2026-12-08)
+
+**Why:** the Clanker P1 pilot (GPT Dot, case shard 5 of 6) hit case parts whose stems say "At Stage N" or "Use the 1000 update" while the part was typed `answerableAfterStageId: {kind: "baseline"}`, so the stage data never rendered (e.g. `case_sepsis_pneumonia_01` P4). At `6ec18ed`: 104 staged cases, 548 parts, 372 baseline; 35 cases all-baseline; 59 cases with a stage no part ever reveals. The baselines trace to Campaign 16 R4's earliest-boundary rule, which counted stem text as sufficient context.
+
+**Bank change:** 214 parts in 4 banks re-gated (claude 37, gemini 10, gpt 122, hard-cases 45), via `scripts/patches/2026-12-08-case-stage-gating-*.ts`. 212 move from baseline to a stage; 2 move one stage later (`gpt_case_gap_2026_06_11_case_tls_01` P2, `opus_scc_case_01` P6); none moves earlier. Rule: gate to the stage the stem is set in or whose data it needs; if that stage's exhibits narrate the part's own key, gate one stage earlier (flag leak-limited); never past the anchor. After: 160 baseline parts, 3 all-baseline cases, 16 cases with an unrevealed stage (4 dead stages plus leak-limited holds). Per-part reasons: `audit/case-stage-gating-2026-12-08/plan.json`.
+
+**Surface:** only `answerableAfterStageId` changed (structural deep-equality with that field masked: equal for all 4 banks). No wording, key, option, ID or order changed, so no learner history is affected.
+
+**Review:** producer Claude. Gating is structural metadata, but the 67 flagged parts in `audit/case-stage-gating-2026-12-08/REVIEW-LIST.md` (judgment, partial-cue, leak-limited, pre-existing-leak, content-conflict, dead-stage) need **independent review (pending)** by a non-Claude reviewer. Clinical wording and the P1 first-pass findings are out of scope.
+
+**App change (no bank change):** `ordered_response` previously opened in stored option order, and 5 canonical items store options already in keyed order, so they opened pre-solved. The starting order is now a deterministic, id-seeded derangement (`getOrderedResponseInitialOrder` in `src/grading.ts`); read-aloud markers follow the starting order. `test:grading` asserts no canonical ordered_response item (240) starts with any option in its keyed position.
+
+**Gates:** `validate-bank`, `audit`, `audit:stage-refs`, `census:check` (no regeneration needed), `test-visuals`, `test:grading`, `test:shuffle`, `test:case-completeness`, `test:exam-layout`, `test:clanker-mode`, `test:review-memory`, `test:session-navigation`, the CI promotion-gate test set, `test:decisions-format`, `conform:decisions`, `build`: all exit 0.

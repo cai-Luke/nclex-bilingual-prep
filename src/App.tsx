@@ -49,6 +49,7 @@ import {
   getAnswerCompleteness,
   getCorrectAnswer,
   getInitialAnswer,
+  getOrderedResponseInitialOrder,
   gradeStandaloneQuestion,
   gradeQuestion,
   scoreQuestion,
@@ -159,9 +160,15 @@ function buildChoiceMarkerMap(question: Question): Map<string, string> {
   switch (question.itemType) {
     case "multiple_choice":
     case "select_all":
-    case "ordered_response":
       question.options.forEach((option, index) => {
         markers.set(option.id, optionMarker(index));
+      });
+      break;
+    case "ordered_response":
+      // Letter by starting display order, not stored order: stored order can
+      // match the key, so stored-index letters would spell out the answer.
+      getOrderedResponseInitialOrder(question).forEach((optionId, index) => {
+        markers.set(optionId, optionMarker(index));
       });
       break;
     case "bowtie":
@@ -3488,9 +3495,12 @@ function OptionAnswerControl({
   onTerm: TermSelectHandler;
   onAnswer: (answer: AnswerState) => void;
 }) {
-  const selectedIds = answer.optionIds ?? (question.itemType === "ordered_response" ? question.options.map((option) => option.id) : []);
+  const orderedInitialIds = question.itemType === "ordered_response" ? getOrderedResponseInitialOrder(question) : null;
+  const selectedIds = answer.optionIds ?? orderedInitialIds ?? [];
   const optionsById = new Map(question.options.map((option) => [option.id, option]));
-  const optionIndexById = new Map(question.options.map((option, index) => [option.id, index] as const));
+  const optionIndexById = new Map(
+    (orderedInitialIds ?? question.options.map((option) => option.id)).map((optionId, index) => [optionId, index] as const),
+  );
 
   const toggleOption = (optionId: string) => {
     if (submitted || question.itemType === "ordered_response") return;
