@@ -2,18 +2,18 @@
 
 # NCLEX Bank Census
 
-Generated: 2026-11-21T03:17:35.154Z
-Input Git SHA: be60ceb74eb84b693300c5e8112020d6938a2a88
+Generated: 2026-12-08T19:47:16.514Z
+Input Git SHA: ab89009a5485f4365453ed2176d62b42f0cd6ead
 
 ## Session-Unit Inventory and Delivery Capacity
 
 Population basis: top-level delivery units. Category, topic, item-type, and difficulty distributions in this section are inventory comparisons, not content-planning targets.
 
-- Total session units: 1967
-- Standalone top-level supply: 1822
+- Total session units: 1966
+- Standalone top-level supply: 1821
 - Case-container supply: 145
 - Embedded-part inventory (not session units): 731
-- Question-shaped inventory records: 2698
+- Question-shaped inventory records: 2697
 
 ### Per-File Session-Unit Inventory
 
@@ -23,7 +23,7 @@ Population basis: top-level delivery units. Category, topic, item-type, and diff
 | capnography-canonical.json | 1.2 | 7 | 7 | — |
 | claude-canonical.json | 2.1 | 98 | 98 | — |
 | device-canonical.json | 1.2 | 8 | 8 | — |
-| gemini-canonical.json | 2.1 | 872 | 872 | — |
+| gemini-canonical.json | 2.1 | 871 | 871 | — |
 | gpt-canonical.json | 2.1 | 797 | 797 | — |
 | hard-cases-canonical.json | 2.1 | 66 | 66 | — |
 | io-canonical.json | 1.2 | 8 | 8 | — |
@@ -42,7 +42,7 @@ Population basis: top-level delivery units. Category, topic, item-type, and diff
 - Safety and Infection Prevention and Control: 241
 - Management of Care: 290
 - Pharmacological and Parenteral Therapies: 325
-- Physiological Adaptation: 337
+- Physiological Adaptation: 336
 
 ### Session-Unit Topic Concentration
 
@@ -53,13 +53,13 @@ Population basis: top-level delivery units. Category, topic, item-type, and diff
 - Basic Care and Comfort: Nutritional & Fluid Support (57), Elimination & Comfort (35), Mobility & Immobility (31), Palliative & Supportive Care (24), Sleep & Rest (22), Skin & Wound Care (16)
 - Pharmacological and Parenteral Therapies: Medication Safety & Admin (93), Dosage Calculations (59), Anticoagulant Therapy (47), Cardiovascular & Endocrine Medications (43), Parenteral Nutrition (24), Psychotropic Medications (24), Burn Management (16), IV Fluid Calculations (11), Transfusion & Blood Products (7), Laboratory & Diagnostic Tests (1)
 - Reduction of Risk Potential: Procedural Complications & Dialysis (64), Laboratory & Diagnostic Tests (51), Perioperative Care (43), Intrapartum Fetal Monitoring (18), ABG & Acid-Base Interpretation (17), Maternal-Newborn Care & Teaching (11), Burn Management (7), Oncology & Immunotherapy Complications (4), Skin & Wound Care (4)
-- Physiological Adaptation: Cardiovascular Disorders (95), Endocrine & Neurological Disorders (52), Renal & Gastrointestinal Disorders (50), Respiratory & Infectious Disorders (37), Electrolyte Imbalances (31), Sepsis & Septic Shock (21), Diabetic Ketoacidosis (DKA) (19), Oncology & Immunotherapy Complications (13), Burn Management (10), Maternal-Newborn Care & Teaching (8)
+- Physiological Adaptation: Cardiovascular Disorders (95), Endocrine & Neurological Disorders (51), Renal & Gastrointestinal Disorders (50), Respiratory & Infectious Disorders (37), Electrolyte Imbalances (31), Sepsis & Septic Shock (21), Diabetic Ketoacidosis (DKA) (19), Oncology & Immunotherapy Complications (13), Burn Management (10), Maternal-Newborn Care & Teaching (8)
 
 ### Session-Unit Item-Type Inventory
 
 - case_study: 145
 - bowtie: 164
-- ordered_response: 187
+- ordered_response: 186
 - highlight: 195
 - dropdown_cloze: 199
 - fill_in_blank: 199
@@ -72,12 +72,12 @@ Population basis: top-level delivery units. Category, topic, item-type, and diff
 ### Session-Unit Difficulty Inventory
 
 - easy: 284
-- hard: 653
+- hard: 652
 - medium: 1030
 
 ### Standalone Draw Capacity (requested session size 50)
 
-- Total standalone draw-eligible supply: 1822
+- Total standalone draw-eligible supply: 1821
 - Full requested session constructible: yes
 
 | Category | Standalone Supply | Requested Seats | Gap |
@@ -89,7 +89,7 @@ Population basis: top-level delivery units. Category, topic, item-type, and diff
 | Basic Care and Comfort | 173 | 4.5 | 168.5 |
 | Pharmacological and Parenteral Therapies | 315 | 8.0 | 307.0 |
 | Reduction of Risk Potential | 209 | 6.0 | 203.0 |
-| Physiological Adaptation | 293 | 7.0 | 286.0 |
+| Physiological Adaptation | 292 | 7.0 | 285.0 |
 
 Operational shortfalls:
 - none
@@ -97,13 +97,13 @@ Operational shortfalls:
 ### Session-Unit Schema and Source Inventory
 
 - Schema v1.2: 77 session units (burn-canonical.json, capnography-canonical.json, device-canonical.json, io-canonical.json, lab-canonical.json, mar-canonical.json, medlabel-canonical.json, vitals-canonical.json)
-- Schema v2.1: 1833 session units (claude-canonical.json, gemini-canonical.json, gpt-canonical.json, hard-cases-canonical.json)
+- Schema v2.1: 1832 session units (claude-canonical.json, gemini-canonical.json, gpt-canonical.json, hard-cases-canonical.json)
 - Schema v2.0: 57 session units (visual-canonical.json)
 - burn-canonical.json: 8
 - capnography-canonical.json: 7
 - claude-canonical.json: 98
 - device-canonical.json: 8
-- gemini-canonical.json: 872
+- gemini-canonical.json: 871
 - gpt-canonical.json: 797
 - hard-cases-canonical.json: 66
 - io-canonical.json: 8
@@ -267,8 +267,8 @@ Operational shortfalls:
 
 Population basis: standalone top-level questions plus embedded case-study questions, excluding case containers. Each leaf contributes its own category, topic, item type, and difficulty. This is the authoritative planning lane.
 
-- Total scored leaves: 2553
-- Standalone scored leaves: 1822
+- Total scored leaves: 2552
+- Standalone scored leaves: 1821
 - Embedded scored leaves: 731
 
 ### Scored-Leaf Category Distribution
@@ -280,7 +280,7 @@ Population basis: standalone top-level questions plus embedded case-study questi
 - Safety and Infection Prevention and Control: 289
 - Management of Care: 381
 - Pharmacological and Parenteral Therapies: 410
-- Physiological Adaptation: 447
+- Physiological Adaptation: 446
 
 ### Scored-Leaf Topic Concentration
 
@@ -291,14 +291,14 @@ Population basis: standalone top-level questions plus embedded case-study questi
 - Basic Care and Comfort: Nutritional & Fluid Support (66), Elimination & Comfort (44), Mobility & Immobility (44), Palliative & Supportive Care (29), Sleep & Rest (29), Skin & Wound Care (22)
 - Pharmacological and Parenteral Therapies: Medication Safety & Admin (119), Dosage Calculations (74), Anticoagulant Therapy (57), Cardiovascular & Endocrine Medications (55), Psychotropic Medications (36), Parenteral Nutrition (30), Burn Management (17), IV Fluid Calculations (12), Transfusion & Blood Products (8), Laboratory & Diagnostic Tests (2)
 - Reduction of Risk Potential: Laboratory & Diagnostic Tests (82), Procedural Complications & Dialysis (67), Perioperative Care (54), Intrapartum Fetal Monitoring (22), ABG & Acid-Base Interpretation (21), Maternal-Newborn Care & Teaching (14), Burn Management (8), Oncology & Immunotherapy Complications (7), Skin & Wound Care (4)
-- Physiological Adaptation: Cardiovascular Disorders (111), Endocrine & Neurological Disorders (67), Renal & Gastrointestinal Disorders (66), Electrolyte Imbalances (53), Respiratory & Infectious Disorders (44), Sepsis & Septic Shock (29), Oncology & Immunotherapy Complications (28), Diabetic Ketoacidosis (DKA) (22), Maternal-Newborn Care & Teaching (13), Burn Management (12)
+- Physiological Adaptation: Cardiovascular Disorders (111), Endocrine & Neurological Disorders (66), Renal & Gastrointestinal Disorders (66), Electrolyte Imbalances (53), Respiratory & Infectious Disorders (44), Sepsis & Septic Shock (29), Oncology & Immunotherapy Complications (28), Diabetic Ketoacidosis (DKA) (22), Maternal-Newborn Care & Teaching (13), Burn Management (12)
 
 ### Scored-Leaf Item-Type Distribution
 
 - bowtie: 164
 - highlight: 217
 - fill_in_blank: 225
-- ordered_response: 240
+- ordered_response: 239
 - dropdown_cloze: 290
 - matrix: 344
 - select_all: 382
@@ -307,46 +307,46 @@ Population basis: standalone top-level questions plus embedded case-study questi
 ### Scored-Leaf Difficulty Distribution
 
 - easy: 287
-- hard: 992
+- hard: 991
 - medium: 1274
 
 ### Targets
 
 Category targets (scored-leaf denominator):
-- Management of Care: 459.5
-- Safety and Infection Prevention and Control: 331.9
-- Health Promotion and Maintenance: 229.8
-- Psychosocial Integrity: 229.8
-- Basic Care and Comfort: 229.8
-- Pharmacological and Parenteral Therapies: 408.5
-- Reduction of Risk Potential: 306.4
-- Physiological Adaptation: 357.4
+- Management of Care: 459.4
+- Safety and Infection Prevention and Control: 331.8
+- Health Promotion and Maintenance: 229.7
+- Psychosocial Integrity: 229.7
+- Basic Care and Comfort: 229.7
+- Pharmacological and Parenteral Therapies: 408.3
+- Reduction of Risk Potential: 306.2
+- Physiological Adaptation: 357.3
 
-Equal-average scored item-type target: 319.1
+Equal-average scored item-type target: 319.0
 
 Under-served categories:
 - Management of Care: 381
 
 Over-served categories:
-- Physiological Adaptation: 447
+- Physiological Adaptation: 446
 
 Under-served scored item types:
 - bowtie: 164
 - highlight: 217
 - fill_in_blank: 225
-- ordered_response: 240
+- ordered_response: 239
 - dropdown_cloze: 290
 
 ### Prompt Parameters
 
 PRIORITIZE_TOPICS:
 - ABG & Acid-Base Interpretation — add: select_all
-- Management of Care (381 vs target 460)
-- bowtie (164 vs target 319.1)
-- highlight (217 vs target 319.1)
-- fill_in_blank (225 vs target 319.1)
-- ordered_response (240 vs target 319.1)
-- dropdown_cloze (290 vs target 319.1)
+- Management of Care (381 vs target 459)
+- bowtie (164 vs target 319.0)
+- highlight (217 vs target 319.0)
+- fill_in_blank (225 vs target 319.0)
+- ordered_response (239 vs target 319.0)
+- dropdown_cloze (290 vs target 319.0)
 - IV Fluid Calculations
 - Electroconvulsive Therapy (ECT)
 - Reproductive & Endocrine Health
