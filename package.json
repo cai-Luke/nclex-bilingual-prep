@@ -4,6 +4,9 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
+    "clanker:triage": "tsx scripts/clanker-triage.ts",
+    "test:clanker-mode": "tsx scripts/tests/clanker-mode.ts",
+    "test:clanker-triage": "tsx scripts/tests/clanker-triage.ts",
     "dev": "vite --host 0.0.0.0",
     "build": "tsc -b && vite build && tsx scripts/make-file-build.ts && npm run validate:build-info",
     "preview": "vite preview --host 0.0.0.0",

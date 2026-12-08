@@ -3773,3 +3773,19 @@ h4 {
     max-height: calc(100dvh - var(--calculator-topbar-height, 0px) - var(--calculator-action-reserve) - 4rem);
   }
 }
+
+.clanker-strip, .clanker-panel, .clanker-finding {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem;
+  padding: 1rem;
+}
+.clanker-strip { font-size: .875rem; }
+.clanker-panel { align-items: stretch; flex-direction: column; }
+.clanker-panel label { display: grid; gap: .3rem; }
+.clanker-panel fieldset label { display: inline-flex; align-items: center; margin: .4rem; }
+.clanker-panel button { align-self: flex-start; }
+.clanker-panel textarea { min-height: 3rem; }
+.clanker-finding label { flex-wrap: wrap; }
+.clanker-warning { padding: .75rem; background: #fff3ce; color: #553b09; }

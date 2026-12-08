@@ -7,6 +7,7 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useId,
   useMemo,
   useRef,
   useState,
@@ -138,6 +139,7 @@ type View =
 
 const returnLabel = (view: SessionReturnView) => ({home:"Study",library:"Library",needsReview:"Needs review",saved:"Saved",lastSet:"Last set",builder:"Customize"}[view]);
 
+const BlindCardContext = createContext(false);
 const RevealAllContext = createContext(0);
 const HistoricalAttemptContext = createContext<SubmittedAttempt | null>(null);
 
@@ -2428,6 +2430,7 @@ function DeveloperReviewConsole({
           <p>Read-only bank rendering for sweep and audit triage. No learner progress is written here.</p>
         </div>
         <div className="dev-review-heading-actions">
+          <a href="?dev=1&clanker=1">Clanker Mode</a>
           <LanguageTabs value={languageMode} onChange={setLanguageMode} />
           <button type="button" onClick={exportNotes}>
             <Download aria-hidden="true" />
@@ -2851,7 +2854,9 @@ function LanguageTabs({ value, onChange }: { value: LanguageMode; onChange: (mod
   );
 }
 
-function QuestionCard({
+export function QuestionCard({
+  blindMode = false,
+  hideLearnerReviewStatus = false,
   question,
   answer,
   submitted,
@@ -2877,6 +2882,8 @@ function QuestionCard({
   rescuePrompt,
   casePartRescuePrompts,
 }: {
+  blindMode?: boolean;
+  hideLearnerReviewStatus?: boolean;
   question: Question;
   answer: AnswerState;
   submitted: boolean;
@@ -3019,11 +3026,11 @@ function QuestionCard({
         <div className={`answer-banner ${reviewMode || result ? "correct" : "incorrect"}`}>
           {reviewMode || result ? <CheckCircle2 aria-hidden="true" /> : <XCircle aria-hidden="true" />}
           <div>
-            <strong>{reviewMode ? "Correct answer shown" : result ? (historicalAttempt && !progress ? "Full marks this attempt" : "Full marks this attempt · Removed from Needs review") : (historicalAttempt && !progress ? "Not fully correct" : "Not fully correct · Needs review")}</strong>
+            <strong>{reviewMode ? "Correct answer shown" : result ? (hideLearnerReviewStatus || historicalAttempt && !progress ? "Full marks this attempt" : "Full marks this attempt · Removed from Needs review") : (hideLearnerReviewStatus || historicalAttempt && !progress ? "Not fully correct" : "Not fully correct · Needs review")}</strong>
             {showsPartialCredit && score && (
               <span>
                 {score.earned} of {score.possible} points
-                {!result && score.earned > 0 ? " · Needs review." : ""}
+                {!hideLearnerReviewStatus && !result && score.earned > 0 ? " · Needs review." : ""}
               </span>
             )}
           </div>
@@ -3046,10 +3053,10 @@ function QuestionCard({
       )}
     </>
   );
-  const revealedAnswerBody = <RevealAllContext.Provider value={revealAllSignal}>{answerBody}</RevealAllContext.Provider>;
+  const revealedAnswerBody = <BlindCardContext.Provider value={blindMode}><RevealAllContext.Provider value={revealAllSignal}>{answerBody}</RevealAllContext.Provider></BlindCardContext.Provider>;
 
   return (
-    <article ref={cardRef} className={`question-card ${question.itemType === "case_study" && caseStudyLayout === "split" ? "split-case-card" : ""} ${showsStandaloneVisualSplit ? "standalone-visual-card" : ""}`}>
+    <article ref={cardRef} data-clanker-question-root={blindMode ? "" : undefined} className={`question-card ${question.itemType === "case_study" && caseStudyLayout === "split" ? "split-case-card" : ""} ${showsStandaloneVisualSplit ? "standalone-visual-card" : ""}`}>
       <div className="question-meta">
         <span className="type-pill">{formatItemType(question.itemType)}</span>
         <span>{question.category}</span>
@@ -3732,7 +3739,9 @@ function DropdownClozeControl({
   const dropdowns = answer.dropdowns ?? {};
   const hasZh = (question.clozeStem.zh ?? "").trim().length > 0;
   const showZh = hasZh && (languageMode === "always" || (languageMode === "on-tap" && revealed));
-  const choiceListIdPrefix = `${question.id}-cloze-options`;
+  const token = useId();
+  const idPrefix = useContext(BlindCardContext) ? token : question.id;
+  const choiceListIdPrefix = `${idPrefix}-cloze-options`;
   useEffect(() => {
     if (revealAllSignal === lastRevealAllSignalRef.current) return;
     lastRevealAllSignalRef.current = revealAllSignal;
@@ -3753,6 +3762,7 @@ function DropdownClozeControl({
         submitted={submitted}
         locale="en"
         interactive
+        readoutPrefix={idPrefix}
         choiceListIdPrefix={showZh ? choiceListIdPrefix : undefined}
         onSelect={(dropdownId, optionId) => onAnswer({ ...answer, dropdowns: { ...dropdowns, [dropdownId]: optionId } })}
       />
@@ -3792,6 +3802,7 @@ function ClozeLine({
   locale,
   interactive = false,
   choiceListIdPrefix,
+  readoutPrefix,
   onSelect,
 }: {
   text: string;
@@ -3801,6 +3812,7 @@ function ClozeLine({
   locale: "en" | "zh";
   interactive?: boolean;
   choiceListIdPrefix?: string;
+  readoutPrefix?: string;
   onSelect?: (dropdownId: string, optionId: string) => void;
 }) {
   const dropdownById = new Map(question.dropdowns.map((dropdown) => [dropdown.id, dropdown]));
@@ -3823,7 +3835,7 @@ function ClozeLine({
           );
         }
         const blankNumber = question.dropdowns.indexOf(dropdown) + 1;
-        const readoutId = `${question.id}-cloze-${index}-readout`;
+        const readoutId = `${readoutPrefix}-cloze-${index}-readout`;
         const describedBy = choiceListIdPrefix
           ? `${readoutId} ${choiceListIdPrefix}-${blankNumber}`
           : readoutId;
@@ -4283,6 +4295,7 @@ function CaseActivePart({
   rescuePrompt?: GptRescuePrompt;
 }) {
   const historicalAttempt = useContext(HistoricalAttemptContext);
+  const blindMode = useContext(BlindCardContext);
   const caseResult = submitted ? historicalAttempt ? historicalAttempt.parts?.[caseQuestion.id]?.result : gradeQuestion(caseQuestion, answer) : undefined;
   const caseScore = submitted ? historicalAttempt ? historicalAttempt.parts?.[caseQuestion.id]?.score : scoreQuestion(caseQuestion, answer) : undefined;
   const complete = getAnswerCompleteness(caseQuestion, answer);
@@ -4290,7 +4303,8 @@ function CaseActivePart({
   const content = (
     <section
       className={`case-question case-active-part ${statusClass} ${focused ? "focused" : ""}`}
-      data-case-part-id={caseQuestion.id}
+      data-case-part-id={blindMode ? undefined : caseQuestion.id}
+      data-clanker-part-ordinal={blindMode ? index + 1 : undefined}
       hidden={hidden}
     >
       <div className="case-question-heading">

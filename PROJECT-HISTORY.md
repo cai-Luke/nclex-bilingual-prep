@@ -8,6 +8,10 @@ This file is the living **status map** — *what currently exists*. For *how to 
 
 The project is in maintenance under `AGENTS.md` → *Maintenance Charter*. No model or seat is fixed to a role; any change to learner-facing clinical content still needs a reviewer independent of its producer.
 
+## Clanker Mode V1
+
+The developer route `?dev=1&clanker=1` hosts an advisory finder tool; no bank writes. `src/ClankerApp.tsx` uses the production question card and grader, with run identity and isolated storage in `src/clankerMode.ts` and `src/clankerStorage.ts`. `npm run clanker:triage` merges private JSONL exports offline. The focused checks are `test:clanker-mode` and `test:clanker-triage`.
+
 ## Current status
 
 The app is a static offline Vite + React + TypeScript NCLEX-RN practice tool. It builds with bundled question banks, supports importing/exporting JSON banks, and does not require a runtime API or server after build.
