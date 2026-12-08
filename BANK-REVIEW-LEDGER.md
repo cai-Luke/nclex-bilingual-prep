@@ -3388,27 +3388,40 @@ Widened scan (13 banks, per-occurrence identity comparison): 35 occurrences in 6
 
 **Gates:** `validate-bank`, `audit`, `audit:stage-refs`, `census:check`, `test-visuals`, `test:case-completeness`, `test:review-memory`, `test:clanker-mode`, `test:schema-bank`, `test:validate-sweep`, `test:non-mcq-bias`, `test:coverage-report`, topic tests, `test:grading`, `test:decisions-format`, `conform:decisions`, `build`: all exit 0.
 
-## MAINT-2026-12-08-BL02 — U010 Chinese word-match cue on the keyed option (2026-12-08)
+## MAINT-2026-12-08-BL02 — U010 answer cues on the keyed option: Chinese word match and English glossary buttons (2026-12-08)
 
 **Unit / item:** BL-02 (R3 U010), `ekg_pacer_failure_to_sense_2026_07_01` (`banks/visual-canonical.json`, rhythm strip, multiple choice, key `[A]`).
 
-**Why:** at base, the keyed option alone kept "R-on-T" in Latin script in Chinese (a form cue). The round-1 candidate (commit `d5aa02e`, Codex-authored, never merged) rewrote it to `未感知（感知失效），导致心室在复极易损期提前除极，并诱发心室颤动`; the R3-R T06b checker held it because only the key used `诱发`, the stem's question verb (Chinese-only stem-to-key echo). The candidate patch is not reused; only its meaning target is kept.
+**Why:**
+- Chinese (the BL-02 order): at base only the key kept "R-on-T" in Latin script (form cue). The round-1 candidate (commit `d5aa02e`, Codex-authored, never merged) fixed that but added `诱发`, the stem's question verb, in the key alone; the R3-R T06b checker held it. The candidate patch is not reused; only its meaning target is kept.
+- English (Team B hold on revision 1, `cf335e1`): the renderer turns every case-insensitive substring match of a glossary `termEn` in option English into a glossary button. At base only the key matched ("Failure to sense", "R-on-T phenomenon"), so before Submit the key alone carried two buttons, in EN and EN/ZH.
 
-**Bank change:** one leaf, `/options[id=A]/zh` (array index 1), via `scripts/patches/2026-12-08-bl02-u010-zh-word-cue-ekg_pacer_failure_to_sense_2026_07_01.ts` (canonical in-place mode).
-- Before: `未感知（感知失效），导致R-on-T现象和心室颤动`
-- After (Claude-authored): `未感知（感知失效），导致复极易损期起搏刺激和心室颤动`
-- English, other options, key, rationale, strategy, glossary and visual unchanged. No distractor `zh` changed.
+**Bank change** (11 leaves, via `scripts/patches/2026-12-08-bl02-u010-zh-word-cue-ekg_pacer_failure_to_sense_2026_07_01.ts`, canonical in-place mode, `before` values from `ab89009`):
+- `/options[id=A]/en`: "Failure to sense, causing R-on-T phenomenon and ventricular fibrillation" → "Failure to sense, causing pacing on the T wave and ventricular fibrillation".
+- `/options[id=A]/zh`: `未感知（感知失效），导致R-on-T现象和心室颤动` → `未感知（感知失效），导致复极期起搏和心室颤动`.
+- `/glossary`: the two existing entries unchanged; appended `failure to pace` / `起搏失效`, `oversensing` / `感知过度`, `failure to capture` / `夺获失效`, each with a `defZh`.
+- Key, option ids and order, stem, rationale, strategy and visual unchanged. No distractor text changed.
+- Claude-authored text: the new English and Chinese consequence clauses of option A and the three new glossary entries.
 
-**Cue check (Chinese options, after):** all four Han-only (no Latin letters); every option uses one `导致`; none uses `诱发`; lengths C 22, A 26, B 16, D 18 characters (base A 25; English 58/72/55/43, key already longest in English). Stem bigrams in the key are `起搏` (also in option C) and `心室` (also in option D); none is unique to the key.
+**Why this fix:** each option names a pacemaker malfunction, and the glossary now defines all four, so each option renders exactly one glossary button on its own malfunction name (balanced by construction, not by near-miss wording). The key's consequence describes the event in the source's words ("pacing on a T wave") instead of naming the glossary term. Rewording "Failure to sense" away was rejected: "Undersensing" would pair with "Oversensing" as an opposite-pair cue, and "Sensing failure" only dodges the substring match.
 
-**Producer:** Claude Code (Opus 5.5) Team A producer subagent. **Reviewer:** pending: Team B (Codex) independent review.
+**Cue check (after):**
+- Glossary buttons before Submit, per option (matcher replica and live render): 1 / 1 / 1 / 1 (C "Failure to pace", A "Failure to sense", B "Oversensing", D "Failure to capture"); stem 0.
+- English lengths C 58, A 75, B 55, D 43 (base A 72). Stem words in the key: "the", "ventricular" (both at base too; B has "supraventricular").
+- Chinese: all four options Han-only, one `导致` each, none uses `诱发`; lengths C 22, A 22, B 16, D 18 (base A 25). Stem bigrams in the key: `起搏` (also in C) and `心室` (also in D).
+
+**Producer:** Claude Code (Opus 5.5) Team A producer subagent. **Reviewer:** Team B (Codex) accepted the Chinese repair at `cf335e1` and held on the English glossary-button cue; re-review of revision 2 is pending.
 
 **Sources:**
-- Nakamori Y, Maeda T, Ohnishi Y. Reiterative ventricular fibrillation caused by R-on-T during temporary epicardial pacing: a case report. JA Clin Rep. 2016;2(1):3. https://pmc.ncbi.nlm.nih.gov/articles/PMC5818722/ — "undersensing of pacing wires may cause the R-on-T phenomenon, which induces ventricular fibrillation."
-- Qu Z, et al. R-on-T and the initiation of reentry revisited. Heart Rhythm. 2022;19(8):1369–1383. https://pmc.ncbi.nlm.nih.gov/articles/PMC11334931/ — "The vulnerable period in the cardiac cycle typically occurs during the repolarization phase", "during the T wave of the electrocardiogram"; R-on-T precursors have been shown to precede ventricular arrhythmias "in the setting of pacemaker malfunction."
+- Waqanivavalagi SWFR. Temporary pacing following cardiac surgery: a reference guide for surgical teams. J Cardiothorac Surg. 2024;19:115. https://pmc.ncbi.nlm.nih.gov/articles/PMC10929124/ — "pacing on a T wave in a so-called R on T phenomenon, which can lead to ventricular fibrillation"; "Failure to pace occurs when the pacemaker is set to deliver electrical impulses but no corresponding pacing spikes are seen"; "Failure to capture occurs when the pacemaker delivers electrical impulses that generate corresponding pacing spikes. However, the impulses do not reliably induce action potentials in the myocardium of the chamber being paced"; oversensing: low-voltage deflections "are interpreted by the device as P waves or QRS complexes when they are not", and "The pacemaker will not discharge a pacing spike when in fact it should."
+- Nakamori Y, Maeda T, Ohnishi Y. JA Clin Rep. 2016;2(1):3. https://pmc.ncbi.nlm.nih.gov/articles/PMC5818722/ — "undersensing of pacing wires may cause the R-on-T phenomenon, which induces ventricular fibrillation."
 
-**Recorded, not fixed (out of scope):** `R-on-T` stays in Latin script in `/glossary/1/termZh`, `/rationale/correct/zh`, `/rationale/byChoice[refId=A]/zh` and `/testTakingStrategy/zh` (cross-field naming split). Pre-existing English rendered cue: the glossary terms "failure to sense" and "R-on-T phenomenon" render as glossary buttons only inside the keyed English option (no distractor contains a glossary term).
+**Recorded, not fixed (out of scope):**
+- `R-on-T` stays in Latin script in `/glossary/1/termZh`, `/rationale/correct/zh`, `/rationale/byChoice[refId=A]/zh` and `/testTakingStrategy/zh` (cross-field naming split).
+- The `R-on-T phenomenon` glossary definition is now reachable nowhere: no pre-Submit text contains the term, and the post-Submit glossary strip shows terms only, not `defZh`.
+- Before Submit, learners can now open definitions of all four malfunctions (balanced; at base only the key's was available).
+- Bank-wide at base, 134 items or case parts with options (this one included) render glossary buttons only on keyed options (replica of the matcher over all 13 banks); a renderer-level decision is an owner question, not part of this unit.
 
-**Gates:** `validate-bank`, `audit` (output byte-identical to base), `census:check` (no movement expected), `tsc -b`, `build`, `test-visuals`: all exit 0. Leaf-diff against `origin/main`: 1 changed leaf of 3239, the declared path; record order unchanged.
+**Gates:** `validate-bank`, `audit` (output byte-identical to base), `census:check` (no movement), `tsc -b`, `build`, `test-visuals`: all exit 0. Leaf diff against `origin/main`: 11 changed leaves, all inside the declared paths; record order unchanged.
 
-**Learner history:** ID and key unchanged; no option added, removed or reordered, so recorded outcomes stand. The option text is part of the question fingerprint (`fnv1a64-v1:98f2bea4aa740565` → `fnv1a64-v1:c781bd3d9d864b17`), so active sets and Last set will treat this item as changed.
+**Learner history:** ID and key unchanged; no option added, removed or reordered, so recorded outcomes stand. Option text is part of the question fingerprint (`fnv1a64-v1:98f2bea4aa740565` → `fnv1a64-v1:56702a26be67d797`; glossary is excluded from it), so active sets and Last set will treat this item as changed.
