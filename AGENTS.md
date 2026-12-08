@@ -28,7 +28,7 @@ If repo files conflict with project memory, uploaded files, or reports from Clau
 
 ### Instruction Authority
 
-Model-specific files apply only to their named seat or invoked workflow and remain subordinate to general project governance. Luke may explicitly supersede routine defaults and work-order scope. Amending or suspending a binding invariant requires an explicit owner decision identifying the rule and scope; relaxation follows `DECISIONS.md` P27 and is recorded. An incidental conflict is not an amendment. Report unresolved conflicts that affect an action, but continue separable authorized work. Platform and tool restrictions remain applicable.
+Model-specific files apply only to their named seat or invoked workflow and remain subordinate to general project governance. Luke may explicitly supersede routine defaults and work-order scope. Amending or suspending a binding invariant requires an explicit owner decision identifying the rule and scope, recorded in `DECISIONS.md`; no forcing-incident procedure is required (R7). An incidental conflict is not an amendment. Report unresolved conflicts that affect an action, but continue separable authorized work. Platform and tool restrictions remain applicable.
 
 ### Context Recovery Across Sessions and Compaction
 
@@ -67,7 +67,7 @@ Before repo-reading work, identify how the agent sees the repository:
 
 ## Risk-tiered Minimum Verification
 
-Ratified by `DECISIONS.md` principle 27(a). These are floors, not ceilings. Anything touching a version token, clinical claim, or data contract escalates to the full path regardless of which file contains it. Docs-only is not automatically the safe tier: stale version prose has repeatedly misrouted reasoning about schema floors.
+Owner-ratified floors, not ceilings. Anything touching a version token, clinical claim, or data contract escalates to the full path regardless of which file contains it. Docs-only is not automatically the safe tier: stale version prose has repeatedly misrouted reasoning about schema floors.
 
 | Change class | Touches | Minimum path |
 |---|---|---|
@@ -75,7 +75,7 @@ Ratified by `DECISIONS.md` principle 27(a). These are floors, not ceilings. Anyt
 | **UI / CSS** | Styling or layout; no schema, grading, or data path touched | `npx tsc -b --pretty false`; `npm run build`; visual smoke check of the affected surface. |
 | **Audit / maintenance tooling** | `scripts/audit/**`, audit libraries, maintenance scripts, generated-artifact tooling | Focused tests for the changed tool; `npx tsc -b --pretty false`; every affected aggregate command; explicit proof that existing no-argument/default behavior and output are unchanged when modifying an established gate. Run `npm run census:check` only when the tool can affect census inputs or generated artifacts. Run `npm run build` only when application-imported code or the normal build path is affected. A change to candidate population, pass/fail or fatality policy, promotion eligibility, or data-contract interpretation escalates to the full schema/data-contract path and any required bank-impact survey. |
 | **Schema / grading / import / loading** | `src/schema.ts`, `src/types.ts`, `src/grading.ts`, `src/bankImport.ts`, `src/banks.ts` | Full path: `npm run validate-bank -- banks/*.json`; `npm run audit`; relevant `npm run test:*` regressions; `npx tsc -b --pretty false`; apply the census-drift procedure below; `npm run build`; bank-impact survey before any floor tightens. |
-| **Bank content** | `banks/*.json`, `banks/banks-raw/*` | Full promotion pipeline (principle 5): normalize → promote → audit → producer≠checker review → consolidate → ledger entry → census. No reduced tier exists. |
+| **Bank content** | `banks/*.json`, `banks/banks-raw/*` | The matching change path under *Maintenance Charter*. New generated content always takes the full promotion pipeline (principle 5): normalize → promote → audit → independent review → consolidate → ledger entry → census. A repair to an existing item may instead take the bounded field-patch path. Both need the clinical review floor. |
 | **Renderers** | `src/visuals/**` | `npm run test-visuals`; kind-specific test; `selfCheck` regressions; visual smoke/parity check; `npm run validate-bank -- banks/*.json`; `npm run build`. A load-bearing arithmetic or hybrid kind (`io_record`, `io_trend`, `medication_label`, `device_screen`, `burn_map`) also needs explicit before/after `selfCheck` proof; compare numeric values whenever `derived_values_keyed` is present, while a keyed-settings-only `device_screen` or pattern-only `io_trend` uses its checked semantic proof surface instead. Calibrated tracing geometry (`rhythm_strip`, `capnography`, `fetal_monitoring`) always needs a visual smoke. |
 
 Verification is complete when all checks and reviews applicable to the final change and work order have passed and identified concerns are resolved. Broaden or repeat verification only for changed inputs, failed or inconclusive checks, a new concrete concern, or an explicit acceptance requirement; otherwise proceed to the next authorized handoff. This does not discharge pending independent review or confer promotion authority.
@@ -83,7 +83,7 @@ Verification is complete when all checks and reviews applicable to the final cha
 **Census drift procedure:**
 
 - If no census movement is expected, run `npm run census:check` only. A failure is blocking evidence to investigate, not permission to regenerate.
-- If census movement is expected, run `npm run census:check` first to establish the drift, run `npm run census`, have the regenerating seat inspect and report the `census.json` and `BANK-CENSUS.md` diff, then run `npm run census:check` again and commit both generated artifacts. For bank-content changes, the producer-independent checker must confirm that the movement matches the reviewed promotion before acceptance.
+- If census movement is expected, run `npm run census:check` first to establish the drift, run `npm run census`, have the regenerating seat inspect and report the `census.json` and `BANK-CENSUS.md` diff, then run `npm run census:check` again and commit both generated artifacts. For bank-content changes, the PR shows that the movement matches the reviewed change.
 
 **Escalation triggers apply across every class:**
 
@@ -105,25 +105,39 @@ Verification is complete when all checks and reviews applicable to the final cha
 
 ## Visual Question Workflow
 
-Visual items must clear five gates before being treated as reviewed study material: (1) `validate-bank`, (2) `selfCheck`, (3) visual audit against source data, (4) human content review, and (5) promotion plus ledger update. The committed visual-lane list and per-kind detail live in `NCLEX-Question-Schema.md`; this file states the gate, not the taxonomy.
+Visual items must clear five gates before being treated as reviewed study material: (1) `validate-bank`, (2) `selfCheck`, (3) visual audit against source data, (4) independent content review under the clinical review floor, and (5) promotion plus ledger update. A new visual kind, or a change to how an existing kind renders, also needs Luke to see the rendered learner surface before merge. The committed visual-lane list and per-kind detail live in `NCLEX-Question-Schema.md`; this file states the gate, not the taxonomy.
 
 Canonical routing policy and rationale live in `DECISIONS.md`'s `CANONICAL_PREFIXES` invariant; the executable routing table is `lib/canonical-routing.ts`. This file does not restate either.
 
-## Current Work Shape
+## Maintenance Charter
 
-The project is in late-stage maintenance and expansion:
+Ratified by the owner on 2026-12-07 (GOV-01; `DECISIONS.md` R7). Project Shrimp is in maintenance. Work is ordinary: one scoped change, one PR, one evidence trail. Luke decides scope and merges, and publication stays owner-controlled.
 
-- Polish existing UX without changing the offline/static architecture.
-- Add more reviewed questions to under-covered topics and item types.
-- Keep schema changes rare and deliberate.
-- Add focused regression tests or browser automation if tooling becomes available.
-- Consider optional remote bank updates only if manual bundled-bank updates become annoying.
+**No longer required for new work.** Model or seat rosters; model-specific restrictions or eligibility rules; qualification or requalification runs; routine commissions, work-order headers or launch lines; formal return, receipt, freeze or closeout protocols; architect sign-off and a separate spec-conformance seat; the `P27` forcing-incident procedure for changing a rule. Any capable model or tool may plan, implement or review. Earlier work orders and receipts, and the entries R7 supersedes, remain records rather than standing instructions.
+
+**Still binding.**
+
+- The product constraints, implementation notes and risk-tiered verification above, and every `DECISIONS.md` entry that R7 does not supersede. CI stays green, and a missing or skipped check is never a pass (P26).
+- **Clinical review floor.** A change to learner-facing clinical meaning (an answer key, rationale, stem, option, exhibit, threshold or clinical claim, in either language) needs a substantive reviewer independent of whoever produced it. The producer, anything it delegated to, and a fresh session of the same producer do not count. The reviewer re-derives each conclusion from an authoritative source tied to the exact changed claim and quotes the passages it compares, in English and Chinese where both are involved; a templated or generic verdict is not a review. Record producer, reviewer, source and result in `BANK-REVIEW-LEDGER.md`. A validator pass or an advisory finder flag is never clinical acceptance, and an item whose clinical question stays unresolved is marked `needs-human-clinical-review` rather than accepted.
+
+**Change paths.**
+
+| Change | Path |
+|---|---|
+| Typo or translation, with no change in clinical meaning or answer cueing | Minimal exact patch; compare both locales, key and IDs; `validate-bank` and `audit`; look at the rendered item. Becomes a clinical repair if meaning or cueing changes. |
+| Clinical repair to an existing item | Declarative field-path patch with explicit scope, reason and before/after values (raw via `scripts/patch-raw.ts`, or a reviewed, preconditioned canonical field patch); never whole-record replacement. Clinical review floor; ledger entry; note the effect on saved attempts when a key changes. |
+| New generated content | Raw → normalize → `gate:raw` → promote → independent review → consolidate → ledger → census. No unreviewed canonical write. |
+| Retiring an item | Deliberate removal with a ledger entry, census update and a check of learner-history impact. |
+| Renderer, schema, grading, loading or tooling | The risk-tiered table above. |
+| Release | One PR, CI green, Luke merges; then confirm the Pages build identity and a short live smoke over HTTP and `file://`. Undo with `git revert`, never a history rewrite. |
+
+**Escalate to Luke** only for a change to a product invariant or a `DECISIONS.md` entry, a clinical-safety tradeoff, scope, or publication.
+
+**Backlog.** Unresolved R3 work and the rolling queue are ordinary maintenance backlog, listed in `PROJECT-HISTORY.md`. Any item is taken up when Luke chooses, through the change paths above, reusing its existing evidence.
 
 ## Delegation and Review Independence
 
-Within authorized work, the primary seat may delegate bounded tasks when doing so improves quality or efficiency and the work order and lane permit it. Every descendant inherits scope, prohibitions, lane restrictions, and verification obligations. Recursive delegation requires stated permission and boundaries. The primary seat remains accountable for integration and accepted claims. A cheaper or narrower model may handle a suitable bounded assignment without bypassing named routing restrictions.
-
-Disclose material delegated contributions by task and model/seat, classifying their actual substance as implementation, evidence, or review. A producer/orchestrator's delegation tree cannot supply its own producer-independent checker under `DECISIONS.md` P2/P5; another model, a fresh context, or a separately spawned nominal reviewer does not establish independence. Delegated substantive judgment may contribute within the producing team without satisfying an external independence gate.
+A seat may use helpers for bounded parts of its task. Helpers inherit its scope and checks, and the seat stays accountable for what it hands over. Helpers inside the producer's own delegation tree never count as the independent reviewer under the clinical review floor. Note material delegated contributions in the PR or ledger entry.
 
 ## Working Style
 

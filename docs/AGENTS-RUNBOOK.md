@@ -52,7 +52,7 @@ git diff -- census.json BANK-CENSUS.md
 npm run census:check
 ```
 
-The regenerating seat must inspect and report the two-file diff. For bank-content changes, the producer-independent checker confirms that the movement matches the reviewed promotion before acceptance. Commit both `census.json` and `BANK-CENSUS.md` with the change; `npm run census:check` fails CI when either is stale.
+Whoever regenerates the census inspects and reports the two-file diff. For bank-content changes, the PR shows that the movement matches the reviewed change. Commit both `census.json` and `BANK-CENSUS.md` with the change; `npm run census:check` fails CI when either is stale.
 
 Development:
 

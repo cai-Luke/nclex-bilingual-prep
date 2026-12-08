@@ -134,6 +134,7 @@ the entry title byte-for-byte.
 | R4 | R | ACTIVE | BINDING | Promoted visual parity is a committed per-kind baseline |
 | R5 | R | ACTIVE | BINDING | Vital sanity ratifications for SBP, RR, and SpO2 |
 | R6 | R | ACTIVE | AUTHORIZING | Pull-request and post-merge CI coverage are distinct |
+| R7 | R | ACTIVE | BINDING | Maintenance charter supersedes seat rules and the formal amendment procedure |
 | — | I | ACTIVE | ADVISORY | Producer assignments are operational state, not constitutional text |
 | — | I | ACTIVE | BINDING | Deterministic review routing for promoted opus-prefixed case IDs |
 | — | I | ACTIVE | BINDING | Runtime audio carries no client-embedded secret |
@@ -157,7 +158,7 @@ the entry title byte-for-byte.
 | — | T | PARKED | ADVISORY | Exam-condition test and adaptive modes |
 | — | T | REVISIT | ADVISORY | Unresolved vital sanity bounds |
 
-**Declared total:** 69 entry blocks.
+**Declared total:** 70 entry blocks.
 
 ## 4. Governing principles
 
@@ -845,6 +846,27 @@ Any further pull-request gate expansion needs its own measured evidence and owne
 - **Date:** 2026-07-24
 - **Authorized:** The build check, topic-population, topic-license as detector-regression coverage only, topic-vocabulary, and an exact-byte drift check for the topic-vocabulary document.
 - **Not authorized:** A separate standalone type-check step, fatal live topic-license enforcement, a duplicate promoted-bank validator, and generalized regeneration or drift-checking of historical audit artifacts.
+- **Execution:** EXECUTED
+
+### R7 — Maintenance charter supersedes seat rules and the formal amendment procedure
+
+For all work begun after ratification, the maintenance charter in `AGENTS.md` replaces `P27` with its
+application, `P2`'s application on spec conformance, `P31` with its amendment, and the
+reviewer-eligibility limb of *Deterministic review routing for promoted opus-prefixed case IDs*,
+together with any requirement for model or seat rosters, qualification runs, standing commissions,
+architect sign-off, or formal return protocols. Any entry here may now be amended or retired by an
+ordinary owner decision that names the entry and its scope and is recorded in this file, and the lesson
+of `P31`'s forcing incident, templated reconciliations that were not pair-specific, is kept for every
+reviewer of every model by the charter's requirement that each disposition quote the exact passages it
+compares and be re-derived from sources. The superseded entries stay in place unchanged until the
+tooling cleanup archives them, and every other entry here, including `P2`, `P5`, and `P26`, still binds.
+
+- **Kind:** R
+- **Status:** ACTIVE
+- **Force:** BINDING
+- **Date:** 2026-12-07
+- **Not authorized:** Relaxing producer-independent substantive review of clinical content, any product, schema, bilingual, or source rule, or treating a validator pass or an advisory finder result as clinical acceptance.
+- **Owner:** `AGENTS.md`
 - **Execution:** EXECUTED
 
 ## 6. Standing invariants
