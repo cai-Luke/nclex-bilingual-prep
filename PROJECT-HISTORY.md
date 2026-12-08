@@ -6,7 +6,7 @@ This is the living status record for Project Shrimp / NCLEX Bilingual Prep. It r
 
 This file is the living **status map** — *what currently exists*. For *how to work* (project coordinates, implementation notes, the bank/visual workflow, and commands) see `AGENTS.md`; for *why* the architecture is the way it is see `DECISIONS.md`; the schema source of truth is `NCLEX-Question-Schema.md`. On conflict, the current-status facts in this file and `NCLEX-Question-Schema.md` override older prose anywhere.
 
-Codex is the implementation agent for code changes. Other LLMs may generate or review question content, but they should not be treated as owners of app architecture.
+The project is in maintenance under `AGENTS.md` → *Maintenance Charter*. No model or seat is fixed to a role; any change to learner-facing clinical content still needs a reviewer independent of its producer.
 
 ## Current status
 
@@ -51,6 +51,19 @@ The committed NGN item-type set is complete. Rationale/dyad scoring and an expli
 ## Milestones
 
 > Milestones dated **2026-06-23 and earlier** are archived in [`Archive/PROJECT-HISTORY-ARCHIVE.md`](Archive/PROJECT-HISTORY-ARCHIVE.md). Only the current arc (2026-06-24 onward) is kept here.
+
+### Maintenance Charter Ratified (Dec 7)
+
+Project Shrimp moves from campaign governance to ordinary maintenance under `AGENTS.md` → *Maintenance Charter* and `DECISIONS.md` R7 (GOV-01, owner-ratified 2026-12-07). Model and seat rosters, named-model restrictions and requalification, routine commissions, return protocols, architect gates and `P27`'s formal amendment procedure are retired for new work, and rules now change by ordinary documented owner decisions; the clinical review floor, product invariants and CI gates stay. The changes are documentation only. The R3 Wave 1 and Wave 2 entries below record publications that are already live on `main` (`90097c2`), not pending decisions. The NEON-SH-1 Gemini audition was closed administratively without a qualification verdict; its evidence and sealed material are preserved unchanged outside the repo.
+
+**Maintenance backlog carried from R3.** Each item keeps its existing evidence and needs independent review again before it lands. Pointers are to the gitignored `scratch/repair-r3-2026-12-02/` record and the AgentCommons R3 triage, not tracked here.
+- Returning for rework: U005, U010, U051, U059, U066, U067.
+- Retirement approved, not yet executed: U014.
+- Held on source or routing blockers: U009, U039, U040, U041, U076, U086–U089.
+- Paused wave-2 tranches: T08, T11, T12, T14 (26 units; current assignment list `R3-ORDERS-2026-12-03/W2-INTAKE-QUEUE-R3.md`).
+- Parked, no work implied: U092–U110 in `AgentCommons/shrimp-repair-r3-2026-12-02/R3-TRIAGE.md`.
+- Later findings from earlier units are recorded separately in `scratch/repair-r3-2026-12-02/R3-ORDERS-2026-12-03/LATER-TRIAGE-REGISTER.json`.
+- R3 rolling queue: `scratch/convention-sieve-tier1-expansion-2026-11-17/ROLLING-QUEUE.json`.
 
 ### R3 Wave 2 Targeted Repairs: Publication Candidate (Dec 6)
 
