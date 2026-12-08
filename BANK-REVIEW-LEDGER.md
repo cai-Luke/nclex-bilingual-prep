@@ -3387,3 +3387,31 @@ Widened scan (13 banks, per-occurrence identity comparison): 35 occurrences in 6
 **Records:** `audit/case-stage-gating-2026-12-08/` holds `case-review.jsonl` (one decision per first-pass case), `manifest.json` (per-part changes) and `REVIEW-LIST.md` (qualifications, R3 mapping, remaining authoring work, pre-existing leaks).
 
 **Gates:** `validate-bank`, `audit`, `audit:stage-refs`, `census:check`, `test-visuals`, `test:case-completeness`, `test:review-memory`, `test:clanker-mode`, `test:schema-bank`, `test:validate-sweep`, `test:non-mcq-bias`, `test:coverage-report`, topic tests, `test:grading`, `test:decisions-format`, `conform:decisions`, `build`: all exit 0.
+
+## MAINT-2026-12-08 BL-01 — U005 adult immunization case: live-vaccine pregnancy clause and return-1 repairs (2026-12-08)
+
+**Why:** R3 unit U005 (`claude_cs_jun06_adult_immunization_hpm_01`, `banks/hard-cases-canonical.json`). The round-1 and return-1 repairs (pneumococcal age 65 → 50, Tdap option naming, severe-immunosuppression qualifier) were accepted on their merits but held on one clause: the parent rationale taught "live vaccines are contraindicated in pregnancy" without qualification, while CDC treats yellow fever vaccine as a precaution in pregnancy. Luke authorized a narrow second return on 2026-12-05 (`scratch/repair-r3-2026-12-02/R3-CLOSEOUT-2026-12-05/OWNER-DISPOSITION-U005-U014-2026-12-05.md`); backlog order BL-01.
+
+**Bank change:** one item, four string leaves, via `scripts/patches/2026-12-08-bl01-claude_cs_jun06_adult_immunization_hpm_01.ts` (canonical in-place mode, `before` values read from `origin/main` `ab89009`):
+- `/rationale/correct/en`, `/rationale/correct/zh`: pneumococcal at 65 → 50; live vaccines "generally contraindicated in pregnancy" (zh 妊娠期一般禁用) and "contraindicated in severe immunosuppression, such as during cancer chemotherapy" (zh 严重免疫抑制(如正在接受癌症化疗)). The immunosuppression clause takes its own verb so "generally" does not weaken it; its wording is otherwise return-1's.
+- `/caseStudy/questions/[part_3]/options/[D]/en`, `/zh`: "The Tdap (tetanus, diphtheria, and pertussis) vaccine should be avoided" / 应避免接种百白破成人型疫苗(Tdap).
+Key (`B`), option IDs and order, stems, `answerableAfterStageId` and every other field are unchanged.
+
+**Reused candidate:** R3-R T05 return-1 patch, commit `02f3087` (`scripts/patches/2026-12-02-r3k-claude_cs_jun06_adult_immunization_hpm_01.ts`, Claude Opus producer seat). All four ops kept; only the pregnancy clause differs. The U013 patch in the same commit is not taken.
+
+**Producer:** Claude Code (Opus 5.5) Team A producer subagent. **Reviewer:** pending: Team B (Codex) independent review.
+
+**Sources** (accessed 2026-12-08):
+- CDC, Guidelines for Vaccinating Pregnant Persons: https://www.cdc.gov/vaccines-pregnancy/hcp/vaccination-guidelines/index.html ("Pregnancy is a precaution for YF vaccine administration ... compared with most other live vaccines, which are contraindicated in pregnancy").
+- CDC General Best Practice Guidelines, Contraindications and Precautions: https://www.cdc.gov/vaccines/hcp/imz-best-practices/contraindications-precautions.html ("women known to be pregnant generally should not receive live, attenuated virus vaccines"; pregnancy listed as a contraindication for MMR, varicella, LAIV).
+- CDC Yellow Book, Yellow Fever: https://www.cdc.gov/yellow-book/hcp/travel-associated-infections-diseases/yellow-fever.html ("YF vaccination precautions include ... pregnancy, and breastfeeding").
+- MMWR 2025;74(1):1–8: https://www.cdc.gov/mmwr/volumes/74/wr/mm7401a1.htm ("On October 23, 2024, ACIP recommended a single dose of PCV for all PCV-naïve adults aged ≥50 years"); CDC pneumococcal recommendations: https://www.cdc.gov/pneumococcal/hcp/vaccine-recommendations/index.html.
+- CDC adult schedule: https://www.cdc.gov/vaccines/hcp/imz-schedules/adult-age.html ("1 dose Tdap, then Td or Tdap booster every 10 years").
+
+**Gates:** `validate-bank`, `audit`, `census:check` (no movement expected; none regenerated), `tsc -b`, `build`: all exit 0. `audit` advisory text hygiene +2 on this already-flagged item (TH8 one ASCII comma, TH10 one ASCII paren pair in the zh rationale), both matching the string's existing ASCII punctuation. Scope proof: exactly the four declared leaf paths differ from `origin/main` across the whole bank; no structural change.
+
+**Out-of-scope residuals (not repaired):** the same unqualified "pregnancy/immunosuppression = no live vaccines" shorthand remains in `/testTakingStrategy/{en,zh}`, part 3 `testTakingStrategy` and glossary `defZh`, recorded by the return-1 checker.
+
+**Result:** producer-complete; awaiting independent review. Not accepted until the reviewer records accept.
+
+**Learner history:** same ID, key and option IDs, so no regrading and no saved outcome changes. Part 3 option D text is on the answer surface, so the case fingerprint changes (`fnv1a64-v1:ae31fd9a5e505779` → `fnv1a64-v1:2ead04281a4e159f`); Last set will mark the case as changed, and an active set containing it may require recovery.
