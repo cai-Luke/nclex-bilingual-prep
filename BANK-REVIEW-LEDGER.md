@@ -3387,3 +3387,17 @@ Widened scan (13 banks, per-occurrence identity comparison): 35 occurrences in 6
 **Records:** `audit/case-stage-gating-2026-12-08/` holds `case-review.jsonl` (one decision per first-pass case), `manifest.json` (per-part changes) and `REVIEW-LIST.md` (qualifications, R3 mapping, remaining authoring work, pre-existing leaks).
 
 **Gates:** `validate-bank`, `audit`, `audit:stage-refs`, `census:check`, `test-visuals`, `test:case-completeness`, `test:review-memory`, `test:clanker-mode`, `test:schema-bank`, `test:validate-sweep`, `test:non-mcq-bias`, `test:coverage-report`, topic tests, `test:grading`, `test:decisions-format`, `conform:decisions`, `build`: all exit 0.
+
+## BL-07 — Chinese script cue and positional references (2026-12-08)
+
+**Status:** Candidate. Producer Codex Team B BL-07. Independent reviewer Team A (Claude Code), result pending.
+
+| Unit | Canonical item | Bounded repair and producer evidence |
+|---|---|---|
+| U009 · X2C-06 | `easy_dka_01` | Use 中性鱼精蛋白锌胰岛素 for NPH insulin and 常规胰岛素 for regular insulin. All four Chinese options use Han script. The English option labels and insulin identities are preserved. [Chinese Medical Association insulin terminology, Table 2](https://gpedu.yiigle.com/uploads/guide_html/%E4%B8%AD%E5%9B%BD%E5%84%BF%E7%AB%A51%E5%9E%8B%E7%B3%96%E5%B0%BF%E7%97%85%E6%A0%87%E5%87%86%E5%8C%96%E8%AF%8A%E6%96%AD%E4%B8%8E%E6%B2%BB%E7%96%97%E4%B8%93%E5%AE%B6%E5%85%B1%E8%AF%86%EF%BC%882020%E7%89%88%EF%BC%89.html), [DailyMed insulin formulation terminology](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f6edd793-440b-40c2-96b5-c16133b7a921). |
+| U076 · X2B-04 | `gpt_canonical_or_ppe_doffing_104` | Remove the stored marker from “Hand hygiene” and “手卫生” in the paired correct rationale. Each PPE action keeps its keyed place. [CDC example of safe PPE removal](https://www.cdc.gov/infection-control/hcp/isolation-precautions/appendix-a-figure.html). |
+| U088 · X2B-05 | `opus_psi_caregiver_2026_06_10_01` P4 | Name the responses in the overall and per-blank feedback in both languages. The two keyed responses still acknowledge the caregiver's feelings before framing acceptance of help as a strength. Compare all eight P4 response texts and the therapeutic communication techniques in [Open RN, Nursing Fundamentals 2e](https://www.ncbi.nlm.nih.gov/books/NBK610828/table/ptii.tab1/) and [barriers to therapeutic communication](https://www.ncbi.nlm.nih.gov/sites/books/NBK610815/pdf/Bookshelf_NBK610815.pdf#page=149). |
+
+**Evidence:** The three preconditioned canonical patches change ten text leaves. Reversing those leaves recovers all thirteen bank files byte-for-byte at `ab89009`. The Chinese form scan drops U009's only flag, from 10 to 9 findings overall. The widened reference scan drops U076's two hits and U088's twenty hits, from 35 to 13 findings overall. All other findings in each scan match their baseline records. Bank validation, standing audit, census check, typecheck, build and Chrome English and bilingual rendered smoke passed.
+
+**Learner history:** Item IDs, keys and recorded outcomes are preserved. U009's Chinese option edits change its presentation fingerprint, so an active set can request recovery and Last set can indicate changed content. The U076 and U088 explanation-only edits preserve their fingerprints.
