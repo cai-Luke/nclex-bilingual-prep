@@ -85,6 +85,9 @@ One row per entry block, in document order. Derived and never the authority: whe
 disagree, the body governs. The ID column is an em dash for name-addressed entries, whose summary equals
 the entry title byte-for-byte.
 
+For work begun after ratification, apply `R7` where it supersedes an entry listed below. The index
+retains the recorded statuses of those entries.
+
 | ID | kind | status | force | summary |
 |---|---|---|---|---|
 | P1 | P | ACTIVE | BINDING | Answer placement is owned by code |

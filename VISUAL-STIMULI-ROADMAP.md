@@ -74,8 +74,8 @@ kind:
    (a deterministic render, not an invented icon convention, actually carries the clinical signal).
 2. Walk the *Adding a new visual kind (checklist)* in `NCLEX-Question-Schema.md` — that is the
    current, executable process (module contract, registry barrel, `selfCheck`, fixtures, tests).
-3. Honor the five-stage visual promotion gate in `AGENTS.md`: `validate-bank`, `selfCheck`, visual
-   audit against source data, human content review, promotion plus ledger update.
+3. Follow the [Visual Question Workflow](AGENTS.md#visual-question-workflow) for content review,
+   promotion, and Luke’s review of the rendered surface before merge.
 4. Never AI-generate the visual itself; it must be deterministic, data-derived, and locally rendered
    from structured data, with no raster assets or external files.
 

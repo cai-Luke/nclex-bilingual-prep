@@ -75,7 +75,7 @@ Owner-ratified floors, not ceilings. Anything touching a version token, clinical
 | **UI / CSS** | Styling or layout; no schema, grading, or data path touched | `npx tsc -b --pretty false`; `npm run build`; visual smoke check of the affected surface. |
 | **Audit / maintenance tooling** | `scripts/audit/**`, audit libraries, maintenance scripts, generated-artifact tooling | Focused tests for the changed tool; `npx tsc -b --pretty false`; every affected aggregate command; explicit proof that existing no-argument/default behavior and output are unchanged when modifying an established gate. Run `npm run census:check` only when the tool can affect census inputs or generated artifacts. Run `npm run build` only when application-imported code or the normal build path is affected. A change to candidate population, pass/fail or fatality policy, promotion eligibility, or data-contract interpretation escalates to the full schema/data-contract path and any required bank-impact survey. |
 | **Schema / grading / import / loading** | `src/schema.ts`, `src/types.ts`, `src/grading.ts`, `src/bankImport.ts`, `src/banks.ts` | Full path: `npm run validate-bank -- banks/*.json`; `npm run audit`; relevant `npm run test:*` regressions; `npx tsc -b --pretty false`; apply the census-drift procedure below; `npm run build`; bank-impact survey before any floor tightens. |
-| **Bank content** | `banks/*.json`, `banks/banks-raw/*` | The matching change path under *Maintenance Charter*. New generated content always takes the full promotion pipeline (principle 5): normalize → promote → audit → independent review → consolidate → ledger entry → census. A repair to an existing item may instead take the bounded field-patch path. Both need the clinical review floor. |
+| **Bank content** | `banks/*.json`, `banks/banks-raw/*` | The matching change path under *Maintenance Charter*. New generated content always takes the full promotion pipeline (principle 5): normalize → promote → audit → independent review → consolidate → ledger entry → census. A repair to an existing item may instead take the bounded field-patch path. The clinical review floor applies to new generated content and clinical repairs. |
 | **Renderers** | `src/visuals/**` | `npm run test-visuals`; kind-specific test; `selfCheck` regressions; visual smoke/parity check; `npm run validate-bank -- banks/*.json`; `npm run build`. A load-bearing arithmetic or hybrid kind (`io_record`, `io_trend`, `medication_label`, `device_screen`, `burn_map`) also needs explicit before/after `selfCheck` proof; compare numeric values whenever `derived_values_keyed` is present, while a keyed-settings-only `device_screen` or pattern-only `io_trend` uses its checked semantic proof surface instead. Calibrated tracing geometry (`rhythm_strip`, `capnography`, `fetal_monitoring`) always needs a visual smoke. |
 
 Verification is complete when all checks and reviews applicable to the final change and work order have passed and identified concerns are resolved. Broaden or repeat verification only for changed inputs, failed or inconclusive checks, a new concrete concern, or an explicit acceptance requirement; otherwise proceed to the next authorized handoff. This does not discharge pending independent review or confer promotion authority.
@@ -125,11 +125,13 @@ Ratified by the owner on 2026-12-07 (GOV-01; `DECISIONS.md` R7). Project Shrimp 
 | Change | Path |
 |---|---|
 | Typo or translation, with no change in clinical meaning or answer cueing | Minimal exact patch; compare both locales, key and IDs; `validate-bank` and `audit`; look at the rendered item. Becomes a clinical repair if meaning or cueing changes. |
-| Clinical repair to an existing item | Declarative field-path patch with explicit scope, reason and before/after values (raw via `scripts/patch-raw.ts`, or a reviewed, preconditioned canonical field patch); never whole-record replacement. Clinical review floor; ledger entry; note the effect on saved attempts when a key changes. |
+| Clinical repair to an existing item | Declarative field-path patch with explicit scope, reason and before/after values (raw via `scripts/patch-raw.ts`, or a reviewed, preconditioned canonical field patch); never whole-record replacement. Apply the clinical review floor, run `validate-bank` and `audit`, and follow the census drift procedure above for changes to bundled banks. Record the repair in the ledger and note the effect on saved attempts when a key changes. |
 | New generated content | Raw → normalize → `gate:raw` → promote → independent review → consolidate → ledger → census. No unreviewed canonical write. |
 | Retiring an item | Deliberate removal with a ledger entry, census update and a check of learner-history impact. |
 | Renderer, schema, grading, loading or tooling | The risk-tiered table above. |
 | Release | One PR, CI green, Luke merges; then confirm the Pages build identity and a short live smoke over HTTP and `file://`. Undo with `git revert`, never a history rewrite. |
+
+Both patch paths follow `DECISIONS.md` P15. Use the explicit, preconditioned in-place mode for a canonical write (see `scripts/patch-raw.ts`) and record it in `BANK-REVIEW-LEDGER.md`. Independently verify that every learner-facing and scoring field outside the authorized patch scope stayed unchanged.
 
 **Escalate to Luke** only for a change to a product invariant or a `DECISIONS.md` entry, a clinical-safety tradeoff, scope, or publication.
 
@@ -137,7 +139,7 @@ Ratified by the owner on 2026-12-07 (GOV-01; `DECISIONS.md` R7). Project Shrimp 
 
 ## Delegation and Review Independence
 
-A seat may use helpers for bounded parts of its task. Helpers inherit its scope and checks, and the seat stays accountable for what it hands over. Helpers inside the producer's own delegation tree never count as the independent reviewer under the clinical review floor. Note material delegated contributions in the PR or ledger entry.
+A seat may use helpers for bounded parts of its task. Helpers inherit its scope and checks, and the seat stays accountable for what it hands over. The producer, a fresh session of that producer, and helpers in its delegation tree cannot provide the independent review required by `DECISIONS.md` P2 or the clinical review floor. Note material delegated contributions in the PR or ledger entry.
 
 ## Working Style
 

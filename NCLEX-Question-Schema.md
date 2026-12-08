@@ -14,7 +14,7 @@ Deterministic mechanical rules belong in code:
 - `npm run normalize-raw-bank -- banks/banks-raw/<file>.json` dry-runs safe raw-bank shape cleanup before validation. It currently normalizes `ngnSkill` spelling/casing to exact enum values, legacy glossary objects to `{ termEn, termZh, defZh }` when all three values are present, stale `meta.count`, and empty optional `rationale.visuals`.
 - `npm run audit` covers reference/position/integrity/id gates that should not be reimplemented in prose prompts.
 
-Semantic quality remains a human/model-review responsibility: clinical ambiguity, unsafe ordered-response sequences, stale guidelines, weak distractors, bilingual clinical parity, topic saturation, and whether a visual is educationally necessary.
+Semantic review follows the [Maintenance Charter](AGENTS.md#maintenance-charter) and `DECISIONS.md` P2. It covers clinical ambiguity, unsafe ordered-response sequences, stale guidelines, weak distractors, bilingual clinical parity, topic saturation, and whether a visual is educationally necessary.
 
 ---
 
@@ -90,7 +90,7 @@ All `{ en, zh }` pairs require both languages non-empty. `zh` is natural Simplif
 `rationale.visuals` carries deterministic figures that **teach the explanation**, distinct from the load-bearing `question.visual` stimulus. They render after `rationale.correct`, before the per-choice block, only once the item is submitted.
 
 - **Shape:** array of **1-6** entries, each an existing visual `kind` (same `QuestionVisual` union). No new kinds, no AI-generated or bespoke art. Empty array invalid; absence = none.
-- **Answer-revealed, by design.** The necessity rule ("removing the visual must change the answer") and the caption-neutrality rule do **not** apply here; an explanation figure may annotate the finding, draw the threshold, or name the abnormality. Its validity test is instead: does it materially clarify the post-answer explanation? That is a human review-gate judgment, not a machine check.
+- **Answer-revealed, by design.** The necessity rule ("removing the visual must change the answer") and the caption-neutrality rule do **not** apply here; an explanation figure may annotate the finding, draw the threshold, or name the abnormality. Its validity test is instead: does it materially clarify the post-answer explanation? The reviewer assesses that as part of substantive review.
 - **Validation:** structural only (exhibit mode). Placement restrictions (`allowedItemTypes`) and `selfCheck` arithmetic/answer-coupling gates are **not** run, so a rationale visual is permitted on any item type and is not required to be load-bearing. Each kind's structural `validate` still applies.
 - **Not in v1:** per-`byChoice`/per-row/per-dropdown attachment; visuals inside `rationale.byChoice[]`.
 
@@ -101,6 +101,8 @@ All `{ en, zh }` pairs require both languages non-empty. `zh` is natural Simplif
 Visuals are deterministic data, not AI-generated medical images or external assets. A standalone question or case-study exhibit may carry an optional `visual` object. The app renders the visual locally as SVG from the stored parameters, with no raster assets, runtime API calls, or external files.
 
 ### Common Visual Rules
+
+Apply the [Visual Question Workflow](AGENTS.md#visual-question-workflow), including the per-kind clinical and source checks below.
 
 - **Optionality**: `question.visual` is optional overall, but if present it must exactly match one implemented kind.
 - **Justification**: `meta.visual_justification` is **required** for visual items and must explain what the learner must read from the visual that the stem does not state.
@@ -226,7 +228,7 @@ The compile-time spec union (`QuestionVisual`) is assembled in one barrel (`src/
 4. Add `import "./<kind>";` to `src/visuals/kinds/index.ts` (append-only registration barrel).
 5. Add a per-kind subsection here (params, vocab, validation rules, caption rule).
 6. Run `npm run test-visuals` + `npm run validate-bank -- banks/*.json` + `npm run coverage-report` + `npm run build`.
-7. (Then, separately) generate questions via the kind's content lane → review → promote → ledger.
+7. Separately, generate questions via the kind's content lane and follow the [Visual Question Workflow](AGENTS.md#visual-question-workflow).
 
 If a step requires editing `App.tsx`, `schema.ts`, `validate-bank.ts`, or `coverage-report.ts`, the framework was under-generalized — fix the framework, not the kind.
 
@@ -469,7 +471,7 @@ Validation rules:
 - `caption.en` required when `caption` is present. `caption.zh` optional but non-empty if present.
 - **Caption rule:** caption must never reveal the answer (e.g., do not caption "Duplicate anticoagulant therapy" on an item asking the learner to identify the duplication).
 - `selfCheck` verifies: `visual_justification` present and non-empty; at least one `keyed_cells` entry or a non-null `keyed_relationship`; every `keyed_cells` entry resolves to an actual `(medication, time)` administration present in the spec.
-- **STRICTEST tier.** `selfCheck` enforces structure and necessity only. Stage-4 human review must verify that drug/dose/route/frequency are clinically valid and that nothing other than the keyed element is accidentally unsafe.
+- **STRICTEST tier.** `selfCheck` enforces structure and necessity only. The independent content reviewer must verify that drug/dose/route/frequency are clinically valid and that nothing other than the keyed element is accidentally unsafe.
 
 **Renderer behavior (as of 2026-07-21):** The authoring shape is unchanged. Medication name, dose, and frequency wrap deterministically using a code-point width estimate and whitespace/hyphen break opportunities; rows expand to accommodate the tallest wrapped column (route and status cells remain single-line). Every cell is paint-contained inside a nested SVG viewport (`overflow="hidden"`), so no text can cross a column divider or row boundary. The canvas is 600 SVG units wide for up to five time slots; grids with six or more slots grow the canvas rather than compressing columns. On viewports narrower than the canvas, the visual scrolls horizontally at a readable scale instead of shrinking. No author-supplied layout or line-break fields exist.
 
@@ -519,7 +521,7 @@ Validation rules:
 - `selfCheck` requires `visual_justification` and at least one declared value in `derived_values_keyed`.
 - Supported keyed values are `intake_total_ml`, `output_total_ml`, and signed `net_balance_ml`. Each declared value must exactly equal the integer total recomputed from entries.
 - **Caption rule:** `caption` and `periodLabel` must not reveal the answer or clinical interpretation.
-- Human review must verify that deriving the value is genuinely required and that the rationale interprets it correctly.
+- The independent content reviewer must verify that deriving the value is genuinely required and that the rationale interprets it correctly.
 
 ### Kind: `io_trend`
 
@@ -585,7 +587,7 @@ Validation rules:
 - `expected_trend[].series` supports `"intake"`, `"output"`, `"net"`, and `"cumulative_net"` with `"up"` or `"down"` over a two-point `window` resolved against `time.values`.
 - Optional `crossover` asserts an adjacent sign transition for one supported series. `index` is the target interval index (`1..n-1`) whose previous value has sign `from` and current value has sign `to`; zero counts as neither sign.
 - **Caption rule:** `caption`, `periodLabel`, and visible labels must not reveal a clinical verdict, the keyed answer, or an interpretation such as "worsening."
-- Human review must verify that the trend/crossover is genuinely needed and that the stem does not restate the computed values.
+- The independent content reviewer must verify that the trend/crossover is genuinely needed and that the stem does not restate the computed values.
 
 ### Kind: `medication_label`
 
@@ -646,7 +648,7 @@ Validation and arithmetic rules:
 - `selfCheck` recomputes each declared value from `amount / perQty`, rounds to the declared precision, and requires exact equality.
 - `showDerivedConcentration` must be false when the item keys on `concentration_per_ml`, because displaying that row would reveal the answer.
 - **Caption rule:** captions and ancillary fields must not reveal the answer or clinical interpretation.
-- **STRICTEST tier.** Human review must source-check the product strength, verify the order is clinically plausible, confirm the strength is not restated in the stem, and ensure nothing else on the item is accidentally unsafe.
+- **STRICTEST tier.** The independent content reviewer must source-check the product strength, verify the order is clinically plausible, confirm the strength is not restated in the stem, and ensure nothing else on the item is accidentally unsafe.
 
 ### Kind: `device_screen`
 
@@ -704,7 +706,7 @@ Validation and arithmetic rules:
 - Infusion and enteral volume/duration derivations use only `rate_ml_hr`, `duration_min`, and `vtbi_ml`. Richer titration and free-water calculations are out of scope.
 - `meta.round` may be `0`, `1`, or `2` and defaults to `0`. `selfCheck` recomputes each declared value, applies the shared deterministic rounding helper, and requires exact equality.
 - **Caption/title rule:** captions, titles, and settings must not state a verdict or display a computed answer.
-- **STRICTEST tier.** Human review must source-check device and drug settings, confirm the keyed cue is not restated in the stem, and verify that nothing other than the intended keyed element is accidentally unsafe.
+- **STRICTEST tier.** The independent content reviewer must source-check device and drug settings, confirm the keyed cue is not restated in the stem, and verify that nothing other than the intended keyed element is accidentally unsafe.
 
 ### Kind: `fetal_monitoring`
 
@@ -781,7 +783,7 @@ Validation and phase rules:
   - The item must require reading the phase relationship between FHR nadir and contraction peak.
   - Rationales must be position-agnostic and not rely on option order.
 - **STRICTEST tier.** Definitions were checked against the 2008 NICHD workshop report and AWHONN's current statement. See `audit/visual-source-verification-2026-06-12.md`.
-- Future content uses globally unique `fhr_*` IDs and remains subject to raw → cross-model review → visual audit → promote → ledger.
+- Future content uses globally unique `fhr_*` IDs and follows the [Visual Question Workflow](AGENTS.md#visual-question-workflow).
 
 ### Kind: `burn_map`
 
@@ -889,9 +891,9 @@ Validation rules:
 
 - **Answer-reveal rule:** the SVG may label only the four anatomical layers (in English) and nothing else. It must never render the route name, the insertion angle/degree, any vessel/vein/lumen label, or the route as a `data-*` attribute — any of these hands the learner the answer.
 - **Content rule:** the stem must not name the route or the insertion angle when the learner is expected to identify it from the figure.
-- **STRICTEST tier.** The route→(angle, target) table is a fixed clinical constant; it must be source-verified and recorded per route before the content lane opens (mirror `lab_trend`/`burn_map`). Human review confirms the figure is load-bearing (the answer dies if the visual is removed) and that the depicted route is clinically appropriate for any drug named in the stem.
+- **STRICTEST tier.** The route→(angle, target) table is a fixed clinical constant; it must be source-verified and recorded per route before the content lane opens (mirror `lab_trend`/`burn_map`). The independent content reviewer confirms the figure is load-bearing (the answer dies if the visual is removed) and that the depicted route is clinically appropriate for any drug named in the stem.
 
-Future content uses globally unique `inj_*` IDs and remains subject to raw → cross-model review → visual source verification → promote → ledger.
+Future content uses globally unique `inj_*` IDs and follows the [Visual Question Workflow](AGENTS.md#visual-question-workflow).
 
 ---
 
