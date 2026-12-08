@@ -3387,3 +3387,73 @@ Widened scan (13 banks, per-occurrence identity comparison): 35 occurrences in 6
 **Records:** `audit/case-stage-gating-2026-12-08/` holds `case-review.jsonl` (one decision per first-pass case), `manifest.json` (per-part changes) and `REVIEW-LIST.md` (qualifications, R3 mapping, remaining authoring work, pre-existing leaks).
 
 **Gates:** `validate-bank`, `audit`, `audit:stage-refs`, `census:check`, `test-visuals`, `test:case-completeness`, `test:review-memory`, `test:clanker-mode`, `test:schema-bank`, `test:validate-sweep`, `test:non-mcq-bias`, `test:coverage-report`, topic tests, `test:grading`, `test:decisions-format`, `conform:decisions`, `build`: all exit 0.
+
+## MAINT-2026-12-08-BL06 — Case stage-split authoring plus R3 repairs: U080, U081, U082, U087, U089 (2026-12-08)
+
+**Why:** PR 112 reverted these five cases as "needs authoring": a stage that some part needs also narrated a part's answer. Before Submit a learner can move between parts, so every stage up to a case's highest gate can be reached from any part. Each case also carried an open R3 row. Order: `BL-06-cases-stage-split-plus-R3-U080-U081-U082-U087-U089.md` (AgentCommons `shrimp-repair-r3-2026-12-02/backlog-refresh-2026-12-08/`).
+
+**Bank change** (one declarative field-path patch per item, `setValue` and `removeArrayItem` with `before` values read from `ab89009`, applied in place with `--allow-canonical`):
+
+| Unit | Item (bank) | R3 rows | Patch |
+|---|---|---|---|
+| U080 | `gpt_case_opus5_cdi_immunocompromised_01` (gpt) | R3F-0135 (Z) | `scripts/patches/2026-12-08-bl06-stage-split-r3z-gpt_case_opus5_cdi_immunocompromised_01.ts` |
+| U081 | `gpt_case_unsafe_assignment_01` (gpt) | R3F-0046 (K), R3F-0044 (Z), X2C-10 (C) | `scripts/patches/2026-12-08-bl06-stage-split-r3k-gpt_case_unsafe_assignment_01.ts` |
+| U082 | `gpt_case_unsafe_premature_discharge_01` (gpt) | R3F-0049 (K) | `scripts/patches/2026-12-08-bl06-stage-split-r3k-gpt_case_unsafe_premature_discharge_01.ts` |
+| U087 | `opus5_case_consent_interpreter_01` (hard-cases) | X2B-03 (B); Clanker P1 charge-nurse term | `scripts/patches/2026-12-08-bl06-stage-split-r3b-opus5_case_consent_interpreter_01.ts` |
+| U089 | `opus_vanco_case_01` (claude) | X2B-02 (B) | `scripts/patches/2026-12-08-bl06-stage-split-r3b-opus_vanco_case_01.ts` |
+
+Fields changed:
+- **Stage gating:** `answerableAfterStageId` on 27 parts. U080 P1–P6 → stage1/stage1/stage2/stage2/stage1/stage3. U081 P2–P6 → stage_1/stage_2/stage_1/stage_2/stage_2, with P1 left at baseline and stage_3 never shown before Submit. U082 P1–P6 → stage_1 ×2, stage_2, stage_1 ×2, stage_3. U087 P2–P5 → stage 1, stage 1, stage 2, stage 3. U089 P1–P6 → stage 1 ×2, stage 2 ×2, stage 3 ×2.
+- **Stage splits:** stage exhibits and titles, and stems that name a split stage (U089 P2, P6). Narrated nurse actions and outcomes were removed from reachable stages. They were moved after the last gate (U081: the 2100 supervisor call now sits in stage_3) or into the post-submit rationale (U089: the 0815 provider orders now sit in the case rationale). Otherwise they were dropped where the existing rationales already teach them (U080 P1/P2/P5; U082 case rationale; U087 P2/P3/P5).
+- **U080 structural changes:** one stage1 exhibit removed (`exhibit_stage1_orders`). The stage2 `exhibits` array was set with declared before/after: `exhibit_stage2_infection_control` removed, and new `exhibit_stage2_active_orders` added. That new exhibit carries the non-keying orders, with the 250 mL bolus rendered 快速静脉输注 (R3F-0135; previously 静脉推注, IV push).
+- **U089 structural changes:** removed `stage_1_outcome` and `stage_3_new_orders`.
+- **R3 fields:**
+  - U081 R3F-0046: the stage_3 flowsheet column label changes 2115 → 2145 (the narrative places the SBP 148 reading at 2145).
+  - U081 R3F-0044: all 14 occurrences of 排班 (the title plus the 13 the intake could not resolve, found by literal search over 12 further zh fields) are replaced with patient-assignment wording. The changes are zh only.
+  - U081 X2C-10: P5 row_2 zh "Marcus" → 值班主管护士, so all four rows are Han-only.
+  - U082 R3F-0049: "low-normal potassium" → "potassium below the normal range" (K 3.4 mEq/L). This was changed in P2 `rationale.correct`, in the sibling P2 explanation for the potassium row, and in the case `rationale.correct`, in EN and ZH.
+  - U087 X2B-03 and U089 X2B-02: "Dropdown 1/2" / 下拉 1/2 explanations now name the blank by its content.
+  - U087 Clanker P1: "charge nurse" 责任护士 → 当班负责护士 in the P4 option B zh and the P4 rationale zh.
+    - Survey of "charge nurse" renderings in the banks on `main`: 责任护士 47 fields / 25 items (the wrong role: it means the assigned or primary nurse); 护士长 22/16 (the unit nurse manager); 负责护士 7/3, including the glossary termZh 负责护士/组长 in two items; 当班负责护士 7/3, including the sibling case `gpt_gap_2026_06_12_nonmcq_balanced_b_case_interpreter_consent_02`; 值班主管护士 12/2 (U081 only).
+    - 当班负责护士 follows the glossary-pinned term and adds the per-shift sense. 护士长 is the owner's alternative if the banks are later normalized.
+
+**Keys:** no `correct` field changed. No option, row or ID was added, removed or reordered. Option zh text changed only in U081 (q2_o2, q3_o3, q6_o1: the 排班 term) and U087 (P4 option B: the charge-nurse term).
+
+**Learner history:** same IDs, and no key changes. The stage-gate and stage-content changes alter case fingerprints, so an active set containing one of these cases may need recovery, and Last set will mark the case as changed. Recorded outcomes stay as they are.
+
+**Sources** (accessed 2026-12-08; quotes in the PR):
+- IDSA/SHEA CDI guideline 2017 update: https://pmc.ncbi.nlm.nih.gov/articles/PMC6018983/
+- MedlinePlus, low blood potassium: https://medlineplus.gov/ency/article/000479.htm
+- Vancomycin injection label (DailyMed setid 06dcfd36-942f-4752-86ad-4c5a6fc3e48f and fb999465-0e30-49b9-8452-aa94e1a140d3)
+- Lisinopril label (DailyMed setid 3451292b-7867-4dc2-afaa-da66b4016017)
+- 45 CFR 92.201: https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-A/part-92/subpart-C/section-92.201
+- AHRQ LEP guide, chapter 1: https://www.ahrq.gov/health-literacy/professional-training/lepguide/chapter1.html
+- ANA position statement on patient assignments: https://www.nursingworld.org/practice-policy/nursing-excellence/official-position-statements/id/patient-safety-rights-of-registered-nurses-when-considering-a-patient-assignment/
+- ANA Code of Ethics, Provision 3: https://codeofethics.ana.org/provision-3
+- 42 CFR 482.43: https://www.law.cornell.edu/cfr/text/42/482.43
+
+**Producer:** Claude Code (Opus 5.5) Team A producer subagent. Source retrieval was delegated to web-fetch helpers, which only fetched pages; no wording came from them. Reused candidate patches: none.
+
+**Prior drafts:** the producer read the unchecked Codex T08 producer notes for U080/U081 (`scratch/repair-r3-2026-12-02/R3-R/T08/producer/U080`, `U081`) before writing. No changed field is identical to those notes, except values that any correct fix forces: the 2145 column label and the gate stage IDs. The shared fragments are unchanged item text, or the item's existing term 护理任务分配. The overlap check is in the BL-06 evidence folder (`logs/codex-draft-overlap.txt`).
+
+**Reviewer:** pending: Team B (Codex) independent review.
+
+**Result:** pending review.
+
+**Gates** (candidate): `validate-bank`, `audit` (output byte-identical to base), `census:check` (no movement), `tsc`, `build`, `test:case-completeness`, `test:audit-stage-refs`, `audit:stage-refs` (output identical to base), `test:structured-measurements`, `test:flowsheet-gate`, `test:measurement-allowlist`, `test:audit-references`, `test:schema-bank`, `test-visuals`: all exit 0.
+- `audit:references:widened`: 35 occurrences in 6 items at base → 31 in 4. The four X2B-02/X2B-03 occurrences are gone, and none were added.
+- zh-form-cue (sha256 `98008f68…`): 10 flags at base `ab89009` → 9. Only X2C-10 cleared, and every other flag is identical.
+
+**Bank sha256** (base → after):
+- `gpt-canonical.json`: `08aae5d7…` → `56ae5b67…`
+- `claude-canonical.json`: `36e8670e…` → `5f38521c…`
+- `hard-cases-canonical.json`: `1bd024b4…` → `71b377f6…`
+
+The other banks are byte-identical.
+
+**Residual cues recorded, not fixed** (outside this order's field scope; owner notes):
+- U081: P5's stem names the supervisor call, which cues P4.
+- U082: P6's rows show the mobilized resources.
+- U087: P5's stem names the interpreted re-explanation.
+- U089: the case title ("infusion reaction"), the glossary, and P3 option D cue P2.
+- U082: baseline `T 36.8 C` is Celsius-only (pre-existing).

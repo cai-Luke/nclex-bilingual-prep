@@ -25698,8 +25698,8 @@
           {
             "id": "stage_2_hold_interpreter",
             "title": {
-              "en": "Stage 2: hold for qualified interpreter and provider re-explanation",
-              "zh": "阶段2：暂停流程，等待合格口译员和医生重新说明"
+              "en": "Stage 2: resident's response and client's reaction",
+              "zh": "阶段2：住院医的回应与患者的反应"
             },
             "exhibits": [
               {
@@ -25709,8 +25709,8 @@
                   "zh": "跨专业更新"
                 },
                 "content": {
-                  "en": "The nurse declines the daughter's offer to serve as interpreter for the consent discussion and contacts the hospital qualified medical interpreter service. A certified Spanish-language interpreter arrives by video remote interpreting (VRI) within 8 minutes. The nurse notifies the surgical resident that the consent process must be repeated because the client stated she did not understand the explanation of risks. The resident initially says, \"She already signed — we're going to lose our OR time.\" The charge nurse supports the bedside nurse, and the resident agrees to return. While waiting, the daughter says, \"This is going to delay everything. I could have explained it in two minutes.\" The client appears anxious, fidgets with her gown, and asks her daughter in Spanish whether the surgery is being canceled. BP 148/90 mm Hg, HR 86/min.",
-                  "zh": "护士拒绝让女儿担任同意讨论的口译员，并联系医院的合格医学口译服务。8分钟内，一名认证西班牙语医学口译员通过视频远程口译（VRI）接入。护士通知外科住院医，由于患者表示不理解手术风险说明，必须重新进行知情同意过程。住院医起初说：\"她已经签了——我们会错过手术室时间。\" 责任护士支持床旁护士，住院医同意返回。等待期间，女儿说：\"这样会耽误所有事情。我两分钟就能解释完。\" 患者显得焦虑，摆弄手术衣，并用西班牙语问女儿手术是不是被取消了。血压148/90 mm Hg，心率86次/分。"
+                  "en": "The surgical resident comes to the preoperative bay and says, \"She already signed — we're going to lose our OR time.\" The daughter says, \"This is going to delay everything.\" The client appears anxious, fidgets with her gown, and asks her daughter in Spanish whether the surgery is being canceled. BP 148/90 mm Hg, HR 86/min.",
+                  "zh": "外科住院医来到术前隔间，说：\"她已经签了——我们会错过手术室时间。\" 女儿说：\"这样会耽误所有事情。\" 患者显得焦虑，摆弄手术衣，并用西班牙语问女儿手术是不是被取消了。血压148/90 mm Hg，心率86次/分。"
                 }
               }
             ]
@@ -25718,8 +25718,8 @@
           {
             "id": "stage_3_valid_consent",
             "title": {
-              "en": "Stage 3: repeated consent with qualified interpreter",
-              "zh": "阶段3：使用合格口译员重新完成同意"
+              "en": "Stage 3: repeated consent discussion",
+              "zh": "阶段3：重新进行同意讨论"
             },
             "exhibits": [
               {
@@ -25729,8 +25729,8 @@
                   "zh": "结果更新"
                 },
                 "content": {
-                  "en": "The surgical resident returns and, using the certified VRI interpreter, re-explains the procedure, risks of bleeding, infection, bile duct injury and possible conversion to open surgery, benefits, alternatives including continued conservative management, and the right to refuse. The interpreter relays each segment. The client asks whether she will have a large scar and how long she will stay in the hospital. The resident answers both questions. The client states through the interpreter, \"Now I understand. I want to have the surgery today.\" A new consent form is completed with the interpreter's name and identification number documented. The nurse witnesses the client's signature after confirming that the client verbalized understanding and that a qualified interpreter was used. BP 136/84 mm Hg, HR 78/min, SpO₂ 99% on room air. The client appears calmer and is cleared for transport to the operating room.",
-                  "zh": "外科住院医返回，并通过认证VRI口译员重新说明手术、出血、感染、胆管损伤以及可能转为开放手术等风险、益处、包括继续保守治疗在内的替代方案，以及拒绝手术的权利。口译员逐段传达。患者询问是否会留下很大的疤痕，以及住院多久。住院医回答了两个问题。患者通过口译员表示：\"现在我明白了。我今天想做手术。\" 新的同意书已完成，并记录了口译员姓名和识别号码。护士在确认患者已表述理解且使用了合格口译员后，见证患者签名。血压136/84 mm Hg，心率78次/分，室内空气下SpO₂ 99%。患者看起来更平静，可送往手术室。"
+                  "en": "The surgical resident returns and, using a certified Spanish-language medical interpreter by video remote interpreting (VRI), re-explains the procedure, risks of bleeding, infection, bile duct injury and possible conversion to open surgery, benefits, alternatives including continued conservative management, and the right to refuse. The interpreter relays each segment. The client asks whether she will have a large scar and how long she will stay in the hospital. The resident answers both questions. The client states through the interpreter, \"Now I understand. I want to have the surgery today.\" BP 136/84 mm Hg, HR 78/min, SpO₂ 99% on room air. The client appears calmer.",
+                  "zh": "外科住院医返回，并通过视频远程口译（VRI）的认证西班牙语医学口译员重新说明手术、出血、感染、胆管损伤以及可能转为开放手术等风险、益处、包括继续保守治疗在内的替代方案，以及拒绝手术的权利。口译员逐段传达。患者询问是否会留下很大的疤痕，以及住院多久。住院医回答了两个问题。患者通过口译员表示：\"现在我明白了。我今天想做手术。\" 血压136/84 mm Hg，心率78次/分，室内空气下SpO₂ 99%。患者看起来更平静。"
                 }
               }
             ]
@@ -25932,9 +25932,7 @@
                 "defZh": "家属在场提供情绪支持或陪伴，但不替代专业临床口译。"
               }
             ],
-            "answerableAfterStageId": {
-              "kind": "baseline"
-            }
+            "answerableAfterStageId": "stage_1_consent_concern"
           },
           {
             "id": "opus5_case_consent_interpreter_01_q3",
@@ -26035,9 +26033,7 @@
                 "defZh": "患者对治疗决定存在混合感受或不确定，需要进一步澄清和支持。"
               }
             ],
-            "answerableAfterStageId": {
-              "kind": "baseline"
-            }
+            "answerableAfterStageId": "stage_1_consent_concern"
           },
           {
             "id": "opus5_case_consent_interpreter_01_q4",
@@ -26069,7 +26065,7 @@
               {
                 "id": "B",
                 "en": "State that the procedure cannot proceed on the current consent, request provider re-explanation through the interpreter, and involve the charge nurse or chain of command if pressure continues.",
-                "zh": "说明不能依据当前同意推进手术，要求医生通过口译员重新解释；若压力持续，则请责任护士或按层级上报。"
+                "zh": "说明不能依据当前同意推进手术，要求医生通过口译员重新解释；若压力持续，则请当班负责护士或按层级上报。"
               }
             ],
             "correct": [
@@ -26078,7 +26074,7 @@
             "rationale": {
               "correct": {
                 "en": "The nurse has an independent advocacy obligation not to facilitate a procedure when the patient has indicated lack of understanding. Scheduling pressure does not override informed-consent requirements. The correct action is to maintain the hold, request provider re-explanation through the qualified interpreter, and use the charge nurse or chain of command if needed.",
-                "zh": "当患者已表示不理解时，护士有独立的倡导义务，不能促成该操作。排班压力不能凌驾于知情同意要求之上。正确做法是继续暂停流程，要求医生通过合格口译员重新解释，必要时请责任护士或按层级上报。"
+                "zh": "当患者已表示不理解时，护士有独立的倡导义务，不能促成该操作。排班压力不能凌驾于知情同意要求之上。正确做法是继续暂停流程，要求医生通过合格口译员重新解释，必要时请当班负责护士或按层级上报。"
               },
               "byChoice": [
                 {
@@ -26124,9 +26120,7 @@
                 "defZh": "由当前环境、等待或不确定性引起的焦虑反应。"
               }
             ],
-            "answerableAfterStageId": {
-              "kind": "baseline"
-            }
+            "answerableAfterStageId": "stage_2_hold_interpreter"
           },
           {
             "id": "opus5_case_consent_interpreter_01_q5",
@@ -26195,13 +26189,13 @@
               "byChoice": [
                 {
                   "refId": "1",
-                  "en": "Dropdown 1 tests the criterion for witnessing: the client demonstrated understanding and voluntary agreement after the provider's interpreted explanation, not merely a signature or family reassurance.",
-                  "zh": "下拉项1考查见证标准：患者在医生通过口译说明后表现出理解和自愿同意，而不仅是签名或家属保证。"
+                  "en": "The witnessing criterion is that the client demonstrated understanding and voluntary agreement after the provider's interpreted explanation, not merely a signature or family reassurance.",
+                  "zh": "见证的标准是患者在医生通过口译说明后表现出理解和自愿同意，而不仅是签名或家属保证。"
                 },
                 {
                   "refId": "2",
-                  "en": "Dropdown 2 tests documentation: identify the qualified interpreter and mode of interpretation and accurately handle the superseded prior form per policy.",
-                  "zh": "下拉项2考查记录：注明合格口译员及口译方式，并按政策准确处理被取代的先前表格。"
+                  "en": "The documentation should identify the qualified interpreter and the mode of interpretation and accurately handle the superseded prior form per facility policy.",
+                  "zh": "记录应注明合格口译员及口译方式，并按机构政策准确处理被取代的先前表格。"
                 }
               ]
             },
@@ -26226,9 +26220,7 @@
                 "defZh": "病历记录应真实、及时、准确反映临床过程，不能倒签或歪曲时间线。"
               }
             ],
-            "answerableAfterStageId": {
-              "kind": "baseline"
-            }
+            "answerableAfterStageId": "stage_3_valid_consent"
           }
         ]
       },
