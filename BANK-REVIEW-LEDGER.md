@@ -3387,3 +3387,28 @@ Widened scan (13 banks, per-occurrence identity comparison): 35 occurrences in 6
 **Records:** `audit/case-stage-gating-2026-12-08/` holds `case-review.jsonl` (one decision per first-pass case), `manifest.json` (per-part changes) and `REVIEW-LIST.md` (qualifications, R3 mapping, remaining authoring work, pre-existing leaks).
 
 **Gates:** `validate-bank`, `audit`, `audit:stage-refs`, `census:check`, `test-visuals`, `test:case-completeness`, `test:review-memory`, `test:clanker-mode`, `test:schema-bank`, `test:validate-sweep`, `test:non-mcq-bias`, `test:coverage-report`, topic tests, `test:grading`, `test:decisions-format`, `conform:decisions`, `build`: all exit 0.
+
+## MAINT-2026-12-08-BL02 — U010 Chinese word-match cue on the keyed option (2026-12-08)
+
+**Unit / item:** BL-02 (R3 U010), `ekg_pacer_failure_to_sense_2026_07_01` (`banks/visual-canonical.json`, rhythm strip, multiple choice, key `[A]`).
+
+**Why:** at base, the keyed option alone kept "R-on-T" in Latin script in Chinese (a form cue). The round-1 candidate (commit `d5aa02e`, Codex-authored, never merged) rewrote it to `未感知（感知失效），导致心室在复极易损期提前除极，并诱发心室颤动`; the R3-R T06b checker held it because only the key used `诱发`, the stem's question verb (Chinese-only stem-to-key echo). The candidate patch is not reused; only its meaning target is kept.
+
+**Bank change:** one leaf, `/options[id=A]/zh` (array index 1), via `scripts/patches/2026-12-08-bl02-u010-zh-word-cue-ekg_pacer_failure_to_sense_2026_07_01.ts` (canonical in-place mode).
+- Before: `未感知（感知失效），导致R-on-T现象和心室颤动`
+- After (Claude-authored): `未感知（感知失效），导致复极易损期起搏刺激和心室颤动`
+- English, other options, key, rationale, strategy, glossary and visual unchanged. No distractor `zh` changed.
+
+**Cue check (Chinese options, after):** all four Han-only (no Latin letters); every option uses one `导致`; none uses `诱发`; lengths C 22, A 26, B 16, D 18 characters (base A 25; English 58/72/55/43, key already longest in English). Stem bigrams in the key are `起搏` (also in option C) and `心室` (also in option D); none is unique to the key.
+
+**Producer:** Claude Code (Opus 5.5) Team A producer subagent. **Reviewer:** pending: Team B (Codex) independent review.
+
+**Sources:**
+- Nakamori Y, Maeda T, Ohnishi Y. Reiterative ventricular fibrillation caused by R-on-T during temporary epicardial pacing: a case report. JA Clin Rep. 2016;2(1):3. https://pmc.ncbi.nlm.nih.gov/articles/PMC5818722/ — "undersensing of pacing wires may cause the R-on-T phenomenon, which induces ventricular fibrillation."
+- Qu Z, et al. R-on-T and the initiation of reentry revisited. Heart Rhythm. 2022;19(8):1369–1383. https://pmc.ncbi.nlm.nih.gov/articles/PMC11334931/ — "The vulnerable period in the cardiac cycle typically occurs during the repolarization phase", "during the T wave of the electrocardiogram"; R-on-T precursors have been shown to precede ventricular arrhythmias "in the setting of pacemaker malfunction."
+
+**Recorded, not fixed (out of scope):** `R-on-T` stays in Latin script in `/glossary/1/termZh`, `/rationale/correct/zh`, `/rationale/byChoice[refId=A]/zh` and `/testTakingStrategy/zh` (cross-field naming split). Pre-existing English rendered cue: the glossary terms "failure to sense" and "R-on-T phenomenon" render as glossary buttons only inside the keyed English option (no distractor contains a glossary term).
+
+**Gates:** `validate-bank`, `audit` (output byte-identical to base), `census:check` (no movement expected), `tsc -b`, `build`, `test-visuals`: all exit 0. Leaf-diff against `origin/main`: 1 changed leaf of 3239, the declared path; record order unchanged.
+
+**Learner history:** ID and key unchanged; no option added, removed or reordered, so recorded outcomes stand. The option text is part of the question fingerprint (`fnv1a64-v1:98f2bea4aa740565` → `fnv1a64-v1:c781bd3d9d864b17`), so active sets and Last set will treat this item as changed.
