@@ -1,3 +1,4 @@
+import { deterministicShuffle } from "../lib/shuffle";
 import type {
   CaseStudyQuestion,
   FillInBlankQuestion,
@@ -203,9 +204,42 @@ export const getAnswerCompleteness = (question: Question, answer: AnswerState): 
   return question.dropdowns.every((dropdown) => Boolean(answer.dropdowns?.[dropdown.id]));
 };
 
+const ORDERED_RESPONSE_MAX_SEED_ATTEMPTS = 64;
+
+/**
+ * Starting (display) order for an ordered_response item.
+ *
+ * The bank's stored option order is not a safe starting order: some items
+ * store their options already in keyed order, which would present them
+ * pre-solved. This returns a deterministic permutation seeded by the item id
+ * in which no option starts in its keyed position (a derangement), so the
+ * same item always opens the same way and never opens solved. If no seeded
+ * attempt yields a derangement, the keyed order rotated by one is used, which
+ * is always a derangement for two or more options.
+ */
+export const getOrderedResponseInitialOrder = (question: {
+  id: string;
+  options: readonly { id: string }[];
+  correct: readonly string[];
+}): string[] => {
+  const ids = question.options.map((option) => option.id);
+  if (ids.length < 2) return ids;
+  const keyedPosition = new Map(question.correct.map((id, index) => [id, index] as const));
+  const isDerangement = (order: readonly string[]) =>
+    order.every((id, index) => keyedPosition.get(id) !== index);
+  for (let attempt = 0; attempt < ORDERED_RESPONSE_MAX_SEED_ATTEMPTS; attempt += 1) {
+    const order = deterministicShuffle(ids, attempt === 0 ? question.id : `${question.id}\u001f${attempt}`);
+    if (isDerangement(order)) return order;
+  }
+  const keyed = question.correct.filter((id) => ids.includes(id));
+  const rest = ids.filter((id) => !keyedPosition.has(id));
+  const base = [...keyed, ...rest];
+  return [...base.slice(1), base[0]];
+};
+
 export const getInitialAnswer = (question: Question): AnswerState => {
   if (question.itemType === "ordered_response") {
-    return { optionIds: question.options.map((option) => option.id) };
+    return { optionIds: getOrderedResponseInitialOrder(question) };
   }
   if (question.itemType === "bowtie") {
     return { bowtie: { condition: [], actions: [], parameters: [] } };

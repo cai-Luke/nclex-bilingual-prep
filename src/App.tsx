@@ -2,6 +2,7 @@ import { captureAttempt, questionFingerprint, makeCompletedSet, entryCompatibili
 import { commitSubmission, completeSession, loadCompletedSet, subscribePersistence, type PersistenceStatus } from "./storage";
 import type { CompletedSet, LaunchIntent, SessionReturnView, SubmittedAttempt } from "./types";
 import { formatCaseVisibilityBoundary } from "./caseVisibilityBoundary";
+import { collectReadableEnglish, optionMarker } from "./readAloud";
 import {
   createContext,
   useCallback,
@@ -49,6 +50,7 @@ import {
   getAnswerCompleteness,
   getCorrectAnswer,
   getInitialAnswer,
+  getOrderedResponseInitialOrder,
   gradeStandaloneQuestion,
   gradeQuestion,
   scoreQuestion,
@@ -105,7 +107,6 @@ import type {
   ItemType,
   LanguageMode,
   Option,
-  OptionQuestion,
   Question,
   QuestionFlag,
   QuestionProgress,
@@ -149,19 +150,21 @@ type GptRescuePrompt = {
   prominent?: boolean;
 };
 
-function optionMarker(index: number): string {
-  return index < 26 ? String.fromCharCode(65 + index) : String(index + 1);
-}
-
 function buildChoiceMarkerMap(question: Question): Map<string, string> {
   const markers = new Map<string, string>();
 
   switch (question.itemType) {
     case "multiple_choice":
     case "select_all":
-    case "ordered_response":
       question.options.forEach((option, index) => {
         markers.set(option.id, optionMarker(index));
+      });
+      break;
+    case "ordered_response":
+      // Letter by starting display order, not stored order: stored order can
+      // match the key, so stored-index letters would spell out the answer.
+      getOrderedResponseInitialOrder(question).forEach((optionId, index) => {
+        markers.set(optionId, optionMarker(index));
       });
       break;
     case "bowtie":
@@ -3488,9 +3491,12 @@ function OptionAnswerControl({
   onTerm: TermSelectHandler;
   onAnswer: (answer: AnswerState) => void;
 }) {
-  const selectedIds = answer.optionIds ?? (question.itemType === "ordered_response" ? question.options.map((option) => option.id) : []);
+  const orderedInitialIds = question.itemType === "ordered_response" ? getOrderedResponseInitialOrder(question) : null;
+  const selectedIds = answer.optionIds ?? orderedInitialIds ?? [];
   const optionsById = new Map(question.options.map((option) => [option.id, option]));
-  const optionIndexById = new Map(question.options.map((option, index) => [option.id, index] as const));
+  const optionIndexById = new Map(
+    (orderedInitialIds ?? question.options.map((option) => option.id)).map((optionId, index) => [optionId, index] as const),
+  );
 
   const toggleOption = (optionId: string) => {
     if (submitted || question.itemType === "ordered_response") return;
@@ -4527,30 +4533,6 @@ const hasQuestionLevelZh = (question: Question): boolean => {
   }
   return hasExplanationZh(question);
 };
-
-// Collects the English text to read aloud for a "read all" pass: the stem,
-// followed by each answer option (when the item type has them).
-function collectReadableEnglish(question: Question): string[] {
-  const parts: string[] = [question.stem.en];
-  if (question.itemType === "highlight") {
-    parts.push(question.highlight.segments.map((segment) => segment.en).join(" "));
-    return parts;
-  }
-  if (question.itemType === "bowtie") {
-    for (const zone of [question.bowtie.condition, question.bowtie.actions, question.bowtie.parameters]) {
-      if (zone.prompt) parts.push(zone.prompt.en);
-      parts.push(...zone.tokens.map((token) => token.en));
-    }
-    return parts;
-  }
-  const options = (question as Partial<OptionQuestion>).options;
-  if (Array.isArray(options)) {
-    for (const option of options) {
-      parts.push(`${option.id}. ${option.en}`);
-    }
-  }
-  return parts;
-}
 
 function ReadAllButton({ question, enabled }: { question: Question; enabled: boolean }) {
   if (!enabled || typeof window === "undefined" || !("speechSynthesis" in window)) return null;
