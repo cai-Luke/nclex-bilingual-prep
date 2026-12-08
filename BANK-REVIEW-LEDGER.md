@@ -3388,45 +3388,84 @@ Widened scan (13 banks, per-occurrence identity comparison): 35 occurrences in 6
 
 **Gates:** `validate-bank`, `audit`, `audit:stage-refs`, `census:check`, `test-visuals`, `test:case-completeness`, `test:review-memory`, `test:clanker-mode`, `test:schema-bank`, `test:validate-sweep`, `test:non-mcq-bias`, `test:coverage-report`, topic tests, `test:grading`, `test:decisions-format`, `conform:decisions`, `build`: all exit 0.
 
-## MAINT-2026-12-08-BL03 — T10 returns U051, U059 (key change), U066, U067 (2026-12-08)
+## MAINT-2026-12-08-BL03 — T10 returns U051, U066, U067; U059 held (2026-12-08)
 
-**Units / items:** BL-03 (R3 T10 return-1). U051 `ekg_b1_sata_07` (`banks/visual-canonical.json`, rhythm strip, SATA); U059 `gemini_b10_06`, U066 `gemini_d2_insulin_04`, U067 `gemini_gap_case_hypertension_lifestyle_02` (case) (`banks/gemini-canonical.json`).
+**Units / items:** BL-03 (R3 T10 return-1). U051 `ekg_b1_sata_07` (`banks/visual-canonical.json`, rhythm strip, SATA); U066 `gemini_d2_insulin_04` and U067 `gemini_gap_case_hypertension_lifestyle_02` (case) (`banks/gemini-canonical.json`). **U059 `gemini_b10_06` is held (`needs-human-clinical-review`) and not changed** (see below).
 
-**Why:** the R3-R T10 checker (Codex, `scratch/repair-r3-2026-12-02/R3-R/T10/checker/CHECK.md`) held these four round-1 candidates. U051: universal absolute oliguria cutoff, 45 mL/hr called adequate without weight, and a fall in output at 140 bpm treated as inevitable. U059: the round-1 key `[A,B,D,E]` still omitted option C (wrist and finger flexion). U066: a universal 28-day in-use period. U067: Chinese 重度屏气 narrows "heavy straining" to breath-holding.
+**Why:** the R3-R T10 checker (Codex, `scratch/repair-r3-2026-12-02/R3-R/T10/checker/CHECK.md`) held these round-1 candidates. U051 used a universal absolute oliguria cutoff, called 45 mL/hr adequate without weight, and treated a fall in output at 140 bpm as inevitable. U066 taught a universal 28-day in-use period. U067's Chinese 重度屏气 narrows "heavy straining" to breath-holding.
 
-**Reused candidate:** commit `f165034` (local branch `claude/r3-r-t10-producer`, round-1 producer Claude Opus 5.5, checked by a Codex `gpt-6.2-astra` checker in R3-R T10). Only the ops that checker accepted are carried unchanged: U051 `/testTakingStrategy/en`; U059 `/rationale/byChoice/0/en|zh`; U067 `/rationale/correct/en`. Every `before` value was re-read from `main` (`ab89009`) and equals the round-1 `before`. The new patch files are `scripts/patches/2026-12-08-bl03-t10-returns-<itemId>.ts` (canonical in-place mode).
+**Reused candidate:** commit `f165034` (local branch `claude/r3-r-t10-producer`, round-1 producer Claude Opus 5.5, checked by a Codex `gpt-6.2-astra` checker in R3-R T10). Carried unchanged: U067 `/rationale/correct/en`. Carried and then extended: U051's formula fix in `/testTakingStrategy/en` (the leaf now also carries the round-2 qualification). Every `before` value was read from `main` (`ab89009`) and matches the round-1 `before`. Patch files are `scripts/patches/2026-12-08-bl03-t10-returns-<itemId>.ts`, one per item, in canonical in-place mode.
 
-**Bank change (28 leaves, all declared):**
-- U051 (5): `/testTakingStrategy/en` (reused), `/rationale/correct/en|zh`, `/rationale/byChoice/5/en|zh` (F). Oliguria is judged against weight (<0.5 mL/kg/hr), weight is not given (45 mL/hr = 0.45 mL/kg/hr at 100 kg), the KDIGO urine-output criterion needs ≥6 hours against a 4-hour observation, and output can stay stable at 140 bpm, so the finding alone does not establish compromise. Key unchanged.
-- U059 (7 leaves over 6 fields): **key** `/correct` `[B,D,E]` → `[A,B,C,D,E]`; `/rationale/byChoice/0/en|zh` (A, reused); `/rationale/byChoice/2/en|zh` (C, aligned with `/options/3`); sibling `/rationale/correct/en|zh`, so the general explanation names every keyed finding.
-- U066 (6): `/options/1/en|zh` (keyed C), `/rationale/correct/en|zh`, `/rationale/byChoice/2/en|zh` (C). The in-use period now depends on the product label: Humalog U-100 vial is 28 days in total at room temperature, counting unopened room-temperature time, and Humulin N vial is 31 days in total. The 28-day example states its condition (refrigerated until opened). Stray space in 注射 会导致 removed.
-- U067 (6): `/rationale/correct/en` (reused) and `/zh` (避免剧烈用力); `/caseStudy/questions/2/dropdowns/1/options/1/zh` (keyed o1, 重度屏气 → 剧烈用力, same 21-character length). The siblings `/caseStudy/questions/2/rationale/correct/zh`, `/rationale/byChoice/1/zh` and `/testTakingStrategy/zh` carried the same mistranslation of the same English phrase and are changed the same way (重度屏气 → 剧烈用力 only). `/caseStudy/questions/3/answerableAfterStageId` is still `stage_htn_followup` (PR 112 gate untouched).
+**Bank change (18 leaves, all declared):**
+- **U051 (6):** `/rationale/correct/en|zh`, `/rationale/byChoice/5/en|zh` (F), and sibling `/testTakingStrategy/en|zh`.
+  - Oliguria is judged against weight (<0.5 mL/kg/hr). The weight is not given (45 mL/hr = 0.45 mL/kg/hr at 100 kg).
+  - The KDIGO urine-output criterion needs ≥6 hours; the observation is 4 hours.
+  - Output can stay stable at 140 bpm, so the urine finding alone does not establish compromise.
+  - The strategy carried the same inevitability claim ("lowering SV and CO" / 降低了搏出量和心输出量). It now says SV can fall and CO may stay stable until the rate can no longer compensate (OpenStax §19.4). Its "eliminate normal peripheral parameters" became "eliminate findings that do not by themselves show reduced perfusion", so it no longer calls the urine output normal.
+  - Key unchanged.
+- **U066 (6):** `/options/1/en|zh` (keyed C), `/rationale/correct/en|zh`, `/rationale/byChoice/2/en|zh` (C).
+  - Room-temperature storage, up to 86 °F (30 °C), is stated as a condition, and only the duration is restricted. No 只能 precedes 在室温下.
+  - The duration depends on the product label. Humalog U-100 vial: 28 days in total. Humulin N vial: 31 days in total. Both totals count unopened room-temperature time.
+  - Option C is now a substantive product-dependent statement: "How long I can keep an opened vial at room temperature depends on the insulin." / 开封的药瓶我能在室温下保存多久，取决于是哪种胰岛素。 The key ID set is unchanged.
+  - Stray space in 注射 会导致 removed.
+- **U067 (6):**
+  - `/rationale/correct/en` (reused) and `/zh` (避免剧烈用力).
+  - `/caseStudy/questions/2/dropdowns/1/options/1/zh` (keyed o1, 重度屏气 → 剧烈用力, same 21-character length).
+  - Siblings `/caseStudy/questions/2/rationale/correct/zh`, `/rationale/byChoice/1/zh` and `/testTakingStrategy/zh` carried the same mistranslation of the same English phrase. They are changed the same way (重度屏气 → 剧烈用力 only).
+  - `/caseStudy/questions/3/answerableAfterStageId` is still `stage_htn_followup` (PR 112 gate untouched).
 
-**Cue check:** U066 option lengths are now C 86 / E 84 / B 77 / D 66 / A 61 in English (base C 72) and C 29 / E 29 / B 22 / A 19 / D 18 in Chinese. "label"/标签 appears only in C and not in the stem. U067 dropdown 2 lengths are unchanged in both languages; the keyed o1 was already the longest in both before this change (pre-existing). U059 has no option text change. `audit` and `test:non-mcq-bias` output is byte-identical to base.
+**U066 option comparison (after):**
 
-**Producer:** Claude Code (Opus 5.5) Team A producer subagent; no helper produced content. **Reviewer:** pending: Team B (Codex) independent review.
+| ID | Key | EN chars | ZH chars | Stem words shared (EN) | ZH stem bigrams |
+|---|---|---:|---:|---|---|
+| D | yes | 66 | 18 | none | none |
+| C | yes | 78 | 26 | insulin | 胰岛, 岛素 |
+| E | yes | 84 | 29 | insulin | 胰岛, 岛素 |
+| B | no | 77 | 22 | insulin | 胰岛, 岛素 |
+| A | yes | 61 | 19 | insulin | 胰岛, 岛素 |
+
+C is neither longest nor shortest in either language. Its only stem overlap (insulin / 胰岛素) is shared by every other option except D. It is first-person like the others. Its distinctive words (room temperature, opened vial, depends) describe its own content and do not echo the stem. `audit` and `test:non-mcq-bias` output is byte-identical to base.
+
+**Producer:** Claude Code (Opus 5.5) Team A producer subagent; no helper produced content. **Reviewer:** Team B (Codex) independent review on PR 121. Round 1 (at `ec776dd`): U067 ACCEPT; U051 HOLD (strategy inevitability); U066 HOLD (room-temperature-only reading, circular key wording); U059 HOLD `needs-human-clinical-review`. Round 2 re-review of U051 and U066: pending.
+
+**U059 hold (`needs-human-clinical-review`):** the order asked whether option C ("Flexion of the wrists and fingers" / 腕部和手指屈曲) should be keyed for "Which findings are characteristic of decerebrate posturing?"
+- Team B answered no under the present stem. Its reason is that the sources vary on the distal findings and a fixed key would penalise a learner who follows the adult nursing description. Its sources:
+  - *Critical Care Nurse* (https://pmc.ncbi.nlm.nih.gov/articles/PMC10403291/): "rigidly extended at the elbows and wrists with fisted hands rotated inward".
+  - Royal Children's Hospital motor-response table (https://www.rch.org.au/rchcpg/hospital_clinical_guideline_index/Neurological_Observations/#Motor_response): "either making a fist or extended fingers".
+  - Glasgow Coma Scale assessment aid (https://www.glasgowcomascale.org/downloads/GCS-Assessment-Aid-English.pdf): "Extends arm at elbow".
+- Team A's producer read the sources the other way:
+  - Cleveland Clinic (https://my.clevelandclinic.org/health/symptoms/24968-decerebrate-posturing): "Wrists flexed away from your body." "Fingers curled."
+  - StatPearls NBK547687 Figure 1 (https://www.ncbi.nlm.nih.gov/books/NBK547687/): "flexed wrists and fingers".
+- Under the BL-03 order, U059 is removed from this PR. `gemini_b10_06` is byte-identical to `main` (key `[B,D,E]`, fingerprint `fnv1a64-v1:09fc5aa1c2167de5` unchanged), and its patch file is deleted.
+- Open for human clinical review: whether to key C, or to reword the stem or option C so the key is settled. The round-1 A explanation (shoulder adduction and internal rotation) was supported by Team B (StatPearls Figure 1; MSD Manual) and can be reused when U059 is reopened.
 
 **Sources:**
-- KDIGO 2012 AKI guideline, rec. 2.1.1: "Urine volume <0.5 ml/kg/h for 6 hours." https://kdigo.org/wp-content/uploads/2016/10/KDIGO-2012-AKI-Guideline-English.pdf; KDIGO AKI update slides (Ostermann), p. 20: "Mean urine volume of <0.5 ml/kg/h (based on ideal body weight) for ≥6 hours." https://kdigo.org/wp-content/uploads/2026/09/AKI-and-challenges-Final.pdf#page=20
-- OpenStax Anatomy and Physiology 2e §19.4: "As HR increases from 120 to 160 bpm, CO remains stable, since the increase in rate is offset by decreasing ventricular filling time and, consequently, SV." https://openstax.org/books/anatomy-and-physiology/pages/19-4-cardiac-physiology
-- Cleveland Clinic, Decerebrate Posturing (reviewed 05/09/2023): "Arms tensed, rotated toward the center of your body so palms face away from your body's center, and held parallel against the sides of your body." "Wrists flexed away from your body." "Fingers curled." https://my.clevelandclinic.org/health/symptoms/24968-decerebrate-posturing
-- StatPearls, Neuroanatomy, Decerebrate Rigidity (NBK547687, updated 2026-10-26), Figure 1: "Labels outline characteristic motor signs, including adducted and extended upper limbs, pronated forearms, flexed wrists and fingers, and extended lower extremities with plantarflexed feet." https://www.ncbi.nlm.nih.gov/books/NBK547687/
-- Cleveland Clinic, Decorticate Posturing (shared feature): "Curled wrists." https://my.clevelandclinic.org/health/symptoms/24969-decorticate-posturing
-- HUMALOG USPI §16.2 (DailyMed, revised 1/2026): "When stored at room temperature, HUMALOG U-100 and U-200 can only be used for a total of 28 days, including both not in-use (unopened) and in-use (opened) storage time." https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=C8ECBD7A-0E22-4FC7-A503-FAA58C1B6F3F
-- HUMULIN N USPI §16.2 (DailyMed, revised 12/2025): "When stored at room temperature, HUMULIN N vial can only be used for a total of 31 days including both not in-use (unopened) and in-use (opened) storage time." https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f6edd793-440b-40c2-96b5-c16133b7a921
-- AHA, Getting Active to Control High Blood Pressure: "Holding your breath can raise blood pressure and cause muscle cramping." https://www.heart.org/en/health-topics/high-blood-pressure/changes-you-can-make-to-manage-high-blood-pressure/getting-active-to-control-high-blood-pressure (the U067 English is unchanged from the checker-accepted round 1; the Chinese now matches its scope).
+- KDIGO 2012 AKI guideline, rec. 2.1.1: "Urine volume <0.5 ml/kg/h for 6 hours." https://kdigo.org/wp-content/uploads/2016/10/KDIGO-2012-AKI-Guideline-English.pdf. KDIGO AKI update slides (Ostermann), p. 20: "Mean urine volume of <0.5 ml/kg/h (based on ideal body weight) for ≥6 hours." https://kdigo.org/wp-content/uploads/2026/09/AKI-and-challenges-Final.pdf#page=20
+- OpenStax Anatomy and Physiology 2e §19.4: "CO will initially stabilize as the increasing HR compensates for the decreasing SV, but at very high rates, CO will eventually decrease as increasing rates are no longer able to compensate for the decreasing SV." And: "As HR increases from 120 to 160 bpm, CO remains stable, since the increase in rate is offset by decreasing ventricular filling time and, consequently, SV." https://openstax.org/books/anatomy-and-physiology/pages/19-4-cardiac-physiology
+- HUMALOG USPI §16.2 (DailyMed, revised 1/2026): "When stored at room temperature, HUMALOG U-100 and U-200 can only be used for a total of 28 days, including both not in-use (unopened) and in-use (opened) storage time." The table header defines room temperature as "Up to 86°F [30°C]". https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=C8ECBD7A-0E22-4FC7-A503-FAA58C1B6F3F
+- HUMULIN N USPI §16.2 (DailyMed, revised 12/2025): "When stored at room temperature, HUMULIN N vial can only be used for a total of 31 days including both not in-use (unopened) and in-use (opened) storage time." The table header gives "Room Temperature (up to 86°F [30°C])". https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f6edd793-440b-40c2-96b5-c16133b7a921
+- ADA insulin storage (cited by Team B for the comfort point): cold insulin "can sometimes make the injection more painful". https://diabetes.org/health-wellness/medication/insulin-storage-and-syringe-safety
+- AHA, Getting Active to Control High Blood Pressure: "Holding your breath can raise blood pressure and cause muscle cramping." https://www.heart.org/en/health-topics/high-blood-pressure/changes-you-can-make-to-manage-high-blood-pressure/getting-active-to-control-high-blood-pressure. The U067 English is unchanged from the checker-accepted round 1; the Chinese now matches its scope.
 
 **Recorded, not fixed (out of scope):**
 - U067 `/caseStudy/questions/3/rationale/correct` conflates a normal BP category (<120/<80) with a treatment target and infers weekly activity duration from frequency alone (T10 checker note).
-- U059: the new key covers 5 of 6 options (F is the only distractor). `/testTakingStrategy` ("'decerebrate' has many 'e's for 'extension'") does not cover the now-keyed wrist and finger flexion.
-- U051: `/testTakingStrategy/en|zh` still says tachycardia lowers SV and CO without qualification (the checker accepted the round-1 en op). `/stem` and `/visual/caption` name the rhythm (T10 checker note).
-- U067: 瓦萨瓦 and 瓦氏 are both used for Valsalva within P3.
+- U051 `/stem` and `/visual/caption` name the rhythm (T10 checker note).
+- U067 uses both 瓦萨瓦 and 瓦氏 for Valsalva within P3.
 
-**Gates:** `validate-bank -- banks/*.json`, `audit` (output byte-identical to base), `census:check` (no movement expected; item counts unchanged), `tsc -b`, `build`, `test-visuals`, `test:case-completeness`, `audit:stage-refs`, `test:grading`, `test:review-memory`, `test:non-mcq-bias` (output identical to base): all exit 0. Leaf diff against `origin/main`: 28 changed leaves, all declared; record order, IDs and bank `meta` unchanged; only the two banks changed. A clean re-apply of the four patches to `origin/main` is byte-identical to the committed banks.
+**Gates:** all exit 0:
+- `validate-bank -- banks/*.json`
+- `audit` (output byte-identical to base)
+- `census:check` (no movement expected; item counts unchanged)
+- `tsc -b`, `build`
+- `test-visuals`, `test:grading`, `test:case-completeness`, `audit:stage-refs`, `test:review-memory`
+- `test:non-mcq-bias` (output identical to base), `test:decisions-format`
 
-**Learner history / saved attempts:**
-- U059 key change: stored outcomes (progress, answer events `wasCorrect`, and completed-set attempt `result`/`score`) are stored at submit time and not regraded (`src/storage.ts` `commitSubmission`; `src/completedMemory.ts` `captureAttempt`). A learner who selected C under the old key, or who omitted it, keeps the outcome recorded then. New attempts are graded against `[A,B,C,D,E]` (exact-set result and plus/minus score, `src/grading.ts`). The fingerprint includes `/correct` (`fnv1a64-v1:09fc5aa1c2167de5` → `fnv1a64-v1:69b13dc168f883b3`), so an active set containing the item reports "This question has changed since this set", and Last set marks the entry changed.
-- U066 option text: fingerprint `fnv1a64-v1:0b8a2a438fabc09b` → `fnv1a64-v1:de337d4ea6968439`. U067 case option text: `fnv1a64-v1:bbdaf417c0dda8a2` → `fnv1a64-v1:cf85f3eb95922b9f`. In both, the key and IDs are unchanged and recorded outcomes stand; active sets and Last set treat the item as changed.
-- U051: rationale and strategy only, so the fingerprint is unchanged (`fnv1a64-v1:9432df638f8265f7`) and there is no learner-history effect.
+Leaf diff against `origin/main`: 18 changed leaves, all declared. Record order, IDs and bank `meta` are unchanged, and only the two banks changed. A clean re-apply of the three patches to `origin/main` is byte-identical to the committed banks.
 
-**Evidence:** `AgentCommons/shrimp-repair-r3-2026-12-02/backlog-refresh-2026-12-08/evidence-A/BL-03/` (scope proof, logs, rendered screenshots EN, EN/ZH and dark, and source extracts).
+**Learner history / saved attempts:** no key changes in this PR.
+- U066's option text changes its fingerprint (`fnv1a64-v1:0b8a2a438fabc09b` → `fnv1a64-v1:fb7411fd118c17cb`).
+- U067's case option text changes its fingerprint (`fnv1a64-v1:bbdaf417c0dda8a2` → `fnv1a64-v1:cf85f3eb95922b9f`).
+- For both, IDs and keys are unchanged and recorded outcomes stand. Active sets containing them report "This question has changed since this set", and Last set marks them changed.
+- U051 changes only rationale and strategy, so its fingerprint is unchanged (`fnv1a64-v1:9432df638f8265f7`) and there is no learner-history effect.
+
+**Evidence:** `AgentCommons/shrimp-repair-r3-2026-12-02/backlog-refresh-2026-12-08/evidence-A/BL-03/`. Round 2 files are `screens-r2/` (learner view before Submit in EN and EN/ZH, plus review views), `logs-r2/` and `scope-proof-r2.txt`. Round 1 screens and logs are kept as history.

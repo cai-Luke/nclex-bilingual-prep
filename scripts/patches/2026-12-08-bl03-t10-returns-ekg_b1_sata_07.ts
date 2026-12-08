@@ -1,9 +1,10 @@
 /**
  * BL-03 (R3 T10 return-1) U051: ekg_b1_sata_07 (banks/visual-canonical.json).
- * Reuses the round-1 testTakingStrategy/en op from commit f165034 (2026-12-04-r3k-ekg_b1_sata_07.ts,
- * Claude-authored, checked by a Codex checker in R3-R T10) unchanged. Replaces the held rationale ops:
- * no universal absolute oliguria cutoff, 45 mL/hr not called adequate without weight, the 6-hour KDIGO
- * urine-output criterion, and no claim that output must fall at 140 bpm.
+ * Builds on commit f165034 (2026-12-04-r3k-ekg_b1_sata_07.ts, Claude-authored, checked by a Codex
+ * checker in R3-R T10): keeps its LaTeX-to-text formula fix in testTakingStrategy/en. Replaces the held
+ * rationale ops: no universal absolute oliguria cutoff, 45 mL/hr not called adequate without weight, the
+ * 6-hour KDIGO urine-output criterion, and no claim that output must fall at 140 bpm. Sibling fields
+ * testTakingStrategy/en|zh carried the same inevitability claim and are qualified (OpenStax 19.4).
  * Producer: Claude Code (Opus 5.5) Team A producer subagent. Reviewer: pending Team B (Codex).
  * P15 declarative field-path setValue ops; before values read from origin/main ab89009.
  */
@@ -17,7 +18,13 @@ export const ops: PatchOp[] = [
     id: ID,
     path: ["testTakingStrategy","en"],
     before: "Apply the principles of cardiac output: $CO = HR \times SV$. During tachycardia, diastole decreases, lowering SV and CO. Select assessment findings that represent systemic signs of decreased cardiac output (lungs, brain, blood pressure, heart muscle) and eliminate normal peripheral parameters.",
-    after: "Apply the principles of cardiac output: cardiac output (CO) = heart rate (HR) × stroke volume (SV). During tachycardia, diastole decreases, lowering SV and CO. Select assessment findings that represent systemic signs of decreased cardiac output (lungs, brain, blood pressure, heart muscle) and eliminate normal peripheral parameters.",
+    after: "Apply the principles of cardiac output: cardiac output (CO) = heart rate (HR) × stroke volume (SV). During tachycardia, diastole shortens and SV can fall; CO may stay stable while the faster rate compensates, but it drops once the rate can no longer offset the smaller SV. Select assessment findings that represent systemic signs of decreased cardiac output (lungs, brain, blood pressure, heart muscle) and eliminate findings that do not by themselves show reduced perfusion.",
+  }),
+  setValue({
+    id: ID,
+    path: ["testTakingStrategy","zh"],
+    before: "应用心输出量原理：心输出量（CO）= 心率（HR）× 搏出量（SV）。在心动过速期间，舒张期缩短，从而降低了搏出量和心输出量。选择代表心输出量减少的全身性评估发现（肺、脑、血压、心肌），排除正常的外周参数。",
+    after: "应用心输出量原理：心输出量（CO）= 心率（HR）× 搏出量（SV）。在心动过速期间，舒张期缩短，搏出量可能减少；只要心率加快能够代偿，心输出量可保持稳定，但当心率加快不再能抵消搏出量的减少时，心输出量就会下降。选择代表心输出量减少的全身性评估发现（肺、脑、血压、心肌），排除本身不能说明灌注减少的发现。",
   }),
   setValue({
     id: ID,
