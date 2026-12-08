@@ -1,0 +1,1495 @@
+[
+ {
+  "bank": "banks/claude-canonical.json",
+  "case": "opus2_case_code_status_01",
+  "partIndex": 2,
+  "partId": "opus2_case_code_status_q2",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_1",
+  "capped": false,
+  "flag": null,
+  "note": "0800 anchor; stage_1 ends with Reeves' 0800 reply, no key disclosed"
+ },
+ {
+  "bank": "banks/claude-canonical.json",
+  "case": "opus2_case_code_status_01",
+  "partIndex": 3,
+  "partId": "opus2_case_code_status_q3",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_2",
+  "capped": false,
+  "flag": null,
+  "note": "1030 anchor; stage_2 holds the 0930-1030 data"
+ },
+ {
+  "bank": "banks/claude-canonical.json",
+  "case": "opus2_case_code_status_01",
+  "partIndex": 4,
+  "partId": "opus2_case_code_status_q4",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_2",
+  "capped": false,
+  "flag": "leak-limited",
+  "note": "1100 anchor, but stage_3 shows the DNAR/DNI outcome; gate at stage_2 and let the stem carry the RRT trigger"
+ },
+ {
+  "bank": "banks/claude-canonical.json",
+  "case": "opus1_case_tha_discharge_lep_01",
+  "partIndex": 4,
+  "partId": "opus1_case_tha_discharge_lep_01_q4",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_pod2",
+  "capped": false,
+  "flag": null,
+  "note": "POD2 anchor"
+ },
+ {
+  "bank": "banks/claude-canonical.json",
+  "case": "opus1_case_tha_discharge_lep_01",
+  "partIndex": 5,
+  "partId": "opus1_case_tha_discharge_lep_01_q5",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_pod2",
+  "capped": false,
+  "flag": null,
+  "note": "POD2 anchor; the interpreter-scheduling key is only in stage_pod3"
+ },
+ {
+  "bank": "banks/claude-canonical.json",
+  "case": "opus20_case_cdiff_01",
+  "partIndex": 1,
+  "partId": "opus20_case_cdiff_01_q1",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_1",
+  "capped": false,
+  "flag": null,
+  "note": "Stage 1 data needed"
+ },
+ {
+  "bank": "banks/claude-canonical.json",
+  "case": "opus20_case_cdiff_01",
+  "partIndex": 2,
+  "partId": "opus20_case_cdiff_01_q2",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_1",
+  "capped": false,
+  "flag": null,
+  "note": "Stage 1 anchor"
+ },
+ {
+  "bank": "banks/claude-canonical.json",
+  "case": "opus20_case_cdiff_01",
+  "partIndex": 3,
+  "partId": "opus20_case_cdiff_01_q3",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_2",
+  "capped": false,
+  "flag": null,
+  "note": "Stage 2 anchor"
+ },
+ {
+  "bank": "banks/claude-canonical.json",
+  "case": "opus20_case_cdiff_01",
+  "partIndex": 4,
+  "partId": "opus20_case_cdiff_01_q4",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_2",
+  "capped": false,
+  "flag": null,
+  "note": "Stage 2 anchor; barrier cream is only mentioned in stage_3"
+ },
+ {
+  "bank": "banks/claude-canonical.json",
+  "case": "opus20_case_cdiff_01",
+  "partIndex": 5,
+  "partId": "opus20_case_cdiff_01_q5",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_2",
+  "capped": true,
+  "flag": null,
+  "note": "stage_3 says 'moisture barrier cream was applied at Stage 2' (P4 key) and the daughter's correct PPE (P3 key); never reachable before. P5/P6 stems carry their data, so cap at stage_2; stage_3 stays unrevealed"
+ },
+ {
+  "bank": "banks/claude-canonical.json",
+  "case": "opus20_case_cdiff_01",
+  "partIndex": 6,
+  "partId": "opus20_case_cdiff_01_q6",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_2",
+  "capped": true,
+  "flag": null,
+  "note": "stage_3 says 'moisture barrier cream was applied at Stage 2' (P4 key) and the daughter's correct PPE (P3 key); never reachable before. P5/P6 stems carry their data, so cap at stage_2; stage_3 stays unrevealed"
+ },
+ {
+  "bank": "banks/claude-canonical.json",
+  "case": "opus_case_warfarin_bridge_01",
+  "partIndex": 1,
+  "partId": "opus_case_warfarin_bridge_q1",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_1",
+  "capped": false,
+  "flag": null,
+  "note": "Stage 1 anchor; INR result is in stage_1"
+ },
+ {
+  "bank": "banks/claude-canonical.json",
+  "case": "opus_case_warfarin_bridge_01",
+  "partIndex": 2,
+  "partId": "opus_case_warfarin_bridge_q2",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_1",
+  "capped": false,
+  "flag": null,
+  "note": "Stage 1 anchor; reconciliation list is in stage_1"
+ },
+ {
+  "bank": "banks/claude-canonical.json",
+  "case": "opus_case_warfarin_bridge_01",
+  "partIndex": 3,
+  "partId": "opus_case_warfarin_bridge_q3",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_1",
+  "capped": true,
+  "flag": null,
+  "note": "stage_2 narrates the provider discontinuing ibuprofen and continuing the enoxaparin bridge (P1/P2 keys); stage_3 states successful injection demo (P3 cue). Stems of P3-P6 carry their situations, so cap the case at stage_1"
+ },
+ {
+  "bank": "banks/claude-canonical.json",
+  "case": "opus_case_warfarin_bridge_01",
+  "partIndex": 4,
+  "partId": "opus_case_warfarin_bridge_q4",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_1",
+  "capped": true,
+  "flag": null,
+  "note": "stage_2 narrates the provider discontinuing ibuprofen and continuing the enoxaparin bridge (P1/P2 keys); stage_3 states successful injection demo (P3 cue). Stems of P3-P6 carry their situations, so cap the case at stage_1"
+ },
+ {
+  "bank": "banks/claude-canonical.json",
+  "case": "opus_case_warfarin_bridge_01",
+  "partIndex": 5,
+  "partId": "opus_case_warfarin_bridge_q5",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_1",
+  "capped": true,
+  "flag": null,
+  "note": "stage_2 narrates the provider discontinuing ibuprofen and continuing the enoxaparin bridge (P1/P2 keys); stage_3 states successful injection demo (P3 cue). Stems of P3-P6 carry their situations, so cap the case at stage_1"
+ },
+ {
+  "bank": "banks/claude-canonical.json",
+  "case": "opus_case_warfarin_bridge_01",
+  "partIndex": 6,
+  "partId": "opus_case_warfarin_bridge_q6",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_1",
+  "capped": true,
+  "flag": null,
+  "note": "stage_2 narrates the provider discontinuing ibuprofen and continuing the enoxaparin bridge (P1/P2 keys); stage_3 states successful injection demo (P3 cue). Stems of P3-P6 carry their situations, so cap the case at stage_1"
+ },
+ {
+  "bank": "banks/claude-canonical.json",
+  "case": "opus22_case_postpartum_intrusive_thoughts_01",
+  "partIndex": 1,
+  "partId": "opus22_case_postpartum_intrusive_thoughts_01_q1",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_1_intake",
+  "capped": false,
+  "flag": null,
+  "note": "Stage 1 anchor"
+ },
+ {
+  "bank": "banks/claude-canonical.json",
+  "case": "opus22_case_postpartum_intrusive_thoughts_01",
+  "partIndex": 2,
+  "partId": "opus22_case_postpartum_intrusive_thoughts_01_q2",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_1_intake",
+  "capped": false,
+  "flag": null,
+  "note": "Stage 1 anchor"
+ },
+ {
+  "bank": "banks/claude-canonical.json",
+  "case": "opus22_case_postpartum_intrusive_thoughts_01",
+  "partIndex": 4,
+  "partId": "opus22_case_postpartum_intrusive_thoughts_01_q4",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_2_follow_up",
+  "capped": false,
+  "flag": null,
+  "note": "Stage 2 anchor; sibling P3 already at stage_2"
+ },
+ {
+  "bank": "banks/gemini-canonical.json",
+  "case": "gemini_gap_case_hypertension_lifestyle_02",
+  "partIndex": 4,
+  "partId": "gemini_gap_case_htn_lifestyle_02_q4",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_htn_followup",
+  "capped": false,
+  "flag": null,
+  "note": "'evaluates the clinical results at the 3-month follow-up' needs the follow-up note (BP, weight, activity); stage was never shown"
+ },
+ {
+  "bank": "banks/gemini-canonical.json",
+  "case": "gemini_gap_case_palliative_care_03",
+  "partIndex": 4,
+  "partId": "gemini_gap_case_palliative_care_03_q4",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_hospice_followup",
+  "capped": false,
+  "flag": null,
+  "note": "'reassesses the client 4 hours later. Which findings indicate success' = the 4-hour progress note (sibling P2 already gated there)"
+ },
+ {
+  "bank": "banks/gemini-canonical.json",
+  "case": "gemini_gap_case_postpartum_depression_04",
+  "partIndex": 2,
+  "partId": "gemini_gap_case_postpartum_depression_04_q2",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_safety_assessment",
+  "capped": false,
+  "flag": null,
+  "note": "'Based on the nursing safety interview' needs the safety-interview stage; it states findings, not the action"
+ },
+ {
+  "bank": "banks/gemini-canonical.json",
+  "case": "gemini_gap_case_pediatric_diabetes_03",
+  "partIndex": 4,
+  "partId": "gemini_gap_case_pediatric_diabetes_03_q4",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_education",
+  "capped": false,
+  "flag": null,
+  "note": "'reviewing the exercise and school plan' needs the stage that says he plays soccer; the 'thigh' key depends on it"
+ },
+ {
+  "bank": "banks/gemini-canonical.json",
+  "case": "gemini_gap_case_chronic_hf_05",
+  "partIndex": 1,
+  "partId": "gemini_gap_case_chronic_hf_05_q1",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_exacerbation",
+  "capped": false,
+  "flag": null,
+  "note": "'Which finding from the telehealth call' needs the telehealth stage; it reports findings only"
+ },
+ {
+  "bank": "banks/gpt-canonical.json",
+  "case": "gpt_case_premium_2026_06_10_case01_preventive_screening",
+  "partIndex": 3,
+  "partId": "gpt_case_premium_2026_06_10_case01_mc_positive_fit_03",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "follow_up",
+  "capped": false,
+  "flag": null,
+  "note": "positive FIT result is in the 'Two weeks later' stage"
+ },
+ {
+  "bank": "banks/gpt-canonical.json",
+  "case": "gpt_case_premium_2026_06_10_case02_caregiver_burden",
+  "partIndex": 5,
+  "partId": "gpt_case_premium_2026_06_10_case02_or_family_plan_05",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "one_month",
+  "capped": false,
+  "flag": null,
+  "note": "follow-up family meeting uses the 'One month later' constraints (sibling P4 already there)"
+ },
+ {
+  "bank": "banks/gpt-canonical.json",
+  "case": "gpt_case_premium_2026_06_10_case03_chronic_self_management",
+  "partIndex": 5,
+  "partId": "gpt_case_premium_2026_06_10_case03_or_followup_05",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "three_weeks",
+  "capped": false,
+  "flag": null,
+  "note": "'at the three-week visit' needs the photo log in the 'Three weeks later' stage"
+ },
+ {
+  "bank": "banks/gpt-canonical.json",
+  "case": "gpt_case_premium_2026_06_10_case04_pressure_injury_rehab",
+  "partIndex": 3,
+  "partId": "gpt_case_premium_2026_06_10_case04_mc_first_action_03",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "day_three",
+  "capped": false,
+  "flag": null,
+  "note": "'after finding the nonblanchable sacral redness' = the day-3 stage"
+ },
+ {
+  "bank": "banks/gpt-canonical.json",
+  "case": "gpt_case_premium_2026_06_10_case04_pressure_injury_rehab",
+  "partIndex": 4,
+  "partId": "gpt_case_premium_2026_06_10_case04_sata_prevention_04",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "day_three",
+  "capped": false,
+  "flag": null,
+  "note": "keyed 'instead of a donut cushion' depends on the day-3 stage"
+ },
+ {
+  "bank": "banks/gpt-canonical.json",
+  "case": "gpt_case_premium_2026_06_10_case04_pressure_injury_rehab",
+  "partIndex": 5,
+  "partId": "gpt_case_premium_2026_06_10_case04_or_heel_action_05",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "day_three",
+  "capped": false,
+  "flag": null,
+  "note": "boggy heels are a day-3 finding"
+ },
+ {
+  "bank": "banks/gpt-canonical.json",
+  "case": "gpt_case_gap_2026_06_11_case_tls_01",
+  "partIndex": 1,
+  "partId": "gpt_case_gap_2026_06_11_case_tls_01_q1",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage1",
+  "capped": false,
+  "flag": null,
+  "note": "'Using the Stage 1 data'"
+ },
+ {
+  "bank": "banks/gpt-canonical.json",
+  "case": "gpt_case_gap_2026_06_11_case_tls_01",
+  "partIndex": 2,
+  "partId": "gpt_case_gap_2026_06_11_case_tls_01_q2",
+  "before": "stage1",
+  "after": "stage2",
+  "capped": false,
+  "flag": "partial-cue",
+  "note": "'using the Stage 1 and Stage 2 data'; stage 2 mentions emergency hyperkalemia protocol orders, which the stem asks the learner to use anyway"
+ },
+ {
+  "bank": "banks/gpt-canonical.json",
+  "case": "gpt_case_gap_2026_06_11_case_tls_01",
+  "partIndex": 3,
+  "partId": "gpt_case_gap_2026_06_11_case_tls_01_q3",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage2",
+  "capped": false,
+  "flag": null,
+  "note": "orders entered while dialysis access is arranged = stage 2; treatment response is only in stage 3"
+ },
+ {
+  "bank": "banks/gpt-canonical.json",
+  "case": "gpt_case_gap_2026_06_11_case_tls_01",
+  "partIndex": 4,
+  "partId": "gpt_case_gap_2026_06_11_case_tls_01_q4",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage1",
+  "capped": false,
+  "flag": null,
+  "note": "'At Stage 1' calculation"
+ },
+ {
+  "bank": "banks/gpt-canonical.json",
+  "case": "gpt_case_gap_2026_06_11_case_tls_01",
+  "partIndex": 5,
+  "partId": "gpt_case_gap_2026_06_11_case_tls_01_q5",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage2",
+  "capped": true,
+  "flag": null,
+  "note": "stage3 opens 'After IV calcium gluconate, insulin with dextrose, and initiation of dialysis', P3's ordered key, never reachable before. P5 rows carry the stage 3 values, so cap at stage2"
+ },
+ {
+  "bank": "banks/gpt-canonical.json",
+  "case": "gpt_gap_2026_06_12_nonmcq_balanced_case_post_fall_ltc_02",
+  "partIndex": 1,
+  "partId": "gpt_gap_2026_06_12_nonmcq_balanced_case_post_fall_ltc_02_q1",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_1_found",
+  "capped": false,
+  "flag": null,
+  "note": "'Stage 1 describes a resident found on the floor'"
+ },
+ {
+  "bank": "banks/gpt-canonical.json",
+  "case": "gpt_gap_2026_06_12_nonmcq_balanced_case_post_fall_ltc_02",
+  "partIndex": 2,
+  "partId": "gpt_gap_2026_06_12_nonmcq_balanced_case_post_fall_ltc_02_q2",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_2_assessment",
+  "capped": false,
+  "flag": null,
+  "note": "'Using Stage 2 data'"
+ },
+ {
+  "bank": "banks/gpt-canonical.json",
+  "case": "gpt_gap_2026_06_12_nonmcq_balanced_case_post_fall_ltc_02",
+  "partIndex": 4,
+  "partId": "gpt_gap_2026_06_12_nonmcq_balanced_case_post_fall_ltc_02_q4",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_2_assessment",
+  "capped": false,
+  "flag": null,
+  "note": "follows provider notification about the stage 2 findings; keeps the assessment visible"
+ },
+ {
+  "bank": "banks/gpt-canonical.json",
+  "case": "gpt_gap_2026_06_12_nonmcq_balanced_case_post_fall_ltc_02",
+  "partIndex": 5,
+  "partId": "gpt_gap_2026_06_12_nonmcq_balanced_case_post_fall_ltc_02_q5",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_3_review",
+  "capped": false,
+  "flag": "partial-cue",
+  "note": "'Stage 3 includes an interdisciplinary fall-risk review'; the review lists topics that line up with the appropriate strategies"
+ },
+ {
+  "bank": "banks/gpt-canonical.json",
+  "case": "gpt_gap_2026_06_12_nonmcq_balanced_case_pressure_injury_nutrition_03",
+  "partIndex": 1,
+  "partId": "gpt_gap_2026_06_12_nonmcq_balanced_case_pressure_injury_nutrition_03_q1",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_1_skin",
+  "capped": false,
+  "flag": null,
+  "note": "'Using Stage 1 assessment data'"
+ },
+ {
+  "bank": "banks/gpt-canonical.json",
+  "case": "gpt_gap_2026_06_12_nonmcq_balanced_case_pressure_injury_nutrition_03",
+  "partIndex": 2,
+  "partId": "gpt_gap_2026_06_12_nonmcq_balanced_case_pressure_injury_nutrition_03_q2",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_1_skin",
+  "capped": false,
+  "flag": null,
+  "note": "'after Stage 1'"
+ },
+ {
+  "bank": "banks/gpt-canonical.json",
+  "case": "gpt_gap_2026_06_12_nonmcq_balanced_case_pressure_injury_nutrition_03",
+  "partIndex": 4,
+  "partId": "gpt_gap_2026_06_12_nonmcq_balanced_case_pressure_injury_nutrition_03_q4",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_1_skin",
+  "capped": true,
+  "flag": "partial-cue",
+  "note": "stage_2 'Heel protectors and moisture barrier are stocked' cues P4 (and P3) keys; P4/P5 stems carry their data, so cap at stage_1"
+ },
+ {
+  "bank": "banks/gpt-canonical.json",
+  "case": "gpt_gap_2026_06_12_nonmcq_balanced_case_pressure_injury_nutrition_03",
+  "partIndex": 5,
+  "partId": "gpt_gap_2026_06_12_nonmcq_balanced_case_pressure_injury_nutrition_03_q5",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_1_skin",
+  "capped": true,
+  "flag": null,
+  "note": "stage_2 'Heel protectors and moisture barrier are stocked' cues P4 (and P3) keys; P4/P5 stems carry their data, so cap at stage_1"
+ },
+ {
+  "bank": "banks/gpt-canonical.json",
+  "case": "gpt_gap_2026_06_12_nonmcq_balanced_case_delirium_family_04",
+  "partIndex": 1,
+  "partId": "gpt_gap_2026_06_12_nonmcq_balanced_case_delirium_family_04_q1",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_1_risk",
+  "capped": false,
+  "flag": null,
+  "note": "'Using Stage 1 data'"
+ },
+ {
+  "bank": "banks/gpt-canonical.json",
+  "case": "gpt_gap_2026_06_12_nonmcq_balanced_case_delirium_family_04",
+  "partIndex": 2,
+  "partId": "gpt_gap_2026_06_12_nonmcq_balanced_case_delirium_family_04_q2",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_2_change",
+  "capped": false,
+  "flag": null,
+  "note": "'Stage 2 describes an acute change'"
+ },
+ {
+  "bank": "banks/gpt-canonical.json",
+  "case": "gpt_gap_2026_06_12_nonmcq_balanced_case_delirium_family_04",
+  "partIndex": 5,
+  "partId": "gpt_gap_2026_06_12_nonmcq_balanced_case_delirium_family_04_q5",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_2_change",
+  "capped": true,
+  "flag": null,
+  "note": "stage_3 says the nurse reviews 'glasses and hearing aids, sleep routine' (cues P4 keys, never reachable before); P5 stem states teaching is complete, so cap at stage_2"
+ },
+ {
+  "bank": "banks/gpt-canonical.json",
+  "case": "gpt_gap_2026_06_12_nonmcq_balanced_b_case_wound_teachback_04",
+  "partIndex": 3,
+  "partId": "gpt_gap_2026_06_12_nonmcq_balanced_b_case_wound_teachback_04_q3",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_2_teachback",
+  "capped": false,
+  "flag": null,
+  "note": "'Which Stage 2 finding'"
+ },
+ {
+  "bank": "banks/gpt-canonical.json",
+  "case": "gpt_gap_2026_06_12_nonmcq_balanced_b_case_wound_teachback_04",
+  "partIndex": 4,
+  "partId": "gpt_gap_2026_06_12_nonmcq_balanced_b_case_wound_teachback_04_q4",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_2_teachback",
+  "capped": false,
+  "flag": "leak-limited",
+  "note": "Stage 3 measurement is in the stem; stage 3 also lists the re-teaching steps that key P5, so neither P4 nor P5 opens it"
+ },
+ {
+  "bank": "banks/gpt-canonical.json",
+  "case": "gpt_gap_2026_06_12_nonmcq_balanced_b_case_wound_teachback_04",
+  "partIndex": 5,
+  "partId": "gpt_gap_2026_06_12_nonmcq_balanced_b_case_wound_teachback_04_q5",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_2_teachback",
+  "capped": false,
+  "flag": "leak-limited",
+  "note": "'during the Stage 3 home visit', but stage 3 lists the re-teaching actions (the key)"
+ },
+ {
+  "bank": "banks/gpt-canonical.json",
+  "case": "gpt_2026_06_16_case_postpartum_preeclampsia_severe_01",
+  "partIndex": 2,
+  "partId": "gpt_2026_06_16_case_postpartum_preeclampsia_severe_01_q2",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage1",
+  "capped": false,
+  "flag": null,
+  "note": "'At ED arrival' = stage 1 ED assessment"
+ },
+ {
+  "bank": "banks/gpt-canonical.json",
+  "case": "gpt_2026_06_16_case_postpartum_preeclampsia_severe_01",
+  "partIndex": 6,
+  "partId": "gpt_2026_06_16_case_postpartum_preeclampsia_severe_01_q6",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage2",
+  "capped": true,
+  "flag": null,
+  "note": "stage3 states magnesium continuing after the loading dose and nifedipine for BP control (cues P4/P5 keys), never reachable before; P6 rows carry the 1:30 PM values, so cap at stage2"
+ },
+ {
+  "bank": "banks/gpt-canonical.json",
+  "case": "gpt_case_acute_hemolytic_transfusion_reaction_01",
+  "partIndex": 1,
+  "partId": "gpt_case_acute_hemolytic_transfusion_reaction_01_q1",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_1",
+  "capped": false,
+  "flag": null,
+  "note": "'Using the Stage 1 update'"
+ },
+ {
+  "bank": "banks/gpt-canonical.json",
+  "case": "gpt_case_acute_hemolytic_transfusion_reaction_01",
+  "partIndex": 2,
+  "partId": "gpt_case_acute_hemolytic_transfusion_reaction_01_q2",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_1",
+  "capped": false,
+  "flag": null,
+  "note": "'At Stage 1'"
+ },
+ {
+  "bank": "banks/gpt-canonical.json",
+  "case": "gpt_case_acute_hemolytic_transfusion_reaction_01",
+  "partIndex": 3,
+  "partId": "gpt_case_acute_hemolytic_transfusion_reaction_01_q3",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_1",
+  "capped": false,
+  "flag": null,
+  "note": "'At Stage 1'"
+ },
+ {
+  "bank": "banks/gpt-canonical.json",
+  "case": "gpt_case_acute_hemolytic_transfusion_reaction_01",
+  "partIndex": 4,
+  "partId": "gpt_case_acute_hemolytic_transfusion_reaction_01_q4",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_1",
+  "capped": false,
+  "flag": null,
+  "note": "'At Stage 1'; stage 1 has no actions"
+ },
+ {
+  "bank": "banks/gpt-canonical.json",
+  "case": "gpt_case_acute_hemolytic_transfusion_reaction_01",
+  "partIndex": 5,
+  "partId": "gpt_case_acute_hemolytic_transfusion_reaction_01_q5",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_1",
+  "capped": true,
+  "flag": null,
+  "note": "stage_2 title/body ('after transfusion stopped and saline bolus started', blood bank requests the unit with tubing) give P4 keys; stage_3 ICU transfer gives P5 key. P5 stem and P6 rows carry their data, so cap at stage_1"
+ },
+ {
+  "bank": "banks/gpt-canonical.json",
+  "case": "gpt_case_acute_hemolytic_transfusion_reaction_01",
+  "partIndex": 6,
+  "partId": "gpt_case_acute_hemolytic_transfusion_reaction_01_q6",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_1",
+  "capped": true,
+  "flag": null,
+  "note": "stage_2 title/body ('after transfusion stopped and saline bolus started', blood bank requests the unit with tubing) give P4 keys; stage_3 ICU transfer gives P5 key. P5 stem and P6 rows carry their data, so cap at stage_1"
+ },
+ {
+  "bank": "banks/gpt-canonical.json",
+  "case": "gpt_case_svc_syndrome_01",
+  "partIndex": 1,
+  "partId": "gpt_case_svc_syndrome_01_q1",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_1",
+  "capped": false,
+  "flag": null,
+  "note": "'admission and Stage 1 findings'"
+ },
+ {
+  "bank": "banks/gpt-canonical.json",
+  "case": "gpt_case_svc_syndrome_01",
+  "partIndex": 2,
+  "partId": "gpt_case_svc_syndrome_01_q2",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_1",
+  "capped": false,
+  "flag": null,
+  "note": "'At Stage 1'"
+ },
+ {
+  "bank": "banks/gpt-canonical.json",
+  "case": "gpt_case_svc_syndrome_01",
+  "partIndex": 3,
+  "partId": "gpt_case_svc_syndrome_01_q3",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_2",
+  "capped": false,
+  "flag": null,
+  "note": "'At Stage 2'"
+ },
+ {
+  "bank": "banks/gpt-canonical.json",
+  "case": "gpt_case_svc_syndrome_01",
+  "partIndex": 4,
+  "partId": "gpt_case_svc_syndrome_01_q4",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_2",
+  "capped": false,
+  "flag": null,
+  "note": "'At Stage 2'; escalation actions only appear in stage 3"
+ },
+ {
+  "bank": "banks/gpt-canonical.json",
+  "case": "gpt_case_svc_syndrome_01",
+  "partIndex": 5,
+  "partId": "gpt_case_svc_syndrome_01_q5",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_2",
+  "capped": false,
+  "flag": null,
+  "note": "the infiltrated IV is a stage 2 event; stage 3 (new IV site) stays hidden"
+ },
+ {
+  "bank": "banks/gpt-canonical.json",
+  "case": "gpt_case_svc_syndrome_01",
+  "partIndex": 6,
+  "partId": "gpt_case_svc_syndrome_01_q6",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_2",
+  "capped": true,
+  "flag": null,
+  "note": "stage_3 narrates the escalation, oxygen increase, HOB 45 and the left-lower-extremity IV (P4/P5 keys), never reachable before; P6 rows carry the stage 3 values, so cap at stage_2"
+ },
+ {
+  "bank": "banks/gpt-canonical.json",
+  "case": "gpt_2026_06_19_case_ici_pneumonitis_01",
+  "partIndex": 2,
+  "partId": "gpt_2026_06_19_case_ici_pneumonitis_01_q2",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_1",
+  "capped": false,
+  "flag": null,
+  "note": "'At Stage 1'"
+ },
+ {
+  "bank": "banks/gpt-canonical.json",
+  "case": "gpt_2026_06_19_case_ici_pneumonitis_01",
+  "partIndex": 3,
+  "partId": "gpt_2026_06_19_case_ici_pneumonitis_01_q3",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_2",
+  "capped": false,
+  "flag": null,
+  "note": "'Which ordered intervention' needs the stage 2 orders"
+ },
+ {
+  "bank": "banks/gpt-canonical.json",
+  "case": "gpt_2026_06_19_case_ici_pneumonitis_01",
+  "partIndex": 4,
+  "partId": "gpt_2026_06_19_case_ici_pneumonitis_01_q4",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_2",
+  "capped": false,
+  "flag": null,
+  "note": "'At Stage 2'"
+ },
+ {
+  "bank": "banks/gpt-canonical.json",
+  "case": "gpt_2026_06_19_case_ici_pneumonitis_01",
+  "partIndex": 5,
+  "partId": "gpt_2026_06_19_case_ici_pneumonitis_01_q5",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_2",
+  "capped": false,
+  "flag": null,
+  "note": "'At Stage 2, place the ordered nursing actions' needs the orders"
+ },
+ {
+  "bank": "banks/gpt-canonical.json",
+  "case": "gpt_2026_06_19_case_ici_pneumonitis_01",
+  "partIndex": 6,
+  "partId": "gpt_2026_06_19_case_ici_pneumonitis_01_q6",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_2",
+  "capped": true,
+  "flag": null,
+  "note": "stage_3 states oncology will re-evaluate treatment after recovery (P4 key), never reachable before; P6 rows carry the values, so cap at stage_2. stage_2's order list is the data P3-P5 prioritise"
+ },
+ {
+  "bank": "banks/gpt-canonical.json",
+  "case": "gpt_case_taco_vs_trali_01",
+  "partIndex": 1,
+  "partId": "gpt_case_taco_vs_trali_01_q1",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_2",
+  "capped": false,
+  "flag": null,
+  "note": "'Highlight the Stage 2 findings'"
+ },
+ {
+  "bank": "banks/gpt-canonical.json",
+  "case": "gpt_case_taco_vs_trali_01",
+  "partIndex": 3,
+  "partId": "gpt_case_taco_vs_trali_01_q3",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_2",
+  "capped": false,
+  "flag": null,
+  "note": "'At Stage 2'"
+ },
+ {
+  "bank": "banks/gpt-canonical.json",
+  "case": "gpt_case_taco_vs_trali_01",
+  "partIndex": 5,
+  "partId": "gpt_case_taco_vs_trali_01_q5",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_2",
+  "capped": false,
+  "flag": null,
+  "note": "'At Stage 2'; the interventions only appear in stage 3"
+ },
+ {
+  "bank": "banks/gpt-canonical.json",
+  "case": "gpt_case_taco_vs_trali_01",
+  "partIndex": 6,
+  "partId": "gpt_case_taco_vs_trali_01_q6",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_2",
+  "capped": true,
+  "flag": null,
+  "note": "stage_3 narrates stop transfusion, NS KVO with new tubing, high Fowler's, oxygen, provider, furosemide (P4/P5 keys), never reachable before. P6 options carry the findings, so cap at stage_2"
+ },
+ {
+  "bank": "banks/gpt-canonical.json",
+  "case": "gpt_case_hipaa_disclosure_breach_01",
+  "partIndex": 1,
+  "partId": "gpt_case_hipaa_disclosure_breach_01_q1",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_1",
+  "capped": false,
+  "flag": null,
+  "note": "'events from the morning' are listed in stage 1"
+ },
+ {
+  "bank": "banks/gpt-canonical.json",
+  "case": "gpt_case_hipaa_disclosure_breach_01",
+  "partIndex": 3,
+  "partId": "gpt_case_hipaa_disclosure_breach_01_q3",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_1",
+  "capped": false,
+  "flag": null,
+  "note": "stage 1 events"
+ },
+ {
+  "bank": "banks/gpt-canonical.json",
+  "case": "gpt_case_hipaa_disclosure_breach_01",
+  "partIndex": 5,
+  "partId": "gpt_case_hipaa_disclosure_breach_01_q5",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_1",
+  "capped": false,
+  "flag": null,
+  "note": "Casey's access is a stage 1 event"
+ },
+ {
+  "bank": "banks/gpt-canonical.json",
+  "case": "gpt_case_hipaa_disclosure_breach_01",
+  "partIndex": 6,
+  "partId": "gpt_case_hipaa_disclosure_breach_01_q6",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_1",
+  "capped": true,
+  "flag": null,
+  "note": "stage_2/stage_3 narrate the charge-nurse escalation and the formal breach investigation of Casey's access (P3/P5 keys), never reachable before; P6 options carry the findings, so cap at stage_1"
+ },
+ {
+  "bank": "banks/gpt-canonical.json",
+  "case": "gpt_case_lateral_incivility_01",
+  "partIndex": 1,
+  "partId": "gpt_case_lateral_incivility_01_q1",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_1",
+  "capped": false,
+  "flag": null,
+  "note": "'Stage 1: Highlight'"
+ },
+ {
+  "bank": "banks/gpt-canonical.json",
+  "case": "gpt_case_lateral_incivility_01",
+  "partIndex": 2,
+  "partId": "gpt_case_lateral_incivility_01_q2",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_1",
+  "capped": false,
+  "flag": null,
+  "note": "'Stage 1: Classify'"
+ },
+ {
+  "bank": "banks/gpt-canonical.json",
+  "case": "gpt_case_lateral_incivility_01",
+  "partIndex": 6,
+  "partId": "gpt_case_lateral_incivility_01_q6",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_2",
+  "capped": true,
+  "flag": null,
+  "note": "stage_3 narrates Marcus's interventions (P3-P5 territory), never reachable before; P6 options carry the findings, so cap at the pre-PR maximum"
+ },
+ {
+  "bank": "banks/gpt-canonical.json",
+  "case": "gpt_case_clozapine_toxicity_01",
+  "partIndex": 1,
+  "partId": "gpt_case_clozapine_toxicity_01_q1",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_2",
+  "capped": false,
+  "flag": null,
+  "note": "'Stage 2 data are now available'"
+ },
+ {
+  "bank": "banks/gpt-canonical.json",
+  "case": "gpt_case_caregiver_role_strain_dementia_01",
+  "partIndex": 1,
+  "partId": "gpt_case_caregiver_role_strain_dementia_01_q1",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_1",
+  "capped": false,
+  "flag": null,
+  "note": "'Using the Stage 1 home-visit data'"
+ },
+ {
+  "bank": "banks/gpt-canonical.json",
+  "case": "gpt_case_caregiver_role_strain_dementia_01",
+  "partIndex": 2,
+  "partId": "gpt_case_caregiver_role_strain_dementia_01_q2",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_2",
+  "capped": false,
+  "flag": null,
+  "note": "'At Stage 2'"
+ },
+ {
+  "bank": "banks/gpt-canonical.json",
+  "case": "gpt_case_caregiver_role_strain_dementia_01",
+  "partIndex": 5,
+  "partId": "gpt_case_caregiver_role_strain_dementia_01_q5",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_1",
+  "capped": false,
+  "flag": null,
+  "note": "'During Stage 1'"
+ },
+ {
+  "bank": "banks/gpt-canonical.json",
+  "case": "gpt_case_caregiver_role_strain_dementia_01",
+  "partIndex": 6,
+  "partId": "gpt_case_caregiver_role_strain_dementia_01_q6",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_2",
+  "capped": true,
+  "flag": null,
+  "note": "stage_3 says the nurse coordinated social work and contacted the provider (P2 key), never reachable before; P6 rows carry the follow-up findings, so cap at stage_2"
+ },
+ {
+  "bank": "banks/gpt-canonical.json",
+  "case": "gpt_case_nine_month_well_child_safety_01",
+  "partIndex": 1,
+  "partId": "gpt_case_nine_month_well_child_safety_01_q1",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_1",
+  "capped": false,
+  "flag": null,
+  "note": "'Highlight the Stage 1 findings'"
+ },
+ {
+  "bank": "banks/gpt-canonical.json",
+  "case": "gpt_case_nine_month_well_child_safety_01",
+  "partIndex": 3,
+  "partId": "gpt_case_nine_month_well_child_safety_01_q3",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_2",
+  "capped": false,
+  "flag": null,
+  "note": "'At Stage 2'"
+ },
+ {
+  "bank": "banks/gpt-canonical.json",
+  "case": "gpt_case_nine_month_well_child_safety_01",
+  "partIndex": 5,
+  "partId": "gpt_case_nine_month_well_child_safety_01_q5",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_2",
+  "capped": false,
+  "flag": null,
+  "note": "acetaminophen dosing disclosure is a stage 2 event; no actions in stage 2"
+ },
+ {
+  "bank": "banks/gpt-canonical.json",
+  "case": "gpt_case_opioid_recovery_relapse_risk_01",
+  "partIndex": 1,
+  "partId": "gpt_case_opioid_recovery_relapse_risk_01_q1",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_1",
+  "capped": false,
+  "flag": null,
+  "note": "'Highlight the Stage 1 findings'"
+ },
+ {
+  "bank": "banks/gpt-canonical.json",
+  "case": "gpt_case_pressure_injury_prevention_mobility_01",
+  "partIndex": 1,
+  "partId": "gpt_case_pressure_injury_prevention_mobility_01_q1",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_1",
+  "capped": false,
+  "flag": null,
+  "note": "'Using the baseline and Stage 1 data'"
+ },
+ {
+  "bank": "banks/gpt-canonical.json",
+  "case": "gpt_case_pressure_injury_prevention_mobility_01",
+  "partIndex": 2,
+  "partId": "gpt_case_pressure_injury_prevention_mobility_01_q2",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_1",
+  "capped": false,
+  "flag": null,
+  "note": "'At Stage 1'"
+ },
+ {
+  "bank": "banks/gpt-canonical.json",
+  "case": "gpt_case_pressure_injury_prevention_mobility_01",
+  "partIndex": 6,
+  "partId": "gpt_case_pressure_injury_prevention_mobility_01_q6",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_3",
+  "capped": false,
+  "flag": null,
+  "note": "'At Stage 3' evaluation"
+ },
+ {
+  "bank": "banks/hard-cases-canonical.json",
+  "case": "claude_cs_jun06_chest_tube_rrp_01",
+  "partIndex": 3,
+  "partId": "claude_cs_jun06_chest_tube_rrp_01_part_3",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_1330",
+  "capped": false,
+  "flag": null,
+  "note": "'At 1330' = the 1330 update"
+ },
+ {
+  "bank": "banks/hard-cases-canonical.json",
+  "case": "cs_sepsis_shock_01",
+  "partIndex": 2,
+  "partId": "cs_sepsis_shock_01_part_2",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_1600",
+  "capped": false,
+  "flag": "judgment",
+  "note": "'provider has confirmed septic shock' rests on the 1600 update (MAP 61 after bolus), which was never shown"
+ },
+ {
+  "bank": "banks/hard-cases-canonical.json",
+  "case": "cs_sepsis_shock_01",
+  "partIndex": 3,
+  "partId": "cs_sepsis_shock_01_part_3",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_1600",
+  "capped": false,
+  "flag": "judgment",
+  "note": "'Initial laboratory results' are the 1600 labs"
+ },
+ {
+  "bank": "banks/hard-cases-canonical.json",
+  "case": "opus_scc_case_01",
+  "partIndex": 3,
+  "partId": "opus_scc_case_01_q3",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_1",
+  "capped": false,
+  "flag": null,
+  "note": "'At Stage 1'"
+ },
+ {
+  "bank": "banks/hard-cases-canonical.json",
+  "case": "opus_scc_case_01",
+  "partIndex": 4,
+  "partId": "opus_scc_case_01_q4",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_2",
+  "capped": false,
+  "flag": null,
+  "note": "'Review the Clinical Course at Stage 2'"
+ },
+ {
+  "bank": "banks/hard-cases-canonical.json",
+  "case": "opus_scc_case_01",
+  "partIndex": 5,
+  "partId": "opus_scc_case_01_q5",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_2",
+  "capped": false,
+  "flag": null,
+  "note": "'At Stage 2' daughter's question"
+ },
+ {
+  "bank": "banks/hard-cases-canonical.json",
+  "case": "opus_icit_case_01",
+  "partIndex": 5,
+  "partId": "opus_icit_case_01_q5",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "opus_icit_stage_2",
+  "capped": false,
+  "flag": null,
+  "note": "'At Stage 2, the oncologist writes an order'"
+ },
+ {
+  "bank": "banks/hard-cases-canonical.json",
+  "case": "opus_icit_case_01",
+  "partIndex": 6,
+  "partId": "opus_icit_case_01_q6",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "opus_icit_stage_2",
+  "capped": true,
+  "flag": null,
+  "note": "stage_3 lists troponin/liver-enzyme q6-12h and glucose q4-6h monitoring and permanent ICI discontinuation (P4/P5 keys), never reachable before; P6 rows carry the values, so cap at stage_2"
+ },
+ {
+  "bank": "banks/hard-cases-canonical.json",
+  "case": "opus_tpn_case_mucositis_01",
+  "partIndex": 2,
+  "partId": "opus_tpn_case_mucositis_01_q2",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_1",
+  "capped": false,
+  "flag": "partial-cue",
+  "note": "'At Stage 1'; stage 1 says the nurse re-contacts the provider about the glucose trend. Sibling P1 already shows stage 1 first"
+ },
+ {
+  "bank": "banks/hard-cases-canonical.json",
+  "case": "opus_tpn_case_mucositis_01",
+  "partIndex": 4,
+  "partId": "opus_tpn_case_mucositis_01_q4",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_2",
+  "capped": false,
+  "flag": null,
+  "note": "'At Stage 2'"
+ },
+ {
+  "bank": "banks/hard-cases-canonical.json",
+  "case": "opus_tpn_case_mucositis_01",
+  "partIndex": 5,
+  "partId": "opus_tpn_case_mucositis_01_q5",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_2",
+  "capped": true,
+  "flag": null,
+  "note": "stage_3 narrates PICC removal and new access, vancomycin, insulin drip with reduced TPN rate, and analgesia before rinses (P2/P3/P4 keys), never reachable before; P5 rows carry the values, so cap at stage_2"
+ },
+ {
+  "bank": "banks/hard-cases-canonical.json",
+  "case": "opus3_iv_potassium_safety_case_01",
+  "partIndex": 1,
+  "partId": "opus3_iv_potassium_safety_case_01_q1",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage1",
+  "capped": false,
+  "flag": null,
+  "note": "'each finding in Stage 1'"
+ },
+ {
+  "bank": "banks/hard-cases-canonical.json",
+  "case": "opus3_iv_potassium_safety_case_01",
+  "partIndex": 2,
+  "partId": "opus3_iv_potassium_safety_case_01_q2",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage1",
+  "capped": false,
+  "flag": null,
+  "note": "'After reviewing the Stage 1 order'"
+ },
+ {
+  "bank": "banks/hard-cases-canonical.json",
+  "case": "opus4_case_postop_sbar_01",
+  "partIndex": 1,
+  "partId": "opus4_case_postop_sbar_01_q1",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_1_0900_1100",
+  "capped": false,
+  "flag": null,
+  "note": "'Stage 1'"
+ },
+ {
+  "bank": "banks/hard-cases-canonical.json",
+  "case": "opus4_case_postop_sbar_01",
+  "partIndex": 4,
+  "partId": "opus4_case_postop_sbar_01_q4",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_1_0900_1100",
+  "capped": true,
+  "flag": null,
+  "note": "stage_2 lists what the nurse organizes for the SBAR call (P3 key), newly reachable from P4; P4-P6 stems carry the 1200 facts, so cap at stage_1"
+ },
+ {
+  "bank": "banks/hard-cases-canonical.json",
+  "case": "opus4_case_postop_sbar_01",
+  "partIndex": 5,
+  "partId": "opus4_case_postop_sbar_01_q5",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_1_0900_1100",
+  "capped": true,
+  "flag": null,
+  "note": "stage_2 lists what the nurse organizes for the SBAR call (P3 key), newly reachable from P4; P4-P6 stems carry the 1200 facts, so cap at stage_1"
+ },
+ {
+  "bank": "banks/hard-cases-canonical.json",
+  "case": "opus4_case_postop_sbar_01",
+  "partIndex": 6,
+  "partId": "opus4_case_postop_sbar_01_q6",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage_1_0900_1100",
+  "capped": true,
+  "flag": "leak-limited",
+  "note": "stage_2 lists what the nurse organizes for the SBAR call (P3 key), newly reachable from P4; P4-P6 stems carry the 1200 facts, so cap at stage_1"
+ },
+ {
+  "bank": "banks/hard-cases-canonical.json",
+  "case": "opus12_case_inpatient_suicide_risk_01",
+  "partIndex": 2,
+  "partId": "opus12_case_inpatient_suicide_risk_01_q2",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage1",
+  "capped": false,
+  "flag": null,
+  "note": "'Stage 1'; 1:1 observation only appears in stage 2"
+ },
+ {
+  "bank": "banks/hard-cases-canonical.json",
+  "case": "opus12_case_inpatient_suicide_risk_01",
+  "partIndex": 4,
+  "partId": "opus12_case_inpatient_suicide_risk_01_q4",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage2",
+  "capped": false,
+  "flag": null,
+  "note": "'Stage 2'"
+ },
+ {
+  "bank": "banks/hard-cases-canonical.json",
+  "case": "opus12_case_inpatient_suicide_risk_01",
+  "partIndex": 5,
+  "partId": "opus12_case_inpatient_suicide_risk_01_q5",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage2",
+  "capped": true,
+  "flag": null,
+  "note": "stage3 says the psychiatrist continues 1:1 observation (P2 key), never reachable before; P5/P6 stems and rows carry the stage 3 facts, so cap at stage2"
+ },
+ {
+  "bank": "banks/hard-cases-canonical.json",
+  "case": "opus12_case_inpatient_suicide_risk_01",
+  "partIndex": 6,
+  "partId": "opus12_case_inpatient_suicide_risk_01_q6",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage2",
+  "capped": true,
+  "flag": null,
+  "note": "stage3 says the psychiatrist continues 1:1 observation (P2 key), never reachable before; P5/P6 stems and rows carry the stage 3 facts, so cap at stage2"
+ },
+ {
+  "bank": "banks/hard-cases-canonical.json",
+  "case": "gpt_case_aki_2026_06_16_case_prerenal_aki_hyperkalemia_01",
+  "partIndex": 2,
+  "partId": "gpt_case_aki_2026_06_16_case_prerenal_aki_hyperkalemia_01_q2",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage1",
+  "capped": false,
+  "flag": "partial-cue",
+  "note": "'At Stage 1' medication review"
+ },
+ {
+  "bank": "banks/hard-cases-canonical.json",
+  "case": "gpt_case_aki_2026_06_16_case_prerenal_aki_hyperkalemia_01",
+  "partIndex": 3,
+  "partId": "gpt_case_aki_2026_06_16_case_prerenal_aki_hyperkalemia_01_q3",
+  "before": {
+   "kind": "baseline"
+  },
+  "after": "stage2",
+  "capped": false,
+  "flag": "partial-cue",
+  "note": "'At Stage 2'"
+ }
+]
