@@ -1,12 +1,16 @@
 import assert from "node:assert/strict";
 import {
   getCorrectAnswer,
+  getInitialAnswer,
+  getOrderedResponseInitialOrder,
   gradeQuestion,
   isFullyCorrect,
   plusMinus,
   scoreQuestion,
   type AnswerState,
 } from "../../src/grading";
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import type { Question } from "../../src/types";
 
 const common = {
@@ -204,5 +208,43 @@ assert.deepEqual(
   { earned: 0, possible: 2 },
   "highlight over-selection must use the shared plus/minus floor",
 );
+
+// ordered_response must never open pre-solved, even when the bank stores
+// options in keyed order (Clanker P1 finding, 2026-12-08).
+{
+  const keyedOrderFixture = {
+    id: "grading_ordered_keyed_storage",
+    options: ["a", "b", "c", "d", "e"].map((id) => ({ id })),
+    correct: ["a", "b", "c", "d", "e"],
+  };
+  const first = getOrderedResponseInitialOrder(keyedOrderFixture);
+  assert.deepEqual(first, getOrderedResponseInitialOrder(keyedOrderFixture), "initial order must be deterministic");
+  assert.deepEqual([...first].sort(), ["a", "b", "c", "d", "e"], "initial order must be a permutation of the options");
+  first.forEach((id, index) => assert.notEqual(keyedOrderFixture.correct[index], id, "no option may start in its keyed position"));
+
+  const bankDir = join(import.meta.dirname, "..", "..", "banks");
+  let checked = 0;
+  const visit = (question: Question) => {
+    if (question.itemType === "case_study") {
+      question.caseStudy.questions.forEach((part) => visit(part as Question));
+      return;
+    }
+    if (question.itemType !== "ordered_response") return;
+    const initial = getInitialAnswer(question).optionIds ?? [];
+    assert.deepEqual([...initial].sort(), question.options.map((o) => o.id).sort(), `${question.id}: initial order must permute options`);
+    initial.forEach((id, index) =>
+      assert.notEqual(question.correct[index], id, `${question.id}: option ${id} must not start in its keyed position`),
+    );
+    assert.equal(gradeQuestion(question, { optionIds: initial }), false, `${question.id}: untouched answer must not grade correct`);
+    checked += 1;
+  };
+  for (const file of readdirSync(bankDir).filter((name) => name.endsWith("-canonical.json"))) {
+    const bank = JSON.parse(readFileSync(join(bankDir, file), "utf8"));
+    const items: Question[] = Array.isArray(bank) ? bank : bank.questions;
+    items.forEach(visit);
+  }
+  assert.ok(checked > 0, "expected ordered_response items in the canonical banks");
+  console.log(`ordered_response initial order checked on ${checked} bank items`);
+}
 
 console.log("grading tests passed");
