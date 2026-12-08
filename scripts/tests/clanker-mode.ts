@@ -1,4 +1,6 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { runInNewContext } from "node:vm";
 import "fake-indexeddb/auto";
 import { questionFingerprint } from "../../src/completedMemory";
 import type { QuestionRecord } from "../../src/types";
@@ -19,6 +21,31 @@ import {
 } from "../../src/clankerMode";
 import { openClankerStore } from "../../src/clankerStorage";
 import { baselinePart, typedBaselineCase } from "./typed-baseline-fixture";
+
+// Exercise the actual pre-React entry, including when browser storage is denied.
+const html = readFileSync(new URL("../../index.html", import.meta.url), "utf8");
+const startup = html.match(/<script>([\s\S]*?)<\/script>/)?.[1];
+assert(startup, "inline theme bootstrap missing");
+for (const [search, clanker] of [
+  ["", false], ["?dev=1", false], ["?clanker=1", false], ["?dev=1&clanker=0", false],
+  ["?dev=1&clanker=1", true], ["?clanker=%31&dev=1", true], ["?dev=0&dev=1&clanker=1", true],
+] as const) {
+  for (const denied of [false, true]) {
+    const dataset: Record<string, string> = {};
+    const reads: string[] = [];
+    runInNewContext(startup, {
+      URLSearchParams, location: { search }, document: { documentElement: { dataset } },
+      localStorage: { getItem(key: string) {
+        reads.push(key);
+        if (denied) throw new Error("Storage denied");
+        return JSON.stringify({ themeMode: "dark" });
+      } },
+    });
+    assert.equal(dataset.clanker === "1", clanker);
+    assert.equal(dataset.theme, clanker ? "light" : denied ? undefined : "dark");
+    assert.deepEqual(reads, clanker ? [] : ["nclex-settings"]);
+  }
+}
 
 const q = typedBaselineCase();
 for (const mutate of [

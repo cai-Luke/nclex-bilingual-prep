@@ -13,8 +13,16 @@
     <title>NCLEX Bilingual Prep</title>
     <script>
       try {
-        var s = JSON.parse(localStorage.getItem("nclex-settings") || "{}");
-        if (s.themeMode === "dark") document.documentElement.dataset.theme = "dark";
+        const params = new URLSearchParams(location.search);
+        const root = document.documentElement;
+        if (params.getAll("dev").includes("1") && params.getAll("clanker").includes("1")) {
+          // main.tsx uses this decision too. Set it before accessing learner preferences.
+          root.dataset.clanker = "1";
+          root.dataset.theme = "light";
+        } else {
+          const settings = JSON.parse(localStorage.getItem("nclex-settings") || "{}");
+          if (settings.themeMode === "dark") root.dataset.theme = "dark";
+        }
       } catch (e) {}
     </script>
   </head>
