@@ -9,7 +9,7 @@ export const ops: PatchOp[] = [
     id,
     path: ["bowtie", "actions", "tokens", 0, "zh"],
     before: "出院前启动恢复支持计划：赞助人、NA 后勤和 MAT 随访",
-    after: "出院前启动康复支持计划：联系康复互助导师，安排参加匿名戒毒互助会，并确认药物辅助治疗的随访安排。",
+    after: "出院前启动康复支持计划：联系康复互助导师，安排参加匿名戒毒互助会，并确认药物辅助治疗的随访安排",
   }),
   setValue({
     id,
