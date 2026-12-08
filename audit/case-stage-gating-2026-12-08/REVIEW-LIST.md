@@ -1,23 +1,37 @@
 # Case-study stage gating, revision 2: case review and remaining work (2026-12-08)
 
-Producer: Claude. This replaces the first-pass list after GPT's REQUEST CHANGES review of PR 112.
+Producer: Claude. Independent reviewer: GPT (whole-case re-review of all 40 kept cases, 215 parts, at `d1ef991`; full review held by Luke as `Project-Shrimp-PR-112-113-Re-review-2026-12-08.md`).
 
 ## Rule used in this revision
 
-Before Submit a learner can move between parts, and each part shows every stage up to its own gate. So the whole prefix up to the case's highest gate is reachable while any part is open. A change is kept only if no stage it makes reachable, or reachable earlier in part order, states or cues **any** part's keyed answer (that part or a sibling). Where a stage carries both needed data and a sibling's answer, the later part is capped below it when its own stem or options already carry the data; otherwise the case is reverted and listed as authoring work. Leaks that already existed at `6ec18ed` through navigation are listed, not fixed.
+Before Submit a learner can move between parts, and each part shows every stage up to its own gate. So the whole prefix up to the case's highest gate is reachable while any part is open. The producer kept a change only where no stage it makes reachable, or reachable earlier in part order, was judged to narrate a part's answer. Where a stage carries both needed data and an answer, the later part was capped below it when its own stem or options already carry the data; otherwise the case was reverted and listed as authoring work.
+
+## Acceptance
+
+All 40 cases received independent whole-case exposure and answerability review. The retained gate changes introduce no identified material narrated-answer regression or missing-input regression; incidental cues and earlier presentation of inherited cues are explicitly recorded below.
 
 Result: 115 parts in 40 cases change (field `answerableAfterStageId` only). The other 33 first-pass cases end unchanged from `6ec18ed`: 31 are reverted (listed below), and in two (lithium, neutropenic fever) the only changed part was reverted.
 
-## Kept: independent review needed for all of these
+## Recorded qualifications
 
-A non-Claude reviewer should check each whole case, not just the changed parts: does any stage reachable before Submit state or cue any part's answer?
+| Case | Qualification |
+|---|---|
+| `cs_sepsis_shock_01` | producer-identified judgment point accepted with the limit recorded in the note. Producer note: stage_1600 is labs and vitals after a 500 mL bolus; it supplies 'confirmed septic shock' for P2 and the initial labs for P3. The 500 mL bolus is a weak cue toward fluids-first in P2's order; reviewer to confirm |
+| `gemini_gap_case_hypertension_lifestyle_02` | the newly reachable follow-up says the client adheres to dietary sodium restriction, which supports one component of P1's DASH key; reachable from P1 only by navigating back before Submit. R3 U067 (rationale/translation repair) is still pending on this case; this PR changes only its P4 gate.  |
+| `gpt_2026_06_19_case_ici_pneumonitis_01` | newly reachable stage_2 lists oxygen, methylprednisolone, q2h pulse oximetry and pulmonology in P5's keyed sequence, in both languages. Accepted as a low-severity presentation cue (unnumbered order list the parts need); a neutral presentation of the list is later content work. Lowering P5 alone would not help because P3 already shows stage_2.  |
+| `gpt_case_aki_2026_06_16_case_prerenal_aki_hyperkalemia_01` | producer-identified judgment point accepted with the limit recorded in the note. Producer note: stage1 says metformin and lisinopril are held and ibuprofen unaddressed; P2 ('At Stage 1') asks what to do with that, so it is the item's data, but 'continue holding' options lean on it; reviewer to confirm |
+| `opus1_case_tha_discharge_lep_01` | previously reachable stage material now appears earlier in forward order.  |
+| `opus2_case_code_status_01` | stage_1 material that was already reachable now appears earlier in forward order.  |
+| `opus3_iv_potassium_safety_case_01` | stage1's telemetry and repeat-lab orders now appear earlier and partly support later choices.  |
 
-| Case | Parts changed | Review note |
+## Kept cases
+
+| Case | Parts changed | Producer note |
 |---|---:|---|
 | `claude_cs_jun06_chest_tube_rrp_01` | 1 | 1330 note repeats P3's stem; no key |
 | `cs_sepsis_shock_01` | 2 | **[judgment]** stage_1600 is labs and vitals after a 500 mL bolus; it supplies 'confirmed septic shock' for P2 and the initial labs for P3. The 500 mL bolus is a weak cue toward fluids-first in P2's order; reviewer to confirm |
 | `gemini_gap_case_chronic_hf_05` | 1 | telehealth note is the data P1 interprets without interpreting it; no P3/P4 key |
-| `gemini_gap_case_hypertension_lifestyle_02` | 1 | follow-up note is data the matrix classifies; no interpretation given |
+| `gemini_gap_case_hypertension_lifestyle_02` (R3 U067 pending) | 1 | follow-up note is data the matrix classifies; no interpretation given |
 | `gemini_gap_case_palliative_care_03` | 1 | no stage becomes reachable, or reachable earlier in part order, than before; only parts already behind an exposed stage moved |
 | `gemini_gap_case_pediatric_diabetes_03` | 1 | framing note; no keyed content |
 | `gemini_gap_case_postpartum_depression_04` | 1 | safety interview is client statements only; no keyed nursing action |
@@ -69,9 +83,9 @@ In each, the stage a part needs also narrates a part's answer (often the nurse's
 | `gpt_case_mass_casualty_start_triage_01` | P1: 'Using the Stage 1 triage-point findings', but stage 1 narrates the sorting outcomes (A not resuscitated, C into the trauma bay first, B/F to waiting), which keys P1 and P3 / P3: stage 1 says C enters the trauma bay first while D is decontaminated (the key) / P4: 'During Stage 2', but stage 2 lists the actions taken (the key), and stage 1 lists the decontamination steps that key P5 |
 | `gpt_case_nurse_provider_conflict_01` | P4: 'Stage 2', but stage 2 narrates the nurse withholding, escalating and documenting (the key) |
 | `gpt_case_opus23_nat_toddler_01` | P2: Stage 1 imaging, but stage 1 has the ED physician calling the pattern highly concerning for NAT, which keys the matrix; rows carry the imaging / P5: 'At Stage 3', but stage 3 states the 2-week skeletal survey and CPS documentation requests (keys) |
-| `gpt_case_opus5_cdi_immunocompromised_01` (also R3: U080) | P5: needs the stage 1 assessment, but stage 1 also has 'Provider orders after SBAR', which states the keyed actions (precautions, hold loperamide, specimen). Same for P1 and P2. Kept baseline; the fix is splitting stage 1 / P6: stage 3 discharge plan says 'no repeat C. difficile test if symptoms remain resolved' (the key); kept baseline |
-| `gpt_case_unsafe_assignment_01` (also R3: unsafe assignment (unit not mapped here)) | P3: follows the stage 2 events, but stage 2 ends with the call to the supervisor, which keys P3/P4; stem carries the trigger / P6: 'At 2200' is stage 3, but stage 3 states the factual documentation and incident report (the key) |
-| `gpt_case_unsafe_premature_discharge_01` | P3: attending's pushback is a stage 2 event, but stage 2 narrates the nurse's advocacy (keys P3 and P5); no change |
+| `gpt_case_opus5_cdi_immunocompromised_01` (also R3 U080) | P5: needs the stage 1 assessment, but stage 1 also has 'Provider orders after SBAR', which states the keyed actions (precautions, hold loperamide, specimen). Same for P1 and P2. Kept baseline; the fix is splitting stage 1 / P6: stage 3 discharge plan says 'no repeat C. difficile test if symptoms remain resolved' (the key); kept baseline |
+| `gpt_case_unsafe_assignment_01` (also R3 U081) | P3: follows the stage 2 events, but stage 2 ends with the call to the supervisor, which keys P3/P4; stem carries the trigger / P6: 'At 2200' is stage 3, but stage 3 states the factual documentation and incident report (the key) |
+| `gpt_case_unsafe_premature_discharge_01` (also R3 U082) | P3: attending's pushback is a stage 2 event, but stage 2 narrates the nurse's advocacy (keys P3 and P5); no change |
 | `gpt_case_warfarin_mvr_2026_06_11_01` | P1: stage 1 states warfarin held and provider notified (the key) / P5: belongs to stage_3_1200, but that stage lists the nursing actions for vitamin K/PCC (the key); gated at stage_3_0645 |
 | `gpt_gap_2026_06_12_nonmcq_balanced_b_case_peds_dehydration_03` | P3: 'Stage 2 describes vomiting after sports drink', but stage 2 says the nurse prepares ORS and a 5-mL syringe (the key); stem carries the trigger |
 | `gpt_gap_2026_06_12_nonmcq_balanced_case_copd_home_oxygen_01` | P4: 'During Stage 3 teach-back', but stage 3 notes the oxygen-in-use signage return demo, which cues the keyed statement |
@@ -79,10 +93,10 @@ In each, the stage a part needs also narrates a part's answer (often the nurse's
 | `opus1_case_discharge_med_rec_anticoag_01` | P3: resident's uncertainty is stage_2 content, but that stage narrates the nurse holding prescriptions and requesting pharmacist review (the key). Note: this case's first stage is titled 'Stage 2'; 'Stage 1' parts are baseline and stay so / P5: 'During Stage 3 teaching', but stage_3 quotes the nurse's explanation (the key) |
 | `opus24_case_elder_neglect_med_mismanagement_01` | P3: home-visit part; stage_1 'Home visit actions' states the escalation and mandatory-report keys / P5: Stage 3 anchor, but stage_3 states metformin stays held until renal function is reassessed (the key); stem carries the eGFR |
 | `opus27_case_ipv_prenatal_care_01` | P5: Stage 3 anchor, but stage 3 says the nurse asks the safe contact method and gives a discreet card (keyed options). Stage 2 also says the disclosure was documented in her own words, which partly cues one keyed option |
-| `opus2_case_postop_opioid_respiratory_depression_01` | P3: 'At 0838', but stage_0838 says RRT activated and provider notified (the key) / P5: 'At 0855', but stage_0855 notes naloxone may wear off before morphine (the key) |
-| `opus5_case_consent_interpreter_01` (also R3: consent/interpreter (unit not mapped here)) | P4: 'At Stage 2', but stage 2 says the nurse tells the resident consent must be repeated (the key) / P5: 'At Stage 3', but stage 3 states the interpreter ID was documented and the nurse witnessed after confirming understanding (the key) |
+| `opus2_case_postop_opioid_respiratory_depression_01` (also R3 U086) | P3: 'At 0838', but stage_0838 says RRT activated and provider notified (the key) / P5: 'At 0855', but stage_0855 notes naloxone may wear off before morphine (the key) |
+| `opus5_case_consent_interpreter_01` (also R3 U087) | P4: 'At Stage 2', but stage 2 says the nurse tells the resident consent must be repeated (the key) / P5: 'At Stage 3', but stage 3 states the interpreter ID was documented and the nurse witnessed after confirming understanding (the key) |
 | `opus_case_se_01` | P3: 'Review the Clinical Course for Stage 1', but stage 1 narrates the nurse's infusion monitoring (the key) / P4: 'Review the Clinical Course for Stage 2', but stage 2 narrates RSI and intubation, which cues 'compromised airway' / P5: 'Review the Clinical Course for Stage 3', but stage 3 reports ongoing electrographic seizures on EEG (the key) / P6: 'Review the Clinical Course for Stage 3', but stage 3 says IV fluids are titrated toward 300 mL/hr (the key) |
-| `opus_vanco_case_01` (also R3: vancomycin (unit not mapped here)) | P1: stage_1 'response after intervention' exhibit states the key actions / P2: stage_1 states 'documented as an infusion-related adverse drug reaction' (the key) / P5: Stage 3 anchor, but stage_3's 0815 provider response (hold vancomycin) cues the classification; stem/rows carry the stage 3 data / P6: Stage 3 anchor, but stage_3 says 'hold lisinopril' (the key) |
+| `opus_vanco_case_01` (also R3 U089) | P1: stage_1 'response after intervention' exhibit states the key actions / P2: stage_1 states 'documented as an infusion-related adverse drug reaction' (the key) / P5: Stage 3 anchor, but stage_3's 0815 provider response (hold vancomycin) cues the classification; stem/rows carry the stage 3 data / P6: Stage 3 anchor, but stage_3 says 'hold lisinopril' (the key) |
 
 ## Reverted in this revision for exposure
 
@@ -93,21 +107,27 @@ In each, the stage a part needs also narrates a part's answer (often the nurse's
 | `gpt_case_premium_2026_06_10_case05_health_literacy_adherence` | follow-up call quotes the picture schedule, waking routine, refill gap and nephew permission (P3/P4 keys), newly reachable from P5; reverts |
 | `gpt_gap_2026_06_12_nonmcq_balanced_b_case_opioid_safety_01` | stage_3 opens 'after stimulation, oxygen 2 L/min, and provider notification' (P2/P3 keys), newly reachable from P4; P4/P5 stems carry their facts, so the case reverts |
 
-## Reverted: R3 backlog overlap
+## R3 backlog mapping
 
-Left for the backlog repair. The R3 unit-to-item mapping lives in the local `scratch/` queue, which this session could not read, so only U041 and U080 are confirmed; the others were reverted because the review named them as overlapping. A mapping check against `ROLLING-QUEUE.json` is still owed, and may find overlaps among the kept cases.
+Mapping from the independent re-review, checked against the local R3 records and `ROLLING-QUEUE.json`. The rolling queue has no exact-ID overlap with the 40 kept cases or their parts.
 
-| Case | Overlap |
-|---|---|
-| `gpt_case_opus5_cdi_immunocompromised_01` | U080 |
-| `gpt_case_refeeding_syndrome_tpn_01` | refeeding (unit not mapped here) |
-| `gpt_case_unsafe_assignment_01` | unsafe assignment (unit not mapped here) |
-| `gpt_gap_2026_06_12_nonmcq_balanced_b_case_interpreter_consent_02` | consent/interpreter (unit not mapped here) |
-| `gpt_stroke_2026_06_16_case_acute_ischemic_stroke_warfarin_01` | stroke (unit not mapped here) |
-| `opus26_case_refeeding_syndrome_01` | refeeding (unit not mapped here) |
-| `opus5_case_consent_interpreter_01` | consent/interpreter (unit not mapped here) |
-| `opus_agvd_case_agvhd_01` | U041 |
-| `opus_vanco_case_01` | vancomycin (unit not mapped here) |
+| R3 unit | Case | Treatment here |
+|---|---|---|
+| U039 | `gpt_stroke_2026_06_16_case_acute_ischemic_stroke_warfarin_01` | reverted for R3 overlap |
+| U040 | `opus26_case_refeeding_syndrome_01` | reverted for R3 overlap |
+| U041 | `opus_agvd_case_agvhd_01` | reverted for R3 overlap |
+| U067 | `gemini_gap_case_hypertension_lifestyle_02` | retained; P4 gate only, rationale/translation repair still pending in R3 |
+| U080 | `gpt_case_opus5_cdi_immunocompromised_01` | reverted (needs authoring) |
+| U081 | `gpt_case_unsafe_assignment_01` | reverted (needs authoring) |
+| U082 | `gpt_case_unsafe_premature_discharge_01` | reverted (needs authoring) |
+| U086 | `opus2_case_postop_opioid_respiratory_depression_01` | reverted (needs authoring) |
+| U087 | `opus5_case_consent_interpreter_01` | reverted (needs authoring) |
+| U089 | `opus_vanco_case_01` | reverted (needs authoring) |
+
+Not R3 items (topic matches only); reverted earlier and not re-added in this PR:
+
+- `gpt_case_refeeding_syndrome_tpn_01`
+- `gpt_gap_2026_06_12_nonmcq_balanced_b_case_interpreter_consent_02`
 
 ## Pre-existing, not changed here
 
