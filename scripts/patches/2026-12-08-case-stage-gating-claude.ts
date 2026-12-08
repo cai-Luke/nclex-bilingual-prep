@@ -1,13 +1,16 @@
 /**
- * 2026-12-08 case-study stage gating repair (banks/claude-canonical.json).
+ * 2026-12-08 case-study stage gating repair (banks/claude-canonical.json), revision 2.
  *
- * Structural metadata only: each op sets one embedded part's answerableAfterStageId
- * so the learner sees the stage(s) the part is set in. No learner-facing text,
- * option, key or rationale changes. Per-part reasons are in
- * audit/case-stage-gating-2026-12-08/plan.json.
+ * Structural metadata only: each op sets one embedded part's answerableAfterStageId.
+ * No learner-facing text, option, key or rationale changes. Every changed case was
+ * checked for case-level exposure: a learner can move between parts before Submit,
+ * so every stage up to the case's highest gate is reachable while any part is open.
+ * No changed case newly exposes (or exposes earlier in part order) a stage that
+ * states or cues any part's key. Per-part reasons and the per-case review are in
+ * audit/case-stage-gating-2026-12-08/.
  *
  * Run: npx tsx scripts/patches/2026-12-08-case-stage-gating-claude.ts \
- *   --in banks/claude-canonical.json --out banks/claude-canonical.json --allow-canonical --reason "case stage gating repair 2026-12-08"
+ *   --in banks/claude-canonical.json --out banks/claude-canonical.json --allow-canonical --reason "case stage gating repair 2026-12-08 r2"
  */
 import { runPatch, setValue } from "../patch-raw";
 
@@ -32,41 +35,6 @@ runPatch([
     before: {"kind": "baseline"},
     after: "stage_2",
     note: "P4: 1100 anchor, but stage_3 shows the DNAR/DNI outcome; gate at stage_2 and let the stem carry the RRT trigger",
-  }),
-  setValue({
-    id: "opus_vanco_case_01",
-    path: ["caseStudy", "questions", { id: "opus_vanco_case_01_q3_supratherapeutic_trough_order" }, "answerableAfterStageId"],
-    before: {"kind": "baseline"},
-    after: "stage_2_trough_monitoring",
-    note: "P3: Stage 2 anchor; stage_2 has trough and pharmacist call, no key",
-  }),
-  setValue({
-    id: "opus_vanco_case_01",
-    path: ["caseStudy", "questions", { id: "opus_vanco_case_01_q4_ototoxicity_screening" }, "answerableAfterStageId"],
-    before: {"kind": "baseline"},
-    after: "stage_2_trough_monitoring",
-    note: "P4: Stage 2 anchor",
-  }),
-  setValue({
-    id: "opus_vanco_case_01",
-    path: ["caseStudy", "questions", { id: "opus_vanco_case_01_q5_aki_cue_matrix" }, "answerableAfterStageId"],
-    before: {"kind": "baseline"},
-    after: "stage_2_trough_monitoring",
-    note: "P5: Stage 3 anchor, but stage_3's 0815 provider response (hold vancomycin) cues the classification; stem/rows carry the stage 3 data",
-  }),
-  setValue({
-    id: "opus_vanco_case_01",
-    path: ["caseStudy", "questions", { id: "opus_vanco_case_01_q6_lisinopril_aki" }, "answerableAfterStageId"],
-    before: {"kind": "baseline"},
-    after: "stage_2_trough_monitoring",
-    note: "P6: Stage 3 anchor, but stage_3 says 'hold lisinopril' (the key)",
-  }),
-  setValue({
-    id: "opus1_case_tha_discharge_lep_01",
-    path: ["caseStudy", "questions", { id: "opus1_case_tha_discharge_lep_01_q3" }, "answerableAfterStageId"],
-    before: {"kind": "baseline"},
-    after: "stage_pod1",
-    note: "P3: POD1 anchor; stage_pod1 lists the barriers, not the actions",
   }),
   setValue({
     id: "opus1_case_tha_discharge_lep_01",
@@ -114,15 +82,15 @@ runPatch([
     id: "opus20_case_cdiff_01",
     path: ["caseStudy", "questions", { id: "opus20_case_cdiff_01_q5" }, "answerableAfterStageId"],
     before: {"kind": "baseline"},
-    after: "stage_3",
-    note: "P5: Stage 3 anchor",
+    after: "stage_2",
+    note: "P5: stage_3 says 'moisture barrier cream was applied at Stage 2' (P4 key) and the daughter's correct PPE (P3 key); never reachable before. P5/P6 stems carry their data, so cap at stage_2; stage_3 stays unrevealed",
   }),
   setValue({
     id: "opus20_case_cdiff_01",
     path: ["caseStudy", "questions", { id: "opus20_case_cdiff_01_q6" }, "answerableAfterStageId"],
     before: {"kind": "baseline"},
-    after: "stage_3",
-    note: "P6: Stage 3 anchor",
+    after: "stage_2",
+    note: "P6: stage_3 says 'moisture barrier cream was applied at Stage 2' (P4 key) and the daughter's correct PPE (P3 key); never reachable before. P5/P6 stems carry their data, so cap at stage_2; stage_3 stays unrevealed",
   }),
   setValue({
     id: "opus_case_warfarin_bridge_01",
@@ -142,29 +110,29 @@ runPatch([
     id: "opus_case_warfarin_bridge_01",
     path: ["caseStudy", "questions", { id: "opus_case_warfarin_bridge_q3" }, "answerableAfterStageId"],
     before: {"kind": "baseline"},
-    after: "stage_2",
-    note: "P3: Stage 2 anchor",
+    after: "stage_1",
+    note: "P3: stage_2 narrates the provider discontinuing ibuprofen and continuing the enoxaparin bridge (P1/P2 keys); stage_3 states successful injection demo (P3 cue). Stems of P3-P6 carry their situations, so cap the case at stage_1",
   }),
   setValue({
     id: "opus_case_warfarin_bridge_01",
     path: ["caseStudy", "questions", { id: "opus_case_warfarin_bridge_q4" }, "answerableAfterStageId"],
     before: {"kind": "baseline"},
-    after: "stage_2",
-    note: "P4: Stage 2 anchor",
+    after: "stage_1",
+    note: "P4: stage_2 narrates the provider discontinuing ibuprofen and continuing the enoxaparin bridge (P1/P2 keys); stage_3 states successful injection demo (P3 cue). Stems of P3-P6 carry their situations, so cap the case at stage_1",
   }),
   setValue({
     id: "opus_case_warfarin_bridge_01",
     path: ["caseStudy", "questions", { id: "opus_case_warfarin_bridge_q5" }, "answerableAfterStageId"],
     before: {"kind": "baseline"},
-    after: "stage_3",
-    note: "P5: Stage 3 anchor",
+    after: "stage_1",
+    note: "P5: stage_2 narrates the provider discontinuing ibuprofen and continuing the enoxaparin bridge (P1/P2 keys); stage_3 states successful injection demo (P3 cue). Stems of P3-P6 carry their situations, so cap the case at stage_1",
   }),
   setValue({
     id: "opus_case_warfarin_bridge_01",
     path: ["caseStudy", "questions", { id: "opus_case_warfarin_bridge_q6" }, "answerableAfterStageId"],
     before: {"kind": "baseline"},
-    after: "stage_3",
-    note: "P6: Stage 3 anchor",
+    after: "stage_1",
+    note: "P6: stage_2 narrates the provider discontinuing ibuprofen and continuing the enoxaparin bridge (P1/P2 keys); stage_3 states successful injection demo (P3 cue). Stems of P3-P6 carry their situations, so cap the case at stage_1",
   }),
   setValue({
     id: "opus22_case_postpartum_intrusive_thoughts_01",
@@ -186,89 +154,5 @@ runPatch([
     before: {"kind": "baseline"},
     after: "stage_2_follow_up",
     note: "P4: Stage 2 anchor; sibling P3 already at stage_2",
-  }),
-  setValue({
-    id: "opus24_case_elder_neglect_med_mismanagement_01",
-    path: ["caseStudy", "questions", { id: "opus24_case_elder_neglect_med_mismanagement_01_q5" }, "answerableAfterStageId"],
-    before: {"kind": "baseline"},
-    after: "stage_2_ed_initial",
-    note: "P5: Stage 3 anchor, but stage_3 states metformin stays held until renal function is reassessed (the key); stem carries the eGFR",
-  }),
-  setValue({
-    id: "opus24_case_elder_neglect_med_mismanagement_01",
-    path: ["caseStudy", "questions", { id: "opus24_case_elder_neglect_med_mismanagement_01_q6" }, "answerableAfterStageId"],
-    before: {"kind": "baseline"},
-    after: "stage_3_six_hours_ed",
-    note: "P6: Stage 3 anchor; stage_3 gives the findings to classify",
-  }),
-  setValue({
-    id: "opus26_case_refeeding_syndrome_01",
-    path: ["caseStudy", "questions", { id: "opus26_case_refeeding_syndrome_01_q2" }, "answerableAfterStageId"],
-    before: {"kind": "baseline"},
-    after: "stage_18h",
-    note: "P2: Stage 1 anchor; sibling P1 already at stage 1",
-  }),
-  setValue({
-    id: "opus26_case_refeeding_syndrome_01",
-    path: ["caseStudy", "questions", { id: "opus26_case_refeeding_syndrome_01_q3" }, "answerableAfterStageId"],
-    before: {"kind": "baseline"},
-    after: "stage_36h",
-    note: "P3: Stage 2 anchor; provider notification only appears in stage 3",
-  }),
-  setValue({
-    id: "opus26_case_refeeding_syndrome_01",
-    path: ["caseStudy", "questions", { id: "opus26_case_refeeding_syndrome_01_q4" }, "answerableAfterStageId"],
-    before: {"kind": "baseline"},
-    after: "stage_36h",
-    note: "P4: Stage 2 anchor",
-  }),
-  setValue({
-    id: "opus26_case_refeeding_syndrome_01",
-    path: ["caseStudy", "questions", { id: "opus26_case_refeeding_syndrome_01_q5" }, "answerableAfterStageId"],
-    before: {"kind": "baseline"},
-    after: "stage_60h",
-    note: "P5: Stage 3 anchor",
-  }),
-  setValue({
-    id: "opus27_case_ipv_prenatal_care_01",
-    path: ["caseStudy", "questions", { id: "opus27_case_ipv_prenatal_care_01_q2" }, "answerableAfterStageId"],
-    before: {"kind": "baseline"},
-    after: "stage1_private_screening",
-    note: "P2: Stage 1 anchor; stage 1 ends at the secrecy request",
-  }),
-  setValue({
-    id: "opus27_case_ipv_prenatal_care_01",
-    path: ["caseStudy", "questions", { id: "opus27_case_ipv_prenatal_care_01_q3" }, "answerableAfterStageId"],
-    before: {"kind": "baseline"},
-    after: "stage2_safety_discussion",
-    note: "P3: Stage 2 anchor",
-  }),
-  setValue({
-    id: "opus27_case_ipv_prenatal_care_01",
-    path: ["caseStudy", "questions", { id: "opus27_case_ipv_prenatal_care_01_q4" }, "answerableAfterStageId"],
-    before: {"kind": "baseline"},
-    after: "stage2_safety_discussion",
-    note: "P4: Stage 2 anchor",
-  }),
-  setValue({
-    id: "opus27_case_ipv_prenatal_care_01",
-    path: ["caseStudy", "questions", { id: "opus27_case_ipv_prenatal_care_01_q5" }, "answerableAfterStageId"],
-    before: {"kind": "baseline"},
-    after: "stage2_safety_discussion",
-    note: "P5: Stage 3 anchor, but stage 3 says the nurse asks the safe contact method and gives a discreet card (keyed options). Stage 2 also says the disclosure was documented in her own words, which partly cues one keyed option",
-  }),
-  setValue({
-    id: "opus27_case_ipv_prenatal_care_01",
-    path: ["caseStudy", "questions", { id: "opus27_case_ipv_prenatal_care_01_q6" }, "answerableAfterStageId"],
-    before: {"kind": "baseline"},
-    after: "stage3_safety_plan_and_exit",
-    note: "P6: Stage 3 anchor; stage 3 ends at the partner's question",
-  }),
-  setValue({
-    id: "opus_case_lithium_toxicity_01",
-    path: ["caseStudy", "questions", { id: "opus_case_lithium_toxicity_q5" }, "answerableAfterStageId"],
-    before: {"kind": "baseline"},
-    after: "stage_3",
-    note: "P5: 0200 falls in stage 3 (1800-0600); stage 3 holds the rebound level",
   }),
 ]);

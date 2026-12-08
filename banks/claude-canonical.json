@@ -7901,7 +7901,9 @@
                 "defZh": "记录当前有效医嘱和给药情况的系统或表格"
               }
             ],
-            "answerableAfterStageId": "stage_2_trough_monitoring"
+            "answerableAfterStageId": {
+              "kind": "baseline"
+            }
           },
           {
             "id": "opus_vanco_case_01_q4_ototoxicity_screening",
@@ -8010,7 +8012,9 @@
                 "defZh": "在已有听力功能基础上承受进一步损伤的余量"
               }
             ],
-            "answerableAfterStageId": "stage_2_trough_monitoring"
+            "answerableAfterStageId": {
+              "kind": "baseline"
+            }
           },
           {
             "id": "opus_vanco_case_01_q5_aki_cue_matrix",
@@ -8156,7 +8160,9 @@
                 "defZh": "药物清除下降导致体内浓度逐渐升高"
               }
             ],
-            "answerableAfterStageId": "stage_2_trough_monitoring"
+            "answerableAfterStageId": {
+              "kind": "baseline"
+            }
           },
           {
             "id": "opus_vanco_case_01_q6_lisinopril_aki",
@@ -8243,7 +8249,9 @@
                 "defZh": "衡量肾脏过滤血液能力的指标"
               }
             ],
-            "answerableAfterStageId": "stage_2_trough_monitoring"
+            "answerableAfterStageId": {
+              "kind": "baseline"
+            }
           }
         ]
       },
@@ -9395,7 +9403,9 @@
                 "defZh": "因活动能力、认知、药物、环境或设备问题导致跌倒可能性增加。"
               }
             ],
-            "answerableAfterStageId": "stage_pod1"
+            "answerableAfterStageId": {
+              "kind": "baseline"
+            }
           },
           {
             "id": "opus1_case_tha_discharge_lep_01_q4",
@@ -11006,7 +11016,7 @@
                 "defZh": "衡量肾脏过滤功能的指标，数值越低表示肾功能越差。"
               }
             ],
-            "answerableAfterStageId": "stage_3"
+            "answerableAfterStageId": "stage_2"
           },
           {
             "id": "opus20_case_cdiff_01_q6",
@@ -11137,7 +11147,7 @@
                 ]
               }
             ],
-            "answerableAfterStageId": "stage_3"
+            "answerableAfterStageId": "stage_2"
           }
         ]
       },
@@ -11506,7 +11516,7 @@
                 "defZh": "在注射药物前拉回注射器柱塞以检查针头是否在血管中。"
               }
             ],
-            "answerableAfterStageId": "stage_2"
+            "answerableAfterStageId": "stage_1"
           },
           {
             "id": "opus_case_warfarin_bridge_q4",
@@ -11621,7 +11631,7 @@
                 "defZh": "呕吐物看起来像咖啡渣，通常表明上消化道出血，血液已被胃酸改变。"
               }
             ],
-            "answerableAfterStageId": "stage_2"
+            "answerableAfterStageId": "stage_1"
           },
           {
             "id": "opus_case_warfarin_bridge_q5",
@@ -11698,7 +11708,7 @@
                 "defZh": "肝脏用来产生凝血因子的营养素，其作用被华法林抑制。"
               }
             ],
-            "answerableAfterStageId": "stage_3"
+            "answerableAfterStageId": "stage_1"
           },
           {
             "id": "opus_case_warfarin_bridge_q6",
@@ -11775,7 +11785,7 @@
                 "defZh": "无法移动或保持同一姿势很长时间，这会增加血栓形成的风险。"
               }
             ],
-            "answerableAfterStageId": "stage_3"
+            "answerableAfterStageId": "stage_1"
           }
         ]
       }
@@ -14092,7 +14102,9 @@
                 "defZh": "短时间内肾功能下降，可能影响药物清除。"
               }
             ],
-            "answerableAfterStageId": "stage_2_ed_initial"
+            "answerableAfterStageId": {
+              "kind": "baseline"
+            }
           },
           {
             "id": "opus24_case_elder_neglect_med_mismanagement_01_q6",
@@ -14207,7 +14219,9 @@
                 "defZh": "持续观察心律变化以发现传导异常或心律失常。"
               }
             ],
-            "answerableAfterStageId": "stage_3_six_hours_ed"
+            "answerableAfterStageId": {
+              "kind": "baseline"
+            }
           }
         ]
       },
@@ -16492,7 +16506,9 @@
             "correct": [
               "A"
             ],
-            "answerableAfterStageId": "stage_18h"
+            "answerableAfterStageId": {
+              "kind": "baseline"
+            }
           },
           {
             "id": "opus26_case_refeeding_syndrome_01_q3",
@@ -16597,7 +16613,9 @@
             "meta": {
               "visual_justification": "The strip supplies the rhythm cue; the stem supplies the measured QTc and electrolyte values."
             },
-            "answerableAfterStageId": "stage_36h"
+            "answerableAfterStageId": {
+              "kind": "baseline"
+            }
           },
           {
             "id": "opus26_case_refeeding_syndrome_01_q4",
@@ -16707,7 +16725,9 @@
               "C",
               "F"
             ],
-            "answerableAfterStageId": "stage_36h"
+            "answerableAfterStageId": {
+              "kind": "baseline"
+            }
           },
           {
             "id": "opus26_case_refeeding_syndrome_01_q5",
@@ -16812,7 +16832,9 @@
             "meta": {
               "visual_justification": "The strip supplies the follow-up rhythm cue while the stem supplies edema, lung, weight, and electrolyte context."
             },
-            "answerableAfterStageId": "stage_60h"
+            "answerableAfterStageId": {
+              "kind": "baseline"
+            }
           },
           {
             "id": "opus26_case_refeeding_syndrome_01_q6",
@@ -17412,7 +17434,9 @@
                 "defZh": "参与患者评估、治疗、安全计划和连续护理的医护人员。"
               }
             ],
-            "answerableAfterStageId": "stage1_private_screening"
+            "answerableAfterStageId": {
+              "kind": "baseline"
+            }
           },
           {
             "id": "opus27_case_ipv_prenatal_care_01_q3",
@@ -17499,7 +17523,9 @@
                 "defZh": "儿童看到、听到或以其他方式经历家庭中的暴力事件。"
               }
             ],
-            "answerableAfterStageId": "stage2_safety_discussion"
+            "answerableAfterStageId": {
+              "kind": "baseline"
+            }
           },
           {
             "id": "opus27_case_ipv_prenatal_care_01_q4",
@@ -17609,7 +17635,9 @@
                 "defZh": "识别联系人、文件、交通、通讯和逃生步骤，以降低风险。"
               }
             ],
-            "answerableAfterStageId": "stage2_safety_discussion"
+            "answerableAfterStageId": {
+              "kind": "baseline"
+            }
           },
           {
             "id": "opus27_case_ipv_prenatal_care_01_q5",
@@ -17719,7 +17747,9 @@
                 "defZh": "可识别患者身份并涉及健康、护理或付款的信息。"
               }
             ],
-            "answerableAfterStageId": "stage2_safety_discussion"
+            "answerableAfterStageId": {
+              "kind": "baseline"
+            }
           },
           {
             "id": "opus27_case_ipv_prenatal_care_01_q6",
@@ -17806,7 +17836,9 @@
                 "defZh": "以减少风险、保护患者隐私和避免施暴者警觉为目标的沟通方式。"
               }
             ],
-            "answerableAfterStageId": "stage3_safety_plan_and_exit"
+            "answerableAfterStageId": {
+              "kind": "baseline"
+            }
           }
         ]
       },
@@ -18717,7 +18749,9 @@
               "zh": "回想一下，血液透析能迅速清除血液中的浓度，但细胞内锂需要时间来平衡，从而导致透析后血液浓度的典型“反弹”增加。"
             },
             "glossary": [],
-            "answerableAfterStageId": "stage_3"
+            "answerableAfterStageId": {
+              "kind": "baseline"
+            }
           },
           {
             "id": "opus_case_lithium_toxicity_q6",

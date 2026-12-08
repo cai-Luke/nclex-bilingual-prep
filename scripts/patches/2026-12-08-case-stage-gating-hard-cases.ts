@@ -1,51 +1,26 @@
 /**
- * 2026-12-08 case-study stage gating repair (banks/hard-cases-canonical.json).
+ * 2026-12-08 case-study stage gating repair (banks/hard-cases-canonical.json), revision 2.
  *
- * Structural metadata only: each op sets one embedded part's answerableAfterStageId
- * so the learner sees the stage(s) the part is set in. No learner-facing text,
- * option, key or rationale changes. Per-part reasons are in
- * audit/case-stage-gating-2026-12-08/plan.json.
+ * Structural metadata only: each op sets one embedded part's answerableAfterStageId.
+ * No learner-facing text, option, key or rationale changes. Every changed case was
+ * checked for case-level exposure: a learner can move between parts before Submit,
+ * so every stage up to the case's highest gate is reachable while any part is open.
+ * No changed case newly exposes (or exposes earlier in part order) a stage that
+ * states or cues any part's key. Per-part reasons and the per-case review are in
+ * audit/case-stage-gating-2026-12-08/.
  *
  * Run: npx tsx scripts/patches/2026-12-08-case-stage-gating-hard-cases.ts \
- *   --in banks/hard-cases-canonical.json --out banks/hard-cases-canonical.json --allow-canonical --reason "case stage gating repair 2026-12-08"
+ *   --in banks/hard-cases-canonical.json --out banks/hard-cases-canonical.json --allow-canonical --reason "case stage gating repair 2026-12-08 r2"
  */
 import { runPatch, setValue } from "../patch-raw";
 
 runPatch([
-  setValue({
-    id: "case_sepsis_pneumonia_01",
-    path: ["caseStudy", "questions", { id: "sepsis_pneumonia_outcomes_cloze" }, "answerableAfterStageId"],
-    before: {"kind": "baseline"},
-    after: "stage_1000",
-    note: "P4: 'Use the 1000 update'; the Clanker P1 finding",
-  }),
-  setValue({
-    id: "case_preeclampsia_magnesium_01",
-    path: ["caseStudy", "questions", { id: "preeclampsia_mag_toxicity_matrix" }, "answerableAfterStageId"],
-    before: {"kind": "baseline"},
-    after: "stage_magnesium",
-    note: "P3: 'each finding after magnesium sulfate is started' = stage_magnesium assessment",
-  }),
-  setValue({
-    id: "case_preeclampsia_magnesium_01",
-    path: ["caseStudy", "questions", { id: "preeclampsia_mag_toxicity_order" }, "answerableAfterStageId"],
-    before: {"kind": "baseline"},
-    after: "stage_magnesium",
-    note: "P4: toxicity actions follow the stage_magnesium findings; no actions in that stage",
-  }),
   setValue({
     id: "claude_cs_jun06_chest_tube_rrp_01",
     path: ["caseStudy", "questions", { id: "claude_cs_jun06_chest_tube_rrp_01_part_3" }, "answerableAfterStageId"],
     before: {"kind": "baseline"},
     after: "stage_1330",
     note: "P3: 'At 1330' = the 1330 update",
-  }),
-  setValue({
-    id: "cs_thyroid_storm_main",
-    path: ["caseStudy", "questions", { id: "cs_thyroid_storm_q4" }, "answerableAfterStageId"],
-    before: {"kind": "baseline"},
-    after: "stage_1200",
-    note: "P4: 'evaluates the 1200 laboratory results' = the 1200 reassessment",
   }),
   setValue({
     id: "cs_sepsis_shock_01",
@@ -83,13 +58,6 @@ runPatch([
     note: "P5: 'At Stage 2' daughter's question",
   }),
   setValue({
-    id: "opus_scc_case_01",
-    path: ["caseStudy", "questions", { id: "opus_scc_case_01_q6" }, "answerableAfterStageId"],
-    before: "stage_2",
-    after: "stage_3",
-    note: "P6: 'At Stage 3 (postoperative day 1)'; was gated at stage 2, so the POD1 findings were hidden",
-  }),
-  setValue({
     id: "opus_icit_case_01",
     path: ["caseStudy", "questions", { id: "opus_icit_case_01_q5" }, "answerableAfterStageId"],
     before: {"kind": "baseline"},
@@ -100,8 +68,8 @@ runPatch([
     id: "opus_icit_case_01",
     path: ["caseStudy", "questions", { id: "opus_icit_case_01_q6" }, "answerableAfterStageId"],
     before: {"kind": "baseline"},
-    after: "opus_icit_stage_3",
-    note: "P6: 'At Stage 3'",
+    after: "opus_icit_stage_2",
+    note: "P6: stage_3 lists troponin/liver-enzyme q6-12h and glucose q4-6h monitoring and permanent ICI discontinuation (P4/P5 keys), never reachable before; P6 rows carry the values, so cap at stage_2",
   }),
   setValue({
     id: "opus_tpn_case_mucositis_01",
@@ -121,71 +89,8 @@ runPatch([
     id: "opus_tpn_case_mucositis_01",
     path: ["caseStudy", "questions", { id: "opus_tpn_case_mucositis_01_q5" }, "answerableAfterStageId"],
     before: {"kind": "baseline"},
-    after: "stage_3",
-    note: "P5: 'At Stage 3'",
-  }),
-  setValue({
-    id: "opus_case_se_01",
-    path: ["caseStudy", "questions", { id: "opus_case_se_01_q4" }, "answerableAfterStageId"],
-    before: {"kind": "baseline"},
-    after: "stage_1",
-    note: "P4: 'Review the Clinical Course for Stage 2', but stage 2 narrates RSI and intubation, which cues 'compromised airway'",
-  }),
-  setValue({
-    id: "opus_case_se_01",
-    path: ["caseStudy", "questions", { id: "opus_case_se_01_q5" }, "answerableAfterStageId"],
-    before: {"kind": "baseline"},
     after: "stage_2",
-    note: "P5: 'Review the Clinical Course for Stage 3', but stage 3 reports ongoing electrographic seizures on EEG (the key)",
-  }),
-  setValue({
-    id: "opus_case_se_01",
-    path: ["caseStudy", "questions", { id: "opus_case_se_01_q6" }, "answerableAfterStageId"],
-    before: {"kind": "baseline"},
-    after: "stage_2",
-    note: "P6: 'Review the Clinical Course for Stage 3', but stage 3 says IV fluids are titrated toward 300 mL/hr (the key)",
-  }),
-  setValue({
-    id: "opus1_case_discharge_med_rec_anticoag_01",
-    path: ["caseStudy", "questions", { id: "opus1_case_discharge_med_rec_anticoag_01_q4" }, "answerableAfterStageId"],
-    before: {"kind": "baseline"},
-    after: "stage_2_clarification",
-    note: "P4: 'After the pharmacist verifies... corrected orders' = stage_2_clarification; no nursing sequence in it",
-  }),
-  setValue({
-    id: "opus1_case_discharge_med_rec_anticoag_01",
-    path: ["caseStudy", "questions", { id: "opus1_case_discharge_med_rec_anticoag_01_q5" }, "answerableAfterStageId"],
-    before: {"kind": "baseline"},
-    after: "stage_2_clarification",
-    note: "P5: 'During Stage 3 teaching', but stage_3 quotes the nurse's explanation (the key)",
-  }),
-  setValue({
-    id: "opus2_case_postop_opioid_respiratory_depression_01",
-    path: ["caseStudy", "questions", { id: "opus2_case_postop_opioid_respiratory_depression_01_q1" }, "answerableAfterStageId"],
-    before: {"kind": "baseline"},
-    after: "stage_0830",
-    note: "P1: 'At 0830'",
-  }),
-  setValue({
-    id: "opus2_case_postop_opioid_respiratory_depression_01",
-    path: ["caseStudy", "questions", { id: "opus2_case_postop_opioid_respiratory_depression_01_q2" }, "answerableAfterStageId"],
-    before: {"kind": "baseline"},
-    after: "stage_0830",
-    note: "P2: 'At 0830'; stage_0830 has no actions",
-  }),
-  setValue({
-    id: "opus2_case_postop_opioid_respiratory_depression_01",
-    path: ["caseStudy", "questions", { id: "opus2_case_postop_opioid_respiratory_depression_01_q3" }, "answerableAfterStageId"],
-    before: {"kind": "baseline"},
-    after: "stage_0830",
-    note: "P3: 'At 0838', but stage_0838 says RRT activated and provider notified (the key)",
-  }),
-  setValue({
-    id: "opus2_case_postop_opioid_respiratory_depression_01",
-    path: ["caseStudy", "questions", { id: "opus2_case_postop_opioid_respiratory_depression_01_q5" }, "answerableAfterStageId"],
-    before: {"kind": "baseline"},
-    after: "stage_0838",
-    note: "P5: 'At 0855', but stage_0855 notes naloxone may wear off before morphine (the key)",
+    note: "P5: stage_3 narrates PICC removal and new access, vancomycin, insulin drip with reduced TPN rate, and analgesia before rinses (P2/P3/P4 keys), never reachable before; P5 rows carry the values, so cap at stage_2",
   }),
   setValue({
     id: "opus3_iv_potassium_safety_case_01",
@@ -212,50 +117,22 @@ runPatch([
     id: "opus4_case_postop_sbar_01",
     path: ["caseStudy", "questions", { id: "opus4_case_postop_sbar_01_q4" }, "answerableAfterStageId"],
     before: {"kind": "baseline"},
-    after: "stage_2_1115_1200",
-    note: "P4: 'Stage 2'; chain of command only appears in stage 3",
+    after: "stage_1_0900_1100",
+    note: "P4: stage_2 lists what the nurse organizes for the SBAR call (P3 key), newly reachable from P4; P4-P6 stems carry the 1200 facts, so cap at stage_1",
   }),
   setValue({
     id: "opus4_case_postop_sbar_01",
     path: ["caseStudy", "questions", { id: "opus4_case_postop_sbar_01_q5" }, "answerableAfterStageId"],
     before: {"kind": "baseline"},
-    after: "stage_2_1115_1200",
-    note: "P5: 'Stage 2'",
+    after: "stage_1_0900_1100",
+    note: "P5: stage_2 lists what the nurse organizes for the SBAR call (P3 key), newly reachable from P4; P4-P6 stems carry the 1200 facts, so cap at stage_1",
   }),
   setValue({
     id: "opus4_case_postop_sbar_01",
     path: ["caseStudy", "questions", { id: "opus4_case_postop_sbar_01_q6" }, "answerableAfterStageId"],
     before: {"kind": "baseline"},
-    after: "stage_2_1115_1200",
-    note: "P6: 'Stage 3', but stage 3 narrates the consent verification and SBAR handoff that key the rows",
-  }),
-  setValue({
-    id: "opus5_case_consent_interpreter_01",
-    path: ["caseStudy", "questions", { id: "opus5_case_consent_interpreter_01_q2" }, "answerableAfterStageId"],
-    before: {"kind": "baseline"},
-    after: "stage_1_consent_concern",
-    note: "P2: 'at Stage 1'; sibling P1 already at stage 1",
-  }),
-  setValue({
-    id: "opus5_case_consent_interpreter_01",
-    path: ["caseStudy", "questions", { id: "opus5_case_consent_interpreter_01_q3" }, "answerableAfterStageId"],
-    before: {"kind": "baseline"},
-    after: "stage_1_consent_concern",
-    note: "P3: 'after the Stage 1 consent concern'",
-  }),
-  setValue({
-    id: "opus5_case_consent_interpreter_01",
-    path: ["caseStudy", "questions", { id: "opus5_case_consent_interpreter_01_q4" }, "answerableAfterStageId"],
-    before: {"kind": "baseline"},
-    after: "stage_1_consent_concern",
-    note: "P4: 'At Stage 2', but stage 2 says the nurse tells the resident consent must be repeated (the key)",
-  }),
-  setValue({
-    id: "opus5_case_consent_interpreter_01",
-    path: ["caseStudy", "questions", { id: "opus5_case_consent_interpreter_01_q5" }, "answerableAfterStageId"],
-    before: {"kind": "baseline"},
-    after: "stage_2_hold_interpreter",
-    note: "P5: 'At Stage 3', but stage 3 states the interpreter ID was documented and the nurse witnessed after confirming understanding (the key)",
+    after: "stage_1_0900_1100",
+    note: "P6: stage_2 lists what the nurse organizes for the SBAR call (P3 key), newly reachable from P4; P4-P6 stems carry the 1200 facts, so cap at stage_1",
   }),
   setValue({
     id: "opus12_case_inpatient_suicide_risk_01",
@@ -275,43 +152,15 @@ runPatch([
     id: "opus12_case_inpatient_suicide_risk_01",
     path: ["caseStudy", "questions", { id: "opus12_case_inpatient_suicide_risk_01_q5" }, "answerableAfterStageId"],
     before: {"kind": "baseline"},
-    after: "stage3",
-    note: "P5: 'Stage 3'",
+    after: "stage2",
+    note: "P5: stage3 says the psychiatrist continues 1:1 observation (P2 key), never reachable before; P5/P6 stems and rows carry the stage 3 facts, so cap at stage2",
   }),
   setValue({
     id: "opus12_case_inpatient_suicide_risk_01",
     path: ["caseStudy", "questions", { id: "opus12_case_inpatient_suicide_risk_01_q6" }, "answerableAfterStageId"],
     before: {"kind": "baseline"},
-    after: "stage3",
-    note: "P6: 'Stage 3'",
-  }),
-  setValue({
-    id: "gpt_stroke_2026_06_16_case_acute_ischemic_stroke_warfarin_01",
-    path: ["caseStudy", "questions", { id: "gpt_stroke_2026_06_16_case_acute_ischemic_stroke_warfarin_01_q1" }, "answerableAfterStageId"],
-    before: {"kind": "baseline"},
-    after: "stage_1",
-    note: "P1: 'At Stage 1'",
-  }),
-  setValue({
-    id: "gpt_stroke_2026_06_16_case_acute_ischemic_stroke_warfarin_01",
-    path: ["caseStudy", "questions", { id: "gpt_stroke_2026_06_16_case_acute_ischemic_stroke_warfarin_01_q3" }, "answerableAfterStageId"],
-    before: {"kind": "baseline"},
-    after: "stage_1",
-    note: "P3: 'At Stage 1'; CTA appears only in stage 2",
-  }),
-  setValue({
-    id: "gpt_stroke_2026_06_16_case_acute_ischemic_stroke_warfarin_01",
-    path: ["caseStudy", "questions", { id: "gpt_stroke_2026_06_16_case_acute_ischemic_stroke_warfarin_01_q5" }, "answerableAfterStageId"],
-    before: {"kind": "baseline"},
-    after: "stage_3",
-    note: "P5: 'At Stage 3, 45 minutes after neuro-ICU arrival'; the nurse's response is only in stage 4",
-  }),
-  setValue({
-    id: "gpt_stroke_2026_06_16_case_acute_ischemic_stroke_warfarin_01",
-    path: ["caseStudy", "questions", { id: "gpt_stroke_2026_06_16_case_acute_ischemic_stroke_warfarin_01_q6" }, "answerableAfterStageId"],
-    before: {"kind": "baseline"},
-    after: "stage_4",
-    note: "P6: 'At Stage 4'",
+    after: "stage2",
+    note: "P6: stage3 says the psychiatrist continues 1:1 observation (P2 key), never reachable before; P5/P6 stems and rows carry the stage 3 facts, so cap at stage2",
   }),
   setValue({
     id: "gpt_case_aki_2026_06_16_case_prerenal_aki_hyperkalemia_01",
