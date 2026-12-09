@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-11-21T03:17:35.154Z",
-  "inputGitSha": "be60ceb74eb84b693300c5e8112020d6938a2a88",
+  "generatedAt": "2026-12-09T01:05:39.512Z",
+  "inputGitSha": "ab89009a5485f4365453ed2176d62b42f0cd6ead",
   "sessionUnits": {
     "populationBasis": "top_level_session_units",
-    "total": 1967,
-    "standalone": 1822,
+    "total": 1966,
+    "standalone": 1821,
     "caseContainers": 145,
     "embeddedParts": 731,
-    "inventoryRecords": 2698,
+    "inventoryRecords": 2697,
     "perFile": [
       {
         "file": "burn-canonical.json",
@@ -40,8 +40,8 @@
       {
         "file": "gemini-canonical.json",
         "schemaVersion": "2.1",
-        "metaCount": 872,
-        "questionsLength": 872,
+        "metaCount": 871,
+        "questionsLength": 871,
         "mismatch": false
       },
       {
@@ -104,7 +104,7 @@
     "byItemType": {
       "case_study": 145,
       "bowtie": 164,
-      "ordered_response": 187,
+      "ordered_response": 186,
       "highlight": 195,
       "dropdown_cloze": 199,
       "fill_in_blank": 199,
@@ -120,7 +120,7 @@
       "Safety and Infection Prevention and Control": 241,
       "Management of Care": 290,
       "Pharmacological and Parenteral Therapies": 325,
-      "Physiological Adaptation": 337
+      "Physiological Adaptation": 336
     },
     "withinCategory": {
       "Management of Care": {
@@ -367,7 +367,7 @@
           },
           {
             "topic": "Endocrine & Neurological Disorders",
-            "count": 52
+            "count": 51
           },
           {
             "topic": "Renal & Gastrointestinal Disorders",
@@ -406,12 +406,12 @@
     },
     "byDifficulty": {
       "easy": 284,
-      "hard": 653,
+      "hard": 652,
       "medium": 1030
     },
     "deliveryCapacity": {
       "requestedSessionSize": 50,
-      "standaloneDrawEligible": 1822,
+      "standaloneDrawEligible": 1821,
       "insufficientForFullSession": false,
       "byCategory": [
         [
@@ -444,7 +444,7 @@
         ],
         [
           "Physiological Adaptation",
-          293
+          292
         ]
       ],
       "requestedCategoryTargets": [
@@ -498,7 +498,7 @@
         ]
       },
       "2.1": {
-        "questions": 1833,
+        "questions": 1832,
         "files": [
           "claude-canonical.json",
           "gemini-canonical.json",
@@ -518,7 +518,7 @@
       "capnography-canonical.json": 7,
       "claude-canonical.json": 98,
       "device-canonical.json": 8,
-      "gemini-canonical.json": 872,
+      "gemini-canonical.json": 871,
       "gpt-canonical.json": 797,
       "hard-cases-canonical.json": 66,
       "io-canonical.json": 8,
@@ -1403,14 +1403,14 @@
   },
   "scoredLeaves": {
     "populationBasis": "standalone_top_level_plus_embedded_leaves",
-    "total": 2553,
-    "standalone": 1822,
+    "total": 2552,
+    "standalone": 1821,
     "embedded": 731,
     "byItemType": {
       "bowtie": 164,
       "highlight": 217,
       "fill_in_blank": 225,
-      "ordered_response": 240,
+      "ordered_response": 239,
       "dropdown_cloze": 290,
       "matrix": 344,
       "select_all": 382,
@@ -1424,7 +1424,7 @@
       "Safety and Infection Prevention and Control": 289,
       "Management of Care": 381,
       "Pharmacological and Parenteral Therapies": 410,
-      "Physiological Adaptation": 447
+      "Physiological Adaptation": 446
     },
     "withinCategory": {
       "Management of Care": {
@@ -1671,7 +1671,7 @@
           },
           {
             "topic": "Endocrine & Neurological Disorders",
-            "count": 67
+            "count": 66
           },
           {
             "topic": "Renal & Gastrointestinal Disorders",
@@ -1710,45 +1710,45 @@
     },
     "byDifficulty": {
       "easy": 287,
-      "hard": 992,
+      "hard": 991,
       "medium": 1274
     },
     "targets": {
       "categoryTargets": [
         [
           "Management of Care",
-          459.53999999999996
+          459.35999999999996
         ],
         [
           "Safety and Infection Prevention and Control",
-          331.89
+          331.76
         ],
         [
           "Health Promotion and Maintenance",
-          229.76999999999998
+          229.67999999999998
         ],
         [
           "Psychosocial Integrity",
-          229.76999999999998
+          229.67999999999998
         ],
         [
           "Basic Care and Comfort",
-          229.76999999999998
+          229.67999999999998
         ],
         [
           "Pharmacological and Parenteral Therapies",
-          408.48
+          408.32
         ],
         [
           "Reduction of Risk Potential",
-          306.36
+          306.24
         ],
         [
           "Physiological Adaptation",
-          357.42
+          357.28000000000003
         ]
       ],
-      "itemTypeAverage": 319.125,
+      "itemTypeAverage": 319,
       "underCategories": [
         [
           "Management of Care",
@@ -1758,7 +1758,7 @@
       "overCategories": [
         [
           "Physiological Adaptation",
-          447
+          446
         ]
       ],
       "underItemTypes": [
@@ -1776,7 +1776,7 @@
         ],
         [
           "ordered_response",
-          240
+          239
         ],
         [
           "dropdown_cloze",
@@ -1786,12 +1786,12 @@
     },
     "prioritizeTopics": [
       "ABG & Acid-Base Interpretation — add: select_all",
-      "Management of Care (381 vs target 460)",
-      "bowtie (164 vs target 319.1)",
-      "highlight (217 vs target 319.1)",
-      "fill_in_blank (225 vs target 319.1)",
-      "ordered_response (240 vs target 319.1)",
-      "dropdown_cloze (290 vs target 319.1)",
+      "Management of Care (381 vs target 459)",
+      "bowtie (164 vs target 319.0)",
+      "highlight (217 vs target 319.0)",
+      "fill_in_blank (225 vs target 319.0)",
+      "ordered_response (239 vs target 319.0)",
+      "dropdown_cloze (290 vs target 319.0)",
       "IV Fluid Calculations",
       "Electroconvulsive Therapy (ECT)",
       "Reproductive & Endocrine Health",

@@ -3387,3 +3387,254 @@ Widened scan (13 banks, per-occurrence identity comparison): 35 occurrences in 6
 **Records:** `audit/case-stage-gating-2026-12-08/` holds `case-review.jsonl` (one decision per first-pass case), `manifest.json` (per-part changes) and `REVIEW-LIST.md` (qualifications, R3 mapping, remaining authoring work, pre-existing leaks).
 
 **Gates:** `validate-bank`, `audit`, `audit:stage-refs`, `census:check`, `test-visuals`, `test:case-completeness`, `test:review-memory`, `test:clanker-mode`, `test:schema-bank`, `test:validate-sweep`, `test:non-mcq-bias`, `test:coverage-report`, topic tests, `test:grading`, `test:decisions-format`, `conform:decisions`, `build`: all exit 0.
+
+## MAINT-2026-12-08-R3C — R3 backlog consolidation: 26 accepted units from both teams (2026-12-08)
+
+**What:** one PR carrying every unit accepted in the 2026-12-08 Team A / Team B cross-review: 25 field-patched records and one retirement. Luke directed the consolidation. The handoff is on [#120](https://github.com/cai-Luke/nclex-bilingual-prep/pull/120#issuecomment-7536370554). The source PRs stay as the evidence trail. Their per-unit entries follow below, carried from the pinned source heads, with the reconciliation noted in each.
+
+**Base:** `ab89009a5485f4365453ed2176d62b42f0cd6ead` (fetched `origin/main` at assembly; unchanged since the orders were written, so every target record matched its reviewed input).
+
+| Source | Pinned head | Units included | Final review |
+|---|---|---|---|
+| [#114](https://github.com/cai-Luke/nclex-bilingual-prep/pull/114) BL-08 (Team B) | `51caa1857b4a47f6d05da6d0e336ac5f299da993` | U074, U075, U079, U084 | Team A ACCEPT ([final](https://github.com/cai-Luke/nclex-bilingual-prep/pull/114#issuecomment-7534245939)) |
+| [#115](https://github.com/cai-Luke/nclex-bilingual-prep/pull/115) BL-10 (Team B) | `9882939beaac58581cd17bd7bd4b9a35c91e8bde` | U053, U055, U056, U057, U069, U091 | Team A ACCEPT ([final](https://github.com/cai-Luke/nclex-bilingual-prep/pull/115#issuecomment-7534250473)) |
+| [#116](https://github.com/cai-Luke/nclex-bilingual-prep/pull/116) BL-09 (Team B) | `28a922a1c3b473cdc4289d4e16db25a958e3d77a` | U058, U063, U065, U068, U070, U071, U072, U073, U090 | Team A ACCEPT ([final](https://github.com/cai-Luke/nclex-bilingual-prep/pull/116#issuecomment-7533748444)) |
+| [#117](https://github.com/cai-Luke/nclex-bilingual-prep/pull/117) BL-07 (Team B) | `5e837ff475f40586134c94176ca4e707ba6283fa` | U009, U076, U088 | Team A ACCEPT ([final](https://github.com/cai-Luke/nclex-bilingual-prep/pull/117#issuecomment-7529190868)) |
+| [#119](https://github.com/cai-Luke/nclex-bilingual-prep/pull/119) BL-02 (Team A) | `dbb5d1a68f0a158e9a2858960872de8fdafb115c` | U010 | Team B ACCEPT ([re-review](https://github.com/cai-Luke/nclex-bilingual-prep/pull/119#issuecomment-7536270998)) |
+| [#120](https://github.com/cai-Luke/nclex-bilingual-prep/pull/120) BL-04 (Team A) | `9fe1758dd78b67c0798faec85a2eff068fb92925` | U014 retirement | Team B ACCEPT ([review](https://github.com/cai-Luke/nclex-bilingual-prep/pull/120#issuecomment-7533739934)) |
+| [#121](https://github.com/cai-Luke/nclex-bilingual-prep/pull/121) BL-03 (Team A) | `588da70a3e3d3e1e7023db15cd722a0d49e94524` | U051, U067 only | Team B ACCEPT U051, ACCEPT carried forward U067 ([re-review](https://github.com/cai-Luke/nclex-bilingual-prep/pull/121#issuecomment-7536278879)) |
+
+**Assembly:** the 25 accepted declarative patch files and the U014 removal patch were copied byte-for-byte from their pinned heads and applied in place to the base banks (`--allow-canonical`). The removal ran with `--strict-parity` as in #120. The Chinese-only translation patches ran without it, as in their sources: the parity check treats a zh-only edit as a warning. Every `before` precondition passed, and every post-write validation passed. #121's U066 patch (`2026-12-08-bl03-t10-returns-gemini_d2_insulin_04.ts`) was not copied. U051 and U067 were applied as their two individual patches (12 field changes). No bank text was hand-edited.
+
+**Proof** (`evidence-A/CONSOLIDATION/consolidation-proof.mjs`, result PASS):
+- **Records changed:** exactly 25 records changed and one was removed (`gemini_jun05_a_or_thyroid_storm_40`). No record was added. Record order is preserved. The only envelope change is gemini `meta.count` 872 → 871. Seven banks are byte-identical to base.
+- **Match to source:** each changed record is deep-equal to its record at the pinned source head. Each source head changes exactly its included records, except #121, which also changes the held `gemini_d2_insulin_04`. That record is byte-identical to base in the candidate.
+- **Scoring and keys:** every scoring/key leaf (keys, option and row IDs, `answerableAfterStageId`, item type) in the 25 records matches base.
+- **Stage gates:** all 731 case-part gates match base. U067 P4 is `stage_htn_followup`, as at base and after PR 112.
+
+**Census:** `census:check` 1 (drift) → `census` 0 → `census:check` 0. Apart from `generatedAt`, `census.json` and `BANK-CENSUS.md` are identical to #120's reviewed census, so U014 is the sole inventory/census movement (session units 1967 → 1966, scored leaves 2553 → 2552, ordered_response 187 → 186 and 240 → 239).
+
+**Combined verification:** all exit 0: `validate-bank -- banks/*.json`, `audit`, `npx tsc -b --pretty false`, `build`, `test-visuals`, `test:case-completeness`, `audit:stage-refs`, `test:grading`, `test:review-memory`. `audit` output equals base except the population counts that U014's removal moves. The advisory `audit:references:widened` scan falls from 35 occurrences in 6 items to 10 in 3. The 25 removed occurrences equal the per-source counts for U084 (3), U076 (2) and U088 (20).
+
+**U014 learner history:** `scripts/tests/retired-item-learner-history-browser.mjs` was carried from #120. Its default `RETIRED_BASE_REF` is pinned to `ab89009a5485f4365453ed2176d62b42f0cd6ead` instead of `origin/main`, which will stop containing the item after merge. This is the only change from the reviewed script. It was rerun with `RETIRED_BEFORE_DIST` built from that commit and `RETIRED_AFTER_DIST` built from the combined candidate: 16/16 PASS, zero page or console errors, identical check lines to the reviewed #120 run. The historical `banks-provenance.json` treatment accepted in the U014 review is kept (not regenerated).
+
+**Per-unit evidence:** each source's rendered, scope and scan evidence is carried forward unchanged. Each included record is identical to the reviewed record, and base is the same commit. The per-source scan counts below are each measured against base for that source alone. Each source's learner-history and fingerprint statements apply unchanged, because the records are identical.
+
+**Holds (16), excluded and unchanged in this PR:**
+- **U005** ([#118](https://github.com/cai-Luke/nclex-bilingual-prep/pull/118#issuecomment-7533800856)): the pregnancy clause passes, but the P3 Tdap distractor allows a timing/deferral reading during chemotherapy. Fixing it needs an owner scope decision; `needs-human-clinical-review`.
+- **U059** (#121): whether wrist/finger flexion is keyed for decerebrate posturing; `needs-human-clinical-review`.
+- **U066** (#121): the round-2 rationale generalises an 86 °F (30 °C) room-temperature cap that conflicts with lower product-label limits (APIDRA, Novolin N), and its Chinese can read as "use up the vial". A separate independently reviewed return is needed.
+- **U039, U040, U041, U086** ([#122](https://github.com/cai-Luke/nclex-bilingual-prep/pull/122#issuecomment-7536308527)): held as whole cases (stage exposure and cross-part cues).
+- **U080, U081, U082, U087, U089** ([#123](https://github.com/cai-Luke/nclex-bilingual-prep/pull/123#issuecomment-7536354076)): held as whole cases (stage exposure and cross-part cues).
+- **U054** (#115): renderer drops the Mobitz II non-conducted P wave; `needs-human-clinical-review`.
+- **U060** (#116): the keyed rectal exam during autonomic dysreflexia omits guideline prerequisites; `needs-human-clinical-review`.
+- **U078, U083** (#114): pre-Submit stage exposure needs case-stage authoring.
+
+**Producer / reviewer:** the source entries below record each unit's producer, independent reviewer, sources and review limits unchanged. The consolidation itself writes no learner-facing text. It was assembled by Claude Code (Opus 5.5), Team A lead, who adjudicated no unit. Each unit's acceptance is the cross-team review linked above. `PROJECT-HISTORY.md` is not edited; it is updated when this PR merges.
+
+## BL-08 — R3 T08 standalone item repairs (2026-12-08)
+
+**Producer:** Codex Team B, BL-08. **Independent reviewer:** Claude Code (Opus 5.5), Team A. On `cab2341`, the reviewer accepted U074, U075 and U084, confirmed the holds on U078 and U083, and returned U079 for a trailing Chinese full stop that singled out one keyed action before Submit. Team A re-reviewed the one-character correction at `4690aff` and accepted U079. Final dispositions are ACCEPT for U074, U075, U079 and U084, and HOLD for U078 and U083. [Team A final re-review](https://github.com/cai-Luke/nclex-bilingual-prep/pull/114#issuecomment-7534245939). [Team A review with bilingual comparisons and sources](https://github.com/cai-Luke/nclex-bilingual-prep/pull/114#issuecomment-7529243422)
+
+| Unit | Item | Change and evidence |
+|---|---|---|
+| U074 | `gpt_2026_06_19_case_ici_pneumonitis_01_bowtie` | Removed an unreported normal platelet result from the English and Chinese distractor rationale. The item assesses which respiratory parameters show the response to treatment, and its stem supplies no platelet result. [ASCO immune-related toxicity guideline, Table 3](https://ascopubs.org/doi/pdfdirect/10.1200/JCO.21.01440?role=tab#page=13) and [MedlinePlus platelet tests](https://medlineplus.gov/lab-tests/platelet-tests/) (accessed 2026-12-08). |
+| U075 | `gpt_2026_07_03_2114_t3_dka_highlight_acid_base_01` | Used the item glossary's 碳酸氢盐 in the Chinese highlight and feedback. The English pair, measurements and key retain their original values. The isolated form-cue run was byte-identical to the current-base report, with 10 existing flags and no flag on this item. |
+| U079 | `gpt_case_opioid_recovery_relapse_risk_01_bowtie` | Used the stem's 康复互助导师 for recovery sponsor and translated meeting and follow-up logistics in the Chinese choice and feedback. [Narcotics Anonymous World Services](https://na.org/e-lit/ip-17-for-those-in-treatment/) (accessed 2026-12-08). |
+| U084 | `gpt_format9c_pn_peripheral_central_access` | Replaced three dropdown-position references in both languages with the corresponding choice content. The item states its own access criteria. The widened scan fell from 35 to 32 occurrences, with only this item's three references removed. [ASPEN adult parenteral nutrition guidance, recommendation 6 and Table 6.1](https://aspenjournals.onlinelibrary.wiley.com/doi/full/10.1177/0148607117695251) (accessed 2026-12-08). |
+
+**Held:** U078 and U083 were left out of the patch because BL-08 requires a stage-text repair to pass the pre-Submit exposure check. U078's Stage 2 chart states the urgent ERCP that P4 asks learners to prepare for. Its Stage 3 chart orders the low-fat solid food that P5 asks learners to choose. U083's Stage 2 chart confirms the variceal source that P3 asks learners to identify before endoscopy. Its Stage 3 chart gives lactulose/rifaximin orders and SBP reassessment that support keyed P6 responses. A scoped diagnosis-label removal or acronym expansion would leave these exposures. Both cases need separate stage authoring.
+
+**Verification:** All six items matched their packets on `ab89009`. The bundled validations, aggregate audit, census check, TypeScript build check and production build passed. Audit output matched the base. The cases' pre-Submit charts and all four candidate items were checked in the app in English and Chinese. The bank diff contains 12 declared text leaves. Every other byte in the 13 bundled banks matches the base, including IDs, answer keys, scoring fields and stage gates. Past attempts retain their recorded scores. The four edited items can be marked changed by the app's content fingerprint.
+
+## BL-10 — Rhythm-strip answer cues and bilingual wording (2026-12-08)
+
+**Producer:** Team B, Codex. **Independent reviewer:** Team A, Claude Code (Opus 5.5), reviewer subagent. **Result at `d064506`:** U053, U055, U056, U057, U069 and U091 accepted after Team A's clarification. U054 remains held as `needs-human-clinical-review`. Canonical field patches were applied in-place with exact preconditions against `ab89009`. [Per-unit review](https://github.com/cai-Luke/nclex-bilingual-prep/pull/115#issuecomment-7529252792).
+
+**Prior authorship:** A Claude producer wrote the U055 strategy in R2 A-1. That same item used the neutral caption string now present in U056 and U057. A Claude R2 B-2/C2 handoff suggested the conjunction replacement in U069. Team A independently checked the cue and parity judgments for the captions and conjunction. For U055 the final verdict covers this PR's strategy pointer change, which the reviewer checked against the rendered strip. The earlier strategy claims remain historical provenance. [Team A final clarification](https://github.com/cai-Luke/nclex-bilingual-prep/pull/115#issuecomment-7534250473).
+
+- **U053** `ekg_b3_mc_01`. The bilingual stem asks the learner to read the conduction pattern from the strip. The trace shows a consistently prolonged PR interval and one QRS for each P wave in the complete cycles. [Merck Manual, AV block](https://www.merckmanuals.com/professional/cardiovascular-disorders/specific-cardiac-arrhythmias/atrioventricular-block), [MSD Manual, 房室传导阻滞](https://www.msdmanuals.cn/professional/cardiovascular-disorders/specific-cardiac-arrhythmias/atrioventricular-block).
+- **U054** `ekg_b3_mc_05` is held. The renderer omits the blocked atrial events, leaving visually flat gaps where the diagnostic nonconducted P waves belong. Removing the stem and caption cues would take away the evidence needed to distinguish the keyed rhythm. A waveform correction falls outside BL-10. [Merck Manual, Mobitz II](https://www.merckmanuals.com/professional/cardiovascular-disorders/specific-cardiac-arrhythmias/atrioventricular-block), [MSD Manual, 房室传导阻滞](https://www.msdmanuals.cn/professional/cardiovascular-disorders/specific-cardiac-arrhythmias/atrioventricular-block).
+- **U055** `ekg_b3_mc_07`. The stem leaves the independent atrial and slower ventricular rhythms for the learner to read. The keyed rationale and strategy now describe the strip and use the relative rates, since the old atrial-rate figure was supplied by the stem and the plotted rate is slightly different. [ACC/AHA/HRS bradycardia guideline](https://www.ahajournals.org/doi/pdf/10.1161/CIR.0000000000000628#page=37), [MSD Manual, 三度房室传导阻滞](https://www.msdmanuals.cn/professional/cardiovascular-disorders/specific-cardiac-arrhythmias/atrioventricular-block).
+- **U056** `ekg_b4_mc_06`. A neutral stem and caption leave the irregular baseline and absence of recognizable complexes on the strip. The glossary heading includes “(VF)” so pre-submit glossary styling does not identify the keyed option. [NHLBI BioLINCC, cardiac arrest rhythm criteria](https://biolincc.nhlbi.nih.gov/media/studies/roc_cardiac_epistry_3/Manual_of_Operations.pdf#page=59), [MSD Manual, 心室颤动](https://www.msdmanuals.cn/professional/cardiovascular-disorders/specific-cardiac-arrhythmias/ventricular-fibrillation-vf).
+- **U057** `ekg_b4_mc_08`. The stem keeps arrest, lead connection, pulse and responsiveness context, and the near-flat trace supplies the rhythm. A neutral caption and the glossary heading “Asystole (flatline)” avoid a pre-submit cue. [NHLBI BioLINCC, cardiac arrest rhythm criteria](https://biolincc.nhlbi.nih.gov/media/studies/roc_cardiac_epistry_3/Manual_of_Operations.pdf#page=59), [Stanford Emergency Manual, 心搏停止](https://web.stanford.edu/dept/anesthesia/em/sem-chinese-V4.4-final.pdf#page=3).
+- **U069** `gemini_jun05_a_mc_cushings_addisons_39`. Replaced the lone English conjunction with 和 in a Chinese option, matching its English text and the other Chinese options. [NIDDK, Addison’s disease](https://www.niddk.nih.gov/health-information/endocrine-diseases/adrenal-insufficiency-addisons-disease/definition-facts), [MSD Manual, 艾迪生病](https://www.msdmanuals.cn/professional/endocrine-and-metabolic-disorders/adrenal-disorders/primary-adrenal-insufficiency-addison-disease).
+- **U091** `trad_ppt_22`. The strategy names the three reportable effects by content and distinguishes elevated potassium as a lab finding. [DailyMed, lisinopril prescribing information](https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=9470b102-3c81-469a-a4c5-6816d9d39b07), [NHS, effects of lisinopril](https://www.nhs.uk/medicines/lisinopril/), [MSD Manual, 治疗高血压的药物](https://www.msdmanuals.cn/home/heart-and-blood-vessel-disorders/high-blood-pressure/drug-treatment-of-high-blood-pressure).
+
+**Learner history:** all IDs, keys, scoring and saved outcomes are preserved. The edited stems, captions and option text change the content fingerprints of U053, U055–U057 and U069. An active set containing one of those items can enter recovery, and Last set can flag the item as changed. The U091 strategy edit leaves its fingerprint intact.
+
+**Verification:** `validate-bank`, `audit`, `census:check`, `npx tsc -b --pretty false`, `test-visuals` and `build` passed. All six candidates were rendered in English-only and bilingual mode using the production question card. The four edited strips render byte-identical SVGs and have unchanged non-pacer `selfCheck` output. Restoring the 21 declared string leaves reproduces the exact base bytes across all 13 canonical banks. The Chinese form-cue report is byte-identical to the base (10 existing flags, zero for U069). The optional widened references scan reports the same 35 existing occurrences in six other items and zero for U091.
+
+## MAINT-2026-12-08 — BL-09 / R3 T11 bilingual repairs
+
+**Producer:** Codex Team B, BL-09 GPT-6 subagent. **Independent reviewer:** Team A, Claude Code (Opus 5.5), through its reviewer and lead. **Result:** U058, U063, U065, U068, U070, U071, U072, U073 and U090 accepted at `d33e7ed`. U070 acceptance applies to this PR's changes. U060 remains held as `needs-human-clinical-review`. [Per-unit review](https://github.com/cai-Luke/nclex-bilingual-prep/pull/116#issuecomment-7529199129) · [Final verdict](https://github.com/cai-Luke/nclex-bilingual-prep/pull/116#issuecomment-7533748444).
+
+**Provenance attestation:** The producer independently drafted U065, U068 and U071 from the current bank, intake findings and contemporary sources. It read the previous producer's `RESUME-STATE.md` and directory listing. It did not open the previous T11 candidate patches, draft files or exact after-values. Team A confirmed that the matching leaves do not affect the independence of its review. [Attestation](https://github.com/cai-Luke/nclex-bilingual-prep/pull/116#issuecomment-7533739596).
+
+| Unit | Candidate scope | Source for the changed wording |
+|---|---|---|
+| U058 | Restore the provider as the subject of the distractor about explaining the nursing care plan. | The English cloze and option. [CMS informed consent interpretive guidance](https://www.cms.gov/files/document/qso-24-10-hospitals.pdf#page=2) for the procedural consent context. |
+| U063 | Distinguish agitation from anxiety in the matrix and rationale. Use the existing glossary forms for the two named signs in the rationale. | The English row and rationale, the item glossary, and [hypernatremia signs and symptoms, Table 1](https://doi.org/10.3904/kjim.2022.346). |
+| U065 | Describe NPH as lasting longer than regular insulin, preserving the distinction between intermediate- and long-acting formulations. | The English rationale and [MedlinePlus insulin therapy](https://medlineplus.gov/ency/patientinstructions/000965.htm). |
+| U068 | Translate left-sided weakness in the stem and rationale without implying paralysis. | The English stem and rationale, and [MedlinePlus cane guidance](https://medlineplus.gov/ency/patientinstructions/000343.htm). |
+| U070 | Distinguish uncooked fruit from fresh fruit across the option and both explanations. Use avoidance wording for the high-fiber foods named in the explanation. | The English option and rationale, and [Crohn’s & Colitis Foundation flare dietary guidance](https://www.crohnscolitisfoundation.org/eating-well-over-the-holidays-with-ibd). |
+| U071 | Match the English option’s sterile-water wording in Chinese. | The English option and rationale, and [Nursing Advanced Skills, Table 6.4](https://www.ncbi.nlm.nih.gov/sites/books/NBK594490/table/ch6chesttube.T.potential_problems_compli/?report=objectonly). |
+| U072 | Identify the shift-leading nurse in the option, overall rationale and linked choice feedback. Spell out the unit name in Chinese in the option. | The English action and explanations, and [charge-nurse role and competencies](https://pubmed.ncbi.nlm.nih.gov/38573297/). |
+| U073 | Translate partial-thickness burns in the stem and glossary without adding a subtype. Preserve the prescribed formula and numerical key. | [MSD Manual English](https://www.merckmanuals.com/home/injuries-and-poisoning/burns/burns) and [Chinese](https://www.msdmanuals.cn/home/injuries-and-poisoning/burns/burns) burn-depth descriptions. |
+| U090 | Apply the first-time qualifier to post-stroke feeding in Chinese. Identify each distractor by its content in both rationales. | The bilingual options, [NCSBN delegation guidelines](https://www.ncsbn.org/public-files/NGND-PosPaper_06.pdf#page=7), and [American Stroke Association dysphagia guidance](https://www.stroke.org/en/help-and-support/resource-library/lets-talk-about-stroke/dysphagia). |
+
+**U060 hold:** The keyed English digital rectal examination and the general rationale omit precautions for an acute autonomic dysreflexia episode. A faithful translation of the option alone would make that incomplete instruction actionable in Chinese. The unit needs bilingual clinical repair before reconsideration. [Consortium for Spinal Cord Medicine, recommendations 2.24–2.26](https://pva.org/wp-content/uploads/2021/10/cpg_autonomic-dysreflexia-recommendations-final_single.pdf#page=35)
+
+**Scope and verification:** Eighteen preconditioned string changes in the Gemini bank. Reverting the declared leaves reproduces the baseline bytes, and the other twelve banks compare byte-for-byte. Validation, aggregate audit, census check, typecheck, build and English/bilingual app rendering passed. The Chinese form-cue report is identical to baseline. IDs, keys, saved outcomes and scoring are preserved. The eight candidates with stem or response-surface edits have changed attempt fingerprints, so older completed sets can mark those items as changed and active sets can require recovery. The rationale-only U065 keeps its fingerprint.
+
+## BL-07 — Chinese script cue and positional references (2026-12-08)
+
+**Status:** Accepted in independent review at `3f050dc`. Producer Codex Team B BL-07. Reviewer Team A, Claude Code (Opus 5.5) reviewer subagent. U009, U076 and U088 accepted. The [per-unit review](https://github.com/cai-Luke/nclex-bilingual-prep/pull/117#issuecomment-7529190868) records the exact bilingual comparisons and sources.
+
+| Unit | Canonical item | Bounded repair and producer evidence |
+|---|---|---|
+| U009 · X2C-06 | `easy_dka_01` | Use 中性鱼精蛋白锌胰岛素 for NPH insulin and 常规胰岛素 for regular insulin. All four Chinese options use Han script. The English option labels and insulin identities are preserved. [Chinese Medical Association insulin terminology, Table 2](https://gpedu.yiigle.com/uploads/guide_html/%E4%B8%AD%E5%9B%BD%E5%84%BF%E7%AB%A51%E5%9E%8B%E7%B3%96%E5%B0%BF%E7%97%85%E6%A0%87%E5%87%86%E5%8C%96%E8%AF%8A%E6%96%AD%E4%B8%8E%E6%B2%BB%E7%96%97%E4%B8%93%E5%AE%B6%E5%85%B1%E8%AF%86%EF%BC%882020%E7%89%88%EF%BC%89.html), [DailyMed insulin formulation terminology](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f6edd793-440b-40c2-96b5-c16133b7a921). |
+| U076 · X2B-04 | `gpt_canonical_or_ppe_doffing_104` | Remove the stored marker from “Hand hygiene” and “手卫生” in the paired correct rationale. Each PPE action keeps its keyed place. [CDC example of safe PPE removal](https://www.cdc.gov/infection-control/hcp/isolation-precautions/appendix-a-figure.html). |
+| U088 · X2B-05 | `opus_psi_caregiver_2026_06_10_01` P4 | Name the responses in the overall and per-blank feedback in both languages. The two keyed responses still acknowledge the caregiver's feelings before framing acceptance of help as a strength. Compare all eight P4 response texts and the therapeutic communication techniques in [Open RN, Nursing Fundamentals 2e](https://www.ncbi.nlm.nih.gov/books/NBK610828/table/ptii.tab1/) and [barriers to therapeutic communication](https://www.ncbi.nlm.nih.gov/sites/books/NBK610815/pdf/Bookshelf_NBK610815.pdf#page=149). |
+
+**Evidence:** The three preconditioned canonical patches change ten text leaves. Reversing those leaves recovers all thirteen bank files byte-for-byte at `ab89009`. The Chinese form scan drops U009's only flag, from 10 to 9 findings overall. The widened reference scan drops U076's two hits and U088's twenty hits, from 35 to 13 findings overall. All other findings in each scan match their baseline records. Bank validation, standing audit, census check, typecheck, build and Chrome English and bilingual rendered smoke passed.
+
+**Learner history:** Item IDs, keys and recorded outcomes are preserved. U009's Chinese option edits change its presentation fingerprint, so an active set can request recovery and Last set can indicate changed content. The U076 and U088 explanation-only edits preserve their fingerprints.
+
+## MAINT-2026-12-08-BL02 — U010 answer cues on the keyed option: Chinese word match and English glossary buttons (2026-12-08)
+
+**Unit / item:** BL-02 (R3 U010), `ekg_pacer_failure_to_sense_2026_07_01` (`banks/visual-canonical.json`, rhythm strip, multiple choice, key `[A]`).
+
+**Why:**
+- Chinese (the BL-02 order): at base only the key kept "R-on-T" in Latin script (form cue). The round-1 candidate (commit `d5aa02e`, Codex-authored, never merged) fixed that but added `诱发`, the stem's question verb, in the key alone; the R3-R T06b checker held it. The candidate patch is not reused; only its meaning target is kept.
+- English (Team B hold on revision 1, `cf335e1`): the renderer turns every case-insensitive substring match of a glossary `termEn` in option English into a glossary button. At base only the key matched ("Failure to sense", "R-on-T phenomenon"), so before Submit the key alone carried two buttons, in EN and EN/ZH.
+
+**Bank change** (11 leaves, via `scripts/patches/2026-12-08-bl02-u010-zh-word-cue-ekg_pacer_failure_to_sense_2026_07_01.ts`, canonical in-place mode, `before` values from `ab89009`):
+- `/options[id=A]/en`: "Failure to sense, causing R-on-T phenomenon and ventricular fibrillation" → "Failure to sense, causing pacing on the T wave and ventricular fibrillation".
+- `/options[id=A]/zh`: `未感知（感知失效），导致R-on-T现象和心室颤动` → `未感知（感知失效），导致复极期起搏和心室颤动`.
+- `/glossary`: the two existing entries unchanged; appended `failure to pace` / `起搏失效`, `oversensing` / `感知过度`, `failure to capture` / `夺获失效`, each with a `defZh`.
+- Key, option ids and order, stem, rationale, strategy and visual unchanged. No distractor text changed.
+- Claude-authored text: the new English and Chinese consequence clauses of option A and the three new glossary entries.
+
+**Why this fix:** each option names a pacemaker malfunction, and the glossary now defines all four, so each option renders exactly one glossary button on its own malfunction name (balanced by construction, not by near-miss wording). The key's consequence describes the event in the source's words ("pacing on a T wave") instead of naming the glossary term. Rewording "Failure to sense" away was rejected: "Undersensing" would pair with "Oversensing" as an opposite-pair cue, and "Sensing failure" only dodges the substring match.
+
+**Cue check (after):**
+- Glossary buttons before Submit, per option (matcher replica and live render): 1 / 1 / 1 / 1 (C "Failure to pace", A "Failure to sense", B "Oversensing", D "Failure to capture"); stem 0.
+- English lengths C 58, A 75, B 55, D 43 (base A 72). Stem words in the key: "the", "ventricular" (both at base too; B has "supraventricular").
+- Chinese: all four options Han-only, one `导致` each, none uses `诱发`; lengths C 22, A 22, B 16, D 18 (base A 25). Stem bigrams in the key: `起搏` (also in C) and `心室` (also in D).
+
+**Producer:** Claude Code (Opus 5.5) Team A producer subagent. **Reviewer:** Team B (Codex), independent of the producer. Round 1 at `cf335e1`: accepted the Chinese repair (parity, no Latin script, no stem echo) and held on the English glossary-button cue. **Round 2 at `dbb5d1a`: U010 ACCEPT.** The re-review compared all 13 banks, checked the glossary matcher on the exact record and the learner renders: one help button per option in EN and EN/ZH, zero in the stem. It also checked the keyed wording and the three new definitions against the temporary-pacing reference and the Chinese CIED follow-up consensus. Strip, key and distractor wording are preserved. [Re-review](https://github.com/cai-Luke/nclex-bilingual-prep/pull/119#issuecomment-7536270998). The bank-wide glossary-button finding stays separate (below).
+
+**Sources:**
+- Waqanivavalagi SWFR. Temporary pacing following cardiac surgery: a reference guide for surgical teams. J Cardiothorac Surg. 2024;19:115. https://pmc.ncbi.nlm.nih.gov/articles/PMC10929124/ — "pacing on a T wave in a so-called R on T phenomenon, which can lead to ventricular fibrillation"; "Failure to pace occurs when the pacemaker is set to deliver electrical impulses but no corresponding pacing spikes are seen"; "Failure to capture occurs when the pacemaker delivers electrical impulses that generate corresponding pacing spikes. However, the impulses do not reliably induce action potentials in the myocardium of the chamber being paced"; oversensing: low-voltage deflections "are interpreted by the device as P waves or QRS complexes when they are not", and "The pacemaker will not discharge a pacing spike when in fact it should."
+- Nakamori Y, Maeda T, Ohnishi Y. JA Clin Rep. 2016;2(1):3. https://pmc.ncbi.nlm.nih.gov/articles/PMC5818722/ — "undersensing of pacing wires may cause the R-on-T phenomenon, which induces ventricular fibrillation."
+
+**Recorded, not fixed (out of scope):**
+- `R-on-T` stays in Latin script in `/glossary/1/termZh`, `/rationale/correct/zh`, `/rationale/byChoice[refId=A]/zh` and `/testTakingStrategy/zh` (cross-field naming split).
+- The `R-on-T phenomenon` glossary definition is now reachable nowhere: no pre-Submit text contains the term, and the post-Submit glossary strip shows terms only, not `defZh`.
+- Before Submit, learners can now open definitions of all four malfunctions (balanced; at base only the key's was available).
+- Bank-wide at base, 134 items or case parts with options (this one included) render glossary buttons only on keyed options (replica of the matcher over all 13 banks); a renderer-level decision is an owner question, not part of this unit.
+
+**Gates:** `validate-bank`, `audit` (output byte-identical to base), `census:check` (no movement), `tsc -b`, `build`, `test-visuals`: all exit 0. Leaf diff against `origin/main`: 11 changed leaves, all inside the declared paths; record order unchanged.
+
+**Learner history:** ID and key unchanged; no option added, removed or reordered, so recorded outcomes stand. Option text is part of the question fingerprint (`fnv1a64-v1:98f2bea4aa740565` → `fnv1a64-v1:56702a26be67d797`; glossary is excluded from it), so active sets and Last set will treat this item as changed.
+
+## BL-04 — U014 retirement: `gemini_jun05_a_or_thyroid_storm_40` (2026-12-08)
+
+**Order:** BL-04 (`AgentCommons/shrimp-repair-r3-2026-12-02/backlog-refresh-2026-12-08/BL-04-U014-retire.md`), AGENTS.md *Retiring an item*. Luke approved retirement on 2026-12-05. No replacement is commissioned. Precedent: the INT-03 retirements of `gemini_p8_04` and `gap_50_bcc_10` (`e27ffc5`).
+
+**Why:** the key ranks antithyroid drugs before cooling, and the guideline gives no such order. Two producers found no supportable fix (R3 U014). PR 113 changes only how ordered_response options start on screen, so it does not affect this decision.
+
+**Bank change:** `banks/gemini-canonical.json` only. Removed `gemini_jun05_a_or_thyroid_storm_40` (`ordered_response`; Physiological Adaptation / Endocrine & Neurological Disorders / hard / `take_action`; `questions[38]` at base `ab89009`). Patch `scripts/patches/2026-12-08-bl04-u014-retire-gemini_jun05_a_or_thyroid_storm_40.ts`: one `removeQuestion` op behind the INT-03 precondition guard (exactly one record, payload sha256 `004fd11fa157301dbd4f12dbf41075b7efc1bc7c6c6b7a4f9940cc566ef3ff3b` read from `origin/main`). Run in place with `--allow-canonical --strict-parity`: `PRECONDITION GUARD PASS`, one `DROP`, no parity warnings, post-write validation PASS (871). A rerun on the result is refused (`target record missing`). At the #120 source head (`471a2d9`/`9fe1758`), bank sha256 `beecf629…8cd34c` (872) → `f4b6230c0ed3cbb803e2ec5c90064f92fb51aebb00f1ff5de85e0cfcd7a61390` (871). The other 871 records are deep-equal and in their original order; the only envelope change is `meta.count` 872 → 871; the other 12 banks were byte-identical to base at that head (in the R3 consolidation the other records carry the accepted patches listed in MAINT-2026-12-08-R3C). As in INT-03, the retired payload stays in git history (`ab89009:banks/gemini-canonical.json`) and is pinned by the guard hash.
+
+**Reference sweep** (`git grep` for the ID): no live reference outside the bank. Left as historical records: this ledger's earlier entries (INT-R2-4 / INT-R2-5 rows), `scripts/patches/2026-11-26-r2b-c2-gemini_jun05_a_or_thyroid_storm_40.ts`, and dated `audit/` artifacts (content-demand, early-bank-semantic, temperature-prose, terminal-sentence, text-hygiene baseline, ux-0b, campaign-16). `banks-provenance.json` keeps its generated entry for the ID until the next `npm run provenance:banks` refresh, as after INT-03; the Preview Lab's newest-question list skips manifest IDs with no bundled record.
+
+**Census:** `census:check` 1 (drift, as expected) → `census` 0 → `census:check` 0. Movement is one hard ordered_response item: session units 1967 → 1966 (standalone 1822 → 1821; gemini 872 → 871); scored leaves 2553 → 2552; ordered_response 187 → 186 top-level and 240 → 239 scored-leaf; Physiological Adaptation 337 → 336 and 447 → 446; Endocrine & Neurological Disorders 52 → 51 and 67 → 66; hard 653 → 652 and 992 → 991. Category targets and the item-type average move with the denominator (319.1 → 319.0).
+
+**Learner history:** the ID is retired with no replacement; stored rows are not migrated or deleted. Learner-facing counts are computed from current bank records, so the retired item drops out of Available, Seen, Attempts, Correct, Saved and Needs review. Its progress, answer-event and flag rows stay in IndexedDB unchanged. Last set keeps the entry with "No longer in the current question bank" and no actions; "Practice these" excludes it. An unfinished set that contains it opens "This set needs recovery" naming the ID, and "End this set" clears it without error. Proved by `scripts/tests/retired-item-learner-history-browser.mjs` (16/16 PASS, base build vs this branch, system Chrome). Rerun on the R3 consolidation candidate, with `RETIRED_BASE_REF` pinned to `ab89009`: 16/16 PASS (see MAINT-2026-12-08-R3C).
+
+**Review:** no clinical review needed (retirement, no content written). Producer: Claude Code (Opus 5.5) Team A producer subagent; no delegation. Reviewer: Team B (Codex), independent of the producer. Review posted on PR #120 at `471a2d9`: **U014 ACCEPT**. The reviewer confirmed the removal diff (only this record removed, Gemini `meta.count` 872 → 871, other banks byte-identical), the census movement and `census:check`, and the reference sweep, and agreed with following the precedent for `banks-provenance.json`. It rebuilt base and candidate and reran the learner-history browser regression in disposable profiles: 16/16 PASS, with zero page or console errors. Sources: none (no clinical claim made).
+
+**Gates:** `validate-bank`, `audit` (output identical to base except its population counts), `audit:references`, `tsc -b`, `build`, `census:check`, `test-visuals`, `test:schema-bank`, `test:grading`, `test:audit-ids`, `test:audit-references`, `test:audit-stage-refs`, `test:shuffle`, `test:case-completeness`, `test:bank-provenance`, `test:build-batch`, `test:early-bank-semantic`, `test:session-navigation`, `test:session-start-guard`, `test:storage-category-migration`, `test:review-memory`, `test:clanker-mode`, `test:validate-sweep`, `test:topic-population`, `test:coverage-report`, `test:non-mcq-bias`: all exit 0.
+
+## MAINT-2026-12-08-BL03 — T10 returns: U051 and U067 accepted; U059 and U066 held (2026-12-08)
+
+**Units / items:** BL-03 (R3 T10 return-1), source PR [#121](https://github.com/cai-Luke/nclex-bilingual-prep/pull/121) at `588da70`. **Accepted and included:** U051 `ekg_b1_sata_07` (`banks/visual-canonical.json`, rhythm strip, SATA) and U067 `gemini_gap_case_hypertension_lifestyle_02` (case, `banks/gemini-canonical.json`). **Held and excluded, records byte-identical to `main`:** U059 `gemini_b10_06` (`needs-human-clinical-review`) and U066 `gemini_d2_insulin_04` (see below).
+
+**Why:** the R3-R T10 checker (Codex, `scratch/repair-r3-2026-12-02/R3-R/T10/checker/CHECK.md`) held these round-1 candidates. U051 used a universal absolute oliguria cutoff, called 45 mL/hr adequate without weight, and treated a fall in output at 140 bpm as inevitable. U066 taught a universal 28-day in-use period. U067's Chinese 重度屏气 narrows "heavy straining" to breath-holding.
+
+**Reused candidate:** commit `f165034` (local branch `claude/r3-r-t10-producer`, round-1 producer Claude Opus 5.5, checked by a Codex `gpt-6.2-astra` checker in R3-R T10). Carried unchanged: U067 `/rationale/correct/en`. Carried and then extended: U051's formula fix in `/testTakingStrategy/en` (the leaf now also carries the round-2 qualification). Every `before` value was read from `main` (`ab89009`) and matches the round-1 `before`. Patch files are `scripts/patches/2026-12-08-bl03-t10-returns-<itemId>.ts`, one per item, in canonical in-place mode. The R3 consolidation carries only the U051 and U067 files; the U066 file stays on #121.
+
+**Bank change carried into the R3 consolidation (12 leaves, two patches, all declared):**
+- **U051 (6):** `/rationale/correct/en|zh`, `/rationale/byChoice/5/en|zh` (F), and sibling `/testTakingStrategy/en|zh`.
+  - Oliguria is judged against weight (<0.5 mL/kg/hr). The weight is not given (45 mL/hr = 0.45 mL/kg/hr at 100 kg).
+  - The KDIGO urine-output criterion needs ≥6 hours; the observation is 4 hours.
+  - Output can stay stable at 140 bpm, so the urine finding alone does not establish compromise.
+  - The strategy carried the same inevitability claim ("lowering SV and CO" / 降低了搏出量和心输出量). It now says SV can fall and CO may stay stable until the rate can no longer compensate (OpenStax §19.4). Its "eliminate normal peripheral parameters" became "eliminate findings that do not by themselves show reduced perfusion", so it no longer calls the urine output normal.
+  - Key unchanged.
+- **U067 (6):**
+  - `/rationale/correct/en` (reused) and `/zh` (避免剧烈用力).
+  - `/caseStudy/questions/2/dropdowns/1/options/1/zh` (keyed o1, 重度屏气 → 剧烈用力, same 21-character length).
+  - Siblings `/caseStudy/questions/2/rationale/correct/zh`, `/rationale/byChoice/1/zh` and `/testTakingStrategy/zh` carried the same mistranslation of the same English phrase. They are changed the same way (重度屏气 → 剧烈用力 only).
+  - `/caseStudy/questions/3/answerableAfterStageId` is still `stage_htn_followup` (PR 112 gate untouched).
+
+**Producer:** Claude Code (Opus 5.5) Team A producer subagent; no helper produced content. **Reviewer:** Team B (Codex), independent of the producer, on PR 121.
+- Round 1 at `ec776dd`: U067 ACCEPT; U051 HOLD (strategy inevitability); U066 HOLD (room-temperature-only reading, circular key wording); U059 HOLD `needs-human-clinical-review`. [Round 1](https://github.com/cai-Luke/nclex-bilingual-prep/pull/121#issuecomment-7533890812)
+- Round 2 at `588da70` ([re-review](https://github.com/cai-Luke/nclex-bilingual-prep/pull/121#issuecomment-7536278879)):
+  - **U051 ACCEPT.** The qualified strategy matches the rationale and OpenStax §19.4. The key, fingerprint and waveform are unchanged. The rhythm disclosure in the stem and caption remains a separate issue.
+  - **U067 ACCEPT carried forward.** The case and patch are byte-identical to the accepted `ec776dd` revision, and P1–P3 baseline / P4 `stage_htn_followup` are re-checked before Submit. The round-1 qualifications stand: the inherited partial cue to P1 from the reachable follow-up ("Adheres to dietary sodium restriction"), and the P4 BP-category/target and walking-duration notes are out of scope.
+  - **U066 HOLD.** See below.
+  - **U059** remains held.
+
+**U059 hold (`needs-human-clinical-review`):** the order asked whether option C ("Flexion of the wrists and fingers" / 腕部和手指屈曲) should be keyed for "Which findings are characteristic of decerebrate posturing?"
+- Team B answered no under the present stem. Its reason is that the sources vary on the distal findings and a fixed key would penalise a learner who follows the adult nursing description. Its sources:
+  - *Critical Care Nurse* (https://pmc.ncbi.nlm.nih.gov/articles/PMC10403291/): "rigidly extended at the elbows and wrists with fisted hands rotated inward".
+  - Royal Children's Hospital motor-response table (https://www.rch.org.au/rchcpg/hospital_clinical_guideline_index/Neurological_Observations/#Motor_response): "either making a fist or extended fingers".
+  - Glasgow Coma Scale assessment aid (https://www.glasgowcomascale.org/downloads/GCS-Assessment-Aid-English.pdf): "Extends arm at elbow".
+- Team A's producer read the sources the other way:
+  - Cleveland Clinic (https://my.clevelandclinic.org/health/symptoms/24968-decerebrate-posturing): "Wrists flexed away from your body." "Fingers curled."
+  - StatPearls NBK547687 Figure 1 (https://www.ncbi.nlm.nih.gov/books/NBK547687/): "flexed wrists and fingers".
+- Under the BL-03 order, U059 was removed from #121 (and is not in the R3 consolidation). `gemini_b10_06` is byte-identical to `main` (key `[B,D,E]`, fingerprint `fnv1a64-v1:09fc5aa1c2167de5` unchanged), and its patch file is deleted.
+- Open for human clinical review: whether to key C, or to reword the stem or option C so the key is settled. The round-1 A explanation (shoulder adduction and internal rotation) was supported by Team B (StatPearls Figure 1; MSD Manual) and can be reused when U059 is reopened.
+
+**U066 hold (excluded from the R3 consolidation; `gemini_d2_insulin_04` unchanged from `main`):** the round-2 candidate on #121 (6 leaves: `/options/1/en|zh` keyed C, `/rationale/correct/en|zh`, `/rationale/byChoice/2/en|zh`) fixed the round-1 issues. Room temperature became a condition, the label-dependent 28/31-day totals count unopened room-temperature time, and keyed C became "How long I can keep an opened vial at room temperature depends on the insulin." / 开封的药瓶我能在室温下保存多久，取决于是哪种胰岛素。 Team B found no new length, language or stem-echo cue in the options. It held the unit because the overall and per-choice explanations open with a generic "may be kept at a room temperature of up to 86 °F (30 °C)". That limit fits the two named vials only: the APIDRA label gives "28 days at room temperature up to 77°F (25°C)", and the Novolin N instructions give "room temperature up to 77°F (25°C)". The Chinese "必须在其产品标签规定的期限内用完" can also read as "use the vial up". A return should make both maximum temperature and time label-dependent and keep 86 °F (30 °C) only with the named vials ([APIDRA USPI §16.2](https://www.dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=e7af6a7a-8046-4fb4-9979-4ec4230b23aa&type=display), [Novolin N USPI](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=82f1445c-b2c6-445a-82cf-ba8825fac776)). The held candidate's round-2 content, for that return:
+
+- Held candidate content (not applied): `/options/1/en|zh` (keyed C), `/rationale/correct/en|zh`, `/rationale/byChoice/2/en|zh` (C).
+  - Room-temperature storage, up to 86 °F (30 °C), is stated as a condition, and only the duration is restricted. No 只能 precedes 在室温下.
+  - The duration depends on the product label. Humalog U-100 vial: 28 days in total. Humulin N vial: 31 days in total. Both totals count unopened room-temperature time.
+  - Option C is now a substantive product-dependent statement: "How long I can keep an opened vial at room temperature depends on the insulin." / 开封的药瓶我能在室温下保存多久，取决于是哪种胰岛素。 The key ID set is unchanged.
+  - Stray space in 注射 会导致 removed.
+
+Held candidate option comparison (not applied):
+
+| ID | Key | EN chars | ZH chars | Stem words shared (EN) | ZH stem bigrams |
+|---|---|---:|---:|---|---|
+| D | yes | 66 | 18 | none | none |
+| C | yes | 78 | 26 | insulin | 胰岛, 岛素 |
+| E | yes | 84 | 29 | insulin | 胰岛, 岛素 |
+| B | no | 77 | 22 | insulin | 胰岛, 岛素 |
+| A | yes | 61 | 19 | insulin | 胰岛, 岛素 |
+
+C is neither longest nor shortest in either language. Its only stem overlap (insulin / 胰岛素) is shared by every other option except D. It is first-person like the others. Its distinctive words (room temperature, opened vial, depends) describe its own content and do not echo the stem. `audit` and `test:non-mcq-bias` output is byte-identical to base.
+
+**Sources:**
+- KDIGO 2012 AKI guideline, rec. 2.1.1: "Urine volume <0.5 ml/kg/h for 6 hours." https://kdigo.org/wp-content/uploads/2016/10/KDIGO-2012-AKI-Guideline-English.pdf. KDIGO AKI update slides (Ostermann), p. 20: "Mean urine volume of <0.5 ml/kg/h (based on ideal body weight) for ≥6 hours." https://kdigo.org/wp-content/uploads/2026/09/AKI-and-challenges-Final.pdf#page=20
+- OpenStax Anatomy and Physiology 2e §19.4: "CO will initially stabilize as the increasing HR compensates for the decreasing SV, but at very high rates, CO will eventually decrease as increasing rates are no longer able to compensate for the decreasing SV." And: "As HR increases from 120 to 160 bpm, CO remains stable, since the increase in rate is offset by decreasing ventricular filling time and, consequently, SV." https://openstax.org/books/anatomy-and-physiology/pages/19-4-cardiac-physiology
+- (U066 held candidate) HUMALOG USPI §16.2 (DailyMed, revised 1/2026): "When stored at room temperature, HUMALOG U-100 and U-200 can only be used for a total of 28 days, including both not in-use (unopened) and in-use (opened) storage time." The table header defines room temperature as "Up to 86°F [30°C]". https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=C8ECBD7A-0E22-4FC7-A503-FAA58C1B6F3F
+- (U066 held candidate) HUMULIN N USPI §16.2 (DailyMed, revised 12/2025): "When stored at room temperature, HUMULIN N vial can only be used for a total of 31 days including both not in-use (unopened) and in-use (opened) storage time." The table header gives "Room Temperature (up to 86°F [30°C])". https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f6edd793-440b-40c2-96b5-c16133b7a921
+- (U066 held candidate) ADA insulin storage (cited by Team B for the comfort point): cold insulin "can sometimes make the injection more painful". https://diabetes.org/health-wellness/medication/insulin-storage-and-syringe-safety
+- AHA, Getting Active to Control High Blood Pressure: "Holding your breath can raise blood pressure and cause muscle cramping." https://www.heart.org/en/health-topics/high-blood-pressure/changes-you-can-make-to-manage-high-blood-pressure/getting-active-to-control-high-blood-pressure. The U067 English is unchanged from the checker-accepted round 1; the Chinese now matches its scope.
+
+**Recorded, not fixed (out of scope):**
+- U067 `/caseStudy/questions/3/rationale/correct` conflates a normal BP category (<120/<80) with a treatment target and infers weekly activity duration from frequency alone (T10 checker note).
+- U051 `/stem` and `/visual/caption` name the rhythm (T10 checker note).
+- U067 uses both 瓦萨瓦 and 瓦氏 for Valsalva within P3.
+
+**Gates at the #121 source head `588da70`** (three patches, including the held U066): all exit 0: `validate-bank -- banks/*.json`, `audit` (output byte-identical to base), `census:check` (no movement), `tsc -b`, `build`, `test-visuals`, `test:grading`, `test:case-completeness`, `audit:stage-refs`, `test:review-memory`, `test:non-mcq-bias` (output identical to base) and `test:decisions-format`. That head changed 18 leaves. **In the R3 consolidation** only the U051 and U067 patches are applied: 12 leaves, 6 each, each record deep-equal to its `588da70` record. The combined gates are in MAINT-2026-12-08-R3C.
+
+**Learner history / saved attempts (included units):** no key changes.
+- U067's case option text changes its fingerprint (`fnv1a64-v1:bbdaf417c0dda8a2` → `fnv1a64-v1:cf85f3eb95922b9f`). The ID and keys are unchanged and recorded outcomes stand. Active sets containing it report "This question has changed since this set", and Last set marks it changed.
+- U051 changes only rationale and strategy, so its fingerprint is unchanged (`fnv1a64-v1:9432df638f8265f7`) and there is no learner-history effect.
+- U059 and U066 are unchanged in the consolidation and have no learner-history effect. (The held U066 candidate would have moved its fingerprint `fnv1a64-v1:0b8a2a438fabc09b` → `fnv1a64-v1:fb7411fd118c17cb`.)
+
+**Evidence:** `AgentCommons/shrimp-repair-r3-2026-12-02/backlog-refresh-2026-12-08/evidence-A/BL-03/`. Round 2 files are `screens-r2/` (learner view before Submit in EN and EN/ZH, plus review views), `logs-r2/` and `scope-proof-r2.txt`. Round 1 screens and logs are kept as history.
