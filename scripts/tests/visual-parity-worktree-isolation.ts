@@ -36,6 +36,9 @@ async function fixture<T>(run: (root: string, sha: string) => Promise<T>): Promi
     await mkdir(join(root, "temporary"));
     process.chdir(join(root, "repo"));
     git("init");
+    git("config", "--local", "user.name", "Visual Parity Fixture");
+    git("config", "--local", "user.email", "visual-parity-fixture@example.invalid");
+    git("config", "--local", "commit.gpgsign", "false");
     await writeFile("marker", "requested commit\n");
     git("add", "marker"); git("commit", "-m", "fixture first commit");
     const sha = git("rev-parse", "HEAD");
