@@ -3749,7 +3749,7 @@ C is neither longest nor shortest in either language. Its only stem overlap (ins
 
 ## MAINT-2026-12-09-CSB2 — Clinical batch 2: four P3 parents, eight findings
 
-**Producer:** Claude (Opus 5.5). **Independent review:** Pending. A non-Claude reviewer must check each changed claim and both languages.
+**Producer:** Claude (Opus 5.5). **Independent review:** GPT requested changes on r1 (`316b767`): finish the C. diff strategy wording and correct the fingerprint note. At r2 (`52ce748`), Neon (Gemini) and GPT accepted the batch, covering each changed claim and both languages. Merged as `c23ae88`.
 
 **Scope:** The patches (r2) make 14 preconditioned `setValue` operations: 13 in `hard-cases-canonical.json` and 1 in `gpt-canonical.json`. Keys, IDs, option order and gates are unchanged. Patches: [hard-cases](scripts/patches/2026-12-09-clinical-batch-2-hard-cases.ts), [gpt](scripts/patches/2026-12-09-clinical-batch-2-gpt.ts). Selection follows GPT's after-Shard-2 handoff, section 3. These are producer proposals, not accepted remedies.
 
@@ -3767,3 +3767,30 @@ C is neither longest nor shortest in either language. Its only stem overlap (ins
 **Held:** none. Every statement not listed above was left as is.
 
 **Learner history:** All keys and IDs are preserved, and existing recorded results are retained. The question fingerprint excludes rationale and strategy text, so only the C. diff parent's fingerprint changes (its P4 stem). Only an active set that includes that case can see a fingerprint mismatch and enter recovery. The child-abuse and both pressure-injury parents keep their fingerprints.
+
+## MAINT-2026-12-09-CODE — Whole-case repair: `opus2_case_code_status_01`
+
+**Producer:** Claude (Opus 5.5). **Independent review:** GPT requested changes on r1 (`a0d1988`) because later reachable material still answered P3. At r2 (`2a94de6`) Neon (Gemini) and GPT accepted the whole case in both languages. They accepted the weak 1040-arrival hint as a documented qualification. r3 applies their last wording fixes: the P3 rationale says "despite escalating supplemental oxygen" (尽管已逐步增加氧疗支持), replacing the unsupported "maximal" claim; the P3 option C Chinese is smoothed; and SpO₂ typography is made consistent. Review: AgentCommons (2026-12-09 re-reviews of #132/#133).
+
+**Scope:** The patch (r2) makes 25 preconditioned `setValue` operations, all in `claude-canonical.json`. Keys, IDs, option IDs and their order, stage IDs and gates are unchanged. [Patch](scripts/patches/2026-12-09-case-code-status.ts). This is case B of the four-case authoring pool, covering the P2 Clanker findings and GPT's 2026-12-09 after-Shard-2 handoff.
+
+- **Stage 1 and P1 disclosure.** Stage 1 said "the nurse documents his verbatim statements and capacity", which is P1's key, and it is reachable before Submit. That sentence is removed. Stage 1 keeps his clarified refusal (no intubation, ventilation or CPR; accepts oxygen and comfort medications) and the provider-availability facts.
+- **Baseline capacity cue.** The baseline said he "assesses with full decision-making capacity", which states P1's assessment for it. It now gives the observable cues: he describes his diagnosis and the purpose of treatment, and explains his reasons consistently. P4 option A's "his assessed capacity" becomes "his decision-making capacity".
+- **Escalation chronology.** P3 keys immediate escalation at 1030. P4's stem and Stage 3 said the nurse activated the RRT at 1100. Both now read "At 1040, Dr. Anand, a critical care fellow, arrives at the bedside", and the Stage 3 title is "1040-1230". Dr. Reeves's planned 1100 visit (Stage 1, P2) is unchanged. The 1030 findings (SpO2 89% on 6 L face mask, RR 30, HR 118, worsening after the 0950 page) meet common rapid response activation criteria ([AHRQ PSNet, Rapid Response Systems](https://psnet.ahrq.gov/primer/rapid-response-systems)).
+- **P3 exposure (r2).** In r1, P5 (at stage_3) made Stage 3 reachable before Submit, along with the P4 and P5 stems. Together they showed an RRT arriving, a physician entering the DNAR/DNI order, and morphine being effective, which refuted r1's three distractors: forced intubation, a nurse changing the code status unilaterally, and withholding morphine. r2 changes the decision P3 assesses, so the later outcome no longer settles it:
+  - Key A (still A) is "Activate the rapid response team now and tell the responders that he refuses intubation, while continuing oxygen and ordered comfort measures."
+  - B: page Dr. Reeves again and wait for him.
+  - C: stay on the non-rebreather and reassess in 30 minutes, because SpO2 rose to 91%.
+  - D: promise a DNAR/DNI order later and recheck in 30 minutes.
+  - Each error is delay or false reassurance. A critical care physician arriving at 1040, with no statement of who called, does not show whether the nurse waited.
+  - P4 and Stage 3 no longer say "RRT", and P4's options say "the physician" or "the responding team" instead.
+  - The P3 rationale and strategy, and the P4 explanations, are rewritten to match.
+  - The scope and autonomy concepts that P3's old distractors tested are still covered by P1 D, P2 D and P4 C.
+- **Hospitalist translation.** 住院医师 (resident) becomes 院内专职医师 in the summary and Stage 1. Clinical authority is unchanged.
+- **Patient and daughter authority.** Stage 3 said "social work completes the advance directive with the daughter". It now says social work met with Mr. Jeffries and completed an advance directive with him, in both EN and ZH. The daughter is the emergency contact, and no healthcare power of attorney is recorded. P5 option C and its explanation are unchanged.
+
+**Known qualifications:**
+- A critical care physician arriving at 1040 implies that someone escalated before Dr. Reeves's planned 1100 visit. That weakly favours A over B. Removing the arrival would leave the P4 handoff and the Stage 3 order without a premise.
+- The title still names "code status escalation". This is the accepted title pattern from the round table.
+
+**Learner history:** All keys and IDs are preserved, and existing results stand. P3's distractor texts now carry different errors, so a stored wrong answer on P3 refers to the earlier wording. The case fingerprint changes because stems and options changed, so active sets that include the case can enter recovery.
