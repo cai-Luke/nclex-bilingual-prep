@@ -2262,6 +2262,28 @@ h4 {
   font-weight: 900;
 }
 
+/* Option letter travels with the option (same marker as rationales and
+   read-aloud); it sits inside .order-number so the mobile 2-column grid
+   keeps its shape. */
+.order-number {
+  flex-direction: column;
+  line-height: 1.05;
+  padding: 0.15rem 0;
+}
+
+.order-letter {
+  font-size: 0.68rem;
+  font-weight: 700;
+  opacity: 0.85;
+}
+
+.order-keep-button {
+  justify-self: start;
+  align-self: flex-start;
+  width: auto;
+  font-size: 0.85rem;
+}
+
 .order-buttons {
   display: grid;
   grid-template-columns: repeat(2, 2.2rem);

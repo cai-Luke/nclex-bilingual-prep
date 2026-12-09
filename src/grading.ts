@@ -238,8 +238,11 @@ export const getOrderedResponseInitialOrder = (question: {
 };
 
 export const getInitialAnswer = (question: Question): AnswerState => {
+  // ordered_response starts with no recorded answer. The control displays
+  // getOrderedResponseInitialOrder() until the learner moves a tile or keeps
+  // the order, so an untouched part is not counted as complete.
   if (question.itemType === "ordered_response") {
-    return { optionIds: getOrderedResponseInitialOrder(question) };
+    return {};
   }
   if (question.itemType === "bowtie") {
     return { bowtie: { condition: [], actions: [], parameters: [] } };
