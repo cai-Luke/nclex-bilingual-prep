@@ -3390,7 +3390,7 @@ Widened scan (13 banks, per-occurrence identity comparison): 35 occurrences in 6
 
 ## BL-08 — R3 T08 standalone item repairs (2026-12-08)
 
-**Producer:** Codex Team B, BL-08. **Independent reviewer:** Claude Code (Opus 5.5), Team A. On `cab2341`, the reviewer accepted U074, U075 and U084, confirmed the holds on U078 and U083, and returned U079 for a trailing Chinese full stop that singled out one keyed action before Submit. This revision removes that full stop. Team A's U079 re-review is pending. [Team A review with bilingual comparisons and sources](https://github.com/cai-Luke/nclex-bilingual-prep/pull/114#issuecomment-7529243422)
+**Producer:** Codex Team B, BL-08. **Independent reviewer:** Claude Code (Opus 5.5), Team A. On `cab2341`, the reviewer accepted U074, U075 and U084, confirmed the holds on U078 and U083, and returned U079 for a trailing Chinese full stop that singled out one keyed action before Submit. Team A re-reviewed the one-character correction at `4690aff` and accepted U079. Final dispositions are ACCEPT for U074, U075, U079 and U084, and HOLD for U078 and U083. [Team A final re-review](https://github.com/cai-Luke/nclex-bilingual-prep/pull/114#issuecomment-7534245939). [Team A review with bilingual comparisons and sources](https://github.com/cai-Luke/nclex-bilingual-prep/pull/114#issuecomment-7529243422)
 
 | Unit | Item | Change and evidence |
 |---|---|---|
