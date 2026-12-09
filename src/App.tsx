@@ -2947,6 +2947,12 @@ export function QuestionCard({
       },
     });
   }, []);
+  // Item-specific glossary help is a post-submit aid: before Submit, terms render
+  // as plain text (GlossaryText returns plain text when onTerm is undefined).
+  const onTerm = submitted ? handleTermSelect : undefined;
+  useEffect(() => {
+    setActiveTerm(null);
+  }, [question.id, submitted]);
   const readyToSubmit = getAnswerCompleteness(question, answer);
   const historicalAttempt = useContext(HistoricalAttemptContext);
   const score = submitted ? historicalAttempt?.score ?? scoreQuestion(question, answer) : undefined;
@@ -2981,13 +2987,13 @@ export function QuestionCard({
           mode={languageMode}
           className="stem"
           glossary={question.glossary}
-          onTerm={handleTermSelect}
+          onTerm={onTerm}
         />
         <SpeakButton text={question.stem.en} enabled={voiceEnabled} label="Read stem" />
         <ReadAllButton question={question} enabled={voiceEnabled} />
       </div>
 
-      {activeTerm && (
+      {submitted && activeTerm && (
         <div className="term-popover" style={activeTerm.style}>
           <button type="button" onClick={() => setActiveTerm(null)} aria-label="Close term">
             x
@@ -3005,7 +3011,7 @@ export function QuestionCard({
         submitted={submitted}
         languageMode={languageMode}
         voiceEnabled={voiceEnabled}
-        onTerm={handleTermSelect}
+        onTerm={onTerm}
         onAnswer={onAnswer}
         onSubmit={onSubmit}
         readyToSubmit={readyToSubmit}
@@ -3045,6 +3051,7 @@ export function QuestionCard({
           question={question}
           voiceEnabled={voiceEnabled}
           languageMode={languageMode}
+          onTerm={onTerm}
         />
       )}
 
@@ -3123,7 +3130,7 @@ function QuestionAnswerControl({
   submitted: boolean;
   languageMode: LanguageMode;
   voiceEnabled: boolean;
-  onTerm: TermSelectHandler;
+  onTerm?: TermSelectHandler;
   onAnswer: (answer: AnswerState) => void;
   onSubmit?: () => void;
   readyToSubmit?: boolean;
@@ -3243,7 +3250,7 @@ function BowtieControl({
   answer: AnswerState;
   submitted: boolean;
   languageMode: LanguageMode;
-  onTerm: TermSelectHandler;
+  onTerm?: TermSelectHandler;
   onAnswer: (answer: AnswerState) => void;
 }) {
   const zoneConfig = [
@@ -3488,7 +3495,7 @@ function OptionAnswerControl({
   submitted: boolean;
   languageMode: LanguageMode;
   voiceEnabled: boolean;
-  onTerm: TermSelectHandler;
+  onTerm?: TermSelectHandler;
   onAnswer: (answer: AnswerState) => void;
 }) {
   const orderedInitialIds = question.itemType === "ordered_response" ? getOrderedResponseInitialOrder(question) : null;
@@ -3678,7 +3685,7 @@ function MatrixControl({
   answer: AnswerState;
   submitted: boolean;
   languageMode: LanguageMode;
-  onTerm: TermSelectHandler;
+  onTerm?: TermSelectHandler;
   onAnswer: (answer: AnswerState) => void;
 }) {
   const matrixAnswer = answer.matrix ?? {};
@@ -3931,7 +3938,7 @@ function CaseStudyControl({
   submitted: boolean;
   languageMode: LanguageMode;
   voiceEnabled: boolean;
-  onTerm: TermSelectHandler;
+  onTerm?: TermSelectHandler;
   onAnswer: (answer: AnswerState) => void;
   onSubmit?: () => void;
   readyToSubmit?: boolean;
@@ -4094,7 +4101,7 @@ function CaseStudyStackedLayout({
   voiceEnabled: boolean;
   focusedPartId?: string;
   stagesOverride?: Extract<Question, { itemType: "case_study" }>["caseStudy"]["stages"];
-  onTerm: TermSelectHandler;
+  onTerm?: TermSelectHandler;
   onCaseAnswer: (questionId: string, answer: AnswerState) => void;
   casePartRescuePrompts?: Record<string, GptRescuePrompt>;
 }) {
@@ -4137,7 +4144,7 @@ function CaseChartPane({
   question: Extract<Question, { itemType: "case_study" }>;
   stages: Extract<Question, { itemType: "case_study" }>["caseStudy"]["stages"];
   languageMode: LanguageMode;
-  onTerm: TermSelectHandler;
+  onTerm?: TermSelectHandler;
 }) {
   return (
     <aside className="exam-split-chart-pane" aria-label="Client chart">
@@ -4311,7 +4318,7 @@ function CaseActivePart({
   voiceEnabled: boolean;
   focused: boolean;
   hidden?: boolean;
-  onTerm: TermSelectHandler;
+  onTerm?: TermSelectHandler;
   onAnswer: (answer: AnswerState) => void;
   rescuePrompt?: GptRescuePrompt;
 }) {
@@ -4373,6 +4380,7 @@ function CaseActivePart({
           title="Part rationale"
           voiceEnabled={voiceEnabled}
           languageMode={languageMode}
+          onTerm={onTerm}
         />
       )}
       {submitted && rescuePrompt && <GptRescueButton prompt={rescuePrompt} />}
@@ -4390,7 +4398,7 @@ function CaseExhibit({
   exhibit: CaseStudyExhibit;
   languageMode: LanguageMode;
   glossary: GlossaryTerm[];
-  onTerm: TermSelectHandler;
+  onTerm?: TermSelectHandler;
 }) {
   return (
     <section className="case-exhibit">
@@ -4616,11 +4624,13 @@ function RationalePanel({
   title = "Rationale",
   voiceEnabled = false,
   languageMode,
+  onTerm,
 }: {
   question: Question;
   title?: string;
   voiceEnabled?: boolean;
   languageMode: LanguageMode;
+  onTerm?: TermSelectHandler;
 }) {
   const choiceRationales = question.rationale.byChoice ?? [];
   const choiceMarkerByRefId = buildChoiceMarkerMap(question);
@@ -4671,9 +4681,15 @@ function RationalePanel({
       <div className="glossary-strip">
         {question.glossary.map((term) => (
           <span key={term.termEn}>
+            {/* The pair's English text is exactly term.termEn, so passing the
+                single term makes the whole entry the native glossary button and
+                opens its definition even when the term never occurs verbatim in
+                the item text. */}
             <BilingualText
               pair={{ en: term.termEn, zh: term.termZh }}
               mode={languageMode}
+              glossary={[term]}
+              onTerm={onTerm}
               revealOnEnglishClick={false}
             />
           </span>

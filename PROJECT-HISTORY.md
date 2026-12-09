@@ -56,11 +56,33 @@ The committed NGN item-type set is complete. Rationale/dyad scoring and an expli
 
 > Milestones dated **2026-06-23 and earlier** are archived in [`Archive/PROJECT-HISTORY-ARCHIVE.md`](Archive/PROJECT-HISTORY-ARCHIVE.md). Only the current arc (2026-06-24 onward) is kept here.
 
+### Ordering Parts Need Learner Input; Tiles Show Option Letters (Dec 9)
+
+PR #127, merged by Luke as `a249bc2`. An `ordered_response` part (standalone or in a case) no longer counts as answered when it opens: `getInitialAnswer` returns `{}`, the control still shows the #113 starting order, and the first Move up/down or a new **Keep this order** button records `optionIds`. Move-and-back counts. No `AnswerState` field was added, so Clanker triage's strict answer schema and existing drafts and attempts are unaffected. Each tile shows its option letter inside `.order-number`, using the same start-order marker map as the rationales and read-aloud, so the letter moves with its option. This addresses the eight Clanker P2 ordering findings (ui_bug ×4, positional_ref ×4). The PR asked for a non-Claude review; no review comment is attached to the PR itself. The Pages deploy for `a249bc2` succeeded.
+
+### R3 Parked Findings and Two Case-Stage Exposures Repaired (Dec 9)
+
+PR #126 (Codex), merged by Luke as `6aabf32`. Eighteen findings among the parked units U092–U110 are repaired by preconditioned canonical field patches in four banks: five leftover rationale references, two wording alignments, nine clinical wording or consistency repairs, and the original findings plus pre-Submit stage exposure in U103 and U104 (whose `answerableAfterStageId` gates were re-set). Identifiers, scoring rules and answer keys are unchanged; eight repaired items have a changed saved-content fingerprint, and recorded outcomes stand. Independent review by Claude [accepted all 18](https://github.com/cai-Luke/nclex-bilingual-prep/pull/126#issuecomment-7548804243). U099 is held for a clinical decision (`audit/r3-parked-repairs-2026-12-09/REFERENCE-REVIEW.md`). Census unchanged.
+
+### Mobitz Nonconducted P Waves Restored; U054 Disclosure Removed (Dec 9)
+
+PR #125 (Codex), merged by Luke as `4071e15`. The `rhythm_strip` renderer again draws the nonconducted atrial P waves for Mobitz I and II, recovered from the October candidate; the parity rebaseline moved four renderer-caused visuals and left 195 unchanged. U054 (`ekg_b3_mc_05`) is repaired with eight exact field preconditions so the stem and captions no longer name the rhythm. Independent review by Claude [accepted both](https://github.com/cai-Luke/nclex-bilingual-prep/pull/125#issuecomment-7548803905). The PR left genuine `file://` observation of that build with Luke.
+
+### R3 Backlog Consolidation: 26 Cross-Reviewed Units (Dec 8)
+
+PR #124, merged by Luke as `b1e3279` (2026-12-09 02:35 UTC). It applies the units accepted in the Team A / Team B cross-review of BL-02, BL-03, BL-04 and BL-07–BL-10 (source PRs #114–#117 and #119–#121) by their original declarative patches: 25 field-patched records plus the U014 retirement (`gemini_jun05_a_or_thyroid_storm_40`). No answer key, option or row ID, or case-part gate changed. U014 is the only census movement (session units 1967→1966, scored leaves 2553→2552). The source PRs stay open only as the evidence trail; their content is on `main`. Ledger entry `MAINT-2026-12-08-R3C` carries each unit's producer, reviewer and verdict.
+
+**Maintenance backlog after `a249bc2`.** This replaces the R3 list in the Dec 7 entry below.
+- Landed and closed: the 25 units #124 patched (U009, U010, U051, U053, U055, U056, U057, U058, U063, U065, U067, U068, U069, U070, U071, U072, U073, U074, U075, U076, U079, U084, U088, U090, U091) and the U014 retirement, U054 (#125), and the 18 accepted parked findings (#126). Do not reopen these because an older summary or an open source PR still reads as pending.
+- Held, needing clinical review or a return: U005, U059, U060, U066, U099.
+- Held for whole-case stage authoring: U039, U040, U041, U086 (#122 evidence), U080, U081, U082, U087, U089 (#123 evidence), U078, U083 (#114 evidence).
+- Later findings and the rolling queue keep their pointers in the Dec 7 entry.
+
 ### Maintenance Charter Ratified (Dec 7)
 
 Project Shrimp moves from campaign governance to ordinary maintenance under `AGENTS.md` → *Maintenance Charter* and `DECISIONS.md` R7 (GOV-01, owner-ratified 2026-12-07). Model and seat rosters, named-model restrictions and requalification, routine commissions, return protocols, architect gates and `P27`'s formal amendment procedure are retired for new work, and rules now change by ordinary documented owner decisions; the clinical review floor, product invariants and CI gates stay. The changes are documentation only. The R3 Wave 1 and Wave 2 entries below record publications that are already live on `main` (`90097c2`), not pending decisions. The NEON-SH-1 Gemini audition was closed administratively without a qualification verdict; its evidence and sealed material are preserved unchanged outside the repo.
 
-**Maintenance backlog carried from R3.** Each item keeps its existing evidence and needs independent review again before it lands. Pointers are to the gitignored `scratch/repair-r3-2026-12-02/` record and the AgentCommons R3 triage, not tracked here.
+**Maintenance backlog carried from R3** (superseded by the backlog list under the Dec 8 consolidation entry above). Each item keeps its existing evidence and needs independent review again before it lands. Pointers are to the gitignored `scratch/repair-r3-2026-12-02/` record and the AgentCommons R3 triage, not tracked here.
 - Returning for rework: U005, U010, U051, U059, U066, U067.
 - Retirement approved, not yet executed: U014.
 - Held on source or routing blockers: U009, U039, U040, U041, U076, U086–U089.
