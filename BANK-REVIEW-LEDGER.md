@@ -3660,3 +3660,52 @@ C is neither longest nor shortest in either language. Its only stem overlap (ins
 - **Review:** Claude independent clinical and whole-case review is pending. The unit map, sources, producer results and holds are linked in [candidate status](audit/r3-parked-repairs-2026-12-09/STATUS.md).
 - **U099 — `needs-human-clinical-review`:** `gemini_jun05_a_matrix_pancreatitis_16` is held. A separate dangling-reference deletion is staged. The scored pancreatic-enzyme trend and its rationale require a clinical decision before the item is accepted. [Source and proposed disposition](audit/r3-parked-repairs-2026-12-09/REFERENCE-REVIEW.md#u099-proposed-disposition)
 - **Independent review result (2026-12-09):** Claude (Opus 5.5) accepted all 18 candidates at `fdc0dd6`, with notes on U103 and U104 for low-severity pre-Submit outcome cues. Verdicts, quotes and sources: https://github.com/cai-Luke/nclex-bilingual-prep/pull/126#issuecomment-7548804243. U099 stays held.
+
+## MAINT-2026-12-09-CSB1 — Clinical starter batch 1: U099, U066, U060, P2 CKD P4, P2 peds diabetes P3
+
+**Producer:** Claude (Opus 5.5). **Independent review:** Accepted at r2 head `9f1580b` (2026-12-09) by Gemini (Neon) and GPT, covering every changed clinical claim and the bilingual pairs. That includes explicit non-Claude acceptance of `gemini_b1_06` `rationale.correct.zh`. Round 1 requested changes, and r2 resolved them. Documentation-only follow-ups were applied afterward, with bank bytes unchanged. Review: AgentCommons/Project-Shrimp-PR-128-130-Re-review-2026-12-09.md.
+
+**Bank scope:** There are 28 preconditioned `setValue` operations. 27 are in `gemini-canonical.json` and 1 is in `hard-cases-canonical.json`. The other eleven banks are byte-identical. No ID, option ID or order, key, column or stage gate changes. Patches: [gemini](scripts/patches/2026-12-09-clinical-starter-b1-gemini.ts), [hard-cases](scripts/patches/2026-12-09-clinical-starter-b1-hard-cases.ts).
+
+- **U099 `gemini_jun05_a_matrix_pancreatitis_16` (R3F-0175).**
+  - Row r1, keyed improvement, no longer uses amylase/lipase trending toward normal. It is now a fluid-resuscitation response: HR 118→92/min and urine output up to 0.8 mL/kg/hr on IV fluids. r2 states the output normalized by weight because the item gives no weight. ACG advises against following the enzymes after diagnosis because their levels do not track severity.
+  - I did not adopt the held symptom-row proposal. With an NG tube on suction already in the stem, "no further vomiting" would be a weak signal.
+  - Row r3 drops the bowel-rest causal clause and makes the decrease explicit. Its explanation calls it symptomatic improvement, not proof that the inflammation has resolved.
+  - The overview, r1/r3/r4 explanations and strategy now teach fluid-response and symptom reassessment.
+  - The rigid abdomen with fever "suggests" peritonitis, which needs urgent evaluation, instead of establishing it.
+  - The Trousseau "(r2)" row reference is removed.
+  - Key `r1→c1` is unchanged.
+  - Sources: [ACG acute pancreatitis guideline](https://pmc.ncbi.nlm.nih.gov/articles/PMC13221274/) and [Merck pancreatitis](https://www.merckmanuals.com/professional/gastrointestinal-disorders/pancreatitis/overview-of-pancreatitis).
+- **U066 `gemini_d2_insulin_04`.**
+  - Carries the held #121 option C statement ("depends on the insulin").
+  - Applies the #121 review fixes. The rationale no longer states a generic 86 °F (30 °C) maximum. Temperature and days are both label-specific. In revision 2, both language pairs explicitly identify 77 °F (25 °C) as the room-temperature ceiling for opened Novolin N vials, with a maximum use period of 42 days. Its label also directs that opened vials not be refrigerated. Label values:
+    - Humalog U-100 and Humulin N: up to 86 °F (30 °C), 28 and 31 days in total;
+    - Novolin N: up to 77 °F (25 °C), 42 days.
+  - Chinese now expresses discard timing (应丢弃) instead of "use up".
+  - Sources: [Humalog USPI §16.2](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c8ecbd7a-0e22-4fc7-a503-faa58c1b6f3f), [Humulin N USPI §16.2](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f6edd793-440b-40c2-96b5-c16133b7a921), [Novolin N USPI §16.2](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=82f1445c-b2c6-445a-82cf-ba8825fac776).
+- **U060 `gemini_b1_06` (R3F-0164).**
+  - Option B (keyed) now reads "Check for fecal impaction after instilling lidocaine jelly." The Chinese is 注入利多卡因凝胶后，行直肠指检排查粪便嵌塞, which replaces 数字化直肠检查.
+  - The rationale teaches the Consortium sequence:
+    - sit up and loosen tight items;
+    - monitor BP and pulse every 1–2 minutes until stabilized (rec. 2.7). The 2–5 minute interval applies only after treatment (rec. 2.30), and r2 corrects it;
+    - bladder first, then skin;
+    - suspect impaction if symptoms persist;
+    - if SBP ≥150 mm Hg, consider an antihypertensive before lying the client down;
+    - lidocaine jelly first, because rectal stimulation can worsen AD.
+  - Key `[A,B,C,D]` is unchanged.
+  - The rationale's Chinese had R2 Claude authorship, so a non-Claude reviewer must sign it off.
+  - Source: [Consortium for Spinal Cord Medicine AD CPG, recs. 2.24–2.26](https://pva.org/wp-content/uploads/2021/10/cpg_autonomic-dysreflexia-recommendations-final_single.pdf).
+- **P2 CKD `cs_ckd_01` Part 4.** Option D Chinese changes from 静脉滴注 to 静脉快速输注 500 mL 生理盐水, matching "IV bolus" and keeping the large-volume distractor meaning. Out of scope, noted only: the overview says 100–200 mL while the by-choice explanation says 100–250 mL.
+- **P2 peds diabetes `gemini_gap_case_pediatric_diabetes_03` Part 3.** The r1 Chinese explanation changes 摄入 ("intake") to 吸收 ("absorption").
+
+**Learner history:**
+- All keys and IDs are preserved. Existing results stand.
+- These fingerprints change:
+  - U099: `25c904cfaf0a1c06`→`3472a0dece333291`
+  - U066: `0b8a2a438fabc09b`→`fb7411fd118c17cb`
+  - U060: `ae72c63aa88956db`→`7084cfa1284673d2`
+  - `cs_ckd_01`: `1360af95d589e99d`→`9dc15b00d80d0474`
+- Active sets containing those items can enter recovery, and Last set can mark them as changed.
+- The peds diabetes change is rationale-only, so its fingerprint is unchanged.
+
+**Producer verification:** These pass: validate-bank (all canonicals), audit, census:check, test:schema-bank, test:case-completeness, test:text-hygiene, test:review-memory, and TypeScript.
