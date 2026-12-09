@@ -3749,7 +3749,7 @@ C is neither longest nor shortest in either language. Its only stem overlap (ins
 
 ## MAINT-2026-12-09-CODE — Whole-case repair: `opus2_case_code_status_01`
 
-**Producer:** Claude (Opus 5.5). **Independent review:** GPT requested changes on r1 (`a0d1988`) because later reachable material still answered P3. r2 is pending non-Claude re-review in both languages, covering everything reachable before Submit.
+**Producer:** Claude (Opus 5.5). **Independent review:** GPT requested changes on r1 (`a0d1988`) because later reachable material still answered P3. At r2 (`2a94de6`) Neon (Gemini) and GPT accepted the whole case in both languages. They accepted the weak 1040-arrival hint as a documented qualification. r3 applies their last wording fixes: the P3 rationale says "despite escalating supplemental oxygen" (尽管已逐步增加氧疗支持), replacing the unsupported "maximal" claim; the P3 option C Chinese is smoothed; and SpO₂ typography is made consistent. Review: AgentCommons (2026-12-09 re-reviews of #132/#133).
 
 **Scope:** The patch (r2) makes 25 preconditioned `setValue` operations, all in `claude-canonical.json`. Keys, IDs, option IDs and their order, stage IDs and gates are unchanged. [Patch](scripts/patches/2026-12-09-case-code-status.ts). This is case B of the four-case authoring pool, covering the P2 Clanker findings and GPT's 2026-12-09 after-Shard-2 handoff.
 
