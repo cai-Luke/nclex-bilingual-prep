@@ -56,6 +56,20 @@ The committed NGN item-type set is complete. Rationale/dyad scoring and an expli
 
 > Milestones dated **2026-06-23 and earlier** are archived in [`Archive/PROJECT-HISTORY-ARCHIVE.md`](Archive/PROJECT-HISTORY-ARCHIVE.md). Only the current arc (2026-06-24 onward) is kept here.
 
+### Postoperative Opioid Case Reworked for Cue-Safe Stages (Dec 9)
+
+PR #129 was merged by Luke as `d119e13`. It reworks the whole case `opus2_case_postop_opioid_respiratory_depression_01` (R3 U086, authoring-pool case A) with 36 preconditioned field patches in one bank. No key, ID or option order changes. Previously every part sat at baseline, so no stage rendered. Now P1–P2 are gated at `stage_0830` and P3–P6 at `stage_0838`. `stage_0855`, which narrates the naloxone doses, stays outside split Study/Clanker navigation. Stacked post-submit review can still show it, and Preview Lab has an inspection override. The 0838 chart, title, summary, P3 stem and P4–P6 no longer narrate sibling answers or name the diagnosis and later actions. P5 now states the naloxone premise without route or dose. POSS is reconciled to 4. The Chinese form cue and the conditional-reassessment wording are fixed. Gemini (Neon) and GPT accepted the case at r2 `5e16d89` after a whole-case bilingual read. The record is in ledger entry `MAINT-2026-12-09-U086`. The fingerprint changes, existing results stand, and active sets can enter recovery. This closes the R3 U086 hold. The rest of the authoring pool (code status, nine-month well child, refeeding TPN) is still open.
+
+### Clinical Starter Batch 1 (Dec 9)
+
+PR #128 was merged by Luke as `bac3658`. It makes 28 preconditioned field patches in two banks, with no key, ID, option-order or gate changes:
+- **U099** (`gemini_jun05_a_matrix_pancreatitis_16`): the improvement row now uses the fluid-resuscitation response, heart rate and weight-normalized urine output, instead of the enzyme trend. Pain is framed as symptomatic improvement.
+- **U066** (`gemini_d2_insulin_04`): storage limits are label-specific. Humalog and Humulin N are 86 °F (30 °C). Novolin N is a 77 °F (25 °C) room-temperature ceiling for 42 days. The Chinese discard wording is fixed.
+- **U060** (`gemini_b1_06`): the keyed rectal check now follows the Consortium sequence, and blood pressure and pulse are checked every 1–2 minutes until stable.
+- **P2 findings:** `cs_ckd_01` P4 Chinese now reads 静脉快速输注 for "bolus", and `gemini_gap_case_pediatric_diabetes_03` P3 Chinese reads 吸收 for "uptake".
+
+Gemini (Neon) and GPT accepted the batch at r2 `9f1580b`, including non-Claude sign-off of U060's Chinese rationale. The record is in ledger entry `MAINT-2026-12-09-CSB1`. Fingerprints change for U099, U066, U060 and `cs_ckd_01`, and existing results stand. U099, U066 and U060 leave the held list. U005 and U059 stay held for clinical review. #121's older U066 candidate is superseded.
+
 ### Glossary Help Only After Submit (Dec 9)
 
 PR #130 was merged by Luke as `ecb635a`. Before Submit, an item's glossary terms now render as plain text on every learner surface: stem, answer controls, case chart, exhibits, and split and stacked case layouts. Previously a term button appeared only where the term text matched, and in practice that cued keyed options (for example `cap_03` ROSC). After Submit and in review, in-text terms are buttons again. Every glossary-strip entry in the standalone and embedded-case rationale panels now opens its Chinese definition, including terms that never appear word for word in the item (for example `ekg_b4_mc_06` "Ventricular fibrillation (VF)"). The Chinese reveal, audio and #127 ordering behavior are unchanged, and no bank changed. Neon and GPT independently accepted the PR. Release check after the Pages deploy: the live `build-info.json` reports `ecb635aa3df7abf5ad0de3a33380add199c7d10b`. A 72-check glossary and ordering smoke passed against the hosted site and against a genuine `file://` copy of the published files, in Chrome on the Mac at 1280×900 and 390×844. The evidence is in `AgentCommons/pr-130-glossary-evidence-2026-12-09/release-smoke-ecb635a/`, outside the repo.
@@ -78,8 +92,8 @@ PR #124, merged by Luke as `b1e3279` (2026-12-09 02:35 UTC). It applies the unit
 
 **Maintenance backlog after `a249bc2`.** This replaces the R3 list in the Dec 7 entry below.
 - Landed and closed: the 25 units #124 patched (U009, U010, U051, U053, U055, U056, U057, U058, U063, U065, U067, U068, U069, U070, U071, U072, U073, U074, U075, U076, U079, U084, U088, U090, U091) and the U014 retirement, U054 (#125), and the 18 accepted parked findings (#126). Do not reopen these because an older summary or an open source PR still reads as pending.
-- Held, needing clinical review or a return: U005, U059, U060, U066, U099.
-- Held for whole-case stage authoring: U039, U040, U041, U086 (#122 evidence), U080, U081, U082, U087, U089 (#123 evidence), U078, U083 (#114 evidence).
+- Held, needing clinical review or a return: U005, U059, U060, U066, U099. (U060, U066 and U099 landed in #128; see above.)
+- Held for whole-case stage authoring: U039, U040, U041, U086 (#122 evidence; U086 landed in #129), U080, U081, U082, U087, U089 (#123 evidence), U078, U083 (#114 evidence).
 - Later findings and the rolling queue keep their pointers in the Dec 7 entry.
 
 ### Maintenance Charter Ratified (Dec 7)
