@@ -3638,3 +3638,10 @@ C is neither longest nor shortest in either language. Its only stem overlap (ins
 - U059 and U066 are unchanged in the consolidation and have no learner-history effect. (The held U066 candidate would have moved its fingerprint `fnv1a64-v1:0b8a2a438fabc09b` → `fnv1a64-v1:fb7411fd118c17cb`.)
 
 **Evidence:** `AgentCommons/shrimp-repair-r3-2026-12-02/backlog-refresh-2026-12-08/evidence-A/BL-03/`. Round 2 files are `screens-r2/` (learner view before Submit in EN and EN/ZH, plus review views), `logs-r2/` and `scope-proof-r2.txt`. Round 1 screens and logs are kept as history.
+
+## Parked R3 bank repairs · candidate, independent review pending
+
+- **Producer:** Codex, including Codex clinical and reference workers. The baseline is the PR #124 merge. Historical R3 findings and prior candidate evidence informed reconciliation. The current replacement wording and whole-case authoring are from this pass.
+- **Scope:** 18 preconditioned candidates on `codex/r3-parked-repairs` across the capnography, Gemini, GPT and hard-cases canonical banks. All IDs, answer keys and scoring rules are preserved. Answer-surface changes can mark a saved item as changed. Recorded scores remain historical.
+- **Review:** Claude independent clinical and whole-case review is pending. The unit map, sources, producer results and holds are linked in [candidate status](audit/r3-parked-repairs-2026-12-09/STATUS.md).
+- **U099 — `needs-human-clinical-review`:** `gemini_jun05_a_matrix_pancreatitis_16` is held. A separate dangling-reference deletion is staged. The scored pancreatic-enzyme trend and its rationale require a clinical decision before the item is accepted. [Source and proposed disposition](audit/r3-parked-repairs-2026-12-09/REFERENCE-REVIEW.md#u099-proposed-disposition)
