@@ -3746,3 +3746,21 @@ C is neither longest nor shortest in either language. Its only stem overlap (ins
   - 0855 never renders in split navigation.
   - No naloxone-dose or RRT narration appears.
   - The diagnosis appears only as P1's column label.
+
+## MAINT-2026-12-09-CODE — Whole-case repair: `opus2_case_code_status_01`
+
+**Producer:** Claude (Opus 5.5). **Independent review:** Pending. A non-Claude whole-case review is required in both languages, covering everything reachable before Submit.
+
+**Scope:** The patch makes 8 preconditioned `setValue` operations in `claude-canonical.json` only. Keys, IDs, option IDs and their order, stage IDs and gates are unchanged. [Patch](scripts/patches/2026-12-09-case-code-status.ts). This is case B of the four-case authoring pool, from the P2 Clanker findings and GPT's 2026-12-09 after-Shard-2 handoff.
+
+- **Stage 1 / P1 disclosure.** Stage 1 said "the nurse documents his verbatim statements and capacity", which is P1's key, and it is reachable before Submit. That sentence is removed. The stage keeps his clarified refusal (no intubation, ventilation or CPR; accepts oxygen and comfort medications) and the provider-availability facts.
+- **Baseline capacity cue.** The baseline said he "assesses with full decision-making capacity", which states the assessment that P1 asks for. It now gives the observable cues: he describes his diagnosis and treatment purpose and explains his reasons consistently. P4 option A's "his assessed capacity" becomes "his decision-making capacity".
+- **Escalation chronology.** P3 asks for the action at 1030 and keys immediate communication and RRT activation. P4's stem and Stage 3 said the nurse activated the RRT at 1100. Both now read "At 1040, the RRT arrives / is at the bedside", and the Stage 3 title is "1040-1230". Neither one says who activated the team. Dr. Reeves's planned 1100 visit (Stage 1, P2) is unchanged. The 1030 findings (SpO2 89% on 6 L face mask, RR 30, HR 118, a worsening trend after paging at 0950) meet common rapid response activation criteria ([AHRQ PSNet, Rapid Response Systems](https://psnet.ahrq.gov/primer/rapid-response-systems)).
+- **Hospitalist translation.** 住院医师 (resident) becomes 院内专职医师 in the summary and Stage 1. Clinical authority is unchanged: Dr. Reeves is still the covering provider.
+- **Patient and daughter authority.** Stage 3 said "social work completes the advance directive with the daughter". It now says social work met with Mr. Jeffries to complete it. The daughter is the emergency contact, and no healthcare power of attorney is recorded (summary). P5 option C and its explanation, which cover consent before informing her and the fact that a directive does not appoint a proxy, are unchanged.
+
+**Known qualifications:**
+- P5 is gated at stage_3, so every stage is reachable before Submit. Stage 3 still shows an RRT at the bedside and a provider entering the DNAR/DNI order, and P4's stem still says the RRT arrives. Together these point toward P3 key A ("activate the RRT/chain of command and ensure an authorized provider … enters orders"). P3's distractor B also involves the RRT, and the case can't be sequenced without the team arriving. The reviewer should judge whether this residual cue is acceptable, or whether P3 needs new distractors that also escalate.
+- The title still names "code status escalation". This is the accepted title pattern from the round table.
+
+**Learner history:** All keys and IDs are preserved, and existing results stand. The case fingerprint changes because chart, stem and option text changed. Active sets that include it can enter recovery.
