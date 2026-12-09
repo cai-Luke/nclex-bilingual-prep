@@ -3709,3 +3709,40 @@ C is neither longest nor shortest in either language. Its only stem overlap (ins
 - The peds diabetes change is rationale-only, so its fingerprint is unchanged.
 
 **Producer verification:** These pass: validate-bank (all canonicals), audit, census:check, test:schema-bank, test:case-completeness, test:text-hygiene, test:review-memory, and TypeScript.
+
+## MAINT-2026-12-09-U086 — Whole-case rework: `opus2_case_postop_opioid_respiratory_depression_01`
+
+**Producer:** Claude (Opus 5.5). **Independent review:** Accepted at r2 head `5e16d89` (2026-12-09) by Gemini (Neon) and GPT, as a whole-case clinical and bilingual read in both languages. Round 1 requested changes, and r2 resolved them. Documentation-only follow-ups were applied afterward, with bank bytes unchanged. Review: AgentCommons/Project-Shrimp-PR-128-130-Re-review-2026-12-09.md.
+
+**Scope:** The patch (r2) makes 36 preconditioned `setValue` operations in `hard-cases-canonical.json` only. Keys, IDs, option IDs and order, and stage IDs are unchanged. [Patch](scripts/patches/2026-12-09-case-u086-postop-opioid.ts). It combines the R3 scope (BL-05 X2C-27 and the PR #122 whole-case hold) with the P2 findings on this case.
+
+- **Gates.** Previously all six parts were at baseline, so no stage ever rendered. Now P1–P2 are at `stage_0830` and P3–P6 at `stage_0838`. `stage_0855` (naloxone doses, "may wear off") stays outside normal split Study/Clanker navigation before and after Submit. Stacked post-submit review may display it, and Preview Lab has an inspection override (see Known qualifications).
+- **`stage_0838`.** The rewrite keeps the findings P3 needs: minimal response, unable to follow a deep-breath instruction, HR 62, BP 108/66, RR 7, SpO2 91%, POSS 4, snoring respirations, 6–8 s apneas. It removes everything that narrated P2's actions (HOB, oxygen, stimulation, opioids held) and P3's key (RRT activated, provider notified, naloxone available). The stage and exhibit titles are neutral.
+- **Title and summary.** These no longer name the diagnosis, the dose pattern or the recurrence concern (P2 answer_cued ×3).
+- **P3.**
+  - The stem no longer reports "despite stimulation, repositioning, and 2 L/min oxygen".
+  - Distractor A says "continue the current measures".
+  - Distractor D (r2) is "Prepare naloxone and keep observing the client before deciding whether to notify the provider". Naloxone named in P4/P5 therefore no longer singles out the key; the discriminator is immediate escalation.
+  - The P3 overall feedback (r2) now reasons from the displayed 0838 findings, not from the earlier "initial measures".
+- **P4.** The cloze stem no longer names the diagnosis. The rationale drops "the case uses 0.04 mg IV increments" (P2 rationale_error); dose, dilution and interval follow protocol or order.
+- **P5.** The stem keeps the 0855 findings (awake, follows commands, RR 14, SpO2 94%, pain 7/10). It no longer says "after two small IV naloxone doses", which confirmed the P3 and P4 keys. r2 restores the fact that naloxone was given ("after receiving naloxone" / 给予纳洛酮后) without route, dose or count. Both P3 B and D name naloxone, and P4's premise already supplies it.
+- **POSS (r2).** The 0830 chart, the 0838 chart, P1 r1 and its explanation, and P2 E's explanation now give POSS 4: somnolent, minimal response to verbal and physical stimulation. That matches the described brief eye opening only to loud voice and firm touch. POSS 3 means arousable but drifting off during conversation. Keys are unchanged; r1 stays c1.
+- **P6.** The stem no longer names the diagnosis.
+- **P1 X2C-27.** The r4 Chinese is now 伤口引流管 without the Latin device name, so script no longer separates the c3 row from the c1 rows. The chart still names the Jackson-Pratt drain.
+- **P2 rationale Chinese.** Reassessment is now continuous, and only escalation is conditional, matching the English (P2 zh_defect).
+
+**Known qualifications:**
+- P1's column label names the diagnosis. That is inherent to the item's design.
+- `stage_0855` is excluded from normal split Study/Clanker part navigation, before and after Submit. The stacked renderer (saved-item inspection, Review, Last set) may show it after Submit, including its 0.04 mg dose narration. Preview Lab has an inspection override.
+- P6 option F ("continue close sedation and respiratory monitoring") points toward P5's monitoring concept. That is inherited, and I judged it mild, because F is a handoff recommendation, not P5's mechanism.
+- Existing clinical content is otherwise unchanged. The naloxone label supports titrated postoperative reversal and continued surveillance ([DailyMed](https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d04ae2d7-01b9-405d-bb7a-bf2d876ce26a)).
+
+**Learner history:** All keys and IDs are preserved and existing results stand. The fingerprint changes because stems, options and gates changed. Active sets can enter recovery.
+
+**Producer verification:**
+- These pass: validate-bank, audit, census:check, test:schema-bank, test:case-completeness, test:audit-stage-refs, test:text-hygiene, and the build.
+- I opened the built app in Clanker case_study 1/8, where this case is first, and stepped through P1–P6 before Submit:
+  - P1–P2 show baseline plus 0830, and P3–P6 add 0838.
+  - 0855 never renders in split navigation.
+  - No naloxone-dose or RRT narration appears.
+  - The diagnosis appears only as P1's column label.
