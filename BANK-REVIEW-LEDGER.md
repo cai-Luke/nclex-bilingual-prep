@@ -3746,3 +3746,24 @@ C is neither longest nor shortest in either language. Its only stem overlap (ins
   - 0855 never renders in split navigation.
   - No naloxone-dose or RRT narration appears.
   - The diagnosis appears only as P1's column label.
+
+## MAINT-2026-12-09-CSB2 — Clinical batch 2: four P3 parents, eight findings
+
+**Producer:** Claude (Opus 5.5). **Independent review:** Pending. A non-Claude reviewer must check each changed claim and both languages.
+
+**Scope:** The patches (r2) make 14 preconditioned `setValue` operations: 13 in `hard-cases-canonical.json` and 1 in `gpt-canonical.json`. Keys, IDs, option order and gates are unchanged. Patches: [hard-cases](scripts/patches/2026-12-09-clinical-batch-2-hard-cases.ts), [gpt](scripts/patches/2026-12-09-clinical-batch-2-gpt.ts). Selection follows GPT's after-Shard-2 handoff, section 3. These are producer proposals, not accepted remedies.
+
+| Parent | Finding (P3) | Change |
+|---|---|---|
+| `cs_ngn_003_child_abuse` q3_2 | rationale_error: "High-energy trauma is required for subdural hematoma" | The rationale now says a short household fall rarely causes infant SDH and is unlikely to explain the SDH + DAI + retinal hemorrhage pattern, so abusive head trauma must be considered (r2 wording matches byChoice A). |
+| `cs_ngn_003_child_abuse` q3_3 | zh_defect: 举报不需要证据 | The new text is 只要有合理怀疑就应报告，不需要确凿证据. The EN adds "reasonable suspicion is enough". The legal meaning stays suspicion-based reporting. |
+| `gpt_case_gap_2026_06_11_case_pressure_injury_ltc_04` P1 | rationale_error: "not staging as an open injury" | Blanchable redness is not staged at all, because Stage 1 requires nonblanchable erythema ([NPIAP staging](https://npiap.com/page/PressureInjuryStages)). |
+| `claude_cs_jun06_pressure_injury_bcc_01` P1 strategy and case rationale | internal_conflict: "intact + red = 1" | Both now say "nonblanchable". |
+| `claude_cs_jun06_pressure_injury_bcc_01` P4 | rationale_error: eschar "removed to visualize" | The injury is unstageable and is staged only if nonviable tissue is later removed. Stable heel eschar should not be removed just to stage it (NPIAP). |
+| `claude_cs_jun06_cdiff_sic_01` P3 r3, case rationale, and (r2) the case and P3 test-taking strategies, EN and ZH | rationale_error: chlorine "required" | C. diff needs a sporicidal disinfectant, and a bleach (chlorine) product is one example ([EPA List K](https://www.epa.gov/pesticide-registration/list-k-antimicrobial-products-registered-epa-claims-against-clostridioides)). |
+| `claude_cs_jun06_cdiff_sic_01` P4 byChoice C | internal_conflict: hand hygiene "after exiting" | The text now says "right after all PPE is removed and before leaving the client-care area". That matches the stem and P3 r4 ([CDC PPE sequence](https://www.cdc.gov/infection-control/media/pdfs/Toolkits-PPE-Sequence-P.pdf)). |
+| `claude_cs_jun06_cdiff_sic_01` P4 stem | english_friction: goggles never donned | The stem now says the nurse wore a gown, gloves and goggles to empty the bedside commode because of splash risk. The key order is unchanged. |
+
+**Held:** none. Every statement not listed above was left as is.
+
+**Learner history:** All keys and IDs are preserved, and existing recorded results are retained. The question fingerprint excludes rationale and strategy text, so only the C. diff parent's fingerprint changes (its P4 stem). Only an active set that includes that case can see a fingerprint mismatch and enter recovery. The child-abuse and both pressure-injury parents keep their fingerprints.
