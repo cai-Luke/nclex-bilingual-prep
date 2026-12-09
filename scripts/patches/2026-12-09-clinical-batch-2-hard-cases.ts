@@ -5,7 +5,7 @@ runPatch([
     id: "cs_ngn_003_child_abuse",
     path: ["caseStudy", "questions", {"id": "q3_2"}, "rationale", "correct"],
     before: {"en": "High-energy trauma is required for subdural hematoma; a short fall onto carpet is usually insufficient.", "zh": "硬膜下血肿需要高能量创伤；短距离摔到地毯上通常不足以导致此结果。"},
-    after: {"en": "Subdural hematoma in an infant is rarely caused by a short household fall. A fall from a couch onto carpet does not explain subdural hematoma with diffuse axonal injury and retinal hemorrhages, so abusive head trauma must be considered.", "zh": "短距离家庭跌落很少导致婴儿硬膜下血肿。从沙发跌落到地毯上无法解释硬膜下血肿合并弥漫性轴索损伤和视网膜出血，因此必须考虑虐待性头部创伤。"},
+    after: {"en": "Subdural hematoma in an infant is rarely caused by a short household fall. A fall from a couch onto carpet is unlikely to explain subdural hematoma with diffuse axonal injury and retinal hemorrhages, so abusive head trauma must be considered.", "zh": "短距离家庭跌落很少导致婴儿硬膜下血肿。从沙发跌落到地毯上通常难以解释硬膜下血肿合并弥漫性轴索损伤和视网膜出血，因此必须考虑虐待性头部创伤。"},
     note: "P3 rationale_error. 'High-energy trauma is required' overstated the mechanism; the keyed option and byChoice A say a short fall rarely causes it and that the injury pattern is the concern.",
   }),
   setValue({
@@ -77,5 +77,19 @@ runPatch([
     before: "艰难梭菌是一种形成孢子、经粪-口途径传播的病原体,需要采取接触隔离、用肥皂流动水洗手(酒精不能杀灭孢子)、使用专用器械,以及使用含氯(杀孢子)消毒剂清洁表面。进入前穿戴PPE,脱卸时遵循最脏先脱原则(手套、护目镜、隔离衣),最后完成手卫生,以防止传播给其他患者。",
     after: "艰难梭菌是一种形成芽孢、经粪-口途径传播的病原体,需要采取接触隔离、用肥皂流动水洗手(酒精不能杀灭芽孢)、使用专用器械,以及使用含氯消毒剂等杀芽孢消毒剂清洁表面。进入前穿戴PPE,脱卸时遵循最脏先脱原则(手套、护目镜、隔离衣),最后完成手卫生,以防止传播给其他患者。",
     note: "As English; 孢子 -> 芽孢 to match the part rationales.",
+  }),
+  setValue({
+    id: "claude_cs_jun06_cdiff_sic_01",
+    path: ["testTakingStrategy"],
+    before: {"en": "Two C. difficile flags override defaults: soap-and-water (not alcohol) and bleach (not quat) surfaces. Otherwise apply standard contact-precaution and PPE-doffing rules.", "zh": "两个艰难梭菌要点优先于常规做法:用肥皂流动水(而非酒精)、用含氯漂白剂(而非季铵盐)消毒表面。其余遵循标准的接触隔离和PPE脱卸规则。"},
+    after: {"en": "Two C. difficile flags override defaults: soap-and-water (not alcohol) hand hygiene, and a sporicidal surface disinfectant such as a bleach product (not quat). Otherwise apply standard contact-precaution and PPE-doffing rules.", "zh": "两个艰难梭菌要点优先于常规做法:用肥皂流动水(而非酒精)洗手、用含氯漂白剂等杀芽孢消毒剂(而非季铵盐)消毒表面。其余遵循标准的接触隔离和PPE脱卸规则。"},
+    note: "r2 (GPT review). The case strategy still taught bleach as the rule; it now teaches a sporicidal agent, with bleach as an example.",
+  }),
+  setValue({
+    id: "claude_cs_jun06_cdiff_sic_01",
+    path: ["caseStudy", "questions", {"id": "claude_cs_jun06_cdiff_sic_01_part_3"}, "testTakingStrategy"],
+    before: {"en": "For C. difficile, two details flip many answers: soap-and-water hand hygiene and bleach (chlorine) for surfaces. Standard alcohol/quat products are not enough.", "zh": "对于艰难梭菌,两个细节常决定答案对错:用肥皂流动水洗手、用含氯(漂白剂)消毒表面。常规酒精/季铵盐产品不够。"},
+    after: {"en": "For C. difficile, two details flip many answers: soap-and-water hand hygiene and a sporicidal disinfectant, such as a bleach (chlorine) product, for surfaces. Standard alcohol/quat products are not enough.", "zh": "对于艰难梭菌,两个细节常决定答案对错:用肥皂流动水洗手、用含氯(漂白剂)等杀芽孢消毒剂消毒表面。常规酒精/季铵盐产品不够。"},
+    note: "r2 (GPT review). As the case strategy.",
   }),
 ]);
