@@ -3663,7 +3663,7 @@ C is neither longest nor shortest in either language. Its only stem overlap (ins
 
 ## MAINT-2026-12-09-CSB1 — Clinical starter batch 1: U099, U066, U060, P2 CKD P4, P2 peds diabetes P3
 
-**Producer:** Claude (Opus 5.5). **Independent review:** Pending. A non-Claude reviewer must check every changed clinical claim and the bilingual pairs.
+**Producer:** Claude (Opus 5.5). **Independent review:** Accepted at r2 head `9f1580b` (2026-12-09) by Gemini (Neon) and GPT, covering every changed clinical claim and the bilingual pairs. That includes explicit non-Claude acceptance of `gemini_b1_06` `rationale.correct.zh`. Round 1 requested changes, and r2 resolved them. Documentation-only follow-ups were applied afterward, with bank bytes unchanged. Review: AgentCommons/Project-Shrimp-PR-128-130-Re-review-2026-12-09.md.
 
 **Bank scope:** There are 28 preconditioned `setValue` operations. 27 are in `gemini-canonical.json` and 1 is in `hard-cases-canonical.json`. The other eleven banks are byte-identical. No ID, option ID or order, key, column or stage gate changes. Patches: [gemini](scripts/patches/2026-12-09-clinical-starter-b1-gemini.ts), [hard-cases](scripts/patches/2026-12-09-clinical-starter-b1-hard-cases.ts).
 
@@ -3678,7 +3678,7 @@ C is neither longest nor shortest in either language. Its only stem overlap (ins
   - Sources: [ACG acute pancreatitis guideline](https://pmc.ncbi.nlm.nih.gov/articles/PMC13221274/) and [Merck pancreatitis](https://www.merckmanuals.com/professional/gastrointestinal-disorders/pancreatitis/overview-of-pancreatitis).
 - **U066 `gemini_d2_insulin_04`.**
   - Carries the held #121 option C statement ("depends on the insulin").
-  - Applies the #121 review fixes. The rationale no longer states a generic 86 °F (30 °C) maximum. Temperature and days are both label-specific. In r2, Novolin N's room-temperature ceiling is conditional (如在室温下保存，温度不得超过…), so the text no longer implies that it can't be refrigerated:
+  - Applies the #121 review fixes. The rationale no longer states a generic 86 °F (30 °C) maximum. Temperature and days are both label-specific. In revision 2, both language pairs explicitly identify 77 °F (25 °C) as the room-temperature ceiling for opened Novolin N vials, with a maximum use period of 42 days. Its label also directs that opened vials not be refrigerated. Label values:
     - Humalog U-100 and Humulin N: up to 86 °F (30 °C), 28 and 31 days in total;
     - Novolin N: up to 77 °F (25 °C), 42 days.
   - Chinese now expresses discard timing (应丢弃) instead of "use up".
