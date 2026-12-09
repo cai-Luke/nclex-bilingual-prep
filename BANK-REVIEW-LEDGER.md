@@ -3639,9 +3639,24 @@ C is neither longest nor shortest in either language. Its only stem overlap (ins
 
 **Evidence:** `AgentCommons/shrimp-repair-r3-2026-12-02/backlog-refresh-2026-12-08/evidence-A/BL-03/`. Round 2 files are `screens-r2/` (learner view before Submit in EN and EN/ZH, plus review views), `logs-r2/` and `scope-proof-r2.txt`. Round 1 screens and logs are kept as history.
 
-## Parked R3 bank repairs · candidate, independent review pending
+## MAINT-2026-12-09 — U054 Mobitz tracing and bilingual disclosure candidate
+
+**Producer:** Codex. **Independent review:** Pending Claude review of the renderer, parity cleanup, and the bilingual learner surface. U054 `ekg_b3_mc_05` (R3F-0198) remains held pending review. Luke's local file-protocol observation is also pending. The earlier BL-10 hold documents why removing the disclosure required a waveform correction.
+
+**Provenance:** This lane recovers the October Codex renderer and tests from `a1fe1c5`, targeted temporary-worktree cleanup and tests from `66efaeb`, and the snapshot hash changes from `3dbd881`. The changes were transplanted onto `b1e3279` after comparing all affected tracked inputs with implementation base `65756ab`. The October acceptance and smoke states remain historical. The current corpus rebaseline measured four renderer-caused changes (`ekg_b3_mc_03` through `ekg_b3_mc_06`), 195 identical visuals and zero additions or removals. All 199 parity records retain their metadata, declared proof surfaces and selfCheck results. [Current rebaseline receipt](audit/visual-parity-rebaseline-2026-12-09T10-41-42-397Z/receipt.json).
+
+**Bank scope:** The preconditioned in-place patch changes the eight declared English/Chinese string fields in the stem, caption, keyed by-choice rationale and test-taking strategy of `ekg_b3_mc_05`. The stem and caption leave rhythm identification to the strip. The review explanation uses evenly spaced P waves, occasional P waves without a QRS and fixed PR intervals on either side of the pause. Reversing the eight fields reproduces the base bank byte for byte. The other twelve banks are byte-identical. [Declarative patch](scripts/patches/2026-12-09-r3-u054-ekg_b3_mc_05.ts). [ACC/AHA/HRS guideline §2.2](https://www.jacc.org/action/doi/10.1016/j.jacc.2018.10.044), [Merck Manual](https://www.merckmanuals.com/professional/cardiovascular-disorders/specific-cardiac-arrhythmias/atrioventricular-block), [MSD 诊疗手册](https://www.msdmanuals.cn/professional/cardiovascular-disorders/specific-cardiac-arrhythmias/atrioventricular-block).
+
+**Learner history:** All IDs, options, keys and scoring are preserved. U054's stem and caption change the fingerprint from `fnv1a64-v1:e6f271be8c366a94` to `fnv1a64-v1:331676b8c82e614b`. Existing results stand. Active sets containing U054 can enter recovery and Last set can mark the question as changed.
+
+**Producer verification:** The original renderer fails three nonconducted-wave checks, and the candidate passes the waveform oracle. The isolation regression passes all six disposable-repository scenarios. The full visual suite, bank validation, audit, census check and TypeScript pass. No census artifacts changed. The comparison gallery and production browser observations are recorded with the current build in the PR handoff. History publication is deferred until review and merge.
+
+**Independent review result (2026-12-09):** Claude (Opus 5.5) accepted the renderer recovery and U054 at `ffa03ba`: https://github.com/cai-Luke/nclex-bilingual-prep/pull/125#issuecomment-7548803905.
+
+## Parked R3 bank repairs · independently reviewed
 
 - **Producer:** Codex, including Codex clinical and reference workers. The baseline is the PR #124 merge. Historical R3 findings and prior candidate evidence informed reconciliation. The current replacement wording and whole-case authoring are from this pass.
 - **Scope:** 18 preconditioned candidates on `codex/r3-parked-repairs` across the capnography, Gemini, GPT and hard-cases canonical banks. All IDs, answer keys and scoring rules are preserved. Answer-surface changes can mark a saved item as changed. Recorded scores remain historical.
 - **Review:** Claude independent clinical and whole-case review is pending. The unit map, sources, producer results and holds are linked in [candidate status](audit/r3-parked-repairs-2026-12-09/STATUS.md).
 - **U099 — `needs-human-clinical-review`:** `gemini_jun05_a_matrix_pancreatitis_16` is held. A separate dangling-reference deletion is staged. The scored pancreatic-enzyme trend and its rationale require a clinical decision before the item is accepted. [Source and proposed disposition](audit/r3-parked-repairs-2026-12-09/REFERENCE-REVIEW.md#u099-proposed-disposition)
+- **Independent review result (2026-12-09):** Claude (Opus 5.5) accepted all 18 candidates at `fdc0dd6`, with notes on U103 and U104 for low-severity pre-Submit outcome cues. Verdicts, quotes and sources: https://github.com/cai-Luke/nclex-bilingual-prep/pull/126#issuecomment-7548804243. U099 stays held.

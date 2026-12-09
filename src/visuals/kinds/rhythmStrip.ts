@@ -256,6 +256,22 @@ export const composeRenderBeats = (spec: NormalizedRhythmStripVisual, rng: Rng):
 };
 
 const atrialPWaveMv = (timeSec: number, spec: NormalizedRhythmStripVisual) => {
+  // Conducted Mobitz P waves already belong to their ventricular beats. Add
+  // only the nonconducted atrial events here, keeping them out of ventricular
+  // beat counts and pacer sensing/gap checks.
+  if (spec.rhythm === "avb_2_mobitz1" || spec.rhythm === "avb_2_mobitz2") {
+    const mobitz1 = spec.rhythm === "avb_2_mobitz1";
+    const atrialRate = spec.atrialRateBpm ?? Math.max(spec.rateBpm * (mobitz1 ? 1.33 : 1.5), mobitz1 ? 72 : 78);
+    const ppSec = 60 / atrialRate;
+    const groupSize = mobitz1 ? 4 : 3;
+    let value = 0;
+    let index = 0;
+    for (let pSec = mobitz1 ? 0.48 : 0.45; pSec < spec.durationSec; pSec += ppSec) {
+      if (index % groupSize === groupSize - 1) value += gaussian(timeSec, pSec, 0.045, 0.16);
+      index += 1;
+    }
+    return value;
+  }
   if (spec.rhythm !== "avb_3") return 0;
   const atrialRate = spec.atrialRateBpm ?? Math.max(spec.rateBpm * 1.8, 78);
   const ppSec = 60 / atrialRate;

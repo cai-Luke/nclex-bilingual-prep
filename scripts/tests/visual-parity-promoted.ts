@@ -4,6 +4,7 @@ import { access, mkdtemp, mkdir, readFile, rm, writeFile } from "node:fs/promise
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { Question, QuestionVisual } from "../../src/types";
+import { runWorktreeIsolationTests } from "./visual-parity-worktree-isolation";
 import {
   buildPromotedVisualRecords,
 } from "../promoted-visual-parity";
@@ -322,6 +323,7 @@ try {
   await rm(temp, { recursive: true, force: true });
 }
 
+await runWorktreeIsolationTests();
 const worktreesBefore = execFileSync("git", ["worktree", "list", "--porcelain"], { encoding: "utf8" });
 const head = execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim();
 assert.equal(resolveBeforeRef("HEAD"), head, "before-ref must resolve to an exact commit SHA");
