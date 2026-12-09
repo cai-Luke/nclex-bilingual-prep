@@ -8,7 +8,7 @@ import {
   makeCompletedSet,
 } from "../../src/completedMemory";
 import { migrateProgress } from "../../src/progressMigration";
-import { getCorrectAnswer, getInitialAnswer } from "../../src/grading";
+import { getCorrectAnswer, getInitialAnswer, getOrderedResponseInitialOrder } from "../../src/grading";
 import type { Question, StoredSessionSnapshot, AnswerEvent } from "../../src/types";
 const bank = JSON.parse(readFileSync("banks/gemini-canonical.json", "utf8")).questions as Question[];
 const q = bank.find((q) => q.itemType === "ordered_response")!;
@@ -28,7 +28,7 @@ const snapshot: StoredSessionSnapshot = {
   launchIntent: "ordinary",
   fingerprints: { [q.id]: questionFingerprint(q) },
 };
-const initial = getInitialAnswer(q);
+const initial = { ...getInitialAnswer(q), optionIds: getOrderedResponseInitialOrder(q) };
 const attempt = captureAttempt(snapshot, q, initial);
 initial.optionIds?.reverse();
 assert.notDeepEqual(

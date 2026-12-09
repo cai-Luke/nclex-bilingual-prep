@@ -3523,6 +3523,7 @@ function OptionAnswerControl({
   };
 
   if (question.itemType === "ordered_response") {
+    const orderRecorded = answer.optionIds !== undefined;
     return (
       <div className="ordered-list">
         {selectedIds.map((optionId, index) => {
@@ -3532,7 +3533,12 @@ function OptionAnswerControl({
           const statusClass = submitted ? (correctIndex === index ? "correct" : "incorrect") : "";
           return (
             <div className={`ordered-row ${statusClass}`} key={option.id}>
-              <span className="order-number">{index + 1}</span>
+              <span className="order-number">
+                {index + 1}
+                <span className="order-letter" aria-label={`option ${optionMarker(optionIndexById.get(option.id) ?? index)}`}>
+                  {optionMarker(optionIndexById.get(option.id) ?? index)}
+                </span>
+              </span>
               <BilingualText
                 pair={option}
                 mode={languageMode}
@@ -3563,6 +3569,15 @@ function OptionAnswerControl({
             </div>
           );
         })}
+        {!submitted && !orderRecorded && (
+          <button
+            type="button"
+            className="order-keep-button"
+            onClick={() => onAnswer({ ...answer, optionIds: [...selectedIds] })}
+          >
+            Keep this order
+          </button>
+        )}
       </div>
     );
   }

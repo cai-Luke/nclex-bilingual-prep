@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import {
+  getAnswerCompleteness,
   getCorrectAnswer,
   getInitialAnswer,
   getOrderedResponseInitialOrder,
@@ -230,7 +231,9 @@ assert.deepEqual(
       return;
     }
     if (question.itemType !== "ordered_response") return;
-    const initial = getInitialAnswer(question).optionIds ?? [];
+    assert.equal(getInitialAnswer(question).optionIds, undefined, `${question.id}: no order is recorded before the learner acts`);
+    assert.equal(getAnswerCompleteness(question, getInitialAnswer(question)), false, `${question.id}: untouched order is not complete`);
+    const initial = getOrderedResponseInitialOrder(question);
     assert.deepEqual([...initial].sort(), question.options.map((o) => o.id).sort(), `${question.id}: initial order must permute options`);
     initial.forEach((id, index) =>
       assert.notEqual(question.correct[index], id, `${question.id}: option ${id} must not start in its keyed position`),
@@ -245,6 +248,35 @@ assert.deepEqual(
   }
   assert.ok(checked > 0, "expected ordered_response items in the canonical banks");
   console.log(`ordered_response initial order checked on ${checked} bank items`);
+}
+
+// Intentional input (Clanker P2, 2026-12-09): an ordering part is complete only
+// once the learner moves a tile or keeps the order. Move-and-back still counts,
+// and saved answers that already carry optionIds stay complete.
+{
+  const q = questions.orderedResponse;
+  if (q.itemType !== "ordered_response") throw new Error("fixture must be ordered_response");
+  const start = getOrderedResponseInitialOrder(q);
+  assert.equal(getAnswerCompleteness(q, getInitialAnswer(q)), false, "untouched ordering is incomplete");
+  assert.equal(getAnswerCompleteness(q, { optionIds: [...start] }), true, "keep this order records the starting order");
+  const moved = [...start];
+  [moved[0], moved[1]] = [moved[1], moved[0]];
+  const back = [...moved];
+  [back[0], back[1]] = [back[1], back[0]];
+  assert.deepEqual(back, start);
+  assert.equal(getAnswerCompleteness(q, { optionIds: back }), true, "move-and-back still counts as answered");
+  assert.equal(getAnswerCompleteness(q, { optionIds: ["a", "b", "c"] }), true, "legacy saved answers stay complete");
+  const caseWithOrdering = {
+    id: "grading_case_ordering",
+    itemType: "case_study",
+    caseStudy: { questions: [q] },
+  } as unknown as Question;
+  assert.equal(getAnswerCompleteness(caseWithOrdering, getInitialAnswer(caseWithOrdering)), false, "case navigator counts untouched ordering as open");
+  assert.equal(
+    getAnswerCompleteness(caseWithOrdering, { caseStudy: { [q.id]: { optionIds: [...start] } } }),
+    true,
+    "case part completes once the order is recorded",
+  );
 }
 
 console.log("grading tests passed");
