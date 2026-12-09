@@ -3,10 +3,12 @@ import { execFileSync } from "node:child_process";
 import { constants } from "node:fs";
 import {
   access,
+  lstat,
   mkdir,
   mkdtemp,
   readFile,
   readdir,
+  realpath,
   rename,
   rm,
   symlink,
@@ -310,24 +312,42 @@ export const withTemporaryWorktree = async <T>(
   sha: string,
   callback: (worktree: string) => Promise<T>,
 ): Promise<T> => {
-  const root = await mkdtemp(join(tmpdir(), "promoted-parity-before-"));
+  const repository = process.cwd();
+  const root = await realpath(await mkdtemp(join(tmpdir(), "promoted-parity-before-")));
   const worktree = join(root, "worktree");
-  let registered = false;
+  let result!: T;
+  let failed = false;
+  let failure: unknown;
   try {
-    execGit(["worktree", "add", "--detach", worktree, sha]);
-    registered = true;
-    await symlink(resolve("node_modules"), join(root, "node_modules"), "dir");
-    return await callback(worktree);
-  } finally {
-    if (registered) {
-      try {
-        execGit(["worktree", "remove", "--force", worktree]);
-      } finally {
-        execGit(["worktree", "prune"]);
-      }
-    }
-    await rm(root, { recursive: true, force: true });
+    execGit(["worktree", "add", "--detach", worktree, sha], repository);
+    await symlink(resolve(repository, "node_modules"), join(root, "node_modules"), "dir");
+    result = await callback(worktree);
+  } catch (error) {
+    failed = true;
+    failure = error;
   }
+  try {
+    // Inspect even after a failed add: Git may have registered a partial
+    // checkout. Never erase its root until targeted unregistering succeeds.
+    if (dirname(worktree) !== root || !(await lstat(root)).isDirectory()) {
+      throw new Error(`temporary root ownership check failed: ${root}`);
+    }
+    const registered = () => execGit(["worktree", "list", "--porcelain", "-z"], repository)
+      .split("\0").includes(`worktree ${worktree}`);
+    if (registered()) execGit(["worktree", "remove", worktree], repository);
+    if (registered()) throw new Error(`temporary worktree is still registered: ${worktree}`);
+    // rm unlinks the task-owned dependency symlink; it does not follow it.
+    await rm(root, { recursive: true, force: true });
+  } catch (error) {
+    const cleanupFailure = new Error(
+      `promoted visual parity: cleanup failed for ${worktree}; retained root ${root} for diagnosis`,
+      { cause: error },
+    );
+    if (failed) throw new AggregateError([failure, cleanupFailure], `before-ref operation and cleanup failed for ${worktree}`);
+    throw cleanupFailure;
+  }
+  if (failed) throw failure;
+  return result;
 };
 
 export const renderStateAtRef = async (sha: string): Promise<ParityStateRecord[]> =>
