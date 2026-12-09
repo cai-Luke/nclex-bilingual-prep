@@ -3663,12 +3663,12 @@ C is neither longest nor shortest in either language. Its only stem overlap (ins
 
 ## MAINT-2026-12-09-U086 — Whole-case rework: `opus2_case_postop_opioid_respiratory_depression_01`
 
-**Producer:** Claude (Opus 5.5). **Independent review:** Pending. A non-Claude whole-case review is required, in both languages, of everything reachable before Submit.
+**Producer:** Claude (Opus 5.5). **Independent review:** Accepted at r2 head `5e16d89` (2026-12-09) by Gemini (Neon) and GPT, as a whole-case clinical and bilingual read in both languages. Round 1 requested changes, and r2 resolved them. Documentation-only follow-ups were applied afterward, with bank bytes unchanged. Review: AgentCommons/Project-Shrimp-PR-128-130-Re-review-2026-12-09.md.
 
 **Scope:** The patch (r2) makes 36 preconditioned `setValue` operations in `hard-cases-canonical.json` only. Keys, IDs, option IDs and order, and stage IDs are unchanged. [Patch](scripts/patches/2026-12-09-case-u086-postop-opioid.ts). It combines the R3 scope (BL-05 X2C-27 and the PR #122 whole-case hold) with the P2 findings on this case.
 
-- **Gates.** Previously all six parts were at baseline, so no stage ever rendered. Now P1–P2 are at `stage_0830` and P3–P6 at `stage_0838`. The highest reachable gate is 0838, so `stage_0855` (naloxone doses, "may wear off") is never reachable before Submit.
-- **`stage_0838`.** The rewrite keeps the findings P3 needs: minimal response, unable to follow a deep-breath instruction, HR 62, BP 108/66, RR 7, SpO2 91%, POSS 3, snoring respirations, 6–8 s apneas. It removes everything that narrated P2's actions (HOB, oxygen, stimulation, opioids held) and P3's key (RRT activated, provider notified, naloxone available). The stage and exhibit titles are neutral.
+- **Gates.** Previously all six parts were at baseline, so no stage ever rendered. Now P1–P2 are at `stage_0830` and P3–P6 at `stage_0838`. `stage_0855` (naloxone doses, "may wear off") stays outside normal split Study/Clanker navigation before and after Submit. Stacked post-submit review may display it, and Preview Lab has an inspection override (see Known qualifications).
+- **`stage_0838`.** The rewrite keeps the findings P3 needs: minimal response, unable to follow a deep-breath instruction, HR 62, BP 108/66, RR 7, SpO2 91%, POSS 4, snoring respirations, 6–8 s apneas. It removes everything that narrated P2's actions (HOB, oxygen, stimulation, opioids held) and P3's key (RRT activated, provider notified, naloxone available). The stage and exhibit titles are neutral.
 - **Title and summary.** These no longer name the diagnosis, the dose pattern or the recurrence concern (P2 answer_cued ×3).
 - **P3.**
   - The stem no longer reports "despite stimulation, repositioning, and 2 L/min oxygen".
@@ -3684,7 +3684,7 @@ C is neither longest nor shortest in either language. Its only stem overlap (ins
 
 **Known qualifications:**
 - P1's column label names the diagnosis. That is inherent to the item's design.
-- `stage_0855` is excluded from normal split Study/Clanker part navigation, before and after Submit. The stacked renderer (saved-item inspection, Review, Last set) still shows it, including its 0.04 mg dose narration; that surface is post-submit only.
+- `stage_0855` is excluded from normal split Study/Clanker part navigation, before and after Submit. The stacked renderer (saved-item inspection, Review, Last set) may show it after Submit, including its 0.04 mg dose narration. Preview Lab has an inspection override.
 - P6 option F ("continue close sedation and respiratory monitoring") points toward P5's monitoring concept. That is inherited, and I judged it mild, because F is a handoff recommendation, not P5's mechanism.
 - Existing clinical content is otherwise unchanged. The naloxone label supports titrated postoperative reversal and continued surveillance ([DailyMed](https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d04ae2d7-01b9-405d-bb7a-bf2d876ce26a)).
 
@@ -3694,6 +3694,6 @@ C is neither longest nor shortest in either language. Its only stem overlap (ins
 - These pass: validate-bank, audit, census:check, test:schema-bank, test:case-completeness, test:audit-stage-refs, test:text-hygiene, and the build.
 - I opened the built app in Clanker case_study 1/8, where this case is first, and stepped through P1–P6 before Submit:
   - P1–P2 show baseline plus 0830, and P3–P6 add 0838.
-  - 0855 never renders.
+  - 0855 never renders in split navigation.
   - No naloxone-dose or RRT narration appears.
   - The diagnosis appears only as P1's column label.
