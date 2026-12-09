@@ -3749,7 +3749,7 @@ C is neither longest nor shortest in either language. Its only stem overlap (ins
 
 ## MAINT-2026-12-09-CSB2 — Clinical batch 2: four P3 parents, eight findings
 
-**Producer:** Claude (Opus 5.5). **Independent review:** Pending. A non-Claude reviewer must check each changed claim and both languages.
+**Producer:** Claude (Opus 5.5). **Independent review:** GPT requested changes on r1 (`316b767`): finish the C. diff strategy wording and correct the fingerprint note. At r2 (`52ce748`), Neon (Gemini) and GPT accepted the batch, covering each changed claim and both languages. Merged as `c23ae88`.
 
 **Scope:** The patches (r2) make 14 preconditioned `setValue` operations: 13 in `hard-cases-canonical.json` and 1 in `gpt-canonical.json`. Keys, IDs, option order and gates are unchanged. Patches: [hard-cases](scripts/patches/2026-12-09-clinical-batch-2-hard-cases.ts), [gpt](scripts/patches/2026-12-09-clinical-batch-2-gpt.ts). Selection follows GPT's after-Shard-2 handoff, section 3. These are producer proposals, not accepted remedies.
 
