@@ -3797,9 +3797,9 @@ C is neither longest nor shortest in either language. Its only stem overlap (ins
 
 ## MAINT-2026-12-10-CART — Whole-case authoring: `opus_car_t_crs_2026_06_11_case_01`
 
-**Producer:** Claude (Opus 5.5). **Independent review:** pending (non-Claude). Luke merges.
+**Producer:** Claude (Opus 5.5). **Independent review:** at r1 (`108bf43`), Neon (Gemini) accepted. GPT returned it for R1 (the P3 drug order) and R2 (CRS attribution in P4 r5 and P1 r3), and it accepted the stage and leak repair, the ICE reconciliation, the P4 formal-grading correction, the Chinese bolus wording and the P5 outcome data (AgentCommons/Project-Shrimp-PR-137-Independent-Review-2026-12-09.md). r2 is awaiting targeted re-review. Luke merges, and not during the P5 finder window.
 
-**Scope:** The patch makes 22 preconditioned `setValue` operations, all in `hard-cases-canonical.json`. Two of them create fields that were absent (`caseStudy.stages` and five part gates). IDs, option IDs, option storage order and `structuredMeasurements` payloads are unchanged. One key changes (P4). [Patch](scripts/patches/2026-12-10-case-car-t.ts). This covers the P4 Clanker findings and GPT's after-Shard-8 dispatch, section 2. Provenance: the baseline-only construction dates from the case's original commit `bdb44a5`.
+**Scope:** The r1 patch makes 22 preconditioned `setValue` operations, all in `hard-cases-canonical.json`. Six of them create fields that were absent: one creates `caseStudy.stages` and five create part gates. The r2 patch adds 9 operations ([r2 patch](scripts/patches/2026-12-10-case-car-t-r2.ts)). IDs, option IDs, option storage order and `structuredMeasurements` payloads are unchanged. One key changes (P4). [Patch](scripts/patches/2026-12-10-case-car-t.ts). This covers the P4 Clanker findings and GPT's after-Shard-8 dispatch, section 2. Provenance: the baseline-only construction dates from the case's original commit `bdb44a5`.
 
 - **Stage structure.** `ex4`–`ex6` ("Stage 1–3") sat in the baseline exhibit list and no part was gated, so the opening chart showed the later diagnoses, orders, treatment and recovery. They move verbatim into `stage_1`–`stage_3`, and P1/P2 → `stage_1`, P3/P4 → `stage_2`, P5 → `stage_3`. P5's gate keeps every stage reachable before Submit, so each stage was then cleared against all sibling parts:
   - **Stage 1** narrated provider notification, "suspected CRS Grade 1", the increase to every-2-hour vital signs and acetaminophen (P1's CRS reading; P2 keys o1, o4, o5). It now gives only the findings and "evening protocol labs drawn at 1900", which P1 row r3 needs.
@@ -3810,9 +3810,20 @@ C is neither longest nor shortest in either language. Its only stem overlap (ins
 - **P4 construct and key.** Column 1, "Indicates CRS progression or severity", was broader than formal grading, so the renal (r3) and coagulation (r4) rows were defensible with or without it. The 2026 ASTCT consensus update (DOI 10.1016/j.jtct.2026.05.020) retains grading by fever, hypotension and hypoxia and specifies that organ toxicities are graded separately (CTCAE); see the [CRS reporting review](https://pmc.ncbi.nlm.nih.gov/articles/PMC13735310/) summarizing it. Column 1 becomes "Used to assign the CRS grade (ASTCT)", and r3 and r4 are keyed to column 3 only. The stem, rationale and strategy are rewritten EN/ZH to match.
 - **Bolus wording (reviewer observation, not a finder count).** P3 s2, the P3 rationale and Stage 3 used 推注 (push) for a fluid bolus, while Stage 2's order said 快速静脉输注. All now say 快速静脉输注. Stage 3's ZH wife quote (恢复正常) is softened to match "much more like himself".
 
+**r2 (GPT R1, R2):**
+- **P3 drug order (R1).** The case gave no basis for ranking tocilizumab (s3) before dexamethasone (s4). Both are ordered, the neurotoxicity is concurrent, and a double-lumen PICC is available. The [Yescarta label](https://www.fda.gov/media/193167/download?attachment=) gives dexamethasone "in addition" for neurologic toxicity with concurrent CRS. [eviQ](https://www.eviq.org.au/clinical-resources/oncological-emergencies/3500-cytokine-release-syndrome-crs)'s tocilizumab-first wording makes that order defensible, but not uniquely required.
+  - s3 is now one step: "Administer the ordered tocilizumab and dexamethasone IV promptly, using separate PICC lumens so neither waits for the other." s4 and its explanation are removed.
+  - The key becomes `[s1,s2,s3,s5]`: oxygenation, perfusion, ordered drugs, transfer preparation. The overall explanation, the s3 explanation and the strategy are rewritten EN/ZH.
+  - The drug order was not reversed.
+- **P4 r5 attribution (R2a).** "Fever … shows that CRS remains active" is replaced. Fever is a grading parameter once the episode is attributed to CRS, and it does not by itself prove CRS. The 2026 ASTCT update says "the presence of fever does not mandate an attribution of CRS". The overall explanation and strategy now say grading follows attribution. The P4 key is unchanged from r1.
+- **P1 r3 (R2b).** CRP and ferritin were keyed CRS-only. ASTCT says "CRP is not specific for CRS", and column 3 ("Nonspecific or expected finding") also fit, so r3 had no single defensible key.
+  - r3 now shows the rise from baseline (CRP < 5, ferritin 320).
+  - Column 3 becomes "Expected finding, unrelated to the new fever" (预期发现，与新发热无关).
+  - r3 is keyed to col1 and col2: the rapid rise fits early CRS and is also produced by infection, so it supports both pathways and distinguishes neither.
+  - r1, r2 and r4 keep their keys. Fatigue (r4) is the expected, pre-fever finding. The ANC (r2) is directly related to the fever risk, so it stays out of the new column 3.
+
 **Known qualifications for review:**
-- P3 order is unchanged ([s1,s2,s3,s4,s5]: oxygen, bolus, tocilizumab, dexamethasone, ICU prep). The tocilizumab-before-dexamethasone step follows the existing rationale (CRS-directed therapy, then ICANS); a reviewer may judge the two drugs as parallel through the double-lumen PICC.
 - The summary still lists fever, hypotension, hypoxia and neurocognitive changes. It previews the trajectory but not any part's classification.
 - The parent and P1 strategy still say "unfolding"/"Stage", which is now accurate.
 
-**Learner history:** IDs are preserved and existing results stand. The case fingerprint changes (stems, options, P4 column and key, stage structure), so active sets with the case can enter recovery. Stored P4 answers were graded under the old key for r3/r4.
+**Learner history:** IDs are preserved and existing results stand. The case fingerprint changes (stems, options, P4 column and key, stage structure), so active sets with the case can enter recovery. Stored P4 answers were graded under the old key for r3/r4. In r2, P1's r3 key gains col2 and its column 3 label changes, and P3 loses option s4 (its key becomes four steps), so stored P1 and P3 answers refer to the earlier versions.
