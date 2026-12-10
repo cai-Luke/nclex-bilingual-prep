@@ -3794,3 +3794,25 @@ C is neither longest nor shortest in either language. Its only stem overlap (ins
 - The title still names "code status escalation". This is the accepted title pattern from the round table.
 
 **Learner history:** All keys and IDs are preserved, and existing results stand. P3's distractor texts now carry different errors, so a stored wrong answer on P3 refers to the earlier wording. The case fingerprint changes because stems and options changed, so active sets that include the case can enter recovery.
+
+## MAINT-2026-12-10-CART — Whole-case authoring: `opus_car_t_crs_2026_06_11_case_01`
+
+**Producer:** Claude (Opus 5.5). **Independent review:** pending (non-Claude). Luke merges.
+
+**Scope:** The patch makes 22 preconditioned `setValue` operations, all in `hard-cases-canonical.json`. Two of them create fields that were absent (`caseStudy.stages` and five part gates). IDs, option IDs, option storage order and `structuredMeasurements` payloads are unchanged. One key changes (P4). [Patch](scripts/patches/2026-12-10-case-car-t.ts). This covers the P4 Clanker findings and GPT's after-Shard-8 dispatch, section 2. Provenance: the baseline-only construction dates from the case's original commit `bdb44a5`.
+
+- **Stage structure.** `ex4`–`ex6` ("Stage 1–3") sat in the baseline exhibit list and no part was gated, so the opening chart showed the later diagnoses, orders, treatment and recovery. They move verbatim into `stage_1`–`stage_3`, and P1/P2 → `stage_1`, P3/P4 → `stage_2`, P5 → `stage_3`. P5's gate keeps every stage reachable before Submit, so each stage was then cleared against all sibling parts:
+  - **Stage 1** narrated provider notification, "suspected CRS Grade 1", the increase to every-2-hour vital signs and acetaminophen (P1's CRS reading; P2 keys o1, o4, o5). It now gives only the findings and "evening protocol labs drawn at 1900", which P1 row r3 needs.
+  - **Stage 2** said the fever rose "despite scheduled acetaminophen" (P2 key o4); removed. "The provider documents CRS Grade 2 with concurrent probable ICANS" answered P4 rows r1, r2 and r5; the orders stay, without the diagnosis.
+  - **Stage 3** closed with the provider asking the nurse to continue frequent monitoring, keeping tocilizumab for re-spiking fever or hypotension, and deferring ICU transfer, which narrated P5 dropdown 4's key. That paragraph is removed. The statement that tocilizumab was given stays, because P5 dropdown 3 needs it.
+- **Reachable labels.** The parent stem named CRS and probable ICANS, and the title named CRS. Both are now neutral ("…a patient who develops new symptoms after CAR-T cell infusion"; "Monitoring after CAR-T cell infusion"). P3 options s3/s4 said "for CRS Grade 2" and "for concurrent probable ICANS", which labelled P4's answers; they now say "as ordered". P5's stem no longer names the two drugs ("12 hours after the Stage 2 treatments began").
+- **ICE component/total (adjudicated as ambiguity, not a 6→5 correction).** Stage 2 credited orientation 2, naming 1, command 1 and writing 1 (5 points), then gave 6/10 without stating the attention task. It now states he counts backward from 100 by tens, slowly, while still having difficulty sustaining attention in conversation, so the 6/10 total and every dependent reference (Stage 3 "from 6/10", P4 r2, P5 dropdown 1 o3) stand. Stage 3's 9/10 breakdown now names the counting task too. EN and ZH match.
+- **P4 construct and key.** Column 1, "Indicates CRS progression or severity", was broader than formal grading, so the renal (r3) and coagulation (r4) rows were defensible with or without it. The 2026 ASTCT consensus update (DOI 10.1016/j.jtct.2026.05.020) retains grading by fever, hypotension and hypoxia and specifies that organ toxicities are graded separately (CTCAE); see the [CRS reporting review](https://pmc.ncbi.nlm.nih.gov/articles/PMC13735310/) summarizing it. Column 1 becomes "Used to assign the CRS grade (ASTCT)", and r3 and r4 are keyed to column 3 only. The stem, rationale and strategy are rewritten EN/ZH to match.
+- **Bolus wording (reviewer observation, not a finder count).** P3 s2, the P3 rationale and Stage 3 used 推注 (push) for a fluid bolus, while Stage 2's order said 快速静脉输注. All now say 快速静脉输注. Stage 3's ZH wife quote (恢复正常) is softened to match "much more like himself".
+
+**Known qualifications for review:**
+- P3 order is unchanged ([s1,s2,s3,s4,s5]: oxygen, bolus, tocilizumab, dexamethasone, ICU prep). The tocilizumab-before-dexamethasone step follows the existing rationale (CRS-directed therapy, then ICANS); a reviewer may judge the two drugs as parallel through the double-lumen PICC.
+- The summary still lists fever, hypotension, hypoxia and neurocognitive changes. It previews the trajectory but not any part's classification.
+- The parent and P1 strategy still say "unfolding"/"Stage", which is now accurate.
+
+**Learner history:** IDs are preserved and existing results stand. The case fingerprint changes (stems, options, P4 column and key, stage structure), so active sets with the case can enter recovery. Stored P4 answers were graded under the old key for r3/r4.
