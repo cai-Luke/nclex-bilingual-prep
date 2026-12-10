@@ -3994,3 +3994,41 @@ Gates (r2): P1–P5 `stage_2`, P6 `stage_3`. Every stage is reachable before Sub
 - r2 also merges main after #138 and keeps both ledger entries.
 
 **Learner history:** IDs are preserved and existing results stand. The case fingerprint changes, so active sets that contain the case can enter recovery. Part 2 keeps key B, but stored Part 2 answers responded to a different question. No other key changes.
+
+## MAINT-2026-12-10-CSB4A — Clinical batch 4A: four P5 parents, twelve findings
+
+**Producer:** Claude (Opus 5.5). **Independent review:** at r1 (`f4ccae5`) Neon (Gemini) accepted AD, croup and anorexia with notes and returned STEMI for one residual (R141-01). r2 addresses it and the notes. GPT reviewed r1 (`f4ccae5`, written before r2 landed) and returned STEMI strategy wording (R1) and the anorexia prescribing-role clause (R2), accepting the other parents. r3 closes both. At r3 (`7e30288`) Neon and GPT both accepted all four parents in a targeted re-review (AgentCommons/Project-Shrimp-PR141-142-Targeted-Re-review-2026-12-10.md). After that acceptance, this ledger entry was edited (docs only, no bank change) to record it.
+
+**Scope:** 18 preconditioned `setValue` operations: 11 in `hard-cases-canonical.json` ([patch](scripts/patches/2026-12-10-clinical-batch-4a-hard-cases.ts)) and 7 in `gemini-canonical.json` ([patch](scripts/patches/2026-12-10-clinical-batch-4a-gemini.ts)). IDs, option IDs, option storage order, keys and gates are unchanged. Selection follows the round table after P5: the 4A group of the batch-4 adjudication (24 findings, 11 parents; table at AgentCommons/clanker-p5-triage/CLINICAL-BATCH-4-ADJUDICATION-2026-12-10.md). Finding numbers refer to P5-FINDINGS-BY-CASE.txt. These are producer adjudications, not accepted remedies.
+
+| Parent | Finding | Adjudication and change |
+|---|---|---|
+| `cs_stemi_vfib_04` P1 rationale | #29: SpO₂ 92% "warrants oxygen therapy" | Valid. Routine oxygen in ACS is for SpO₂ below 90% ([2025 ACC/AHA/ACEP/NAEMSP/SCAI ACS guideline](https://www.ahajournals.org/doi/10.1161/CIR.0000000000001309)). EN/ZH now say this. Key unchanged. |
+| `cs_stemi_vfib_04` P2 rationale (correct, byChoice D) | #28: preparing epinephrine and giving it are merged | Valid (qualify). Epinephrine can be drawn up during CPR; in VF it is given only if VF persists after defibrillation, after the second shock ([AHA 2025 Adult ALS](https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-advanced-life-support)). Key unchanged. |
+| `cs_stemi_vfib_04` P4 stem | #25: "most definitive evidence of ROSC" | Valid. The stem now asks which finding "most strongly suggests" ROSC during CPR. Key unchanged. |
+| `cs_stemi_vfib_04` P4 rationale and strategy | #27: PETCO₂ rise called "gold standard"/"most reliable"; #26: fixed, dilated pupils framed as brain death | Valid. An abrupt sustained PETCO₂ rise is a strong early sign; ROSC is confirmed with pulse and blood pressure (AHA 2025 ALS). Pupils during CPR are unreliable for prognosis. |
+| `cs_ngn_010_ad` P2 byChoice C | #20: "positioning and trigger removal before any antihypertensive" | Valid (qualify). At SBP ≥150 mm Hg before catheterization, a rapid-onset, short-acting antihypertensive may be considered ([PVA Consortium for Spinal Cord Medicine CPG, *Evaluation and Management of Autonomic Dysreflexia and Other Autonomic Dysfunctions* (2020; J Spinal Cord Med 2021;44(4):631–683, PMC8152175)](https://pva.org/research-resources/publications/clinical-practice-guidelines/), 2.12). The key (sit upright) stands. |
+| `cs_ngn_010_ad` P4 options B, A and rationale | #21: keyed "palpate the bladder"; #19: catheter kink check without establishing a catheter | Valid. CPG 2.16 says avoid pressure over the bladder or suprapubic tapping, so B is now "Assess for bladder distension without pressing on or tapping the bladder". A is now "Check for an indwelling urinary catheter and, if present, check the tubing for kinks" (CPG 2.11, 2.17). Rationale rewritten (CPG 2.10–2.17). Key unchanged. |
+| `gemini_gap_case_pediatric_croup_02` P3 dropdown 1, rationale, strategy; parent rationale | #33: "rebound stridor" implies worse than pretreatment | Valid. Now "return of stridor and respiratory distress" (喉鸣和呼吸困难再次出现); observation after epinephrine is 2–4 hours ([AAFP 2026 croup rapid evidence review](https://www.aafp.org/afp/2026/0300/croup)). Parent rationale "rebound monitoring" becomes "monitoring for recurrence" (复发监测). Key unchanged. |
+| `gemini_gap_case_pediatric_croup_02` P4 option A, rationale, strategy | #34: keyed cool-mist humidifier; rationale credits hot-shower steam | Valid. Humidified air does not improve croup ([AAFP 2018](https://www.aafp.org/pubs/afp/issues/2018/0501/p575.html), SOR B; Moore and Little, Fam Pract 2007). Option A is now "Keep the child calm and comfort the child during coughing spells" (AAFP 2018: minimizing agitation helps). The rationale drops steam and states the cool-air evidence as modest (single RCT, AAFP 2026). Key A,B,C,D unchanged. |
+| `cs_ngn_001_anorexia` P4 rationale | #10: plan omits thiamine and electrolyte repletion with low K, P and Mg | Valid (qualify). Adds thiamine before or with feeding and K/P/Mg repletion as ordered (ASPEN 2020 refeeding consensus, da Silva et al., Nutr Clin Pract 2020; NICE CG32). Options and key unchanged. |
+| `cs_ngn_001_anorexia` P5 option A and rationale | #11: keyed "stable phosphorus and potassium", but both were low at baseline | Valid. Option A is now "Phosphorus and potassium corrected to normal and holding steady as calories increase". Key unchanged. |
+
+**Sources.** The PVA CPG PDF (file named `pva-ad-cpg-2025.pdf`, but its copyright page says 2020; r1 cited it as 2025 in error) and both AAFP pages are saved in AgentCommons/clinical-batch-4-sources/; pva.org is blocked from the cloud proxy, so it was downloaded on the Mac.
+
+**r2 (Neon review of `f4ccae5`), 3 ops ([hard-cases r2](scripts/patches/2026-12-10-clinical-batch-4a-r2-hard-cases.ts), [gemini r2](scripts/patches/2026-12-10-clinical-batch-4a-r2-gemini.ts)):**
+- **STEMI parent strategy (R141-01, blocking).** It said to look for PETCO2 or a pulse "to confirm ROSC", which contradicts P4. It now says an abrupt PETCO2 rise is an early sign and ROSC is confirmed with a palpable pulse and blood pressure (EN/ZH).
+- **Croup P3 dropdown 1 ZH.** 喉鸣和呼吸困难再次出现 repeated 出现 inside the cloze sentence. It is now 喉鸣和呼吸困难复发, matching byChoice 1.
+- **Anorexia P4 rationale.** "those orders come from the provider and dietitian" now reads "those are provider orders (with dietitian input)" (EN/ZH).
+- **PVA citation year.** The year is corrected from 2025 to 2020 in this entry and in the r1 patch notes.
+- Neon's answers to the two reviewer questions: croup option A can keep its ID, and AD P2's feedback-only qualifier is enough.
+
+**r3 (GPT review of `f4ccae5`), 2 ops ([r3 patch](scripts/patches/2026-12-10-clinical-batch-4a-r3-hard-cases.ts)):**
+- **STEMI (GPT R1).** r2 already fixed the parent strategy. The P4 strategy still said the PETCO2 rise "happens when the heart is pumping" (ZH 这在心脏泵血时才会发生). Both now say it is "a sign that circulation may have returned" (提示循环可能已恢复), followed by confirmation with pulse and BP.
+- **Anorexia (GPT R2).** r2's "provider orders (with dietitian input)" still assigned prescribing roles. The clause is removed. The rationale now says replacement is "as prescribed; the nurse confirms these orders are in place" (EN/ZH).
+
+**Not in 4A:** 4B (bowel_06 #35–37, prerenal AKI #47–49, serotonin #16 and #18, plus meaning-changing zh flags #12–14 and #24) follows as its own PR. #31 (thyroid storm), #76 (mass casualty), #78 (opioid recovery) and #82 (NAT toddler) go to their existing authoring owners.
+
+**Held:** none. Every statement not listed above was left as is.
+
+**Learner history:** IDs are preserved and existing recorded results stand. No key changes. Question fingerprints change for all four parents: STEMI (P4 stem), AD (P4 options), croup (P3 dropdown option text, P4 option A) and anorexia (P5 option A). Active sets that contain these cases can enter recovery. Stored croup P4 answers chose a humidifier option that now reads "keep the child calm"; both were keyed correct.
