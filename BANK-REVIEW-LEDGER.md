@@ -4085,7 +4085,7 @@ Active sets that contain these cases can enter recovery. Stored prerenal P1 answ
 
 ## MAINT-2026-12-10-PPE — Whole-case repair: `gpt_2026_06_16_case_postpartum_preeclampsia_severe_01`
 
-**Producer:** Claude (Opus 5.5). **Independent review:** pending. A substantive non-Claude review is required before merge. Brief: GPT's postpartum preeclampsia authoring brief (2026-12-10), relayed by Luke. Findings: Neon's P5 findings #42–#45 and the P5 triage addendum (`AgentCommons/clanker-p5-triage/`).
+**Producer:** Claude (Opus 5.5). **Independent review:** GPT Pro returned r1 at `77ebc67` (P6 only; see r2 below); r2 re-review pending. Brief: GPT's postpartum preeclampsia authoring brief (2026-12-10), relayed by Luke. Findings: Neon's P5 findings #42–#45 and the P5 triage addendum (`AgentCommons/clanker-p5-triage/`).
 
 **Scope:** 29 preconditioned `setValue` operations on this one parent in `gpt-canonical.json` ([patch](scripts/patches/2026-12-10-case-postpartum-preeclampsia.ts)). Base `main` is `9f7f379`, bank blob `988216a`. Each op's `note` gives the problem and source.
 - Unchanged: IDs, option/row/column IDs, storage orders (P4 `A,D,C,B`; P5 `C,D,F,A,E,B`), numerical clinical facts, and all three structured panels (baseline labs, 10:15 vitals, 12:15 labs).
@@ -4126,11 +4126,11 @@ Active sets that contain these cases can enter recovery. Stored prerenal P1 answ
 - **P6 (key change).**
   - The old columns overlapped: "Improvement or no magnesium toxicity" and "Continue close monitoring" (every parameter needs monitoring, and adequate output is also reassuring). The new columns classify each finding's role:
     - `c1` "Shows how the preeclampsia is responding (BP or neurologic)";
-    - `c2` "Magnesium sulfate safety check";
+    - `c2` "Magnesium sulfate safety check" (narrowed in r2 to "Bedside check for magnesium accumulation");
     - `c3` "Not an acute response or safety marker".
   - The selection mode changes from `single_per_row` to `multiple_per_row`.
   - New key: r1 c1; r2 c1; r3 c1+c2 (clonus resolution shows less CNS irritability, and present DTRs are the bedside toxicity check, which PB 222 places at about 9 mg/dL for reflex loss); r4 c2 (was c1); r5 c2; r6 c3.
-  - Rows r2, r4 and r5 now match the 1:30 record. 45 mL/hr stays framed as adequate now, and the feedback makes no categorical "no toxicity" claim.
+  - Rows r2, r4 and r5 now match the 1:30 record. 45 mL/hr stays framed as adequate now. *Correction (r2):* the r1 ledger said the feedback made no categorical "no toxicity" claim. That was wrong: the r1 ZH rationale said preserved reflexes 排除镁中毒 (rule out magnesium toxicity) and made accumulation unconditional. r2 fixes both.
   - The gate moves from `stage2` to `stage3`. PR #112 had capped it at stage2 because Stage 3 disclosed P4/P5. That disclosure is now removed.
 - **Parent rationale.** Edema and clonus are now described as supporting signs, and the reassessment wording matches P6.
 
@@ -4139,7 +4139,7 @@ Active sets that contain these cases can enter recovery. Stored prerenal P1 answ
 **Residual hints (adjudicated, not changed):**
 - P3's cloze says "postpartum hypertension without severe features is less likely because …". It presupposes severe features, which supports P1 and P2 rows r1–r3. This is inherent to P3's diagnostic construct. P2 still asks for each cue's role (proteinuria supportive, pending labs not delaying), which P3 does not settle.
 - P4 distractor B and P5 distractor E test the same misconception, delaying nifedipine until the magnesium load ends. This is redundancy between unmarked alternatives; neither asserts the answer. P4's options name medication purposes only as alternatives.
-- The chart chronology (orders at 11:30, labs at 12:15) shows treatment starting before results return. This matches P2 r5 and is the clinically correct timeline, which the brief requires.
+- The chart chronology (orders at 11:30, labs at 12:15) shows orders entered before results return; an order is not administration, and P5's stem places initiation at 11:40. This matches P2 r5 and is the clinically correct timeline, which the brief requires.
 - P6's column labels mention preeclampsia response and magnesium safety checks, but they do not say which drug lowers BP (P4) or how to give it (P5).
 
 **Rendered check:** file:// build of `4f87bfd`, with a clean tree; build-info `4f87bfdae288…`. Preview Lab, Live answer, unsubmitted, with Show all stages unchecked.
@@ -4152,6 +4152,42 @@ Active sets that contain these cases can enter recovery. Stored prerenal P1 answ
 **Checks:** validate-bank (gpt, 797 OK), audit GATE PASSED, census:check up to date (no movement), schema-bank, case-completeness, audit-stage-refs, text-hygiene, exam-layout, grading and review-memory all pass. The build passed.
 
 **Learner history:** IDs are preserved, and existing results stand.
-- The parent fingerprint changes from `fnv1a64-v1:723821ab8b41a8b1` to `dd4a13ac6a69eba3`, so active sets that contain the case can enter recovery.
+- The parent fingerprint changes from `fnv1a64-v1:723821ab8b41a8b1` to `dd4a13ac6a69eba3` at r1 and `c9b274835f7d1cb9` at r2, so active sets that contain the case can enter recovery.
 - Stored P6 answers were graded single-per-row against the old column meanings. Under the new key they would mean something different, and P6's possible points rise from 6 to 7 cells under plus/minus row scoring.
 - Stored P5 answers that selected option D chose the old every-5-minutes wording; D is still keyed correct.
+
+### MAINT-2026-12-10-PPE r2 — GPT Pro RETURN on P6 (at `77ebc67`)
+
+GPT Pro returned r1 with two P6 blockers and accepted everything else: patch scope, panels, stage repair, urine chronology, gates, mechanical scoring, P5 D (confirmed against ACOG algorithm Box 3), the teaching-needs exhibit (keep), and all four residual hints. r2 is 5 preconditioned `setValue` ops on top of r1 ([patch](scripts/patches/2026-12-10-case-postpartum-preeclampsia-r2.ts)). The stage text, gates, P1–P5, P6 row and column IDs, storage order, selection mode and key are unchanged.
+
+- **Blocker 1, feedback overstated safety.**
+  - The ZH rationale no longer says reflexes 排除镁中毒. Both languages now say the checks are reassuring but do not rule out toxicity on their own (ZH: 仅凭这些检查不能断定没有镁中毒).
+  - Accumulation is conditional in both languages: "if output fell substantially" / 如果尿量明显减少. r5's feedback says 45 mL/hr does not by itself mean magnesium is accumulating.
+  - r1's feedback no longer says BP "is not a magnesium safety marker". It says BP here mainly shows response and is still checked often because nifedipine and magnesium together can lower it, which matches the magnesium sulfate label's vital-sign monitoring. BP is not one of the bedside accumulation checks.
+  - r6's feedback and the rationale's closing sentence now anchor edema to the pre-treatment, unchanged finding. They add that new or worsening edema needs prompt evaluation.
+- **Blocker 2, category boundary under select-all.**
+  - c2 is narrowed from "Magnesium sulfate safety check" to "Bedside check for magnesium accumulation" (床旁监测镁蓄积的指标). This is the reflex, respiration, mentation and urine-output surveillance that ACOG PB 222 lists during magnesium infusion. BP and edema are not in that set, so r1 c1 and r6 c3 stay consistent under select-all.
+  - c3 is now "Neither of these at this time" (此时两者都不是).
+  - The stem drops "mainly" and says a finding can fit more than one column.
+  - r6 is now "Facial edema is unchanged from admission".
+  - The strategy and parent rationale use the same c2 wording.
+- **Key unchanged.** Per GPT Pro, there is no automatic r1/r6 rekey.
+- **Fingerprint:** `dd4a13ac6a69eba3` → `fnv1a64-v1:c9b274835f7d1cb9`, against base `723821ab8b41a8b1`.
+- **Scoring (pinned `scoreStandaloneQuestion`):**
+
+  | Answer | Score |
+  |---|---|
+  | Key | P6 7/7; whole case 23/23 |
+  | r3 with c1 only | 6/7 |
+  | r3 with c3 added | 6/7 |
+  | r1 with c2 added | 6/7 |
+  | r6 as c2 | 6/7 |
+  | Old key | 5/7 |
+  | Every column selected | 1/7 |
+
+- **Rendered check:** file:// build of `96d985b`, Preview Lab Live answer, EN/ZH, every inline reveal opened.
+  - After submitting with the key, every new P6 EN and ZH string renders, and none of the returned strings do (排除镁中毒, 会导致镁蓄积, "it is not a magnesium safety marker", the old c2 label).
+  - **P4 stable-ID D:** the full EN and ZH feedback both render after reveal. This closes the r1 observation gap; r1's timeout was a script issue with hidden reveal buttons.
+  - The pre-Submit path walk (1→6, 6→4→5, 6→1, 3→2→1) is unchanged: 0/1/2/2/2/3. The only forbidden hit is the known "2:30 PM" false positive from "12:30 PM".
+- **Checks:** validate-bank (797 OK), audit GATE PASSED, census:check up to date, schema-bank, case-completeness, audit-stage-refs, text-hygiene, exam-layout, grading and review-memory all pass, and the build passes.
+
