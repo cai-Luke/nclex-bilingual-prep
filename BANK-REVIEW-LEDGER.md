@@ -3918,6 +3918,31 @@ Gates (r2): P1–P5 `stage_2`, P6 `stage_3`. Every stage is reachable before Sub
 
 **Learner history:** IDs are preserved and existing results stand. The case fingerprint changes (stems, options, P4 column and key, stage structure), so active sets with the case can enter recovery. Stored P4 answers were graded under the old key for r3/r4. In r2, P1's r3 key gains col2 and its column 3 label changes, and P3 loses option s4 (its key becomes four steps), so stored P1 and P3 answers refer to the earlier versions.
 
+## MAINT-2026-12-10-P5GATE — P5 gate patch: STEMI/VF Parts 3–4, wound teach-back Part 1
+
+**Producer:** Claude (Opus 5.5). **Scope approval:** GPT's P5 triage addendum (AgentCommons/clanker-p5-triage/, 2026-12-10), greenlit by Luke. **Independent review:** pending.
+
+**Scope:** 3 preconditioned `setValue` operations on `answerableAfterStageId`, each from the exact typed baseline `{kind:"baseline"}`. Two are in `hard-cases-canonical.json` ([patch](scripts/patches/2026-12-10-p5-gate-patch-hard-cases.ts)) and one is in `gpt-canonical.json` ([patch](scripts/patches/2026-12-10-p5-gate-patch-gpt.ts)). No content, IDs, options, keys or grading change. Source: P5 Clanker triage (`p5-gptdot-s4` Case 12, finder #94), together with Luke's note that shard 4 Case 12 was submitted from a shorter chart view.
+
+- **`cs_stemi_vfib_04` P3, P4 → `stage_1415`.** The gates were baseline, `stage_1415`, baseline, baseline. Only P2 showed the arrest, so P3 (arrest drug classes) and P4 (ROSC evidence) fell back to the triage chart. `stage_1415` describes the arrest assessment only and gives neither a drug classification nor a return-of-circulation finding.
+- **`…_b_case_wound_teachback_04` P1 → `stage_1_observation`.** P1 asks for "Stage 1 data", but it showed the baseline referral. The stage lists the observed behaviours without classifying them. P4/P5 keep their PR 112 cap at `stage_2_teachback`, because stage 3 lists P5's re-teaching key.
+
+**Exposure:** P2 already reaches each target stage, so the set of stages a learner can reach before Submit is unchanged. The screen changes on three parts. Only wound care shows a stage earlier in forward order. Qualification: previously reachable stage material now appears earlier in forward order (wound P1).
+
+**Fingerprints** match the expected values in the addendum:
+
+| Case | Before | After |
+|---|---|---|
+| stemi | `fb9932a60e939b41` | `bbfc9c440fc213cd` |
+| wound | `bdbb3218a7031090` | `610accdd059b67bc` |
+
+**Held out:**
+- Opioid recovery P6 stays in authoring. Stage 3 contradicts P6's row 1, so the stem must first make the rows explicitly hypothetical (the addendum also routes it with #78).
+- Infection control P1/P2 stays in stage-split authoring, because its Stage 1 note combines the student's behaviour with the nurse's corrections.
+- STEMI clinical findings #25–#29 stay separate.
+
+**Learner history:** IDs are preserved and existing results stand. Both case fingerprints change, so active sets that contain either case can enter recovery. Stored answers are unaffected, because no key or option changed.
+
 ## MAINT-2026-12-10-IVK — Whole-case repair: `opus3_iv_potassium_safety_case_01`
 
 **Producer:** Claude (Opus 5.5). **Scope approval:** GPT's P5 triage addendum, section 2, greenlit by Luke. **Independent review:** pending.
