@@ -23138,16 +23138,16 @@
           "zh": "胃管负压吸引导致丢失后的静脉补钾安全"
         },
         "summary": {
-          "en": "A postoperative client with high nasogastric output develops severe hypokalemia, hypomagnesemia, and ECG changes. The nurse must recognize the urgent electrolyte risk while also preventing harm from an unsafe peripheral potassium chloride order.",
-          "zh": "一名术后患者因胃管引流量大出现严重低钾血症、低镁血症和心电图改变。护士既要识别紧急电解质风险，也要防止执行不安全的外周静脉氯化钾医嘱造成伤害。"
+          "en": "A postoperative client with high nasogastric output develops severe hypokalemia, hypomagnesemia, and ECG changes, and the provider enters an IV potassium replacement order.",
+          "zh": "一名术后患者因胃管引流量大出现严重低钾血症、低镁血症和心电图改变，开立医嘱者下达了静脉补钾医嘱。"
         },
         "exhibits": [],
         "stages": [
           {
             "id": "stage1",
             "title": {
-              "en": "Initial electrolyte risk and unsafe order",
-              "zh": "初始电解质风险和不安全医嘱"
+              "en": "Initial electrolyte findings and new orders",
+              "zh": "初始电解质结果和新医嘱"
             },
             "exhibits": [
               {
@@ -23279,19 +23279,19 @@
           {
             "id": "stage2",
             "title": {
-              "en": "Order clarified before administration",
-              "zh": "给药前澄清医嘱"
+              "en": "Potassium order at 0730",
+              "zh": "07:30补钾医嘱"
             },
             "exhibits": [
               {
                 "id": "exhibit_stage2_revised_plan",
                 "title": {
-                  "en": "Stage 2 — Clarified replacement plan",
-                  "zh": "阶段2——澄清后的补充方案"
+                  "en": "Stage 2 — Potassium order (0730)",
+                  "zh": "阶段2——补钾医嘱（07:30）"
                 },
                 "content": {
-                  "en": "The nurse holds the original potassium order, keeps the client on telemetry, assesses the IV site and renal status, and calls the provider and pharmacist. The order is revised to pharmacy-prepared potassium chloride 10 mEq in 0.9% sodium chloride 100 mL IVPB every hour for 4 doses via peripheral IV using an infusion pump. The revised order also requires an independent double-check before each bag, site assessment at least hourly, magnesium sulfate 2 g IV over 2 hours as ordered, and repeat potassium/magnesium levels 2 hours after the fourth potassium infusion.",
-                  "zh": "护士暂停原氯化钾医嘱，继续心电监护，评估静脉通路部位和肾功能状态，并联系开立医嘱者和药师。医嘱修改为药房配制的氯化钾10 mEq加入0.9%氯化钠100毫升，静脉小袋每小时1袋，共4袋，经外周静脉使用输液泵输注。修改后的医嘱还要求每袋输注前进行独立双人核对，至少每小时评估静脉部位，按医嘱输注硫酸镁2克2小时，并在第4袋氯化钾输注后2小时复查钾和镁。"
+                  "en": "0730 (abbreviated chart entry): The provider has entered a new, complete potassium chloride order that specifies the dose, diluent, concentration, rate and route, and replaces the Stage 1 potassium order. The full order is in the electronic medication record. Pharmacy will send premixed potassium bags for the peripheral IV, 4 doses in total. Magnesium sulfate 2 g IV over 2 hours continues as ordered. Repeat potassium and magnesium levels are ordered for 2 hours after the fourth potassium dose. The first potassium bag has not been started.",
+                  "zh": "07:30（简要病历记录）：开立医嘱者已下达新的完整氯化钾医嘱，注明剂量、稀释液、浓度、速度和途径，取代阶段1的补钾医嘱。完整医嘱见电子用药记录。药房将送来经外周静脉输注的预混氯化钾小袋，共4剂。硫酸镁2克静脉输注2小时按原医嘱继续。第4剂氯化钾输注后2小时复查钾和镁。第一袋氯化钾尚未开始输注。"
                 }
               }
             ]
@@ -23498,31 +23498,31 @@
             "category": "Pharmacological and Parenteral Therapies",
             "topic": "Medication Safety & Admin",
             "difficulty": "hard",
-            "ngnSkill": "take_action",
+            "ngnSkill": "analyze_cues",
             "stem": {
-              "en": "After reviewing the Stage 1 order, which action should the nurse take first?",
-              "zh": "查看阶段1医嘱后，护士首先应采取哪项行动？"
+              "en": "After reviewing the Stage 1 orders, which feature of the potassium order must the provider change before the nurse can give it?",
+              "zh": "查看阶段1医嘱后，氯化钾医嘱中哪一项必须由开立医嘱者修改后护士才能执行？"
             },
             "options": [
               {
                 "id": "B",
-                "en": "Hold the potassium infusion and clarify the concentration, route, and rate with the provider and pharmacist before administration.",
-                "zh": "暂停氯化钾输注，并在给药前与开立医嘱者和药师澄清浓度、途径和速度。"
+                "en": "The infusion rate and concentration are too high for a peripheral IV.",
+                "zh": "该输注速度和浓度对外周静脉而言过高。"
               },
               {
                 "id": "D",
-                "en": "Stop telemetry until after potassium replacement is complete to reduce alarm fatigue.",
-                "zh": "为减少报警疲劳，在补钾完成前暂停心电监护。"
+                "en": "The potassium is mixed in 0.9% sodium chloride rather than a dextrose solution.",
+                "zh": "氯化钾加入0.9%氯化钠，而不是葡萄糖溶液。"
               },
               {
                 "id": "C",
-                "en": "Draw potassium chloride into a syringe and administer it slowly through the peripheral IV.",
-                "zh": "将氯化钾抽入注射器，经外周静脉缓慢推注。"
+                "en": "The total dose of 40 mEq is too large for a potassium of 2.8 mEq/L.",
+                "zh": "对于血钾2.8 mEq/L，总剂量40 mEq过大。"
               },
               {
                 "id": "A",
-                "en": "Start the potassium infusion as ordered because the potassium is critically low.",
-                "zh": "因钾值危急，按原医嘱立即开始氯化钾输注。"
+                "en": "Magnesium sulfate is ordered at the same time as the potassium.",
+                "zh": "硫酸镁与氯化钾同时开立。"
               }
             ],
             "correct": [
@@ -23530,51 +23530,51 @@
             ],
             "rationale": {
               "correct": {
-                "en": "The original order would deliver 40 mEq over 2 hours through a peripheral IV. Even though the client needs urgent replacement, the nurse should not administer an unsafe or nonstandard potassium order unchanged. The priority is to hold the infusion, maintain monitoring, and clarify or revise the order before administration.",
-                "zh": "原医嘱会经外周静脉在2小时内输注40 mEq。即使患者需要紧急补钾，护士也不应原样执行不安全或非标准的氯化钾医嘱。优先行动是暂停输注、维持监测，并在给药前澄清或修改医嘱。"
+                "en": "The order would run 40 mEq in 250 mL over 2 hours: 20 mEq/hr at about 160 mEq/L through a peripheral IV. Peripheral potassium is usually limited to about 10 mEq/hr and a lower concentration because of vein irritation and dysrhythmia risk, so the rate and concentration need a revised order. The other elements are appropriate: sodium chloride is the preferred diluent, a 40 mEq total is a reasonable replacement amount for a potassium of 2.8 mEq/L, and magnesium replacement is indicated because low magnesium makes hypokalemia harder to correct.",
+                "zh": "该医嘱为40 mEq加入250毫升，2小时输完：经外周静脉每小时20 mEq，浓度约160 mEq/L。由于静脉刺激和心律失常风险，外周静脉补钾通常限制在每小时约10 mEq并采用较低浓度，因此速度和浓度需要修改医嘱。其他要素是恰当的：氯化钠是首选稀释液；对血钾2.8 mEq/L而言，总量40 mEq是合理的补充量；补镁有指征，因为低镁会使低钾更难纠正。"
               },
               "byChoice": [
                 {
-                  "refId": "D",
-                  "en": "Telemetry is indicated because the client has severe hypokalemia and ECG changes; stopping monitoring would remove an important safety control.",
-                  "zh": "患者有严重低钾和心电图改变，需心电监护；停止监测会去除重要的安全措施。"
-                },
-                {
                   "refId": "B",
-                  "en": "This is the safest first action because it prevents administration of the problematic order while preserving timely escalation for a corrected replacement plan.",
-                  "zh": "这是最安全的首要行动，因为可防止执行有问题的医嘱，同时及时升级处理以获得修正后的补充方案。"
+                  "en": "20 mEq/hr at about 160 mEq/L exceeds usual peripheral limits; only the prescriber can change the dose rate and concentration.",
+                  "zh": "每小时20 mEq、浓度约160 mEq/L超过通常的外周静脉限度；只有开立医嘱者能修改剂量速度和浓度。"
                 },
                 {
-                  "refId": "A",
-                  "en": "Severe hypokalemia requires prompt treatment, but urgency does not make an unsafe peripheral potassium order acceptable.",
-                  "zh": "严重低钾需要及时处理，但紧急性不能使不安全的外周补钾医嘱变得可接受。"
+                  "refId": "D",
+                  "en": "Sodium chloride is the preferred diluent; dextrose can stimulate insulin release and shift potassium into cells, worsening hypokalemia at first.",
+                  "zh": "氯化钠是首选稀释液；葡萄糖可刺激胰岛素分泌，使钾向细胞内转移，起初反而加重低钾。"
                 },
                 {
                   "refId": "C",
-                  "en": "Potassium chloride must never be given by IV push or syringe bolus; this can cause fatal dysrhythmias or cardiac arrest.",
-                  "zh": "氯化钾绝不能静脉推注或用注射器快速给药；这可导致致命心律失常或心脏骤停。"
+                  "en": "A potassium of 2.8 mEq/L reflects a large total-body deficit; 40 mEq is a reasonable amount, given at a safe rate with repeat levels.",
+                  "zh": "血钾2.8 mEq/L提示体内总缺钾量较大；40 mEq是合理的补充量，应以安全速度给予并复查血钾。"
+                },
+                {
+                  "refId": "A",
+                  "en": "Correcting magnesium supports potassium replacement; ordering both is appropriate.",
+                  "zh": "纠正低镁有助于补钾；同时开立两者是恰当的。"
                 }
               ]
             },
             "testTakingStrategy": {
-              "en": "For medication-safety questions, an abnormal lab may explain why treatment is needed, but the nurse still must question an unsafe route, rate, dose, or concentration before giving the drug.",
-              "zh": "遇到用药安全题时，异常实验室值说明需要治疗，但护士仍必须在给药前质疑不安全的途径、速度、剂量或浓度。"
+              "en": "Check each element of an IV electrolyte order (total dose, diluent, concentration and rate) against the route it will run through.",
+              "zh": "将静脉电解质医嘱的每个要素（总剂量、稀释液、浓度和速度）与将要使用的给药途径进行核对。"
             },
             "glossary": [
-              {
-                "termEn": "Clarify an order",
-                "termZh": "澄清医嘱",
-                "defZh": "在医嘱不完整、不清楚或可能不安全时，给药前联系开立者或药师确认并修正。"
-              },
               {
                 "termEn": "Peripheral IV",
                 "termZh": "外周静脉通路",
                 "defZh": "置于手臂或手部外周静脉的静脉通路，较高浓度或刺激性药物更易引起疼痛、静脉炎或外渗。"
               },
               {
-                "termEn": "IV push",
-                "termZh": "静脉推注",
-                "defZh": "短时间内直接将药物推入静脉的给药方式；氯化钾不应使用此方式给药。"
+                "termEn": "Concentration",
+                "termZh": "浓度",
+                "defZh": "单位体积液体中所含药物的量，例如每升多少mEq。"
+              },
+              {
+                "termEn": "Diluent",
+                "termZh": "稀释液",
+                "defZh": "用于溶解或稀释药物的液体，例如0.9%氯化钠。"
               }
             ],
             "answerableAfterStageId": "stage1"
@@ -23587,8 +23587,8 @@
             "difficulty": "medium",
             "ngnSkill": "analyze_cues",
             "stem": {
-              "en": "The original order was potassium chloride 40 mEq IV over 2 hours. How many mEq/hr would this order deliver? Enter the numeric value only.",
-              "zh": "原医嘱为氯化钾40 mEq静脉输注2小时。该医嘱的输注速度为多少mEq/小时？只输入数字。"
+              "en": "The Stage 1 potassium order is potassium chloride 40 mEq IV over 2 hours. How many mEq/hr would this order deliver? Enter the numeric value only.",
+              "zh": "阶段1补钾医嘱为氯化钾40 mEq静脉输注2小时。该医嘱的输注速度为多少mEq/小时？只输入数字。"
             },
             "blanks": [
               {
@@ -23638,9 +23638,7 @@
                 "defZh": "药液在单位时间内输入的速度，可按体积或药物剂量表示。"
               }
             ],
-            "answerableAfterStageId": {
-              "kind": "baseline"
-            }
+            "answerableAfterStageId": "stage1"
           },
           {
             "id": "opus3_iv_potassium_safety_case_01_q4",
@@ -23656,13 +23654,13 @@
             "options": [
               {
                 "id": "D",
-                "en": "Obtain the revised pharmacy-prepared potassium order and complete the required independent double-check.",
-                "zh": "取得药房配制的修改后补钾医嘱，并完成要求的独立双人核对。"
+                "en": "Obtain the pharmacy-prepared potassium product for the new order.",
+                "zh": "取得药房按新医嘱配制的氯化钾药液。"
               },
               {
                 "id": "E",
-                "en": "Start the revised infusion using an infusion pump and monitor telemetry, the IV site, and repeat laboratory results.",
-                "zh": "使用输液泵开始修改后的输注，并监测心电、静脉部位和复查实验室结果。"
+                "en": "Begin the new potassium infusion and reassess the client.",
+                "zh": "开始新的氯化钾输注并复评患者。"
               },
               {
                 "id": "B",
@@ -23671,8 +23669,8 @@
               },
               {
                 "id": "C",
-                "en": "Notify the provider and pharmacist that the route/rate/concentration require clarification or revision before administration.",
-                "zh": "通知开立医嘱者和药师：给药前需要澄清或修改途径、速度和浓度。"
+                "en": "Notify the provider and pharmacist and request a revised potassium order before administration.",
+                "zh": "通知开立医嘱者和药师，并在给药前请求修改补钾医嘱。"
               },
               {
                 "id": "A",
@@ -23700,8 +23698,8 @@
                 },
                 {
                   "refId": "C",
-                  "en": "The provider and pharmacist must be involved because the ordered potassium route, rate, and concentration need correction before administration.",
-                  "zh": "由于补钾途径、速度和浓度需要给药前修正，必须联系开立医嘱者和药师。"
+                  "en": "The provider and pharmacist must be involved because the potassium rate and concentration ordered for the peripheral IV need correction before administration.",
+                  "zh": "由于经外周静脉给予的补钾速度和浓度需要在给药前修正，必须联系开立医嘱者和药师。"
                 },
                 {
                   "refId": "E",
@@ -23741,9 +23739,7 @@
                 "defZh": "持续监测心律，以便及时发现心律失常。"
               }
             ],
-            "answerableAfterStageId": {
-              "kind": "baseline"
-            }
+            "answerableAfterStageId": "stage1"
           },
           {
             "id": "opus3_iv_potassium_safety_case_01_q5",
@@ -23753,8 +23749,8 @@
             "difficulty": "medium",
             "ngnSkill": "generate_solutions",
             "stem": {
-              "en": "Which nursing actions are appropriate when administering the revised potassium replacement plan? Select all that apply.",
-              "zh": "执行修改后的补钾方案时，哪些护理行动是适当的？选择所有适用项。"
+              "en": "Which nursing actions are appropriate when administering the Stage 2 potassium order? Select all that apply.",
+              "zh": "执行阶段2补钾医嘱时，哪些护理行动是适当的？选择所有适用项。"
             },
             "options": [
               {
@@ -23854,9 +23850,7 @@
                 "defZh": "肾脏排泄代谢废物和电解质的能力；补钾时需关注以避免钾潴留。"
               }
             ],
-            "answerableAfterStageId": {
-              "kind": "baseline"
-            }
+            "answerableAfterStageId": "stage2"
           },
           {
             "id": "opus3_iv_potassium_safety_case_01_q6",
@@ -23949,8 +23943,8 @@
       },
       "rationale": {
         "correct": {
-          "en": "This case emphasizes two linked nursing judgments: severe hypokalemia with ECG changes requires prompt, monitored replacement, but IV potassium remains a high-alert medication that must be administered only through a safe, clarified order. The nurse should not give potassium chloride by IV push or administer the original peripheral order unchanged. Safe care includes holding the unsafe order, assessing the client and IV site, clarifying the route/rate/concentration with the provider and pharmacist, using pharmacy-prepared diluted infusions and an infusion pump, maintaining telemetry, correcting magnesium, monitoring renal function and repeat electrolytes, and stopping the infusion if peripheral IV-site complications occur.",
-          "zh": "本案例强调两个相互关联的护理判断：严重低钾伴心电图改变需要及时、受监测的补充；但静脉氯化钾属于高警示药物，只能在安全且已澄清的医嘱下给药。护士不应静脉推注氯化钾，也不应原样执行不安全的外周静脉医嘱。安全护理包括暂停不安全医嘱，评估患者和静脉部位，与开立医嘱者和药师澄清途径、速度和浓度，使用药房配制的稀释输液和输液泵，维持心电监护，纠正低镁，监测肾功能和复查电解质，并在外周静脉部位出现并发症时停止输注。"
+          "en": "This case emphasizes two linked nursing judgments: severe hypokalemia with ECG changes requires prompt, monitored replacement, but IV potassium remains a high-alert medication that must be administered only through a safe, clarified order. The nurse should not give potassium chloride by IV push or administer the original peripheral order unchanged. Safe care includes holding the unsafe order, assessing the client and IV site, clarifying the rate and concentration with the provider and pharmacist, using pharmacy-prepared diluted infusions and an infusion pump, maintaining telemetry, correcting magnesium, monitoring renal function and repeat electrolytes, and stopping the infusion if peripheral IV-site complications occur.",
+          "zh": "本案例强调两个相互关联的护理判断：严重低钾伴心电图改变需要及时、受监测的补充；但静脉氯化钾属于高警示药物，只能在安全且已澄清的医嘱下给药。护士不应静脉推注氯化钾，也不应原样执行不安全的外周静脉医嘱。安全护理包括暂停不安全医嘱，评估患者和静脉部位，与开立医嘱者和药师澄清速度和浓度，使用药房配制的稀释输液和输液泵，维持心电监护，纠正低镁，监测肾功能和复查电解质，并在外周静脉部位出现并发症时停止输注。"
         },
         "byChoice": []
       },
