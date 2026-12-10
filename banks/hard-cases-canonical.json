@@ -15464,8 +15464,8 @@
       "difficulty": "hard",
       "ngnSkill": "analyze_cues",
       "stem": {
-        "en": "Complete the unfolding case study about a patient developing cytokine release syndrome and probable ICANS after CAR-T cell infusion.",
-        "zh": "完成关于一名患者在 CAR-T 细胞输注后出现细胞因子释放综合征和疑似 ICANS 的展开式病例。"
+        "en": "Complete the unfolding case study about a patient who develops new symptoms after CAR-T cell infusion.",
+        "zh": "完成关于一名患者在 CAR-T 细胞输注后出现新症状的展开式病例。"
       },
       "rationale": {
         "correct": {
@@ -15491,8 +15491,8 @@
       ],
       "caseStudy": {
         "title": {
-          "en": "Cytokine release syndrome following CAR-T cell infusion",
-          "zh": "CAR-T 细胞输注后的细胞因子释放综合征"
+          "en": "Monitoring after CAR-T cell infusion",
+          "zh": "CAR-T 细胞输注后的监测"
         },
         "summary": {
           "en": "A patient develops fever, hypotension, hypoxia, and neurocognitive changes after CAR-T therapy.",
@@ -15745,578 +15745,6 @@
                 }
               ]
             }
-          },
-          {
-            "id": "ex4",
-            "title": {
-              "en": "Stage 1, 36 hours post-infusion",
-              "zh": "阶段 1，输注后 36 小时"
-            },
-            "content": {
-              "en": "The nurse arrives for evening assessment and finds the patient lying in bed with a blanket pulled up, shivering intermittently. He reports feeling \"achy all over, like a bad flu\" with onset over the past 2 to 3 hours. He says he felt fine at the 1600 assessment except for mild fatigue. His wife reports he has been less talkative in the past hour.\n\nVital signs: temperature 102 °F (38.9 °C) (oral), heart rate 104 and sinus tachycardia on telemetry, blood pressure 118/72, respiratory rate 20, SpO₂ 96% on room air. Skin is warm and flushed with mild diaphoresis. No rash. Lungs remain clear. ICE score is 10 out of 10; he is oriented and follows commands appropriately, though he is slower to respond. Urine output over the past 4 hours is 160 mL, decreased from baseline.\n\nThe provider is notified and orders stat labs: CRP 86 mg/L, ferritin 1,450 ng/mL, fibrinogen 280 mg/dL, LDH 380 U/L, creatinine 1.0 mg/dL, AST 40 U/L, ALT 38 U/L. Vital sign frequency is increased to every 2 hours. The provider documents suspected CRS Grade 1 and orders acetaminophen 650 mg PO for symptom management while maintaining close monitoring. The nurse is instructed to call immediately if the patient develops hypotension, requires supplemental oxygen, or shows any neurological change.",
-              "zh": "护士进行晚间评估时，发现患者躺在床上，拉起毯子，阵发性发抖。他报告说在过去的 2 到 3 小时内开始感到“全身酸痛，像得了重感冒”。他说除了轻度疲劳外，在 1600 评估时感觉良好。他的妻子报告说，在过去的一个小时里，他说话变少了。\n\n生命体征：体温 102 °F (38.9 °C)（口温），心率 104 次/分，心电监护示窦性心动过速，血压 118/72 mmHg，呼吸频率 20 次/分，室内空气下 SpO₂ 96%。皮肤温暖发红，伴有轻度出汗。无皮疹。双肺保持清晰。ICE 评分为 10/10；他定向力正常并能适当地遵从指令，虽然反应变慢。过去 4 小时的尿量为 160 mL，较基线减少。\n\n已通知医疗服务提供者并下达急查实验室检查医嘱：CRP 86 mg/L，铁蛋白 1,450 ng/mL，纤维蛋白原 280 mg/dL，LDH 380 U/L，肌酐 1.0 mg/dL，AST 40 U/L，ALT 38 U/L。生命体征监测频率增加到每 2 小时一次。医疗服务提供者记录为疑似 CRS 1 级，并下达口服对乙酰氨基酚 650 mg 医嘱以控制症状，同时保持密切监测。指示护士如果患者出现低血压、需要补充氧气或表现出任何神经系统变化，需立即致电。"
-            },
-            "structuredMeasurements": {
-              "panels": [
-                {
-                  "kind": "vitals",
-                  "columns": [
-                    {
-                      "id": "vitals_current",
-                      "label": {
-                        "en": "Current",
-                        "zh": "当前"
-                      }
-                    }
-                  ],
-                  "rows": [
-                    {
-                      "key": "temp",
-                      "label": {
-                        "en": "Temperature",
-                        "zh": "体温"
-                      },
-                      "values": [
-                        {
-                          "columnId": "vitals_current",
-                          "value": "38.9",
-                          "unit": "°C"
-                        }
-                      ]
-                    },
-                    {
-                      "key": "hr",
-                      "label": {
-                        "en": "Heart rate",
-                        "zh": "心率"
-                      },
-                      "values": [
-                        {
-                          "columnId": "vitals_current",
-                          "value": "104",
-                          "unit": "bpm"
-                        }
-                      ]
-                    },
-                    {
-                      "key": "sbp",
-                      "label": {
-                        "en": "Systolic BP",
-                        "zh": "收缩压"
-                      },
-                      "values": [
-                        {
-                          "columnId": "vitals_current",
-                          "value": "118",
-                          "unit": "mmHg"
-                        }
-                      ]
-                    },
-                    {
-                      "key": "dbp",
-                      "label": {
-                        "en": "Diastolic BP",
-                        "zh": "舒张压"
-                      },
-                      "values": [
-                        {
-                          "columnId": "vitals_current",
-                          "value": "72",
-                          "unit": "mmHg"
-                        }
-                      ]
-                    },
-                    {
-                      "key": "rr",
-                      "label": {
-                        "en": "Respiratory rate",
-                        "zh": "呼吸频率"
-                      },
-                      "values": [
-                        {
-                          "columnId": "vitals_current",
-                          "value": "20",
-                          "unit": "/min"
-                        }
-                      ]
-                    },
-                    {
-                      "key": "spo2",
-                      "label": {
-                        "en": "SpO2",
-                        "zh": "脉搏血氧饱和度"
-                      },
-                      "values": [
-                        {
-                          "columnId": "vitals_current",
-                          "value": "96",
-                          "unit": "%"
-                        }
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "kind": "labs",
-                  "columns": [
-                    {
-                      "id": "labs_current",
-                      "label": {
-                        "en": "Current",
-                        "zh": "当前"
-                      }
-                    }
-                  ],
-                  "rows": [
-                    {
-                      "key": "creatinine",
-                      "label": {
-                        "en": "Creatinine",
-                        "zh": "肌酐"
-                      },
-                      "values": [
-                        {
-                          "columnId": "labs_current",
-                          "value": "1.0",
-                          "unit": "mg/dL"
-                        }
-                      ]
-                    },
-                    {
-                      "key": "ast",
-                      "label": {
-                        "en": "AST",
-                        "zh": "谷草转氨酶"
-                      },
-                      "values": [
-                        {
-                          "columnId": "labs_current",
-                          "value": "40",
-                          "unit": "U/L"
-                        }
-                      ]
-                    },
-                    {
-                      "key": "alt",
-                      "label": {
-                        "en": "ALT",
-                        "zh": "谷丙转氨酶"
-                      },
-                      "values": [
-                        {
-                          "columnId": "labs_current",
-                          "value": "38",
-                          "unit": "U/L"
-                        }
-                      ]
-                    }
-                  ]
-                }
-              ]
-            }
-          },
-          {
-            "id": "ex5",
-            "title": {
-              "en": "Stage 2, 48 hours post-infusion",
-              "zh": "阶段 2，输注后 48 小时"
-            },
-            "content": {
-              "en": "Over the night shift, the patient's fever has escalated to 103.6 °F (39.8 °C) despite scheduled acetaminophen. He is now rigoring. He tells the nurse he feels dizzy when he sits up and reports a mild headache. On assessment, heart rate is 122, sinus tachycardia, blood pressure 88/52 (mean arterial pressure 64), respiratory rate 26, SpO₂ 93% on room air. Lungs have faint bibasilar crackles.\n\nHe is oriented to city and hospital but is uncertain of the year and month. He can follow a simple command and write a sentence, but he names only one of three objects and has difficulty sustaining attention. ICE score is 6/10. His wife states, \"He doesn't seem right — he keeps losing his train of thought.\" Urine output over the past 4 hours is 80 mL.\n\nRepeat labs: CRP 245 mg/L, ferritin 8,200 ng/mL, fibrinogen 180 mg/dL, LDH 620 U/L, creatinine 1.6 mg/dL, AST 78 U/L, ALT 65 U/L, total bilirubin 1.4 mg/dL, D-dimer 2.8 µg/mL FEU, potassium 5.1 mEq/L.\n\nThe provider documents CRS Grade 2 with concurrent probable ICANS and orders dexamethasone 10 mg IV every 6 hours. Orders also include tocilizumab 8 mg/kg IV over 60 minutes (first dose), a 500 mL normal saline IV fluid bolus, initiation of supplemental oxygen via nasal cannula at 2 L/min targeting SpO₂ greater than or equal to 94%, and preparation for possible ICU transfer.",
-              "zh": "在夜班期间，尽管定时服用了对乙酰氨基酚，患者的体温仍升至 103.6 °F (39.8 °C)。他现在有寒战。他告诉护士坐起来时感到头晕，并报告有轻微头痛。经评估，心率为 122 次/分，窦性心动过速，血压 88/52 mmHg（平均动脉压 64），呼吸频率 26 次/分，室内空气下 SpO₂ 93%。双肺底部有微弱湿啰音。\n\n他对城市和医院有定向力，但对年份和月份不确定。他能遵循简单的指令并写出一个句子，但只能说出三个物品中的一个，并且难以集中注意力。ICE 评分为 6/10。他的妻子说：“他看起来不太对劲——他总是失去思路。”过去 4 小时的尿量为 80 mL。\n\n复查实验室检查：CRP 245 mg/L，铁蛋白 8,200 ng/mL，纤维蛋白原 180 mg/dL，LDH 620 U/L，肌酐 1.6 mg/dL，AST 78 U/L，ALT 65 U/L，总胆红素 1.4 mg/dL，D-二聚体 2.8 µg/mL FEU，钾 5.1 mEq/L。\n\n医疗服务提供者记录为 CRS 2 级伴并发疑似 ICANS，并下达每 6 小时静脉注射地塞米松 10 mg 医嘱。医嘱还包括静脉滴注托珠单抗 8 mg/kg（第一剂），持续 60 分钟；快速静脉输注 500 mL 0.9% 氯化钠注射液；通过鼻导管以 2 L/min 开始补充氧气，目标 SpO₂ 大于或等于 94%；并为可能转入 ICU 做好准备。"
-            },
-            "structuredMeasurements": {
-              "panels": [
-                {
-                  "kind": "vitals",
-                  "columns": [
-                    {
-                      "id": "current",
-                      "label": {
-                        "en": "Current",
-                        "zh": "当前"
-                      }
-                    }
-                  ],
-                  "rows": [
-                    {
-                      "key": "temp",
-                      "label": {
-                        "en": "Temperature",
-                        "zh": "体温"
-                      },
-                      "values": [
-                        {
-                          "columnId": "current",
-                          "value": "39.8",
-                          "unit": "°C"
-                        }
-                      ]
-                    },
-                    {
-                      "key": "hr",
-                      "label": {
-                        "en": "Heart rate",
-                        "zh": "心率"
-                      },
-                      "values": [
-                        {
-                          "columnId": "current",
-                          "value": "122",
-                          "unit": "bpm"
-                        }
-                      ]
-                    },
-                    {
-                      "key": "sbp",
-                      "label": {
-                        "en": "Systolic BP",
-                        "zh": "收缩压"
-                      },
-                      "values": [
-                        {
-                          "columnId": "current",
-                          "value": "88",
-                          "unit": "mmHg"
-                        }
-                      ]
-                    },
-                    {
-                      "key": "dbp",
-                      "label": {
-                        "en": "Diastolic BP",
-                        "zh": "舒张压"
-                      },
-                      "values": [
-                        {
-                          "columnId": "current",
-                          "value": "52",
-                          "unit": "mmHg"
-                        }
-                      ]
-                    },
-                    {
-                      "key": "map",
-                      "label": {
-                        "en": "MAP",
-                        "zh": "平均动脉压"
-                      },
-                      "values": [
-                        {
-                          "columnId": "current",
-                          "value": "64",
-                          "unit": "mmHg"
-                        }
-                      ]
-                    },
-                    {
-                      "key": "rr",
-                      "label": {
-                        "en": "Respiratory rate",
-                        "zh": "呼吸频率"
-                      },
-                      "values": [
-                        {
-                          "columnId": "current",
-                          "value": "26",
-                          "unit": "/min"
-                        }
-                      ]
-                    },
-                    {
-                      "key": "spo2",
-                      "label": {
-                        "en": "SpO2",
-                        "zh": "脉搏血氧饱和度"
-                      },
-                      "values": [
-                        {
-                          "columnId": "current",
-                          "value": "93",
-                          "unit": "%"
-                        }
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "kind": "labs",
-                  "columns": [
-                    {
-                      "id": "current",
-                      "label": {
-                        "en": "Current",
-                        "zh": "当前"
-                      }
-                    }
-                  ],
-                  "rows": [
-                    {
-                      "key": "creatinine",
-                      "label": {
-                        "en": "Creatinine",
-                        "zh": "肌酐"
-                      },
-                      "values": [
-                        {
-                          "columnId": "current",
-                          "value": "1.6",
-                          "unit": "mg/dL"
-                        }
-                      ]
-                    },
-                    {
-                      "key": "ast",
-                      "label": {
-                        "en": "AST",
-                        "zh": "谷草转氨酶"
-                      },
-                      "values": [
-                        {
-                          "columnId": "current",
-                          "value": "78",
-                          "unit": "U/L"
-                        }
-                      ]
-                    },
-                    {
-                      "key": "alt",
-                      "label": {
-                        "en": "ALT",
-                        "zh": "谷丙转氨酶"
-                      },
-                      "values": [
-                        {
-                          "columnId": "current",
-                          "value": "65",
-                          "unit": "U/L"
-                        }
-                      ]
-                    },
-                    {
-                      "key": "total_bilirubin",
-                      "label": {
-                        "en": "Total bilirubin",
-                        "zh": "总胆红素"
-                      },
-                      "values": [
-                        {
-                          "columnId": "current",
-                          "value": "1.4",
-                          "unit": "mg/dL"
-                        }
-                      ]
-                    },
-                    {
-                      "key": "potassium",
-                      "label": {
-                        "en": "Potassium",
-                        "zh": "血钾"
-                      },
-                      "values": [
-                        {
-                          "columnId": "current",
-                          "value": "5.1",
-                          "unit": "mEq/L"
-                        }
-                      ]
-                    }
-                  ]
-                }
-              ]
-            }
-          },
-          {
-            "id": "ex6",
-            "title": {
-              "en": "Stage 3, 60 hours post-infusion",
-              "zh": "阶段 3，输注后 60 小时"
-            },
-            "content": {
-              "en": "12 hours after tocilizumab and initiation of dexamethasone. The patient received the tocilizumab infusion without incident and has received three doses of dexamethasone.\n\nOn reassessment: temperature 99.7 °F (37.6 °C) (down from 39.8), heart rate 96 (sinus rhythm, improved from 122), blood pressure 108/68 (up from 88/52 and now stable without vasopressors after one additional 250 mL bolus), respiratory rate 18, SpO₂ 96% on 1 L nasal cannula (weaned from 2 L).\n\nThe patient is alert and oriented to year, month, city, and hospital. ICE score has improved from 6/10 to 9/10 (one point off for naming; he was unable to name one of the three objects but could write a full sentence, sustain attention, and follow commands). His wife says, \"He seems much more like himself.\" Lungs are clear; crackles have resolved. Urine output over the past 4 hours is 220 mL (improving).\n\nRepeat labs: CRP 110 mg/L (still elevated but trending down from 245), ferritin 5,400 ng/mL (down from 8,200), fibrinogen 240 mg/dL (improving from 180), LDH 420 U/L, creatinine 1.2 mg/dL (improving from 1.6), AST 52 U/L, ALT 48 U/L, D-dimer 1.6 µg/mL FEU, potassium 4.4 mEq/L.\n\nThe provider continues dexamethasone on a taper schedule, maintains tocilizumab availability for a second dose if the patient re-spikes fever or becomes hypotensive again, and asks the nurse to continue frequent vital signs and neurological assessments every 4 hours. ICU transfer is deferred for now, pending sustained stability.",
-              "zh": "托珠单抗和开始使用地塞米松后 12 小时。患者顺利接受了托珠单抗输注，并已接受三剂地塞米松。\n\n重新评估时：体温 99.7 °F (37.6 °C)（从 39.8 下降），心率 96 次/分（窦性心律，较 122 改善），血压 108/68 mmHg（从 88/52 上升，在额外推注 250 mL 补液后，目前在不使用血管加压药的情况下保持稳定），呼吸频率 18 次/分，鼻导管吸氧 1 L 下 SpO₂ 96%（从 2 L 逐渐减少）。\n\n患者神志清醒，对年份、月份、城市和医院的定向力正常。ICE 评分从 6/10 提高到 9/10（命名扣一分；他无法说出三个物品中的一个，但能写出完整的句子、保持注意力并遵从指令）。他的妻子说：“他看起来恢复正常了。”双肺清晰；湿啰音已消失。过去 4 小时的尿量为 220 mL（正在改善）。\n\n复查实验室检查：CRP 110 mg/L（仍升高，但从 245 呈下降趋势），铁蛋白 5,400 ng/mL（从 8,200 下降），纤维蛋白原 240 mg/dL（较 180 改善），LDH 420 U/L，肌酐 1.2 mg/dL（较 1.6 改善），AST 52 U/L，ALT 48 U/L，D-二聚体 1.6 µg/mL FEU，钾 4.4 mEq/L。\n\n医疗服务提供者继续按减量计划使用地塞米松，保留托珠单抗备用第二剂，以防患者再次发热或出现低血压，并要求护士继续频繁测量生命体征和每 4 小时进行一次神经系统评估。暂时延缓转入 ICU，等待持续稳定。"
-            },
-            "structuredMeasurements": {
-              "panels": [
-                {
-                  "kind": "vitals",
-                  "columns": [
-                    {
-                      "id": "current",
-                      "label": {
-                        "en": "Current",
-                        "zh": "当前"
-                      }
-                    }
-                  ],
-                  "rows": [
-                    {
-                      "key": "temp",
-                      "label": {
-                        "en": "Temperature",
-                        "zh": "体温"
-                      },
-                      "values": [
-                        {
-                          "columnId": "current",
-                          "value": "37.6",
-                          "unit": "°C",
-                          "context": "post_intervention"
-                        }
-                      ]
-                    },
-                    {
-                      "key": "hr",
-                      "label": {
-                        "en": "Heart rate",
-                        "zh": "心率"
-                      },
-                      "values": [
-                        {
-                          "columnId": "current",
-                          "value": "96",
-                          "unit": "bpm",
-                          "context": "post_intervention"
-                        }
-                      ]
-                    },
-                    {
-                      "key": "sbp",
-                      "label": {
-                        "en": "Systolic BP",
-                        "zh": "收缩压"
-                      },
-                      "values": [
-                        {
-                          "columnId": "current",
-                          "value": "108",
-                          "unit": "mmHg",
-                          "context": "post_intervention"
-                        }
-                      ]
-                    },
-                    {
-                      "key": "dbp",
-                      "label": {
-                        "en": "Diastolic BP",
-                        "zh": "舒张压"
-                      },
-                      "values": [
-                        {
-                          "columnId": "current",
-                          "value": "68",
-                          "unit": "mmHg",
-                          "context": "post_intervention"
-                        }
-                      ]
-                    },
-                    {
-                      "key": "rr",
-                      "label": {
-                        "en": "Respiratory rate",
-                        "zh": "呼吸频率"
-                      },
-                      "values": [
-                        {
-                          "columnId": "current",
-                          "value": "18",
-                          "unit": "/min",
-                          "context": "post_intervention"
-                        }
-                      ]
-                    },
-                    {
-                      "key": "spo2",
-                      "label": {
-                        "en": "SpO2",
-                        "zh": "脉搏血氧饱和度"
-                      },
-                      "values": [
-                        {
-                          "columnId": "current",
-                          "value": "96",
-                          "unit": "%",
-                          "context": "post_intervention"
-                        }
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "kind": "labs",
-                  "columns": [
-                    {
-                      "id": "current",
-                      "label": {
-                        "en": "Current",
-                        "zh": "当前"
-                      }
-                    }
-                  ],
-                  "rows": [
-                    {
-                      "key": "creatinine",
-                      "label": {
-                        "en": "Creatinine",
-                        "zh": "肌酐"
-                      },
-                      "values": [
-                        {
-                          "columnId": "current",
-                          "value": "1.2",
-                          "unit": "mg/dL",
-                          "context": "post_intervention"
-                        }
-                      ]
-                    },
-                    {
-                      "key": "ast",
-                      "label": {
-                        "en": "AST",
-                        "zh": "谷草转氨酶"
-                      },
-                      "values": [
-                        {
-                          "columnId": "current",
-                          "value": "52",
-                          "unit": "U/L",
-                          "context": "post_intervention"
-                        }
-                      ]
-                    },
-                    {
-                      "key": "alt",
-                      "label": {
-                        "en": "ALT",
-                        "zh": "谷丙转氨酶"
-                      },
-                      "values": [
-                        {
-                          "columnId": "current",
-                          "value": "48",
-                          "unit": "U/L",
-                          "context": "post_intervention"
-                        }
-                      ]
-                    },
-                    {
-                      "key": "potassium",
-                      "label": {
-                        "en": "Potassium",
-                        "zh": "血钾"
-                      },
-                      "values": [
-                        {
-                          "columnId": "current",
-                          "value": "4.4",
-                          "unit": "mEq/L"
-                        }
-                      ]
-                    }
-                  ]
-                }
-              ]
-            }
           }
         ],
         "questions": [
@@ -16326,8 +15754,8 @@
             "topic": "Oncology & Immunotherapy Complications",
             "difficulty": "hard",
             "stem": {
-              "en": "The nurse reviews the clinical cues from Stage 1. For each cue, indicate whether it supports early Cytokine Release Syndrome (CRS), neutropenic fever/sepsis risk, or is a nonspecific finding. Each row may have more than one correct category.",
-              "zh": "护士复查阶段 1 的临床线索。对于每一个线索，指出它是支持早期细胞因子释放综合征 (CRS)、中性粒细胞减少性发热/败血症风险，还是非特异性发现。每一行可以有多个正确的类别。"
+              "en": "The nurse reviews the clinical cues from Stage 1. For each cue, indicate whether it supports early Cytokine Release Syndrome (CRS), neutropenic fever/sepsis risk, or is an expected finding unrelated to the new fever. Each row may have more than one correct category.",
+              "zh": "护士复查阶段 1 的临床线索。对于每一个线索，指出它是支持早期细胞因子释放综合征 (CRS)、中性粒细胞减少性发热/败血症风险，还是与新发热无关的预期发现。每一行可以有多个正确的类别。"
             },
             "testTakingStrategy": {
               "en": "Evaluate each cue independently against both CRS and neutropenic fever pathophysiology. Avoid assuming symptoms can only belong to one category.",
@@ -16361,8 +15789,8 @@
                 },
                 {
                   "id": "r3",
-                  "en": "CRP 86 mg/L and ferritin 1,450 ng/mL",
-                  "zh": "CRP 86 mg/L 且铁蛋白 1,450 ng/mL"
+                  "en": "CRP 86 mg/L and ferritin 1,450 ng/mL (baseline CRP < 5 mg/L, ferritin 320 ng/mL)",
+                  "zh": "CRP 86 mg/L 且铁蛋白 1,450 ng/mL（基线 CRP < 5 mg/L，铁蛋白 320 ng/mL）"
                 },
                 {
                   "id": "r4",
@@ -16383,8 +15811,8 @@
                 },
                 {
                   "id": "col3",
-                  "en": "Nonspecific or expected finding",
-                  "zh": "非特异性或预期的发现"
+                  "en": "Expected finding, unrelated to the new fever",
+                  "zh": "预期发现，与新发热无关"
                 }
               ],
               "selectionMode": "multiple_per_row"
@@ -16406,7 +15834,8 @@
               {
                 "rowId": "r3",
                 "columnIds": [
-                  "col1"
+                  "col1",
+                  "col2"
                 ]
               },
               {
@@ -16418,8 +15847,8 @@
             ],
             "rationale": {
               "correct": {
-                "en": "Recognizing the clinical signs of both CRS and neutropenic fever is critical in the post-CAR-T setting. Fever, rigors, and myalgias are hallmark initial signs of CRS but are also classic symptoms of sepsis in a neutropenic patient. An ANC of 0.1 × 10³/µL places the patient at profound risk for neutropenic fever and sepsis, requiring immediate intervention. The elevation of CRP and ferritin strongly supports the onset of CRS. Mild fatigue is a nonspecific finding often expected following lymphodepleting chemotherapy.",
-                "zh": "在 CAR-T 治疗后的环境中，识别 CRS 和中性粒细胞减少性发热的临床症状至关重要。发热、寒战和肌肉酸痛是 CRS 标志性的初始体征，但也是中性粒细胞减少患者败血症的典型症状。0.1 × 10³/µL 的 ANC 使患者面临极高的中性粒细胞减少性发热和败血症风险，需要立即干预。CRP 和铁蛋白的升高强烈支持 CRS 的发作。轻度疲劳是一种非特异性发现，通常在淋巴细胞清除化疗后是可以预料的。"
+                "en": "Recognizing the signs of both CRS and neutropenic fever is critical after CAR-T infusion. Fever, rigors, and myalgias are typical early signs of CRS and are also classic signs of infection in a neutropenic patient. An ANC of 0.1 × 10³/µL places the patient at profound risk for neutropenic fever and sepsis. The rapid rise in CRP and ferritin since baseline fits the inflammatory picture of early CRS, but these markers are not specific: infection raises them too, so they support both pathways rather than distinguishing them. Mild fatigue reported before the fever is an expected finding after lymphodepleting chemotherapy.",
+                "zh": "CAR-T 输注后，识别 CRS 和中性粒细胞减少性发热的体征至关重要。发热、寒战和肌肉酸痛是 CRS 的典型早期体征，也是中性粒细胞减少患者感染的典型表现。ANC 0.1 × 10³/µL 使患者面临极高的中性粒细胞减少性发热和败血症风险。CRP 和铁蛋白较基线迅速升高，符合早期 CRS 的炎症表现，但这些指标并不特异：感染同样会使其升高，因此它们同时支持两条路径，而不能区分两者。发热前报告的轻度疲劳是淋巴细胞清除化疗后的预期表现。"
               },
               "byChoice": [
                 {
@@ -16434,16 +15863,17 @@
                 },
                 {
                   "refId": "r3",
-                  "en": "A rapid rise in inflammatory markers like CRP and ferritin is strongly characteristic of the onset of CRS.",
-                  "zh": "CRP 和铁蛋白等炎症标志物的快速升高是 CRS 发作的强烈特征。"
+                  "en": "The rapid rise in CRP and ferritin fits early CRS in its timing after infusion, but infection raises these markers too; they support both pathways and are specific to neither.",
+                  "zh": "CRP 和铁蛋白在输注后迅速升高，其时间特点符合早期 CRS，但感染同样会使这些指标升高；它们同时支持两条路径，对两者都不具特异性。"
                 },
                 {
                   "refId": "r4",
-                  "en": "Mild fatigue is a nonspecific finding often expected following lymphodepleting chemotherapy.",
-                  "zh": "轻度疲劳是一种非特异性发现，通常在淋巴细胞清除化疗后是可以预料的。"
+                  "en": "Mild fatigue reported before the fever is expected after lymphodepleting chemotherapy and is not part of the new febrile picture.",
+                  "zh": "发热前报告的轻度疲劳是淋巴细胞清除化疗后的预期表现，不属于新发热的临床表现。"
                 }
               ]
-            }
+            },
+            "answerableAfterStageId": "stage_1"
           },
           {
             "id": "opus_car_t_crs_2026_06_11_case_01_q2",
@@ -16553,7 +15983,8 @@
                   "zh": "在启动感染检查后，对乙酰氨基酚适用于控制 1 级 CRS 的不适和发热。"
                 }
               ]
-            }
+            },
+            "answerableAfterStageId": "stage_1"
           },
           {
             "id": "opus_car_t_crs_2026_06_11_case_01_q3",
@@ -16565,8 +15996,8 @@
               "zh": "在阶段 2，患者出现缺氧、低血压和 ICE 评分下降。医疗服务提供者下达了几项新医嘱。护士应按什么顺序执行以下行动？拖放以排列顺序。"
             },
             "testTakingStrategy": {
-              "en": "Apply the ABCs (Airway, Breathing, Circulation) priority framework to physiological instability before moving to pharmacological treatments and logistical tasks.",
-              "zh": "在进行药物治疗和后勤任务之前，将 ABC（气道、呼吸、循环）优先框架应用于生理不稳定状态。"
+              "en": "Apply the ABCs (Airway, Breathing, Circulation) to physiological instability first, then give the ordered treatments promptly; transfer logistics must not delay them.",
+              "zh": "先将 ABC（气道、呼吸、循环）框架用于生理不稳定状态，然后及时给予医嘱治疗；转运等后勤工作不得延误治疗。"
             },
             "glossary": [
               {
@@ -16589,14 +16020,9 @@
             "ngnSkill": "take_action",
             "options": [
               {
-                "id": "s4",
-                "en": "Administer dexamethasone IV as ordered for concurrent probable ICANS.",
-                "zh": "按并发疑似 ICANS 医嘱静脉给予地塞米松。"
-              },
-              {
                 "id": "s2",
                 "en": "Begin the ordered normal saline IV fluid bolus.",
-                "zh": "开始静脉推注医嘱的 0.9% 氯化钠注射液。"
+                "zh": "开始医嘱的 0.9% 氯化钠注射液快速静脉输注。"
               },
               {
                 "id": "s5",
@@ -16610,21 +16036,20 @@
               },
               {
                 "id": "s3",
-                "en": "Administer tocilizumab IV as ordered for CRS Grade 2.",
-                "zh": "按 CRS 2 级医嘱静脉给予托珠单抗。"
+                "en": "Administer the ordered tocilizumab and dexamethasone IV promptly, using separate PICC lumens so neither waits for the other.",
+                "zh": "及时按医嘱静脉给予托珠单抗和地塞米松，使用 PICC 的不同管腔，两者互不等待。"
               }
             ],
             "correct": [
               "s1",
               "s2",
               "s3",
-              "s4",
               "s5"
             ],
             "rationale": {
               "correct": {
-                "en": "Using the ABCs (Airway, Breathing, Circulation) framework, the nurse must first stabilize oxygenation by applying low-flow oxygen and raising the head of the bed. Second, initiate the IV fluid bolus to address hypotension and support perfusion. Once basic physiological stability is addressed, pharmacological interventions follow: administer tocilizumab (the definitive treatment for CRS) and then dexamethasone (for concurrent ICANS). Finally, prepare for potential ICU transfer while continuing frequent monitoring. Transfer preparation and team communication may occur in parallel, but they must not delay life-saving oxygen, fluids, or ordered medications.",
-                "zh": "使用 ABC（气道、呼吸、循环）框架，护士必须首先通过给予低流量吸氧和抬高床头来稳定氧合。其次，开始静脉推注补液以解决低血压并支持灌注。一旦基本的生理稳定性得到解决，接下来是药物干预：给予托珠单抗（CRS 的决定性治疗），然后给予地塞米松（用于并发的 ICANS）。最后，在继续频繁监测的同时为可能转入 ICU 做好准备。转运准备和团队沟通可以并行进行，但绝不能延误挽救生命的吸氧、补液或医嘱药物治疗。"
+                "en": "Using the ABCs (Airway, Breathing, Circulation), the nurse first supports oxygenation with low-flow oxygen and head-of-bed elevation, then starts the ordered fluid bolus for hypotension. The ordered tocilizumab (for CRS) and dexamethasone (for the concurrent neurotoxicity) follow promptly; both are indicated now, and through separate lumens of the double-lumen PICC neither has to wait for the other. Preparing for possible ICU transfer continues alongside frequent monitoring, but it must not delay oxygen, fluids, or the ordered medications.",
+                "zh": "按照 ABC（气道、呼吸、循环）框架，护士首先通过低流量吸氧和抬高床头支持氧合，然后开始医嘱的快速静脉输注补液以处理低血压。随后及时给予医嘱的托珠单抗（针对 CRS）和地塞米松（针对并发的神经毒性）；两者现在都有指征，通过双腔 PICC 的不同管腔给药，彼此无需等待。为可能转入 ICU 做准备应与频繁监测同时进行，但不得延误吸氧、补液或医嘱药物。"
               },
               "byChoice": [
                 {
@@ -16634,13 +16059,8 @@
                 },
                 {
                   "refId": "s3",
-                  "en": "Once ABCs are stabilized, administer tocilizumab as the targeted first-line pharmacological treatment for CRS.",
-                  "zh": "一旦 ABC 稳定，给予托珠单抗作为 CRS 的靶向一线药物治疗。"
-                },
-                {
-                  "refId": "s4",
-                  "en": "Following CRS-directed therapy, administer corticosteroids to address the concurrent neurotoxicity (ICANS).",
-                  "zh": "在进行针对 CRS 的治疗后，给予皮质类固醇以解决并发的神经毒性 (ICANS)。"
+                  "en": "Third. Once oxygenation and perfusion are supported, the ordered tocilizumab and dexamethasone are given without delay; both are indicated now, and neither needs to wait for the other.",
+                  "zh": "第三步。在支持氧合和灌注之后，立即给予医嘱的托珠单抗和地塞米松；两者现在都有指征，彼此无需等待。"
                 },
                 {
                   "refId": "s1",
@@ -16653,7 +16073,8 @@
                   "zh": "解决低血压并恢复循环血量是第二优先事项（循环），以维持灌注。"
                 }
               ]
-            }
+            },
+            "answerableAfterStageId": "stage_2"
           },
           {
             "id": "opus_car_t_crs_2026_06_11_case_01_q4",
@@ -16661,12 +16082,12 @@
             "topic": "Laboratory & Diagnostic Tests",
             "difficulty": "hard",
             "stem": {
-              "en": "Review the clinical findings from Stage 2. For each finding, select the corresponding complication(s) it primarily indicates. Each row may have more than one correct category.",
-              "zh": "复查阶段 2 的临床发现。对于每个发现，选择它主要表明的相应并发症。每一行可以有多个正确的类别。"
+              "en": "Review the clinical findings from Stage 2. For each finding, select the category or categories that apply. Each row may have more than one correct category.",
+              "zh": "复查阶段 2 的临床发现。对于每个发现，选择适用的类别。每一行可以有多个正确的类别。"
             },
             "testTakingStrategy": {
-              "en": "Associate fever, hypotension, and hypoxia with CRS grading. Associate cognitive and ICE score changes with ICANS. Recognize that severe CRS drives end-organ failure (like renal or coagulopathy).",
-              "zh": "将发热、低血压和缺氧与 CRS 分级联系起来。将认知和 ICE 评分变化与 ICANS 联系起来。认识到严重的 CRS 会导致终末器官衰竭（如肾脏或凝血功能病变）。"
+              "en": "Once CRS is attributed, assign its grade from fever, hypotension, and hypoxia only. Link ICE score changes to ICANS. Kidney and coagulation abnormalities are organ toxicities graded separately, even when CRS causes them.",
+              "zh": "在确定为 CRS 后，其分级只依据发热、低血压和缺氧。将 ICE 评分变化与 ICANS 联系起来。肾脏和凝血异常即使由 CRS 引起，也属于另行分级的器官毒性。"
             },
             "glossary": [
               {
@@ -16713,8 +16134,8 @@
               "columns": [
                 {
                   "id": "col1",
-                  "en": "Indicates CRS progression or severity",
-                  "zh": "表明 CRS 进展或严重程度"
+                  "en": "Used to assign the CRS grade (ASTCT)",
+                  "zh": "用于判定 CRS 分级（ASTCT）"
                 },
                 {
                   "id": "col2",
@@ -16745,14 +16166,12 @@
               {
                 "rowId": "r3",
                 "columnIds": [
-                  "col1",
                   "col3"
                 ]
               },
               {
                 "rowId": "r4",
                 "columnIds": [
-                  "col1",
                   "col3"
                 ]
               },
@@ -16765,37 +16184,38 @@
             ],
             "rationale": {
               "correct": {
-                "en": "CRS severity grading is primarily driven by fever, hypotension, and hypoxia. Therefore, hypotension requiring fluids and hypoxia requiring low-flow oxygen, along with persistent fever, indicate CRS severity. ICANS is distinct and indicated by neurological changes such as a dropping ICE score, disorientation, and attention difficulty. Rising creatinine with oliguria and falling fibrinogen with rising D-dimer suggest early end-organ and coagulation dysfunction, which are consequences of severe systemic CRS inflammation.",
-                "zh": "CRS 严重程度分级主要取决于发热、低血压和缺氧。因此，需要补液的低血压和需要低流量吸氧的缺氧，连同持续发热，表明了 CRS 的严重程度。ICANS 是独立的，表现为神经系统变化，如 ICE 评分下降、定向障碍和注意力集中困难。肌酐升高伴少尿，以及纤维蛋白原下降伴 D-二聚体升高，提示早期终末器官和凝血功能障碍，这些是严重的全身性 CRS 炎症的后果。"
+                "en": "Once the clinical evaluation attributes the picture to CRS, ASTCT consensus grading assigns the CRS grade from fever, hypotension, and hypoxia only; fever alone does not establish that the cause is CRS. The persistent fever and the hypotension with a low-flow oxygen need are therefore the CRS grading findings. The falling ICE score, disorientation, and attention difficulty point to ICANS, which is graded separately. Rising creatinine with oliguria and falling fibrinogen with rising D-dimer suggest early kidney and coagulation dysfunction. CRS inflammation and hypotension can cause them, but organ toxicities are graded separately and do not change the CRS grade.",
+                "zh": "在临床评估将病情归因于 CRS 之后，ASTCT 共识分级只依据发热、低血压和缺氧判定 CRS 分级；单凭发热不能确定病因是 CRS。因此，持续发热以及低血压伴需要低流量吸氧，是用于 CRS 分级的发现。ICE 评分下降、定向障碍和注意力困难提示 ICANS，ICANS 另行分级。肌酐升高伴少尿，以及纤维蛋白原下降伴 D-二聚体升高，提示早期肾脏和凝血功能障碍。CRS 炎症和低血压可导致这些改变，但器官毒性另行分级，不改变 CRS 分级。"
               },
               "byChoice": [
                 {
                   "refId": "r1",
-                  "en": "Hypotension and hypoxia define the grading and severity of CRS.",
-                  "zh": "低血压和缺氧决定了 CRS 的分级和严重程度。"
+                  "en": "Hypotension and the need for supplemental oxygen are the parameters that set the CRS grade.",
+                  "zh": "低血压和需要补充氧气是决定 CRS 分级的指标。"
                 },
                 {
                   "refId": "r2",
-                  "en": "A dropping ICE score and cognitive impairment are the defining features of ICANS.",
-                  "zh": "ICE 评分下降和认知障碍是 ICANS 的决定性特征。"
+                  "en": "A falling ICE score with disorientation and inattention indicates ICANS, which is graded separately from CRS.",
+                  "zh": "ICE 评分下降伴定向障碍和注意力不集中提示 ICANS，ICANS 与 CRS 分开分级。"
                 },
                 {
                   "refId": "r3",
-                  "en": "Renal impairment is a form of end-organ dysfunction resulting from severe systemic CRS inflammation and hypotension.",
-                  "zh": "肾功能受损是由严重的全身性 CRS 炎症和低血压导致的一种终末器官功能障碍。"
+                  "en": "Rising creatinine with oliguria is early kidney dysfunction. CRS and hypotension may cause it, but it is an organ toxicity graded separately and does not set the CRS grade.",
+                  "zh": "肌酐升高伴少尿属于早期肾功能障碍。CRS 和低血压可能导致这一改变，但它属于另行分级的器官毒性，不决定 CRS 分级。"
                 },
                 {
                   "refId": "r4",
-                  "en": "Consumptive coagulopathy is a severe complication of systemic CRS inflammation.",
-                  "zh": "消耗性凝血病是全身性 CRS 炎症的严重并发症。"
+                  "en": "Falling fibrinogen with rising D-dimer suggests consumptive coagulopathy, an organ toxicity graded separately from CRS.",
+                  "zh": "纤维蛋白原下降伴 D-二聚体升高提示消耗性凝血病，这是一种与 CRS 分开分级的器官毒性。"
                 },
                 {
                   "refId": "r5",
-                  "en": "Fever is the hallmark symptom indicating the presence and persistence of CRS.",
-                  "zh": "发热是指示 CRS 存在和持续的标志性症状。"
+                  "en": "Fever is one of the three ASTCT grading parameters once the episode is attributed to CRS. It does not by itself prove CRS, because infection can also cause fever in this neutropenic patient.",
+                  "zh": "一旦临床评估将本次发作归因于 CRS，发热就是 ASTCT 三项分级指标之一。但发热本身不能证明 CRS，因为在这名中性粒细胞减少患者中，感染同样可以引起发热。"
                 }
               ]
-            }
+            },
+            "answerableAfterStageId": "stage_2"
           },
           {
             "id": "opus_car_t_crs_2026_06_11_case_01_q5",
@@ -16803,8 +16223,8 @@
             "topic": "Oncology & Immunotherapy Complications",
             "difficulty": "hard",
             "stem": {
-              "en": "The nurse evaluates the patient's response 12 hours after tocilizumab and dexamethasone administration. Complete the sentences by choosing from the dropdown lists.",
-              "zh": "护士评估患者在给予托珠单抗和地塞米松后 12 小时的反应。从下拉列表中进行选择以完成句子。"
+              "en": "The nurse evaluates the patient's response 12 hours after the Stage 2 treatments began. Complete the sentences by choosing from the dropdown lists.",
+              "zh": "护士评估患者在阶段 2 治疗开始 12 小时后的反应。从下拉列表中进行选择以完成句子。"
             },
             "testTakingStrategy": {
               "en": "Evaluate clinical outcomes using physiological data (vital signs, urine output, neurological status). Remember the specific pharmacological mechanism of tocilizumab on CRP, which makes it an unreliable standalone marker of improvement.",
@@ -16941,7 +16361,609 @@
                   "zh": "正确填空基于阶段 3 的整体趋势，并避免在使用托珠单抗后过度依赖 CRP。"
                 }
               ]
-            }
+            },
+            "answerableAfterStageId": "stage_3"
+          }
+        ],
+        "stages": [
+          {
+            "id": "stage_1",
+            "title": {
+              "en": "Stage 1: 36 hours after infusion",
+              "zh": "阶段 1：输注后 36 小时"
+            },
+            "exhibits": [
+              {
+                "id": "ex4",
+                "title": {
+                  "en": "Stage 1, 36 hours post-infusion",
+                  "zh": "阶段 1，输注后 36 小时"
+                },
+                "content": {
+                  "en": "The nurse arrives for evening assessment and finds the patient lying in bed with a blanket pulled up, shivering intermittently. He reports feeling \"achy all over, like a bad flu\" with onset over the past 2 to 3 hours. He says he felt fine at the 1600 assessment except for mild fatigue. His wife reports he has been less talkative in the past hour.\n\nVital signs: temperature 102 °F (38.9 °C) (oral), heart rate 104 and sinus tachycardia on telemetry, blood pressure 118/72, respiratory rate 20, SpO₂ 96% on room air. Skin is warm and flushed with mild diaphoresis. No rash. Lungs remain clear. ICE score is 10 out of 10; he is oriented and follows commands appropriately, though he is slower to respond. Urine output over the past 4 hours is 160 mL, decreased from baseline.\n\nEvening protocol labs drawn at 1900 have resulted: CRP 86 mg/L, ferritin 1,450 ng/mL, fibrinogen 280 mg/dL, LDH 380 U/L, creatinine 1.0 mg/dL, AST 40 U/L, ALT 38 U/L.",
+                  "zh": "护士进行晚间评估时，发现患者躺在床上，拉起毯子，阵发性发抖。他报告说在过去的 2 到 3 小时内开始感到“全身酸痛，像得了重感冒”。他说除了轻度疲劳外，在 1600 评估时感觉良好。他的妻子报告说，在过去的一个小时里，他说话变少了。\n\n生命体征：体温 102 °F (38.9 °C)（口温），心率 104 次/分，心电监护示窦性心动过速，血压 118/72 mmHg，呼吸频率 20 次/分，室内空气下 SpO₂ 96%。皮肤温暖发红，伴有轻度出汗。无皮疹。双肺保持清晰。ICE 评分为 10/10；他定向力正常并能适当地遵从指令，虽然反应变慢。过去 4 小时的尿量为 160 mL，较基线减少。\n\n1900 抽取的晚间常规方案实验室检查已出结果：CRP 86 mg/L，铁蛋白 1,450 ng/mL，纤维蛋白原 280 mg/dL，LDH 380 U/L，肌酐 1.0 mg/dL，AST 40 U/L，ALT 38 U/L。"
+                },
+                "structuredMeasurements": {
+                  "panels": [
+                    {
+                      "kind": "vitals",
+                      "columns": [
+                        {
+                          "id": "vitals_current",
+                          "label": {
+                            "en": "Current",
+                            "zh": "当前"
+                          }
+                        }
+                      ],
+                      "rows": [
+                        {
+                          "key": "temp",
+                          "label": {
+                            "en": "Temperature",
+                            "zh": "体温"
+                          },
+                          "values": [
+                            {
+                              "columnId": "vitals_current",
+                              "value": "38.9",
+                              "unit": "°C"
+                            }
+                          ]
+                        },
+                        {
+                          "key": "hr",
+                          "label": {
+                            "en": "Heart rate",
+                            "zh": "心率"
+                          },
+                          "values": [
+                            {
+                              "columnId": "vitals_current",
+                              "value": "104",
+                              "unit": "bpm"
+                            }
+                          ]
+                        },
+                        {
+                          "key": "sbp",
+                          "label": {
+                            "en": "Systolic BP",
+                            "zh": "收缩压"
+                          },
+                          "values": [
+                            {
+                              "columnId": "vitals_current",
+                              "value": "118",
+                              "unit": "mmHg"
+                            }
+                          ]
+                        },
+                        {
+                          "key": "dbp",
+                          "label": {
+                            "en": "Diastolic BP",
+                            "zh": "舒张压"
+                          },
+                          "values": [
+                            {
+                              "columnId": "vitals_current",
+                              "value": "72",
+                              "unit": "mmHg"
+                            }
+                          ]
+                        },
+                        {
+                          "key": "rr",
+                          "label": {
+                            "en": "Respiratory rate",
+                            "zh": "呼吸频率"
+                          },
+                          "values": [
+                            {
+                              "columnId": "vitals_current",
+                              "value": "20",
+                              "unit": "/min"
+                            }
+                          ]
+                        },
+                        {
+                          "key": "spo2",
+                          "label": {
+                            "en": "SpO2",
+                            "zh": "脉搏血氧饱和度"
+                          },
+                          "values": [
+                            {
+                              "columnId": "vitals_current",
+                              "value": "96",
+                              "unit": "%"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "labs",
+                      "columns": [
+                        {
+                          "id": "labs_current",
+                          "label": {
+                            "en": "Current",
+                            "zh": "当前"
+                          }
+                        }
+                      ],
+                      "rows": [
+                        {
+                          "key": "creatinine",
+                          "label": {
+                            "en": "Creatinine",
+                            "zh": "肌酐"
+                          },
+                          "values": [
+                            {
+                              "columnId": "labs_current",
+                              "value": "1.0",
+                              "unit": "mg/dL"
+                            }
+                          ]
+                        },
+                        {
+                          "key": "ast",
+                          "label": {
+                            "en": "AST",
+                            "zh": "谷草转氨酶"
+                          },
+                          "values": [
+                            {
+                              "columnId": "labs_current",
+                              "value": "40",
+                              "unit": "U/L"
+                            }
+                          ]
+                        },
+                        {
+                          "key": "alt",
+                          "label": {
+                            "en": "ALT",
+                            "zh": "谷丙转氨酶"
+                          },
+                          "values": [
+                            {
+                              "columnId": "labs_current",
+                              "value": "38",
+                              "unit": "U/L"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "stage_2",
+            "title": {
+              "en": "Stage 2: 48 hours after infusion",
+              "zh": "阶段 2：输注后 48 小时"
+            },
+            "exhibits": [
+              {
+                "id": "ex5",
+                "title": {
+                  "en": "Stage 2, 48 hours post-infusion",
+                  "zh": "阶段 2，输注后 48 小时"
+                },
+                "content": {
+                  "en": "Over the night shift, the patient's fever has risen to 103.6 °F (39.8 °C). He is now rigoring. He tells the nurse he feels dizzy when he sits up and reports a mild headache. On assessment, heart rate is 122, sinus tachycardia, blood pressure 88/52 (mean arterial pressure 64), respiratory rate 26, SpO₂ 93% on room air. Lungs have faint bibasilar crackles.\n\nHe is oriented to city and hospital but is uncertain of the year and month. He follows a simple command, writes a sentence, and counts backward from 100 by tens, but slowly. He names only one of three objects and has difficulty sustaining attention in conversation. ICE score is 6/10. His wife states, \"He doesn't seem right — he keeps losing his train of thought.\" Urine output over the past 4 hours is 80 mL.\n\nRepeat labs: CRP 245 mg/L, ferritin 8,200 ng/mL, fibrinogen 180 mg/dL, LDH 620 U/L, creatinine 1.6 mg/dL, AST 78 U/L, ALT 65 U/L, total bilirubin 1.4 mg/dL, D-dimer 2.8 µg/mL FEU, potassium 5.1 mEq/L.\n\nThe provider evaluates the patient at the bedside and writes new orders: dexamethasone 10 mg IV every 6 hours; tocilizumab 8 mg/kg IV over 60 minutes (first dose); a 500 mL normal saline IV fluid bolus; supplemental oxygen via nasal cannula at 2 L/min, targeting SpO₂ greater than or equal to 94%; and preparation for possible ICU transfer.",
+                  "zh": "在夜班期间，患者的体温升至 103.6 °F (39.8 °C)。他现在有寒战。他告诉护士坐起来时感到头晕，并报告有轻微头痛。经评估，心率为 122 次/分，窦性心动过速，血压 88/52 mmHg（平均动脉压 64），呼吸频率 26 次/分，室内空气下 SpO₂ 93%。双肺底部有微弱湿啰音。\n\n他对城市和医院有定向力，但对年份和月份不确定。他能遵循简单的指令、写出一个句子，并能从 100 开始每次减 10 倒数，但速度较慢。他只能说出三个物品中的一个，交谈时难以保持注意力。ICE 评分为 6/10。他的妻子说：“他看起来不太对劲——他总是失去思路。”过去 4 小时的尿量为 80 mL。\n\n复查实验室检查：CRP 245 mg/L，铁蛋白 8,200 ng/mL，纤维蛋白原 180 mg/dL，LDH 620 U/L，肌酐 1.6 mg/dL，AST 78 U/L，ALT 65 U/L，总胆红素 1.4 mg/dL，D-二聚体 2.8 µg/mL FEU，钾 5.1 mEq/L。\n\n医疗服务提供者在床旁评估患者并下达新医嘱：每 6 小时静脉注射地塞米松 10 mg；静脉滴注托珠单抗 8 mg/kg（第一剂），持续 60 分钟；快速静脉输注 500 mL 0.9% 氯化钠注射液；通过鼻导管以 2 L/min 开始补充氧气，目标 SpO₂ 大于或等于 94%；并为可能转入 ICU 做好准备。"
+                },
+                "structuredMeasurements": {
+                  "panels": [
+                    {
+                      "kind": "vitals",
+                      "columns": [
+                        {
+                          "id": "current",
+                          "label": {
+                            "en": "Current",
+                            "zh": "当前"
+                          }
+                        }
+                      ],
+                      "rows": [
+                        {
+                          "key": "temp",
+                          "label": {
+                            "en": "Temperature",
+                            "zh": "体温"
+                          },
+                          "values": [
+                            {
+                              "columnId": "current",
+                              "value": "39.8",
+                              "unit": "°C"
+                            }
+                          ]
+                        },
+                        {
+                          "key": "hr",
+                          "label": {
+                            "en": "Heart rate",
+                            "zh": "心率"
+                          },
+                          "values": [
+                            {
+                              "columnId": "current",
+                              "value": "122",
+                              "unit": "bpm"
+                            }
+                          ]
+                        },
+                        {
+                          "key": "sbp",
+                          "label": {
+                            "en": "Systolic BP",
+                            "zh": "收缩压"
+                          },
+                          "values": [
+                            {
+                              "columnId": "current",
+                              "value": "88",
+                              "unit": "mmHg"
+                            }
+                          ]
+                        },
+                        {
+                          "key": "dbp",
+                          "label": {
+                            "en": "Diastolic BP",
+                            "zh": "舒张压"
+                          },
+                          "values": [
+                            {
+                              "columnId": "current",
+                              "value": "52",
+                              "unit": "mmHg"
+                            }
+                          ]
+                        },
+                        {
+                          "key": "map",
+                          "label": {
+                            "en": "MAP",
+                            "zh": "平均动脉压"
+                          },
+                          "values": [
+                            {
+                              "columnId": "current",
+                              "value": "64",
+                              "unit": "mmHg"
+                            }
+                          ]
+                        },
+                        {
+                          "key": "rr",
+                          "label": {
+                            "en": "Respiratory rate",
+                            "zh": "呼吸频率"
+                          },
+                          "values": [
+                            {
+                              "columnId": "current",
+                              "value": "26",
+                              "unit": "/min"
+                            }
+                          ]
+                        },
+                        {
+                          "key": "spo2",
+                          "label": {
+                            "en": "SpO2",
+                            "zh": "脉搏血氧饱和度"
+                          },
+                          "values": [
+                            {
+                              "columnId": "current",
+                              "value": "93",
+                              "unit": "%"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "labs",
+                      "columns": [
+                        {
+                          "id": "current",
+                          "label": {
+                            "en": "Current",
+                            "zh": "当前"
+                          }
+                        }
+                      ],
+                      "rows": [
+                        {
+                          "key": "creatinine",
+                          "label": {
+                            "en": "Creatinine",
+                            "zh": "肌酐"
+                          },
+                          "values": [
+                            {
+                              "columnId": "current",
+                              "value": "1.6",
+                              "unit": "mg/dL"
+                            }
+                          ]
+                        },
+                        {
+                          "key": "ast",
+                          "label": {
+                            "en": "AST",
+                            "zh": "谷草转氨酶"
+                          },
+                          "values": [
+                            {
+                              "columnId": "current",
+                              "value": "78",
+                              "unit": "U/L"
+                            }
+                          ]
+                        },
+                        {
+                          "key": "alt",
+                          "label": {
+                            "en": "ALT",
+                            "zh": "谷丙转氨酶"
+                          },
+                          "values": [
+                            {
+                              "columnId": "current",
+                              "value": "65",
+                              "unit": "U/L"
+                            }
+                          ]
+                        },
+                        {
+                          "key": "total_bilirubin",
+                          "label": {
+                            "en": "Total bilirubin",
+                            "zh": "总胆红素"
+                          },
+                          "values": [
+                            {
+                              "columnId": "current",
+                              "value": "1.4",
+                              "unit": "mg/dL"
+                            }
+                          ]
+                        },
+                        {
+                          "key": "potassium",
+                          "label": {
+                            "en": "Potassium",
+                            "zh": "血钾"
+                          },
+                          "values": [
+                            {
+                              "columnId": "current",
+                              "value": "5.1",
+                              "unit": "mEq/L"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "stage_3",
+            "title": {
+              "en": "Stage 3: 60 hours after infusion",
+              "zh": "阶段 3：输注后 60 小时"
+            },
+            "exhibits": [
+              {
+                "id": "ex6",
+                "title": {
+                  "en": "Stage 3, 60 hours post-infusion",
+                  "zh": "阶段 3，输注后 60 小时"
+                },
+                "content": {
+                  "en": "12 hours after tocilizumab and initiation of dexamethasone. The patient received the tocilizumab infusion without incident and has received three doses of dexamethasone.\n\nOn reassessment: temperature 99.7 °F (37.6 °C) (down from 39.8), heart rate 96 (sinus rhythm, improved from 122), blood pressure 108/68 (up from 88/52 and now stable without vasopressors after one additional 250 mL bolus), respiratory rate 18, SpO₂ 96% on 1 L nasal cannula (weaned from 2 L).\n\nThe patient is alert and oriented to year, month, city, and hospital. ICE score has improved from 6/10 to 9/10 (one point off for naming; he was unable to name one of the three objects but wrote a full sentence, counted backward from 100 by tens without difficulty, and followed commands). His wife says, \"He seems much more like himself.\" Lungs are clear; crackles have resolved. Urine output over the past 4 hours is 220 mL (improving).\n\nRepeat labs: CRP 110 mg/L (still elevated but trending down from 245), ferritin 5,400 ng/mL (down from 8,200), fibrinogen 240 mg/dL (improving from 180), LDH 420 U/L, creatinine 1.2 mg/dL (improving from 1.6), AST 52 U/L, ALT 48 U/L, D-dimer 1.6 µg/mL FEU, potassium 4.4 mEq/L.",
+                  "zh": "托珠单抗和开始使用地塞米松后 12 小时。患者顺利接受了托珠单抗输注，并已接受三剂地塞米松。\n\n重新评估时：体温 99.7 °F (37.6 °C)（从 39.8 下降），心率 96 次/分（窦性心律，较 122 改善），血压 108/68 mmHg（从 88/52 上升，在额外快速静脉输注 250 mL 补液后，目前在不使用血管加压药的情况下保持稳定），呼吸频率 18 次/分，鼻导管吸氧 1 L 下 SpO₂ 96%（从 2 L 逐渐减少）。\n\n患者神志清醒，对年份、月份、城市和医院的定向力正常。ICE 评分从 6/10 提高到 9/10（命名扣一分；他无法说出三个物品中的一个，但能写出完整的句子、顺利地从 100 开始每次减 10 倒数，并遵从指令）。他的妻子说：“他看起来比之前更像他自己了。”双肺清晰；湿啰音已消失。过去 4 小时的尿量为 220 mL（正在改善）。\n\n复查实验室检查：CRP 110 mg/L（仍升高，但从 245 呈下降趋势），铁蛋白 5,400 ng/mL（从 8,200 下降），纤维蛋白原 240 mg/dL（较 180 改善），LDH 420 U/L，肌酐 1.2 mg/dL（较 1.6 改善），AST 52 U/L，ALT 48 U/L，D-二聚体 1.6 µg/mL FEU，钾 4.4 mEq/L。"
+                },
+                "structuredMeasurements": {
+                  "panels": [
+                    {
+                      "kind": "vitals",
+                      "columns": [
+                        {
+                          "id": "current",
+                          "label": {
+                            "en": "Current",
+                            "zh": "当前"
+                          }
+                        }
+                      ],
+                      "rows": [
+                        {
+                          "key": "temp",
+                          "label": {
+                            "en": "Temperature",
+                            "zh": "体温"
+                          },
+                          "values": [
+                            {
+                              "columnId": "current",
+                              "value": "37.6",
+                              "unit": "°C",
+                              "context": "post_intervention"
+                            }
+                          ]
+                        },
+                        {
+                          "key": "hr",
+                          "label": {
+                            "en": "Heart rate",
+                            "zh": "心率"
+                          },
+                          "values": [
+                            {
+                              "columnId": "current",
+                              "value": "96",
+                              "unit": "bpm",
+                              "context": "post_intervention"
+                            }
+                          ]
+                        },
+                        {
+                          "key": "sbp",
+                          "label": {
+                            "en": "Systolic BP",
+                            "zh": "收缩压"
+                          },
+                          "values": [
+                            {
+                              "columnId": "current",
+                              "value": "108",
+                              "unit": "mmHg",
+                              "context": "post_intervention"
+                            }
+                          ]
+                        },
+                        {
+                          "key": "dbp",
+                          "label": {
+                            "en": "Diastolic BP",
+                            "zh": "舒张压"
+                          },
+                          "values": [
+                            {
+                              "columnId": "current",
+                              "value": "68",
+                              "unit": "mmHg",
+                              "context": "post_intervention"
+                            }
+                          ]
+                        },
+                        {
+                          "key": "rr",
+                          "label": {
+                            "en": "Respiratory rate",
+                            "zh": "呼吸频率"
+                          },
+                          "values": [
+                            {
+                              "columnId": "current",
+                              "value": "18",
+                              "unit": "/min",
+                              "context": "post_intervention"
+                            }
+                          ]
+                        },
+                        {
+                          "key": "spo2",
+                          "label": {
+                            "en": "SpO2",
+                            "zh": "脉搏血氧饱和度"
+                          },
+                          "values": [
+                            {
+                              "columnId": "current",
+                              "value": "96",
+                              "unit": "%",
+                              "context": "post_intervention"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "labs",
+                      "columns": [
+                        {
+                          "id": "current",
+                          "label": {
+                            "en": "Current",
+                            "zh": "当前"
+                          }
+                        }
+                      ],
+                      "rows": [
+                        {
+                          "key": "creatinine",
+                          "label": {
+                            "en": "Creatinine",
+                            "zh": "肌酐"
+                          },
+                          "values": [
+                            {
+                              "columnId": "current",
+                              "value": "1.2",
+                              "unit": "mg/dL",
+                              "context": "post_intervention"
+                            }
+                          ]
+                        },
+                        {
+                          "key": "ast",
+                          "label": {
+                            "en": "AST",
+                            "zh": "谷草转氨酶"
+                          },
+                          "values": [
+                            {
+                              "columnId": "current",
+                              "value": "52",
+                              "unit": "U/L",
+                              "context": "post_intervention"
+                            }
+                          ]
+                        },
+                        {
+                          "key": "alt",
+                          "label": {
+                            "en": "ALT",
+                            "zh": "谷丙转氨酶"
+                          },
+                          "values": [
+                            {
+                              "columnId": "current",
+                              "value": "48",
+                              "unit": "U/L",
+                              "context": "post_intervention"
+                            }
+                          ]
+                        },
+                        {
+                          "key": "potassium",
+                          "label": {
+                            "en": "Potassium",
+                            "zh": "血钾"
+                          },
+                          "values": [
+                            {
+                              "columnId": "current",
+                              "value": "4.4",
+                              "unit": "mEq/L"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
           }
         ]
       }
