@@ -4085,7 +4085,7 @@ Active sets that contain these cases can enter recovery. Stored prerenal P1 answ
 
 ## MAINT-2026-12-10-PPE — Whole-case repair: `gpt_2026_06_16_case_postpartum_preeclampsia_severe_01`
 
-**Producer:** Claude (Opus 5.5). **Independent review:** GPT Pro returned r1 at `77ebc67` (P6 only; see r2 below); r2 re-review pending. Brief: GPT's postpartum preeclampsia authoring brief (2026-12-10), relayed by Luke. Findings: Neon's P5 findings #42–#45 and the P5 triage addendum (`AgentCommons/clanker-p5-triage/`).
+**Producer:** Claude (Opus 5.5). **Independent review:** GPT Pro returned r1 at `77ebc67` (P6 only; see r2). GPT Pro and Gemini Neon returned r2 at `8154da5` (P6 only; see r3). r3 re-review pending. Brief: GPT's postpartum preeclampsia authoring brief (2026-12-10), relayed by Luke. Findings: Neon's P5 findings #42–#45 and the P5 triage addendum (`AgentCommons/clanker-p5-triage/`).
 
 **Scope:** 29 preconditioned `setValue` operations on this one parent in `gpt-canonical.json` ([patch](scripts/patches/2026-12-10-case-postpartum-preeclampsia.ts)). Base `main` is `9f7f379`, bank blob `988216a`. Each op's `note` gives the problem and source.
 - Unchanged: IDs, option/row/column IDs, storage orders (P4 `A,D,C,B`; P5 `C,D,F,A,E,B`), numerical clinical facts, and all three structured panels (baseline labs, 10:15 vitals, 12:15 labs).
@@ -4126,7 +4126,7 @@ Active sets that contain these cases can enter recovery. Stored prerenal P1 answ
 - **P6 (key change).**
   - The old columns overlapped: "Improvement or no magnesium toxicity" and "Continue close monitoring" (every parameter needs monitoring, and adequate output is also reassuring). The new columns classify each finding's role:
     - `c1` "Shows how the preeclampsia is responding (BP or neurologic)";
-    - `c2` "Magnesium sulfate safety check" (narrowed in r2 to "Bedside check for magnesium accumulation");
+    - `c2` "Magnesium sulfate safety check" (narrowed in r2, then bounded in r3 to "Magnesium check: neuromuscular, respiratory, or renal clearance");
     - `c3` "Not an acute response or safety marker".
   - The selection mode changes from `single_per_row` to `multiple_per_row`.
   - New key: r1 c1; r2 c1; r3 c1+c2 (clonus resolution shows less CNS irritability, and present DTRs are the bedside toxicity check, which PB 222 places at about 9 mg/dL for reflex loss); r4 c2 (was c1); r5 c2; r6 c3.
@@ -4152,7 +4152,7 @@ Active sets that contain these cases can enter recovery. Stored prerenal P1 answ
 **Checks:** validate-bank (gpt, 797 OK), audit GATE PASSED, census:check up to date (no movement), schema-bank, case-completeness, audit-stage-refs, text-hygiene, exam-layout, grading and review-memory all pass. The build passed.
 
 **Learner history:** IDs are preserved, and existing results stand.
-- The parent fingerprint changes from `fnv1a64-v1:723821ab8b41a8b1` to `dd4a13ac6a69eba3` at r1 and `c9b274835f7d1cb9` at r2, so active sets that contain the case can enter recovery.
+- The parent fingerprint changes from `fnv1a64-v1:723821ab8b41a8b1` to `dd4a13ac6a69eba3` at r1, `c9b274835f7d1cb9` at r2 and `5a778e562f778e44` at r3, so active sets that contain the case can enter recovery.
 - Stored P6 answers were graded single-per-row against the old column meanings. Under the new key they would mean something different, and P6's possible points rise from 6 to 7 cells under plus/minus row scoring.
 - Stored P5 answers that selected option D chose the old every-5-minutes wording; D is still keyed correct.
 
@@ -4190,4 +4190,22 @@ GPT Pro returned r1 with two P6 blockers and accepted everything else: patch sco
   - **P4 stable-ID D:** the full EN and ZH feedback both render after reveal. This closes the r1 observation gap; r1's timeout was a script issue with hidden reveal buttons.
   - The pre-Submit path walk (1→6, 6→4→5, 6→1, 3→2→1) is unchanged: 0/1/2/2/2/3. The only forbidden hit is the known "2:30 PM" false positive from "12:30 PM".
 - **Checks:** validate-bank (797 OK), audit GATE PASSED, census:check up to date, schema-bank, case-completeness, audit-stage-refs, text-hygiene, exam-layout, grading and review-memory all pass, and the build passes.
+
+### MAINT-2026-12-10-PPE r3 — GPT Pro and Gemini Neon r2 returns on P6 (at `8154da5`)
+
+Both reviewers closed every other r2 item. r3 is 4 preconditioned `setValue` ops on top of r2 ([patch](scripts/patches/2026-12-10-case-postpartum-preeclampsia-r3.ts)). The stages, gates, P1–P5, P6 rows, IDs, storage order, selection mode and key are unchanged. Where the reviewers disagreed on c2, GPT Pro was followed.
+
+- **GPT Pro: categorical BP exclusion and an unbounded c2.**
+  - r2's r1 feedback said BP "is not one of the bedside checks for magnesium accumulation" (EN/ZH). That is unsupported: the magnesium sulfate label's Overdosage section lists a drop in BP among toxicity manifestations, and PB 222's monitoring list is not exhaustive. The sentence is removed.
+  - r1 feedback now says 138/88 is out of the severe range and mainly shows response. BP is still checked often because a drop in BP can occur with magnesium toxicity and when nifedipine is given with magnesium. This BP is not low.
+  - c2 now names its bounded domains before Submit: "Magnesium check: neuromuscular, respiratory, or renal clearance" (镁监测：神经肌肉、呼吸或肾脏清除). r1's c1-only key therefore rests on the item's stated definition, not on excluding BP from safety monitoring. The same applies to r6.
+  - The rationale, byChoice r2–r6, the strategy and the parent rationale all use the domain names. The parent rationale adds "while BP stays under close watch".
+- **Gemini: c3 renders first** (`src/App.tsx` renders storage order c3/c2/c1), so "Neither of these at this time" had no antecedent. c3 is now self-contained: "Neither a response marker nor a magnesium check" (既不是治疗反应指标，也不是镁监测指标). The rendered header order on the r3 build is confirmed as c3, c2, c1.
+- **Fingerprint:** `c9b274835f7d1cb9` → `fnv1a64-v1:5a778e562f778e44`.
+- **Scoring (pinned scorer):** key P6 7/7 and whole case 23/23. r3 with c1 only, r3 with c3 added, r1 with c2 added and r6 as c2 each score 6/7. The old key scores 5/7, and every column scores 1/7.
+- **Rendered check:** file:// build of `645795e`, Live answer, EN/ZH, every reveal opened.
+  - After Submit, all r3 P6 strings render, and none of the r2 strings do ("not one of the bedside checks", BP 不属于, the old c2/c3 labels).
+  - P4 stable-ID D's full EN and ZH render after reveal.
+  - The pre-Submit path walk (EN and EN/ZH: 1→6, 6→4→5, 6→1, 3→2→1) is unchanged at 0/1/2/2/2/3, with only the known "2:30 PM" false positive from "12:30 PM".
+- **Checks:** validate-bank (797 OK), audit GATE PASSED, census:check up to date, schema-bank, case-completeness, audit-stage-refs, text-hygiene, exam-layout, grading and review-memory all pass. The build passes.
 
