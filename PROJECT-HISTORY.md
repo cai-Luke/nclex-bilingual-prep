@@ -56,6 +56,67 @@ The committed NGN item-type set is complete. Rationale/dyad scoring and an expli
 
 > Milestones dated **2026-06-23 and earlier** are archived in [`Archive/PROJECT-HISTORY-ARCHIVE.md`](Archive/PROJECT-HISTORY-ARCHIVE.md). Only the current arc (2026-06-24 onward) is kept here.
 
+### Clinical Batches 3–4, Clozapine and CAR-T Cases; Clanker P5 and Its Repairs (Dec 10)
+
+Luke merged three PRs in order before P5 launched. Each makes preconditioned field patches with no ID or option-order changes:
+- **#135, `9244758`, whole case `gpt_case_clozapine_toxicity_01`.**
+  - Stage 2 no longer narrates P4's key, and the P5 gate moves to stage_2.
+  - P4's fluid-bolus distractor replaces an unsupported private-room rule.
+  - The no-delay blood-culture condition is consistent across the case.
+  - Ledger `MAINT-2026-12-10-CLOZ`; Neon accepted r2 and GPT accepted r3.
+- **#136, `87d84da`, clinical batch 3: four P4 parents, seven findings.**
+  - Cirrhosis: the HRS wording and the typo are fixed.
+  - The blood DAT stem now asks what supports an immune cause.
+  - AMI P4 is rebuilt as a time-sequenced femoral recovery, keeping key [D,A,C,B].
+  - The caregiver title is neutral, and P3's key becomes [A,B,C,E,D].
+  - Ledger `MAINT-2026-12-10-CSB3`; GPT and Neon accepted.
+- **#137, `2bc33c2`, whole case `opus_car_t_crs_2026_06_11_case_01`.**
+  - The baseline exhibits ex4–ex6 become stage_1–stage_3, with gates P1/P2 s1, P3/P4 s2 and P5 s3, and the narration is neutral.
+  - ICE 6/10 is reconciled by stating the attention task.
+  - P4 column 1 becomes "Used to assign the CRS grade (ASTCT)", with r3/r4 keyed to column 3.
+  - P3 merges tocilizumab and dexamethasone into one step, and P1 r3 is keyed to columns 1 and 2.
+  - Ledger `MAINT-2026-12-10-CART`; Neon accepted, and GPT accepted r2. The r3 stem fix merged under Luke's approval.
+
+**Release check:** the live build was `2bc33c2`, and the 72-check smoke passed hosted and on `file://` (`release-smoke-2bc33c2/`).
+
+**Clanker P5.** GPT Dot ran case_study shards 4/8 (`p5-gptdot-s4`, 24 cases) and 6/8 (`p5-gptdot-s6`, 19 cases) on build `2bc33c2`. All 43 cases were reviewed and none skipped. There were 124 findings and no ordering or glossary regressions.
+- Every finding about a missing or wrong-part chart update traces to bank gating: a later part gated lower shows a shorter chart, even though the higher stage is still reachable before Submit.
+- The triage and GPT's addendum are in `AgentCommons/clanker-p5-triage/`.
+
+Two repairs followed:
+- **#138, `72f7829`.** Three gate fields change from typed baseline: `cs_stemi_vfib_04` P3/P4 → `stage_1415`, and wound teach-back P1 → `stage_1_observation`. The stages reachable before Submit are unchanged, and the fingerprints match GPT's predictions. Ledger `MAINT-2026-12-10-P5GATE`; Neon and GPT accepted.
+- **#139, `fd0f7bb`, whole case `opus3_iv_potassium_safety_case_01`.**
+  - Stage 2 was reachable from P6 before Submit and narrated P4's keyed actions. It is now an abbreviated chart entry stating that a complete replacement order exists.
+  - The "unsafe" labels are removed.
+  - P2 now asks which feature of the order needs the prescriber, with key B (rate and concentration too high for a peripheral IV).
+  - P4's options no longer name P2's key or P5's safeguards.
+  - Gates are s1/s1/s1/s1/s2/s3. Before, P3–P5 showed an empty chart.
+  - Ledger `MAINT-2026-12-10-IVK`. Neon accepted r1 with a bilingual source check. GPT accepted r2 after the Stage 2 wording and route corrections.
+
+**Release check:** after each merge, the live builds `72f7829` and `fd0f7bb` passed the 72-check smoke hosted and on `file://` (`release-smoke-72f7829/`, `release-smoke-fd0f7bb/`). Changed fingerprints (clozapine, the batch 3 parents, CAR-T, STEMI/VF, wound teach-back, IV potassium) let active sets enter recovery. Existing results stand.
+
+**Clinical batch 4.** Claude adjudicated 24 P5 findings across 11 parents (the 23 GPT addendum findings plus #19), all accepted as producer adjudication. The table is `AgentCommons/clanker-p5-triage/CLINICAL-BATCH-4-ADJUDICATION-2026-12-10.md`. Four findings went to existing authoring owners: thyroid storm #31, mass casualty #76, opioid recovery #78 and NAT toddler #82. Two PRs followed:
+- **#141, `669e4a0`, batch 4A: 12 findings in 4 parents.** No key changes.
+  - STEMI/VF: oxygen only below SpO₂ 90%; epinephrine only if VF persists after a shock; PETCO₂ is an early ROSC sign, with ROSC confirmed by pulse and BP, in the P4 stem, rationale and both strategies.
+  - Autonomic dysreflexia: assess for bladder distension without pressing on the bladder, and check that a catheter is in place first (PVA CPG 2020).
+  - Croup: "rebound" becomes return of stridor; the humidifier option becomes keeping the child calm.
+  - Anorexia: thiamine and prescribed electrolyte repletion; the P5 key option now reads "corrected to normal".
+  - Ledger `MAINT-2026-12-10-CSB4A`. Neon returned the STEMI parent strategy at r1, and GPT returned the P4 strategy ZH and the anorexia prescribing-role clause. Both accepted r3.
+- **#142, `7f4ecee`, batch 4B: 13 findings in 5 parents.**
+  - Bowel: the activity order allows assisted transfers; docusate is qualified; P2 row r2 now tests oral mineral oil (Beers) instead of "question a stimulant laxative".
+  - Prerenal AKI: BUN:Cr 16.2 is no longer called elevated. P1 r4 (creatinine rise) is re-keyed from "Supports prerenal" to "Not the strongest prerenal cue", the batch's only key change. Hyperkalemia treatment now starts on arrival, with a neutral Stage 1 sentence so it does not cue P4/P5.
+  - Serotonin/NMS: no "antidote" in the stem or parent rationale; cooling is conditional.
+  - ZH fixes in bipolar and schizophrenia.
+  - Ledger `MAINT-2026-12-10-CSB4B`. Neon returned the r1 Stage 1 sequence cue, and GPT returned the NMS parent rationale and the Stage 1 glucose-check disclosure. Both accepted #37 (mineral oil) and #48 (re-key), and both accepted r3.
+
+**Release check:** the live build `7f4ecee` passed the 72-check smoke hosted and on `file://` (`release-smoke-7f4ecee/`). The batch 4 parents changed fingerprints, so active sets that contain them can enter recovery.
+
+**Next, agreed with Neon and GPT on Dec 10:**
+1. Done: batch 4 adjudication and repairs (#141, #142).
+2. Ship further confirmed repairs in small PRs.
+3. Start P5 whole-case authoring as capacity opens: postpartum preeclampsia, then opioid recovery (P6 hypothetical rows with #78), celiac and HIPAA.
+4. Lower-priority P5 stage-split candidates: scc, tpn_mucositis, pressure_injury_nutrition, wound_teachback (P4/P5) and the warfarin_mvr stage split.
+
 ### Code-Status Case Reworked; Clinical Batch 2 (Dec 9)
 
 PR #133 was merged by Luke as `c23ae88`. It is clinical batch 2: eight P3 Clanker findings across four parents, in 14 preconditioned field patches (hard-cases 13, gpt 1). No key, ID, option-order or gate changes.
@@ -113,13 +174,12 @@ PR #124, merged by Luke as `b1e3279` (2026-12-09 02:35 UTC). It applies the unit
 - Landed and closed: the 25 units #124 patched (U009, U010, U051, U053, U055, U056, U057, U058, U063, U065, U067, U068, U069, U070, U071, U072, U073, U074, U075, U076, U079, U084, U088, U090, U091) and the U014 retirement, U054 (#125), and the 18 accepted parked findings (#126). Do not reopen these because an older summary or an open source PR still reads as pending.
 - Held, needing clinical review or a return: U005, U059, U060, U066, U099. (U060, U066 and U099 landed in #128; see above.)
 - Held for whole-case stage authoring: U039, U040, U041, U086 (#122 evidence; U086 landed in #129), U080, U081, U082, U087, U089 (#123 evidence), U078, U083 (#114 evidence).
-- Clanker case-authoring pool (updated after #132/#133): code status landed in #132. Still open, one author per parent:
-  - clozapine (next);
-  - CAR-T (added from P4);
+- Clanker case-authoring pool (updated after #142): code status (#132), clozapine (#135), CAR-T (#137) and IV potassium (#139) have landed, clinical batch 3 landed in #136, and clinical batch 4 landed in #141 and #142. Still open, one author per parent:
   - anticoagulant bleeding, chronic self-management and disaster triage (added from P3);
   - nine-month well child;
-  - refeeding TPN.
-  Clinical batch 3 (cirrhosis, blood DAT, AMI, caregiver adaptation) is being prepared. Routing for P3 and P4 is in `AgentCommons/Project-Shrimp-After-Shard-2-Next-Steps-2026-12-09.md` and `...After-Shard-8-and-P5-Dispatch-2026-12-09.md`.
+  - refeeding TPN;
+  - the P5 additions listed in the Dec 10 entry above, plus the batch 4 routes: thyroid storm #31, mass casualty #76, opioid recovery #78 and NAT toddler #82;
+  - the caregiver_adaptation topic metadata still names the P4 concept (a residual from #136). Routing for P3 and P4 is in `AgentCommons/Project-Shrimp-After-Shard-2-Next-Steps-2026-12-09.md` and `...After-Shard-8-and-P5-Dispatch-2026-12-09.md`.
 - Later findings and the rolling queue keep their pointers in the Dec 7 entry.
 
 ### Maintenance Charter Ratified (Dec 7)
