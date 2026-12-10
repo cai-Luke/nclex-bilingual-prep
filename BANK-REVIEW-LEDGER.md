@@ -3795,9 +3795,59 @@ C is neither longest nor shortest in either language. Its only stem overlap (ins
 
 **Learner history:** All keys and IDs are preserved, and existing results stand. P3's distractor texts now carry different errors, so a stored wrong answer on P3 refers to the earlier wording. The case fingerprint changes because stems and options changed, so active sets that include the case can enter recovery.
 
+## MAINT-2026-12-10-CLOZ — Whole-case repair: `gpt_case_clozapine_toxicity_01`
+
+**Producer:** Claude (Opus 5.5). **Independent review:** At r1 (`905b779`), Neon (Gemini) requested changes R135-01 to R135-04 and GPT requested changes R1–R3 (AgentCommons/Project-Shrimp-PR-135-Independent-Review-2026-12-09.md). At r2 (`ac66831`), Neon approved. GPT accepted R1–R3 but asked for one more correction: P3 by-choice C ruled out a viral illness outright, when viral infection and neutropenia can coexist (AgentCommons/Project-Shrimp-PR-135-136-Targeted-Re-review-2026-12-09.md). r3 uses GPT's exact EN/ZH wording, which treats a viral cause as possible but warns that assuming one could delay care ([r3 patch](scripts/patches/2026-12-10-case-clozapine-r3.ts), 1 op, feedback only, no fingerprint change). It also removes an inaccurate ledger aside about rectal temperatures. GPT accepted r3 at `0d484a6` (AgentCommons/Project-Shrimp-PR-137-Targeted-Re-review-2026-12-09.md, companion section). Merged with Luke's approval as `9244758`.
+
+**Scope:** The r1 patch makes 26 preconditioned `setValue` operations and the r2 patch makes 18, all in `gpt-canonical.json`. Keys, IDs, option IDs and their order, and stage IDs are unchanged. One gate changes in r2 (P5). Patches: [r1](scripts/patches/2026-12-10-case-clozapine.ts), [r2](scripts/patches/2026-12-10-case-clozapine-r2.ts). Sources for this repair: the P3 Clanker findings (3), and GPT's after-Shard-2 and after-Shard-8 handoffs. The latter adds the P6/Stage 3 route.
+
+Gates (r2): P1–P5 `stage_2`, P6 `stage_3`. Every stage is reachable before Submit.
+
+- **Stage 2 narrated P4 A.** The sentence "the nurse immediately initiates the facility's neutropenic-precautions protocol" is removed in EN and ZH. The findings are unchanged.
+- **Stage 3, reachable through P6.** Stage 3 narrated:
+  - clozapine held and provider notified (P3 key);
+  - cardiac monitoring and oxygen (P4/P5);
+  - cultures and antibiotics (P4/P5);
+  - cardiology recommending serial troponins (P4 D);
+  - the neutropenic-precautions protocol (P4 A).
+
+  It now gives only the four-hour reassessment that P6 needs: vital signs on 2 L/min oxygen, chest pressure, echocardiogram and repeat labs. The stage and exhibit titles no longer say "after initial actions". The oxygen stays because P6 A and D rely on improvement with oxygen.
+- **P4 stem.** "After holding clozapine and notifying the provider" gave P3's key and P5's first steps. It now reads "Over the next several hours…".
+- **P4 overlap with P5.** P5's tiles showed P4 B (cultures before antibiotics) and C (monitoring and oxygen), and they refuted P4 E (give the next dose) and F (delay antibiotics). P4 keeps key A, B, C, D with new content that P5 doesn't show:
+  - B: monitor intake/output and daily weight for fluid overload;
+  - C: limit exertion to reduce myocardial oxygen demand;
+  - E (distractor): hourly brisk walking;
+  - F (distractor): r1 used a shared-room move; r2 replaces it (see below).
+  - A (precautions) and D (serial biomarkers, ECG, echo, cardiology) are unchanged. The rationale and explanations are rewritten.
+  - Activity restriction in acute myocarditis follows the [2024 ACC Expert Consensus Decision Pathway on myocarditis, key points](https://www.acc.org/latest-in-cardiology/ten-points-to-remember/2024/12/09/21/53/2024-acc-ecdp-on-myocarditis), which restricts exertion during active myocarditis.
+- **P3 under the P5 tiles.** P5 shows holding and notifying, so P3's distractors now also hold clozapine:
+  - B: neutropenia only, and waits for the next ANC before notifying.
+  - C: myocarditis only, and treats the fever as a separate viral illness.
+  - D (metabolic) and E (anxiety) are unchanged.
+  - The old B (give the next dose) and C (anticholinergic first) are replaced. P5 tile B is now "Notify the provider using focused SBAR", without listing the findings that pointed to two toxicities.
+- **P5 stem.** "Neutropenic precautions are in place" gave P4 A. It now reads "The Stage 2 results have just come back, and the scheduled clozapine dose has not been given."
+- **Cultures/antibiotics exception (P3 finding).** P5 tile E now reads "…promptly, after cultures if they can be drawn without delaying therapy", and byChoice D adds "as long as drawing them does not delay therapy". The P5 overall rationale already had "when possible". P4 no longer carries a cultures option.
+
+**r2 (both reviews):**
+- **P4 F (GPT R1).** The shared-room distractor and its explanation relied on a universal private-room rule. IDSA's febrile-neutropenia guideline (section XII) says patients with neutropenia other than HSCT recipients do not need a single room, and CDC's Protective Environment is HSCT-specific. F is now "Anticipate a rapid 2-liter normal saline bolus to bring down the heart rate". It is wrong from the displayed data: BP 110/70 (not hypotensive), with S3, crackles, ankle edema and BNP 420, which indicate congestion ([2022 AHA/ACC/HFSA HF guideline](https://www.jacc.org/guidelines/doi/10.1016/j.jacc.2021.12.012)). P5 has no fluid tile, so this doesn't recreate the P4/P5 overlap. The by-choice explanation is rewritten EN/ZH.
+- **Stage 3 diagnosis (GPT R2, Neon R135-04).** The echo line drops "consistent with acute myocarditis" / "符合急性心肌炎", keeping the objective LVEF 45%, hypokinesis and effusion that P6 needs. P6 C now says "support cardiac recovery" instead of "myocarditis recovery". P6 A and D say "the acute problems" instead of "the toxicities", which told P3 there were two drug toxicities. These were the remaining diagnostic labels on the P6 route.
+- **Culture timing (GPT R3, Neon R135-02).** P5's stem adds the premise "Blood cultures can be drawn right away", so the ordinary D→E order (kept) holds within the item. The parent rationale, the P5 overall explanation, by-choice E and the P5 strategy now carry the no-delay condition in EN and ZH ([SSC 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8486643/): cultures first if there is no substantial delay). Tile E and by-choice D already carried it.
+- **P4 teaching metadata (Neon R135-01).** The P4 strategy no longer teaches cultures, antibiotics and telemetry. The P4 glossary is now neutropenic precautions, myocardial oxygen demand and echocardiography. The blood-culture and empiric-antibiotic entries move to P5, and the culture entry carries the no-delay condition.
+- **P5 gate (Neon R135-03).** P5 moves from typed baseline to `stage_2`. Its stem refers to the Stage 2 results, but its own chart showed only Day 1 data. Stage 2 was already reachable from P1–P4 and P6, so the move exposes nothing new. It follows from what P5 needs, not a mechanical gate increase.
+- **Polish (Neon).** P4 B now starts I&O and daily-weight monitoring, which fits "over the next several hours". P4 E's Chinese uses 患者. P3 by-choice C drops "minor", matching option C.
+
+**Known qualifications (corrected in r2):**
+- **P5 tile membership.** P5 tiles open shuffled (#113/#127), so P5 does not show the keyed order before Submit. What it shows is membership: holding the drug, notifying the provider, oxygen with cardiac monitoring, cultures and antibiotics are all time-critical now. That membership works against P3 B (waits to notify, treats only the neutropenia) and P3 C (treats the fever as a separate viral illness). A residual hint toward P3 A remains.
+- **Myocarditis is still visible as a hypothesis.** It appears in sibling P2 options (B, C) and in the baseline policy ("suspected myocarditis"). Stage 3 still shows objective cardiac data: LVEF 45%, hypokinesis, effusion and rising troponin. These undercut P3 B's omission of myocarditis, but no reachable text now states the diagnosis.
+- **Partial support for P4 D.** Stage 3's echo and repeat troponin partly corroborate P4 D. P6 needs those values, so they stay.
+- **Wrong options mention precautions.** P2 C and P3 B mention neutropenic precautions inside wrong options. This is mild.
+- **P6 F implies a stop.** P6 F ("can be restarted now") implies clozapine was stopped. P3 A, B and C all hold it, so F does not separate them.
+
+**Learner history:** All keys and IDs are preserved, and existing results stand. P3 and P4 options (and, in r2, P4 F, P5's stem and gate, and P6 A/C/D) now carry different content, so a stored answer on those parts refers to the earlier wording. The case fingerprint changes, and active sets that include the case can enter recovery.
+
 ## MAINT-2026-12-10-CSB3 — Clinical batch 3: four P4 parents, seven findings
 
-**Producer:** Claude (Opus 5.5). **Independent review:** at r1 (`043b500`), Neon (Gemini) accepted all four parents subject to R136-01, a DAT wording fix. GPT accepted cirrhosis and DAT, accepted the AMI sequence subject to precision and citation edits (R2), and returned caregiver P3 under R1 (AgentCommons/Project-Shrimp-PR-136-Independent-Review-2026-12-09.md). r2 addressed all three. At r2 (`db8438d`), GPT accepted all four parents for the seven findings (AgentCommons/Project-Shrimp-PR-135-136-Targeted-Re-review-2026-12-09.md). Neon approved everything except R136-02: caregiver P3 by-choice E named the bare stored option ID "C". Ordered-response badges follow the deranged display order, so badge C never shows stored option C. r3 names the step instead ([r3 patch](scripts/patches/2026-12-10-clinical-batch-3-r3-gpt.ts), 1 op, feedback only, no fingerprint change). Luke merges.
+**Producer:** Claude (Opus 5.5). **Independent review:** at r1 (`043b500`), Neon (Gemini) accepted all four parents subject to R136-01, a DAT wording fix. GPT accepted cirrhosis and DAT, accepted the AMI sequence subject to precision and citation edits (R2), and returned caregiver P3 under R1 (AgentCommons/Project-Shrimp-PR-136-Independent-Review-2026-12-09.md). r2 addressed all three. At r2 (`db8438d`), GPT accepted all four parents for the seven findings (AgentCommons/Project-Shrimp-PR-135-136-Targeted-Re-review-2026-12-09.md). Neon approved everything except R136-02: caregiver P3 by-choice E named the bare stored option ID "C". Ordered-response badges follow the deranged display order, so badge C never shows stored option C. r3 names the step instead ([r3 patch](scripts/patches/2026-12-10-clinical-batch-3-r3-gpt.ts), 1 op, feedback only, no fingerprint change). GPT accepted r3 at `c0deef7`. Merged with Luke's approval.
 
 **Scope:** The patches make 18 preconditioned `setValue` operations: 2 in `gemini-canonical.json`, 10 in `hard-cases-canonical.json` and 6 in `gpt-canonical.json`. IDs, option IDs, option storage order and gates are unchanged. One key changes (caregiver adaptation P3). Patches: [gemini](scripts/patches/2026-12-10-clinical-batch-3-gemini.ts), [hard-cases](scripts/patches/2026-12-10-clinical-batch-3-hard-cases.ts), [gpt](scripts/patches/2026-12-10-clinical-batch-3-gpt.ts); r2 adds 7 ops: [hard-cases r2](scripts/patches/2026-12-10-clinical-batch-3-r2-hard-cases.ts), [gpt r2](scripts/patches/2026-12-10-clinical-batch-3-r2-gpt.ts). Selection follows GPT's after-Shard-8 dispatch, section 4. These are producer adjudications and proposals, not accepted remedies.
 
