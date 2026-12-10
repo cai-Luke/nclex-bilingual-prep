@@ -3917,3 +3917,49 @@ Gates (r2): P1–P5 `stage_2`, P6 `stage_3`. Every stage is reachable before Sub
 - The parent and P1 strategy still say "unfolding"/"Stage", which is now accurate.
 
 **Learner history:** IDs are preserved and existing results stand. The case fingerprint changes (stems, options, P4 column and key, stage structure), so active sets with the case can enter recovery. Stored P4 answers were graded under the old key for r3/r4. In r2, P1's r3 key gains col2 and its column 3 label changes, and P3 loses option s4 (its key becomes four steps), so stored P1 and P3 answers refer to the earlier versions.
+
+## MAINT-2026-12-10-IVK — Whole-case repair: `opus3_iv_potassium_safety_case_01`
+
+**Producer:** Claude (Opus 5.5). **Scope approval:** GPT's P5 triage addendum, section 2, greenlit by Luke. **Independent review:** pending.
+
+**Scope:** 19 preconditioned `setValue` operations, all in `hard-cases-canonical.json` ([patch](scripts/patches/2026-12-10-case-iv-potassium.ts)). IDs, option IDs, keys, scoring and `structuredMeasurements` payloads are unchanged. Part 2's option texts, rationale, strategy, glossary and `ngnSkill` change, so the part now tests a different construct. Sources:
+- P5 Clanker triage, shard 6 Case 13: finder #115 (Part 5 lacked the order it asks about), #116 (overview labelled the order unsafe), and the triager's sibling disclosure (Stage 2 narrated Part 4's key).
+- GPT's addendum (summary and Stage 1 heading; Part 2/Part 4 overlap; Part 5 copying).
+
+**Exposure before repair:**
+- Part 6 (gate `stage3`, unchanged since the case was added) makes Stage 2 reachable before Submit. Stage 2 said "The nurse holds the original potassium order, keeps the client on telemetry, assesses the IV site and renal status, and calls the provider and pharmacist". These are Part 4's keyed steps A, B and C in order.
+- The rest of Stage 2 listed the pump, the independent double-check and the hourly site checks that Part 5 keys.
+- The PR 112 "keep" note reviewed Stage 1 only.
+
+**Changes:**
+- **Labels.** The summary ("preventing harm from an unsafe … order") and the Stage 1 heading ("unsafe order") are now neutral in EN and ZH. The Stage 2 heading ("Order clarified before administration") and exhibit title ("Clarified replacement plan") now name the 0730 order only.
+- **Stage 2 content.** It now states only these facts:
+  - a new potassium chloride order replaces the Stage 1 potassium order, as premixed bags for the peripheral IV, 4 doses;
+  - magnesium continues;
+  - repeat potassium and magnesium are due 2 hours after the fourth dose;
+  - the first bag has not been started.
+
+  The nurse's completed actions are removed. The per-bag dose, volume and hourly schedule are also removed, because comparing them with Stage 1 would settle Part 2. The pump and double-check are left for Part 5 to test.
+- **Part 2 (construct change).** The old question ("which action first": hold and clarify) was settled by Part 4's sequence, and by every later part that refers to a replacement order. It now asks which feature of the potassium order must the provider change before the nurse can give it.
+  - Key B (unchanged ID): "The infusion rate and concentration are too high for a peripheral IV."
+  - Distractors test other order elements, each appropriate as written: the 0.9% sodium chloride diluent rather than dextrose; the 40 mEq total for a potassium of 2.8 mEq/L; magnesium ordered at the same time.
+  - The pump and double-check were tried as distractors and dropped, because they would cue Part 5's options A and E.
+  - `ngnSkill`: take_action → analyze_cues.
+  - Clinical basis: 40 mEq/250 mL over 2 h is 20 mEq/hr at about 160 mEq/L. Peripheral potassium is usually limited to about 10 mEq/hr at a lower concentration, and the diluent should be dextrose-free ([CEC NSW High-Risk Medicines Standard: Potassium (intravenous)](https://www.cec.health.nsw.gov.au/keep-patients-safe/medication-safety/high-risk-medicines/potassium)). This is the claim the case already made about the original order, now stated in Part 2's rationale.
+- **Part 3:** the stem says "The Stage 1 potassium order …" instead of "The original order …". The gate moves from baseline to `stage1`.
+- **Part 4:**
+  - Option C no longer names "route/rate/concentration" (Part 2's key). It now reads "…request a revised potassium order before administration."
+  - Options D and E no longer list the double-check, pump, telemetry, IV-site and repeat-lab monitoring that Part 5 keys. D now reads "Obtain the pharmacy-prepared potassium product for the new order." E reads "Begin the new potassium infusion and reassess the client."
+  - The post-Submit rationale still teaches those safeguards. The key [A,B,C,D,E] is unchanged. The gate moves from baseline to `stage1`.
+- **Part 5:** the stem names "the Stage 2 potassium order". The gate moves from baseline to `stage2`.
+- **Gates:** P1–P4 `stage1`, P5 `stage2`, P6 `stage3`. Before the repair, P3–P5 showed an empty chart, because baseline has no exhibits.
+
+**Residual hints (documented, as the addendum asks):**
+- Part 4's option B ("verify telemetry is active … assess the peripheral IV site") and Stage 3's burning and redness support Part 5's options B and C. The learner still has to choose the pump (A) and per-bag verification (E), and reject IV push (D).
+- Stage 2's repeat-lab order supports Part 5's option F.
+- Part 4 (hold, request a revised order) and Stage 2 (a replacement order) confirm that the Stage 1 order is not given as written. Part 2 presupposes this, and asks which feature needs the prescriber. Neither sibling names that feature.
+- Part 6's option A (stop, assess the site) is the Stage 3 decision and is unchanged.
+
+**Rendered check:** Preview Lab, Live answer, on a file:// build. The case was walked in three orders (1→6; 6→2→4; 6→1), in EN and in EN/ZH modes. Each part shows its own gate stage, and all three stages are reachable before Submit. None of these strings appear anywhere on the pre-Submit card: "unsafe", 不安全, "holds the original", 暂停原氯化钾医嘱, "independent double-check", 双人核对, "Order clarified", 澄清后, "20 mEq/hr", "route/rate/concentration", "calls the provider and pharmacist", or the old per-bag dose strings.
+
+**Learner history:** IDs are preserved and existing results stand. The case fingerprint changes, so active sets that contain the case can enter recovery. Part 2 keeps key B, but stored Part 2 answers responded to a different question. No other key changes.
