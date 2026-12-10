@@ -4082,3 +4082,76 @@ Gates (r2): P1–P5 `stage_2`, P6 `stage_3`. Every stage is reachable before Sub
 - prerenal: P1 key and stages.
 
 Active sets that contain these cases can enter recovery. Stored prerenal P1 answers were graded with r4 = c1, and stored bowel P2 answers responded to the old stimulant row.
+
+## MAINT-2026-12-10-PPE — Whole-case repair: `gpt_2026_06_16_case_postpartum_preeclampsia_severe_01`
+
+**Producer:** Claude (Opus 5.5). **Independent review:** pending. A substantive non-Claude review is required before merge. Brief: GPT's postpartum preeclampsia authoring brief (2026-12-10), relayed by Luke. Findings: Neon's P5 findings #42–#45 and the P5 triage addendum (`AgentCommons/clanker-p5-triage/`).
+
+**Scope:** 29 preconditioned `setValue` operations on this one parent in `gpt-canonical.json` ([patch](scripts/patches/2026-12-10-case-postpartum-preeclampsia.ts)). Base `main` is `9f7f379`, bank blob `988216a`. Each op's `note` gives the problem and source.
+- Unchanged: IDs, option/row/column IDs, storage orders (P4 `A,D,C,B`; P5 `C,D,F,A,E,B`), numerical clinical facts, and all three structured panels (baseline labs, 10:15 vitals, 12:15 labs).
+- No other question in any bank changes. This was checked by comparing every other record to `main`.
+
+**Chart changes:**
+- **Title and summary.** These named exactly P1's keyed findings and none of its distractors. Both are now neutral.
+- **Stage 2.** The heading changes from "Acute treatment initiation" to "Orders and laboratory results". The orders exhibit, previously titled "… and early response", is now "Provider orders at 11:30 AM".
+  - It keeps the drug, formulation, dose, route, loading duration and maintenance rate: magnesium sulfate 4 g IV over 20 min, then 2 g/hr; nifedipine IR 10 mg PO, one dose. This matches [ACOG PB 222](https://s3.amazonaws.com/cdn.smfm.org/media/4542/ACOG_Gestational_Hypertension_and_Preeclampsia.pdf), which gives a 4–6 g load and 1–2 g/hr.
+  - It adds strict I&O with hourly Foley output from 11:30.
+  - Removed:
+    - the medication purposes, which answered P4;
+    - "by pump" and the 11:40/11:45 administration, which answered P5 A and B;
+    - the precaution list and the every-5-minutes BP schedule, which answered P5 C and D;
+    - the early-response block.
+  - The breastfeeding exhibit keeps only the patient's question. The nurse's answer, which eliminated P4 distractor D, now sits in P4's feedback.
+- **Stage 3.** The heading "Reassessment and stabilization" is now "1:30 PM reassessment".
+  - The record is now neutral and ends at 1:30 PM: BP 142/90 at 1:00; and at 1:30, BP 138/88, headache 4/10, no visual spots, edema unchanged, DTRs 2+ with no clonus, RR 16, alert and oriented.
+  - Hourly urine output is 60 mL for 11:30–12:30 and 45 mL for 12:30–1:30. The 150 mL initial Foley drainage stays separate in Stage 1, and the intervals start before magnesium (11:40), so no two post-magnesium hours are implied.
+  - Removed: "magnesium continues", the 2:00 and 2:30 PM BPs, and the provider plan (24-h magnesium, nifedipine ER for maintenance, repeat HELLP panel).
+  - The teaching-needs exhibit (questions only) is kept. No part tests it, and it answers nothing.
+- **Small fixes.** The baseline ZH for docusate is now 多库酯钠 (it was 十二烷基磺基琥珀酸钠, a different compound). The Stage 1 temperature now reads 98.8 °F (37.1 °C).
+
+**Item changes:**
+- **P1.** The stem no longer names "preeclampsia-with-severe-features", which presupposed P3. It now asks which findings together require immediate evaluation. The rationale states that edema is a supporting warning sign, not an ACOG criterion. The key s1–s4 is unchanged.
+- **P2.**
+  - byChoice r1 defines severe range as SBP ≥160 **or** DBP ≥110 (ACOG PB 222), with no four-hour wait.
+  - The r3 feedback and the rationale say hyperreflexia with clonus is not a formal criterion but is an immediate-treatment cue, which matches column c1's label. The key is unchanged.
+- **P3.** The stem and rationale now cite "the ED assessment and the 12:15 PM laboratory results" instead of the now-removed "Stage 2 assessment". The key is unchanged.
+- **P4.**
+  - Breastfeeding counseling now appears in the rationale and in D's feedback. Nifedipine and magnesium sulfate are generally compatible with breastfeeding ([LactMed nifedipine](https://www.ncbi.nlm.nih.gov/books/NBK501047/), [LactMed magnesium sulfate](https://www.ncbi.nlm.nih.gov/books/NBK501339/)), and lactation support may still be needed.
+  - The gate moves from baseline to `stage2`. The key A is unchanged.
+- **P5.**
+  - The stem now reads "At 11:40 AM, the nurse begins carrying out the 11:30 AM orders". It no longer asserts "confirmed severe-range BP and seizure risk".
+  - Option `D` now reads "Recheck BP 20 minutes after the nifedipine dose and continue frequent BP checks per protocol". Its old exact every-5-minutes schedule lost its source once the order detail was removed. ACOG PB 222 Table 3 says to repeat immediate-release nifedipine in 20 minutes if needed.
+  - The rationale adds ACOG's concurrent-treatment teaching: give the antihypertensive first if both drugs cannot be started together.
+  - The gate moves from baseline to `stage2`. The key A,B,C,D is unchanged.
+- **P6 (key change).**
+  - The old columns overlapped: "Improvement or no magnesium toxicity" and "Continue close monitoring" (every parameter needs monitoring, and adequate output is also reassuring). The new columns classify each finding's role:
+    - `c1` "Shows how the preeclampsia is responding (BP or neurologic)";
+    - `c2` "Magnesium sulfate safety check";
+    - `c3` "Not an acute response or safety marker".
+  - The selection mode changes from `single_per_row` to `multiple_per_row`.
+  - New key: r1 c1; r2 c1; r3 c1+c2 (clonus resolution shows less CNS irritability, and present DTRs are the bedside toxicity check, which PB 222 places at about 9 mg/dL for reflex loss); r4 c2 (was c1); r5 c2; r6 c3.
+  - Rows r2, r4 and r5 now match the 1:30 record. 45 mL/hr stays framed as adequate now, and the feedback makes no categorical "no toxicity" claim.
+  - The gate moves from `stage2` to `stage3`. PR #112 had capped it at stage2 because Stage 3 disclosed P4/P5. That disclosure is now removed.
+- **Parent rationale.** Edema and clonus are now described as supporting signs, and the reassessment wording matches P6.
+
+**Gate map:** P1 typed baseline, P2 `stage1`, P3 `stage2`, P4 `stage2`, P5 `stage2`, P6 `stage3`. Staged updates visible: 0/1/2/2/2/3.
+
+**Residual hints (adjudicated, not changed):**
+- P3's cloze says "postpartum hypertension without severe features is less likely because …". It presupposes severe features, which supports P1 and P2 rows r1–r3. This is inherent to P3's diagnostic construct. P2 still asks for each cue's role (proteinuria supportive, pending labs not delaying), which P3 does not settle.
+- P4 distractor B and P5 distractor E test the same misconception, delaying nifedipine until the magnesium load ends. This is redundancy between unmarked alternatives; neither asserts the answer. P4's options name medication purposes only as alternatives.
+- The chart chronology (orders at 11:30, labs at 12:15) shows treatment starting before results return. This matches P2 r5 and is the clinically correct timeline, which the brief requires.
+- P6's column labels mention preeclampsia response and magnesium safety checks, but they do not say which drug lowers BP (P4) or how to give it (P5).
+
+**Rendered check:** file:// build of `4f87bfd`, with a clean tree; build-info `4f87bfdae288…`. Preview Lab, Live answer, unsubmitted, with Show all stages unchecked.
+- Paths walked, in EN and in EN/ZH with every inline Chinese reveal opened: 1→2→3→4→5→6, 6→4→5, 6→1, 3→2→1.
+- Each part showed its gate stage, and visible-stage counts matched 0/1/2/2/2/3.
+- None of these appeared on any pre-Submit chart: medication-purpose text, "by pump", 11:45, padded side rails, every 5 minutes, early response, stabilization, 2:00 PM, maintenance BP, or the breastfeeding answer (EN and ZH strings). One "2:30 PM" hit was a false positive from "12:30 PM".
+- None of these appeared on any pre-Submit card: the old title/summary, P1's "preeclampsia-with-severe-features", P5's "confirmed severe-range BP", or "second hour".
+- After answering with the key and submitting: 23/23. P2's threshold feedback (EN/ZH), P4's lactation feedback, P5's 20-minute recheck feedback and P6's new columns and feedback (EN/ZH) all render.
+
+**Checks:** validate-bank (gpt, 797 OK), audit GATE PASSED, census:check up to date (no movement), schema-bank, case-completeness, audit-stage-refs, text-hygiene, exam-layout, grading and review-memory all pass. The build passed.
+
+**Learner history:** IDs are preserved, and existing results stand.
+- The parent fingerprint changes from `fnv1a64-v1:723821ab8b41a8b1` to `dd4a13ac6a69eba3`, so active sets that contain the case can enter recovery.
+- Stored P6 answers were graded single-per-row against the old column meanings. Under the new key they would mean something different, and P6's possible points rise from 6 to 7 cells under plus/minus row scoring.
+- Stored P5 answers that selected option D chose the old every-5-minutes wording; D is still keyed correct.
