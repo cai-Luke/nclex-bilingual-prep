@@ -56,9 +56,28 @@ The committed NGN item-type set is complete. Rationale/dyad scoring and an expli
 
 > Milestones dated **2026-06-23 and earlier** are archived in [`Archive/PROJECT-HISTORY-ARCHIVE.md`](Archive/PROJECT-HISTORY-ARCHIVE.md). Only the current arc (2026-06-24 onward) is kept here.
 
+### Code-Status Case Reworked; Clinical Batch 2 (Dec 9)
+
+PR #133 was merged by Luke as `c23ae88`. It is clinical batch 2: eight P3 Clanker findings across four parents, in 14 preconditioned field patches (hard-cases 13, gpt 1). No key, ID, option-order or gate changes.
+- **`cs_ngn_003_child_abuse`:** the subdural-hematoma rationale no longer says high-energy trauma is required. The Chinese reporting standard is now 只要有合理怀疑就应报告，不需要确凿证据.
+- **Pressure injury, LTC and BCC cases:** both now say "nonblanchable" for Stage 1, and blanchable redness is not staged. Stable heel eschar is not removed just to stage it.
+- **`claude_cs_jun06_cdiff_sic_01`:** the strategies and rationales teach a sporicidal disinfectant, with bleach as an example. Hand hygiene comes right after PPE removal and before exit. The P4 stem states that goggles were worn for a splash-risk task.
+
+Neon and GPT accepted the batch at r2 `52ce748`. The record is in ledger entry `MAINT-2026-12-09-CSB2`. Only the C. diff case's fingerprint changes.
+
+PR #132 was merged by Luke as `e1a1f92`. It reworks the whole case `opus2_case_code_status_01` (authoring-pool case B) with 25 preconditioned field patches. No key, ID, option-order or gate changes.
+- **Stage 1 and the baseline:** these no longer narrate P1's documentation key.
+- **Chronology:** the 1030/1100 escalation contradiction is resolved. A critical care physician now arrives at 1040, and neither P4 nor Stage 3 says who called.
+- **P3:** the distractors now test delay and false reassurance, so later reachable material no longer refutes them.
+- **Translation and directive:** hospitalist is translated as 院内专职医师, and the advance directive is completed with the patient, not his daughter.
+
+Neon and GPT accepted the case at r2 `2a94de6`. r3 applied their last wording fixes. The record is in ledger entry `MAINT-2026-12-09-CODE`. The weak hint from the 1040 arrival is a documented qualification.
+
+Release check: the live build is `e1a1f92`. The 72-check ordering and glossary smoke passed on the hosted site and on a `file://` copy (`AgentCommons/pr-130-glossary-evidence-2026-12-09/release-smoke-e1a1f92/`). Clanker P4 (shard 8/8, 11 cases) then ran on that build. Its triage is in `AgentCommons/clanker-p4-triage/`.
+
 ### Postoperative Opioid Case Reworked for Cue-Safe Stages (Dec 9)
 
-PR #129 was merged by Luke as `d119e13`. It reworks the whole case `opus2_case_postop_opioid_respiratory_depression_01` (R3 U086, authoring-pool case A) with 36 preconditioned field patches in one bank. No key, ID or option order changes. Previously every part sat at baseline, so no stage rendered. Now P1–P2 are gated at `stage_0830` and P3–P6 at `stage_0838`. `stage_0855`, which narrates the naloxone doses, stays outside split Study/Clanker navigation. Stacked post-submit review can still show it, and Preview Lab has an inspection override. The 0838 chart, title, summary, P3 stem and P4–P6 no longer narrate sibling answers or name the diagnosis and later actions. P5 now states the naloxone premise without route or dose. POSS is reconciled to 4. The Chinese form cue and the conditional-reassessment wording are fixed. Gemini (Neon) and GPT accepted the case at r2 `5e16d89` after a whole-case bilingual read. The record is in ledger entry `MAINT-2026-12-09-U086`. The fingerprint changes, existing results stand, and active sets can enter recovery. This closes the R3 U086 hold. The rest of the authoring pool (code status, nine-month well child, refeeding TPN) is still open.
+PR #129 was merged by Luke as `d119e13`. It reworks the whole case `opus2_case_postop_opioid_respiratory_depression_01` (R3 U086, authoring-pool case A) with 36 preconditioned field patches in one bank. No key, ID or option order changes. Previously every part sat at baseline, so no stage rendered. Now P1–P2 are gated at `stage_0830` and P3–P6 at `stage_0838`. `stage_0855`, which narrates the naloxone doses, stays outside split Study/Clanker navigation. Stacked post-submit review can still show it, and Preview Lab has an inspection override. The 0838 chart, title, summary, P3 stem and P4–P6 no longer narrate sibling answers or name the diagnosis and later actions. P5 now states the naloxone premise without route or dose. POSS is reconciled to 4. The Chinese form cue and the conditional-reassessment wording are fixed. Gemini (Neon) and GPT accepted the case at r2 `5e16d89` after a whole-case bilingual read. The record is in ledger entry `MAINT-2026-12-09-U086`. The fingerprint changes, existing results stand, and active sets can enter recovery. This closes the R3 U086 hold. The rest of the authoring pool (code status, nine-month well child, refeeding TPN) was still open at that point; code status followed in #132.
 
 ### Clinical Starter Batch 1 (Dec 9)
 
@@ -94,6 +113,13 @@ PR #124, merged by Luke as `b1e3279` (2026-12-09 02:35 UTC). It applies the unit
 - Landed and closed: the 25 units #124 patched (U009, U010, U051, U053, U055, U056, U057, U058, U063, U065, U067, U068, U069, U070, U071, U072, U073, U074, U075, U076, U079, U084, U088, U090, U091) and the U014 retirement, U054 (#125), and the 18 accepted parked findings (#126). Do not reopen these because an older summary or an open source PR still reads as pending.
 - Held, needing clinical review or a return: U005, U059, U060, U066, U099. (U060, U066 and U099 landed in #128; see above.)
 - Held for whole-case stage authoring: U039, U040, U041, U086 (#122 evidence; U086 landed in #129), U080, U081, U082, U087, U089 (#123 evidence), U078, U083 (#114 evidence).
+- Clanker case-authoring pool (updated after #132/#133): code status landed in #132. Still open, one author per parent:
+  - clozapine (next);
+  - CAR-T (added from P4);
+  - anticoagulant bleeding, chronic self-management and disaster triage (added from P3);
+  - nine-month well child;
+  - refeeding TPN.
+  Clinical batch 3 (cirrhosis, blood DAT, AMI, caregiver adaptation) is being prepared. Routing for P3 and P4 is in `AgentCommons/Project-Shrimp-After-Shard-2-Next-Steps-2026-12-09.md` and `...After-Shard-8-and-P5-Dispatch-2026-12-09.md`.
 - Later findings and the rolling queue keep their pointers in the Dec 7 entry.
 
 ### Maintenance Charter Ratified (Dec 7)
