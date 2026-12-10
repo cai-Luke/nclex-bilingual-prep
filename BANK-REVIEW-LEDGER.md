@@ -3945,7 +3945,7 @@ Gates (r2): P1–P5 `stage_2`, P6 `stage_3`. Every stage is reachable before Sub
 
 ## MAINT-2026-12-10-IVK — Whole-case repair: `opus3_iv_potassium_safety_case_01`
 
-**Producer:** Claude (Opus 5.5). **Scope approval:** GPT's P5 triage addendum, section 2, greenlit by Luke. **Independent review:** pending.
+**Producer:** Claude (Opus 5.5). **Scope approval:** GPT's P5 triage addendum, section 2, greenlit by Luke. **Independent review:** at r1 (`94e20d0`), Neon (Gemini) accepted, with a bilingual source check of every Part 2 claim. GPT returned r1 for R1 (Stage 2 did not establish that a complete order exists) and R2 (Part 4 feedback said the route needed correction). r2 addresses both and awaits GPT's targeted re-review.
 
 **Scope:** 19 preconditioned `setValue` operations, all in `hard-cases-canonical.json` ([patch](scripts/patches/2026-12-10-case-iv-potassium.ts)). IDs, option IDs, keys, scoring and `structuredMeasurements` payloads are unchanged. Part 2's option texts, rationale, strategy, glossary and `ngnSkill` change, so the part now tests a different construct. Sources:
 - P5 Clanker triage, shard 6 Case 13: finder #115 (Part 5 lacked the order it asks about), #116 (overview labelled the order unsafe), and the triager's sibling disclosure (Stage 2 narrated Part 4's key).
@@ -3970,7 +3970,7 @@ Gates (r2): P1–P5 `stage_2`, P6 `stage_3`. Every stage is reachable before Sub
   - Distractors test other order elements, each appropriate as written: the 0.9% sodium chloride diluent rather than dextrose; the 40 mEq total for a potassium of 2.8 mEq/L; magnesium ordered at the same time.
   - The pump and double-check were tried as distractors and dropped, because they would cue Part 5's options A and E.
   - `ngnSkill`: take_action → analyze_cues.
-  - Clinical basis: 40 mEq/250 mL over 2 h is 20 mEq/hr at about 160 mEq/L. Peripheral potassium is usually limited to about 10 mEq/hr at a lower concentration, and the diluent should be dextrose-free ([CEC NSW High-Risk Medicines Standard: Potassium (intravenous)](https://www.cec.health.nsw.gov.au/keep-patients-safe/medication-safety/high-risk-medicines/potassium)). This is the claim the case already made about the original order, now stated in Part 2's rationale.
+  - Clinical basis: 40 mEq/250 mL over 2 h is 20 mEq/hr at about 160 mEq/L. Peripheral potassium is usually limited to about 10 mEq/hr at a lower concentration, and the diluent should be dextrose-free ([CEC NSW High-Risk Medicines Standard: Potassium (intravenous)](https://www.cec.health.nsw.gov.au/keep-patients-safe/medication-safety/high-risk-medicines/potassium)). This is the claim the case already made about the original order, now stated in Part 2's rationale. Clinical sources verified by Neon at review: FDA potassium chloride injection labeling (DailyMed: not more than 10 mEq/hr when serum K > 2.5 mEq/L); StatPearls Potassium (NBK539791: peripheral IV at less than 10 mEq/h; 40 mEq dosing for K < 3 mEq/L) and Hypokalemia (NBK482465: avoid dextrose-containing solutions); PMC12543346 (dextrose worsens hypokalemia); Huang and Kuo, J Am Soc Nephrol 2007 (PubMed 17804670: magnesium deficiency makes hypokalemia refractory). The CEC NSW standard covers safety controls and limits only; it explicitly carries no clinical guidance, so it is not the source for the diluent physiology.
 - **Part 3:** the stem says "The Stage 1 potassium order …" instead of "The original order …". The gate moves from baseline to `stage1`.
 - **Part 4:**
   - Option C no longer names "route/rate/concentration" (Part 2's key). It now reads "…request a revised potassium order before administration."
@@ -3984,7 +3984,13 @@ Gates (r2): P1–P5 `stage_2`, P6 `stage_3`. Every stage is reachable before Sub
 - Stage 2's repeat-lab order supports Part 5's option F.
 - Part 4 (hold, request a revised order) and Stage 2 (a replacement order) confirm that the Stage 1 order is not given as written. Part 2 presupposes this, and asks which feature needs the prescriber. Neither sibling names that feature.
 - Part 6's option A (stop, assess the site) is the Stage 3 decision and is unchanged.
+- Stage 2's "Magnesium sulfate … continues as ordered" lets a learner who reaches Part 5 or 6 first rule out Part 2 distractor A. Key B and distractors C and D stay open, and Stage 3 needs the magnesium line (Neon, non-blocking).
 
 **Rendered check:** Preview Lab, Live answer, on a file:// build. The case was walked in three orders (1→6; 6→2→4; 6→1), in EN and in EN/ZH modes. Each part shows its own gate stage, and all three stages are reachable before Submit. None of these strings appear anywhere on the pre-Submit card: "unsafe", 不安全, "holds the original", 暂停原氯化钾医嘱, "independent double-check", 双人核对, "Order clarified", 澄清后, "20 mEq/hr", "route/rate/concentration", "calls the provider and pharmacist", or the old per-bag dose strings.
+
+**r2 (GPT R1, R2), 3 ops ([r2 patch](scripts/patches/2026-12-10-case-iv-potassium-r2.ts)):**
+- **Stage 2 (R1).** Now opens "0730 (abbreviated chart entry): The provider has entered a new, complete potassium chloride order that specifies the dose, diluent, concentration, rate and route …", with "The full order is in the electronic medication record" (ZH: 简要病历记录 … 完整医嘱见电子用药记录). It names every order element without values, so it implies no incomplete order and still does not single out Part 2's key.
+- **Route (R2).** Part 4 option C's feedback and the parent rationale said the route needed correction, but both orders run through the peripheral IV. They now say rate and concentration for the peripheral IV (EN/ZH). Part 2 and Part 3 already used rate and concentration only.
+- r2 also merges main after #138 and keeps both ledger entries.
 
 **Learner history:** IDs are preserved and existing results stand. The case fingerprint changes, so active sets that contain the case can enter recovery. Part 2 keeps key B, but stored Part 2 answers responded to a different question. No other key changes.
