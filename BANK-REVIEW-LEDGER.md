@@ -3997,7 +3997,7 @@ Gates (r2): P1–P5 `stage_2`, P6 `stage_3`. Every stage is reachable before Sub
 
 ## MAINT-2026-12-10-CSB4A — Clinical batch 4A: four P5 parents, twelve findings
 
-**Producer:** Claude (Opus 5.5). **Independent review:** at r1 (`f4ccae5`) Neon (Gemini) accepted AD, croup and anorexia with notes and returned STEMI for one residual (R141-01). r2 addresses it and the notes; GPT's review is pending.
+**Producer:** Claude (Opus 5.5). **Independent review:** at r1 (`f4ccae5`) Neon (Gemini) accepted AD, croup and anorexia with notes and returned STEMI for one residual (R141-01). r2 addresses it and the notes. GPT reviewed r1 (`f4ccae5`, written before r2 landed) and returned STEMI strategy wording (R1) and the anorexia prescribing-role clause (R2), accepting the other parents. r3 closes both.
 
 **Scope:** 18 preconditioned `setValue` operations: 11 in `hard-cases-canonical.json` ([patch](scripts/patches/2026-12-10-clinical-batch-4a-hard-cases.ts)) and 7 in `gemini-canonical.json` ([patch](scripts/patches/2026-12-10-clinical-batch-4a-gemini.ts)). IDs, option IDs, option storage order, keys and gates are unchanged. Selection follows the round table after P5: the 4A group of the batch-4 adjudication (24 findings, 11 parents; table at AgentCommons/clanker-p5-triage/CLINICAL-BATCH-4-ADJUDICATION-2026-12-10.md). Finding numbers refer to P5-FINDINGS-BY-CASE.txt. These are producer adjudications, not accepted remedies.
 
@@ -4022,6 +4022,10 @@ Gates (r2): P1–P5 `stage_2`, P6 `stage_3`. Every stage is reachable before Sub
 - **Anorexia P4 rationale.** "those orders come from the provider and dietitian" now reads "those are provider orders (with dietitian input)" (EN/ZH).
 - **PVA citation year.** The year is corrected from 2025 to 2020 in this entry and in the r1 patch notes.
 - Neon's answers to the two reviewer questions: croup option A can keep its ID, and AD P2's feedback-only qualifier is enough.
+
+**r3 (GPT review of `f4ccae5`), 2 ops ([r3 patch](scripts/patches/2026-12-10-clinical-batch-4a-r3-hard-cases.ts)):**
+- **STEMI (GPT R1).** r2 already fixed the parent strategy. The P4 strategy still said the PETCO2 rise "happens when the heart is pumping" (ZH 这在心脏泵血时才会发生). Both now say it is "a sign that circulation may have returned" (提示循环可能已恢复), followed by confirmation with pulse and BP.
+- **Anorexia (GPT R2).** r2's "provider orders (with dietitian input)" still assigned prescribing roles. The clause is removed. The rationale now says replacement is "as prescribed; the nurse confirms these orders are in place" (EN/ZH).
 
 **Not in 4A:** 4B (bowel_06 #35–37, prerenal AKI #47–49, serotonin #16 and #18, plus meaning-changing zh flags #12–14 and #24) follows as its own PR. #31 (thyroid storm), #76 (mass casualty), #78 (opioid recovery) and #82 (NAT toddler) go to their existing authoring owners.
 
