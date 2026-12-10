@@ -3994,3 +3994,44 @@ Gates (r2): P1–P5 `stage_2`, P6 `stage_3`. Every stage is reachable before Sub
 - r2 also merges main after #138 and keeps both ledger entries.
 
 **Learner history:** IDs are preserved and existing results stand. The case fingerprint changes, so active sets that contain the case can enter recovery. Part 2 keeps key B, but stored Part 2 answers responded to a different question. No other key changes.
+
+## MAINT-2026-12-10-CSB4B — Clinical batch 4B: five P5 parents, eleven findings
+
+**Producer:** Claude (Opus 5.5). **Independent review:** pending. A non-Claude review is needed before merge. Two items need the reviewer's decision on the key or meaning: #37 (bowel P2 row r2) and #48 (prerenal P1 row r4).
+
+**Scope:** 16 preconditioned `setValue` operations: 12 in `hard-cases-canonical.json` ([patch](scripts/patches/2026-12-10-clinical-batch-4b-hard-cases.ts)) and 4 in `gemini-canonical.json` ([patch](scripts/patches/2026-12-10-clinical-batch-4b-gemini.ts)). IDs, option and row IDs, option storage order and gates are unchanged. One key changes (prerenal P1 r4). Selection is the 4B group of the batch 4 adjudication (AgentCommons/clanker-p5-triage/CLINICAL-BATCH-4-ADJUDICATION-2026-12-10.md). The zh flag #17 (serotonin) is included because the P3 rationale is edited anyway. These are producer adjudications, not accepted remedies.
+
+| Parent | Finding | Adjudication and change |
+|---|---|---|
+| `gemini_gapfill_case_2026_06_10_case_bowel_06` baseline exhibit | #35: the keyed P3 commode transfer conflicts with "strict bed rest except for physical therapy" | Valid. The activity line now reads "Activity: out of bed only with assistance; she walks short distances with a walker during physical therapy" (EN/ZH). This is realistic on day 3 after hip arthroplasty. It keeps P1's decreased-mobility cue and allows an assisted commode transfer without naming it. P3 is unchanged. |
+| bowel_06 P2 rationale (correct, byChoice r4) | #36: docusate "counteracts opioid effects" | Valid (qualify). Docusate softens stool but does little on its own against opioid-slowed motility, so a stimulant laxative is usually added ([AGA 2019 opioid-induced constipation guideline](https://doi.org/10.1053/j.gastro.2018.07.016); [AGA/ACG 2023 chronic idiopathic constipation guideline](https://pmc.ncbi.nlm.nih.gov/articles/PMC10544839/)). r4 stays keyed Implement. |
+| bowel_06 P2 row r2, rationale, strategy | #37: "Long-term use of stimulant laxatives causes bowel dependence" (r2 keyed Question) | Valid. Scheduled stimulant laxatives are standard for opioid-induced constipation, so questioning a prescribed daily stimulant is wrong for this client. **Reviewer decision:** row r2 now reads "Administer the prescribed oral mineral oil every night at bedtime", still keyed Question. Oral mineral oil in a 70-year-old with limited mobility carries an aspiration and lipoid pneumonia risk and reduces fat-soluble vitamin absorption. [AGS Beers Criteria 2023](https://pubmed.ncbi.nlm.nih.gov/37139824/) lists oral mineral oil as a drug to avoid in older adults. The alternative, re-keying the stimulant row to Implement, would make every row Implement. |
+| `cs_ngn_009_serotonin` P3 stem, rationale | #18: dantrolene is called an "antidote" for NMS; #17: ZH rationale contains an untranslated "and" | Valid. The stem now reads "Which medication may be used to treat Client 2 (NMS)?" The rationale says NMS treatment centers on stopping the antipsychotic and supportive care, and that dantrolene may be used for severe rigidity and hyperthermia. The cyproheptadine feedback drops "primary NMS antidote". Key unchanged. |
+| serotonin P4 option B, byChoice B | #16: cooling keyed for both clients, but Client 1 has no temperature | Valid. Option B now reads "Monitor temperature and begin cooling measures if hyperthermic". This applies to both clients; Client 2 is already febrile. Key unchanged. |
+| `cs_ngn_005_bipolar` P3 option C and rationale (ZH) | #12: 手指食物 is a literal calque | Valid. Now 高热量、可用手拿着吃的食物 / 可用手拿着吃的食物. EN unchanged. |
+| bipolar P2 rationale (ZH) | #13: 焦虑 (anxiety) for "agitation" | Valid. Now 激越. |
+| bipolar P5 byChoice (ZH) | #14: 更有压力 misreads "pressured speech" | Valid. Now 言语更快或更急促、难以打断（言语迫促）. |
+| `cs_schiz_01` P1 option E (ZH) | #24: 焦虑行为 for "agitated behavior" | Valid. Now 踱步和激越行为. EN unchanged. #23 (two-defensible) is not addressed here. |
+| `gpt_case_aki_2026_06_16_case_prerenal_aki_hyperkalemia_01` P1 rationale | #47: BUN:Cr 16.2:1 called "elevated" | Valid. The rationale now says 16.2:1 is below the usual >20:1 prerenal cue and adds little. r10 stays keyed "Not the strongest prerenal cue here". |
+| prerenal P1 row r4 key, rationale | #48: a creatinine rise is keyed "Supports prerenal AKI" | Valid. **Key change, reviewer decision:** r4 is re-keyed from c1 to c4 ("Not the strongest prerenal cue here"). The rise from 1.4 to 4.2 confirms AKI on CKD but does not show the cause. The parent rationale drops "acute creatinine rise" from the prerenal cluster and states this. |
+| prerenal stages 1–3 | #49: calcium first given at hour 4.5 despite K 6.1 with peaked T waves on arrival | Valid. Stage 1 now opens with treatment on arrival: calcium gluconate 1 g IV at protocol rate within 20 minutes, then insulin 10 units with dextrose 25 g, with glucose checks. This follows [UK Kidney Association, *Treatment of Acute Hyperkalaemia in Adults* (2023, updated July 2026)](https://www.ukkidney.org/sites/default/files/documents/FINAL%20VERSION%20-%20UKKA%20CLINICAL%20PRACTICE%20GUIDELINE%20-%20MANAGEMENT%20OF%20HYPERKALAEMIA%20IN%20ADULTS%20-%20UPDATED%20JULY%202026_0.pdf), which gives IV calcium for ECG changes (16.2a; the 2026 update notes the evidence is weak) and suggests insulin–glucose for K 6.0–6.4 (16.3.2, 2C). A copy is saved in AgentCommons/clinical-batch-4-sources/. UKKA doses calcium as 30 mL of 10% gluconate; the case's "1 g at protocol rate" follows common US protocols and is unchanged. Stage 2 becomes a repeat protocol ("Despite the arrival treatment …") after the potassium rises again and conduction worsens. Stage 3 gives the repeat calcium at hour 4.1 and insulin at hour 4.3. Parts and keys are unchanged. P3, P4 and P5 read correctly as a repeat dose, and P6's rebound row (r7) is now demonstrated by the case. |
+
+**Residual hints (recorded):**
+- Stage 1 now narrates a hyperkalemia protocol for "K 6.1 with peaked T waves". It is reachable before Submit and supports P1 r7 (keyed "dangerous hyperkalemia"), a row the baseline already settles.
+- Stage 1 also gives calcium before insulin, matching P4 blanks 1–2. Stage 2's order list already listed them in that order.
+
+**Not in 4B:** schizophrenia #22 and #23, intussusception #15, and the rest of the P5 advisory list. #31, #76, #78 and #82 stay with their authoring owners.
+
+**Rendered check:** Preview Lab, Live answer, file:// build.
+- The new EN text shows before Submit: bowel P2 and P3, serotonin P3 and P4, prerenal P6 with all three stages.
+- The ZH edits show after inline reveal in EN/ZH mode: schiz P1, bipolar P3, serotonin P4, bowel P2.
+- None of these show before Submit: "strict bed rest", "stimulant laxative long-term", "antidote", "hour 4.5", 焦虑行为, 手指食物.
+
+**Learner history:** IDs are preserved and existing results stand. Question fingerprints change for:
+- bowel_06: baseline exhibit and P2 row r2.
+- serotonin: P3 stem and P4 option B.
+- schizophrenia: P1 option E, ZH.
+- bipolar: P3 option C, ZH.
+- prerenal: P1 key and stages.
+
+Active sets that contain these cases can enter recovery. Stored prerenal P1 answers were graded with r4 = c1, and stored bowel P2 answers responded to the old stimulant row.
