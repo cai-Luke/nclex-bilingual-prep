@@ -3994,3 +3994,91 @@ Gates (r2): P1–P5 `stage_2`, P6 `stage_3`. Every stage is reachable before Sub
 - r2 also merges main after #138 and keeps both ledger entries.
 
 **Learner history:** IDs are preserved and existing results stand. The case fingerprint changes, so active sets that contain the case can enter recovery. Part 2 keeps key B, but stored Part 2 answers responded to a different question. No other key changes.
+
+## MAINT-2026-12-10-CSB4A — Clinical batch 4A: four P5 parents, twelve findings
+
+**Producer:** Claude (Opus 5.5). **Independent review:** at r1 (`f4ccae5`) Neon (Gemini) accepted AD, croup and anorexia with notes and returned STEMI for one residual (R141-01). r2 addresses it and the notes. GPT reviewed r1 (`f4ccae5`, written before r2 landed) and returned STEMI strategy wording (R1) and the anorexia prescribing-role clause (R2), accepting the other parents. r3 closes both. At r3 (`7e30288`) Neon and GPT both accepted all four parents in a targeted re-review (AgentCommons/Project-Shrimp-PR141-142-Targeted-Re-review-2026-12-10.md). After that acceptance, this ledger entry was edited (docs only, no bank change) to record it.
+
+**Scope:** 18 preconditioned `setValue` operations: 11 in `hard-cases-canonical.json` ([patch](scripts/patches/2026-12-10-clinical-batch-4a-hard-cases.ts)) and 7 in `gemini-canonical.json` ([patch](scripts/patches/2026-12-10-clinical-batch-4a-gemini.ts)). IDs, option IDs, option storage order, keys and gates are unchanged. Selection follows the round table after P5: the 4A group of the batch-4 adjudication (24 findings, 11 parents; table at AgentCommons/clanker-p5-triage/CLINICAL-BATCH-4-ADJUDICATION-2026-12-10.md). Finding numbers refer to P5-FINDINGS-BY-CASE.txt. These are producer adjudications, not accepted remedies.
+
+| Parent | Finding | Adjudication and change |
+|---|---|---|
+| `cs_stemi_vfib_04` P1 rationale | #29: SpO₂ 92% "warrants oxygen therapy" | Valid. Routine oxygen in ACS is for SpO₂ below 90% ([2025 ACC/AHA/ACEP/NAEMSP/SCAI ACS guideline](https://www.ahajournals.org/doi/10.1161/CIR.0000000000001309)). EN/ZH now say this. Key unchanged. |
+| `cs_stemi_vfib_04` P2 rationale (correct, byChoice D) | #28: preparing epinephrine and giving it are merged | Valid (qualify). Epinephrine can be drawn up during CPR; in VF it is given only if VF persists after defibrillation, after the second shock ([AHA 2025 Adult ALS](https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-advanced-life-support)). Key unchanged. |
+| `cs_stemi_vfib_04` P4 stem | #25: "most definitive evidence of ROSC" | Valid. The stem now asks which finding "most strongly suggests" ROSC during CPR. Key unchanged. |
+| `cs_stemi_vfib_04` P4 rationale and strategy | #27: PETCO₂ rise called "gold standard"/"most reliable"; #26: fixed, dilated pupils framed as brain death | Valid. An abrupt sustained PETCO₂ rise is a strong early sign; ROSC is confirmed with pulse and blood pressure (AHA 2025 ALS). Pupils during CPR are unreliable for prognosis. |
+| `cs_ngn_010_ad` P2 byChoice C | #20: "positioning and trigger removal before any antihypertensive" | Valid (qualify). At SBP ≥150 mm Hg before catheterization, a rapid-onset, short-acting antihypertensive may be considered ([PVA Consortium for Spinal Cord Medicine CPG, *Evaluation and Management of Autonomic Dysreflexia and Other Autonomic Dysfunctions* (2020; J Spinal Cord Med 2021;44(4):631–683, PMC8152175)](https://pva.org/research-resources/publications/clinical-practice-guidelines/), 2.12). The key (sit upright) stands. |
+| `cs_ngn_010_ad` P4 options B, A and rationale | #21: keyed "palpate the bladder"; #19: catheter kink check without establishing a catheter | Valid. CPG 2.16 says avoid pressure over the bladder or suprapubic tapping, so B is now "Assess for bladder distension without pressing on or tapping the bladder". A is now "Check for an indwelling urinary catheter and, if present, check the tubing for kinks" (CPG 2.11, 2.17). Rationale rewritten (CPG 2.10–2.17). Key unchanged. |
+| `gemini_gap_case_pediatric_croup_02` P3 dropdown 1, rationale, strategy; parent rationale | #33: "rebound stridor" implies worse than pretreatment | Valid. Now "return of stridor and respiratory distress" (喉鸣和呼吸困难再次出现); observation after epinephrine is 2–4 hours ([AAFP 2026 croup rapid evidence review](https://www.aafp.org/afp/2026/0300/croup)). Parent rationale "rebound monitoring" becomes "monitoring for recurrence" (复发监测). Key unchanged. |
+| `gemini_gap_case_pediatric_croup_02` P4 option A, rationale, strategy | #34: keyed cool-mist humidifier; rationale credits hot-shower steam | Valid. Humidified air does not improve croup ([AAFP 2018](https://www.aafp.org/pubs/afp/issues/2018/0501/p575.html), SOR B; Moore and Little, Fam Pract 2007). Option A is now "Keep the child calm and comfort the child during coughing spells" (AAFP 2018: minimizing agitation helps). The rationale drops steam and states the cool-air evidence as modest (single RCT, AAFP 2026). Key A,B,C,D unchanged. |
+| `cs_ngn_001_anorexia` P4 rationale | #10: plan omits thiamine and electrolyte repletion with low K, P and Mg | Valid (qualify). Adds thiamine before or with feeding and K/P/Mg repletion as ordered (ASPEN 2020 refeeding consensus, da Silva et al., Nutr Clin Pract 2020; NICE CG32). Options and key unchanged. |
+| `cs_ngn_001_anorexia` P5 option A and rationale | #11: keyed "stable phosphorus and potassium", but both were low at baseline | Valid. Option A is now "Phosphorus and potassium corrected to normal and holding steady as calories increase". Key unchanged. |
+
+**Sources.** The PVA CPG PDF (file named `pva-ad-cpg-2025.pdf`, but its copyright page says 2020; r1 cited it as 2025 in error) and both AAFP pages are saved in AgentCommons/clinical-batch-4-sources/; pva.org is blocked from the cloud proxy, so it was downloaded on the Mac.
+
+**r2 (Neon review of `f4ccae5`), 3 ops ([hard-cases r2](scripts/patches/2026-12-10-clinical-batch-4a-r2-hard-cases.ts), [gemini r2](scripts/patches/2026-12-10-clinical-batch-4a-r2-gemini.ts)):**
+- **STEMI parent strategy (R141-01, blocking).** It said to look for PETCO2 or a pulse "to confirm ROSC", which contradicts P4. It now says an abrupt PETCO2 rise is an early sign and ROSC is confirmed with a palpable pulse and blood pressure (EN/ZH).
+- **Croup P3 dropdown 1 ZH.** 喉鸣和呼吸困难再次出现 repeated 出现 inside the cloze sentence. It is now 喉鸣和呼吸困难复发, matching byChoice 1.
+- **Anorexia P4 rationale.** "those orders come from the provider and dietitian" now reads "those are provider orders (with dietitian input)" (EN/ZH).
+- **PVA citation year.** The year is corrected from 2025 to 2020 in this entry and in the r1 patch notes.
+- Neon's answers to the two reviewer questions: croup option A can keep its ID, and AD P2's feedback-only qualifier is enough.
+
+**r3 (GPT review of `f4ccae5`), 2 ops ([r3 patch](scripts/patches/2026-12-10-clinical-batch-4a-r3-hard-cases.ts)):**
+- **STEMI (GPT R1).** r2 already fixed the parent strategy. The P4 strategy still said the PETCO2 rise "happens when the heart is pumping" (ZH 这在心脏泵血时才会发生). Both now say it is "a sign that circulation may have returned" (提示循环可能已恢复), followed by confirmation with pulse and BP.
+- **Anorexia (GPT R2).** r2's "provider orders (with dietitian input)" still assigned prescribing roles. The clause is removed. The rationale now says replacement is "as prescribed; the nurse confirms these orders are in place" (EN/ZH).
+
+**Not in 4A:** 4B (bowel_06 #35–37, prerenal AKI #47–49, serotonin #16 and #18, plus meaning-changing zh flags #12–14 and #24) follows as its own PR. #31 (thyroid storm), #76 (mass casualty), #78 (opioid recovery) and #82 (NAT toddler) go to their existing authoring owners.
+
+**Held:** none. Every statement not listed above was left as is.
+
+**Learner history:** IDs are preserved and existing recorded results stand. No key changes. Question fingerprints change for all four parents: STEMI (P4 stem), AD (P4 options), croup (P3 dropdown option text, P4 option A) and anorexia (P5 option A). Active sets that contain these cases can enter recovery. Stored croup P4 answers chose a humidifier option that now reads "keep the child calm"; both were keyed correct.
+## MAINT-2026-12-10-CSB4B — Clinical batch 4B: five P5 parents, thirteen findings
+
+**Producer:** Claude (Opus 5.5). **Independent review:** at r1 (`2654034`) Neon (Gemini) accepted bowel_06, serotonin, bipolar and schizophrenia, accepted both reviewer decisions (#37 mineral-oil row; #48 re-key), and returned prerenal #49 for a Stage 1 cue (R142-01). r2 addresses it. GPT reviewed r1 (`2654034`, before r2 landed), accepted #37 and #48 and the other parents, and returned the serotonin parent rationale (R3) and the Stage 1 glucose-check disclosure (R4, already removed by r2). r3 closes R3 and corrects this entry. At r3 (`9645cd6`) Neon and GPT both accepted all five parents in a targeted re-review (AgentCommons/Project-Shrimp-PR141-142-Targeted-Re-review-2026-12-10.md). After that acceptance, this entry was edited (docs only, no bank change) to record it and to label row #49's r1 description. Finding count: 13 (#12, #13, #14, #16, #17, #18, #24, #35, #36, #37, #47, #48, #49); r1's "eleven" heading was wrong.
+
+**Scope:** 16 preconditioned `setValue` operations: 12 in `hard-cases-canonical.json` ([patch](scripts/patches/2026-12-10-clinical-batch-4b-hard-cases.ts)) and 4 in `gemini-canonical.json` ([patch](scripts/patches/2026-12-10-clinical-batch-4b-gemini.ts)). IDs, option and row IDs, option storage order and gates are unchanged. One key changes (prerenal P1 r4). Selection is the 4B group of the batch 4 adjudication (AgentCommons/clanker-p5-triage/CLINICAL-BATCH-4-ADJUDICATION-2026-12-10.md). The zh flag #17 (serotonin) is included because the P3 rationale is edited anyway. These are producer adjudications, not accepted remedies.
+
+| Parent | Finding | Adjudication and change |
+|---|---|---|
+| `gemini_gapfill_case_2026_06_10_case_bowel_06` baseline exhibit | #35: the keyed P3 commode transfer conflicts with "strict bed rest except for physical therapy" | Valid. The activity line now reads "Activity: out of bed only with assistance; she walks short distances with a walker during physical therapy" (EN/ZH). This is realistic on day 3 after hip arthroplasty. It keeps P1's decreased-mobility cue and allows an assisted commode transfer without naming it. P3 is unchanged. |
+| bowel_06 P2 rationale (correct, byChoice r4) | #36: docusate "counteracts opioid effects" | Valid (qualify). Docusate softens stool but does little on its own against opioid-slowed motility, so a stimulant laxative is usually added ([AGA 2019 opioid-induced constipation guideline](https://doi.org/10.1053/j.gastro.2018.07.016); [AGA/ACG 2023 chronic idiopathic constipation guideline](https://pmc.ncbi.nlm.nih.gov/articles/PMC10544839/)). r4 stays keyed Implement. |
+| bowel_06 P2 row r2, rationale, strategy | #37: "Long-term use of stimulant laxatives causes bowel dependence" (r2 keyed Question) | Valid. Scheduled stimulant laxatives are standard for opioid-induced constipation, so questioning a prescribed daily stimulant is wrong for this client. **Reviewer decision:** row r2 now reads "Administer the prescribed oral mineral oil every night at bedtime", still keyed Question. Oral mineral oil in a 70-year-old with limited mobility carries an aspiration and lipoid pneumonia risk and reduces fat-soluble vitamin absorption. [AGS Beers Criteria 2023](https://pubmed.ncbi.nlm.nih.gov/37139824/) lists oral mineral oil as a drug to avoid in older adults. The alternative, re-keying the stimulant row to Implement, would make every row Implement. |
+| `cs_ngn_009_serotonin` P3 stem, rationale | #18: dantrolene is called an "antidote" for NMS; #17: ZH rationale contains an untranslated "and" | Valid. The stem now reads "Which medication may be used to treat Client 2 (NMS)?" The rationale says NMS treatment centers on stopping the antipsychotic and supportive care, and that dantrolene may be used for severe rigidity and hyperthermia. The cyproheptadine feedback drops "primary NMS antidote". Key unchanged. |
+| serotonin P4 option B, byChoice B | #16: cooling keyed for both clients, but Client 1 has no temperature | Valid. Option B now reads "Monitor temperature and begin cooling measures if hyperthermic". This applies to both clients; Client 2 is already febrile. Key unchanged. |
+| `cs_ngn_005_bipolar` P3 option C and rationale (ZH) | #12: 手指食物 is a literal calque | Valid. Now 高热量、可用手拿着吃的食物 / 可用手拿着吃的食物. EN unchanged. |
+| bipolar P2 rationale (ZH) | #13: 焦虑 (anxiety) for "agitation" | Valid. Now 激越. |
+| bipolar P5 byChoice (ZH) | #14: 更有压力 misreads "pressured speech" | Valid. Now 言语更快或更急促、难以打断（言语迫促）. |
+| `cs_schiz_01` P1 option E (ZH) | #24: 焦虑行为 for "agitated behavior" | Valid. Now 踱步和激越行为. EN unchanged. #23 (two-defensible) is not addressed here. |
+| `gpt_case_aki_2026_06_16_case_prerenal_aki_hyperkalemia_01` P1 rationale | #47: BUN:Cr 16.2:1 called "elevated" | Valid. The rationale now says 16.2:1 is below the usual >20:1 prerenal cue and adds little. r10 stays keyed "Not the strongest prerenal cue here". |
+| prerenal P1 row r4 key, rationale | #48: a creatinine rise is keyed "Supports prerenal AKI" | Valid. **Key change, reviewer decision:** r4 is re-keyed from c1 to c4 ("Not the strongest prerenal cue here"). The rise from 1.4 to 4.2 confirms AKI on CKD but does not show the cause. The parent rationale drops "acute creatinine rise" from the prerenal cluster and states this. |
+| prerenal stages 1–3 | #49: calcium first given at hour 4.5 despite K 6.1 with peaked T waves on arrival | Valid. *r1 description (superseded by r2, see below):* Stage 1 now opens with treatment on arrival: calcium gluconate 1 g IV at protocol rate within 20 minutes, then insulin 10 units with dextrose 25 g, with glucose checks. This follows [UK Kidney Association, *Treatment of Acute Hyperkalaemia in Adults* (2023, updated July 2026)](https://www.ukkidney.org/sites/default/files/documents/FINAL%20VERSION%20-%20UKKA%20CLINICAL%20PRACTICE%20GUIDELINE%20-%20MANAGEMENT%20OF%20HYPERKALAEMIA%20IN%20ADULTS%20-%20UPDATED%20JULY%202026_0.pdf), which gives IV calcium for ECG changes (16.2a; the 2026 update notes the evidence is weak) and suggests insulin–glucose for K 6.0–6.4 (16.3.2, 2C). A copy is saved in AgentCommons/clinical-batch-4-sources/. UKKA doses calcium as 30 mL of 10% gluconate; the case's "1 g at protocol rate" follows common US protocols and is unchanged. Stage 2 becomes a repeat protocol ("Despite the arrival treatment …") for persistent hyperkalemia (6.1 on arrival, 6.4 at hour 4) with worsening conduction; the chart shows no interim fall, so this is persistent or recurrent hyperkalemia, not a demonstrated rebound. Stage 3 gives the repeat doses within 10 and 20 minutes of the hour-4 order (r2 wording; r1 named the drugs and sequence on arrival, see r2). Parts and keys are unchanged. P3, P4 and P5 read correctly as a repeat dose, and P6's rebound row (r7) stays a valid ongoing risk after insulin shifting; the case does not demonstrate a rebound (r1 said it did; corrected in r3). The retained 1 g calcium gluconate dose follows US emergency practice ([Rafique et al., *Hyperkalemia management in the emergency department: an expert panel consensus*, JACEP Open 2021;2(5):e12572, ACEP-sponsored](https://pmc.ncbi.nlm.nih.gov/articles/PMC8485984/): calcium gluconate 1 g IV, repeat as needed). |
+
+**r2 (Neon R142-01), 1 op ([r2 patch](scripts/patches/2026-12-10-clinical-batch-4b-r2-hard-cases.ts)):**
+- At r1, Stage 1 opened by narrating calcium "at the protocol rate", "followed by" insulin with dextrose, "with glucose checks per protocol". Stage 1 is P2's gate, so in forward order it showed P4 blanks 1, 2 and 5 and P5's calcium-rate and glucose-check rows before those parts opened.
+- Stage 1 now says only "Initial emergency treatment for the admission potassium and ECG findings is given on arrival" (ZH 入院时已针对入院血钾和 ECG 结果给予初始紧急治疗). It names no drugs, order, rate or monitoring.
+- Stage 3's "at hour 4.1 / 4.3" now reads "after the hour-4 order, … within 10 minutes, … within 20 minutes" (Neon polish).
+
+**r3 (GPT review of `2654034`), 1 op ([r3 patch](scripts/patches/2026-12-10-clinical-batch-4b-r3-hard-cases.ts)):**
+- **Serotonin parent rationale (GPT R3).** It said differentiation is "vital for correct antidote selection" (正确选择解毒剂). It now says both syndromes start with stopping the causative drug and supportive care, including cooling, and that syndrome-specific agents (cyproheptadine; dantrolene for severe NMS rigidity and hyperthermia) may be considered by severity (EN/ZH).
+- **Stage 1 glucose checks (GPT R4).** These were already removed in r2: Stage 1 names no drugs, sequence, rate or monitoring.
+- **Ledger.** Heading count, rebound wording and the US calcium-dose source are corrected as above.
+
+**Residual hints (recorded):**
+- Stage 2's order list (pre-existing) names calcium before insulin, which matches P4 blanks 1–2. Stage 2 is P3's gate.
+- Stage 1's "emergency treatment for the admission potassium and ECG findings" supports P1 r7 (keyed "dangerous hyperkalemia"), a row the baseline already settles.
+
+**Not in 4B:** schizophrenia #22 and #23, intussusception #15, and the rest of the P5 advisory list. #31, #76, #78 and #82 stay with their authoring owners.
+
+**Rendered check:** Preview Lab, Live answer, file:// build.
+- The new EN text shows before Submit: bowel P2 and P3, serotonin P3 and P4, prerenal P6 with all three stages.
+- The ZH edits show after inline reveal in EN/ZH mode: schiz P1, bipolar P3, serotonin P4, bowel P2.
+- None of these show before Submit: "strict bed rest", "stimulant laxative long-term", "antidote", "hour 4.5", 焦虑行为, 手指食物.
+
+**Learner history:** IDs are preserved and existing results stand. Question fingerprints change for:
+- bowel_06: baseline exhibit and P2 row r2.
+- serotonin: P3 stem and P4 option B.
+- schizophrenia: P1 option E, ZH.
+- bipolar: P3 option C, ZH.
+- prerenal: P1 key and stages.
+
+Active sets that contain these cases can enter recovery. Stored prerenal P1 answers were graded with r4 = c1, and stored bowel P2 answers responded to the old stimulant row.
