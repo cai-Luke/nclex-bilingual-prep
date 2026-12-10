@@ -3794,3 +3794,43 @@ C is neither longest nor shortest in either language. Its only stem overlap (ins
 - The title still names "code status escalation". This is the accepted title pattern from the round table.
 
 **Learner history:** All keys and IDs are preserved, and existing results stand. P3's distractor texts now carry different errors, so a stored wrong answer on P3 refers to the earlier wording. The case fingerprint changes because stems and options changed, so active sets that include the case can enter recovery.
+
+## MAINT-2026-12-10-CLOZ — Whole-case repair: `gpt_case_clozapine_toxicity_01`
+
+**Producer:** Claude (Opus 5.5). **Independent review:** Pending. A non-Claude whole-case review is required in both languages, covering everything reachable before Submit.
+
+**Scope:** The patch makes 26 preconditioned `setValue` operations, all in `gpt-canonical.json`. Keys, IDs, option IDs and their order, stage IDs and gates are unchanged. [Patch](scripts/patches/2026-12-10-case-clozapine.ts). Sources for this repair: the P3 Clanker findings (3), and GPT's after-Shard-2 and after-Shard-8 handoffs. The latter adds the P6/Stage 3 route.
+
+Gates: P1–P4 `stage_2`, P5 baseline, P6 `stage_3`. Every stage is reachable before Submit.
+
+- **Stage 2 narrated P4 A.** The sentence "the nurse immediately initiates the facility's neutropenic-precautions protocol" is removed in EN and ZH. The findings are unchanged.
+- **Stage 3, reachable through P6.** Stage 3 narrated:
+  - clozapine held and provider notified (P3 key);
+  - cardiac monitoring and oxygen (P4/P5);
+  - cultures and antibiotics (P4/P5);
+  - cardiology recommending serial troponins (P4 D);
+  - the neutropenic-precautions protocol (P4 A).
+
+  It now gives only the four-hour reassessment that P6 needs: vital signs on 2 L/min oxygen, chest pressure, echocardiogram and repeat labs. The stage and exhibit titles no longer say "after initial actions". The oxygen stays because P6 A and D rely on improvement with oxygen.
+- **P4 stem.** "After holding clozapine and notifying the provider" gave P3's key and P5's first steps. It now reads "Over the next several hours…".
+- **P4 overlap with P5.** P5's tiles showed P4 B (cultures before antibiotics) and C (monitoring and oxygen), and they refuted P4 E (give the next dose) and F (delay antibiotics). P4 keeps key A, B, C, D with new content that P5 doesn't show:
+  - B: monitor intake/output and daily weight for fluid overload;
+  - C: limit exertion to reduce myocardial oxygen demand;
+  - E (distractor): hourly brisk walking;
+  - F (distractor): move to a shared room. This conflicts with protective precautions.
+  - A (precautions) and D (serial biomarkers, ECG, echo, cardiology) are unchanged. The rationale and explanations are rewritten.
+  - Activity restriction in acute myocarditis follows the [2024 ACC Expert Consensus Decision Pathway on myocarditis, key points](https://www.acc.org/latest-in-cardiology/ten-points-to-remember/2024/12/09/21/53/2024-acc-ecdp-on-myocarditis), which restricts exertion during active myocarditis.
+- **P3 under the P5 tiles.** P5 shows holding and notifying, so P3's distractors now also hold clozapine:
+  - B: neutropenia only, and waits for the next ANC before notifying.
+  - C: myocarditis only, and treats the fever as a separate viral illness.
+  - D (metabolic) and E (anxiety) are unchanged.
+  - The old B (give the next dose) and C (anticholinergic first) are replaced. P5 tile B is now "Notify the provider using focused SBAR", without listing the findings that pointed to two toxicities.
+- **P5 stem.** "Neutropenic precautions are in place" gave P4 A. It now reads "The Stage 2 results have just come back, and the scheduled clozapine dose has not been given."
+- **Cultures/antibiotics exception (P3 finding).** P5 tile E now reads "…promptly, after cultures if they can be drawn without delaying therapy", and byChoice D adds "as long as drawing them does not delay therapy". The P5 overall rationale already had "when possible". P4 no longer carries a cultures option.
+
+**Known qualifications:**
+- P2 C and P3 B mention neutropenic precautions inside wrong options. Precautions for ANC 980/µL with fever are directly supported by Stage 2 and the baseline policy, so I judged this mild.
+- P5's order (hold, then notify) still shows that immediate notification is right, which weakly favours P3 A over P3 B. B's other error, missing the myocarditis, is not shown by later material.
+- P6 option F ("can be restarted now") implies clozapine was stopped. Every P3 option except D and E now holds it.
+
+**Learner history:** All keys and IDs are preserved, and existing results stand. P3 and P4 options now carry different content, so a stored wrong answer on those parts refers to the earlier wording. The case fingerprint changes, and active sets that include the case can enter recovery.
