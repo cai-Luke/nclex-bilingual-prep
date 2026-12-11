@@ -1,0 +1,103 @@
+[
+  {
+    "command": [
+      "npm",
+      "run",
+      "-s",
+      "validate-bank",
+      "--",
+      "banks/hard-cases-canonical.json"
+    ],
+    "exit": 0
+  },
+  {
+    "command": [
+      "npm",
+      "run",
+      "-s",
+      "audit"
+    ],
+    "exit": 0
+  },
+  {
+    "command": [
+      "npm",
+      "run",
+      "-s",
+      "census:check"
+    ],
+    "exit": 0
+  },
+  {
+    "command": [
+      "npm",
+      "run",
+      "-s",
+      "test:schema-bank"
+    ],
+    "exit": 0
+  },
+  {
+    "command": [
+      "npm",
+      "run",
+      "-s",
+      "test:case-completeness"
+    ],
+    "exit": 0
+  },
+  {
+    "command": [
+      "npm",
+      "run",
+      "-s",
+      "test:audit-stage-refs"
+    ],
+    "exit": 0
+  },
+  {
+    "command": [
+      "npm",
+      "run",
+      "-s",
+      "test:text-hygiene"
+    ],
+    "exit": 0
+  },
+  {
+    "command": [
+      "npm",
+      "run",
+      "-s",
+      "test:exam-layout"
+    ],
+    "exit": 0
+  },
+  {
+    "command": [
+      "npm",
+      "run",
+      "-s",
+      "test:grading"
+    ],
+    "exit": 0
+  },
+  {
+    "command": [
+      "npm",
+      "run",
+      "-s",
+      "test:review-memory"
+    ],
+    "exit": 0
+  },
+  {
+    "command": [
+      "npm",
+      "run",
+      "-s",
+      "build"
+    ],
+    "exit": 0
+  }
+]

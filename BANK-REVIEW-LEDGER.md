@@ -4398,6 +4398,116 @@ r3 makes 3 preconditioned ops ([patch](scripts/patches/2026-12-11-case-tpn-mucos
 - Neither reviewer raised a blocker.
 - Luke approved the merge on 2026-12-11.
 
+## MAINT-2026-12-11-SCC — Whole-case repair: `opus_scc_case_01`
+
+**Producer:** Codex. **Independent review: pending** — GPT and Gemini Neon review required. Findings #117–#119. Luke merges and publishes; no history edit, merge or deployment.
+
+**Scope:** 10 preconditioned `setValue` operations on this parent only in `banks/hard-cases-canonical.json`, applied via [patch](scripts/patches/2026-12-11-case-scc.ts), `--allow-canonical --reason MAINT-2026-12-11-SCC`. Base `cf87080`. [EN/ZH field manifest](docs/evidence/MAINT-2026-12-11-SCC/field-manifest.md), [machine manifest](docs/evidence/MAINT-2026-12-11-SCC/field-manifest.json), [scope/scoring proof](docs/evidence/MAINT-2026-12-11-SCC/scope-scoring.json), [reproducible verification](docs/evidence/MAINT-2026-12-11-SCC/verify.ts). Every other parent is identical; all IDs, array order and structured panels are byte-identical; restoring the manifest paths reproduces the original parent exactly. Keys unchanged. Preserve every concurrent PR's ledger entry on rebase/merge.
+
+**Clinical decisions:** Neutral age/setting title; baseline summary retained because it contains history and observations, without the diagnosis. P1's baseline stem does not name the answer. Stage 1 removes named diagnostic confirmation and completed notification/reassessment narration; retains raw MRI findings, the dexamethasone order and observed bladder findings. Stage 2 removes completed dexamethasone administration and recasts catheter documentation as device/output data. Stage 3 retains objective postoperative findings, medications/orders and the patient's question; removes improvement labels, explanatory lab interpretations, future radiation/taper plans. It contains no completed surgical-prep checklist or prognosis. P6 now gates at Stage 3 and explicitly compares with Stage 2 immediately before surgery, avoiding confusion with admission baseline. P4's enoxaparin option and feedback verify last-dose timing and the team’s plan per protocol rather than assume a hold order. No answer-key change.
+
+**Sources:** [UKCPA perioperative enoxaparin](https://periop-handbook.ukclinicalpharmacy.org/drug/enoxaparin/) supports dose/timing verification and specialist planning when emergency surgery cannot follow elective intervals; no invented hold order or last-dose time. [NICE NG234 recommendations](https://www.nice.org.uk/guidance/ng234/chapter/recommendations), especially 1.8, supports urgent corticosteroids and specialist management of neurological MSCC. Existing 10-mg loading/4-mg q6h local order is retained as chart data, not represented as the NICE loading regimen. Reviewers should source-check that retained regimen if clinically accepting the whole case.
+
+**Gate map:** P1 typed baseline; P2/P3 `stage_1`; P4/P5 `stage_2`; P6 `stage_3` (highest). Visible update-stage counts **0/1/1/2/2/3**, plus baseline on each. All three updates are reachable pre-Submit through part navigation.
+
+**Residual hints:** MRI canal narrowing, cord edema and surgery recommendation strongly support P1; retained as unfolding result/order data. The dexamethasone order supports P2, but the learner must prioritize administration; completed administration was removed. Catheter/output data support bladder dysfunction but do not state its mechanism. Stage 3 raw motor and sensory findings can inform family discussion; no prognosis or guarantee appears. P5’s unmarked response alternatives describe surgical goals and overlap P1/P4 concepts; option redesign is outside scope. P4’s stem appropriately names the surgical recommendation after Stage 2.
+
+**Verification:** All required commands pass, including audit **GATE PASSED (warnings present)**, census:check with no movement, all requested regression groups and build. [Results/logs](docs/evidence/MAINT-2026-12-11-SCC/checks.json). [Audit comparison](docs/evidence/MAINT-2026-12-11-SCC/audit-vs-main.diff): same gate/warnings as main; only empty-vs-absent raw-draft directory wording differs. Keyed scores P1–P6 **1/1, 1/1, 1/1, 4/4, 1/1, 4/4**, parent **12/12**. No changed-key part requires a partial control.
+
+**Learner history:** IDs and keys preserved; submitted history stays recorded and no silent regrading is requested. The changed content fingerprint sends active sets containing this parent through recovery. Exact before/after fingerprints are recorded in scope-scoring.json.
+
+**Render evidence:** [file:// walk/submission procedure](docs/evidence/MAINT-2026-12-11-SCC/render-check.mjs), [results/build identity](docs/evidence/MAINT-2026-12-11-SCC/render-results.json). EN and EN/ZH each walked 1→6, 6→1 and 3→2→1; all 30 visits matched expected gates, no removed string appeared pre-Submit. Both keyed submissions scored 12/12; every part's full correct and per-choice feedback rendered, including Chinese opened via `card.evaluate`. Screenshot P6 inspected. Fingerprint `fnv1a64-v1:296ef78ef1f60cee` → `fnv1a64-v1:cb470a10e68ae2ea`. The initial automation used the wrong radio role for matrix buttons; corrected selector and reran successfully. No app changes.
+
+**r2 (Claude, 2026-12-11; Neon RETURN on P6 at `3d4a24c`; GPT Pro had accepted r1).** Neon found that P6's "improvement from that preoperative status" and "persistent spinal cord dysfunction" were not mutually exclusive: strength going from 2/5 to 3/5 is improved yet still dysfunctional. The stem phrase also named P1's diagnosis, and that stem is reachable before Submit. r2 makes 6 preconditioned ops ([patch](scripts/patches/2026-12-11-case-scc-r2.ts)):
+- **P6 stem.** It now asks whether each finding is "improved compared with Stage 2, even if not yet normal, or unchanged from Stage 2". "Spinal cord dysfunction" is removed.
+- **P6 columns.**
+  - `opt_per`: "Unchanged from Stage 2: the deficit is still present" (与阶段 2 相比无变化：功能缺损仍然存在).
+  - `opt_imp`: "Improved compared with Stage 2, even if not yet normal" (与阶段 2 相比有改善（即使尚未恢复正常）).
+  - Each label stands on its own. Every row's Stage 2 → Stage 3 comparison fits exactly one column: strength 2/5 → 3/5 is improved; Babinski positive → positive is unchanged; sensory level T6 → T8–T9 is improved; perineal sensation absent → absent is unchanged.
+  - Rows, IDs, order and key are unchanged.
+- **P6 rationale, row feedback and strategy.** These now use the same framing.
+- **P4 (Neon's nonblocking note).** The EN `opt_b`, the rationale and the `opt_b` feedback now say "the time of the last enoxaparin dose", which matches the ZH 末次给药时间. ZH and the key are unchanged.
+- **Residual (P1).** The Stage 1 MRI (epidural mass, canal narrowing, cord edema) is reachable from P1 before Submit and points strongly to P1's answer. GPT accepted it as unfolding result data. P3 `opt_c` and P5's response options also name compression. Removing the P6 phrase takes away one stem-level cue, but it does not change this exposure. Removing the MRI or redesigning the P3 and P5 options would go beyond the findings.
+
+r2 evidence:
+- Parent scores 12/12 with the key. The P6 key scores 4/4; flipping row_1 to `opt_per` scores 3/4.
+- Only this parent differs from r1.
+- validate-bank (66 OK) passes. The audit reports GATE PASSED, with output identical to r1. census:check is up to date. The seven test suites pass.
+- Fingerprint: `cb470a10e68ae2ea` → `fnv1a64-v1:9cd2c9fad6d66c51`.
+- Inspectable render packet: [r2/README.md](docs/evidence/MAINT-2026-12-11-SCC/r2/README.md). It covers build and bank identity at `7e655b9`; the 1→6→1, forward, reverse and 3→2→1 walks in EN and EN/ZH; the absence of the old text; the presence of the new labels; and post-Submit feedback, 12/12.
+
+**Independent review of r2:** GPT Pro and Neon cleared the P6 categories, the four comparisons and the P4 timing language at `680c6ff`. GPT returned one narrow point.
+
+**r3 (Claude, 2026-12-11; GPT Pro RETURN at `680c6ff`).** GPT found no applicable primary evidence for the P6 correct-rationale claim that upper motor neuron signs and sacral function "often recover last, if at all". One op ([patch](scripts/patches/2026-12-11-case-scc-r3.ts)) trims the claim in EN and ZH to the day-1 observation: "On postoperative day 1, bilateral positive Babinski signs and absent perineal sensation are unchanged from Stage 2."
+- **Unchanged:** key, gates and row feedback. The fingerprint stays at `9cd2c9fad6d66c51`.
+- **Scores:** 12/12 with the key, and 3/4 for the P6 control with row_1 flipped.
+- **Checks:** validate-bank, audit GATE PASSED, census:check, the seven test suites and the build all pass.
+- **Render packet:** [r3/README.md](docs/evidence/MAINT-2026-12-11-SCC/r3/README.md).
+- **Not changed:** the P1 MRI look-ahead. GPT accepted it as unfolding data; Neon called it a blocker for baseline recognition under free navigation. **Owner decision (Luke, 2026-12-11):** GPT's position stands. The strongly diagnostic Stage 1 MRI is allowed as unfolding result data reachable before Submit, so P1 stays as is.
+
+**Independent review of r3:** verdicts not relayed to the authoring thread at merge time; to be recorded in the next history PR. **Merge:** approved by Luke, 2026-12-11.
+
+## MAINT-2026-12-11-WARF — Whole-case repair: `gpt_case_warfarin_mvr_2026_06_11_01`
+
+**Producer:** Codex. **Independent review: pending** — GPT and Gemini Neon required. Findings #92–#93. Luke merges and publishes; no history edit, merge or deployment.
+
+**Scope:** 3 preconditioned `setValue` operations on this parent only in `banks/gpt-canonical.json`, applied via [patch](scripts/patches/2026-12-11-case-warfarin-mvr.ts), `--allow-canonical --reason MAINT-2026-12-11-WARF`. Base `cf87080`. The stage split replaces the entire `caseStudy.stages` array with the complete old array as `before`. [EN/ZH field manifest](docs/evidence/MAINT-2026-12-11-WARF/field-manifest.md), [machine manifest](docs/evidence/MAINT-2026-12-11-WARF/field-manifest.json), [scope/scoring proof](docs/evidence/MAINT-2026-12-11-WARF/scope-scoring.json), [reproducible verification](docs/evidence/MAINT-2026-12-11-WARF/verify.ts). Every other parent is identical; bank/part/option/row/column IDs and order unchanged. Every existing stage and exhibit ID is retained in the same order; only `stage_3_0700` and its new exhibit `stage_3_0700_orders` are added. All structured panels are byte-identical. Restoring precisely the manifest paths reproduces the original parent. Preserve all concurrent ledger entries on rebase/merge.
+
+**Clinical decisions:** The original combined stage already contained neutral orders/results, not the nursing-action narration identified in the earlier audit. Its 0700 order paragraph moves verbatim in EN/ZH into the new orders stage; its 1100–1200 findings paragraph stays verbatim in the existing `stage_3_1200` and existing `stage_3_orders_outcomes` exhibit, along with the original response panels. Titles distinguish the two times. No medication dose, route, infusion duration, result or order content changes. P5 gates on `stage_3_0700`; P6 retains `stage_3_1200`. P1 feedback deletes the uncharted ED hold and cardiology continuation rather than add a baseline hold order that would cue the answer. P1/P2 typed-baseline gates remain appropriate: INR/bleeding and home medications/naproxen are visible at baseline. P3 sees the original oral vitamin K order and stable findings; P4 sees the evening and morning trend; P5 sees reversal orders; P6 sees response and pending GI/urology assessments. No key changes.
+
+**Sources:** [ACC 2020 anticoagulant-related bleeding pathway summary](https://www.acc.org/Latest-in-Cardiology/ten-points-to-remember/2020/07/10/11/26/2020-ACC-Expert-Consensus-Decision-Pathway-on-Bleeding) supports anticoagulant interruption in bleeding requiring hospitalization/intervention and vitamin K/4-factor PCC for major VKA bleeding, with reassessment for restart after control. [Phytonadione label](https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=226c0a5c-3e04-65a9-01ac-e67aad9a430a) warns of severe IV hypersensitivity and directs very slow IV administration, no faster than 1 mg/min. The retained 10-mg/30-minute order is below that maximum. The repair changes chart boundaries and removes an unsupported historical claim; it does not independently prescribe a reversal or restart regimen.
+
+**Gate map:** P1/P2 typed baseline; P3 `stage_1_1400`; P4 `stage_3_0645`; P5 new `stage_3_0700`; P6 `stage_3_1200` (highest). Visible update counts **0/0/1/3/4/5**, plus baseline on each. P5’s own chart excludes the later response; every update through 1200 can still be reached from another part before Submit, as the app allows.
+
+**Residual hints:** Reversal prescriptions necessarily support the P5 medication-safety question and earlier severity assessments, but no completed pump use, product checking, priority report or infusion monitoring is narrated in a stage. The retained 30-minute order informs infusion speed; the learner must distinguish correct administration/monitoring from delaying PCC. Later raw INR, urine and hemoglobin findings can still be seen by navigating to P6; splitting does not create a navigation barrier, and neutral results are allowed by the brief. Target INR and mechanical valve history are baseline clinical data, not a decision to continue warfarin despite bleeding. The Stage 2 meeting to review medications remains a generic encounter note; it does not state the P2 teaching or NSAID mechanisms. P5/P6 feedback retains prior post-Submit teaching narratives; the chart contains no equivalent completed nursing-action answers.
+
+**Learner history:** Parent/part/choice IDs and all keys retained; submitted historical results remain recorded with no silent regrading. The content fingerprint changes (exact hashes in scope-scoring.json), so active sets containing this case enter recovery. Keyed scores P1–P6 **1/1, 4/4, 3/3, 5/5, 5/5, 1/1**, parent **19/19**. No changed-key part requires a partial control.
+
+**Verification:** All required commands pass: validate-bank (797), audit **GATE PASSED (warnings present)**, census:check (no movement), schema-bank, case-completeness, audit-stage-refs, text-hygiene, exam-layout, grading, review-memory and build. [Command results](docs/evidence/MAINT-2026-12-11-WARF/checks.json), [audit comparison](docs/evidence/MAINT-2026-12-11-WARF/audit-vs-main.diff): same main gate/warnings; only absent-vs-empty raw draft directory wording differs. [file:// procedure](docs/evidence/MAINT-2026-12-11-WARF/render-check.mjs), [results/build identity](docs/evidence/MAINT-2026-12-11-WARF/render-results.json): EN and EN/ZH each walked 1→6, 6→1 and 3→2→1; all 30 visits matched gates, zero removed-string hits pre-Submit. P5 shows four updates through 0700 and P6 five through 1200. Both keyed submissions score 19/19; every part's full correct/per-choice feedback renders, including Chinese reveals clicked via `card.evaluate`. P5 bilingual screenshot inspected. Fingerprint `fnv1a64-v1:34cb5b566205751d` → `fnv1a64-v1:4767e5e9f7e6cffc`.
+
+
+**r2 (Claude, 2026-12-11; Neon conditional pass at `ae9abde` with a continuity request; GPT Pro accepted r1).** Neon raised two gaps that were already in the base:
+- The 0700 order covered only type and crossmatch, yet at 1100–1200 the second PRBC unit is infusing.
+- The 1100 INR of 3.8 had no PCC administration time or earlier post-PCC INR.
+
+r2 makes 2 preconditioned ops ([patch](scripts/patches/2026-12-11-case-warfarin-mvr-r2.ts)):
+- **0700 orders:** "type and crossmatch 2 units PRBCs and transfuse 2 units when available" (ZH matches).
+- **1100–1200 findings:**
+  - the medication record documents the 0700 IV vitamin K and 4-factor PCC as given by 0800. Sequence and infusion rate are deliberately not stated, because P5 keys the pump and rate (B) and rejects delaying PCC (F);
+  - PRBC unit 1 ran 0900–1030, and unit 2 started at 1100;
+  - the 1100 INR of 3.8 is "the first INR since the reversal doses".
+  
+  Panels are unchanged.
+
+**Not changed, for reviewers:** an INR of 3.8 about 3 hours after weight/INR-based 4F-PCC is a partial correction. I did not add an earlier post-PCC INR, because any value below 3.8 would turn the 1100 result into a rebound and change P6's premise. The reviewers should say whether the dose or the 1100 INR needs adjusting.
+
+**Residual:** "given by 0800", with no INR between the doses, is reachable from P5 through P6 before Submit. It implies the PCC was not held for a repeat INR, which weakly cues that P5 F is wrong. Neon asked for this timestamp, and P5's own feedback teaches the same point.
+
+**Evidence:**
+- Parent scores 19/19 with the key, and no part or key changed. Only this parent differs from r1.
+- validate-bank (797 OK), audit GATE PASSED (identical to r1), census:check up to date, seven test suites pass.
+- Fingerprint `4767e5e9f7e6cffc` → `fnv1a64-v1:6f8ab61b828d9fb9`.
+- Render packet: [r2/README.md](docs/evidence/MAINT-2026-12-11-WARF/r2/README.md).
+
+**Independent review of r2:** GPT Pro and Neon both returned it at `dbe47de`. They passed the transfusion continuity, but neither accepted INR 3.8 as an unexplained first INR 3 or more hours after weight/INR-based 4F-PCC and IV vitamin K. Both also flagged the "by 0800" plus "first INR" wording as a shortcut against P5 F.
+
+**r3 (Claude, 2026-12-11).** 3 preconditioned ops ([patch](scripts/patches/2026-12-11-case-warfarin-mvr-r3.ts)):
+- **1100–1200 exhibit.**
+  - Adds an early post-PCC INR ("INR at 0830: 1.4") and a compatible 1100 INR of 1.5 in EN, ZH and the structured INR row (previously 3.8).
+  - Sources: the Kcentra label (Table 8: median 1.3, range 0.9–2.5 at 2–3 h after infusion start) and the 2023 ACC/AHA/ACCP/HRS guideline (early INR within 30 minutes after PCC).
+  - Removes "by 0800" and "the first INR since the reversal doses". The medication record now says only that the 0700 doses "are documented as given". It states no sequence and makes no claim that there was no interim lab.
+  - Unchanged: the weight/INR-based PCC order and the PRBC order and timeline.
+- **P6 B (distractor).** It changes from "The INR is close enough to the target range…" to "The INR has corrected, so routine every-4-hour vital signs are sufficient and hourly urine assessment can stop." It is still incorrect, because close monitoring must continue. The B feedback matches.
+- **P6 correct rationale.** It now separates acute reversal from maintenance anticoagulation: the INR is now below the 2.5–3.5 valve range, so thrombosis risk is rising, and the timing of restarting anticoagulation and any bridging is a provider decision after bleeding control. Key A and its feedback are unchanged.
+
+**Evidence**
+- Scores: 19/19 with the key. P5 key plus F scores 4/5, and P6 B scores 0/1.
+- validate-bank, audit GATE PASSED, census:check, the seven test suites and the build all pass.
+- The fingerprint changes from `6f8ab61b828d9fb9` to `fnv1a64-v1:c3c88aad0c447e92`.
+- Render packet: [r3/README.md](docs/evidence/MAINT-2026-12-11-WARF/r3/README.md), with 5→6→5, forward, reverse and 3→2→1 walks in EN and EN/ZH.
+
+**Independent review of r3:** verdicts not relayed to the authoring thread at merge time; to be recorded in the next history PR. **Merge:** approved by Luke, 2026-12-11.
+
 ## MAINT-2026-12-11-WOUND: Stage 3 split for `gpt_gap_2026_06_12_nonmcq_balanced_b_case_wound_teachback_04`
 
 **Producer:** Claude (Opus 5.5). **Independent review:** pending (GPT and Gemini Neon).
