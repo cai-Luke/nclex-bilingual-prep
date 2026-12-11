@@ -4556,3 +4556,15 @@ r2 makes 2 preconditioned ops ([patch](scripts/patches/2026-12-11-case-warfarin-
 - The build passes.
 
 **Learner history:** IDs and keys are preserved. The fingerprint changes from `fnv1a64-v1:610accdd059b67bc` to `074a5c9d7095468c`, so active sets that contain the case can enter recovery. Stored answers keep their meaning.
+
+**Independent review of r1 (at `50d6d72`):** GPT Pro passed the content, keys and math (10/10) but marked it NOT VERIFIED because the r1 render runs had no inspectable build-bound record. Neon returned the Langemo citation: the r1 entry gave the wrong pages. Neither asked for a key or sequencing change.
+
+**r2 (Claude, 2026-12-11).**
+- **Citation:** corrected to Langemo et al., *Adv Skin Wound Care* 2008;21(1):42-45, PMID 18156829. Fixed in the r1 entry above and in the r1 patch note.
+- **P4 rationale (1 op, [patch](scripts/patches/2026-12-11-case-wound-teachback-r2.ts)):** "overstates" is hedged to "can overestimate" the area of an irregular wound, in EN and ZH (可能高估).
+- **Unchanged:** key, gates, stages and blank. The fingerprint stays at `074a5c9d7095468c`, and the keyed score is 10/10.
+- **Not taken:** the optional reframing of P5 D's barriers as troubleshooting after the return demonstration. It would change sequencing text, and no reviewer required it.
+- **Checks:** validate-bank, audit GATE PASSED, census:check, the seven test suites and the build all pass.
+- **Render packet:** [r2/README.md](docs/evidence/MAINT-2026-12-11-WOUND/r2/README.md). It is build-bound at `701959f` and covers EN and EN/ZH with Show all stages off: forward, reverse, 1→4→1, 2→5→2 and 3→4→5→3. It confirms that the old wording is absent and that the revised P4 prompt and feedback render after Submit (10/10).
+
+**Independent review of r2:** pending.
