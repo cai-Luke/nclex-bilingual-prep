@@ -4390,5 +4390,6 @@ r3 makes 3 preconditioned ops ([patch](scripts/patches/2026-12-11-case-tpn-mucos
 - After a keyed Submit, the new P2 option, rationale and feedback render in EN and ZH.
 - Fingerprint `887edf16540c0cd0` → `fnv1a64-v1:f05d510ccadf2931`.
 - Codex's `docs/evidence/MAINT-2026-12-11-TPN/` files describe r2 and were not regenerated.
+- The r3 render evidence is in [r3/README.md](docs/evidence/MAINT-2026-12-11-TPN/r3/README.md). It records the build and bank identity at `135f712` and covers the P2→P3→P2, forward, reverse and 3→2→1 walks in EN and EN/ZH. It also confirms that the old text is absent and that the post-Submit feedback renders. This was added after GPT Pro's NOT VERIFIED verdict on evidence, which also accepted the content.
 
 **Independent review of r3:** pending (targeted GPT re-review; Neon has not yet given a verdict on this PR).
