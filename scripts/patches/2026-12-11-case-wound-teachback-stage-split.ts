@@ -27,7 +27,7 @@ runPatch([
     path: ["caseStudy", "questions", {"id": "gpt_gap_2026_06_12_nonmcq_balanced_b_case_wound_teachback_04_q4"}, "stem"],
     before: {"en": "The baseline wound area was length 2.8 cm × width 1.8 cm. Stage 3 measurement is length 3.2 cm × width 2.1 cm. By how many square centimeters has the wound surface area increased? Round to the nearest hundredth if needed.", "zh": "基础伤口面积为长 2.8 cm × 宽 1.8 cm。第 3 阶段测量为长 3.2 cm × 宽 2.1 cm。伤口表面积增加了多少平方厘米？如需要，四舍五入到百分位。"},
     after: {"en": "The baseline measurement was length 2.8 cm × width 1.8 cm. The Stage 3 measurement is length 3.2 cm × width 2.1 cm. Using length × width to estimate wound surface area, by how many square centimeters has the estimated area increased? Round to the nearest hundredth if needed.", "zh": "基础测量为长 2.8 cm × 宽 1.8 cm。第 3 阶段测量为长 3.2 cm × 宽 2.1 cm。以长 × 宽估算伤口表面积，估算面积增加了多少平方厘米？如需要，四舍五入到百分位。"},
-    note: "MAINT-2026-12-11-WOUND (#96): length × width is labelled an estimate of surface area (it overstates the area of an irregular wound; Langemo et al., Adv Skin Wound Care 2008;21:265-73). Answer 1.68 unchanged.",
+    note: "MAINT-2026-12-11-WOUND (#96): length × width is labelled an estimate of surface area (it overstates the area of an irregular wound; Langemo et al., Adv Skin Wound Care 2008;21(1):42-45, PMID 18156829). Answer 1.68 unchanged.",
   }),
   setValue({
     id: "gpt_gap_2026_06_12_nonmcq_balanced_b_case_wound_teachback_04",

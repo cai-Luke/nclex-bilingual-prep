@@ -4530,7 +4530,7 @@ r2 makes 2 preconditioned ops ([patch](scripts/patches/2026-12-11-case-warfarin-
 - **P4 (#96).**
   - The stem says length × width is used "to estimate wound surface area".
   - The blank prompt reads "increase in estimated area, cm²".
-  - The rationale states that L×W overstates the area of an irregular wound, so trends should use the same method each time (Langemo et al., *Adv Skin Wound Care* 2008;21:265-73).
+  - The rationale states that L×W overstates the area of an irregular wound, so trends should use the same method each time (Langemo et al., *Adv Skin Wound Care* 2008;21(1):42-45, PMID 18156829; the r1 entry gave the wrong pages, corrected in r2).
   - The answer stays 1.68, with the same tolerance.
 - **Parent stem (cue sweep).** "a failed caregiver teach-back" named P2's first-blank key on every part. It now reads "a caregiver teach-back".
 
