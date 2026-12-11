@@ -1,0 +1,68 @@
+[
+  {
+    "command": "npm run -s validate-bank -- banks/hard-cases-canonical.json",
+    "exitCode": 0,
+    "seconds": 0.61,
+    "log": "validate-bank.txt"
+  },
+  {
+    "command": "npm run -s audit",
+    "exitCode": 0,
+    "seconds": 7.94,
+    "log": "audit.txt"
+  },
+  {
+    "command": "npm run -s census:check",
+    "exitCode": 0,
+    "seconds": 1.11,
+    "log": "census-check.txt"
+  },
+  {
+    "command": "npm run -s test:schema-bank",
+    "exitCode": 0,
+    "seconds": 0.4,
+    "log": "test-schema-bank.txt"
+  },
+  {
+    "command": "npm run -s test:case-completeness",
+    "exitCode": 0,
+    "seconds": 0.35,
+    "log": "test-case-completeness.txt"
+  },
+  {
+    "command": "npm run -s test:audit-stage-refs",
+    "exitCode": 0,
+    "seconds": 1.45,
+    "log": "test-audit-stage-refs.txt"
+  },
+  {
+    "command": "npm run -s test:text-hygiene",
+    "exitCode": 0,
+    "seconds": 0.38,
+    "log": "test-text-hygiene.txt"
+  },
+  {
+    "command": "npm run -s test:exam-layout",
+    "exitCode": 0,
+    "seconds": 0.34,
+    "log": "test-exam-layout.txt"
+  },
+  {
+    "command": "npm run -s test:grading",
+    "exitCode": 0,
+    "seconds": 0.39,
+    "log": "test-grading.txt"
+  },
+  {
+    "command": "npm run -s test:review-memory",
+    "exitCode": 0,
+    "seconds": 0.81,
+    "log": "test-review-memory.txt"
+  },
+  {
+    "command": "npm run -s build",
+    "exitCode": 0,
+    "seconds": 7.02,
+    "log": "build.txt"
+  }
+]
