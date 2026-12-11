@@ -4445,4 +4445,4 @@ r2 evidence:
 - **Render packet:** [r3/README.md](docs/evidence/MAINT-2026-12-11-SCC/r3/README.md).
 - **Not changed:** the P1 MRI look-ahead. GPT accepted it as unfolding data; Neon called it a blocker for baseline recognition under free navigation. **Owner decision (Luke, 2026-12-11):** GPT's position stands. The strongly diagnostic Stage 1 MRI is allowed as unfolding result data reachable before Submit, so P1 stays as is.
 
-**Independent review of r3:** pending.
+**Independent review of r3:** verdicts not relayed to the authoring thread at merge time; to be recorded in the next history PR. **Merge:** approved by Luke, 2026-12-11.
