@@ -4229,7 +4229,7 @@ Both reviewers closed every other r2 item. r3 is 4 preconditioned `setValue` ops
   - The patient asks what to do if pain becomes severe overnight. The rationale required "a supervised escalation pathway", but no keyed option gave one, and the only pain-escalation option (f) told him to avoid care.
   - The schema allows at most 6 options for select_all, so a new option couldn't be added. Instead, keyed option `b` (the pain plan) now ends "and whom to call or where to return if pain is not controlled". `b` stays correct.
   - The rationale and `b` feedback now teach the pathway:
-    - he tells staff he takes buprenorphine and is in recovery, so pain care is coordinated with his MOUD prescriber (CDC 2022 Clinical Practice Guideline for Prescribing Opioids for Pain, Dowell et al., MMWR Recomm Rep 2022;71(3): continue MOUD and coordinate acute-pain care);
+    - he tells staff he takes buprenorphine and is in recovery, and uncontrolled pain gets supervised reassessment rather than self-treatment or avoiding care (CDC 2022 Clinical Practice Guideline for Prescribing Opioids for Pain, Dowell et al., MMWR Recomm Rep 2022;71(3): continue MOUD during acute pain). *Record correction (GPT Pro review):* the learner-facing text teaches disclosure, supervised reassessment and the cast check; it does not explicitly teach coordinating with the MOUD prescriber. That coordination is documented in Stage 2 (the ED provider spoke with the MAT prescriber), and MAT follow-up is keyed in P5 option d. The patch note's "coordinate pain care with the MOUD prescriber" wording overstates the bank text in the same way;
     - worsening pain under a new cast is also checked for cast complications.
   - The key (a, b, c, d, e) and option IDs are unchanged.
 - **P6 (GPT addendum).**
@@ -4240,7 +4240,7 @@ Both reviewers closed every other r2 item. r3 is 4 preconditioned `setValue` ops
 **Gate map:** P1 `stage_1`, P2 `stage_1`, P3 `stage_2`, P4 `stage_2`, P5 `stage_3`, P6 `stage_3`. Visible stages: 1/1/2/2/3/3.
 
 **Residual hints (adjudicated, not changed)**
-- P6 rows r1–r3 describe a successful discharge plan: sponsor and MAT follow-up, a pain plan with whom to call, and naloxone teaching. They are reachable from P5 before Submit and mirror P5's keyed a, b, d and e.
+- P6 rows r1–r3 describe a successful discharge plan: sponsor and MAT follow-up, a pain plan with whom to call, and naloxone teaching. They are reachable from P5 before Submit. The direct overlap is r1→d, r2→b and r3→e; none of them overlaps option a (corrected per GPT Pro review).
   - This is inherent to an evaluate-outcomes part that follows a planning part.
   - The exposure predates this PR: P6's card was always reachable.
   - P6's escalate rows (r5–r8) do not map to P5's distractor f.
@@ -4262,3 +4262,5 @@ Both reviewers closed every other r2 item. r3 is 4 preconditioned `setValue` ops
 **Learner history:** IDs and keys are preserved.
 - The fingerprint changes from `fnv1a64-v1:d292246739a5e716` to `5fafefe17ea0a940`, so active sets that contain the case can enter recovery.
 - Stored P5 answers that selected `b` chose the shorter pain-plan wording. `b` is still keyed correct, so no stored answer changes its grade meaning.
+
+**Review (OUD):** GPT Pro accepted at `19b3ec6` on 2026-12-11 with no blockers. It made two nonblocking record corrections, both applied above with no learner-facing change. Gemini Neon High declined to review and returned no verdict, so this counts as one independent acceptance.
