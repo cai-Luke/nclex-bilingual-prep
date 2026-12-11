@@ -1,0 +1,14 @@
+--- main
+
++++ SCC
+
+@@ -15,7 +15,7 @@
+
+   4-option MC (n=455): [slot0=116, slot1=112, slot2=117, slot3=110] χ²=0.288 (critical=11.345 at p=0.01), max deviation=0.8pp → PASS
+ 
+ [INSUFFICIENT] ? audit:integrity
+-No draft files found in banks/banks-raw. Nothing to verify.
++Draft directory banks/banks-raw not found or not readable. Run 'npm run promote' to establish the pipeline.
+ 
+ [PASS] ✓ audit:ids
+ All 2697 bundled question IDs are globally unique across 13 file(s).
