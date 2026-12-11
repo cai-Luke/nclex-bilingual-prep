@@ -63064,13 +63064,13 @@
             "options": [
               {
                 "id": "q3_e",
-                "en": "The student's photograph that is still on one device and has not yet been transmitted",
-                "zh": "护生照片仍在一台设备上且尚未传送"
+                "en": "The student's wound photograph on a personal phone, with no sharing known so far",
+                "zh": "护生用个人手机拍摄的伤口照片，目前尚不知是否已分享"
               },
               {
                 "id": "q3_a",
-                "en": "RN Casey's unauthorized access to Mrs. Torrance's EHR",
-                "zh": "Casey护士未经授权访问Torrance女士的电子病历"
+                "en": "RN Casey's opening of Mrs. Torrance's operative report and MAR at 0830",
+                "zh": "Casey 护士于 0830 打开 Torrance 女士的手术报告和给药记录"
               },
               {
                 "id": "q3_b",
@@ -63093,8 +63093,8 @@
             ],
             "rationale": {
               "correct": {
-                "en": "RN Casey intentionally opened Mrs. Torrance's operative report and MAR without any care, consultation, payment, or operations role. That is a completed exposure of PHI by a workforce member and requires immediate containment and formal reporting. The photo is also serious, but the skeleton frames RN Casey's EHR access as the broader, logged access with ongoing system-risk implications.",
-                "zh": "Casey 护士并未参与 Torrance 女士的照护、会诊、费用结算或相关运营工作，却有意打开了她的手术报告和给药记录。这意味着工作人员已经未经授权接触了受保护健康信息，应立即控制暴露并正式上报。拍照同样严重，但在本病例中，Casey 护士访问电子病历涉及范围更广，系统留有访问记录，且存在持续的系统访问风险。"
+                "en": "RN Casey intentionally opened Mrs. Torrance's operative report and MAR without any care, consultation, payment, or operations role. That is a completed exposure of PHI by a workforce member, recorded in the EHR audit trail, and it requires immediate containment and formal reporting. The photo is also serious and needs urgent containment, but whether it was shared is not yet known; RN Casey's EHR access is the clearest completed access event.",
+                "zh": "Casey 护士并未参与 Torrance 女士的照护、会诊、费用结算或相关运营工作，却有意打开了她的手术报告和给药记录。这是工作人员已经发生的受保护健康信息暴露，电子病历审计追踪留有记录，应立即控制暴露并正式上报。拍照同样严重，需要紧急控制，但照片是否已被分享尚不清楚；Casey 护士访问电子病历是最明确的已发生访问事件。"
               },
               "byChoice": [
                 {
@@ -63104,8 +63104,8 @@
                 },
                 {
                   "refId": "q3_e",
-                  "en": "The photograph requires urgent containment and reporting, but in this case it is still limited to one device and has not been transmitted; RN Casey's EHR access is the broadest completed access exposure.",
-                  "zh": "这张照片也需要紧急控制并上报。不过，就病例所述情况而言，照片目前仅存于一台设备，尚未发送；Casey 护士未经授权查阅电子病历，是已发生的访问事件中涉及信息范围最广的一起。"
+                  "en": "The photograph requires urgent containment and reporting, but no sharing is known yet and possible cloud syncing still has to be investigated. RN Casey's EHR access is the clearest completed access event.",
+                  "zh": "这张照片需要紧急控制并上报，但目前尚不知是否已被分享，是否同步到云端仍需调查。Casey 护士访问电子病历是最明确的已发生访问事件。"
                 },
                 {
                   "refId": "q3_b",
@@ -63186,8 +63186,8 @@
               },
               {
                 "id": "q4_b",
-                "en": "Ask RN Casey to exit the chart, notify the charge nurse, complete the incident report, and keep the report out of the medical record.",
-                "zh": "要求 Casey 护士退出该患者的病历，通知当班带班护士，完成事件报告，并将事件报告与患者病历分开保存。"
+                "en": "Report RN Casey's chart access through the facility's privacy-breach process and keep the incident report out of the medical record.",
+                "zh": "通过机构的隐私泄露流程上报 Casey 护士访问病历一事，并将事件报告与患者病历分开保存。"
               }
             ],
             "correct": [
@@ -63210,8 +63210,8 @@
                 },
                 {
                   "refId": "q4_a",
-                  "en": "The patient controls who receives information; she later states Robert should not receive information.",
-                  "zh": "患者有权决定谁可接收信息；她之后明确表示Robert不能接收信息。"
+                  "en": "The patient controls who receives information, so the nurse releases nothing, asks her whether Robert is authorized, and follows her decision.",
+                  "zh": "患者有权决定谁可接收信息，因此护士不透露任何信息，询问她是否授权 Robert，并按她的决定执行。"
                 },
                 {
                   "refId": "q4_c",
@@ -63220,8 +63220,8 @@
                 },
                 {
                   "refId": "q4_b",
-                  "en": "This follows the facility sequence: mitigate active access, notify the charge nurse, then complete formal reporting outside the clinical chart.",
-                  "zh": "这符合机构规定的顺序：先制止正在发生的未经授权访问，通知当班带班护士，再通过独立于临床病历的渠道完成正式上报。"
+                  "en": "Formal reporting through the facility's breach process is required, and the incident report stays out of the clinical chart.",
+                  "zh": "必须通过机构的泄露上报流程正式上报，事件报告不得写入临床病历。"
                 },
                 {
                   "refId": "q4_e",
@@ -63407,8 +63407,8 @@
                 },
                 {
                   "refId": "q6_f",
-                  "en": "The patient's restriction remains in force regardless of whether Robert calls again; the response is not complete solely because he stopped calling.",
-                  "zh": "无论Robert是否再次来电，患者的限制都仍然有效；不能仅因他未再来电就认为处理完成。"
+                  "en": "Whether Robert calls again does not show that the required containment, reporting, and investigation were completed.",
+                  "zh": "Robert 是否再次来电，并不能说明所需的控制、上报和调查已经完成。"
                 },
                 {
                   "refId": "q6_e",
