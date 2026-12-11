@@ -4593,3 +4593,15 @@ These imply that the events reached the Privacy Officer. They do not confirm any
 **Render packet:** [r2/README.md](docs/evidence/MAINT-2026-12-11-HIPAA6/r2/README.md). It is build-bound at `eb61732`, in EN and EN/ZH with Show all stages off. It covers forward, reverse, 4→6→4, 3→6→3 and 1→6→1, confirms the old wording is absent, and records post-Submit feedback at 19/19.
 
 **Independent review of r2:** pending.
+
+**Independent review of r2 (at `ae6e538`):** Neon accepted. GPT Pro returned one narrow bilingual feedback issue. Both agree that the cross-part action confirmation and the overbroad no-disclosure key are closed, and that P4's existing custody wording is nonblocking. GPT's issue: the P6 main rationale assumed an open review means no notification decision has been made, and the `q6_g` feedback taught waiting for review completion as a rule. The chart documents neither.
+
+**r3 (Claude, 2026-12-11; 1 op, [patch](scripts/patches/2026-12-11-case-hipaa-p6-r3.ts)).**
+- **Wording.** The P6 main rationale and the `q6_g` feedback now use GPT's wording: "The records show that the review is open; they do not establish whether a notification decision has been made." In ZH: 记录显示审查正在进行，但未说明是否已经作出通知患者与否的决定。
+- **`q6_g`** stays wrong because concluding the decision was made goes beyond the evidence.
+- **Main rationale.** Where it describes the combined evidence, it now says "support" instead of "show" (Neon, optional).
+- **Unchanged:** key `q6_b`, `q6_c`, the options, the gates and 19/19. Rationale text is outside the fingerprint, so it stays `206b2c279f30af46`. The P6 controls are unchanged.
+- **Checks:** validate-bank, audit GATE PASSED, census:check, the seven test suites and the build all pass.
+- **Render packet:** [r3/README.md](docs/evidence/MAINT-2026-12-11-HIPAA6/r3/README.md). It is build-bound at `1bfcc06`, uses the same walks as r2, and asserts that the replaced r2 wording is absent and the r3 wording renders after Submit in EN and ZH.
+
+**Independent review of r3:** pending.
