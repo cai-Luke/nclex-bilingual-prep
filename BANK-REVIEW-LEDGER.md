@@ -4354,3 +4354,46 @@ After acceptance, this entry was edited (docs only) to record the reviews and to
 - The build passes.
 
 **Learner history:** IDs and keys are preserved. The fingerprint changes from `fnv1a64-v1:c915477584b2cc58` to `5c4abc95e063cf02`, so active sets that contain the case can enter recovery. Stored answers keep their meaning, because only option and rationale wording changed (no key, ID or order change).
+
+## MAINT-2026-12-11-HIPAA6: Part 6 stage split for `gpt_case_hipaa_disclosure_breach_01`
+
+**Producer:** Claude (Opus 5.5). **Independent review:** pending (GPT and Gemini Neon).
+
+**Source of the work:** the deliberate PR #112 cap on P6 (P5 triage 1c, Clanker #69). Stage 2 narrated RN Jordan's mitigation, which is P4's key. Stage 3 named the formal breach investigation of RN Casey's access, which is P3's key. So every part was capped at `stage_1`, and P6 evaluated outcomes that no part ever showed. Luke approved the stage-split round on 2026-12-11.
+
+**Scope:** 3 preconditioned `setValue` ops on this one parent in `gpt-canonical.json` ([patch](scripts/patches/2026-12-11-case-hipaa-p6-stage-split.ts)). Base `main` is `cf87080`.
+- Unchanged: Stage 1 (byte-identical), P1–P5 (byte-identical), P6 options, key, feedback and IDs, title and summary.
+- No other record in any bank changed. This was checked record by record against `main`.
+
+**Changes**
+- **Stages.** `stage_2` and `stage_3` are replaced by a single neutral `stage_2`, "Stage 2: 1400-1900, follow-up records". It contains:
+  - the Privacy Officer's open breach-determination review of the morning events, with the EHR audit trail saved;
+  - a security note that the phone and photo are held with the instructor pending direction, that the instructor is named on the incident report, and that cloud syncing will be checked;
+  - a release-of-information log showing no release to Robert or the employer;
+  - the unit manager's note that the incident reports were received before 1200 and are not referenced in the medical record;
+  - no further calls logged through 1900;
+  - the 1900 vital signs and dressing.
+- **Removed from the reachable chart:** Robert's separation statement, the charge-nurse escalation, the HIM routing of the fax, the hallway move, RN Jordan's narrated actions, the naming of RN Casey's access as the investigated event, the patient's 1530 question, and the 1700 safeguards. The `stage_3` ID is retired; no part referenced it.
+- **P6 stem** now begins "Review the 1400-1900 follow-up records." **P6 gate** moves from `stage_1` to `stage_2`. The highest gate is now `stage_2`.
+
+**Exposure before Submit.** The new Stage 2 is reachable from every part.
+- Each record restates no more than the P6 option text that is already reachable before Submit: P6 `b` (review open, audit trail), `d` (photo, device, instructor, cloud syncing), `c` (no release to Robert or the employer), `a` (reports complete and not in the record), the premise of `f` (no further calls), and `e` (stable vitals, dressing).
+- The review is attributed to "the morning events" rather than to RN Casey's access, so P3's key is not named. The fax is not tied to HIM, so P4 `c` gains nothing beyond P4's own wording.
+- **Residual hints (accepted):** the security note and the release log are the downstream results of P4 `d`, `a` and `c`. P6 `d` and `c` already disclose the same facts, so this split adds no exposure, but the coupling between P4 (generate solutions) and P6 (evaluate outcomes) remains. The baseline policy already states that incident reports stay out of the record, which bears on P4 `f`.
+
+**Rendered check:** file:// build at this branch, Preview Lab, Live answer, unsubmitted, "Show all stages" unchecked.
+- Paths walked: 1→6, 6→1 and 5→4→3, in EN and in EN/ZH with every reveal opened.
+- P1–P5 show Stage 1 only. P6 shows Stages 1 and 2.
+- None of the removed Stage 2/3 strings appear (EN/ZH).
+- After a keyed submit, the P6 stem, the Stage 2 records and the P6 feedback render in EN and ZH.
+
+**Scoring:** whole case 21/21 with the key, before and after. P6 is unchanged apart from its stem and gate.
+
+**Checks:**
+- validate-bank (gpt, 797 OK).
+- audit GATE PASSED, with output identical to `main`.
+- census:check up to date.
+- schema-bank, case-completeness, audit-stage-refs, text-hygiene, exam-layout, grading and review-memory all pass.
+- The build passes.
+
+**Learner history:** IDs and keys are preserved. The fingerprint changes from `fnv1a64-v1:5c4abc95e063cf02` to `4bc45048cd019c1f`, so active sets that contain the case can enter recovery. Stored answers keep their meaning.
