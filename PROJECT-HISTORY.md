@@ -60,7 +60,7 @@ The committed NGN item-type set is complete. Rationale/dyad scoring and an expli
 
 Luke merged three P5 authoring PRs. Each is a preconditioned field patch on one parent and keeps IDs and option order:
 - **#143, `70488b8`, `gpt_2026_06_16_case_postpartum_preeclampsia_severe_01` (gpt).** Authored by Claude from GPT's brief, 38 ops over three rounds.
-  - Stage 2 is now just the 11:30 orders. The medication purposes, administration narrative, precautions, early response and breastfeeding answer are removed.
+  - The Stage 2 orders exhibit is now limited to the 11:30 orders. The medication purposes, administration narrative, precautions, early response and breastfeeding answer are removed.
   - Stage 3 is a neutral 1:30 PM record.
   - The title and summary are neutral.
   - P2 uses the severe-range threshold SBP ≥160 or DBP ≥110 (ACOG PB 222).
