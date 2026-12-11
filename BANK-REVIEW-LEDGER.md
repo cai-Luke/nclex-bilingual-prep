@@ -4372,3 +4372,29 @@ After acceptance, this entry was edited (docs only) to record the reviews and to
 **Learner history:** Parent/part/choice IDs and all keys retained; submitted historical results remain recorded with no silent regrading. The content fingerprint changes (exact hashes in scope-scoring.json), so active sets containing this case enter recovery. Keyed scores P1–P6 **1/1, 4/4, 3/3, 5/5, 5/5, 1/1**, parent **19/19**. No changed-key part requires a partial control.
 
 **Verification:** All required commands pass: validate-bank (797), audit **GATE PASSED (warnings present)**, census:check (no movement), schema-bank, case-completeness, audit-stage-refs, text-hygiene, exam-layout, grading, review-memory and build. [Command results](docs/evidence/MAINT-2026-12-11-WARF/checks.json), [audit comparison](docs/evidence/MAINT-2026-12-11-WARF/audit-vs-main.diff): same main gate/warnings; only absent-vs-empty raw draft directory wording differs. [file:// procedure](docs/evidence/MAINT-2026-12-11-WARF/render-check.mjs), [results/build identity](docs/evidence/MAINT-2026-12-11-WARF/render-results.json): EN and EN/ZH each walked 1→6, 6→1 and 3→2→1; all 30 visits matched gates, zero removed-string hits pre-Submit. P5 shows four updates through 0700 and P6 five through 1200. Both keyed submissions score 19/19; every part's full correct/per-choice feedback renders, including Chinese reveals clicked via `card.evaluate`. P5 bilingual screenshot inspected. Fingerprint `fnv1a64-v1:34cb5b566205751d` → `fnv1a64-v1:4767e5e9f7e6cffc`.
+
+
+**r2 (Claude, 2026-12-11; Neon conditional pass at `ae9abde` with a continuity request; GPT Pro accepted r1).** Neon raised two gaps that were already in the base:
+- The 0700 order covered only type and crossmatch, yet at 1100–1200 the second PRBC unit is infusing.
+- The 1100 INR of 3.8 had no PCC administration time or earlier post-PCC INR.
+
+r2 makes 2 preconditioned ops ([patch](scripts/patches/2026-12-11-case-warfarin-mvr-r2.ts)):
+- **0700 orders:** "type and crossmatch 2 units PRBCs and transfuse 2 units when available" (ZH matches).
+- **1100–1200 findings:**
+  - the medication record documents the 0700 IV vitamin K and 4-factor PCC as given by 0800. Sequence and infusion rate are deliberately not stated, because P5 keys the pump and rate (B) and rejects delaying PCC (F);
+  - PRBC unit 1 ran 0900–1030, and unit 2 started at 1100;
+  - the 1100 INR of 3.8 is "the first INR since the reversal doses".
+  
+  Panels are unchanged.
+
+**Not changed, for reviewers:** an INR of 3.8 about 3 hours after weight/INR-based 4F-PCC is a partial correction. I did not add an earlier post-PCC INR, because any value below 3.8 would turn the 1100 result into a rebound and change P6's premise. The reviewers should say whether the dose or the 1100 INR needs adjusting.
+
+**Residual:** "given by 0800", with no INR between the doses, is reachable from P5 through P6 before Submit. It implies the PCC was not held for a repeat INR, which weakly cues that P5 F is wrong. Neon asked for this timestamp, and P5's own feedback teaches the same point.
+
+**Evidence:**
+- Parent scores 19/19 with the key, and no part or key changed. Only this parent differs from r1.
+- validate-bank (797 OK), audit GATE PASSED (identical to r1), census:check up to date, seven test suites pass.
+- Fingerprint `4767e5e9f7e6cffc` → `fnv1a64-v1:6f8ab61b828d9fb9`.
+- Render packet: [r2/README.md](docs/evidence/MAINT-2026-12-11-WARF/r2/README.md).
+
+**Independent review of r2:** pending.
