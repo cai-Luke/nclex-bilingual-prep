@@ -1,0 +1,207 @@
+{
+  "base": "70488b8e9533351a8c38a9d0c8593a27bfb692c1",
+  "changedBanks": [
+    "banks/hard-cases-canonical.json"
+  ],
+  "onlyChangedParent": "gpt_r1_regen_case_celiac_01",
+  "patchPaths": 23,
+  "unchangedOutside": true,
+  "objectKeysIdsAndStorageOrder": "identical",
+  "structuredPanels": {
+    "count": 2,
+    "serializedBytesIdentical": true,
+    "sha256": [
+      "ff082fce00a3fd5b7ce3c63ee0e8dc31aafaa2355a52374d7cff6a797f4afe06",
+      "6f979af5d64992c754f5351ce2fb4a5a6ea00160877608fe4b6ee1a1d5edffbc"
+    ]
+  },
+  "fingerprints": {
+    "before": "fnv1a64-v1:43d9752899def7ed",
+    "after": "fnv1a64-v1:c8c94a46a0dac9e8"
+  },
+  "gateMap": [
+    {
+      "id": "gpt_r1_regen_case_celiac_01_q1",
+      "gate": "initial",
+      "visibleStages": [
+        "initial"
+      ]
+    },
+    {
+      "id": "gpt_r1_regen_case_celiac_01_q2",
+      "gate": "stage1",
+      "visibleStages": [
+        "initial",
+        "stage1"
+      ]
+    },
+    {
+      "id": "gpt_r1_regen_case_celiac_01_q3",
+      "gate": "stage1",
+      "visibleStages": [
+        "initial",
+        "stage1"
+      ]
+    },
+    {
+      "id": "gpt_r1_regen_case_celiac_01_q4",
+      "gate": "stage2",
+      "visibleStages": [
+        "initial",
+        "stage1",
+        "stage2"
+      ]
+    },
+    {
+      "id": "gpt_r1_regen_case_celiac_01_q5",
+      "gate": "stage2",
+      "visibleStages": [
+        "initial",
+        "stage1",
+        "stage2"
+      ]
+    },
+    {
+      "id": "gpt_r1_regen_case_celiac_01_q6",
+      "gate": "stage3",
+      "visibleStages": [
+        "initial",
+        "stage1",
+        "stage2",
+        "stage3"
+      ]
+    }
+  ],
+  "keys": "all unchanged",
+  "scores": [
+    {
+      "id": "gpt_r1_regen_case_celiac_01_q1",
+      "key": {
+        "segments": [
+          "s1",
+          "s2",
+          "s3",
+          "s4",
+          "s5",
+          "s6",
+          "s7"
+        ]
+      },
+      "score": {
+        "earned": 7,
+        "possible": 7
+      }
+    },
+    {
+      "id": "gpt_r1_regen_case_celiac_01_q2",
+      "key": {
+        "matrix": {
+          "r1": [
+            "c1"
+          ],
+          "r2": [
+            "c1"
+          ],
+          "r3": [
+            "c2"
+          ],
+          "r4": [
+            "c2"
+          ],
+          "r5": [
+            "c3"
+          ],
+          "r6": [
+            "c3"
+          ]
+        }
+      },
+      "score": {
+        "earned": 6,
+        "possible": 6
+      }
+    },
+    {
+      "id": "gpt_r1_regen_case_celiac_01_q3",
+      "key": {
+        "optionIds": [
+          "A"
+        ]
+      },
+      "score": {
+        "earned": 1,
+        "possible": 1
+      }
+    },
+    {
+      "id": "gpt_r1_regen_case_celiac_01_q4",
+      "key": {
+        "optionIds": [
+          "A",
+          "B",
+          "C",
+          "E"
+        ]
+      },
+      "score": {
+        "earned": 4,
+        "possible": 4
+      }
+    },
+    {
+      "id": "gpt_r1_regen_case_celiac_01_q5",
+      "key": {
+        "matrix": {
+          "r1": [
+            "c1"
+          ],
+          "r2": [
+            "c2"
+          ],
+          "r3": [
+            "c1"
+          ],
+          "r4": [
+            "c2"
+          ],
+          "r5": [
+            "c1"
+          ],
+          "r6": [
+            "c1"
+          ]
+        }
+      },
+      "score": {
+        "earned": 6,
+        "possible": 6
+      }
+    },
+    {
+      "id": "gpt_r1_regen_case_celiac_01_q6",
+      "key": {
+        "dropdowns": {
+          "1": "o1",
+          "2": "o1",
+          "3": "o1"
+        }
+      },
+      "score": {
+        "earned": 3,
+        "possible": 3
+      }
+    }
+  ],
+  "parentScore": {
+    "earned": 27,
+    "possible": 27
+  },
+  "partialControl": {
+    "part": 2,
+    "change": "r5 c3 -> c2",
+    "score": {
+      "earned": 5,
+      "possible": 6
+    }
+  }
+}

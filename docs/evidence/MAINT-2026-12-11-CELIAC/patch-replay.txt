@@ -1,0 +1,73 @@
+
+========================================================================
+CANONICAL MODE — writing in-place to a canonical bank file
+File:   /tmp/celiac-patch-replay.json
+Reason: MAINT-2026-12-11-CELIAC
+
+Ops to apply:
+  FIX   gpt_r1_regen_case_celiac_01  path=caseStudy.title
+  FIX   gpt_r1_regen_case_celiac_01  path=caseStudy.summary
+  FIX   gpt_r1_regen_case_celiac_01  path=caseStudy.questions[id=gpt_r1_regen_case_celiac_01_q1].stem
+  FIX   gpt_r1_regen_case_celiac_01  path=caseStudy.stages[id=stage1].title
+  FIX   gpt_r1_regen_case_celiac_01  path=caseStudy.stages[id=stage1].exhibits[id=stage1_update].title
+  FIX   gpt_r1_regen_case_celiac_01  path=caseStudy.stages[id=stage2].title
+  FIX   gpt_r1_regen_case_celiac_01  path=caseStudy.stages[id=stage2].exhibits[id=stage2_update].title
+  FIX   gpt_r1_regen_case_celiac_01  path=caseStudy.stages[id=stage3].title
+  FIX   gpt_r1_regen_case_celiac_01  path=caseStudy.stages[id=stage3].exhibits[id=stage3_update].title
+  FIX   gpt_r1_regen_case_celiac_01  path=caseStudy.stages[id=stage1].exhibits[id=stage1_update].content
+  FIX   gpt_r1_regen_case_celiac_01  path=caseStudy.stages[id=stage2].exhibits[id=stage2_update].content
+  FIX   gpt_r1_regen_case_celiac_01  path=caseStudy.stages[id=stage3].exhibits[id=stage3_update].content
+  FIX   gpt_r1_regen_case_celiac_01  path=caseStudy.questions[id=gpt_r1_regen_case_celiac_01_q2].stem
+  FIX   gpt_r1_regen_case_celiac_01  path=caseStudy.questions[id=gpt_r1_regen_case_celiac_01_q2].matrix.rows[id=r5]
+  FIX   gpt_r1_regen_case_celiac_01  path=caseStudy.questions[id=gpt_r1_regen_case_celiac_01_q2].rationale.correct
+  FIX   gpt_r1_regen_case_celiac_01  path=caseStudy.questions[id=gpt_r1_regen_case_celiac_01_q2].rationale.byChoice[4]
+  FIX   gpt_r1_regen_case_celiac_01  path=caseStudy.questions[id=gpt_r1_regen_case_celiac_01_q3].rationale.correct
+  FIX   gpt_r1_regen_case_celiac_01  path=caseStudy.questions[id=gpt_r1_regen_case_celiac_01_q4].rationale.correct
+  FIX   gpt_r1_regen_case_celiac_01  path=caseStudy.questions[id=gpt_r1_regen_case_celiac_01_q5].rationale.byChoice[5]
+  FIX   gpt_r1_regen_case_celiac_01  path=caseStudy.questions[id=gpt_r1_regen_case_celiac_01_q6].clozeStem
+  FIX   gpt_r1_regen_case_celiac_01  path=caseStudy.questions[id=gpt_r1_regen_case_celiac_01_q6].rationale.correct
+  FIX   gpt_r1_regen_case_celiac_01  path=rationale.correct
+  FIX   gpt_r1_regen_case_celiac_01  path=testTakingStrategy
+
+LEDGER ENTRY REQUIRED
+  Add an entry to BANK-REVIEW-LEDGER.md recording this correction.
+  Reason: MAINT-2026-12-11-CELIAC
+========================================================================
+
+
+Patch report
+Input:  ../../../../../tmp/celiac-patch-replay.json
+Output: ../../../../../tmp/celiac-patch-replay.json
+Questions before: 66
+Questions after:  66
+
+Applied:
+- FIX  gpt_r1_regen_case_celiac_01  caseStudy.title   MAINT-2026-12-11-CELIAC #100 neutral identity/setting title removes P3 answer; ACG 2023, Rubio-Tapia et al., doi:10.14309/ajg.0000000000002075 (https://pubmed.ncbi.nlm.nih.gov/36602836/).
+- FIX  gpt_r1_regen_case_celiac_01  caseStudy.summary   MAINT-2026-12-11-CELIAC #102 removes keyed cue list, diagnosis and course preview; ACG 2023, Rubio-Tapia et al., doi:10.14309/ajg.0000000000002075 (https://pubmed.ncbi.nlm.nih.gov/36602836/).
+- FIX  gpt_r1_regen_case_celiac_01  caseStudy.questions[id=gpt_r1_regen_case_celiac_01_q1].stem   MAINT-2026-12-11-CELIAC P1 named P3 diagnosis; now requests cue recognition without naming the pattern; ACG 2023, Rubio-Tapia et al., doi:10.14309/ajg.0000000000002075 (https://pubmed.ncbi.nlm.nih.gov/36602836/).
+- FIX  gpt_r1_regen_case_celiac_01  caseStudy.stages[id=stage1].title   MAINT-2026-12-11-CELIAC Interpretive heading removed under all-stages-reachable rule; ACG 2023, Rubio-Tapia et al., doi:10.14309/ajg.0000000000002075 (https://pubmed.ncbi.nlm.nih.gov/36602836/).
+- FIX  gpt_r1_regen_case_celiac_01  caseStudy.stages[id=stage1].exhibits[id=stage1_update].title   MAINT-2026-12-11-CELIAC Interpretive heading removed under all-stages-reachable rule; ACG 2023, Rubio-Tapia et al., doi:10.14309/ajg.0000000000002075 (https://pubmed.ncbi.nlm.nih.gov/36602836/).
+- FIX  gpt_r1_regen_case_celiac_01  caseStudy.stages[id=stage2].title   MAINT-2026-12-11-CELIAC Interpretive heading removed under all-stages-reachable rule; ACG 2023, Rubio-Tapia et al., doi:10.14309/ajg.0000000000002075 (https://pubmed.ncbi.nlm.nih.gov/36602836/).
+- FIX  gpt_r1_regen_case_celiac_01  caseStudy.stages[id=stage2].exhibits[id=stage2_update].title   MAINT-2026-12-11-CELIAC Interpretive heading removed under all-stages-reachable rule; ACG 2023, Rubio-Tapia et al., doi:10.14309/ajg.0000000000002075 (https://pubmed.ncbi.nlm.nih.gov/36602836/).
+- FIX  gpt_r1_regen_case_celiac_01  caseStudy.stages[id=stage3].title   MAINT-2026-12-11-CELIAC Interpretive heading removed under all-stages-reachable rule; ACG 2023, Rubio-Tapia et al., doi:10.14309/ajg.0000000000002075 (https://pubmed.ncbi.nlm.nih.gov/36602836/).
+- FIX  gpt_r1_regen_case_celiac_01  caseStudy.stages[id=stage3].exhibits[id=stage3_update].title   MAINT-2026-12-11-CELIAC Interpretive heading removed under all-stages-reachable rule; ACG 2023, Rubio-Tapia et al., doi:10.14309/ajg.0000000000002075 (https://pubmed.ncbi.nlm.nih.gov/36602836/).
+- FIX  gpt_r1_regen_case_celiac_01  caseStudy.stages[id=stage1].exhibits[id=stage1_update].content   MAINT-2026-12-11-CELIAC #100 removes P3 confirmation and named suspected rash diagnosis; diet prescription moves to Stage 2 time anchor. #103 option (b): B12 280 -> 480, range shown; key unchanged. ACG 2023, Rubio-Tapia et al., doi:10.14309/ajg.0000000000002075 (https://pubmed.ncbi.nlm.nih.gov/36602836/). Mayo Clinic Laboratories B12, reference 180-914 ng/L, borderline 150-400 ng/L (https://www.mayocliniclabs.com/test-catalog/overview/9154); NIH ODS B12 (https://ods.od.nih.gov/factsheets/VitaminB12-HealthProfessional/).
+- FIX  gpt_r1_regen_case_celiac_01  caseStudy.stages[id=stage2].exhibits[id=stage2_update].content   MAINT-2026-12-11-CELIAC P4 exposure labels and P5 teaching removed; P3 named confirmation also removed because stage3 is reachable pre-Submit. Retains biopsy result and baseline safety data. ACG 2023, Rubio-Tapia et al., doi:10.14309/ajg.0000000000002075 (https://pubmed.ncbi.nlm.nih.gov/36602836/). NIDDK Dermatitis Herpetiformis, diagnosis and treatment (https://www.niddk.nih.gov/health-information/professionals/clinical-tools-patient-management/digestive-diseases/dermatitis-herpetiformis). Dapsone prescribing information, WARNINGS and PRECAUTIONS (https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=58e7b363-99fb-4225-8df1-db2114d74928).
+- FIX  gpt_r1_regen_case_celiac_01  caseStudy.stages[id=stage3].exhibits[id=stage3_update].content   MAINT-2026-12-11-CELIAC #101 removes response interpretation, DEXA order/rationale; removes P4 replacement-food teaching and future taper plan while retaining observed course. ACG 2023, Rubio-Tapia et al., doi:10.14309/ajg.0000000000002075 (https://pubmed.ncbi.nlm.nih.gov/36602836/). NIDDK Dermatitis Herpetiformis, diagnosis and treatment (https://www.niddk.nih.gov/health-information/professionals/clinical-tools-patient-management/digestive-diseases/dermatitis-herpetiformis).
+- FIX  gpt_r1_regen_case_celiac_01  caseStudy.questions[id=gpt_r1_regen_case_celiac_01_q2].stem   MAINT-2026-12-11-CELIAC #104 临床图像 -> 临床表现; EN clinical picture refers to presentation, not an image; ACG 2023, Rubio-Tapia et al., doi:10.14309/ajg.0000000000002075 (https://pubmed.ncbi.nlm.nih.gov/36602836/).
+- FIX  gpt_r1_regen_case_celiac_01  caseStudy.questions[id=gpt_r1_regen_case_celiac_01_q2].matrix.rows[id=r5]   MAINT-2026-12-11-CELIAC #103 option (b), now clearly within the stated range and above borderline interval; c3 unchanged; Mayo Clinic Laboratories B12, reference 180-914 ng/L, borderline 150-400 ng/L (https://www.mayocliniclabs.com/test-catalog/overview/9154); NIH ODS B12 (https://ods.od.nih.gov/factsheets/VitaminB12-HealthProfessional/).
+- FIX  gpt_r1_regen_case_celiac_01  caseStudy.questions[id=gpt_r1_regen_case_celiac_01_q2].rationale.correct   MAINT-2026-12-11-CELIAC #103 replaces unconditional normal claim with sourced range and relative sparing caveat; Mayo Clinic Laboratories B12, reference 180-914 ng/L, borderline 150-400 ng/L (https://www.mayocliniclabs.com/test-catalog/overview/9154); NIH ODS B12 (https://ods.od.nih.gov/factsheets/VitaminB12-HealthProfessional/). ACG 2023, Rubio-Tapia et al., doi:10.14309/ajg.0000000000002075 (https://pubmed.ncbi.nlm.nih.gov/36602836/).
+- FIX  gpt_r1_regen_case_celiac_01  caseStudy.questions[id=gpt_r1_regen_case_celiac_01_q2].rationale.byChoice[4]   MAINT-2026-12-11-CELIAC #103 feedback matches revised result; ng/L equals pg/mL; Mayo Clinic Laboratories B12, reference 180-914 ng/L, borderline 150-400 ng/L (https://www.mayocliniclabs.com/test-catalog/overview/9154); NIH ODS B12 (https://ods.od.nih.gov/factsheets/VitaminB12-HealthProfessional/).
+- FIX  gpt_r1_regen_case_celiac_01  caseStudy.questions[id=gpt_r1_regen_case_celiac_01_q3].rationale.correct   MAINT-2026-12-11-CELIAC P3 A retained as best-fit hypothesis, not assertion of biopsy confirmation; parallel option wording preserved; NIDDK Dermatitis Herpetiformis, diagnosis and treatment (https://www.niddk.nih.gov/health-information/professionals/clinical-tools-patient-management/digestive-diseases/dermatitis-herpetiformis). ACG 2023, Rubio-Tapia et al., doi:10.14309/ajg.0000000000002075 (https://pubmed.ncbi.nlm.nih.gov/36602836/).
+- FIX  gpt_r1_regen_case_celiac_01  caseStudy.questions[id=gpt_r1_regen_case_celiac_01_q4].rationale.correct   MAINT-2026-12-11-CELIAC Whole-case sweep: removes unsupported causal certainty that early rash persistence is explained by exposure alone; ACG 2023, Rubio-Tapia et al., doi:10.14309/ajg.0000000000002075 (https://pubmed.ncbi.nlm.nih.gov/36602836/). NIDDK Dermatitis Herpetiformis, diagnosis and treatment (https://www.niddk.nih.gov/health-information/professionals/clinical-tools-patient-management/digestive-diseases/dermatitis-herpetiformis).
+- FIX  gpt_r1_regen_case_celiac_01  caseStudy.questions[id=gpt_r1_regen_case_celiac_01_q5].rationale.byChoice[5]   MAINT-2026-12-11-CELIAC P5 serial-monitoring teaching remains in feedback rather than chart; r5 already contains warning symptoms and toxicities; Dapsone prescribing information, WARNINGS and PRECAUTIONS (https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=58e7b363-99fb-4225-8df1-db2114d74928).
+- FIX  gpt_r1_regen_case_celiac_01  caseStudy.questions[id=gpt_r1_regen_case_celiac_01_q6].clozeStem   MAINT-2026-12-11-CELIAC #101 stem no longer presupposes removed DEXA order or supplies improvement interpretation; DEXA retained in feedback only; ACG 2023, Rubio-Tapia et al., doi:10.14309/ajg.0000000000002075 (https://pubmed.ncbi.nlm.nih.gov/36602836/).
+- FIX  gpt_r1_regen_case_celiac_01  caseStudy.questions[id=gpt_r1_regen_case_celiac_01_q6].rationale.correct   MAINT-2026-12-11-CELIAC Whole-case sweep: timeline matches stage3; removes weight-gain claim because initial numerical weight is not charted; ACG 2023, Rubio-Tapia et al., doi:10.14309/ajg.0000000000002075 (https://pubmed.ncbi.nlm.nih.gov/36602836/).
+- FIX  gpt_r1_regen_case_celiac_01  rationale.correct   MAINT-2026-12-11-CELIAC Parent sweep carries the P3 confirmation limit and #103 caveat; ACG 2023, Rubio-Tapia et al., doi:10.14309/ajg.0000000000002075 (https://pubmed.ncbi.nlm.nih.gov/36602836/). NIDDK Dermatitis Herpetiformis, diagnosis and treatment (https://www.niddk.nih.gov/health-information/professionals/clinical-tools-patient-management/digestive-diseases/dermatitis-herpetiformis). Mayo Clinic Laboratories B12, reference 180-914 ng/L, borderline 150-400 ng/L (https://www.mayocliniclabs.com/test-catalog/overview/9154); NIH ODS B12 (https://ods.od.nih.gov/factsheets/VitaminB12-HealthProfessional/).
+- FIX  gpt_r1_regen_case_celiac_01  testTakingStrategy   MAINT-2026-12-11-CELIAC Parent strategy no longer implies later reachable stages are inaccessible; ACG 2023, Rubio-Tapia et al., doi:10.14309/ajg.0000000000002075 (https://pubmed.ncbi.nlm.nih.gov/36602836/).
+
+Parity warnings:
+  none
+
+Validation:
+- validateBankObject (post-write): PASS (66 questions)
