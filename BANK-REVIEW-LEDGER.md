@@ -4374,3 +4374,23 @@ After acceptance, this entry was edited (docs only) to record the reviews and to
 **Learner history:** IDs and keys preserved; submitted history stays recorded and no silent regrading is requested. The changed content fingerprint sends active sets containing this parent through recovery. Exact before/after fingerprints are recorded in scope-scoring.json.
 
 **Render evidence:** [file:// walk/submission procedure](docs/evidence/MAINT-2026-12-11-SCC/render-check.mjs), [results/build identity](docs/evidence/MAINT-2026-12-11-SCC/render-results.json). EN and EN/ZH each walked 1→6, 6→1 and 3→2→1; all 30 visits matched expected gates, no removed string appeared pre-Submit. Both keyed submissions scored 12/12; every part's full correct and per-choice feedback rendered, including Chinese opened via `card.evaluate`. Screenshot P6 inspected. Fingerprint `fnv1a64-v1:296ef78ef1f60cee` → `fnv1a64-v1:cb470a10e68ae2ea`. The initial automation used the wrong radio role for matrix buttons; corrected selector and reran successfully. No app changes.
+
+**r2 (Claude, 2026-12-11; Neon RETURN on P6 at `3d4a24c`; GPT Pro had accepted r1).** Neon found that P6's "improvement from that preoperative status" and "persistent spinal cord dysfunction" were not mutually exclusive: strength going from 2/5 to 3/5 is improved yet still dysfunctional. The stem phrase also named P1's diagnosis, and that stem is reachable before Submit. r2 makes 6 preconditioned ops ([patch](scripts/patches/2026-12-11-case-scc-r2.ts)):
+- **P6 stem.** It now asks whether each finding is "improved compared with Stage 2, even if not yet normal, or unchanged from Stage 2". "Spinal cord dysfunction" is removed.
+- **P6 columns.**
+  - `opt_per`: "Unchanged from Stage 2: the deficit is still present" (与阶段 2 相比无变化：功能缺损仍然存在).
+  - `opt_imp`: "Improved compared with Stage 2, even if not yet normal" (与阶段 2 相比有改善（即使尚未恢复正常）).
+  - Each label stands on its own. Every row's Stage 2 → Stage 3 comparison fits exactly one column: strength 2/5 → 3/5 is improved; Babinski positive → positive is unchanged; sensory level T6 → T8–T9 is improved; perineal sensation absent → absent is unchanged.
+  - Rows, IDs, order and key are unchanged.
+- **P6 rationale, row feedback and strategy.** These now use the same framing.
+- **P4 (Neon's nonblocking note).** The EN `opt_b`, the rationale and the `opt_b` feedback now say "the time of the last enoxaparin dose", which matches the ZH 末次给药时间. ZH and the key are unchanged.
+- **Residual (P1).** The Stage 1 MRI (epidural mass, canal narrowing, cord edema) is reachable from P1 before Submit and points strongly to P1's answer. GPT accepted it as unfolding result data. P3 `opt_c` and P5's response options also name compression. Removing the P6 phrase takes away one stem-level cue, but it does not change this exposure. Removing the MRI or redesigning the P3 and P5 options would go beyond the findings.
+
+r2 evidence:
+- Parent scores 12/12 with the key. The P6 key scores 4/4; flipping row_1 to `opt_per` scores 3/4.
+- Only this parent differs from r1.
+- validate-bank (66 OK) passes. The audit reports GATE PASSED, with output identical to r1. census:check is up to date. The seven test suites pass.
+- Fingerprint: `cb470a10e68ae2ea` → `fnv1a64-v1:9cd2c9fad6d66c51`.
+- Inspectable render packet: [r2/README.md](docs/evidence/MAINT-2026-12-11-SCC/r2/README.md). It covers build and bank identity at `7e655b9`; the 1→6→1, forward, reverse and 3→2→1 walks in EN and EN/ZH; the absence of the old text; the presence of the new labels; and post-Submit feedback, 12/12.
+
+**Independent review of r2:** pending (targeted Neon and GPT).
