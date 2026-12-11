@@ -4355,6 +4355,49 @@ After acceptance, this entry was edited (docs only) to record the reviews and to
 
 **Learner history:** IDs and keys are preserved. The fingerprint changes from `fnv1a64-v1:c915477584b2cc58` to `5c4abc95e063cf02`, so active sets that contain the case can enter recovery. Stored answers keep their meaning, because only option and rationale wording changed (no key, ID or order change).
 
+## MAINT-2026-12-11-TPN — Whole-case repair: `opus_tpn_case_mucositis_01`
+
+**Producer:** Codex, with r3 by Claude. **Independent review:** GPT Pro and Gemini Neon accepted r3; see the r3 paragraph below. Findings #120–#122. Luke merges and publishes; no history edit, merge or deployment.
+
+**Scope:** 15 preconditioned `setValue` fields on this parent only in `banks/hard-cases-canonical.json`, applied via [patch](scripts/patches/2026-12-11-case-tpn-mucositis.ts) and [feedback follow-up](scripts/patches/2026-12-11-case-tpn-mucositis-r2.ts), `--allow-canonical --reason MAINT-2026-12-11-TPN`. Base `cf87080`. [EN/ZH field manifest](docs/evidence/MAINT-2026-12-11-TPN/field-manifest.md), [machine manifest](docs/evidence/MAINT-2026-12-11-TPN/field-manifest.json), [scope/scoring proof](docs/evidence/MAINT-2026-12-11-TPN/scope-scoring.json), [reproducible verification](docs/evidence/MAINT-2026-12-11-TPN/verify.ts). Every other parent is identical; all IDs and storage orders preserved; all structured panels are byte-identical. The gate’s typed baseline object intentionally becomes a stage string for P6. Restoring exactly the manifest paths reproduces the old parent. Preserve every concurrent ledger entry on rebase/merge.
+
+**Chart decisions:** Neutral age/setting title removes the complication preview; baseline history and orders retained. Stage 1 removes completed provider notification, repeated escalation and worsening/glucose interpretation; raw findings, fluid/electrolyte orders and administration time anchor remain for P1. Stage 2 retains preliminary culture results and orders but removes the CRBSI/DTP conclusion and nurse’s decision-plan narration. Stage 3 retains the paired culture organism/timing and objective values, current TPN/insulin record and rinse tolerance with continuing inability to swallow. Removes named CRBSI confirmation, line removal/replacement, antibiotic continuation plan, response classifications, analgesia-before-rinses narration and nutritional reassessment plan. No new immediate replacement-PICC practice is endorsed. P6 now explicitly anchors to Stage 3 and no longer narrates coaching.
+
+**KEY CHANGE — P5 row_B:** `col_1` (Clinical Improvement) → `col_2` (Ongoing Monitoring/Intervention). The old 180–200 glucose trend fit both categories. The new row asks about the continuing requirement for hourly checks during IV insulin, which belongs uniquely in ongoing monitoring. The stem states this classification rule. No column/selection-mode redesign; all other keys unchanged. Feedback distinguishes a lower glucose value from stopping surveillance and describes usual inpatient targets with individualization. P3 ZH “正在积极输注” becomes “正在输注”; EN unchanged.
+
+**Sources:** [ADA Standards of Care 2026, hospital section](https://diabetesjournals.org/care/article/49/Supplement_1/S339/163925/16-Diabetes-Care-in-the-Hospital-Standards-of-Care), recommendations 16.5a/b and Glucose Monitoring: usual ICU target 140–180 mg/dL, non-ICU 100–180 if safe; IV insulin monitoring typically every 30 minutes to 2 hours. Hourly monitoring here follows the existing order. [IDSA catheter infection guideline](https://pmc.ncbi.nlm.nih.gov/articles/PMC4039170/), recommendations 17–20, supports paired culture/DTP data; the chart leaves interpretation to the learner. [NCI oral complications](https://www.cancer.gov/about-cancer/treatment/side-effects/mouth-throat/oral-complications-pdq) supports separate assessment of oral comfort, swallowing and nutrition. Rinse tolerance does not establish adequate nutritional intake.
+
+**Gate map:** P1/P2 `stage_1`; P3/P4 `stage_2`; P5/P6 `stage_3` (highest). Visible updates **1/1/2/2/3/3**, plus baseline on each. P5 now sees its outcome chart; P6 sees the late-course rinse/swallow observations. Every stem was checked against its time anchor in EN/ZH.
+
+**Residual hints:** Stage 2 insulin/TPN orders support P2, and vancomycin supports P3; retained as neutral orders, without completed keyed actions. Stage 3 paired cultures strongly support P1’s source hypothesis and inform P3, but are permitted unfolding result data; the explicit diagnostic label is removed. Current TPN/insulin rates and hourly-check order support the late monitoring task, without interpreting improvement. Rinse tolerance can suggest a response to care but does not narrate analgesia before care or establish safe nutrition. Response alternatives in sibling parts retain shared CRBSI/nutrition concepts; redesign outside the findings is excluded. Reviewers should assess residual overlap in P5’s other trend rows, which were not keyed differently.
+
+**Learner history:** Parent/part/choice IDs retained. The parent fingerprint changes (exact hashes in scope-scoring.json), so active sets containing the parent enter recovery. Submitted historical scores remain recorded; no silent regrading. An old row_B response used a glucose-trend row and must not be treated as a new attempt at the hourly-monitoring row. Keyed P1–P6 scores **1/1, 1/1, 4/4, 1/1, 5/5, 1/1**, parent **13/13**. Partial control: reverting row_B alone to old `col_1` yields **4/5** for P5.
+
+**Verification:** All required commands pass: validate-bank (66), audit **GATE PASSED (warnings present)**, census:check (no movement), schema-bank, case-completeness, audit-stage-refs, text-hygiene, exam-layout, grading, review-memory and build. [Command results](docs/evidence/MAINT-2026-12-11-TPN/checks.json). [Comparison with main](docs/evidence/MAINT-2026-12-11-TPN/audit-vs-main.diff) retains the same gate/warnings; only absent-vs-empty raw draft directory wording differs. [file:// procedure](docs/evidence/MAINT-2026-12-11-TPN/render-check.mjs) and [results/build identity](docs/evidence/MAINT-2026-12-11-TPN/render-results.json): EN and EN/ZH each walked 1→6, 6→1 and 3→2→1 with expected gates on all 30 visits and zero removed-string hits before Submit. Both keyed submissions score 13/13; every part's full correct and per-choice feedback renders, with Chinese reveals clicked via `card.evaluate`. P5 bilingual screenshot inspected. The feedback follow-up removes the now-unsupported claim that source-control removal occurred and aligns the strategy with the revised row. Fingerprint `fnv1a64-v1:1a48a794b0ea1e90` → `fnv1a64-v1:887edf16540c0cd0`.
+
+**r3 (Claude, 2026-12-11; GPT Pro RETURN on P2 only at `7d938a4`).** GPT Pro accepted every other repair, including the P5/P6 `stage_3` gates and the P5 `row_B` re-key. Its return was that P2's keyed `opt_A` predicted the exact Stage 2 orders: an IV insulin infusion plus a reduced TPN rate. Those orders, and their rationale, are visible from P3/P4 before Submit, so moving P2→P3→P2 gave away P2's answer.
+
+r3 makes 3 preconditioned ops ([patch](scripts/patches/2026-12-11-case-tpn-mucositis-r3.ts)):
+- **Stage 2.** The insulin-infusion and TPN-rate orders stay as data. Two interpretive clauses are removed in EN and ZH: "given that the blood glucose is now persistently above 300 mg/dL and sliding scale is inadequate" and "to decrease the dextrose load". Nothing else in the stage changes.
+- **P2 `opt_A` (keyed).** It now reads: "Notify the provider of the rising glucose trend despite sliding-scale coverage, request revised glycemic orders, and check glucose more often as the protocol allows while awaiting them." It tests prompt escalation and monitoring while revised orders are sought. IDs, order and key are unchanged.
+- **P2 rationale and `opt_A` feedback.** The insulin-infusion and TPN-rate teaching now sits in post-Submit feedback. Distractor feedback is unchanged.
+
+**r3 evidence**
+- Parent 13/13 with the key. P2: `opt_A` 1/1; `opt_C` and `opt_D` 0.
+- Only this parent differs from r2.
+- validate-bank (66 OK); audit GATE PASSED, with output identical to r2; census:check is up to date; the seven test suites and the build pass.
+- Rendered file:// walk, unsubmitted, Show all stages unchecked: P2→P3→P2, 1→6 and 6→1 in EN and EN/ZH with reveals opened. Gates are as above, the removed clauses appear nowhere, and the old `opt_A` text is absent.
+- After a keyed Submit, the new P2 option, rationale and feedback render in EN and ZH.
+- Fingerprint `887edf16540c0cd0` → `fnv1a64-v1:f05d510ccadf2931`.
+- Codex's `docs/evidence/MAINT-2026-12-11-TPN/` files describe r2 and were not regenerated.
+- The r3 render evidence is in [r3/README.md](docs/evidence/MAINT-2026-12-11-TPN/r3/README.md). It records the build and bank identity at `135f712` and covers the P2→P3→P2, forward, reverse and 3→2→1 walks in EN and EN/ZH. It also confirms that the old text is absent and that the post-Submit feedback renders. This was added after GPT Pro's NOT VERIFIED verdict on evidence, which also accepted the content.
+
+**Independent review of r3:** accepted.
+- GPT Pro accepted the content at `135f712`, marked NOT VERIFIED only for missing evidence, then accepted at `4dafdac` once the r3 render packet was added (bank byte-identical).
+- Gemini Neon gave a scoped ACCEPT of the r3 content at `135f712`.
+- Neither reviewer raised a blocker.
+- Luke approved the merge on 2026-12-11.
+
 ## MAINT-2026-12-11-PINUT: stage split and option fixes for `gpt_gap_2026_06_12_nonmcq_balanced_case_pressure_injury_nutrition_03`
 
 **Producer:** Claude (Opus 5.5). **Independent review:** pending (GPT and Gemini Neon).
