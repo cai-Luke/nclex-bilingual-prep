@@ -1630,6 +1630,7 @@ authorial-constraint and producer-vocabulary regressions, TypeScript, `census:ch
 and `git diff --check` all exited 0; census artifacts were not regenerated. Full receipts are under
 `audit/campaign-16-phase-d-bowtie-repair-2026-08-29-r2/`.
 
+
 ## Campaign 16 Phase E R4 — checked boundary repair (2026-09-10 commission; post-freeze execution 2026-09-11 UTC)
 
 Local deterministic repair applied under [R4](scratch/CAMPAIGN-16-PHASE-E-451-BOUNDARY-REPAIR-WORK-ORDER-2026-09-09-R4.md), SHA-256 `8cd476c23f2b6cadb07ae8115fd675fbbfc3f60acb46d7a521d5d1da30b2558b`. Evidence: [commission receipt](audit/campaign-16-anchor-boundary-repair-2026-09-09-r1/closeout.md). Publication and acceptance remain pending; no Git mutation is part of this commission.
@@ -1670,6 +1671,7 @@ Positive H.1 proof passed across all 13 banks. No learner-facing or scoring fiel
 Required validation, aggregate audit, stage-reference sweeps, regression implementations, TypeScript, and production build passed. Four work-order npm aliases (`test:typed-baseline`, `test:typed-baseline-scanner`, `test:typed-baseline-survey`, `test:typed-baseline-ui`) are absent in the pinned package manifest; each literal command failure is retained and the corresponding existing `scripts/tests/*.ts` implementation passed via `npx tsx`. No package alias was added. Strict stage-reference failure is expected and exactly reconciles to the 66 exceptions, with zero unresolved findings; the 75 existing legacy-only findings are separate. The previously admitted `test:single-row-lab-panels` manifest drift remains a known pre-existing failure and is not relabeled PASS.
 
 Census followed H.3: initial stale check, regeneration, exact JSON/Markdown diff reconciliation, then passing `census:check`. Stable movement is confined to the four approved bank schema versions and their derived composition (1,809 session units in those four banks); no question/content count moved. Generator time and input-commit provenance refreshed normally. Producer-independent checker confirmation of this census movement remains required before acceptance; see `census-reconciliation.json`. The external production `file://` smoke passed for the frozen final build, including baseline global context with zero Updates and the exact accepted stage prefix; the full tree and source/bank hashes were rechecked after the witness. See the commission build-identity and smoke receipts. Architect conformance review and any publication decision remain separate. `PROJECT-HISTORY.md` and `DECISIONS.md` are unchanged.
+
 
 ## Quarantined Question Forge batch — independent review and promotion (2026-09-11)
 
@@ -4207,6 +4209,7 @@ Both reviewers closed every other r2 item. r3 is 4 preconditioned `setValue` ops
   - The pre-Submit path walk (EN and EN/ZH: 1→6, 6→4→5, 6→1, 3→2→1) is unchanged at 0/1/2/2/2/3, with only the known "2:30 PM" false positive from "12:30 PM".
 - **Checks:** validate-bank (797 OK), audit GATE PASSED, census:check up to date, schema-bank, case-completeness, audit-stage-refs, text-hygiene, exam-layout, grading and review-memory all pass. The build passes.
 
+
 ## MAINT-2026-12-11-CELIAC — Whole-case repair: `gpt_r1_regen_case_celiac_01`
 
 **Producer:** Codex. **Independent review:** GPT Pro and Gemini Neon High both accepted head `d34dc16` (2026-12-11) with zero blockers. Their optional nits were left for later: "B12 may remain normal", the fingerprinted-recovery note, the P6 DEXA wording, stray spaces after 。, and B12 being the only row with a numeric range. Luke merged it as `4a15d4e`. *(Status line updated after merge in the history PR; the entry was otherwise unchanged.)* Findings: Clanker P5 #100–#104 and GPT's 2026-12-10 whole-case addendum. Maintenance Charter; Luke merges and publishes. No change to `PROJECT-HISTORY.md`.
@@ -4462,6 +4465,7 @@ r2 evidence:
 
 **Verification:** All required commands pass: validate-bank (797), audit **GATE PASSED (warnings present)**, census:check (no movement), schema-bank, case-completeness, audit-stage-refs, text-hygiene, exam-layout, grading, review-memory and build. [Command results](docs/evidence/MAINT-2026-12-11-WARF/checks.json), [audit comparison](docs/evidence/MAINT-2026-12-11-WARF/audit-vs-main.diff): same main gate/warnings; only absent-vs-empty raw draft directory wording differs. [file:// procedure](docs/evidence/MAINT-2026-12-11-WARF/render-check.mjs), [results/build identity](docs/evidence/MAINT-2026-12-11-WARF/render-results.json): EN and EN/ZH each walked 1→6, 6→1 and 3→2→1; all 30 visits matched gates, zero removed-string hits pre-Submit. P5 shows four updates through 0700 and P6 five through 1200. Both keyed submissions score 19/19; every part's full correct/per-choice feedback renders, including Chinese reveals clicked via `card.evaluate`. P5 bilingual screenshot inspected. Fingerprint `fnv1a64-v1:34cb5b566205751d` → `fnv1a64-v1:4767e5e9f7e6cffc`.
 
+
 **r2 (Claude, 2026-12-11; Neon conditional pass at `ae9abde` with a continuity request; GPT Pro accepted r1).** Neon raised two gaps that were already in the base:
 - The 0700 order covered only type and crossmatch, yet at 1100–1200 the second PRBC unit is infusing.
 - The 1100 INR of 3.8 had no PCC administration time or earlier post-PCC INR.
@@ -4544,6 +4548,15 @@ r2 makes 2 preconditioned ops ([patch](scripts/patches/2026-12-11-case-warfarin-
 - Whole case: 10/10 with the key, before and after.
 - P4: 1.68 earns 1/1; 1.7 and 5.04 earn 0.
 
+**Checks:**
+- validate-bank (gpt, 797 OK).
+- audit GATE PASSED, with output identical to `main`.
+- census:check up to date.
+- schema-bank, case-completeness, audit-stage-refs, text-hygiene, exam-layout, grading and review-memory all pass.
+- The build passes.
+
+**Learner history:** IDs and keys are preserved. The fingerprint changes from `fnv1a64-v1:610accdd059b67bc` to `074a5c9d7095468c`, so active sets that contain the case can enter recovery. Stored answers keep their meaning.
+
 **Independent review of r1 (at `50d6d72`):** GPT Pro passed the content, keys and math (10/10) but marked it NOT VERIFIED because the r1 render runs had no inspectable build-bound record. Neon returned the Langemo citation: the r1 entry gave the wrong pages. Neither asked for a key or sequencing change.
 
 **r2 (Claude, 2026-12-11).**
@@ -4553,18 +4566,6 @@ r2 makes 2 preconditioned ops ([patch](scripts/patches/2026-12-11-case-warfarin-
 - **Not taken:** the optional reframing of P5 D's barriers as troubleshooting after the return demonstration. It would change sequencing text, and no reviewer required it.
 - **Checks:** validate-bank, audit GATE PASSED, census:check, the seven test suites and the build all pass.
 - **Render packet:** [r2/README.md](docs/evidence/MAINT-2026-12-11-WOUND/r2/README.md). It is build-bound at `701959f` and covers EN and EN/ZH with Show all stages off: forward, reverse, 1→4→1, 2→5→2 and 3→4→5→3. It confirms that the old wording is absent and that the revised P4 prompt and feedback render after Submit (10/10).
-
-**Learner history:** IDs and keys are preserved. The fingerprint changes from `fnv1a64-v1:aea0e02e6dcdc8d4` to `1f585923b5c35cc0`, so active sets that contain the case can enter recovery. Stored answers keep their meaning.
-
-**Independent review of r1 (at `eab6f0f`):** GPT Pro and Neon both returned P3 option C, the main rationale and the C feedback. "Change gloves" did not teach the dirty-to-clean transition. Both passed the rest: P1's inclusive category, the unanswered massage and donut questions, and albumin as context. GPT reran 13/13.
-
-**r2 (Claude, 2026-12-11; 2 ops, [patch](scripts/patches/2026-12-11-case-pressure-injury-nutrition-r2.ts)).**
-- **P3 option C** now reads "Remove soiled gloves, perform hand hygiene, and put on clean gloves; then apply moisture barrier and replace damp linens". The ZH is "脱下污染手套，进行手卫生，戴上清洁手套；然后涂防潮屏障并更换潮湿床单".
-- **Main rationale and C feedback** teach the same sequence in EN and ZH, before any barrier or linen work. Sources: CDC, Hand Hygiene in Healthcare Settings (after glove removal, and when moving from a contaminated body site to a clean task); WHO, 5 Moments.
-- **Unchanged:** the key A→B→C→D, the option IDs and order, and every other part. Keyed score is 13/13.
-- **Fingerprint:** `1f585923b5c35cc0` → `fnv1a64-v1:9e328f59476c4445`.
-- **Checks:** validate-bank, audit GATE PASSED, census:check, the seven test suites and the build all pass.
-- **Render packet:** [r2/README.md](docs/evidence/MAINT-2026-12-11-PINUT/r2/README.md). It is build-bound at `6dfd8fe`, runs in EN and EN/ZH with Show all stages off, and covers five walks per mode, the absence of old wording and post-Submit feedback (13/13).
 
 **Independent review of r2:** pending.
 
@@ -4623,5 +4624,16 @@ Luke approved the stage-split round on 2026-12-11.
 - schema-bank, case-completeness, audit-stage-refs, text-hygiene, exam-layout, grading and review-memory all pass.
 - The build passes.
 
-**Learner history:** IDs and keys are preserved. The fingerprint changes from `fnv1a64-v1:610accdd059b67bc` to `074a5c9d7095468c`, so active sets that contain the case can enter recovery. Stored answers keep their meaning.
+**Learner history:** IDs and keys are preserved. The fingerprint changes from `fnv1a64-v1:aea0e02e6dcdc8d4` to `1f585923b5c35cc0`, so active sets that contain the case can enter recovery. Stored answers keep their meaning.
 
+**Independent review of r1 (at `eab6f0f`):** GPT Pro and Neon both returned P3 option C, the main rationale and the C feedback. "Change gloves" did not teach the dirty-to-clean transition. Both passed the rest: P1's inclusive category, the unanswered massage and donut questions, and albumin as context. GPT reran 13/13.
+
+**r2 (Claude, 2026-12-11; 2 ops, [patch](scripts/patches/2026-12-11-case-pressure-injury-nutrition-r2.ts)).**
+- **P3 option C** now reads "Remove soiled gloves, perform hand hygiene, and put on clean gloves; then apply moisture barrier and replace damp linens". The ZH is "脱下污染手套，进行手卫生，戴上清洁手套；然后涂防潮屏障并更换潮湿床单".
+- **Main rationale and C feedback** teach the same sequence in EN and ZH, before any barrier or linen work. Sources: CDC, Hand Hygiene in Healthcare Settings (after glove removal, and when moving from a contaminated body site to a clean task); WHO, 5 Moments.
+- **Unchanged:** the key A→B→C→D, the option IDs and order, and every other part. Keyed score is 13/13.
+- **Fingerprint:** `1f585923b5c35cc0` → `fnv1a64-v1:9e328f59476c4445`.
+- **Checks:** validate-bank, audit GATE PASSED, census:check, the seven test suites and the build all pass.
+- **Render packet:** [r2/README.md](docs/evidence/MAINT-2026-12-11-PINUT/r2/README.md). It is build-bound at `6dfd8fe`, runs in EN and EN/ZH with Show all stages off, and covers five walks per mode, the absence of old wording and post-Submit feedback (13/13).
+
+**Independent review of r2:** pending.
