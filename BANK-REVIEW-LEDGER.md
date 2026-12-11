@@ -4550,3 +4550,46 @@ r2 makes 2 preconditioned ops ([patch](scripts/patches/2026-12-11-case-warfarin-
 - The build passes.
 
 **Learner history:** IDs and keys are preserved. The fingerprint changes from `fnv1a64-v1:5c4abc95e063cf02` to `4bc45048cd019c1f`, so active sets that contain the case can enter recovery. Stored answers keep their meaning.
+
+**Independent review of r1 (at `3a7837f`):** GPT Pro and Neon both returned it. GPT reran 21/21.
+- **H1.** On a pre-Submit P4→P6→P4 path, two Stage 2 records confirmed P4 answers as completed actions:
+  - The 1445 security note (phone and photo held with the clinical instructor, instructor named on the incident report) confirmed P4 `q4_d`.
+  - The 1600 unit-manager note (incident reports received, none referenced in the chart) confirmed `q4_b` and refuted `q4_f`.
+- **H2.** `q6_c` and its feedback asserted that no PHI was disclosed. The ROI log supports only that no release was logged.
+- **Neon.** It flagged report receipt vs completion in `q6_a`, and an open review or sync check vs completed containment. It asked for a tighter stem, device custody kept facility-policy-specific, and 信息披露记录 for ROI.
+
+**r2 (Claude, 2026-12-11; 5 ops, [patch](scripts/patches/2026-12-11-case-hipaa-p6-r2.ts)).** The coupled constructs are reworked, not hidden. P6 stays answerable from Stage 2.
+- **Stage 2.**
+  - The 1445 note now records only that, at the Privacy Officer's request, security has opened a check for cloud syncing, with no result yet. It has no custody, instructor or incident-report detail, and no outcome that could cue P3's photo-vs-Casey choice.
+  - The 1600 note is removed.
+  - The ROI log's ZH heading is now 信息披露记录.
+  - 1430, the call log and the 1900 vitals are unchanged.
+- **P6 stem:** "Which findings support that exposure from the morning privacy events has been limited and that the events are under formal privacy review?"
+- **P6 options.** The count stays at 6.
+  - `q6_a` (incident reports complete and not in the chart) is removed with the 1600 note.
+  - `q6_c` now reads "The release-of-information log records no release of Mrs. Torrance's information to Robert or to the employer."
+  - `q6_d` is now a distractor: "Security has opened a check …, so the photo's exposure is known to be limited." It tests a pending check against completed containment.
+  - New distractor `q6_g`: an open review means the notification decision "has already been made".
+  - `q6_b`, `q6_e` and `q6_f` are unchanged.
+- **Key change.** P6 is now `q6_b`, `q6_c`, with the rationale and feedback rewritten to match in EN and ZH. The `q6_c` feedback limits its claim to logged releases (H2).
+- **Not changed:** P4's `q4_d` custody wording. P4 already says "pending Privacy Officer or security direction", and P6 no longer restates it.
+
+**Scores:**
+- Keyed: 19/19. P6 is now worth 2.
+- P6 controls: `b,c,d` scores 1/2, `b,c,g` 1/2, `b` 1/2, and all six 0/2.
+
+**Fingerprint:** `4bc45048cd019c1f` → `fnv1a64-v1:206b2c279f30af46`.
+
+**Exposure before Submit:** a P4 learner can still reach the following through Stage 2 and the P6 options:
+- the Privacy Officer review of "the morning events" (1430);
+- a requested photo sync check (1445);
+- no logged release to Robert or the employer (1500).
+These imply that the events reached the Privacy Officer. They do not confirm any of P4's six actions: no custody or instructor detail, no incident-report filing or chart separation, and no HIM routing or patient authorization. GPT judged the generic 1430 review acceptable in r1.
+
+**Checks:**
+- validate-bank, census:check, the seven test suites and the build all pass.
+- The audit reports GATE PASSED, with output identical to r1.
+
+**Render packet:** [r2/README.md](docs/evidence/MAINT-2026-12-11-HIPAA6/r2/README.md). It is build-bound at `eb61732`, in EN and EN/ZH with Show all stages off. It covers forward, reverse, 4→6→4, 3→6→3 and 1→6→1, confirms the old wording is absent, and records post-Submit feedback at 19/19.
+
+**Independent review of r2:** pending.
