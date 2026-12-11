@@ -4212,7 +4212,7 @@ Both reviewers closed every other r2 item. r3 is 4 preconditioned `setValue` ops
 
 ## MAINT-2026-12-11-CELIAC — Whole-case repair: `gpt_r1_regen_case_celiac_01`
 
-**Producer:** Codex. **Independent review: pending** — GPT and Gemini Neon will review this PR; this producer's verification is not independent clinical acceptance. Findings: Clanker P5 #100–#104 and GPT's 2026-12-10 whole-case addendum. Maintenance Charter; Luke merges and publishes. No change to `PROJECT-HISTORY.md`.
+**Producer:** Codex. **Independent review:** GPT Pro and Gemini Neon High both accepted head `d34dc16` (2026-12-11) with zero blockers. Their optional nits were left for later: "B12 may remain normal", the fingerprinted-recovery note, the P6 DEXA wording, stray spaces after 。, and B12 being the only row with a numeric range. Luke merged it as `4a15d4e`. *(Status line updated after merge in the history PR; the entry was otherwise unchanged.)* Findings: Clanker P5 #100–#104 and GPT's 2026-12-10 whole-case addendum. Maintenance Charter; Luke merges and publishes. No change to `PROJECT-HISTORY.md`.
 
 **Scope:** 23 preconditioned `setValue` fields on this parent only in `banks/hard-cases-canonical.json`, applied with [the canonical patch](scripts/patches/2026-12-11-case-celiac.ts), `--allow-canonical --reason MAINT-2026-12-11-CELIAC`. Base `origin/main`: `70488b8e9533351a8c38a9d0c8593a27bfb692c1`. [Bilingual field manifest](docs/evidence/MAINT-2026-12-11-CELIAC/field-manifest.md); [machine manifest](docs/evidence/MAINT-2026-12-11-CELIAC/field-manifest.json); [executable scope/fingerprint/scoring proof](docs/evidence/MAINT-2026-12-11-CELIAC/verify.ts).
 - Only this parent changes in any bank. Top-level and nested object keys, bank ID list/order, part/option/row/column IDs and storage orders, and both structured panels remain identical. Restoring precisely the manifest paths reproduces the original parent; every other parent is identical. [Proof and panel SHA-256 hashes](docs/evidence/MAINT-2026-12-11-CELIAC/scope-scoring.json).
@@ -4256,7 +4256,7 @@ Both reviewers closed every other r2 item. r3 is 4 preconditioned `setValue` ops
 
 ## MAINT-2026-12-11-OUD: case repair of `gpt_case_opioid_recovery_relapse_risk_01`
 
-**Producer:** Claude (Opus 5.5). **Independent review:** pending. A substantive non-Claude review is required before merge.
+**Producer:** Claude (Opus 5.5). **Independent review:** GPT Pro accepted `19b3ec6`, as recorded at the end of this entry. Luke merged it as `c09f8a3`.
 
 **Source of the work:** Clanker P5 finding #78; the GPT P5 triage addendum (`AgentCommons/clanker-p5-triage/GPT-P5-TRIAGE-ADDENDUM-2026-12-10.md`), which held P6 out of #138; and P5 triage §2 (title/summary cue pattern). Luke routed this case to this thread on 2026-12-11.
 
