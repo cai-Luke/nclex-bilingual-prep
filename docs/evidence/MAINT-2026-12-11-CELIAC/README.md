@@ -28,3 +28,5 @@ Clinical source mapping:
 - [Dapsone prescribing information, DailyMed](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=58e7b363-99fb-4225-8df1-db2114d74928): hematologic and hepatic hazards, warning symptoms, frequent CBCs and the when-feasible first-month/next-six-months/maintenance schedule. Baseline safety results stay in the chart; serial-monitoring teaching stays in feedback.
 
 Open review questions: Is unchanged P3 A acceptable as a best-fitting working skin diagnosis before biopsy confirmation? Does revised P2 r5 clearly support c3 while preserving an appropriate B12 deficiency caveat? Are the retained required orders and unmarked cross-part alternatives acceptable residual hints under the all-stages-reachable rule?
+
+The final rendered build uses implementation commit `a978974e861e0f8921447fad167edee9cad93ef2`; the subsequent commit only refreshes verification records and removes trailing blank lines from evidence. The bank SHA-256 is `edd28a297170a9c5e2d3998fe321c00608dd5ec0fe7e5624ad4f68d23ee84434`.

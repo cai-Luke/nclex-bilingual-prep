@@ -323,4 +323,3 @@ After:
 
 - **EN:** Use the findings documented at the time named in each item. Separate observed results from your interpretation, then connect the clinical course to the relevant teaching, medication safety, or follow-up need.
 - **ZH:** 依据各题所指时间点已记录的发现作答。区分客观结果与自己的解释，再将临床病程与相应的健康教育、用药安全或随访需求联系起来。
-
