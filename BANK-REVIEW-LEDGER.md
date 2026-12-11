@@ -4308,3 +4308,49 @@ Both reviewers closed every other r2 item. r3 is 4 preconditioned `setValue` ops
 - Stored P5 answers that selected `b` chose the shorter pain-plan wording. `b` is still keyed correct, so no stored answer changes its grade meaning.
 
 **Review (OUD):** GPT Pro accepted at `19b3ec6` on 2026-12-11 with no blockers. It made two nonblocking record corrections, both applied above with no learner-facing change. Gemini Neon High declined to review and returned no verdict, so this counts as one independent acceptance.
+
+## MAINT-2026-12-11-HIPAA: option fixes for `gpt_case_hipaa_disclosure_breach_01`
+
+**Producer:** Claude (Opus 5.5). **Independent review:** GPT Pro and Gemini Neon both accepted `5e67441` on 2026-12-11, with zero blockers. Optional notes, left unchanged:
+- P3's distinction could rest on Casey's access purpose rather than on the photo's unknown sharing.
+- The P3 system-risk phrasing is pre-existing.
+- Minor ZH terminology consistency.
+
+After acceptance, this entry was edited (docs only) to record the reviews and to correct "only option wording" to "option and rationale wording".
+
+**Source of the work:** Clanker P5 findings #67 and #68, which P5 triage lists as option-construction fixes, and #69 and #70, which are feedback that relies on chart text learners never see. Luke approved starting on 2026-12-11.
+
+**Scope:** 5 preconditioned `setValue` ops on this one parent in `gpt-canonical.json` ([patch](scripts/patches/2026-12-11-case-hipaa-options.ts)). Base `main` is `c09f8a3`.
+- Unchanged: stage text, gates (all six parts gate at `stage_1`), keys, IDs, option order, and P1, P2 and P5.
+- No other record in any bank changed. This was checked record by record against `main`.
+
+**Changes**
+- **#68, P3 option `q3_a` (keyed).** It read "RN Casey's unauthorized access to Mrs. Torrance's EHR". It was the only option labelled "unauthorized access", which is the phrase the stem asks the learner to identify. It now reads "RN Casey's opening of Mrs. Torrance's operative report and MAR at 0830", matching the distractors' neutral event form. Whether the access was authorized now has to come from the chart ("no care role").
+- **#70, P3 option `q3_e` and feedback.**
+  - The distractor said the photo "is still on one device and has not yet been transmitted". Stage 1 doesn't establish that, and Stages 2 and 3 leave cloud syncing under investigation.
+  - It now reads "with no sharing known so far". The rationale and the `q3_e` feedback no longer treat the photo as confined to one device.
+  - The rationale also lost the authoring leftover "the skeleton frames".
+- **#67, P4 option `q4_b` (keyed).** It stated P5's keyed first action and reporting order ("exit the chart, notify the charge nurse, complete the incident report") at the same gate. It now reads "Report RN Casey's chart access through the facility's privacy-breach process and keep the incident report out of the medical record". It stays correct, and the sequence is still tested in P5.
+- **#69, P4 `q4_a` and P6 `q6_f` feedback.** Both relied on Mrs. Torrance's restriction of Robert. That restriction is in Stage 2, which no part ever shows, because every part is capped at `stage_1` (PR #112). Both are rewritten without it.
+
+**Not changed:**
+- P6 still evaluates Stage 2/3 outcomes while gated at `stage_1`. This is the deliberate cap from PR #112 (P5 triage 1c), and fixing it needs stage-split authoring.
+- The case title "Multiple HIPAA disclosure events during one shift" names the domain but not any keyed event, so it is kept.
+
+**Rendered check:** file:// build of `1967f58`, Preview Lab, Live answer, unsubmitted, Show all stages unchecked.
+- Paths walked: 1→6 and 5→4→3, in EN and in EN/ZH with every reveal opened. Each part shows Stage 1 only.
+- None of the old `q3_a`, `q4_b` or `q3_e` strings appear (EN/ZH).
+- After answering with the key and submitting, the new P3, P4 and P6 text and feedback render in EN and ZH.
+
+**Scoring:**
+- Whole case: 21/21 with the key, before and after.
+- P4: 5/5 with the key, and 4/5 either without `q4_b` or with `q4_f` added.
+
+**Checks:**
+- validate-bank (gpt, 797 OK).
+- audit GATE PASSED, with output identical to `main`.
+- census:check up to date.
+- schema-bank, case-completeness, audit-stage-refs, text-hygiene, exam-layout, grading and review-memory all pass.
+- The build passes.
+
+**Learner history:** IDs and keys are preserved. The fingerprint changes from `fnv1a64-v1:c915477584b2cc58` to `5c4abc95e063cf02`, so active sets that contain the case can enter recovery. Stored answers keep their meaning, because only option and rationale wording changed (no key, ID or order change).
