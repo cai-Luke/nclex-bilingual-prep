@@ -4393,4 +4393,13 @@ r2 evidence:
 - Fingerprint: `cb470a10e68ae2ea` → `fnv1a64-v1:9cd2c9fad6d66c51`.
 - Inspectable render packet: [r2/README.md](docs/evidence/MAINT-2026-12-11-SCC/r2/README.md). It covers build and bank identity at `7e655b9`; the 1→6→1, forward, reverse and 3→2→1 walks in EN and EN/ZH; the absence of the old text; the presence of the new labels; and post-Submit feedback, 12/12.
 
-**Independent review of r2:** pending (targeted Neon and GPT).
+**Independent review of r2:** GPT Pro and Neon cleared the P6 categories, the four comparisons and the P4 timing language at `680c6ff`. GPT returned one narrow point.
+
+**r3 (Claude, 2026-12-11; GPT Pro RETURN at `680c6ff`).** GPT found no applicable primary evidence for the P6 correct-rationale claim that upper motor neuron signs and sacral function "often recover last, if at all". One op ([patch](scripts/patches/2026-12-11-case-scc-r3.ts)) trims the claim in EN and ZH to the day-1 observation: "On postoperative day 1, bilateral positive Babinski signs and absent perineal sensation are unchanged from Stage 2."
+- **Unchanged:** key, gates and row feedback. The fingerprint stays at `9cd2c9fad6d66c51`.
+- **Scores:** 12/12 with the key, and 3/4 for the P6 control with row_1 flipped.
+- **Checks:** validate-bank, audit GATE PASSED, census:check, the seven test suites and the build all pass.
+- **Render packet:** [r3/README.md](docs/evidence/MAINT-2026-12-11-SCC/r3/README.md).
+- **Not changed:** the P1 MRI look-ahead. GPT accepts it as unfolding data and Neon calls it a blocker; that disagreement is with Luke.
+
+**Independent review of r3:** pending.
