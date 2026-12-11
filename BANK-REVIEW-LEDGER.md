@@ -4508,6 +4508,46 @@ r2 makes 2 preconditioned ops ([patch](scripts/patches/2026-12-11-case-warfarin-
 
 **Independent review of r3:** verdicts not relayed to the authoring thread at merge time; to be recorded in the next history PR. **Merge:** approved by Luke, 2026-12-11.
 
+## MAINT-2026-12-11-WOUND: Stage 3 split for `gpt_gap_2026_06_12_nonmcq_balanced_b_case_wound_teachback_04`
+
+**Producer:** Claude (Opus 5.5). **Independent review:** pending (GPT and Gemini Neon).
+
+**Source of the work:** the deliberate PR #112 cap on P4/P5 (Clanker P5 #95, triage 1c), and #96 (the L×W area is not labelled an estimate). Luke approved the stage-split round on 2026-12-11.
+
+**Scope:** 7 preconditioned `setValue` ops on this one parent in `gpt-canonical.json` ([patch](scripts/patches/2026-12-11-case-wound-teachback-stage-split.ts)). Base `main` is `cf87080`.
+- Unchanged and byte-identical: Stages 1 and 2, P1–P3, the P5 options, key and feedback, the title, the summary, and all IDs.
+- No other record in any bank changed. This was checked record by record against `main`.
+
+**Changes**
+- **Stage 3 (#95).** It narrated the re-teaching sequence that P5 keys (setup and hand hygiene, saline, dressing, offloading, when to call). It also narrated the spouse's coached correct return demonstration, which is P2's second blank. It now contains only follow-up data:
+  - the visit is 1 week later;
+  - the measurement that P4 needs;
+  - the wound-care provider saw the client, and the saline and prescribed-dressing order is unchanged;
+  - the spouse is present for teaching.
+  
+  The title changes from "Follow-up measurement and revised plan" to "Follow-up home visit". The stage and exhibit IDs are kept.
+- **Gates (#95).** P4 and P5 move from `stage_2_teachback` to `stage_3_followup`. The gate map is now s1, s2, s2, s3, s3, with the highest gate at `stage_3_followup`.
+- **P4 (#96).**
+  - The stem says length × width is used "to estimate wound surface area".
+  - The blank prompt reads "increase in estimated area, cm²".
+  - The rationale states that L×W overstates the area of an irregular wound, so trends should use the same method each time (Langemo et al., *Adv Skin Wound Care* 2008;21(1):42-45, PMID 18156829; the r1 entry gave the wrong pages, corrected in r2).
+  - The answer stays 1.68, with the same tolerance.
+- **Parent stem (cue sweep).** "a failed caregiver teach-back" named P2's first-blank key on every part. It now reads "a caregiver teach-back".
+
+**Exposure before Submit.** Stage 3 is now reachable from P1–P3. It holds a measurement, the provider follow-up with an unchanged order, and the spouse's presence. None of these is a P1–P3 key.
+- **Residual:** "the wound-care provider saw the client" confirms that contact happened. P3's stem already presupposes that contact, and the stage doesn't say which finding prompted it.
+
+**Rendered check:** file:// build at this branch, Preview Lab, Live answer, unsubmitted.
+- Paths walked: 1→5, 5→1 and 3→4→2, in EN and EN/ZH with every reveal opened.
+- P1 shows s1; P2 and P3 show s1–s2; P4 and P5 show s1–s3.
+- None of the removed Stage 3 strings appear ("re-teaches", "correct return demonstration", "revised plan", and their ZH).
+- The new parent stem renders in EN and ZH.
+- After Submit, the new P4 rationale and blank prompt render in EN and ZH.
+
+**Scoring:**
+- Whole case: 10/10 with the key, before and after.
+- P4: 1.68 earns 1/1; 1.7 and 5.04 earn 0.
+
 ## MAINT-2026-12-11-PINUT: stage split and option fixes for `gpt_gap_2026_06_12_nonmcq_balanced_case_pressure_injury_nutrition_03`
 
 **Producer:** Claude (Opus 5.5). **Independent review:** pending (GPT and Gemini Neon).
@@ -4562,6 +4602,18 @@ Luke approved the stage-split round on 2026-12-11.
 - census:check up to date.
 - schema-bank, case-completeness, audit-stage-refs, text-hygiene, exam-layout, grading and review-memory all pass.
 - The build passes.
+
+**Learner history:** IDs and keys are preserved. The fingerprint changes from `fnv1a64-v1:610accdd059b67bc` to `074a5c9d7095468c`, so active sets that contain the case can enter recovery. Stored answers keep their meaning.
+
+**Independent review of r1 (at `50d6d72`):** GPT Pro passed the content, keys and math (10/10) but marked it NOT VERIFIED because the r1 render runs had no inspectable build-bound record. Neon returned the Langemo citation: the r1 entry gave the wrong pages. Neither asked for a key or sequencing change.
+
+**r2 (Claude, 2026-12-11).**
+- **Citation:** corrected to Langemo et al., *Adv Skin Wound Care* 2008;21(1):42-45, PMID 18156829. Fixed in the r1 entry above and in the r1 patch note.
+- **P4 rationale (1 op, [patch](scripts/patches/2026-12-11-case-wound-teachback-r2.ts)):** "overstates" is hedged to "can overestimate" the area of an irregular wound, in EN and ZH (可能高估).
+- **Unchanged:** key, gates, stages and blank. The fingerprint stays at `074a5c9d7095468c`, and the keyed score is 10/10.
+- **Not taken:** the optional reframing of P5 D's barriers as troubleshooting after the return demonstration. It would change sequencing text, and no reviewer required it.
+- **Checks:** validate-bank, audit GATE PASSED, census:check, the seven test suites and the build all pass.
+- **Render packet:** [r2/README.md](docs/evidence/MAINT-2026-12-11-WOUND/r2/README.md). It is build-bound at `701959f` and covers EN and EN/ZH with Show all stages off: forward, reverse, 1→4→1, 2→5→2 and 3→4→5→3. It confirms that the old wording is absent and that the revised P4 prompt and feedback render after Submit (10/10).
 
 **Learner history:** IDs and keys are preserved. The fingerprint changes from `fnv1a64-v1:aea0e02e6dcdc8d4` to `1f585923b5c35cc0`, so active sets that contain the case can enter recovery. Stored answers keep their meaning.
 
