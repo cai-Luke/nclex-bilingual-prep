@@ -4085,7 +4085,7 @@ Active sets that contain these cases can enter recovery. Stored prerenal P1 answ
 
 ## MAINT-2026-12-10-PPE — Whole-case repair: `gpt_2026_06_16_case_postpartum_preeclampsia_severe_01`
 
-**Producer:** Claude (Opus 5.5). **Independent review:** GPT Pro returned r1 at `77ebc67` (P6 only; see r2). GPT Pro and Gemini Neon returned r2 at `8154da5` (P6 only; see r3). r3 re-review pending. Brief: GPT's postpartum preeclampsia authoring brief (2026-12-10), relayed by Luke. Findings: Neon's P5 findings #42–#45 and the P5 triage addendum (`AgentCommons/clanker-p5-triage/`).
+**Producer:** Claude (Opus 5.5). **Independent review:** GPT Pro returned r1 at `77ebc67` (P6 only; see r2). GPT Pro and Gemini Neon returned r2 at `8154da5` (P6 only; see r3). **Both GPT Pro and Gemini Neon High accepted r3 at `eab8e3b` (2026-12-10). Neither requested a further revision.** Gemini noted two nonblocking nits that were left as they are: the placement of "rather than" in the parent rationale, and the historical r1 c3 bullet, which keeps its r1 wording. Luke approved the merge. Brief: GPT's postpartum preeclampsia authoring brief (2026-12-10), relayed by Luke. Findings: Neon's P5 findings #42–#45 and the P5 triage addendum (`AgentCommons/clanker-p5-triage/`).
 
 **Scope:** 29 preconditioned `setValue` operations on this one parent in `gpt-canonical.json` ([patch](scripts/patches/2026-12-10-case-postpartum-preeclampsia.ts)). Base `main` is `9f7f379`, bank blob `988216a`. Each op's `note` gives the problem and source.
 - Unchanged: IDs, option/row/column IDs, storage orders (P4 `A,D,C,B`; P5 `C,D,F,A,E,B`), numerical clinical facts, and all three structured panels (baseline labs, 10:15 vitals, 12:15 labs).
