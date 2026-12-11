@@ -4564,3 +4564,15 @@ Luke approved the stage-split round on 2026-12-11.
 - The build passes.
 
 **Learner history:** IDs and keys are preserved. The fingerprint changes from `fnv1a64-v1:aea0e02e6dcdc8d4` to `1f585923b5c35cc0`, so active sets that contain the case can enter recovery. Stored answers keep their meaning.
+
+**Independent review of r1 (at `eab6f0f`):** GPT Pro and Neon both returned P3 option C, the main rationale and the C feedback. "Change gloves" did not teach the dirty-to-clean transition. Both passed the rest: P1's inclusive category, the unanswered massage and donut questions, and albumin as context. GPT reran 13/13.
+
+**r2 (Claude, 2026-12-11; 2 ops, [patch](scripts/patches/2026-12-11-case-pressure-injury-nutrition-r2.ts)).**
+- **P3 option C** now reads "Remove soiled gloves, perform hand hygiene, and put on clean gloves; then apply moisture barrier and replace damp linens". The ZH is "脱下污染手套，进行手卫生，戴上清洁手套；然后涂防潮屏障并更换潮湿床单".
+- **Main rationale and C feedback** teach the same sequence in EN and ZH, before any barrier or linen work. Sources: CDC, Hand Hygiene in Healthcare Settings (after glove removal, and when moving from a contaminated body site to a clean task); WHO, 5 Moments.
+- **Unchanged:** the key A→B→C→D, the option IDs and order, and every other part. Keyed score is 13/13.
+- **Fingerprint:** `1f585923b5c35cc0` → `fnv1a64-v1:9e328f59476c4445`.
+- **Checks:** validate-bank, audit GATE PASSED, census:check, the seven test suites and the build all pass.
+- **Render packet:** [r2/README.md](docs/evidence/MAINT-2026-12-11-PINUT/r2/README.md). It is build-bound at `6dfd8fe`, runs in EN and EN/ZH with Show all stages off, and covers five walks per mode, the absence of old wording and post-Submit feedback (13/13).
+
+**Independent review of r2:** pending.
