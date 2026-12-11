@@ -4209,3 +4209,56 @@ Both reviewers closed every other r2 item. r3 is 4 preconditioned `setValue` ops
   - The pre-Submit path walk (EN and EN/ZH: 1→6, 6→4→5, 6→1, 3→2→1) is unchanged at 0/1/2/2/2/3, with only the known "2:30 PM" false positive from "12:30 PM".
 - **Checks:** validate-bank (797 OK), audit GATE PASSED, census:check up to date, schema-bank, case-completeness, audit-stage-refs, text-hygiene, exam-layout, grading and review-memory all pass. The build passes.
 
+
+## MAINT-2026-12-11-OUD: case repair of `gpt_case_opioid_recovery_relapse_risk_01`
+
+**Producer:** Claude (Opus 5.5). **Independent review:** pending. A substantive non-Claude review is required before merge.
+
+**Source of the work:** Clanker P5 finding #78; the GPT P5 triage addendum (`AgentCommons/clanker-p5-triage/GPT-P5-TRIAGE-ADDENDUM-2026-12-10.md`), which held P6 out of #138; and P5 triage §2 (title/summary cue pattern). Luke routed this case to this thread on 2026-12-11.
+
+**Scope:** 7 preconditioned `setValue` ops on this one parent in `gpt-canonical.json` ([patch](scripts/patches/2026-12-11-case-opioid-recovery.ts)). Base `main` is `70488b8`.
+- Unchanged: all stage text, IDs, option/row/column IDs and storage order, every key, and P2–P4.
+- No other record in any bank changed. This was checked record by record against `main`.
+
+**Changes**
+- **Title and summary.**
+  - The title named "relapse risk", which is P2's keyed interpretation, and "safety planning", which is P5's subject. It now reads "Wrist fracture during early recovery from opioid use disorder: ED arrival to discharge".
+  - The summary named "anxiety about opioid exposure" and "progressive emotional isolation". These were P1 cues h7–h9 and P3's keyed concern. The summary is now neutral: who, where and the time course.
+- **P1 stem.** "significant psychosocial relapse-risk cues" named P2's keyed option a at the same gate. It is now "significant psychosocial cues requiring nursing attention". The key is unchanged.
+- **P5, #78.**
+  - The patient asks what to do if pain becomes severe overnight. The rationale required "a supervised escalation pathway", but no keyed option gave one, and the only pain-escalation option (f) told him to avoid care.
+  - The schema allows at most 6 options for select_all, so a new option couldn't be added. Instead, keyed option `b` (the pain plan) now ends "and whom to call or where to return if pain is not controlled". `b` stays correct.
+  - The rationale and `b` feedback now teach the pathway:
+    - he tells staff he takes buprenorphine and is in recovery, so pain care is coordinated with his MOUD prescriber (CDC 2022 Clinical Practice Guideline for Prescribing Opioids for Pain, Dowell et al., MMWR Recomm Rep 2022;71(3): continue MOUD and coordinate acute-pain care);
+    - worsening pain under a new cast is also checked for cast complications.
+  - The key (a, b, c, d, e) and option IDs are unchanged.
+- **P6 (GPT addendum).**
+  - The stem called the rows "Stage 3 findings". But Stage 3 says Marcus has not called his sponsor or confirmed MAT follow-up, while row r1 says he has done both. The rows are possible outcomes after teaching.
+  - GPT's suggested EN/ZH stem is adopted verbatim: "Consider each possible reassessment finding independently after Stage 3 teaching. Does it support discharge with the current plan or require escalation before discharge?"
+  - The gate moves from typed baseline to `stage_3`. P5 already gates at `stage_3`, so no stage becomes newly reachable before Submit.
+
+**Gate map:** P1 `stage_1`, P2 `stage_1`, P3 `stage_2`, P4 `stage_2`, P5 `stage_3`, P6 `stage_3`. Visible stages: 1/1/2/2/3/3.
+
+**Residual hints (adjudicated, not changed)**
+- P6 rows r1–r3 describe a successful discharge plan: sponsor and MAT follow-up, a pain plan with whom to call, and naloxone teaching. They are reachable from P5 before Submit and mirror P5's keyed a, b, d and e.
+  - This is inherent to an evaluate-outcomes part that follows a planning part.
+  - The exposure predates this PR: P6's card was always reachable.
+  - P6's escalate rows (r5–r8) do not map to P5's distractor f.
+  - Flagged for the reviewers.
+- `b` (now ending with the escalation plan) and distractor `f` ("avoid returning to the ED") are opposite answers to the same pain question. That contrast marks one of them as correct. `f` is kept, because it tests the "any opioid contact threatens recovery" misconception that P5's strategy names.
+- Stage 3's patient questions (whether ibuprofen is enough, severe pain overnight, the age of the naloxone kit) and its unmet supports (sponsor, NA, MAT confirmation) point to P5's topics. They don't answer them; they are the chart data P5 asks the nurse to act on.
+- Stage 1's last sentence, "The buprenorphine/naloxone hold still needs clarification before a dose is missed", is a nurse-judgment line. No part keys it: P3's option d is a distractor because Stage 2 records the resolved MAT plan. It is kept.
+
+**Rendered check:** file:// build of `b39898e`, Preview Lab, Live answer, unsubmitted, Show all stages unchecked.
+- Paths walked in EN and EN/ZH, with every inline Chinese reveal opened: 1→6, 6→5→1, 5→6 and 3→2→1.
+- Each part showed its gate stage.
+- No old title, summary, P1 stem or P6 stem string appeared before Submit.
+- After answering with the key and submitting, P5's new `b` text and feedback and P6's new stem render in EN and ZH.
+
+**Scoring:** whole case 25/25 with the key, before and after. P5 scores 5/5 with the key, and 4/5 without `b` or with `f` added.
+
+**Checks:** validate-bank (gpt, 797 OK); audit GATE PASSED, with output identical to `main`; census:check up to date; schema-bank, case-completeness, audit-stage-refs, text-hygiene, exam-layout, grading and review-memory all pass; the build passes.
+
+**Learner history:** IDs and keys are preserved.
+- The fingerprint changes from `fnv1a64-v1:d292246739a5e716` to `5fafefe17ea0a940`, so active sets that contain the case can enter recovery.
+- Stored P5 answers that selected `b` chose the shorter pain-plan wording. `b` is still keyed correct, so no stored answer changes its grade meaning.
