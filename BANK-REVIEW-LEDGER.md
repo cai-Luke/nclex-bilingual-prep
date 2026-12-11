@@ -4357,7 +4357,7 @@ After acceptance, this entry was edited (docs only) to record the reviews and to
 
 ## MAINT-2026-12-11-TPN — Whole-case repair: `opus_tpn_case_mucositis_01`
 
-**Producer:** Codex. **Independent review: pending** — GPT and Gemini Neon required. Findings #120–#122. Luke merges and publishes; no history edit, merge or deployment.
+**Producer:** Codex, with r3 by Claude. **Independent review:** GPT Pro and Gemini Neon accepted r3; see the r3 paragraph below. Findings #120–#122. Luke merges and publishes; no history edit, merge or deployment.
 
 **Scope:** 15 preconditioned `setValue` fields on this parent only in `banks/hard-cases-canonical.json`, applied via [patch](scripts/patches/2026-12-11-case-tpn-mucositis.ts) and [feedback follow-up](scripts/patches/2026-12-11-case-tpn-mucositis-r2.ts), `--allow-canonical --reason MAINT-2026-12-11-TPN`. Base `cf87080`. [EN/ZH field manifest](docs/evidence/MAINT-2026-12-11-TPN/field-manifest.md), [machine manifest](docs/evidence/MAINT-2026-12-11-TPN/field-manifest.json), [scope/scoring proof](docs/evidence/MAINT-2026-12-11-TPN/scope-scoring.json), [reproducible verification](docs/evidence/MAINT-2026-12-11-TPN/verify.ts). Every other parent is identical; all IDs and storage orders preserved; all structured panels are byte-identical. The gate’s typed baseline object intentionally becomes a stage string for P6. Restoring exactly the manifest paths reproduces the old parent. Preserve every concurrent ledger entry on rebase/merge.
 
@@ -4392,4 +4392,8 @@ r3 makes 3 preconditioned ops ([patch](scripts/patches/2026-12-11-case-tpn-mucos
 - Codex's `docs/evidence/MAINT-2026-12-11-TPN/` files describe r2 and were not regenerated.
 - The r3 render evidence is in [r3/README.md](docs/evidence/MAINT-2026-12-11-TPN/r3/README.md). It records the build and bank identity at `135f712` and covers the P2→P3→P2, forward, reverse and 3→2→1 walks in EN and EN/ZH. It also confirms that the old text is absent and that the post-Submit feedback renders. This was added after GPT Pro's NOT VERIFIED verdict on evidence, which also accepted the content.
 
-**Independent review of r3:** pending (targeted GPT re-review; Neon has not yet given a verdict on this PR).
+**Independent review of r3:** accepted.
+- GPT Pro accepted the content at `135f712`, marked NOT VERIFIED only for missing evidence, then accepted at `4dafdac` once the r3 render packet was added (bank byte-identical).
+- Gemini Neon gave a scoped ACCEPT of the r3 content at `135f712`.
+- Neither reviewer raised a blocker.
+- Luke approved the merge on 2026-12-11.
