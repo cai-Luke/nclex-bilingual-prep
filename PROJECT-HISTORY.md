@@ -56,6 +56,39 @@ The committed NGN item-type set is complete. Rationale/dyad scoring and an expli
 
 > Milestones dated **2026-06-23 and earlier** are archived in [`Archive/PROJECT-HISTORY-ARCHIVE.md`](Archive/PROJECT-HISTORY-ARCHIVE.md). Only the current arc (2026-06-24 onward) is kept here.
 
+### P5 Whole-Case Authoring: Postpartum Preeclampsia, Celiac, Opioid Recovery (Dec 10–11)
+
+Luke merged three P5 authoring PRs. Each is a preconditioned field patch on one parent and keeps IDs and option order:
+- **#143, `70488b8`, `gpt_2026_06_16_case_postpartum_preeclampsia_severe_01` (gpt).** Authored by Claude from GPT's brief, 38 ops over three rounds.
+  - The Stage 2 orders exhibit is now limited to the 11:30 orders. The medication purposes, administration narrative, precautions, early response and breastfeeding answer are removed.
+  - Stage 3 is a neutral 1:30 PM record.
+  - The title and summary are neutral.
+  - P2 uses the severe-range threshold SBP ≥160 or DBP ≥110 (ACOG PB 222).
+  - P5 D is now a recheck 20 minutes after nifedipine.
+  - P6 is re-keyed as `multiple_per_row`, with columns for response, magnesium checks (neuromuscular, respiratory, renal clearance) and neither. Reflexes are dual-keyed. The case total goes from 22 to 23 points.
+  - Gates are baseline/s1/s2/s2/s2/s3.
+  - Ledger `MAINT-2026-12-10-PPE`. GPT Pro returned r1 and r2 (P6 safety wording and the category boundary), and Gemini returned r2 (the c3 label renders first). Both accepted r3.
+- **#145, `4a15d4e`, `gpt_r1_regen_case_celiac_01` (hard-cases).** Codex's first P5 authoring PR, from Claude's brief (`AgentCommons/clanker-p5-triage/CODEX-BRIEF-CELIAC-CASE-2026-12-11.md`), 23 ops.
+  - The title, summary, P1 stem and stage titles are neutral.
+  - The Stage 1 confirmation sentence, the Stage 2 dapsone teaching and the Stage 3 provider explanation and DEXA order are removed.
+  - B12 is now 480 with a reference range shown (#103), and the ZH 临床图像 is fixed (#104).
+  - P3 A is kept as the working diagnosis. No key changes.
+  - Ledger `MAINT-2026-12-11-CELIAC`. GPT Pro and Gemini accepted, with only optional nits.
+- **#144, `c09f8a3`, `gpt_case_opioid_recovery_relapse_risk_01` (gpt).** Authored by Claude, 7 ops.
+  - #78: the supervised pain-escalation pathway is folded into keyed P5 option b. select_all is capped at six options, so a seventh couldn't be added.
+  - P6 now uses GPT's hypothetical "possible reassessment finding" stem, and its gate moves from baseline to stage_3.
+  - The title, summary and P1 stem no longer name "relapse risk". No key changes.
+  - Ledger `MAINT-2026-12-11-OUD`. GPT Pro accepted, with two record corrections applied. Gemini declined to review, and Luke merged on the single acceptance.
+
+**Release checks:** the live builds `70488b8` and `c09f8a3` passed the 72-check smoke hosted and on `file://` (`release-smoke-70488b8/`, `release-smoke-c09f8a3/`). The three parents changed fingerprints, so active sets that contain them can enter recovery. Stored PPE P6 answers were made under the old columns.
+
+**Lessons:**
+- A column label that defines a scored category must be bounded on the question surface before Submit.
+- Matrix columns render in storage order, so the first column's label must stand on its own.
+- Don't write "X is not a Y check" when a source lists X as one.
+
+**Next:** the HIPAA option fixes (#67, #68), then the lower-priority stage-split candidates listed in the Dec 10 entry.
+
 ### Clinical Batches 3–4, Clozapine and CAR-T Cases; Clanker P5 and Its Repairs (Dec 10)
 
 Luke merged three PRs in order before P5 launched. Each makes preconditioned field patches with no ID or option-order changes:
@@ -174,11 +207,11 @@ PR #124, merged by Luke as `b1e3279` (2026-12-09 02:35 UTC). It applies the unit
 - Landed and closed: the 25 units #124 patched (U009, U010, U051, U053, U055, U056, U057, U058, U063, U065, U067, U068, U069, U070, U071, U072, U073, U074, U075, U076, U079, U084, U088, U090, U091) and the U014 retirement, U054 (#125), and the 18 accepted parked findings (#126). Do not reopen these because an older summary or an open source PR still reads as pending.
 - Held, needing clinical review or a return: U005, U059, U060, U066, U099. (U060, U066 and U099 landed in #128; see above.)
 - Held for whole-case stage authoring: U039, U040, U041, U086 (#122 evidence; U086 landed in #129), U080, U081, U082, U087, U089 (#123 evidence), U078, U083 (#114 evidence).
-- Clanker case-authoring pool (updated after #142): code status (#132), clozapine (#135), CAR-T (#137) and IV potassium (#139) have landed, clinical batch 3 landed in #136, and clinical batch 4 landed in #141 and #142. Still open, one author per parent:
+- Clanker case-authoring pool (updated after #145): code status (#132), clozapine (#135), CAR-T (#137), IV potassium (#139), postpartum preeclampsia (#143), opioid recovery with #78 (#144) and celiac (#145) have landed, clinical batch 3 landed in #136, and clinical batch 4 landed in #141 and #142. Still open, one author per parent:
   - anticoagulant bleeding, chronic self-management and disaster triage (added from P3);
   - nine-month well child;
   - refeeding TPN;
-  - the P5 additions listed in the Dec 10 entry above, plus the batch 4 routes: thyroid storm #31, mass casualty #76, opioid recovery #78 and NAT toddler #82;
+  - the remaining P5 additions (HIPAA options and the stage-split candidates in the Dec 10 entry), plus the batch 4 routes: thyroid storm #31, mass casualty #76 and NAT toddler #82;
   - the caregiver_adaptation topic metadata still names the P4 concept (a residual from #136). Routing for P3 and P4 is in `AgentCommons/Project-Shrimp-After-Shard-2-Next-Steps-2026-12-09.md` and `...After-Shard-8-and-P5-Dispatch-2026-12-09.md`.
 - Later findings and the rolling queue keep their pointers in the Dec 7 entry.
 
