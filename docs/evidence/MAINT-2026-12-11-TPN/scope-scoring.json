@@ -1,0 +1,174 @@
+{
+  "base": "cf87080f6195e2d8211ad33473ed0c777cc0514f",
+  "changedBanks": [
+    "banks/hard-cases-canonical.json"
+  ],
+  "onlyChangedParent": "opus_tpn_case_mucositis_01",
+  "patchPaths": 15,
+  "unchangedOutside": true,
+  "objectKeysIdsAndStorageOrder": "identical",
+  "structuredPanels": {
+    "count": 4,
+    "serializedBytesIdentical": true,
+    "sha256": [
+      "3ed8c732229c725af69d6cabc5288fa296da5e99d87cdb43104a665ebf8f8006",
+      "6eb9e5fdde3f3f619fda50f84dc270bb4d1099bb9a65e546520ce5f1bfbd786d",
+      "0005f3d212d5c59db1fb357ebe7d7663d669051f65b0b766cfcab00f9cec4200",
+      "65b8b9301ba4fb90c13c2f4f621e09be08cdba4517dff544f5308d008349c60b"
+    ]
+  },
+  "fingerprints": {
+    "before": "fnv1a64-v1:1a48a794b0ea1e90",
+    "after": "fnv1a64-v1:887edf16540c0cd0"
+  },
+  "gateMap": [
+    {
+      "id": "opus_tpn_case_mucositis_01_q1",
+      "gate": "stage_1",
+      "visibleStages": [
+        "stage_1"
+      ]
+    },
+    {
+      "id": "opus_tpn_case_mucositis_01_q2",
+      "gate": "stage_1",
+      "visibleStages": [
+        "stage_1"
+      ]
+    },
+    {
+      "id": "opus_tpn_case_mucositis_01_q3",
+      "gate": "stage_2",
+      "visibleStages": [
+        "stage_1",
+        "stage_2"
+      ]
+    },
+    {
+      "id": "opus_tpn_case_mucositis_01_q4",
+      "gate": "stage_2",
+      "visibleStages": [
+        "stage_1",
+        "stage_2"
+      ]
+    },
+    {
+      "id": "opus_tpn_case_mucositis_01_q5",
+      "gate": "stage_3",
+      "visibleStages": [
+        "stage_1",
+        "stage_2",
+        "stage_3"
+      ]
+    },
+    {
+      "id": "opus_tpn_case_mucositis_01_q6",
+      "gate": "stage_3",
+      "visibleStages": [
+        "stage_1",
+        "stage_2",
+        "stage_3"
+      ]
+    }
+  ],
+  "keys": "KEY CHANGE P5 row_B col_1 -> col_2 only",
+  "partialControl": {
+    "earned": 4,
+    "possible": 5
+  },
+  "scores": [
+    {
+      "id": "opus_tpn_case_mucositis_01_q1",
+      "key": {
+        "optionIds": [
+          "opt_A"
+        ]
+      },
+      "score": {
+        "earned": 1,
+        "possible": 1
+      }
+    },
+    {
+      "id": "opus_tpn_case_mucositis_01_q2",
+      "key": {
+        "optionIds": [
+          "opt_A"
+        ]
+      },
+      "score": {
+        "earned": 1,
+        "possible": 1
+      }
+    },
+    {
+      "id": "opus_tpn_case_mucositis_01_q3",
+      "key": {
+        "optionIds": [
+          "opt_A",
+          "opt_B",
+          "opt_C",
+          "opt_D"
+        ]
+      },
+      "score": {
+        "earned": 4,
+        "possible": 4
+      }
+    },
+    {
+      "id": "opus_tpn_case_mucositis_01_q4",
+      "key": {
+        "optionIds": [
+          "opt_A"
+        ]
+      },
+      "score": {
+        "earned": 1,
+        "possible": 1
+      }
+    },
+    {
+      "id": "opus_tpn_case_mucositis_01_q5",
+      "key": {
+        "matrix": {
+          "row_A": [
+            "col_1"
+          ],
+          "row_B": [
+            "col_2"
+          ],
+          "row_C": [
+            "col_2"
+          ],
+          "row_D": [
+            "col_2"
+          ],
+          "row_E": [
+            "col_1"
+          ]
+        }
+      },
+      "score": {
+        "earned": 5,
+        "possible": 5
+      }
+    },
+    {
+      "id": "opus_tpn_case_mucositis_01_q6",
+      "key": {
+        "optionIds": [
+          "opt_A"
+        ]
+      },
+      "score": {
+        "earned": 1,
+        "possible": 1
+      }
+    }
+  ],
+  "parentScore": {
+    "earned": 13,
+    "possible": 13
+  }
+}

@@ -1,0 +1,35 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { questionFingerprint } from '../../../src/completedMemory';
+import { getCorrectAnswer, scoreQuestion } from '../../../src/grading';
+import type { Question } from '../../../src/types';
+const id='opus_tpn_case_mucositis_01';
+const bank='banks/hard-cases-canonical.json';
+const base=process.argv[2] ?? 'origin/main';
+const before=JSON.parse(execFileSync('git',['show',`${base}:${bank}`],{encoding:'utf8',maxBuffer:64*1024*1024}));
+const after=JSON.parse(fs.readFileSync(bank,'utf8'));
+const old=before.questions.find((q:Question)=>q.id===id), q=after.questions.find((q:Question)=>q.id===id);
+const ops=JSON.parse(fs.readFileSync('docs/evidence/MAINT-2026-12-11-TPN/field-manifest.json','utf8'));
+function resolve(v:any,path:any[]){for(const p of path)v=typeof p==='object'?v.find((x:any)=>p.id?x.id===p.id:x.refId===p.refId):v[p];return v;}
+const restored=structuredClone(q);
+for(const op of ops){assert.equal(op.id,id);assert.deepEqual(resolve(old,op.path),op.before);assert.deepEqual(resolve(q,op.path),op.after);const p=resolve(restored,op.path.slice(0,-1));const last=op.path.at(-1);if(typeof last==='object')p[p.findIndex((x:any)=>last.id?x.id===last.id:x.refId===last.refId)]=op.before;else p[last]=op.before;}
+assert.deepEqual(restored,old,'bank diff equals patch paths');
+assert.deepEqual(Object.keys(after),Object.keys(before));
+assert.deepEqual(after.questions.map((q:Question)=>q.id),before.questions.map((q:Question)=>q.id));
+assert.deepEqual(after.questions.filter((q:Question)=>q.id!==id),before.questions.filter((q:Question)=>q.id!==id));
+const changed=execFileSync('git',['diff','--name-only',base,'--','banks'],{encoding:'utf8',maxBuffer:64*1024*1024}).trim().split('\n').filter(Boolean);assert.deepEqual(changed,[bank]);
+const identity=(v:any,path=''):any[]=> v&&typeof v==='object'?[...(Array.isArray(v)?[[path,v.map(x=>x&&typeof x==='object'?x.id??x.key??x.refId??null:null)]]:[[path,Object.keys(v)]]),...Object.entries(v).flatMap(([k,x])=>identity(x,path+'/'+k))]:[];
+assert.deepEqual(identity(old).filter(([p]:any)=>!p.includes('/answerableAfterStageId')),identity(q).filter(([p]:any)=>!p.includes('/answerableAfterStageId')),'all object keys, ID lists and array storage order unchanged');
+const panels=(v:any):any[]=>v&&typeof v==='object'?Object.entries(v).flatMap(([k,x])=>k==='structuredMeasurements'?[x]:panels(x)):[];
+assert.deepEqual(panels(old),panels(q));
+const hashes=panels(q).map(x=>createHash('sha256').update(JSON.stringify(x)).digest('hex'));
+const parts=q.caseStudy.questions;
+const scores=parts.map((p:Question)=>({id:p.id,key:getCorrectAnswer(p),score:scoreQuestion(p,getCorrectAnswer(p))}));
+for(const p of scores)assert.equal(p.score.earned,p.score.possible);
+const parentScore=scoreQuestion(q,getCorrectAnswer(q));assert.equal(parentScore.earned,parentScore.possible);
+for(let i=0;i<parts.length;i++)if(i!==4)assert.deepEqual(getCorrectAnswer(old.caseStudy.questions[i]),getCorrectAnswer(parts[i]));
+const oldKey=getCorrectAnswer(old.caseStudy.questions[4]);assert.deepEqual(oldKey.matrix!.row_B,['col_1']);const control=getCorrectAnswer(parts[4]);control.matrix!.row_B=['col_1'];const partialControl=scoreQuestion(parts[4],control);assert.equal(partialControl.earned,4);assert.equal(partialControl.possible,5);
+const result={base:execFileSync('git',['rev-parse',base],{encoding:'utf8'}).trim(),changedBanks:changed,onlyChangedParent:id,patchPaths:ops.length,unchangedOutside:true,objectKeysIdsAndStorageOrder:'identical',structuredPanels:{count:hashes.length,serializedBytesIdentical:true,sha256:hashes},fingerprints:{before:questionFingerprint(old),after:questionFingerprint(q)},gateMap:parts.map((p:any)=>({id:p.id,gate:p.answerableAfterStageId,visibleStages:q.caseStudy.stages.slice(0,q.caseStudy.stages.findIndex((s:any)=>s.id===p.answerableAfterStageId)+1).map((s:any)=>s.id)})),keys:'KEY CHANGE P5 row_B col_1 -> col_2 only',partialControl,scores,parentScore};
+console.log(JSON.stringify(result,null,2));
