@@ -4374,3 +4374,21 @@ After acceptance, this entry was edited (docs only) to record the reviews and to
 **Learner history:** Parent/part/choice IDs retained. The parent fingerprint changes (exact hashes in scope-scoring.json), so active sets containing the parent enter recovery. Submitted historical scores remain recorded; no silent regrading. An old row_B response used a glucose-trend row and must not be treated as a new attempt at the hourly-monitoring row. Keyed P1–P6 scores **1/1, 1/1, 4/4, 1/1, 5/5, 1/1**, parent **13/13**. Partial control: reverting row_B alone to old `col_1` yields **4/5** for P5.
 
 **Verification:** All required commands pass: validate-bank (66), audit **GATE PASSED (warnings present)**, census:check (no movement), schema-bank, case-completeness, audit-stage-refs, text-hygiene, exam-layout, grading, review-memory and build. [Command results](docs/evidence/MAINT-2026-12-11-TPN/checks.json). [Comparison with main](docs/evidence/MAINT-2026-12-11-TPN/audit-vs-main.diff) retains the same gate/warnings; only absent-vs-empty raw draft directory wording differs. [file:// procedure](docs/evidence/MAINT-2026-12-11-TPN/render-check.mjs) and [results/build identity](docs/evidence/MAINT-2026-12-11-TPN/render-results.json): EN and EN/ZH each walked 1→6, 6→1 and 3→2→1 with expected gates on all 30 visits and zero removed-string hits before Submit. Both keyed submissions score 13/13; every part's full correct and per-choice feedback renders, with Chinese reveals clicked via `card.evaluate`. P5 bilingual screenshot inspected. The feedback follow-up removes the now-unsupported claim that source-control removal occurred and aligns the strategy with the revised row. Fingerprint `fnv1a64-v1:1a48a794b0ea1e90` → `fnv1a64-v1:887edf16540c0cd0`.
+
+**r3 (Claude, 2026-12-11; GPT Pro RETURN on P2 only at `7d938a4`).** GPT Pro accepted every other repair, including the P5/P6 `stage_3` gates and the P5 `row_B` re-key. Its return was that P2's keyed `opt_A` predicted the exact Stage 2 orders: an IV insulin infusion plus a reduced TPN rate. Those orders, and their rationale, are visible from P3/P4 before Submit, so moving P2→P3→P2 gave away P2's answer.
+
+r3 makes 3 preconditioned ops ([patch](scripts/patches/2026-12-11-case-tpn-mucositis-r3.ts)):
+- **Stage 2.** The insulin-infusion and TPN-rate orders stay as data. Two interpretive clauses are removed in EN and ZH: "given that the blood glucose is now persistently above 300 mg/dL and sliding scale is inadequate" and "to decrease the dextrose load". Nothing else in the stage changes.
+- **P2 `opt_A` (keyed).** It now reads: "Notify the provider of the rising glucose trend despite sliding-scale coverage, request revised glycemic orders, and check glucose more often as the protocol allows while awaiting them." It tests prompt escalation and monitoring while revised orders are sought. IDs, order and key are unchanged.
+- **P2 rationale and `opt_A` feedback.** The insulin-infusion and TPN-rate teaching now sits in post-Submit feedback. Distractor feedback is unchanged.
+
+**r3 evidence**
+- Parent 13/13 with the key. P2: `opt_A` 1/1; `opt_C` and `opt_D` 0.
+- Only this parent differs from r2.
+- validate-bank (66 OK); audit GATE PASSED, with output identical to r2; census:check is up to date; the seven test suites and the build pass.
+- Rendered file:// walk, unsubmitted, Show all stages unchecked: P2→P3→P2, 1→6 and 6→1 in EN and EN/ZH with reveals opened. Gates are as above, the removed clauses appear nowhere, and the old `opt_A` text is absent.
+- After a keyed Submit, the new P2 option, rationale and feedback render in EN and ZH.
+- Fingerprint `887edf16540c0cd0` → `fnv1a64-v1:f05d510ccadf2931`.
+- Codex's `docs/evidence/MAINT-2026-12-11-TPN/` files describe r2 and were not regenerated.
+
+**Independent review of r3:** pending (targeted GPT re-review; Neon has not yet given a verdict on this PR).
