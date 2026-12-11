@@ -4397,4 +4397,21 @@ r2 makes 2 preconditioned ops ([patch](scripts/patches/2026-12-11-case-warfarin-
 - Fingerprint `4767e5e9f7e6cffc` → `fnv1a64-v1:6f8ab61b828d9fb9`.
 - Render packet: [r2/README.md](docs/evidence/MAINT-2026-12-11-WARF/r2/README.md).
 
-**Independent review of r2:** pending.
+**Independent review of r2:** GPT Pro and Neon both returned it at `dbe47de`. They passed the transfusion continuity, but neither accepted INR 3.8 as an unexplained first INR 3 or more hours after weight/INR-based 4F-PCC and IV vitamin K. Both also flagged the "by 0800" plus "first INR" wording as a shortcut against P5 F.
+
+**r3 (Claude, 2026-12-11).** 3 preconditioned ops ([patch](scripts/patches/2026-12-11-case-warfarin-mvr-r3.ts)):
+- **1100–1200 exhibit.**
+  - Adds an early post-PCC INR ("INR at 0830: 1.4") and a compatible 1100 INR of 1.5 in EN, ZH and the structured INR row (previously 3.8).
+  - Sources: the Kcentra label (Table 8: median 1.3, range 0.9–2.5 at 2–3 h after infusion start) and the 2023 ACC/AHA/ACCP/HRS guideline (early INR within 30 minutes after PCC).
+  - Removes "by 0800" and "the first INR since the reversal doses". The medication record now says only that the 0700 doses "are documented as given". It states no sequence and makes no claim that there was no interim lab.
+  - Unchanged: the weight/INR-based PCC order and the PRBC order and timeline.
+- **P6 B (distractor).** It changes from "The INR is close enough to the target range…" to "The INR has corrected, so routine every-4-hour vital signs are sufficient and hourly urine assessment can stop." It is still incorrect, because close monitoring must continue. The B feedback matches.
+- **P6 correct rationale.** It now separates acute reversal from maintenance anticoagulation: the INR is now below the 2.5–3.5 valve range, so thrombosis risk is rising, and the timing of restarting anticoagulation and any bridging is a provider decision after bleeding control. Key A and its feedback are unchanged.
+
+**Evidence**
+- Scores: 19/19 with the key. P5 key plus F scores 4/5, and P6 B scores 0/1.
+- validate-bank, audit GATE PASSED, census:check, the seven test suites and the build all pass.
+- The fingerprint changes from `6f8ab61b828d9fb9` to `fnv1a64-v1:c3c88aad0c447e92`.
+- Render packet: [r3/README.md](docs/evidence/MAINT-2026-12-11-WARF/r3/README.md), with 5→6→5, forward, reverse and 3→2→1 walks in EN and EN/ZH.
+
+**Independent review of r3:** pending.
