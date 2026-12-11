@@ -15204,7 +15204,7 @@
               },
               {
                 "id": "opt_b",
-                "en": "Verify the last enoxaparin dose and the perioperative anticoagulant plan with the surgical team according to protocol.",
+                "en": "Verify the time of the last enoxaparin dose and the perioperative anticoagulant plan with the surgical team according to protocol.",
                 "zh": "按方案与手术团队核实依诺肝素的末次给药时间及围手术期抗凝计划。"
               },
               {
@@ -15226,7 +15226,7 @@
             ],
             "rationale": {
               "correct": {
-                "en": "Preparation includes verifying informed consent, current laboratory/imaging and type-and-screen availability, the perioperative anticoagulant plan, and serial neurological findings. Enoxaparin increases perioperative bleeding risk; timing depends on the last dose, dose intensity, renal function and urgency. Verify the last dose and obtain the surgical team’s plan per protocol rather than assume an undocumented hold order. The surgeon discusses surgical risks and individualized prognosis.",
+                "en": "Preparation includes verifying informed consent, current laboratory/imaging and type-and-screen availability, the perioperative anticoagulant plan, and serial neurological findings. Enoxaparin increases perioperative bleeding risk; timing depends on the last dose, dose intensity, renal function and urgency. Verify when the last dose was given and obtain the surgical team’s plan per protocol rather than assume an undocumented hold order. The surgeon discusses surgical risks and individualized prognosis.",
                 "zh": "术前准备包括核实知情同意、最新实验室与影像资料及血型和抗体筛查、围手术期抗凝计划，以及连续神经系统评估结果。依诺肝素增加围手术期出血风险；处理时机取决于末次剂量、剂量强度、肾功能及手术紧迫性。应按方案核实末次给药时间并明确手术团队的计划，而非假定存在未记录的暂停医嘱。手术风险与个体预后由外科医生讨论。"
               },
               "byChoice": [
@@ -15247,7 +15247,7 @@
                 },
                 {
                   "refId": "opt_b",
-                  "en": "Enoxaparin timing matters before surgery. Verify the last dose and the team’s perioperative plan; an emergency may require individualized specialist advice. The chart does not establish a hold order or last-dose time.",
+                  "en": "Enoxaparin timing matters before surgery. Verify when the last dose was given and the team’s perioperative plan; an emergency may require individualized specialist advice. The chart does not establish a hold order or last-dose time.",
                   "zh": "手术前依诺肝素的给药时机很重要。应核实末次给药时间及团队的围手术期计划；紧急情况下可能需要个体化专科意见。病历未列出暂停医嘱或末次给药时间。"
                 },
                 {
@@ -15348,8 +15348,8 @@
             "difficulty": "hard",
             "ngnSkill": "evaluate_outcomes",
             "stem": {
-              "en": "At Stage 3 (postoperative day 1), compare each neurological finding with Stage 2 immediately before surgery. Specify whether it shows improvement from that preoperative status or persistent spinal cord dysfunction.",
-              "zh": "在阶段 3（术后第 1 天），将每项神经系统发现与阶段 2 即刻术前状态比较。请判断其表明较该术前状态改善，还是持续的脊髓功能障碍。"
+              "en": "At Stage 3 (postoperative day 1), compare each neurological finding with the Stage 2 examination immediately before surgery. Classify each finding as improved compared with Stage 2, even if not yet normal, or unchanged from Stage 2.",
+              "zh": "在阶段 3（术后第 1 天），将每项神经系统发现与阶段 2 即刻术前的检查结果比较。请判断每项发现是与阶段 2 相比有改善（即使尚未恢复正常），还是与阶段 2 相比无变化。"
             },
             "matrix": {
               "rows": [
@@ -15377,13 +15377,13 @@
               "columns": [
                 {
                   "id": "opt_per",
-                  "en": "Persistent Dysfunction",
-                  "zh": "持续的功能障碍"
+                  "en": "Unchanged from Stage 2: the deficit is still present",
+                  "zh": "与阶段 2 相比无变化：功能缺损仍然存在"
                 },
                 {
                   "id": "opt_imp",
-                  "en": "Improvement from Stage 2 Preoperative Status",
-                  "zh": "较阶段2术前状态改善"
+                  "en": "Improved compared with Stage 2, even if not yet normal",
+                  "zh": "与阶段 2 相比有改善（即使尚未恢复正常）"
                 }
               ],
               "selectionMode": "single_per_row"
@@ -15416,35 +15416,35 @@
             ],
             "rationale": {
               "correct": {
-                "en": "Evaluation requires serial comparison. Preoperatively, motor strength had dropped to 2/5; 3/5 is an improvement. The sensory level had risen to T6; dropping back to T8–T9 is an improvement. However, positive Babinski signs reflect persistent upper motor neuron damage, and absent perineal sensation reflects persistent autonomic/sacral dysfunction, which typically recovers last.",
-                "zh": "评估需要进行连续比较。术前，肌力已降至2/5级；3/5级是一种改善。感觉平面曾上升至T6；回落至T8–T9是一种改善。然而，巴宾斯基征阳性反映了持续的上运动神经元损伤，而会阴感觉缺失反映了持续的自主神经/骶神经功能障碍，这通常是最后恢复的。"
+                "en": "Evaluation requires serial comparison with the preoperative examination. Motor strength had dropped to 2/5 and is now 3/5: improved, although still weak. The sensory level had risen to T6 and is now T8–T9: improved. Bilateral positive Babinski signs and absent perineal sensation are unchanged from Stage 2; upper motor neuron signs and sacral function often recover last, if at all.",
+                "zh": "评估需要与术前检查结果进行连续比较。肌力曾降至 2/5 级，现为 3/5 级：有改善，但仍然无力。感觉平面曾上升至 T6，现为 T8–T9：有改善。双侧巴宾斯基征阳性和会阴感觉缺失与阶段 2 相比无变化；上运动神经元体征和骶段功能通常恢复最晚，也可能无法恢复。"
               },
               "byChoice": [
                 {
                   "refId": "row_1",
-                  "en": "Motor strength was 2/5 (unable to lift against gravity) prior to surgery and is now 3/5 (can move against gravity). This demonstrates functional improvement.",
-                  "zh": "手术前肌力为2/5级（不能抗重力抬起），现在为3/5级（能抗重力移动）。这表明功能有所改善。"
+                  "en": "Strength was 2/5 (movement only with gravity eliminated) before surgery and is now 3/5 (movement against gravity). That is an improvement, even though weakness remains.",
+                  "zh": "术前肌力为 2/5 级（只能在消除重力时移动），现为 3/5 级（能抗重力移动）。这是一种改善，尽管仍有无力。"
                 },
                 {
                   "refId": "row_2",
-                  "en": "A positive Babinski sign is an abnormal upper motor neuron reflex indicating that corticospinal tract dysfunction persists.",
-                  "zh": "巴宾斯基征阳性是一种异常的上运动神经元反射，表明皮质脊髓束功能障碍持续存在。"
+                  "en": "Babinski signs were positive bilaterally before surgery and remain positive: unchanged, indicating continuing corticospinal tract dysfunction.",
+                  "zh": "术前双侧巴宾斯基征阳性，现仍为阳性：无变化，提示皮质脊髓束功能障碍仍然存在。"
                 },
                 {
                   "refId": "row_3",
-                  "en": "The sensory loss had ascended to the T6 level preoperatively. The lowering of the level back down to T8–T9 demonstrates improved sensory pathway function.",
-                  "zh": "术前感觉丧失平面已上升至T6水平。该平面回落至T8–T9表明感觉通路功能有所改善。"
+                  "en": "The sensory level had ascended to T6 before surgery. Its return to T8–T9 is an improvement, although sensation below that level is still impaired.",
+                  "zh": "术前感觉平面已上升至 T6。现回落至 T8–T9 是一种改善，尽管该平面以下感觉仍受损。"
                 },
                 {
                   "refId": "row_4",
-                  "en": "Perineal sensation was lost as compression worsened. Its continued absence indicates that sacral-mediated perineal/autonomic function has not yet recovered.",
-                  "zh": "随着压迫加重，会阴感觉丧失。其持续缺失表明由骶段介导的会阴/自主神经功能尚未恢复。"
+                  "en": "Perineal sensation was absent before surgery and is still absent: unchanged. Sacral-mediated function has not yet recovered.",
+                  "zh": "术前会阴感觉缺失，现仍缺失：无变化。骶段介导的功能尚未恢复。"
                 }
               ]
             },
             "testTakingStrategy": {
-              "en": "Compare the current assessment data directly against the data from the worst point in the clinical course (Stage 2) to determine if a finding represents an improvement or persistent pathology.",
-              "zh": "将当前的评估数据与临床病程中最差的时间点（阶段2）的数据直接进行比较，以确定某项发现代表的是改善还是持续的病理状态。"
+              "en": "Compare each current finding directly with the same finding at the worst preoperative point (Stage 2). A finding can be improved and still abnormal; 'unchanged' means it is the same as before surgery.",
+              "zh": "将每项当前发现与术前最差时间点（阶段 2）的同一发现直接比较。某项发现可以有改善但仍不正常；“无变化”指与术前相同。"
             },
             "glossary": [],
             "answerableAfterStageId": "stage_3"
