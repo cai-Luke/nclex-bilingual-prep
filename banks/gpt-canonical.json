@@ -38357,21 +38357,41 @@
             ]
           },
           {
+            "id": "stage_3_0700",
+            "title": {
+              "en": "Stage 3: 0700 orders",
+              "zh": "阶段 3：0700 医嘱"
+            },
+            "exhibits": [
+              {
+                "id": "stage_3_0700_orders",
+                "title": {
+                  "en": "0700 provider orders",
+                  "zh": "0700 医生医嘱"
+                },
+                "content": {
+                  "en": "Provider orders: vitamin K 10 mg IV diluted in normal saline over 30 minutes, 4-factor PCC per weight/INR protocol, type and crossmatch 2 units PRBCs, GI and urology consults, and noncontrast head CT.",
+                  "zh": "医嘱：维生素 K 10 mg，用生理盐水稀释后静脉输注 30 分钟；按体重和 INR 方案给予四因子 PCC；进行血型鉴定，并为 2 单位浓缩红细胞做交叉配血；请消化科和泌尿科会诊；行无增强头颅 CT。"
+                }
+              }
+            ]
+          },
+          {
             "id": "stage_3_1200",
             "title": {
-              "en": "Stage 3: 0700-1200 orders and reassessment",
-              "zh": "阶段 3：0700–1200 医嘱与再评估"
+              "en": "Stage 3: 1100–1200 reassessment",
+              "zh": "阶段 3：1100–1200 再评估"
             },
             "exhibits": [
               {
                 "id": "stage_3_orders_outcomes",
                 "title": {
-                  "en": "Provider orders and 1200 findings",
-                  "zh": "医嘱与 1200 检查结果"
+                  "en": "1100–1200 findings",
+                  "zh": "1100–1200 检查结果"
                 },
                 "content": {
-                  "en": "Provider orders: vitamin K 10 mg IV diluted in normal saline over 30 minutes, 4-factor PCC per weight/INR protocol, type and crossmatch 2 units PRBCs, GI and urology consults, and noncontrast head CT.\n1100-1200: HR 88, BP 114/70. Urine is light pink and clearing. INR is 3.8. Hemoglobin is 9.8 g/dL after 1 unit PRBC, with the second unit infusing. Abdominal tenderness is mild and unchanged. Head CT shows no intracranial hemorrhage. GI and urology evaluations are pending.",
-                  "zh": "医嘱：维生素 K 10 mg，用生理盐水稀释后静脉输注 30 分钟；按体重和 INR 方案给予四因子 PCC；进行血型鉴定，并为 2 单位浓缩红细胞做交叉配血；请消化科和泌尿科会诊；行无增强头颅 CT。\n1100–1200：心率 88 次/分，血压 114/70。尿液呈浅粉红色，正在转清。INR 3.8。输注 1 单位浓缩红细胞后血红蛋白为 9.8 g/dL，第 2 单位正在输注。腹部轻度压痛，无变化。头颅 CT 未见颅内出血。消化科和泌尿科评估尚未完成。"
+                  "en": "1100-1200: HR 88, BP 114/70. Urine is light pink and clearing. INR is 3.8. Hemoglobin is 9.8 g/dL after 1 unit PRBC, with the second unit infusing. Abdominal tenderness is mild and unchanged. Head CT shows no intracranial hemorrhage. GI and urology evaluations are pending.",
+                  "zh": "1100–1200：心率 88 次/分，血压 114/70。尿液呈浅粉红色，正在转清。INR 3.8。输注 1 单位浓缩红细胞后血红蛋白为 9.8 g/dL，第 2 单位正在输注。腹部轻度压痛，无变化。头颅 CT 未见颅内出血。消化科和泌尿科评估尚未完成。"
                 },
                 "structuredMeasurements": {
                   "panels": [
@@ -38523,8 +38543,8 @@
             ],
             "rationale": {
               "correct": {
-                "en": "The nurse should hold and clarify a high-risk medication when current objective data show likely harm. INR 5.2 with active mucocutaneous bleeding makes another warfarin dose unsafe; notifying the provider preserves the medication-order chain while preventing iatrogenic worsening. The ED provider held warfarin pending the INR result, and the cardiology hospitalist continued the hold after review.",
-                "zh": "当当前客观资料显示用药可能造成伤害时，护士应暂停并澄清高危药物。INR 5.2且有活动性黏膜皮肤出血时，再给华法林不安全；通知医生既维持医嘱流程，又避免医源性加重。 急诊医生先暂停华法林，等待 INR 结果；心内科住院医复核后继续暂停。"
+                "en": "The nurse should hold and clarify a high-risk medication when current objective data show likely harm. INR 5.2 with active mucocutaneous bleeding makes another warfarin dose unsafe; notifying the provider preserves the medication-order chain while preventing iatrogenic worsening.",
+                "zh": "当当前客观资料显示用药可能造成伤害时，护士应暂停并澄清高危药物。INR 5.2且有活动性黏膜皮肤出血时，再给华法林不安全；通知医生既维持医嘱流程，又避免医源性加重。"
               },
               "byChoice": [
                 {
@@ -39062,7 +39082,7 @@
                 "defZh": "药物或血制品相关异常免疫/过敏反应，可表现为潮红、呼吸困难、胸闷、低血压等。"
               }
             ],
-            "answerableAfterStageId": "stage_3_1200"
+            "answerableAfterStageId": "stage_3_0700"
           },
           {
             "id": "gpt_case_warfarin_mvr_2026_06_11_01_q6",
