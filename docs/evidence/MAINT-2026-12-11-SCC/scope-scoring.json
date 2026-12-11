@@ -1,0 +1,165 @@
+{
+  "base": "cf87080f6195e2d8211ad33473ed0c777cc0514f",
+  "changedBanks": [
+    "banks/hard-cases-canonical.json"
+  ],
+  "onlyChangedParent": "opus_scc_case_01",
+  "patchPaths": 10,
+  "unchangedOutside": true,
+  "objectKeysIdsAndStorageOrder": "identical",
+  "structuredPanels": {
+    "count": 4,
+    "serializedBytesIdentical": true,
+    "sha256": [
+      "c877e5cfa62e55e5abf8c4085796a38c3e005384d2b875bc891c4fbd3adf9164",
+      "a7f541fda24eead943d1521c79c83f07f9c7720ed3d28638ffac708a23be4d13",
+      "d909bef6370d31eb66436f555fd35383af4c0f8c24db89a9091e8ba43f888cd3",
+      "70aa9a54a6545ea258b560fba215acc8dc9f9031b52d327ecca2aaec30a4359e"
+    ]
+  },
+  "fingerprints": {
+    "before": "fnv1a64-v1:296ef78ef1f60cee",
+    "after": "fnv1a64-v1:cb470a10e68ae2ea"
+  },
+  "gateMap": [
+    {
+      "id": "opus_scc_case_01_q1",
+      "gate": {
+        "kind": "baseline"
+      },
+      "visibleStages": []
+    },
+    {
+      "id": "opus_scc_case_01_q2",
+      "gate": "stage_1",
+      "visibleStages": [
+        "stage_1"
+      ]
+    },
+    {
+      "id": "opus_scc_case_01_q3",
+      "gate": "stage_1",
+      "visibleStages": [
+        "stage_1"
+      ]
+    },
+    {
+      "id": "opus_scc_case_01_q4",
+      "gate": "stage_2",
+      "visibleStages": [
+        "stage_1",
+        "stage_2"
+      ]
+    },
+    {
+      "id": "opus_scc_case_01_q5",
+      "gate": "stage_2",
+      "visibleStages": [
+        "stage_1",
+        "stage_2"
+      ]
+    },
+    {
+      "id": "opus_scc_case_01_q6",
+      "gate": "stage_3",
+      "visibleStages": [
+        "stage_1",
+        "stage_2",
+        "stage_3"
+      ]
+    }
+  ],
+  "keys": "all unchanged",
+  "scores": [
+    {
+      "id": "opus_scc_case_01_q1",
+      "key": {
+        "optionIds": [
+          "opt_a"
+        ]
+      },
+      "score": {
+        "earned": 1,
+        "possible": 1
+      }
+    },
+    {
+      "id": "opus_scc_case_01_q2",
+      "key": {
+        "optionIds": [
+          "opt_a"
+        ]
+      },
+      "score": {
+        "earned": 1,
+        "possible": 1
+      }
+    },
+    {
+      "id": "opus_scc_case_01_q3",
+      "key": {
+        "optionIds": [
+          "opt_c"
+        ]
+      },
+      "score": {
+        "earned": 1,
+        "possible": 1
+      }
+    },
+    {
+      "id": "opus_scc_case_01_q4",
+      "key": {
+        "optionIds": [
+          "opt_a",
+          "opt_b",
+          "opt_d",
+          "opt_e"
+        ]
+      },
+      "score": {
+        "earned": 4,
+        "possible": 4
+      }
+    },
+    {
+      "id": "opus_scc_case_01_q5",
+      "key": {
+        "optionIds": [
+          "opt_a"
+        ]
+      },
+      "score": {
+        "earned": 1,
+        "possible": 1
+      }
+    },
+    {
+      "id": "opus_scc_case_01_q6",
+      "key": {
+        "matrix": {
+          "row_1": [
+            "opt_imp"
+          ],
+          "row_2": [
+            "opt_per"
+          ],
+          "row_3": [
+            "opt_imp"
+          ],
+          "row_4": [
+            "opt_per"
+          ]
+        }
+      },
+      "score": {
+        "earned": 4,
+        "possible": 4
+      }
+    }
+  ],
+  "parentScore": {
+    "earned": 12,
+    "possible": 12
+  }
+}

@@ -1,0 +1,178 @@
+{
+  "base": "cf87080f6195e2d8211ad33473ed0c777cc0514f",
+  "changedBanks": [
+    "banks/gpt-canonical.json"
+  ],
+  "onlyChangedParent": "gpt_case_warfarin_mvr_2026_06_11_01",
+  "patchPaths": 3,
+  "unchangedOutside": true,
+  "objectKeysIdsAndStorageOrder": "existing IDs and order identical; adds stage_3_0700 and exhibit stage_3_0700_orders only",
+  "structuredPanels": {
+    "count": 3,
+    "serializedBytesIdentical": true,
+    "sha256": [
+      "3270838975445a6055db5a5bfa6193129113f73efbd936de68b915a39eee4dc3",
+      "6f1319938e0c78c024338690dacf6b4d1541301cee9f6e1b1475aaa97e824f2c",
+      "5db6d3aa1320db94f64bc98223b4801b998ae62f21860fbe38f7ba682c11612a"
+    ]
+  },
+  "fingerprints": {
+    "before": "fnv1a64-v1:34cb5b566205751d",
+    "after": "fnv1a64-v1:4767e5e9f7e6cffc"
+  },
+  "gateMap": [
+    {
+      "id": "gpt_case_warfarin_mvr_2026_06_11_01_q1",
+      "gate": {
+        "kind": "baseline"
+      },
+      "visibleStages": []
+    },
+    {
+      "id": "gpt_case_warfarin_mvr_2026_06_11_01_q2",
+      "gate": {
+        "kind": "baseline"
+      },
+      "visibleStages": []
+    },
+    {
+      "id": "gpt_case_warfarin_mvr_2026_06_11_01_q3",
+      "gate": "stage_1_1400",
+      "visibleStages": [
+        "stage_1_1400"
+      ]
+    },
+    {
+      "id": "gpt_case_warfarin_mvr_2026_06_11_01_q4",
+      "gate": "stage_3_0645",
+      "visibleStages": [
+        "stage_1_1400",
+        "stage_2_2200",
+        "stage_3_0645"
+      ]
+    },
+    {
+      "id": "gpt_case_warfarin_mvr_2026_06_11_01_q5",
+      "gate": "stage_3_0700",
+      "visibleStages": [
+        "stage_1_1400",
+        "stage_2_2200",
+        "stage_3_0645",
+        "stage_3_0700"
+      ]
+    },
+    {
+      "id": "gpt_case_warfarin_mvr_2026_06_11_01_q6",
+      "gate": "stage_3_1200",
+      "visibleStages": [
+        "stage_1_1400",
+        "stage_2_2200",
+        "stage_3_0645",
+        "stage_3_0700",
+        "stage_3_1200"
+      ]
+    }
+  ],
+  "keys": "all unchanged",
+  "scores": [
+    {
+      "id": "gpt_case_warfarin_mvr_2026_06_11_01_q1",
+      "key": {
+        "optionIds": [
+          "B"
+        ]
+      },
+      "score": {
+        "earned": 1,
+        "possible": 1
+      }
+    },
+    {
+      "id": "gpt_case_warfarin_mvr_2026_06_11_01_q2",
+      "key": {
+        "optionIds": [
+          "A",
+          "B",
+          "C",
+          "E"
+        ]
+      },
+      "score": {
+        "earned": 4,
+        "possible": 4
+      }
+    },
+    {
+      "id": "gpt_case_warfarin_mvr_2026_06_11_01_q3",
+      "key": {
+        "dropdowns": {
+          "1": "o1",
+          "2": "o1",
+          "3": "o1"
+        }
+      },
+      "score": {
+        "earned": 3,
+        "possible": 3
+      }
+    },
+    {
+      "id": "gpt_case_warfarin_mvr_2026_06_11_01_q4",
+      "key": {
+        "matrix": {
+          "r1": [
+            "c1"
+          ],
+          "r2": [
+            "c1"
+          ],
+          "r3": [
+            "c1"
+          ],
+          "r4": [
+            "c2"
+          ],
+          "r5": [
+            "c1"
+          ]
+        }
+      },
+      "score": {
+        "earned": 5,
+        "possible": 5
+      }
+    },
+    {
+      "id": "gpt_case_warfarin_mvr_2026_06_11_01_q5",
+      "key": {
+        "optionIds": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ]
+      },
+      "score": {
+        "earned": 5,
+        "possible": 5
+      }
+    },
+    {
+      "id": "gpt_case_warfarin_mvr_2026_06_11_01_q6",
+      "key": {
+        "optionIds": [
+          "A"
+        ]
+      },
+      "score": {
+        "earned": 1,
+        "possible": 1
+      }
+    }
+  ],
+  "parentScore": {
+    "earned": 19,
+    "possible": 19
+  }
+}
