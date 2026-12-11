@@ -4311,7 +4311,12 @@ Both reviewers closed every other r2 item. r3 is 4 preconditioned `setValue` ops
 
 ## MAINT-2026-12-11-HIPAA: option fixes for `gpt_case_hipaa_disclosure_breach_01`
 
-**Producer:** Claude (Opus 5.5). **Independent review:** pending. A substantive non-Claude review is required before merge.
+**Producer:** Claude (Opus 5.5). **Independent review:** GPT Pro and Gemini Neon both accepted `5e67441` on 2026-12-11, with zero blockers. Optional notes, left unchanged:
+- P3's distinction could rest on Casey's access purpose rather than on the photo's unknown sharing.
+- The P3 system-risk phrasing is pre-existing.
+- Minor ZH terminology consistency.
+
+After acceptance, this entry was edited (docs only) to record the reviews and to correct "only option wording" to "option and rationale wording".
 
 **Source of the work:** Clanker P5 findings #67 and #68, which P5 triage lists as option-construction fixes, and #69 and #70, which are feedback that relies on chart text learners never see. Luke approved starting on 2026-12-11.
 
@@ -4348,4 +4353,4 @@ Both reviewers closed every other r2 item. r3 is 4 preconditioned `setValue` ops
 - schema-bank, case-completeness, audit-stage-refs, text-hygiene, exam-layout, grading and review-memory all pass.
 - The build passes.
 
-**Learner history:** IDs and keys are preserved. The fingerprint changes from `fnv1a64-v1:c915477584b2cc58` to `5c4abc95e063cf02`, so active sets that contain the case can enter recovery. Stored answers keep their meaning, because only option wording changed.
+**Learner history:** IDs and keys are preserved. The fingerprint changes from `fnv1a64-v1:c915477584b2cc58` to `5c4abc95e063cf02`, so active sets that contain the case can enter recovery. Stored answers keep their meaning, because only option and rationale wording changed (no key, ID or order change).
