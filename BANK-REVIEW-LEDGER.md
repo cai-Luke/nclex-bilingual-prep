@@ -4354,3 +4354,60 @@ After acceptance, this entry was edited (docs only) to record the reviews and to
 - The build passes.
 
 **Learner history:** IDs and keys are preserved. The fingerprint changes from `fnv1a64-v1:c915477584b2cc58` to `5c4abc95e063cf02`, so active sets that contain the case can enter recovery. Stored answers keep their meaning, because only option and rationale wording changed (no key, ID or order change).
+
+## MAINT-2026-12-11-PINUT: stage split and option fixes for `gpt_gap_2026_06_12_nonmcq_balanced_case_pressure_injury_nutrition_03`
+
+**Producer:** Claude (Opus 5.5). **Independent review:** pending (GPT and Gemini Neon).
+
+**Source of the work:** Clanker P5 findings:
+- #97: the deliberate PR #112 cap on P4/P5 (triage 1c).
+- #98: the P1 category treats nonblanchable redness as only a risk.
+- #99: the P3 incontinence sequence has no hand hygiene or gloves.
+
+Luke approved the stage-split round on 2026-12-11.
+
+**Scope:** 10 preconditioned `setValue` ops on this one parent in `gpt-canonical.json` ([patch](scripts/patches/2026-12-11-case-pressure-injury-nutrition.ts)). Base `main` is `cf87080`.
+- **Unchanged:** every key, ID and option order; P2 is byte-identical; the title, summary and baseline are unchanged.
+- No other record in any bank changed. This was checked record by record against `main`.
+
+**Changes**
+- **Stage 2 (#97).** It was titled "Care plan update" with the exhibit "Interventions under review".
+  - It said a dietitian consult was available today and that heel protectors and moisture barrier were stocked. That cued P4 D, B and E, and P2's second blank.
+  - It is now "Later the same shift" with the exhibit "Afternoon notes". It holds only data: the redness is unchanged at 3 × 2 cm, nonblanchable, with skin intact (P4's stem says the redness persists); there was another incontinence episode; the client ate 25% of lunch; the nursing assistant asked about massage; the family asked about a donut cushion.
+  - The stage and exhibit IDs are kept.
+- **Stage 3 (#97).** "accepts vanilla oral supplement" narrated the supplementation that P4 D and P2 key, so it is removed. "skin intact" is added. The measurements P5 keys are unchanged.
+- **Stage 1 (consistency).** The redness size was 4 × 3 cm. That contradicted Stage 3's "yesterday 3 × 2 cm, today 4 × 3 cm", so it now reads 3 × 2 cm. No part keys the Stage 1 size.
+- **Gates (#97).** P4 moves from `stage_1_skin` to `stage_2_plan`. P5 moves from `stage_1_skin` to `stage_3_trend`. The map is now s1, s1, baseline, s2, s3, with the highest gate at `stage_3_trend`.
+- **P1 (#98).**
+  - Column `c1` changes from "Increases risk" to "Risk factor or existing skin injury", and the stem matches.
+  - The rationale and the r4 feedback now name nonblanchable redness over intact skin as an existing Stage 1 pressure injury (NPIAP 2016 staging).
+  - The summary sentence no longer calls low albumin a risk. Albumin isn't a row, and it is not a reliable marker of nutritional status.
+  - The key is unchanged (r4 → c1).
+- **P3 (#99).**
+  - Option A now reads "Gather supplies, provide privacy, perform hand hygiene, and put on gloves".
+  - Option C now reads "Change gloves, apply moisture barrier, and replace damp linens".
+  - The rationale and the A/C feedback match.
+  - The key [A, B, C, D] is unchanged. Sources: CDC hand hygiene in healthcare settings and the WHO 5 moments.
+
+**Exposure before Submit.** Stages 2 and 3 are now reachable from every part.
+- Neither stage names a P1–P5 key.
+- The nursing assistant's and family's questions raise P4's distractors C and F without judging them.
+- The Stage 3 enlargement is the data P5 computes from, and the P5 stem already states it.
+- **Residual:** P4's stem, which is visible before Submit, still says the redness persists. That is now chart-supported, and it gives away no key.
+
+**Rendered check:** file:// build at this branch, Preview Lab, Live answer, unsubmitted.
+- Paths walked: 1→5, 5→1 and 3→4→2, in EN and EN/ZH with every reveal opened.
+- Visible stages: P1 and P2 show s1; P3 shows baseline only; P4 shows s1–s2; P5 shows s1–s3.
+- None of the removed strings appear: the dietitian line, "stocked", the supplement, the old Stage 2 titles, the old Stage 1 size, the old column label, or the old P3 A (EN/ZH).
+- After a keyed Submit, the new P1 column, the P1 rationale, and the P3 options and rationale render in EN and ZH.
+
+**Scoring:** whole case 13/13 with the key, before and after. P5: 6 earns 1/1; 12 and 2 earn 0.
+
+**Checks:**
+- validate-bank (gpt, 797 OK).
+- audit GATE PASSED, with output identical to `main`.
+- census:check up to date.
+- schema-bank, case-completeness, audit-stage-refs, text-hygiene, exam-layout, grading and review-memory all pass.
+- The build passes.
+
+**Learner history:** IDs and keys are preserved. The fingerprint changes from `fnv1a64-v1:aea0e02e6dcdc8d4` to `1f585923b5c35cc0`, so active sets that contain the case can enter recovery. Stored answers keep their meaning.
