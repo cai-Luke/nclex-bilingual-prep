@@ -4400,6 +4400,6 @@ r2 evidence:
 - **Scores:** 12/12 with the key, and 3/4 for the P6 control with row_1 flipped.
 - **Checks:** validate-bank, audit GATE PASSED, census:check, the seven test suites and the build all pass.
 - **Render packet:** [r3/README.md](docs/evidence/MAINT-2026-12-11-SCC/r3/README.md).
-- **Not changed:** the P1 MRI look-ahead. GPT accepts it as unfolding data and Neon calls it a blocker; that disagreement is with Luke.
+- **Not changed:** the P1 MRI look-ahead. GPT accepted it as unfolding data; Neon called it a blocker for baseline recognition under free navigation. **Owner decision (Luke, 2026-12-11):** GPT's position stands. The strongly diagnostic Stage 1 MRI is allowed as unfolding result data reachable before Submit, so P1 stays as is.
 
 **Independent review of r3:** pending.
