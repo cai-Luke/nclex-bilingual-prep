@@ -4756,3 +4756,10 @@ These imply that the events reached the Privacy Officer. They do not confirm any
 **Learner history:** ID preserved. **Key change:** stored attempts that chose C were graded correct and would now be wrong; attempts that chose A were graded wrong. Results already recorded stand. The question fingerprint changes (correct key), so active sets containing this item can enter recovery.
 
 **Checks:** validate-bank (all banks), audit GATE PASSED (only movement: 4-option MC slot counts 117/110 → 118/109, still PASS), census:check up to date, test:non-mcq-bias, test:schema-bank, audit:text-hygiene unchanged from main, build. **Render:** [docs/evidence/MAINT-2026-12-12-FB01-ADRENAL/README.md](docs/evidence/MAINT-2026-12-12-FB01-ADRENAL/README.md).
+
+**Reviews of r1 (`15d2c3a`):** Sol accepted, with an optional precision: allow concurrent resuscitation. An independent GPT review returned the PR because the rationale, the C feedback and the strategy (EN/ZH) implied that fluids wait for the steroid. Neither reviewer asked for a key change.
+
+**r2, 3 ops ([r2 patch](scripts/patches/2026-12-12-fb01-adrenal-crisis-r2-gemini.ts)):**
+- **Stem:** adds "IV access has been established" (已建立静脉通路), so the first-action question is about orders, not access.
+- **Rationale:** hydrocortisone is given immediately, and rapid 0.9% saline starts at the same time or right after it; when both can be done, neither waits for the other. The listed 200 mL/hr order is too slow to count as resuscitation, which is why it is not the best first order. byChoice A and C say the same. The strategy reads "give the missing hormone without delay and start rapid fluid resuscitation alongside it".
+- **Unchanged:** key A, options, IDs. **Render r2:** [r2/README.md](docs/evidence/MAINT-2026-12-12-FB01-ADRENAL/r2/README.md). The key gets full marks and the saline option is graded not correct.
