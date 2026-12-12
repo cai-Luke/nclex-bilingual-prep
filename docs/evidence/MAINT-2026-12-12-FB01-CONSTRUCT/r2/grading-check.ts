@@ -1,0 +1,11 @@
+import fs from "fs";
+import { scoreStandaloneQuestion } from "/home/user/nclex-bilingual-prep/src/grading";
+const bank = (f: string) => JSON.parse(fs.readFileSync(`/home/user/nclex-bilingual-prep/banks/${f}-canonical.json`, "utf8")).questions;
+const fall = bank("gpt").find((q: any) => q.id === "gpt_canonical_or_incident_report_fall_059");
+console.log("fall_059 key order A,B,C,D:", JSON.stringify(scoreStandaloneQuestion(fall, { optionIds: ["A","B","C","D"] })));
+console.log("fall_059 report-before-chart A,B,D,C:", JSON.stringify(scoreStandaloneQuestion(fall, { optionIds: ["A","B","D","C"] })));
+const copd = bank("hard-cases").find((q: any) => q.id === "cs_copd_01").caseStudy.questions.find((p: any) => p.id === "cs_copd_01_q2");
+console.log("cs_copd_01_q2 key:", JSON.stringify(scoreStandaloneQuestion(copd, { matrix: { r1: ["c1"], r2: ["c1"], r3: ["c2"] } })));
+console.log("cs_copd_01_q2 r3->c1:", JSON.stringify(scoreStandaloneQuestion(copd, { matrix: { r1: ["c1"], r2: ["c1"], r3: ["c1"] } })));
+const drain = bank("gpt").find((q: any) => q.id === "gpt_gap_jun12_fib_drain_monitoring_01");
+for (const v of ["4", "4 hours", "q4h", "every 4 hours", "1", "2", "3", "3.5", "5", "q2h"]) console.log("drain b1", JSON.stringify(v), JSON.stringify(scoreStandaloneQuestion(drain, { blanks: { b1: v, b2: "bright red" } })));

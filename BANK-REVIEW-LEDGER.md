@@ -4788,3 +4788,14 @@ These imply that the events reached the Privacy Officer. They do not confirm any
 **Learner history:** IDs preserved, no key changes, existing results stand. Stem, option and row text changes alter the question fingerprints of all twelve items. The drain item now also accepts 1, 2 and 3 hours, so a stored answer of 1–3 graded wrong would now grade right.
 
 **Checks:** validate-bank (all banks), audit GATE PASSED with no output change vs main, census:check up to date, test:non-mcq-bias, test:schema-bank, test-visuals, test:visual-parity-promoted (199 snapshots), audit:text-hygiene unchanged vs main, build. **Render:** [docs/evidence/MAINT-2026-12-12-FB01-CONSTRUCT/README.md](docs/evidence/MAINT-2026-12-12-FB01-CONSTRUCT/README.md).
+
+**Reviews of r1 (`34f5637`):** Sol and an independent GPT review both returned the drain blank, which asked for the longest interval but accepted 1–4, and `gemini_p7_09` r1, which fit a cane as well as a walker once the stem said "select every aid". Sol also asked for "persistent or recurrent" in vit option A, pasteurized milk in the hard-cheese distractor, a softer PVC strategy, and submitted grading on all twelve items. Both passed the COPD and visual-necessity repairs.
+
+**r2, 9 ops (patches `scripts/patches/2026-12-12-fb01-construction-r2-{gpt,gemini,visual}.ts`):**
+- **`gpt_gap_jun12_fib_drain_monitoring_01`:** the stem now names a hemodynamically stable client and the unit protocol: drain assessment at least every 4 hours for 24 hours, more often if the condition changes. b1 asks for the longest interval the protocol allows and accepts only `4`, `4 hours`, `every 4 hours`, `q4h` and `at least every 4 hours` (numeric 4 ± 0). Rationale and byChoice are rescoped to the protocol. The grading check gives 2/2 for 4 and its equivalents, and 1/2 for 1, 2, 3, 3.5, 5 and q2h.
+- **`gemini_p7_09` r1:** "Move the frame forward about one step while holding it with both hands, then step into it with the weaker leg first" (walker only). Parent rationale updated. Key r1 = walker unchanged.
+- **`vit_gpt_2026_07_02_t02_004` A:** "if airway, breathing, or circulation problems persist or recur" (EN/ZH).
+- **`trad_batchC_09` B:** "Hard cheeses such as cheddar made with pasteurized milk", with byChoice citing CDC.
+- **`ekg_b4_mc_01` strategy:** for a PAC conducted with aberrancy, the strategy now says to look for a premature P wave, which may be hidden in the preceding T wave.
+- **Grading:** 10 items were submitted positive and negative in the browser. `fall_059` (ordered) and `cs_copd_01` P2 (case) were checked with the grading function. [r2/README.md](docs/evidence/MAINT-2026-12-12-FB01-CONSTRUCT/r2/README.md).
+- **Learner history:** the drain blank's accepted set shrinks back to 4 only. Stored answers of 1–3 that r1 would have accepted are graded wrong again, which matches main.

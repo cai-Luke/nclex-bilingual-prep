@@ -39330,35 +39330,22 @@
       "difficulty": "medium",
       "ngnSkill": "recognize_cues",
       "stem": {
-        "en": "A client returns from open abdominal surgery with a Jackson-Pratt drain. During the first 24 hours after surgery, the nurse should assess and measure drain output at least every _____ hours. If _____ drainage appears suddenly after the first postoperative hour, the nurse should notify the provider immediately.",
-        "zh": "一名患者开放性腹部手术后返回病房，留置 Jackson-Pratt 引流管。术后最初 24 小时内，护士至少每 _____ 小时评估并测量引流量。若术后第 1 小时之后突然出现 _____ 引流液，护士应立即通知医务人员。"
+        "en": "A client returns to the surgical unit after open abdominal surgery with a Jackson-Pratt drain and is hemodynamically stable. The unit's postoperative protocol for stable clients requires drain assessment at least every 4 hours during the first 24 hours, and more often if the client's condition changes. Under this protocol, the nurse should assess and measure drain output at least every _____ hours. If _____ drainage appears suddenly after the first postoperative hour, the nurse should notify the provider immediately.",
+        "zh": "一名患者开放性腹部手术后返回外科病房，留置 Jackson-Pratt 引流管，血流动力学稳定。病区针对病情稳定患者的术后流程要求：术后最初 24 小时内至少每 4 小时评估一次引流，病情变化时应更频繁评估。按照该流程，护士至少每 _____ 小时评估并测量引流量。若术后第 1 小时之后突然出现 _____ 引流液，护士应立即通知医务人员。"
       },
       "blanks": [
         {
           "id": "b1",
           "prompt": {
-            "en": "Longest acceptable interval between drain assessments during the first 24 hours post-op",
-            "zh": "术后最初 24 小时内两次引流评估之间可接受的最长间隔"
+            "en": "Longest interval between drain assessments allowed by the unit protocol",
+            "zh": "病区流程允许的两次引流评估之间的最长间隔"
           },
           "acceptable": [
             "4",
             "4 hours",
             "every 4 hours",
             "q4h",
-            "at least every 4 hours",
-            "1",
-            "2",
-            "3",
-            "1 hour",
-            "2 hours",
-            "3 hours",
-            "every hour",
-            "every 1 hour",
-            "every 2 hours",
-            "every 3 hours",
-            "q1h",
-            "q2h",
-            "q3h"
+            "at least every 4 hours"
           ],
           "numeric": {
             "value": 4,
@@ -39387,14 +39374,14 @@
       ],
       "rationale": {
         "correct": {
-          "en": "During the first postoperative day, drain output is assessed at least every 4 hours. Many postoperative orders and protocols call for checks every 1 to 2 hours at first, so any interval of 4 hours or less is accepted; a longer interval is not. A sudden change to bright red, frankly sanguineous drainage after the immediate postoperative period can indicate active bleeding and warrants prompt provider notification.",
-          "zh": "术后第一天，引流量至少每 4 小时评估一次。许多术后医嘱和流程在早期要求每 1 至 2 小时检查一次，因此 4 小时或更短的任何间隔都可接受；更长的间隔则不可接受。术后早期之后突然变为鲜红色、明显血性引流，可能提示活动性出血，应及时通知医务人员。"
+          "en": "The unit protocol for a stable client sets 4 hours as the longest interval between drain assessments during the first postoperative day; the nurse assesses more often if the client's condition changes or orders require it. A sudden change to bright red, frankly sanguineous drainage after the immediate postoperative period can indicate active bleeding and warrants prompt provider notification.",
+          "zh": "病区针对病情稳定患者的流程规定，术后第一天两次引流评估之间的最长间隔为 4 小时；若病情变化或医嘱要求，护士应更频繁评估。术后早期之后突然变为鲜红色、明显血性引流，可能提示活动性出血，应及时通知医务人员。"
         },
         "byChoice": [
           {
             "refId": "b1",
-            "en": "Four hours is the longest acceptable interval in the early postoperative period; shorter intervals per orders or acuity are also correct. Longer intervals could miss rapid bleeding or occlusion.",
-            "zh": "4 小时是术后早期可接受的最长间隔；根据医嘱或病情采用更短的间隔也正确。间隔更长可能漏掉快速出血或引流管堵塞。"
+            "en": "The stated protocol allows at most 4 hours between assessments for this stable client; longer intervals could miss rapid bleeding or occlusion.",
+            "zh": "所述流程规定，对这名病情稳定的患者，两次评估间隔最长为 4 小时；间隔更长可能漏掉快速出血或引流管堵塞。"
           },
           {
             "refId": "b2",
@@ -108163,8 +108150,8 @@
         },
         {
           "id": "A",
-          "en": "The client is responding to treatment; continue close monitoring and be prepared to repeat epinephrine if airway, breathing, or circulation problems recur.",
-          "zh": "治疗已见效，应继续密切监测，并做好准备，若再次出现气道、呼吸或循环问题，则再次给予肾上腺素。"
+          "en": "The client is responding to treatment; continue close monitoring and be prepared to repeat epinephrine if airway, breathing, or circulation problems persist or recur.",
+          "zh": "治疗已见效，应继续密切监测，并做好准备，若气道、呼吸或循环问题持续存在或再次出现，则再次给予肾上腺素。"
         },
         {
           "id": "D",
