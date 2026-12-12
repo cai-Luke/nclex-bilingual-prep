@@ -4735,3 +4735,24 @@ These imply that the events reached the Privacy Officer. They do not confirm any
 - **Render packet:** [r3/README.md](docs/evidence/MAINT-2026-12-11-HIPAA6/r3/README.md). It is build-bound at `1bfcc06`, uses the same walks as r2, and asserts that the replaced r2 wording is absent and the r3 wording renders after Submit in EN and ZH.
 
 **Independent review of r3:** GPT Pro accepted at `6183998` with zero blocking findings. Four text values changed, all 64 P6 selections grade the same as in r2, the score is 19/19 and the fingerprint is `206b2c279f30af46`. Final-head CI passed (Promotion Gate run 48888104520). Neon accepted r2, and r3 changes only the four strings GPT returned. **Merge:** approved by Luke, 2026-12-12.
+
+## MAINT-2026-12-12-FB01-ADRENAL: adrenal crisis re-key, `gemini_b1_05` (unsafe teaching)
+
+**Producer:** Claude (Opus 5.5). **Independent review:** pending (Sol). **Finding:** FULLBANK-01 Workasaurus standalone shard s01, adjudicated Real/unsafe in `clanker/fullbank-01/triage/wave-1/DISPOSITIONS.md`.
+
+**Defect:** The item keyed "Start an IV infusion of 0.9% Normal Saline at 200 mL/hr" first for a client with Addison's disease, vomiting, diarrhea and hypotension, and the rationale said hydrocortisone "follows immediate volume resuscitation". That teaches delaying the steroid in adrenal crisis. 200 mL/hr is also not resuscitation.
+
+**Source:** [Society for Endocrinology, *Emergency guidance: acute adrenal insufficiency (adrenal crisis) in adult patients*](https://endocrinology.org/adrenal-crisis): "Please immediately inject 100mg hydrocortisone i.v. or i.m.", "followed by rapid rehydration with i.v. 0.9% saline solution (or equivalent)", given without delay for diagnostic tests.
+
+**Scope:** 3 preconditioned `setValue` operations in `gemini-canonical.json` ([patch](scripts/patches/2026-12-12-fb01-adrenal-crisis-gemini.ts)): `correct` C → A; `rationale` (correct + all four byChoice, EN/ZH); `testTakingStrategy` (EN/ZH). Stem, options, option IDs and storage order, glossary and metadata are unchanged.
+
+| Field | Before | After |
+|---|---|---|
+| `correct` | `["C"]` (saline 200 mL/hr) | `["A"]` (IV hydrocortisone 100 mg) |
+| rationale | Volume first; hydrocortisone "follows immediate volume resuscitation" | Hydrocortisone 100 mg IV immediately, without waiting for labs; rapid 0.9% saline rehydration at once; 200 mL/hr is not resuscitation and must not delay the steroid |
+| byChoice C | "Correct. Priority is treating hypovolemia." | Saline is needed, but 200 mL/hr is a maintenance-type rate and does not replace cortisol |
+| strategy | ABCs: "Circulation (fluids) is the priority" | Replace the missing hormone first, then rehydrate rapidly; tests do not delay the steroid |
+
+**Learner history:** ID preserved. **Key change:** stored attempts that chose C were graded correct and would now be wrong; attempts that chose A were graded wrong. Results already recorded stand. The question fingerprint changes (correct key), so active sets containing this item can enter recovery.
+
+**Checks:** validate-bank (all banks), audit GATE PASSED (only movement: 4-option MC slot counts 117/110 → 118/109, still PASS), census:check up to date, test:non-mcq-bias, test:schema-bank, audit:text-hygiene unchanged from main, build. **Render:** [docs/evidence/MAINT-2026-12-12-FB01-ADRENAL/README.md](docs/evidence/MAINT-2026-12-12-FB01-ADRENAL/README.md).
