@@ -4637,3 +4637,101 @@ Luke approved the stage-split round on 2026-12-11.
 - **Render packet:** [r2/README.md](docs/evidence/MAINT-2026-12-11-PINUT/r2/README.md). It is build-bound at `6dfd8fe`, runs in EN and EN/ZH with Show all stages off, and covers five walks per mode, the absence of old wording and post-Submit feedback (13/13).
 
 **Independent review of r2:** pending.
+
+## MAINT-2026-12-11-HIPAA6: Part 6 stage split for `gpt_case_hipaa_disclosure_breach_01`
+
+**Producer:** Claude (Opus 5.5). **Independent review:** pending (GPT and Gemini Neon).
+
+**Source of the work:** the deliberate PR #112 cap on P6 (P5 triage 1c, Clanker #69). Stage 2 narrated RN Jordan's mitigation, which is P4's key. Stage 3 named the formal breach investigation of RN Casey's access, which is P3's key. So every part was capped at `stage_1`, and P6 evaluated outcomes that no part ever showed. Luke approved the stage-split round on 2026-12-11.
+
+**Scope:** 3 preconditioned `setValue` ops on this one parent in `gpt-canonical.json` ([patch](scripts/patches/2026-12-11-case-hipaa-p6-stage-split.ts)). Base `main` is `cf87080`.
+- Unchanged: Stage 1 (byte-identical), P1–P5 (byte-identical), P6 options, key, feedback and IDs, title and summary.
+- No other record in any bank changed. This was checked record by record against `main`.
+
+**Changes**
+- **Stages.** `stage_2` and `stage_3` are replaced by a single neutral `stage_2`, "Stage 2: 1400-1900, follow-up records". It contains:
+  - the Privacy Officer's open breach-determination review of the morning events, with the EHR audit trail saved;
+  - a security note that the phone and photo are held with the instructor pending direction, that the instructor is named on the incident report, and that cloud syncing will be checked;
+  - a release-of-information log showing no release to Robert or the employer;
+  - the unit manager's note that the incident reports were received before 1200 and are not referenced in the medical record;
+  - no further calls logged through 1900;
+  - the 1900 vital signs and dressing.
+- **Removed from the reachable chart:** Robert's separation statement, the charge-nurse escalation, the HIM routing of the fax, the hallway move, RN Jordan's narrated actions, the naming of RN Casey's access as the investigated event, the patient's 1530 question, and the 1700 safeguards. The `stage_3` ID is retired; no part referenced it.
+- **P6 stem** now begins "Review the 1400-1900 follow-up records." **P6 gate** moves from `stage_1` to `stage_2`. The highest gate is now `stage_2`.
+
+**Exposure before Submit.** The new Stage 2 is reachable from every part.
+- Each record restates no more than the P6 option text that is already reachable before Submit: P6 `b` (review open, audit trail), `d` (photo, device, instructor, cloud syncing), `c` (no release to Robert or the employer), `a` (reports complete and not in the record), the premise of `f` (no further calls), and `e` (stable vitals, dressing).
+- The review is attributed to "the morning events" rather than to RN Casey's access, so P3's key is not named. The fax is not tied to HIM, so P4 `c` gains nothing beyond P4's own wording.
+- **Residual hints (accepted):** the security note and the release log are the downstream results of P4 `d`, `a` and `c`. P6 `d` and `c` already disclose the same facts, so this split adds no exposure, but the coupling between P4 (generate solutions) and P6 (evaluate outcomes) remains. The baseline policy already states that incident reports stay out of the record, which bears on P4 `f`.
+
+**Rendered check:** file:// build at this branch, Preview Lab, Live answer, unsubmitted, "Show all stages" unchecked.
+- Paths walked: 1→6, 6→1 and 5→4→3, in EN and in EN/ZH with every reveal opened.
+- P1–P5 show Stage 1 only. P6 shows Stages 1 and 2.
+- None of the removed Stage 2/3 strings appear (EN/ZH).
+- After a keyed submit, the P6 stem, the Stage 2 records and the P6 feedback render in EN and ZH.
+
+**Scoring:** whole case 21/21 with the key, before and after. P6 is unchanged apart from its stem and gate.
+
+**Checks:**
+- validate-bank (gpt, 797 OK).
+- audit GATE PASSED, with output identical to `main`.
+- census:check up to date.
+- schema-bank, case-completeness, audit-stage-refs, text-hygiene, exam-layout, grading and review-memory all pass.
+- The build passes.
+
+**Learner history:** IDs and keys are preserved. The fingerprint changes from `fnv1a64-v1:5c4abc95e063cf02` to `4bc45048cd019c1f`, so active sets that contain the case can enter recovery. Stored answers keep their meaning.
+
+**Independent review of r1 (at `3a7837f`):** GPT Pro and Neon both returned it. GPT reran 21/21.
+- **H1.** On a pre-Submit P4→P6→P4 path, two Stage 2 records confirmed P4 answers as completed actions:
+  - The 1445 security note (phone and photo held with the clinical instructor, instructor named on the incident report) confirmed P4 `q4_d`.
+  - The 1600 unit-manager note (incident reports received, none referenced in the chart) confirmed `q4_b` and refuted `q4_f`.
+- **H2.** `q6_c` and its feedback asserted that no PHI was disclosed. The ROI log supports only that no release was logged.
+- **Neon.** It flagged report receipt vs completion in `q6_a`, and an open review or sync check vs completed containment. It asked for a tighter stem, device custody kept facility-policy-specific, and 信息披露记录 for ROI.
+
+**r2 (Claude, 2026-12-11; 5 ops, [patch](scripts/patches/2026-12-11-case-hipaa-p6-r2.ts)).** The coupled constructs are reworked, not hidden. P6 stays answerable from Stage 2.
+- **Stage 2.**
+  - The 1445 note now records only that, at the Privacy Officer's request, security has opened a check for cloud syncing, with no result yet. It has no custody, instructor or incident-report detail, and no outcome that could cue P3's photo-vs-Casey choice.
+  - The 1600 note is removed.
+  - The ROI log's ZH heading is now 信息披露记录.
+  - 1430, the call log and the 1900 vitals are unchanged.
+- **P6 stem:** "Which findings support that exposure from the morning privacy events has been limited and that the events are under formal privacy review?"
+- **P6 options.** The count stays at 6.
+  - `q6_a` (incident reports complete and not in the chart) is removed with the 1600 note.
+  - `q6_c` now reads "The release-of-information log records no release of Mrs. Torrance's information to Robert or to the employer."
+  - `q6_d` is now a distractor: "Security has opened a check …, so the photo's exposure is known to be limited." It tests a pending check against completed containment.
+  - New distractor `q6_g`: an open review means the notification decision "has already been made".
+  - `q6_b`, `q6_e` and `q6_f` are unchanged.
+- **Key change.** P6 is now `q6_b`, `q6_c`, with the rationale and feedback rewritten to match in EN and ZH. The `q6_c` feedback limits its claim to logged releases (H2).
+- **Not changed:** P4's `q4_d` custody wording. P4 already says "pending Privacy Officer or security direction", and P6 no longer restates it.
+
+**Scores:**
+- Keyed: 19/19. P6 is now worth 2.
+- P6 controls: `b,c,d` scores 1/2, `b,c,g` 1/2, `b` 1/2, and all six 0/2.
+
+**Fingerprint:** `4bc45048cd019c1f` → `fnv1a64-v1:206b2c279f30af46`.
+
+**Exposure before Submit:** a P4 learner can still reach the following through Stage 2 and the P6 options:
+- the Privacy Officer review of "the morning events" (1430);
+- a requested photo sync check (1445);
+- no logged release to Robert or the employer (1500).
+These imply that the events reached the Privacy Officer. They do not confirm any of P4's six actions: no custody or instructor detail, no incident-report filing or chart separation, and no HIM routing or patient authorization. GPT judged the generic 1430 review acceptable in r1.
+
+**Checks:**
+- validate-bank, census:check, the seven test suites and the build all pass.
+- The audit reports GATE PASSED, with output identical to r1.
+
+**Render packet:** [r2/README.md](docs/evidence/MAINT-2026-12-11-HIPAA6/r2/README.md). It is build-bound at `eb61732`, in EN and EN/ZH with Show all stages off. It covers forward, reverse, 4→6→4, 3→6→3 and 1→6→1, confirms the old wording is absent, and records post-Submit feedback at 19/19.
+
+**Independent review of r2:** see the next paragraph.
+
+**Independent review of r2 (at `ae6e538`):** Neon accepted. GPT Pro returned one narrow bilingual feedback issue. Both agree that the cross-part action confirmation and the overbroad no-disclosure key are closed, and that P4's existing custody wording is nonblocking. GPT's issue: the P6 main rationale assumed an open review means no notification decision has been made, and the `q6_g` feedback taught waiting for review completion as a rule. The chart documents neither.
+
+**r3 (Claude, 2026-12-11; 1 op, [patch](scripts/patches/2026-12-11-case-hipaa-p6-r3.ts)).**
+- **Wording.** The P6 main rationale and the `q6_g` feedback now use GPT's wording: "The records show that the review is open; they do not establish whether a notification decision has been made." In ZH: 记录显示审查正在进行，但未说明是否已经作出通知患者与否的决定。
+- **`q6_g`** stays wrong because concluding the decision was made goes beyond the evidence.
+- **Main rationale.** Where it describes the combined evidence, it now says "support" instead of "show" (Neon, optional).
+- **Unchanged:** key `q6_b`, `q6_c`, the options, the gates and 19/19. Rationale text is outside the fingerprint, so it stays `206b2c279f30af46`. The P6 controls are unchanged.
+- **Checks:** validate-bank, audit GATE PASSED, census:check, the seven test suites and the build all pass.
+- **Render packet:** [r3/README.md](docs/evidence/MAINT-2026-12-11-HIPAA6/r3/README.md). It is build-bound at `1bfcc06`, uses the same walks as r2, and asserts that the replaced r2 wording is absent and the r3 wording renders after Submit in EN and ZH.
+
+**Independent review of r3:** GPT Pro accepted at `6183998` with zero blocking findings. Four text values changed, all 64 P6 selections grade the same as in r2, the score is 19/19 and the fingerprint is `206b2c279f30af46`. Final-head CI passed (Promotion Gate run 48888104520). Neon accepted r2, and r3 changes only the four strings GPT returned. **Merge:** approved by Luke, 2026-12-12.
