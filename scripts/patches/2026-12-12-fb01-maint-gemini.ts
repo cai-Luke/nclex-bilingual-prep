@@ -1,0 +1,88 @@
+import { runPatch, setValue } from "../patch-raw";
+
+runPatch([
+  setValue({
+    id: "gemini_p1_10",
+    path: ["rationale", "correct"],
+    before: {"en": "The CDC (ACIP) updated guidelines in 2024 to recommend pneumococcal vaccination (PCV20 or PCV15) for all adults aged 50 years and older. Previously, the routine age was 65. Health promotion for this group also includes the annual flu shot, the shingles vaccine (starting at 50), and the RSV vaccine (shared decision-making for 60-74, or routine for 75+).", "zh": "CDC (ACIP) 在 2024 年更新了指南，建议所有 50 岁及以上的成年人接种肺炎球菌疫苗（PCV20 或 PCV15）。此前，常规接种年龄为 65 岁。该人群的健康促进还包括年度流感疫苗、带状疱疹疫苗（从 50 岁开始）和 RSV 疫苗（60-74 岁由医患共同决策，或 75 岁及以上常规接种）。"},
+    after: {"en": "In 2024, CDC (ACIP) lowered the age for routine pneumococcal vaccination to 50, so all adults 50 and older should be vaccinated with a pneumococcal conjugate vaccine (PCV15, PCV20 or PCV21; after PCV15, PPSV23 follows a year later). Previously, the routine age was 65. Health promotion for this age group also includes the annual flu vaccine and the shingles vaccine (starting at 50). A single dose of RSV vaccine is recommended for adults 50 to 74 who are at increased risk of severe RSV and for all adults 75 and older.", "zh": "2024 年，CDC (ACIP) 将常规肺炎球菌疫苗接种年龄降至 50 岁，因此所有 50 岁及以上成人都应接种肺炎球菌结合疫苗（PCV15、PCV20 或 PCV21；若接种 PCV15，一年后再接种 PPSV23）。此前常规接种年龄为 65 岁。该年龄段的健康促进还包括每年接种流感疫苗和带状疱疹疫苗（从 50 岁开始）。对于 50 至 74 岁、患重症 RSV 风险增加的成人以及所有 75 岁及以上成人，建议接种一剂 RSV 疫苗。"},
+    note: "MAINT-2026-12-12-FB01-MAINT gemini_p1_10: vaccine guidance was stale. CDC pneumococcal recommendations: 'Administer PCV15, PCV20, or PCV21 for all adults 50 years or older' (PPSV23 one year after PCV15). CDC RSV adult guidance: single dose for adults 75+ and for adults 50-74 at increased risk; shared clinical decision-making no longer applies. Key unchanged.",
+  }),
+  setValue({
+    id: "gemini_p1_10",
+    path: ["testTakingStrategy"],
+    before: {"en": "Knowledge of health promotion for adults: Pneumococcal (now 50+), Shingles (50+), and RSV vaccines are key current recommendations.", "zh": "成年人健康促进知识：肺炎球菌（现在为 50 岁以上）、带状疱疹（50 岁以上）和 RSV 疫苗是当前的关键推荐。"},
+    after: {"en": "Know current adult vaccine ages: pneumococcal conjugate vaccine for all adults 50 and older, shingles from 50, and RSV for adults 50 to 74 at increased risk and everyone 75 and older.", "zh": "掌握当前成人疫苗的接种年龄：所有 50 岁及以上成人接种肺炎球菌结合疫苗，带状疱疹疫苗从 50 岁开始，RSV 疫苗适用于风险增加的 50 至 74 岁成人及所有 75 岁及以上成人。"},
+    note: "MAINT-2026-12-12-FB01-MAINT",
+  }),
+  setValue({
+    id: "gen_hpm_batch1_2",
+    path: ["options"],
+    before: [{"id": "A", "en": "Increase daily caloric intake by 340 calories during the first trimester.", "zh": "在孕早期，每日热量摄入增加340卡路里。"}, {"id": "B", "en": "Consume at least 600 mcg of folic acid daily.", "zh": "每日摄入至少600微克的叶酸。"}, {"id": "E", "en": "Take iron supplements with milk to increase absorption.", "zh": "随牛奶服用铁剂以增加吸收。"}, {"id": "C", "en": "Limit caffeine intake to no more than 200 mg per day.", "zh": "限制咖啡因摄入，每日不超过200毫克。"}, {"id": "D", "en": "Avoid consuming unpasteurized dairy products and deli meats.", "zh": "避免食用未经巴氏消毒的奶制品和熟食肉类。"}],
+    after: [{"id": "A", "en": "Increase daily caloric intake by 340 calories during the first trimester.", "zh": "在孕早期，每日热量摄入增加340卡路里。"}, {"id": "B", "en": "Take a daily prenatal vitamin or supplement containing at least 400 mcg of folic acid.", "zh": "每天服用含至少400微克叶酸的孕期维生素或补充剂。"}, {"id": "E", "en": "Take iron supplements with milk to increase absorption.", "zh": "随牛奶服用铁剂以增加吸收。"}, {"id": "C", "en": "Limit caffeine intake to no more than 200 mg per day.", "zh": "限制咖啡因摄入，每日不超过200毫克。"}, {"id": "D", "en": "Avoid unpasteurized dairy products and deli meats that have not been reheated until steaming hot.", "zh": "避免食用未经巴氏消毒的奶制品，以及未重新加热至热气腾腾的熟食肉类。"}],
+    note: "MAINT-2026-12-12-FB01-MAINT gen_hpm_batch1_2: '600 mcg of folic acid' confused the 600 mcg DFE total folate requirement with supplementation (at least 400 mcg folic acid). Deli meats are acceptable when reheated until steaming hot (CDC Prevent Listeria). Option IDs and key B,C,D unchanged.",
+  }),
+  setValue({
+    id: "gen_hpm_batch1_2",
+    path: ["rationale"],
+    before: {"correct": {"en": "Pregnant women should consume 600 mcg of folic acid to prevent neural tube defects. Caffeine should be limited to 200 mg/day to reduce the risk of miscarriage or IUGR. Unpasteurized products and deli meats should be avoided due to the risk of Listeria.", "zh": "孕妇应摄入600微克叶酸以预防神经管缺陷。咖啡因应限制在每日200毫克以内，以降低流产或宫内生长受限的风险。应避免未经巴氏消毒的产品和熟食肉类，因为存在李斯特菌风险。"}, "byChoice": [{"refId": "A", "en": "No extra calories are required during the first trimester. 340 extra calories are needed in the second trimester.", "zh": "孕早期不需要额外增加热量。孕中期需要额外增加340卡路里。"}, {"refId": "B", "en": "Correct. 600 mcg of folic acid is recommended during pregnancy.", "zh": "正确。怀孕期间建议摄入600微克叶酸。"}, {"refId": "C", "en": "Correct. 200 mg is the recommended upper limit for caffeine.", "zh": "正确。建议咖啡因的上限为200毫克。"}, {"refId": "D", "en": "Correct. These items pose a risk for listeriosis.", "zh": "正确。这些食品存在感染李斯特菌病的风险。"}, {"refId": "E", "en": "Milk and calcium inhibit iron absorption. Iron should be taken with Vitamin C (e.g., orange juice).", "zh": "牛奶和钙会抑制铁的吸收。铁剂应与维生素C（如橙汁）一起服用。"}]},
+    after: {"correct": {"en": "Folate needs in pregnancy are about 600 mcg dietary folate equivalents daily, met through food plus a supplement or prenatal vitamin with at least 400 mcg of folic acid, to prevent neural tube defects. Caffeine should be limited to 200 mg/day to reduce the risk of miscarriage or IUGR. Unpasteurized products and deli meats that have not been reheated until steaming hot should be avoided due to the risk of Listeria.", "zh": "孕期每日叶酸需要量约为 600 微克膳食叶酸当量，应通过食物加上含至少 400 微克叶酸的补充剂或孕期维生素来满足，以预防神经管缺陷。咖啡因应限制在每日200毫克以内，以降低流产或宫内生长受限的风险。应避免未经巴氏消毒的产品以及未重新加热至热气腾腾的熟食肉类，因为存在李斯特菌风险。"}, "byChoice": [{"refId": "A", "en": "No extra calories are required during the first trimester. 340 extra calories are needed in the second trimester.", "zh": "孕早期不需要额外增加热量。孕中期需要额外增加340卡路里。"}, {"refId": "B", "en": "Correct. A daily supplement with at least 400 mcg of folic acid, plus folate-rich foods, meets the pregnancy requirement of about 600 mcg DFE.", "zh": "正确。每日服用含至少 400 微克叶酸的补充剂，并摄入富含叶酸的食物，可满足孕期约 600 微克膳食叶酸当量的需要。"}, {"refId": "C", "en": "Correct. 200 mg is the recommended upper limit for caffeine.", "zh": "正确。建议咖啡因的上限为200毫克。"}, {"refId": "D", "en": "Correct. These items pose a risk for listeriosis.", "zh": "正确。这些食品存在感染李斯特菌病的风险。"}, {"refId": "E", "en": "Milk and calcium inhibit iron absorption. Iron should be taken with Vitamin C (e.g., orange juice).", "zh": "牛奶和钙会抑制铁的吸收。铁剂应与维生素C（如橙汁）一起服用。"}]},
+    note: "MAINT-2026-12-12-FB01-MAINT",
+  }),
+  setValue({
+    id: "gap_50_mc_05",
+    path: ["dropdowns", {"id": "1"}, "options", {"id": "o1"}],
+    before: {"id": "o1", "en": "the client is informed of the risks of leaving and signs an AMA form", "zh": "告知患者离开的风险并签署 AMA 表单"},
+    after: {"id": "o1", "en": "the client is informed of the risks of leaving and is asked to sign an AMA form", "zh": "告知患者离开的风险，并请患者签署 AMA 表单"},
+    note: "MAINT-2026-12-12-FB01-MAINT gap_50_mc_05: 'ensure … signs an AMA form' conflicts with the right to refuse (the client may decline to sign), and the rationale said the form releases the hospital from liability. Option now 'is asked to sign'; rationale says the nurse documents a refusal and the form does not by itself release liability. Key unchanged.",
+  }),
+  setValue({
+    id: "gap_50_mc_05",
+    path: ["rationale", "correct"],
+    before: {"en": "Competent adults have the absolute right to refuse treatment, including leaving the hospital AMA. The nurse's duty is to explain the risks of leaving and request the client sign the AMA form to release the hospital from liability. If they refuse to sign, the nurse cannot hold them.", "zh": "有行为能力的成年人有拒绝治疗的绝对权利，包括违背医嘱 (AMA) 离开医院。护士的职责是解释离开的风险，并请求患者签署 AMA 表单以解除医院的责任。如果他们拒绝签字，护士也不能拘留他们。"},
+    after: {"en": "Competent adults have the right to refuse treatment, including leaving the hospital AMA. The nurse informs the provider, explains the risks of leaving and asks the client to sign the AMA form, which documents that the risks were explained. The form does not by itself release the hospital from liability. If the client refuses to sign, the nurse documents the refusal and cannot hold the client.", "zh": "有行为能力的成年人有权拒绝治疗，包括违背医嘱 (AMA) 离开医院。护士应通知医生，解释离开的风险，并请患者签署 AMA 表单，以记录已向患者说明风险。该表单本身并不能免除医院的责任。如果患者拒绝签字，护士应记录其拒绝签字，且不能拘留患者。"},
+    note: "MAINT-2026-12-12-FB01-MAINT",
+  }),
+  setValue({
+    id: "gemini_ppt_ngn_2026_06_22_q8",
+    path: ["options"],
+    before: [{"id": "E", "en": "Avoid all intake of alcohol as it can alter warfarin metabolism.", "zh": "避免所有酒精摄入，因为酒精会改变华法林的代谢。"}, {"id": "A", "en": "Keep intake of green leafy vegetables containing vitamin K consistent.", "zh": "保持含有维生素 K 的绿叶蔬菜的摄入量稳定。"}, {"id": "D", "en": "Report any dark, tarry stools or unexplained bruising immediately.", "zh": "立即汇报任何黑色柏油样便或不明原因的瘀斑。"}, {"id": "C", "en": "Take aspirin or ibuprofen for mild headache or joint pain.", "zh": "出现轻度头痛或关节痛时可服用阿司匹林或布洛芬。"}, {"id": "F", "en": "Stop taking the warfarin if any bleeding occurs and resume when it resolves.", "zh": "如果发生任何出血，应停止服用华法林，并在出血解决后恢复。"}, {"id": "B", "en": "Use a soft-bristled toothbrush to prevent bleeding gums.", "zh": "使用软毛牙刷以防止牙龈出血。"}],
+    after: [{"id": "E", "en": "Limit alcohol and avoid binge drinking, because alcohol can alter warfarin's effect.", "zh": "限制饮酒并避免酗酒，因为酒精会改变华法林的作用。"}, {"id": "A", "en": "Keep intake of green leafy vegetables containing vitamin K consistent.", "zh": "保持含有维生素 K 的绿叶蔬菜的摄入量稳定。"}, {"id": "D", "en": "Report any dark, tarry stools or unexplained bruising immediately.", "zh": "立即汇报任何黑色柏油样便或不明原因的瘀斑。"}, {"id": "C", "en": "Take aspirin or ibuprofen for mild headache or joint pain.", "zh": "出现轻度头痛或关节痛时可服用阿司匹林或布洛芬。"}, {"id": "F", "en": "Stop taking the warfarin if any bleeding occurs and resume when it resolves.", "zh": "如果发生任何出血，应停止服用华法林，并在出血解决后恢复。"}, {"id": "B", "en": "Use a soft-bristled toothbrush to prevent bleeding gums.", "zh": "使用软毛牙刷以防止牙龈出血。"}],
+    note: "MAINT-2026-12-12-FB01-MAINT warfarin teaching: keyed E 'avoid all alcohol' was an absolute (labeling advises avoiding large amounts); NSAIDs are 'avoid unless prescribed', not 'contraindicated'. Key unchanged.",
+  }),
+  setValue({
+    id: "gemini_ppt_ngn_2026_06_22_q8",
+    path: ["rationale", "correct"],
+    before: {"en": "Warfarin discharge teaching must emphasize bleeding precautions, dietary consistency, drug-drug interactions, and laboratory monitoring. Vitamin K is the antidote; a sudden change in vitamin K intake alters warfarin's effectiveness, so intake must remain consistent. Soft toothbrushes prevent gum trauma. Unexplained bruising or black tarry stools (melena) indicate internal hemorrhage and must be reported. Alcohol affects warfarin metabolism and increases bleeding risk, so it should be avoided. Aspirin and ibuprofen (NSAIDs) increase bleeding risk and are contraindicated. The client should never stop warfarin without consulting the provider.", "zh": "华法林出院指导必须强调出血预防措施、饮食一致性、药物相互作用和实验室监测。维生素 K 是解毒剂；维生素 K 摄入量的突然改变会改变华法林的疗效，因此摄入量必须保持稳定。软毛牙刷可防止牙龈外伤。不明原因的瘀斑或黑色柏油样便（黑便）提示内部出血，必须报告。酒精会影响华法林代谢并增加出血风险，因此应避免。阿司匹林和布洛芬（非甾体抗炎药，NSAIDs）会增加出血风险，属于禁忌。患者在没有咨询医生的情况下绝不能自行停用华法林。"},
+    after: {"en": "Warfarin discharge teaching must emphasize bleeding precautions, dietary consistency, drug-drug interactions, and laboratory monitoring. Vitamin K is the antidote; a sudden change in vitamin K intake alters warfarin's effectiveness, so intake must remain consistent. Soft toothbrushes prevent gum trauma. Unexplained bruising or black tarry stools (melena) indicate internal hemorrhage and must be reported. Alcohol affects warfarin metabolism and increases bleeding risk, so intake should be limited and binge drinking avoided. Aspirin and ibuprofen (NSAIDs) increase bleeding risk and should be avoided unless the provider prescribes them. The client should never stop warfarin without consulting the provider.", "zh": "华法林出院指导必须强调出血预防措施、饮食一致性、药物相互作用和实验室监测。维生素 K 是解毒剂；维生素 K 摄入量的突然改变会改变华法林的疗效，因此摄入量必须保持稳定。软毛牙刷可防止牙龈外伤。不明原因的瘀斑或黑色柏油样便（黑便）提示内部出血，必须报告。酒精会影响华法林代谢并增加出血风险，因此应限制饮酒并避免酗酒。阿司匹林和布洛芬（非甾体抗炎药，NSAIDs）会增加出血风险，除非医生开具，否则应避免使用。患者在没有咨询医生的情况下绝不能自行停用华法林。"},
+    note: "MAINT-2026-12-12-FB01-MAINT",
+  }),
+  setValue({
+    id: "gemini_d1_09_matrix_hhs_neuro",
+    path: ["testTakingStrategy"],
+    before: {"en": "Think of HHS as 'DKA without the A (Acidosis)'. Because there is no acidosis, the glucose gets much higher before the patient seeks help, leading to severe neuro symptoms.", "zh": "将 HHS 视为“没有 A（酸中毒）的 DKA”。因为没有酸中毒，患者在寻求帮助前血糖会变得更高，从而导致严重的神经系统症状。"},
+    after: {"en": "HHS is marked by extreme hyperglycemia and hyperosmolality with little or no ketosis or acidosis, so neurologic changes stand out. Kussmaul breathing and ketones point to DKA. The two can overlap, and some clients have features of both (mixed DKA/HHS).", "zh": "HHS 的特点是极度高血糖和高渗透压，几乎没有酮症或酸中毒，因此神经系统改变尤为突出。库斯莫尔呼吸和酮体提示 DKA。两者可以重叠，部分患者兼具两者特征（DKA/HHS 混合型）。"},
+    note: "MAINT-2026-12-12-FB01-MAINT HHS strategy: softened the 'DKA without the A' shortcut and added mixed DKA/HHS (ADA hyperglycemic crises consensus 2024).",
+  }),
+  setValue({
+    id: "gemini_c6_01",
+    path: ["testTakingStrategy"],
+    before: {"en": "Use the ABCs and 'First' priority. In a chemical exposure, removal of the agent (irrigation) is the most immediate life/organ-saving action.", "zh": "使用ABC原则和“首要”优先级。在化学品暴露中，清除病原（冲洗）是最紧急的生命/器官营救行动。"},
+    after: {"en": "Use the ABCs and 'First' priority. In a chemical exposure, removal of the agent (irrigation) is the most immediate life/organ-saving action.", "zh": "使用ABC原则和“首要”优先级。在化学品暴露中，清除致伤化学物质（冲洗）是最紧急的生命/器官营救行动。"},
+    note: "MAINT-2026-12-12-FB01-MAINT ZH: 病原 (pathogen) for a chemical agent.",
+  }),
+  setValue({
+    id: "gemini_u5_fib_or_2026_06_09_fib_enteral_02",
+    path: ["rationale", "byChoice", {"refId": "b1"}],
+    before: {"refId": "b1", "en": "The pump is set in mL/hr. 250 mL infused over 0.5 hours equals a rate of 500 mL/hr.", "zh": "输液泵以 mL/hr 为单位设置。在0.5小时内输注250 mL相当于500 mL/hr的流速。"},
+    after: {"refId": "b1", "en": "The pump is set in mL/hr. 250 mL infused over 0.5 hours equals a rate of 500 mL/hr.", "zh": "肠内营养泵以 mL/hr 为单位设置。在0.5小时内输注250 mL相当于500 mL/hr的流速。"},
+    note: "MAINT-2026-12-12-FB01-MAINT ZH: 输液泵 (IV infusion pump) for the enteral feeding pump.",
+  }),
+  setValue({
+    id: "gemini_p10_9",
+    path: ["topic"],
+    before: "Suicide & Crisis Intervention",
+    after: "Therapeutic Communication",
+    note: "MAINT-2026-12-12-FB01-MAINT MAINT-2026-12-12-FB01-MAINT topic: boundary/personal phone request item was filed under Suicide & Crisis Intervention.",
+  }),
+]);

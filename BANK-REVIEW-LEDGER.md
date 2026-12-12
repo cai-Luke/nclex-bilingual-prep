@@ -4735,3 +4735,38 @@ These imply that the events reached the Privacy Officer. They do not confirm any
 - **Render packet:** [r3/README.md](docs/evidence/MAINT-2026-12-11-HIPAA6/r3/README.md). It is build-bound at `1bfcc06`, uses the same walks as r2, and asserts that the replaced r2 wording is absent and the r3 wording renders after Submit in EN and ZH.
 
 **Independent review of r3:** GPT Pro accepted at `6183998` with zero blocking findings. Four text values changed, all 64 P6 selections grade the same as in r2, the score is 19/19 and the fingerprint is `206b2c279f30af46`. Final-head CI passed (Promotion Gate run 48888104520). Neon accepted r2, and r3 changes only the four strings GPT returned. **Merge:** approved by Luke, 2026-12-12.
+
+## MAINT-2026-12-12-FB01-MAINT: rationale, translation and topic batch, 20 items (FB01 s01 + sweep)
+
+**Producer:** Claude (Opus 5.5). **Independent review:** pending (Sol). **Findings:** the maintenance-batch rows of FULLBANK-01 Workasaurus standalone s01 (`clanker/fullbank-01/triage/wave-1/DISPOSITIONS.md`) and the three translation rows of the Instinct sweep (`triage/sweep/SWEEP-DISPOSITIONS.md`). Not included: `ekg_b4_mc_01` "always ventricular" (closed in MAINT-2026-12-12-FB01-CONSTRUCT), `claude_a_mc_reye_syndrome_43` and the cosmetic and benchmark rows marked Accumulate, and the clozapine P5 ordering question (waiting for a non-Claude clinical call).
+
+**Scope:** 31 preconditioned `setValue` operations: gpt 10, gemini 12, claude 3, hard-cases 3, vitals 2, visual 1 (`scripts/patches/2026-12-12-fb01-maint-*.ts`). No answer key, ID, storage order or gate changes. Two topic changes move the census (below).
+
+| Item | Change (EN/ZH unless noted) | Source |
+|---|---|---|
+| `gpt_gap_jun12_matrix_pressure_injury_staging_01` | r6 feedback adds the stable-heel-eschar exception (do not soften or remove). The c2 label now reads "full-thickness loss, suspected deep damage, or base not visible", so DTI is no longer lumped in as full-thickness. Parent rationale clarifies DTI vs unstageable | NPIAP pressure injury stages (2016): "Stable eschar (i.e. dry, adherent, intact without erythema or fluctuance) on the heel or ischemic limb should not be softened or removed" |
+| `vit_07` | Strategy drops "if HR also low, it is neurogenic shock" and adds that hemorrhage must still be ruled out in trauma. byChoice C "unique" → "typically" | ATLS (item's cited source) |
+| `gemini_p1_10` | Rationale and strategy: PCV15/PCV20/**PCV21** for all adults 50+ (PPSV23 a year after PCV15). RSV: one dose for adults 50–74 at increased risk and all 75+; shared decision-making removed | [CDC pneumococcal recommendations](https://www.cdc.gov/pneumococcal/hcp/vaccine-recommendations/index.html); [CDC RSV adult guidance](https://www.cdc.gov/rsv/hcp/vaccine-clinical-guidance/adults.html) |
+| `gen_hpm_batch1_2` | Keyed B "600 mcg of folic acid" → "prenatal vitamin or supplement with at least 400 mcg of folic acid"; rationale gives ~600 mcg DFE total. Keyed D now says deli meats "that have not been reheated until steaming hot" | [CDC, *Prevent Listeria*](https://www.cdc.gov/listeria/prevention.html) |
+| `claude_a_mc_alendronate_teaching_49` | Keyed D, rationale and strategy: upright at least 30 minutes **and until after the first food of the day** | FOSAMAX prescribing information, Dosage and Administration |
+| `gap_50_mc_05` | Dropdown 1 o1 "signs an AMA form" → "is asked to sign". Rationale drops "absolute right" and "release the hospital from liability", and says the nurse documents a refusal | — (legal framing; reviewer to confirm) |
+| `gemini_ppt_ngn_2026_06_22_q8` | Keyed E "avoid all alcohol" → "limit alcohol and avoid binge drinking". Rationale: NSAIDs "avoid unless prescribed", not "contraindicated" | Warfarin labeling (avoid large amounts of alcohol); reviewer to confirm |
+| `gemini_d1_09_matrix_hhs_neuro` | Strategy softens "DKA without the A" and adds mixed DKA/HHS | ADA hyperglycemic crises consensus (2024) |
+| ZH `gpt_gap_2026_06_12_nonmcq_balanced_b_matrix_stroke_rehab_10` stem | 蜜稠 (honey-thick) → 花蜜状稠度（轻度稠）, matching EN nectar-thick | Clinical meaning, so included in review |
+| ZH `gemini_c6_01` strategy | 清除病原 → 清除致伤化学物质 | — |
+| ZH `gpt_canonical_mc_staff_assignment_057` stem | 责任护士 → 当班主管护士 (charge nurse) | — |
+| ZH `gpt_deepen_2026_06_22_b_moc1_02` rationale | 预立指示 → DNR 医嘱 (2 places) | — |
+| `ekg_b2_mc_07` strategy | ZH 中心房率 garble fixed; EN/ZH "always corresponds" → "is characteristic of" | — |
+| ZH `gemini_u5_fib_or_2026_06_09_fib_enteral_02` byChoice b1 | 输液泵 → 肠内营养泵 | — |
+| ZH `sata_prioritize_change_condition_002` | 喘鸣 → 喉鸣 (stridor) in option, feedback and glossary term | — |
+| ZH `case_preeclampsia_magnesium_01` P1 rationale | 较为 reassuring → 令人放心 | sweep c4 |
+| ZH `case_dka_01` P1 rationale | 渗透性利尿 and 脱水 → 和 | sweep c5 |
+| ZH `cs_ngn_006_tbi` P2 rationale | Sentence rewritten: 提示颅内压增高晚期及即将发生的脑疝 | sweep c5 |
+| Topic `mc_potassium_preop_notify_021` | Maternal-Newborn Care & Teaching → Perioperative Care (licensed for Reduction of Risk Potential) | — |
+| Topic `gemini_p10_9` | Suicide & Crisis Intervention → Therapeutic Communication | — |
+
+**Census:** the expected movement only. Psychosocial Integrity: Suicide & Crisis 34→33 and Therapeutic Communication 31→32 (units); 60→59 and 44→45 (leaves). Reduction of Risk Potential: Perioperative Care 43→44 and Maternal-Newborn 11→10 (units); 54→55 and 14→13 (leaves). `census` regenerated; `census:check` passes.
+
+**Learner history:** IDs preserved, no key changes, existing results stand. Option or stem text changes alter fingerprints for `gen_hpm_batch1_2`, `claude_a_mc_alendronate_teaching_49`, `gemini_ppt_ngn_2026_06_22_q8`, `gap_50_mc_05`, `gpt_canonical_mc_staff_assignment_057`, `sata_prioritize_change_condition_002`, `gpt_gap_jun12_matrix_pressure_injury_staging_01` and the stroke rehab stem.
+
+**Checks:** validate-bank, audit (output identical to main), census procedure as above, test:non-mcq-bias, test:schema-bank, test:topic-vocabulary, test:topic-population, audit:topic-license (clean), test:topic-license, test-visuals, test:visual-parity-promoted, audit:text-hygiene unchanged vs main, build. **Render:** [docs/evidence/MAINT-2026-12-12-FB01-MAINT/README.md](docs/evidence/MAINT-2026-12-12-FB01-MAINT/README.md).
