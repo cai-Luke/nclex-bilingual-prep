@@ -4445,7 +4445,7 @@ r2 evidence:
 - **Render packet:** [r3/README.md](docs/evidence/MAINT-2026-12-11-SCC/r3/README.md).
 - **Not changed:** the P1 MRI look-ahead. GPT accepted it as unfolding data; Neon called it a blocker for baseline recognition under free navigation. **Owner decision (Luke, 2026-12-11):** GPT's position stands. The strongly diagnostic Stage 1 MRI is allowed as unfolding result data reachable before Submit, so P1 stays as is.
 
-**Independent review of r3:** verdicts not relayed to the authoring thread at merge time; to be recorded in the next history PR. **Merge:** approved by Luke, 2026-12-11.
+**Independent review of r3:** GPT Pro accepted at `8c9ac94` and at the integrated head `704a9e6` (Promotion Gate run 48862777201): the prognosis generalization is gone in EN and ZH, the score is 12/12, and the flipped-row control scores 3/4. Neon accepted the bilingual rationale at `8c9ac94` (content only). Luke's P1 MRI decision is recorded: the navigation risk is accepted for this case, not technically eliminated. Recorded in the Dec 12 history PR. **Merge:** approved by Luke, 2026-12-11.
 
 ## MAINT-2026-12-11-WARF — Whole-case repair: `gpt_case_warfarin_mvr_2026_06_11_01`
 
@@ -4506,11 +4506,11 @@ r2 makes 2 preconditioned ops ([patch](scripts/patches/2026-12-11-case-warfarin-
 - The fingerprint changes from `6f8ab61b828d9fb9` to `fnv1a64-v1:c3c88aad0c447e92`.
 - Render packet: [r3/README.md](docs/evidence/MAINT-2026-12-11-WARF/r3/README.md), with 5→6→5, forward, reverse and 3→2→1 walks in EN and EN/ZH.
 
-**Independent review of r3:** verdicts not relayed to the authoring thread at merge time; to be recorded in the next history PR. **Merge:** approved by Luke, 2026-12-11.
+**Independent review of r3:** GPT Pro accepted at `d57d832` and at the integrated head `3e3fead` (Promotion Gate run 48862784835), and Neon accepted the revised content at `d57d832`. Both find the INR values plausible: 1.4 at 0830 and 1.5 at 1100. The score is 19/19, P5 A–E plus F scores 4/5, and P6 B scores 0/1. One nonblocking note: P6 C's feedback says the coagulopathy persists, which is imprecise at INR 1.5; later copy could cite recent major bleeding, the ongoing source evaluation and fall risk instead. Recorded in the Dec 12 history PR. **Merge:** approved by Luke, 2026-12-11.
 
 ## MAINT-2026-12-11-WOUND: Stage 3 split for `gpt_gap_2026_06_12_nonmcq_balanced_b_case_wound_teachback_04`
 
-**Producer:** Claude (Opus 5.5). **Independent review:** pending (GPT and Gemini Neon).
+**Producer:** Claude (Opus 5.5). **Independent review:** GPT Pro and Gemini Neon; see the review paragraphs below.
 
 **Source of the work:** the deliberate PR #112 cap on P4/P5 (Clanker P5 #95, triage 1c), and #96 (the L×W area is not labelled an estimate). Luke approved the stage-split round on 2026-12-11.
 
@@ -4567,11 +4567,11 @@ r2 makes 2 preconditioned ops ([patch](scripts/patches/2026-12-11-case-warfarin-
 - **Checks:** validate-bank, audit GATE PASSED, census:check, the seven test suites and the build all pass.
 - **Render packet:** [r2/README.md](docs/evidence/MAINT-2026-12-11-WOUND/r2/README.md). It is build-bound at `701959f` and covers EN and EN/ZH with Show all stages off: forward, reverse, 1→4→1, 2→5→2 and 3→4→5→3. It confirms that the old wording is absent and that the revised P4 prompt and feedback render after Submit (10/10).
 
-**Independent review of r2:** pending.
+**Independent review of r2:** GPT Pro and Neon accepted at `9a7c737`. The citation, hedge and 1.68 cm² are correct, and the score is 10/10. GPT inspected the build-bound packet: 10 walks and 40 observations. Luke merged it as `34e4b24`. Recorded in the Dec 12 history PR.
 
 ## MAINT-2026-12-11-PINUT: stage split and option fixes for `gpt_gap_2026_06_12_nonmcq_balanced_case_pressure_injury_nutrition_03`
 
-**Producer:** Claude (Opus 5.5). **Independent review:** pending (GPT and Gemini Neon).
+**Producer:** Claude (Opus 5.5). **Independent review:** GPT Pro and Gemini Neon; see the review paragraphs below.
 
 **Source of the work:** Clanker P5 findings:
 - #97: the deliberate PR #112 cap on P4/P5 (triage 1c).
@@ -4636,11 +4636,11 @@ Luke approved the stage-split round on 2026-12-11.
 - **Checks:** validate-bank, audit GATE PASSED, census:check, the seven test suites and the build all pass.
 - **Render packet:** [r2/README.md](docs/evidence/MAINT-2026-12-11-PINUT/r2/README.md). It is build-bound at `6dfd8fe`, runs in EN and EN/ZH with Show all stages off, and covers five walks per mode, the absence of old wording and post-Submit feedback (13/13).
 
-**Independent review of r2:** pending.
+**Independent review of r2:** GPT Pro and Neon accepted P3 at `fddc839`. A→B→C→D, the baseline P3 gate and 13/13 all hold. Luke approved the merge, and it landed as `a9d0f33`. Recorded in the Dec 12 history PR.
 
 ## MAINT-2026-12-11-HIPAA6: Part 6 stage split for `gpt_case_hipaa_disclosure_breach_01`
 
-**Producer:** Claude (Opus 5.5). **Independent review:** pending (GPT and Gemini Neon).
+**Producer:** Claude (Opus 5.5). **Independent review:** GPT Pro and Gemini Neon; see the review paragraphs below.
 
 **Source of the work:** the deliberate PR #112 cap on P6 (P5 triage 1c, Clanker #69). Stage 2 narrated RN Jordan's mitigation, which is P4's key. Stage 3 named the formal breach investigation of RN Casey's access, which is P3's key. So every part was capped at `stage_1`, and P6 evaluated outcomes that no part ever showed. Luke approved the stage-split round on 2026-12-11.
 

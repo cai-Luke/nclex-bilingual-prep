@@ -56,6 +56,53 @@ The committed NGN item-type set is complete. Rationale/dyad scoring and an expli
 
 > Milestones dated **2026-06-23 and earlier** are archived in [`Archive/PROJECT-HISTORY-ARCHIVE.md`](Archive/PROJECT-HISTORY-ARCHIVE.md). Only the current arc (2026-06-24 onward) is kept here.
 
+### P5 Stage-Split Round: HIPAA Options and Six Cases (Dec 11–12)
+
+Luke merged seven P5 authoring PRs. Each is a preconditioned field patch on one parent, with a ledger entry, GPT Pro and Gemini Neon review, and a build-bound render packet under `docs/evidence/`. Claude authored the HIPAA cases, wound teach-back and pressure injury. Codex authored SCC, TPN and warfarin from Claude's brief (`AgentCommons/clanker-p5-triage/CODEX-BRIEF-STAGE-SPLIT-SCC-TPN-WARFARIN-2026-12-11.md`), and Claude revised them after review.
+
+- **#147, `cf87080`, HIPAA options (gpt).** Findings #67–#70. No key, gate or stage changes. Ledger `MAINT-2026-12-11-HIPAA`.
+- **#152, `dc81594`, TPN mucositis (hard-cases).**
+  - Stage 2 dropped its interpretive clauses.
+  - P2 A now tests notifying the provider about the glucose trend, plus closer monitoring, instead of predicting the insulin drip and the TPN rate cut.
+  - GPT returned r1 on P2 and marked r2 NOT VERIFIED until an r3 render packet was committed. Both reviewers accepted. Ledger `MAINT-2026-12-11-TPN`.
+- **#150, `0fa9cfb`, spinal cord compression (hard-cases).**
+  - P6's columns are now "Unchanged from Stage 2" and "Improved compared with Stage 2, even if not yet normal" (Neon).
+  - The P6 rationale's prognosis claim is trimmed to the day-1 observation (GPT).
+  - Owner decision: the strongly diagnostic Stage 1 MRI is allowed as unfolding data reachable before Submit, GPT's position over Neon's.
+  - Ledger `MAINT-2026-12-11-SCC`.
+- **#153, `5a3c7e3`, warfarin and mechanical valve (gpt).**
+  - The 0700 order now transfuses 2 units, and the chart adds a PRBC timeline.
+  - INR 1.4 at 0830 and 1.5 at 1100 replace the indefensible 3.8.
+  - "By 0800" and "first INR" are removed, because together they cued P5 F.
+  - P6's rationale separates acute reversal from maintenance.
+  - Ledger `MAINT-2026-12-11-WARF`.
+- **#149, `34e4b24`, wound teach-back (gpt).**
+  - Stage 3 is neutral follow-up data, and P4 and P5 are gated `stage_3_followup`.
+  - Length × width is labelled an estimate that "can overestimate" an irregular wound (Langemo 2008;21(1):42–45, PMID 18156829).
+  - The parent stem drops "failed".
+  - Ledger `MAINT-2026-12-11-WOUND`.
+- **#151, `a9d0f33`, pressure injury nutrition (gpt).**
+  - Stages 2 and 3 are neutral. P4 is gated `stage_2_plan` and P5 `stage_3_trend`.
+  - P1's column is now "Risk factor or existing skin injury".
+  - P3 teaches hand hygiene and gloves, then removing soiled gloves, hand hygiene and clean gloves before barrier and linen work.
+  - Ledger `MAINT-2026-12-11-PINUT`.
+- **#148, `0383559`, HIPAA Part 6 (gpt).**
+  - One neutral Stage 2 of follow-up records, with P6 gated `stage_2`.
+  - r2 removed the 1445 and 1600 records, which confirmed P4 actions on a P4→P6→P4 path, and reworked P6: key `q6_b`/`q6_c`, with new distractors for a pending sync check and an assumed notification decision. The case total goes from 21 to 19.
+  - r3 used GPT's wording: the records show the review is open but do not establish whether a notification decision has been made.
+  - Ledger `MAINT-2026-12-11-HIPAA6`.
+
+**Release checks:** every merge was followed by a Pages deploy and the 72-check smoke, hosted and on `file://`. All passed. The last run was `release-smoke-0383559/`. Every repaired parent except #147 changed fingerprint, so active sets that contain them can enter recovery.
+
+**Lessons:**
+- An evaluate-outcomes stage must not narrate completed actions that a sibling part keys. If P6 needs those facts, rework P6 rather than hide the data.
+- Don't pair a timestamp with an exclusivity phrase ("first X since"), because the pair reveals a keyed sequence.
+- Feedback should state what the record shows and what it does not establish, rather than assume either.
+- GPT accepts a revision only with an inspectable, build-bound render packet. Commit the bank change, build, render, then commit the evidence.
+- When two PRs each append to the ledger under different entries, a mechanical conflict resolver can misplace paragraphs. Rebuild instead: main's ledger plus the branch's own entry.
+
+**Next:** none queued. Luke will return with new ideas or a decision on running Clanker over the whole bank.
+
 ### P5 Whole-Case Authoring: Postpartum Preeclampsia, Celiac, Opioid Recovery (Dec 10–11)
 
 Luke merged three P5 authoring PRs. Each is a preconditioned field patch on one parent and keeps IDs and option order:
@@ -207,11 +254,11 @@ PR #124, merged by Luke as `b1e3279` (2026-12-09 02:35 UTC). It applies the unit
 - Landed and closed: the 25 units #124 patched (U009, U010, U051, U053, U055, U056, U057, U058, U063, U065, U067, U068, U069, U070, U071, U072, U073, U074, U075, U076, U079, U084, U088, U090, U091) and the U014 retirement, U054 (#125), and the 18 accepted parked findings (#126). Do not reopen these because an older summary or an open source PR still reads as pending.
 - Held, needing clinical review or a return: U005, U059, U060, U066, U099. (U060, U066 and U099 landed in #128; see above.)
 - Held for whole-case stage authoring: U039, U040, U041, U086 (#122 evidence; U086 landed in #129), U080, U081, U082, U087, U089 (#123 evidence), U078, U083 (#114 evidence).
-- Clanker case-authoring pool (updated after #145): code status (#132), clozapine (#135), CAR-T (#137), IV potassium (#139), postpartum preeclampsia (#143), opioid recovery with #78 (#144) and celiac (#145) have landed, clinical batch 3 landed in #136, and clinical batch 4 landed in #141 and #142. Still open, one author per parent:
+- Clanker case-authoring pool (updated after #153): code status (#132), clozapine (#135), CAR-T (#137), IV potassium (#139), postpartum preeclampsia (#143), opioid recovery with #78 (#144), celiac (#145), the HIPAA options (#147) and the six P5 stage-split cases (#148–#153) have landed, clinical batch 3 landed in #136, and clinical batch 4 landed in #141 and #142. Still open, one author per parent:
   - anticoagulant bleeding, chronic self-management and disaster triage (added from P3);
   - nine-month well child;
   - refeeding TPN;
-  - the remaining P5 additions (HIPAA options and the stage-split candidates in the Dec 10 entry), plus the batch 4 routes: thyroid storm #31, mass casualty #76 and NAT toddler #82;
+  - the batch 4 routes: thyroid storm #31, mass casualty #76 and NAT toddler #82;
   - the caregiver_adaptation topic metadata still names the P4 concept (a residual from #136). Routing for P3 and P4 is in `AgentCommons/Project-Shrimp-After-Shard-2-Next-Steps-2026-12-09.md` and `...After-Shard-8-and-P5-Dispatch-2026-12-09.md`.
 - Later findings and the rolling queue keep their pointers in the Dec 7 entry.
 
