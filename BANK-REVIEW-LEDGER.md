@@ -4722,7 +4722,7 @@ These imply that the events reached the Privacy Officer. They do not confirm any
 
 **Render packet:** [r2/README.md](docs/evidence/MAINT-2026-12-11-HIPAA6/r2/README.md). It is build-bound at `eb61732`, in EN and EN/ZH with Show all stages off. It covers forward, reverse, 4→6→4, 3→6→3 and 1→6→1, confirms the old wording is absent, and records post-Submit feedback at 19/19.
 
-**Independent review of r2:** pending.
+**Independent review of r2:** see the next paragraph.
 
 **Independent review of r2 (at `ae6e538`):** Neon accepted. GPT Pro returned one narrow bilingual feedback issue. Both agree that the cross-part action confirmation and the overbroad no-disclosure key are closed, and that P4's existing custody wording is nonblocking. GPT's issue: the P6 main rationale assumed an open review means no notification decision has been made, and the `q6_g` feedback taught waiting for review completion as a rule. The chart documents neither.
 
@@ -4734,4 +4734,4 @@ These imply that the events reached the Privacy Officer. They do not confirm any
 - **Checks:** validate-bank, audit GATE PASSED, census:check, the seven test suites and the build all pass.
 - **Render packet:** [r3/README.md](docs/evidence/MAINT-2026-12-11-HIPAA6/r3/README.md). It is build-bound at `1bfcc06`, uses the same walks as r2, and asserts that the replaced r2 wording is absent and the r3 wording renders after Submit in EN and ZH.
 
-**Independent review of r3:** pending.
+**Independent review of r3:** GPT Pro accepted at `6183998` with zero blocking findings. Four text values changed, all 64 P6 selections grade the same as in r2, the score is 19/19 and the fingerprint is `206b2c279f30af46`. Final-head CI passed (Promotion Gate run 48888104520). Neon accepted r2, and r3 changes only the four strings GPT returned. **Merge:** approved by Luke, 2026-12-12.
