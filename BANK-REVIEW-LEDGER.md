@@ -4864,3 +4864,16 @@ These imply that the events reached the Privacy Officer. They do not confirm any
 **Learner history:** IDs preserved, no key changes, existing results stand. Option or stem text changes alter fingerprints for `gen_hpm_batch1_2`, `claude_a_mc_alendronate_teaching_49`, `gemini_ppt_ngn_2026_06_22_q8`, `gap_50_mc_05`, `gpt_canonical_mc_staff_assignment_057`, `sata_prioritize_change_condition_002`, `gpt_gap_jun12_matrix_pressure_injury_staging_01` and the stroke rehab stem.
 
 **Checks:** validate-bank, audit (output identical to main), census procedure as above, test:non-mcq-bias, test:schema-bank, test:topic-vocabulary, test:topic-population, audit:topic-license (clean), test:topic-license, test-visuals, test:visual-parity-promoted, audit:text-hygiene unchanged vs main, build. **Render:** [docs/evidence/MAINT-2026-12-12-FB01-MAINT/README.md](docs/evidence/MAINT-2026-12-12-FB01-MAINT/README.md).
+
+**Reviews of r1 (`781de4b`):** Sol returned eight wording points and passed the heel eschar/DTI, the remaining ZH fixes and the topic moves. An independent GPT review returned `gemini_p1_10` and `case_dka_01` Part 1 and accepted the topics.
+
+**r2, 14 ops (patches `scripts/patches/2026-12-12-fb01-maint-r2-{gemini,claude,gpt,hard-cases,visual,vitals}.ts`), no key changes:**
+- **`gemini_p1_10`:** the stem now says the client has never received a pneumococcal vaccine. The rationale and strategy scope the conjugate-vaccine recommendation to adults 50+ with no prior or unknown PCV history, and send others to catch-up guidance.
+- **`claude_a_mc_alendronate_teaching_49`:** option D, the rationale and the strategy separate the two rules: wait at least 30 minutes before food, other drinks or other medicines, and stay upright at least 30 minutes and until after the first food.
+- **`gemini_ppt_ngn_2026_06_22_q8`:** option E keeps alcohol within the limit the provider advises and avoids binge drinking. The strategy says to avoid NSAIDs and aspirin unless the provider prescribes them.
+- **`gemini_d1_09_matrix_hhs_neuro` r4 feedback:** in HHS ketones are absent or only mild; marked ketosis points to DKA, and the two can overlap.
+- **`gpt_gap_2026_06_12_nonmcq_balanced_b_matrix_stroke_rehab_10` ZH stem:** 花蜜状稠度液体, without the 轻度稠 gloss that implied an IDDSI level.
+- **`case_dka_01` Part 1 rationale:** Kussmaul respirations are the respiratory compensation; fruity breath is acetone from ketosis (EN/ZH).
+- **`ekg_b2_mc_07` strategy:** "pathognomonic" removed.
+- **`vit_07`:** byChoice D and the strategy say tachycardia in hemorrhage is usual but not obligatory (EN/ZH).
+- **Grading:** 7 items submitted positive and negative in the browser; `case_dka_01` checked in the bank (rationale only, key identical to main). [r2/README.md](docs/evidence/MAINT-2026-12-12-FB01-MAINT/r2/README.md). **Checks:** validate-bank, audit GATE PASSED (no change vs main beyond the slot tally), census:check, audit:text-hygiene unchanged, test:non-mcq-bias, test:schema-bank, build.
