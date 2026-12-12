@@ -4815,3 +4815,15 @@ These imply that the events reached the Privacy Officer. They do not confirm any
 **Learner history:** IDs preserved, no key changes, existing results stand. Stem changes alter the question fingerprint for all three items, so active sets containing them can enter recovery.
 
 **Checks:** validate-bank (all banks), audit GATE PASSED with no output change vs main, census:check up to date, test:non-mcq-bias, test:schema-bank, audit:text-hygiene unchanged vs main, build. **Render:** [docs/evidence/MAINT-2026-12-12-FB01-KEYS/README.md](docs/evidence/MAINT-2026-12-12-FB01-KEYS/README.md).
+
+**Reviews of r1 (`24f64ac`):** Sol passed ABG and C. diff and returned the HIPAA photo item: recipients outside care, unapproved device and chat, scope of the explanation, and the ZH glossary. An independent GPT review returned ABG (remove the categorical 55 mm Hg ceiling, frame the formulas as estimates, ground the call in the history) and the HIPAA photo item (no permissible purpose, set up any device claim in the stem, make the disclosure the causal basis). Both kept C. diff and every key.
+
+**r2, 6 ops ([r2 patch](scripts/patches/2026-12-12-fb01-priority-keys-r2-gemini.ts)):**
+- **`gemini_d8_04`:** rationale, byChoice and strategy (EN/ZH) now open with the history (end-stage COPD plus three days of vomiting) and call the 3–4 mEq/L per 10 mmHg rule an estimate. They no longer state a fixed 55 mm Hg ceiling or say compensation "never" crosses 7.40; instead, compensation "would not be expected to" cross 7.40 and would be expected to produce a lower PaCO₂. Values and key unchanged.
+- **`gemini_moc_ngn_2026_06_22_q3`:**
+  - **Stem:** an informal chat of nurses from other facilities, "none of whom are involved in the client's care", posted to show an interesting case and outside any approved education or consultation. Facility policy allows clinical photos on personal devices only with written authorization, and there is none.
+  - **Rationale:** opens "The violation is the disclosure". The device is described as how it happened, and as a policy breach.
+  - **Strategy:** asks whether the photo is identifiable and whether the recipients have a permitted purpose.
+  - **ZH glossary:** HIPAA is now 《健康保险流通与责任法案》（HIPAA）.
+  - Keys o1/o1 unchanged.
+- **Render r2:** [r2/README.md](docs/evidence/MAINT-2026-12-12-FB01-KEYS/r2/README.md). Keyed submissions get full marks; distractor submissions are graded not correct (HIPAA 1 of 2).
