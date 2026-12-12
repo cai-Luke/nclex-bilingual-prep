@@ -5405,8 +5405,8 @@
       "difficulty": "medium",
       "ngnSkill": "take_action",
       "stem": {
-        "en": "A nurse finds a client on the floor after an unwitnessed fall. Place the actions in the correct order.",
-        "zh": "护士发现一位患者在无人目击的跌倒后躺在地上。请按正确顺序排列护理措施。"
+        "en": "A nurse finds a client on the floor after an unwitnessed fall. Facility policy is to complete the health record entry before filing the incident report. Place the actions in the correct order.",
+        "zh": "护士发现一位患者在无人目击的跌倒后躺在地上。机构政策规定先完成病历记录，再提交事件报告。请按正确顺序排列护理措施。"
       },
       "options": [
         {
@@ -39337,15 +39337,28 @@
         {
           "id": "b1",
           "prompt": {
-            "en": "Minimum assessment frequency during the first 24 hours post-op",
-            "zh": "术后最初 24 小时内的最低评估频率"
+            "en": "Longest acceptable interval between drain assessments during the first 24 hours post-op",
+            "zh": "术后最初 24 小时内两次引流评估之间可接受的最长间隔"
           },
           "acceptable": [
             "4",
             "4 hours",
             "every 4 hours",
             "q4h",
-            "at least every 4 hours"
+            "at least every 4 hours",
+            "1",
+            "2",
+            "3",
+            "1 hour",
+            "2 hours",
+            "3 hours",
+            "every hour",
+            "every 1 hour",
+            "every 2 hours",
+            "every 3 hours",
+            "q1h",
+            "q2h",
+            "q3h"
           ],
           "numeric": {
             "value": 4,
@@ -39374,14 +39387,14 @@
       ],
       "rationale": {
         "correct": {
-          "en": "During the first postoperative day, drain output is assessed at least every 4 hours or more often per acuity and facility policy. A sudden change to bright red, frankly sanguineous drainage after the immediate postoperative period can indicate active bleeding and warrants prompt provider notification.",
-          "zh": "术后第一天，引流量至少每 4 小时评估一次，必要时根据病情和机构规定更频繁评估。术后早期之后突然变为鲜红色、明显血性引流，可能提示活动性出血，应及时通知医务人员。"
+          "en": "During the first postoperative day, drain output is assessed at least every 4 hours. Many postoperative orders and protocols call for checks every 1 to 2 hours at first, so any interval of 4 hours or less is accepted; a longer interval is not. A sudden change to bright red, frankly sanguineous drainage after the immediate postoperative period can indicate active bleeding and warrants prompt provider notification.",
+          "zh": "术后第一天，引流量至少每 4 小时评估一次。许多术后医嘱和流程在早期要求每 1 至 2 小时检查一次，因此 4 小时或更短的任何间隔都可接受；更长的间隔则不可接受。术后早期之后突然变为鲜红色、明显血性引流，可能提示活动性出血，应及时通知医务人员。"
         },
         "byChoice": [
           {
             "refId": "b1",
-            "en": "A 4-hour interval is a minimum early postoperative monitoring frequency; longer intervals could miss rapid bleeding or occlusion.",
-            "zh": "每 4 小时是术后早期最低监测频率；间隔更长可能漏掉快速出血或引流管堵塞。"
+            "en": "Four hours is the longest acceptable interval in the early postoperative period; shorter intervals per orders or acuity are also correct. Longer intervals could miss rapid bleeding or occlusion.",
+            "zh": "4 小时是术后早期可接受的最长间隔；根据医嘱或病情采用更短的间隔也正确。间隔更长可能漏掉快速出血或引流管堵塞。"
           },
           {
             "refId": "b2",
@@ -98750,8 +98763,8 @@
       "difficulty": "medium",
       "ngnSkill": "recognize_cues",
       "stem": {
-        "en": "The nurse reviews a client receiving continuous enteral feeding and TPN. Select the charted cues that require nursing action under this unit policy: TPN tubing and filter are changed every 24 hours; TPN uses a dedicated central line lumen; the provider is notified for capillary glucose greater than 300 mg/dL; enteral feeding is held and the provider is notified for residual 500 mL or greater or for residual with vomiting or severe distention.",
-        "zh": "护士查看一名正在接受连续肠内营养和 TPN 的患者记录。根据本单元流程，选择需要护理处理的记录线索：TPN 管路和过滤器每 24 小时更换一次；TPN 使用专用中心静脉管腔；指尖血糖大于 300 mg/dL 需通知医务人员；胃残余量达到或超过 500 mL，或残余量伴呕吐、严重腹胀时，应暂停肠内营养并通知医务人员。"
+        "en": "The nurse reviews a client receiving continuous enteral feeding and TPN. Select the charted cues that require nursing action under this unit policy: TPN tubing and filter are changed every 24 hours; TPN uses a dedicated central line lumen; the provider is notified for capillary glucose greater than 300 mg/dL; enteral feeding is held and the provider is notified for residual 500 mL or greater or for residual with vomiting or severe distention; the feeding tube is not connected to suction while a feeding is infusing.",
+        "zh": "护士查看一名正在接受连续肠内营养和 TPN 的患者记录。根据本单元流程，选择需要护理处理的记录线索：TPN 管路和过滤器每 24 小时更换一次；TPN 使用专用中心静脉管腔；指尖血糖大于 300 mg/dL 需通知医务人员；胃残余量达到或超过 500 mL，或残余量伴呕吐、严重腹胀时，应暂停肠内营养并通知医务人员；喂养输注期间不得将肠内营养管连接负压吸引。"
       },
       "highlight": {
         "segments": [
@@ -98831,8 +98844,8 @@
           },
           {
             "refId": "bcc02_s6",
-            "en": "Suction while the feeding pump runs prevents intended nutrition delivery and can increase aspiration or tube-management risk.",
-            "zh": "喂养泵运行时同时负压吸引会影响营养输入，并增加误吸或管路管理风险。"
+            "en": "The stated policy prohibits suction while a feeding infuses. Suction with the pump running prevents intended nutrition delivery and can increase aspiration or tube-management risk.",
+            "zh": "题干流程禁止在喂养输注期间负压吸引。喂养泵运行时同时负压吸引会影响营养输入，并增加误吸或管路管理风险。"
           },
           {
             "refId": "bcc02_s7",
@@ -100402,8 +100415,8 @@
       "difficulty": "hard",
       "ngnSkill": "prioritize_hypotheses",
       "stem": {
-        "en": "A postpartum client with suspected sepsis has bleeding from venipuncture sites and new petechiae. The item rule says the pattern of thrombocytopenia plus prolonged PT/aPTT plus fibrinogen < 100 mg/dL plus markedly elevated D-dimer is treated as DIC until proven otherwise. Labs: platelets 48 ×10³/µL, PT 24 sec, aPTT 62 sec, fibrinogen 72 mg/dL, D-dimer 9,800 ng/mL. Complete the bowtie.",
-        "zh": "一名疑似脓毒症的产后患者出现静脉穿刺部位渗血和新发瘀点。根据题中给定的规则，若同时出现血小板减少、PT/aPTT 延长、纤维蛋白原 < 100 mg/dL 和 D-二聚体明显升高，在证实其他病因前应按 DIC 处理。化验结果为血小板 48 ×10³/µL，PT 24 秒，aPTT 62 秒，纤维蛋白原 72 mg/dL，D-二聚体 9,800 ng/mL。请完成蝴蝶结图。"
+        "en": "A postpartum client with suspected sepsis has bleeding from venipuncture sites and new petechiae. Labs: platelets 48 ×10³/µL, PT 24 sec, aPTT 62 sec, fibrinogen 72 mg/dL, D-dimer 9,800 ng/mL. Complete the bowtie.",
+        "zh": "一名疑似脓毒症的产后患者出现静脉穿刺部位渗血和新发瘀点。化验结果为血小板 48 ×10³/µL，PT 24 秒，aPTT 62 秒，纤维蛋白原 72 mg/dL，D-二聚体 9,800 ng/mL。请完成蝴蝶结图。"
       },
       "bowtie": {
         "condition": {
@@ -100512,14 +100525,14 @@
       },
       "rationale": {
         "correct": {
-          "en": "Thrombocytopenia with prolonged PT/aPTT, very low fibrinogen, and markedly elevated D-dimer form the DIC pattern described in the stem. The priority is rapid escalation, bleeding precautions, and preparation for ordered component therapy while trending coagulation and bleeding status.",
-          "zh": "血小板减少合并 PT/aPTT 延长、纤维蛋白原极低、D-二聚体明显升高，符合题干给定的 DIC 模式。重点是快速升级处理、落实出血预防，并准备医嘱血液成分治疗，同时追踪凝血和出血情况。"
+          "en": "Thrombocytopenia with prolonged PT/aPTT, very low fibrinogen, and markedly elevated D-dimer form the consumption pattern of DIC, and sepsis in a postpartum client is a common trigger. The priority is rapid escalation, bleeding precautions, and preparation for ordered component therapy while trending coagulation and bleeding status.",
+          "zh": "血小板减少合并 PT/aPTT 延长、纤维蛋白原极低、D-二聚体明显升高，符合 DIC 的凝血消耗模式，而产后脓毒症是常见诱因。重点是快速升级处理、落实出血预防，并准备医嘱血液成分治疗，同时追踪凝血和出血情况。"
         },
         "byChoice": [
           {
             "refId": "q02_c_dic",
-            "en": "The lab cluster matches the stem's DIC rule and explains diffuse oozing and petechiae.",
-            "zh": "该实验室组合符合题干给定的 DIC 规则，也能解释弥漫性渗血和瘀点。"
+            "en": "The lab cluster shows consumption of platelets, clotting factors and fibrinogen with marked fibrinolysis, and explains diffuse oozing and petechiae.",
+            "zh": "该实验室组合显示血小板、凝血因子和纤维蛋白原被消耗并伴明显纤溶，也能解释弥漫性渗血和瘀点。"
           },
           {
             "refId": "q02_c_hit",
@@ -100589,8 +100602,8 @@
         ]
       },
       "testTakingStrategy": {
-        "en": "Separate isolated thrombocytopenia from consumption coagulopathy. Low platelets plus prolonged clotting times plus low fibrinogen points to DIC in this stem.",
-        "zh": "区分孤立性血小板减少和消耗性凝血障碍。血小板低、凝血时间延长、纤维蛋白原低，在本题中指向 DIC。"
+        "en": "Separate isolated thrombocytopenia from consumption coagulopathy. Low platelets plus prolonged clotting times plus low fibrinogen plus a high D-dimer points to DIC, especially with a trigger such as sepsis.",
+        "zh": "区分孤立性血小板减少和消耗性凝血障碍。血小板低、凝血时间延长、纤维蛋白原低，加上 D-二聚体升高，指向 DIC，尤其是存在脓毒症等诱因时。"
       },
       "glossary": [
         {
@@ -108145,8 +108158,8 @@
       "options": [
         {
           "id": "B",
-          "en": "The client is deteriorating because the heart rate remains above 100 at 15 minutes; prepare atropine.",
-          "zh": "15 分钟时心率仍超过 100 次/分，说明病情正在恶化，应准备阿托品。"
+          "en": "The client is not responding: blood pressure and oxygen saturation are still falling, so a second dose of IM epinephrine is needed now.",
+          "zh": "患者对治疗无反应：血压和血氧饱和度仍在下降，因此现在需要再次肌肉注射肾上腺素。"
         },
         {
           "id": "A",
@@ -108155,8 +108168,8 @@
         },
         {
           "id": "D",
-          "en": "The trend most strongly suggests septic shock rather than an allergic reaction.",
-          "zh": "这一趋势更符合脓毒性休克，而非过敏反应。"
+          "en": "Oxygenation is improving, but blood pressure has not responded; a rapid IV fluid bolus is the priority.",
+          "zh": "氧合正在改善，但血压尚未好转；首要措施是快速静脉补液。"
         },
         {
           "id": "C",
@@ -108180,8 +108193,8 @@
           },
           {
             "refId": "D",
-            "en": "The stem identifies an immediate reaction to an IV antibiotic with hives and wheezing, and the post-epinephrine trend supports anaphylaxis treatment response.",
-            "zh": "患者在静脉输注抗生素后迅速出现荨麻疹和喘鸣音，给予肾上腺素后生命体征改善，符合过敏性休克治疗见效的表现。"
+            "en": "The trend shows blood pressure responding: SBP rises from 82 to 110 mm Hg and MAP from 63 to 83 mm Hg over 15 minutes, so a fluid bolus is not the priority now.",
+            "zh": "趋势显示血压已有反应：15 分钟内收缩压从 82 升至 110 mmHg，平均动脉压从 63 升至 83 mmHg，因此目前快速补液并不是首要措施。"
           },
           {
             "refId": "C",
@@ -108190,8 +108203,8 @@
           },
           {
             "refId": "B",
-            "en": "A heart rate just above 100 at 15 minutes is less important than the overall improving trend in BP, MAP, oxygenation, RR, and HR.",
-            "zh": "虽然 15 分钟时心率仍略高于 100 次/分，但更重要的是血压、平均动脉压、氧合、呼吸频率和心率整体都在改善。"
+            "en": "Blood pressure and oxygen saturation are rising, not falling: SBP 82 to 110 mm Hg and SpO2 88% to 97%. A repeat dose is given if airway, breathing, or circulation problems persist or recur, which the trend does not show.",
+            "zh": "血压和血氧饱和度在上升而非下降：收缩压从 82 升至 110 mmHg，SpO2 从 88% 升至 97%。若气道、呼吸或循环问题持续或复发才需重复给药，而趋势并未显示这种情况。"
           }
         ]
       },
@@ -138907,8 +138920,8 @@
       "difficulty": "medium",
       "ngnSkill": "generate_solutions",
       "stem": {
-        "en": "An adult in the last days of life has known intra-abdominal cancer, intermittent colicky abdominal pain, increasing distention, feculent vomiting, and no stool or flatus for 3 days. The prescriber has confirmed an obstructive bowel disorder. The goals are comfort, and no curative surgical pathway is planned. Comfort measures and symptom-control medication orders are available.\n\nComplete the bowtie by selecting the most likely condition, the 2 priority actions, and the 2 parameters to monitor.",
-        "zh": "一名处于生命最后数日的成人患有已知腹腔内癌症，出现间歇性腹部绞痛、腹胀加重、粪臭性呕吐，并已 3 天无排便或排气。开立医嘱者已确认存在梗阻性肠道疾病。照护目标为舒适，不计划采取根治性手术路径。舒适措施和症状控制药物医嘱均已具备。\n\n完成蝴蝶结题：选择最可能的状况、2 项优先措施和 2 项需要监测的指标。"
+        "en": "An adult in the last days of life has known intra-abdominal cancer, intermittent colicky abdominal pain, increasing distention, feculent vomiting, and no stool or flatus for 3 days. The prescriber has confirmed an obstructive bowel disorder. The goals are comfort, and no curative surgical pathway is planned. Comfort measures and symptom-control medication orders are available, and the unit follows the NICE guideline on care of dying adults in the last days of life (NG31).\n\nComplete the bowtie by selecting the most likely condition, the 2 priority actions, and the 2 parameters to monitor.",
+        "zh": "一名处于生命最后数日的成人患有已知腹腔内癌症，出现间歇性腹部绞痛、腹胀加重、粪臭性呕吐，并已 3 天无排便或排气。开立医嘱者已确认存在梗阻性肠道疾病。照护目标为舒适，不计划采取根治性手术路径。舒适措施和症状控制药物医嘱均已具备，病区遵循英国国家卫生与临床优化研究所（NICE）关于生命最后数日成人照护的指南（NG31）。\n\n完成蝴蝶结题：选择最可能的状况、2 项优先措施和 2 项需要监测的指标。"
       },
       "rationale": {
         "correct": {
