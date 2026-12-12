@@ -4763,3 +4763,39 @@ These imply that the events reached the Privacy Officer. They do not confirm any
 - **Stem:** adds "IV access has been established" (已建立静脉通路), so the first-action question is about orders, not access.
 - **Rationale:** hydrocortisone is given immediately, and rapid 0.9% saline starts at the same time or right after it; when both can be done, neither waits for the other. The listed 200 mL/hr order is too slow to count as resuscitation, which is why it is not the best first order. byChoice A and C say the same. The strategy reads "give the missing hormone without delay and start rapid fluid resuscitation alongside it".
 - **Unchanged:** key A, options, IDs. **Render r2:** [r2/README.md](docs/evidence/MAINT-2026-12-12-FB01-ADRENAL/r2/README.md). The key gets full marks and the saline option is graded not correct.
+
+## MAINT-2026-12-12-FB01-CONSTRUCT: construction batch, twelve items (FB01 s01 + sweep)
+
+**Producer:** Claude (Opus 5.5). **Independent review:** pending (Sol). **Findings:** the ten construction defects from FULLBANK-01 Workasaurus standalone shard s01 (`clanker/fullbank-01/triage/wave-1/DISPOSITIONS.md`; `gemini_c9_08` was dismissed there) and Instinct sweep c1 on `cs_copd_01` Part 2 (`triage/sweep/SWEEP-DISPOSITIONS.md`). That makes 11 adjudicated defects across 12 items, with `vit_gpt_2026_07_02_t02_004` counted separately from `ekg_b4_mc_01`.
+
+**Scope:** 19 preconditioned `setValue` operations: gpt 11 ([patch](scripts/patches/2026-12-12-fb01-construction-gpt.ts)), gemini 5 ([patch](scripts/patches/2026-12-12-fb01-construction-gemini.ts)), visual 2 ([patch](scripts/patches/2026-12-12-fb01-construction-visual.ts)), hard-cases 1 ([patch](scripts/patches/2026-12-12-fb01-construction-hard-cases.ts)). No answer key, option/row/segment/token ID, storage order or gate changes. One answer set widens: drain blank b1 now also accepts 1, 2 and 3 hours.
+
+| Item | Defect | Change (EN/ZH) |
+|---|---|---|
+| `gpt_deepen_2026_06_23_bow_02` | `answer_cued`: the stem stated the DIC lab rule | Rule sentence removed; rationale and strategy no longer cite "the stem's rule" and name sepsis as the trigger |
+| `ekg_b4_mc_01` | Stem described every PVC feature, so the strip was decorative | Stem now says "sees the rhythm shown". Strategy reads from the strip and drops "wide and bizarre complexes **always** indicate a ventricular origin" (aberrancy; that maintenance finding is closed here) |
+| `vit_gpt_2026_07_02_t02_004` | Distractors (atropine; septic shock) could be rejected without the trend | B: "BP and SpO₂ still falling, second IM epinephrine needed now". D: "oxygenation improving but BP has not responded; fluid bolus". Only the trend (SBP 82→110, MAP 63→83, SpO₂ 88→97) rules them out. byChoice B/D cite the values |
+| `gemini_p7_09` | Instruction asked for the one aid each row describes, but r4 is keyed to all three | "Select every mobility aid it applies to. An instruction may apply to more than one aid." |
+| `gpt_deepen_2026_06_23_bcc_02` | s6 (suction while feeding) keyed under a policy with no matching clause | Policy now adds "the feeding tube is not connected to suction while a feeding is infusing"; byChoice s6 cites it |
+| `gpt_gap_jun12_fib_drain_monitoring_01` | Numeric blank keyed exactly q4h, which depends on protocol | b1 prompt "Longest acceptable interval…", acceptable adds 1/2/3 hours (numeric 4 kept, so the displayed answer is 4). Rationale: q4h is the longest acceptable interval; q1–2h protocols are also correct |
+| `gen_psi_batch2_06` | r2 read as denial; r3 read as adaptive coping | r2: yells at the family dog after a supervisor's criticism (displacement). r3: discusses statistics in detail but changes the subject when asked about feelings (intellectualization) |
+| `gpt_canonical_or_incident_report_fall_059` | Charting vs incident-report order is convention | Stem states facility policy: health record entry before the incident report |
+| `trad_batchD_08` | "Early signs of shock" did not name a type | "early (compensatory) stage of hypovolemic shock" in a client with acute blood loss |
+| `trad_batchC_09` | Distractor C (unwashed raw vegetables) is also a food-safety risk | C → "Deli turkey reheated until steaming hot". Rationale: unheated deli meats; reheated to 165 °F (74 °C) or steaming hot is safer ([CDC, *Prevent Listeria*](https://www.cdc.gov/listeria/prevention.html)) |
+| `gpt_format15_palliative_malignant_bowel_obstruction_bowtie` | Hyoscine-before-octreotide depends on the pathway | Stem names the pathway: the unit follows NICE NG31 (care of dying adults in the last days of life), which the rationale already cites |
+| `cs_copd_01` Part 2 | Stem offered "respiratory alkalosis", which the grid has no column for | Removed from the stem |
+
+**Learner history:** IDs preserved, no key changes, existing results stand. Stem, option and row text changes alter the question fingerprints of all twelve items. The drain item now also accepts 1, 2 and 3 hours, so a stored answer of 1–3 graded wrong would now grade right.
+
+**Checks:** validate-bank (all banks), audit GATE PASSED with no output change vs main, census:check up to date, test:non-mcq-bias, test:schema-bank, test-visuals, test:visual-parity-promoted (199 snapshots), audit:text-hygiene unchanged vs main, build. **Render:** [docs/evidence/MAINT-2026-12-12-FB01-CONSTRUCT/README.md](docs/evidence/MAINT-2026-12-12-FB01-CONSTRUCT/README.md).
+
+**Reviews of r1 (`34f5637`):** Sol and an independent GPT review both returned the drain blank, which asked for the longest interval but accepted 1–4, and `gemini_p7_09` r1, which fit a cane as well as a walker once the stem said "select every aid". Sol also asked for "persistent or recurrent" in vit option A, pasteurized milk in the hard-cheese distractor, a softer PVC strategy, and submitted grading on all twelve items. Both passed the COPD and visual-necessity repairs.
+
+**r2, 9 ops (patches `scripts/patches/2026-12-12-fb01-construction-r2-{gpt,gemini,visual}.ts`):**
+- **`gpt_gap_jun12_fib_drain_monitoring_01`:** the stem now names a hemodynamically stable client and the unit protocol: drain assessment at least every 4 hours for 24 hours, more often if the condition changes. b1 asks for the longest interval the protocol allows and accepts only `4`, `4 hours`, `every 4 hours`, `q4h` and `at least every 4 hours` (numeric 4 ± 0). Rationale and byChoice are rescoped to the protocol. The grading check gives 2/2 for 4 and its equivalents, and 1/2 for 1, 2, 3, 3.5, 5 and q2h.
+- **`gemini_p7_09` r1:** "Move the frame forward about one step while holding it with both hands, then step into it with the weaker leg first" (walker only). Parent rationale updated. Key r1 = walker unchanged.
+- **`vit_gpt_2026_07_02_t02_004` A:** "if airway, breathing, or circulation problems persist or recur" (EN/ZH).
+- **`trad_batchC_09` B:** "Hard cheeses such as cheddar made with pasteurized milk", with byChoice citing CDC.
+- **`ekg_b4_mc_01` strategy:** for a PAC conducted with aberrancy, the strategy now says to look for a premature P wave, which may be hidden in the preceding T wave.
+- **Grading:** 10 items were submitted positive and negative in the browser. `fall_059` (ordered) and `cs_copd_01` P2 (case) were checked with the grading function. [r2/README.md](docs/evidence/MAINT-2026-12-12-FB01-CONSTRUCT/r2/README.md).
+- **Learner history:** the drain blank's accepted set shrinks back to 4 only. Stored answers of 1–3 that r1 would have accepted are graded wrong again, which matches main.
