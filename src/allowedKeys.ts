@@ -107,7 +107,7 @@ export const allowedKeySets = {
     vitals_trend: ["timepointsHr", "time", "population", "series", "tempUnit"],
     lab_trend: ["time", "population", "series"],
     mar: ["timeGrid", "medications"],
-    io_record: ["periodLabel", "intake", "output"],
+    io_record: ["periodLabel", "intake", "output", "showTotals"],
     io_trend: ["time", "intervals", "binLabels", "showCumulativeNet", "periodLabel"],
     medication_label: [
       "drugName",

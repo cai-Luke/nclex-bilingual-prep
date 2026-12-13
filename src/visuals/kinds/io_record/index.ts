@@ -114,6 +114,9 @@ export const validateIoRecord = (spec: IoRecordSpec): VisualError[] => {
   if (value.caption !== undefined) {
     errors.push(...validateTextPair(value.caption, "caption"));
   }
+  if (value.showTotals !== undefined && typeof value.showTotals !== "boolean") {
+    errors.push({ path: "showTotals", code: "show_totals_invalid", message: "must be a boolean when present" });
+  }
 
   return errors;
 };
@@ -208,29 +211,19 @@ export const renderIoRecordSvg = (spec: IoRecordSpec): string => {
   const outputTotal = sumVolumes(output);
   const netBalance = intakeTotal - outputTotal;
 
+  const showTotals = spec.showTotals !== false;
+  const totalRow = (label: string, text: string): DocTableRow[] => showTotals
+    ? [{ cells: { item: { text: label, emphasis: "bold" }, vol: { text, emphasis: "bold" } } }]
+    : [];
+
   const rows: DocTableRow[] = [
     { rowHeader: true, cells: { item: "Intake" } },
     ...intake.map((entry) => ({ cells: { item: entry.label, vol: fmt(entry.volumeMl) } })),
-    {
-      cells: {
-        item: { text: "Intake total", emphasis: "bold" },
-        vol: { text: fmt(intakeTotal), emphasis: "bold" },
-      },
-    },
+    ...totalRow("Intake total", fmt(intakeTotal)),
     { rowHeader: true, cells: { item: "Output" } },
     ...output.map((entry) => ({ cells: { item: entry.label, vol: fmt(entry.volumeMl) } })),
-    {
-      cells: {
-        item: { text: "Output total", emphasis: "bold" },
-        vol: { text: fmt(outputTotal), emphasis: "bold" },
-      },
-    },
-    {
-      cells: {
-        item: { text: "Net balance", emphasis: "bold" },
-        vol: { text: signed(netBalance), emphasis: "bold" },
-      },
-    },
+    ...totalRow("Output total", fmt(outputTotal)),
+    ...totalRow("Net balance", signed(netBalance)),
   ];
 
   const rowHeight = 24;
