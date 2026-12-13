@@ -12,4 +12,10 @@ export interface IoRecordSpec {
   intake: IoEntry[];
   output: IoEntry[];
   caption?: { en: string; zh?: string };
+  /**
+   * Show the derived "Intake total", "Output total" and "Net balance" rows.
+   * Defaults to true. Set false when the item asks the learner to compute
+   * one of those values, so the exhibit does not print its own answer.
+   */
+  showTotals?: boolean;
 }
