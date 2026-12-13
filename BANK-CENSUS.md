@@ -2,8 +2,8 @@
 
 # NCLEX Bank Census
 
-Generated: 2026-12-12T06:18:29.712Z
-Input Git SHA: 567eea6224702b4cfab62ffb4c49a81ae2516b9d
+Generated: 2026-12-13T06:08:52.971Z
+Input Git SHA: 1636c984895a4e55b5cee3f530b2c6189676a78c
 
 ## Session-Unit Inventory and Delivery Capacity
 
@@ -38,11 +38,11 @@ Population basis: top-level delivery units. Category, topic, item-type, and diff
 - Psychosocial Integrity: 184
 - Basic Care and Comfort: 185
 - Health Promotion and Maintenance: 186
-- Reduction of Risk Potential: 219
+- Reduction of Risk Potential: 218
 - Safety and Infection Prevention and Control: 241
 - Management of Care: 290
 - Pharmacological and Parenteral Therapies: 325
-- Physiological Adaptation: 336
+- Physiological Adaptation: 337
 
 ### Session-Unit Topic Concentration
 
@@ -50,10 +50,10 @@ Population basis: top-level delivery units. Category, topic, item-type, and diff
 - Safety and Infection Prevention and Control: Patient & Environment Safety (76), Transmission-Based Precautions (56), Standard Precautions & Hygiene (39), PPE & Sterile Technique (32), Disaster & Emergency Preparedness (24), Transfusion & Blood Products (7), Medication Safety & Admin (4), Skin & Wound Care (3)
 - Health Promotion and Maintenance: Adult Health & Wellness (49), Maternal-Newborn Care & Teaching (35), Pediatric & Adolescent Health (34), Chronic Disease Management & Lifestyle (28), Pediatric & Toddler Safety (20), Reproductive & Endocrine Health (20)
 - Psychosocial Integrity: Mental Health Disorders (66), Suicide & Crisis Intervention (33), Therapeutic Communication (32), Substance Use & Withdrawal (25), Electroconvulsive Therapy (ECT) (16), Caregiver Role Strain & Family Coping (12)
-- Basic Care and Comfort: Nutritional & Fluid Support (57), Elimination & Comfort (35), Mobility & Immobility (31), Palliative & Supportive Care (24), Sleep & Rest (22), Skin & Wound Care (16)
-- Pharmacological and Parenteral Therapies: Medication Safety & Admin (93), Dosage Calculations (59), Anticoagulant Therapy (47), Cardiovascular & Endocrine Medications (43), Parenteral Nutrition (24), Psychotropic Medications (24), Burn Management (16), IV Fluid Calculations (11), Transfusion & Blood Products (7), Laboratory & Diagnostic Tests (1)
-- Reduction of Risk Potential: Procedural Complications & Dialysis (64), Laboratory & Diagnostic Tests (51), Perioperative Care (44), Intrapartum Fetal Monitoring (18), ABG & Acid-Base Interpretation (17), Maternal-Newborn Care & Teaching (10), Burn Management (7), Oncology & Immunotherapy Complications (4), Skin & Wound Care (4)
-- Physiological Adaptation: Cardiovascular Disorders (95), Endocrine & Neurological Disorders (51), Renal & Gastrointestinal Disorders (50), Respiratory & Infectious Disorders (37), Electrolyte Imbalances (31), Sepsis & Septic Shock (21), Diabetic Ketoacidosis (DKA) (19), Oncology & Immunotherapy Complications (13), Burn Management (10), Maternal-Newborn Care & Teaching (8)
+- Basic Care and Comfort: Nutritional & Fluid Support (58), Elimination & Comfort (35), Mobility & Immobility (31), Palliative & Supportive Care (24), Sleep & Rest (21), Skin & Wound Care (16)
+- Pharmacological and Parenteral Therapies: Medication Safety & Admin (94), Dosage Calculations (58), Anticoagulant Therapy (47), Cardiovascular & Endocrine Medications (43), Parenteral Nutrition (24), Psychotropic Medications (24), Burn Management (16), IV Fluid Calculations (11), Transfusion & Blood Products (7), Laboratory & Diagnostic Tests (1)
+- Reduction of Risk Potential: Procedural Complications & Dialysis (64), Laboratory & Diagnostic Tests (50), Perioperative Care (44), Intrapartum Fetal Monitoring (18), ABG & Acid-Base Interpretation (17), Maternal-Newborn Care & Teaching (10), Burn Management (7), Oncology & Immunotherapy Complications (4), Skin & Wound Care (4)
+- Physiological Adaptation: Cardiovascular Disorders (94), Endocrine & Neurological Disorders (51), Renal & Gastrointestinal Disorders (50), Respiratory & Infectious Disorders (38), Electrolyte Imbalances (32), Sepsis & Septic Shock (21), Diabetic Ketoacidosis (DKA) (19), Oncology & Immunotherapy Complications (13), Burn Management (10), Maternal-Newborn Care & Teaching (8)
 
 ### Session-Unit Item-Type Inventory
 
@@ -88,8 +88,8 @@ Population basis: top-level delivery units. Category, topic, item-type, and diff
 | Psychosocial Integrity | 162 | 4.5 | 157.5 |
 | Basic Care and Comfort | 173 | 4.5 | 168.5 |
 | Pharmacological and Parenteral Therapies | 315 | 8.0 | 307.0 |
-| Reduction of Risk Potential | 209 | 6.0 | 203.0 |
-| Physiological Adaptation | 292 | 7.0 | 285.0 |
+| Reduction of Risk Potential | 208 | 6.0 | 202.0 |
+| Physiological Adaptation | 293 | 7.0 | 286.0 |
 
 Operational shortfalls:
 - none
@@ -276,11 +276,11 @@ Population basis: standalone top-level questions plus embedded case-study questi
 - Basic Care and Comfort: 234
 - Health Promotion and Maintenance: 252
 - Psychosocial Integrity: 261
-- Reduction of Risk Potential: 279
+- Reduction of Risk Potential: 278
 - Safety and Infection Prevention and Control: 289
 - Management of Care: 381
 - Pharmacological and Parenteral Therapies: 410
-- Physiological Adaptation: 446
+- Physiological Adaptation: 447
 
 ### Scored-Leaf Topic Concentration
 
@@ -288,10 +288,10 @@ Population basis: standalone top-level questions plus embedded case-study questi
 - Safety and Infection Prevention and Control: Patient & Environment Safety (83), Transmission-Based Precautions (66), Standard Precautions & Hygiene (41), Disaster & Emergency Preparedness (34), PPE & Sterile Technique (33), Transfusion & Blood Products (19), Skin & Wound Care (7), Medication Safety & Admin (6)
 - Health Promotion and Maintenance: Adult Health & Wellness (80), Chronic Disease Management & Lifestyle (51), Maternal-Newborn Care & Teaching (37), Pediatric & Adolescent Health (37), Pediatric & Toddler Safety (27), Reproductive & Endocrine Health (20)
 - Psychosocial Integrity: Mental Health Disorders (78), Suicide & Crisis Intervention (59), Therapeutic Communication (45), Caregiver Role Strain & Family Coping (33), Substance Use & Withdrawal (30), Electroconvulsive Therapy (ECT) (16)
-- Basic Care and Comfort: Nutritional & Fluid Support (66), Elimination & Comfort (44), Mobility & Immobility (44), Palliative & Supportive Care (29), Sleep & Rest (29), Skin & Wound Care (22)
-- Pharmacological and Parenteral Therapies: Medication Safety & Admin (119), Dosage Calculations (74), Anticoagulant Therapy (57), Cardiovascular & Endocrine Medications (55), Psychotropic Medications (36), Parenteral Nutrition (30), Burn Management (17), IV Fluid Calculations (12), Transfusion & Blood Products (8), Laboratory & Diagnostic Tests (2)
-- Reduction of Risk Potential: Laboratory & Diagnostic Tests (82), Procedural Complications & Dialysis (67), Perioperative Care (55), Intrapartum Fetal Monitoring (22), ABG & Acid-Base Interpretation (21), Maternal-Newborn Care & Teaching (13), Burn Management (8), Oncology & Immunotherapy Complications (7), Skin & Wound Care (4)
-- Physiological Adaptation: Cardiovascular Disorders (111), Endocrine & Neurological Disorders (66), Renal & Gastrointestinal Disorders (66), Electrolyte Imbalances (53), Respiratory & Infectious Disorders (44), Sepsis & Septic Shock (29), Oncology & Immunotherapy Complications (28), Diabetic Ketoacidosis (DKA) (22), Maternal-Newborn Care & Teaching (13), Burn Management (12)
+- Basic Care and Comfort: Nutritional & Fluid Support (67), Elimination & Comfort (44), Mobility & Immobility (44), Palliative & Supportive Care (29), Sleep & Rest (28), Skin & Wound Care (22)
+- Pharmacological and Parenteral Therapies: Medication Safety & Admin (120), Dosage Calculations (73), Anticoagulant Therapy (57), Cardiovascular & Endocrine Medications (55), Psychotropic Medications (36), Parenteral Nutrition (30), Burn Management (17), IV Fluid Calculations (12), Transfusion & Blood Products (8), Laboratory & Diagnostic Tests (2)
+- Reduction of Risk Potential: Laboratory & Diagnostic Tests (81), Procedural Complications & Dialysis (67), Perioperative Care (55), Intrapartum Fetal Monitoring (22), ABG & Acid-Base Interpretation (21), Maternal-Newborn Care & Teaching (13), Burn Management (8), Oncology & Immunotherapy Complications (7), Skin & Wound Care (4)
+- Physiological Adaptation: Cardiovascular Disorders (110), Endocrine & Neurological Disorders (66), Renal & Gastrointestinal Disorders (66), Electrolyte Imbalances (54), Respiratory & Infectious Disorders (45), Sepsis & Septic Shock (29), Oncology & Immunotherapy Complications (28), Diabetic Ketoacidosis (DKA) (22), Maternal-Newborn Care & Teaching (13), Burn Management (12)
 
 ### Scored-Leaf Item-Type Distribution
 
@@ -328,7 +328,7 @@ Under-served categories:
 - Management of Care: 381
 
 Over-served categories:
-- Physiological Adaptation: 446
+- Physiological Adaptation: 447
 
 Under-served scored item types:
 - bowtie: 164
@@ -354,19 +354,19 @@ PRIORITIZE_TOPICS:
 - Diabetic Ketoacidosis (DKA)
 - Intrapartum Fetal Monitoring
 - Pediatric & Toddler Safety
+- Sleep & Rest
 - Palliative & Supportive Care
 - Sepsis & Septic Shock
-- Sleep & Rest
 - Transfusion & Blood Products
 - Conflict Resolution
 
 AVOID_TOPICS:
-- Medication Safety & Admin (125)
-- Cardiovascular Disorders (111)
+- Medication Safety & Admin (126)
+- Cardiovascular Disorders (110)
 - Prioritization & Delegation (106)
 - Legal & Ethical Principles (89)
-- Laboratory & Diagnostic Tests (84)
 - Patient & Environment Safety (83)
+- Laboratory & Diagnostic Tests (83)
 - Adult Health & Wellness (80)
 - Mental Health Disorders (78)
 

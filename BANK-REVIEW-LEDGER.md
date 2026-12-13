@@ -4879,3 +4879,32 @@ These imply that the events reached the Privacy Officer. They do not confirm any
 - **Grading:** 7 items submitted positive and negative in the browser; `case_dka_01` checked in the bank (rationale only, key identical to main). [r2/README.md](docs/evidence/MAINT-2026-12-12-FB01-MAINT/r2/README.md). **Checks:** validate-bank, audit GATE PASSED (no change vs main beyond the slot tally), census:check, audit:text-hygiene unchanged, test:non-mcq-bias, test:schema-bank, build.
 
 **Review of r2 (`2441356`):** GPT accepted every r2 edit, DKA included, except `gemini_p1_10`. There, option C feedback still said every adult needs more doses after childhood vaccination and called age 50 the start of a primary series. **r3, 2 ops ([r3 patch](scripts/patches/2026-12-12-fb01-maint-r3-gemini.ts)):** the C feedback now says adult need depends on documented vaccination history. Adults 50+ with no prior or unknown conjugate-vaccine history get a dose, and everyone else follows catch-up guidance. The A feedback is qualified the same way, in EN and ZH. Key B is unchanged. Render: B scores full marks and C is not correct ([r3/README.md](docs/evidence/MAINT-2026-12-12-FB01-MAINT/r3/README.md)).
+
+## MAINT-2026-12-13-FB01-GAGENT: rationale, translation and topic batch, 19 items (FB01 Gemini agent benchmark + standalone s06)
+
+**Producer:** Claude (Opus 5.5). **Independent review:** pending (Sol). **Findings:** the rationale, translation, topic and cosmetic rows of the Gemini agent benchmark (`clanker/fullbank-01/triage/bench/GAGENT-BENCH-DISPOSITIONS.md`, G1, G2, G4–G9) and counted standalone shard 6 (`triage/wave-2/GAGENT-S06-DISPOSITIONS.md`, rows 1, 4, 7, 8, 10, 12, 19). Not included: the construction rows (MAINT-2026-12-13-FB01-GAGENT-CONSTRUCT and -IO), the protocol-in-stem pattern (rows 2, 3, 11, 15, 16, 18; waits for a reviewer rule), and `gemini_b1_02` (topic and the low-potassium-diet key go to Sol as one question; no change here).
+
+**Scope:** 34 preconditioned operations (`scripts/patches/2026-12-13-fb01-gagent-maint-{gemini,gpt,claude}.ts`): gemini 24, gpt 8, claude 2. No answer key, ID or storage-order change. One category move and three topic moves shift the census (below).
+
+| Item | Change (EN/ZH unless noted) | Source |
+|---|---|---|
+| `gemini_gap_case_chronic_hf_05` Part 1 byChoice D | "Absence of chest pain rules out coronary ischemia" → it does **not** rule out ischemia, which can be silent or atypical (older adults, women, heart failure, diabetes), and says nothing about fluid status | Bench G9. AHA/ACC 2021 chest pain guideline (atypical and silent presentations) |
+| ZH `trad_ppt_16` byChoice A, E | 迈之灵/呋塞米 and 力尿/呋塞米 → 呋塞米. 迈之灵 is a horse-chestnut product, not furosemide | s06 #4 |
+| ZH antiseptic, 7 items | 防腐(剂/溶液/消毒剂) → 消毒(剂/液) or 皮肤消毒剂: `gemini_p8_10` C, `gemini_c8_09` A, `trad_batchD_10` B, `gen_bcc_batch1_6` rationale, `gen_rrp_batch2_02` byChoice E + glossary, `gemini_sic_ngn_2026_06_21_q4` rationale, `gpt_canonical_mc_sterile_field_048` glossary. `trad_batchD_21` keeps 防腐剂 (sodium as a food preservative, correct) | Bench G1, s06 #10 |
+| ZH `gemini_d1_03_matrix_hypercalcemia` | 回路利尿剂 → 袢利尿剂 (row r2, rationale, byChoice r2, strategy). The strategy mnemonic also read 噻嗪类 = "带走"钙（保留）, where 带走 means "take away" and contradicts 保留; now 噻嗪类 = "留住"钙 | Bench G7, found while fixing |
+| ZH `gemini_p9_or_03` C + glossary | 巡航 (vehicle cruising) → 扶走 | Bench G4 |
+| ZH `claude_a_matrix_neonatal_assessment_46` glossary | molding 颅缝重叠（产瘤塑形）→ 颅骨塑形（颅缝重叠）; 产瘤 is caput succedaneum. Claude-produced item | Bench G5 |
+| ZH `gap_50_bcc_05` dropdown 1 o2 | 起避免 → 以避免 | Bench G8 |
+| ZH `gap_50_mc_02` stem, strategy | bare 档 → 文件 (3 places) | s06 #8 |
+| ZH `gpt_format10c_ect_continuation_maintenance_plan` | "index course" 指数疗程 → 首轮疗程 / 急性期首轮 ECT 疗程 (stem, byChoice 1:o2 and 3:o2, glossary, dropdown 1 o2, dropdown 3 o2) | s06 #19 |
+| `gen_hpm_batch1_5` strategy (EN) | "pneumonic" → "mnemonic" | s06 #12 |
+| Topic `gemini_d1_03_matrix_hypercalcemia` | Cardiovascular Disorders → Electrolyte Imbalances | Bench G6 |
+| Topic `opus_bcc_rehab_2026_06_10_04` | Sleep & Rest → Nutritional & Fluid Support (protein requirement) | s06 #1 |
+| Topic `gpt_u6_matrix_cloze_2026_06_09_matrix_vancomycin_monitoring_01` | Dosage Calculations → Medication Safety & Admin (hold-or-continue decisions, no calculation) | s06 #7 |
+| Category + topic `gemini_c10_06` | Reduction of Risk Potential / Laboratory & Diagnostic Tests → Physiological Adaptation / Respiratory & Infectious Disorders. No licensed RRP topic fits a croup vs epiglottitis sign matrix; reviewer to confirm the category move | Bench G2 |
+
+**Census:** the expected movement only. Session units: Reduction of Risk Potential 219→218 and Physiological Adaptation 336→337; Basic Care Nutritional & Fluid Support 57→58, Sleep & Rest 22→21; Pharmacological Medication Safety & Admin 93→94, Dosage Calculations 59→58; RRP Laboratory & Diagnostic Tests 51→50; Physiological Adaptation Cardiovascular 95→94, Respiratory & Infectious 37→38, Electrolyte Imbalances 31→32. Scored leaves move the same way (RRP 279→278, PA 446→447). `census` regenerated; `census:check` passes.
+
+**Learner history:** IDs and keys preserved, existing results stand. Option or stem text changes alter fingerprints for `gemini_p8_10`, `gemini_c8_09`, `trad_batchD_10`, `gemini_p9_or_03`, `gap_50_bcc_05`, `gap_50_mc_02`, `gemini_d1_03_matrix_hypercalcemia` and `gpt_format10c_ect_continuation_maintenance_plan` (ZH only).
+
+**Checks:** validate-bank, audit (output identical to main), census procedure as above, test:non-mcq-bias, test:schema-bank, test:topic-vocabulary, test:topic-population, audit:topic-license (clean), test:topic-license, test:storage-category-migration, audit:text-hygiene identical to main, build. **Render:** [docs/evidence/MAINT-2026-12-13-FB01-GAGENT/README.md](docs/evidence/MAINT-2026-12-13-FB01-GAGENT/README.md).
