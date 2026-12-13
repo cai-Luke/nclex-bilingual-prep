@@ -32807,7 +32807,7 @@
       "id": "gpt_case_pe_2026_06_16_case_pulmonary_embolism_01_bowtie",
       "itemType": "bowtie",
       "category": "Physiological Adaptation",
-      "topic": "Renal & Gastrointestinal Disorders",
+      "topic": "Respiratory & Infectious Disorders",
       "difficulty": "hard",
       "ngnSkill": "take_action",
       "stem": {
@@ -32816,8 +32816,8 @@
       },
       "rationale": {
         "correct": {
-          "en": "The most likely condition is intermediate-risk/submassive PE because the client has CT-confirmed saddle PE, RV dilation, septal bowing, elevated troponin and BNP, and ECG/clinical signs of RV strain while maintaining SBP above 90 mmHg. Priority actions are to continue therapeutic UFH and provide ICU-level monitoring with escalation if sustained hypotension or shock occurs. The best monitoring parameters are HR/BP and SpO2/RR because they reflect real-time hemodynamics and oxygenation.",
-          "zh": "最可能的病情是中危/次大面积PE，因为患者CT确认骑跨型PE，有右心室扩大、室间隔移位、肌钙蛋白和BNP升高，以及心电图/临床右心负荷增加表现，但收缩压维持在90 mmHg以上。优先措施是继续治疗性UFH，并进行ICU级监测；若出现持续低血压或休克则升级。最佳监测参数是HR/BP和SpO2/RR，因为它们反映实时血流动力学和氧合状态。"
+          "en": "The most likely condition is intermediate-risk/submassive PE because the client has CT-confirmed saddle PE, RV dilation, septal bowing, elevated troponin and BNP, and clinical signs of RV strain (JVD) while maintaining SBP above 90 mmHg. Priority actions are to continue therapeutic UFH and provide ICU-level monitoring with escalation if sustained hypotension or shock occurs. The best monitoring parameters are HR/BP and SpO2/RR because they reflect real-time hemodynamics and oxygenation.",
+          "zh": "最可能的病情是中危/次大面积PE，因为患者CT确认骑跨型PE，有右心室扩大、室间隔移位、肌钙蛋白和BNP升高，以及右心负荷增加的临床表现（颈静脉怒张），但收缩压维持在90 mmHg以上。优先措施是继续治疗性UFH，并进行ICU级监测；若出现持续低血压或休克则升级。最佳监测参数是HR/BP和SpO2/RR，因为它们反映实时血流动力学和氧合状态。"
         },
         "byChoice": [
           {
@@ -32827,13 +32827,13 @@
           },
           {
             "refId": "condition_stemi",
-            "en": "The troponin is explained by RV strain, and the ECG/CT pattern supports PE rather than coronary-territory ST elevation.",
-            "zh": "肌钙蛋白升高可由右心受压解释，心电图和CT表现支持PE而非冠脉供血区域ST段抬高。"
+            "en": "The troponin rise is explained by RV strain, and the CT-PA findings of a saddle embolus with RV dilation account for the presentation; nothing in the data points to a coronary-territory infarction.",
+            "zh": "肌钙蛋白升高可由右心受压解释，CT肺动脉造影显示的骑跨型栓子和右心室扩大足以解释整个临床表现；现有资料中没有提示冠脉供血区域心肌梗死的证据。"
           },
           {
             "refId": "condition_tension_pneumothorax",
-            "en": "Chest x-ray and CT show no pneumothorax, and lung sounds are clear bilaterally.",
-            "zh": "胸片和CT未见气胸，且双肺呼吸音清。"
+            "en": "CT-PA has already identified a saddle pulmonary embolus with RV strain that explains the findings, and a tension pneumothorax would have been visible on that CT.",
+            "zh": "CT肺动脉造影已确认骑跨型肺栓塞伴右心负荷增加，可以解释这些表现；若存在张力性气胸，该CT也会显示出来。"
           },
           {
             "refId": "action_continue_ufh",
