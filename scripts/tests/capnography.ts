@@ -58,7 +58,7 @@ const cycleCount = (series: Array<[number, number]>, thresh: number) => {
 const canonical: CapnographySpec = { kind: "capnography", pattern: "normal", etco2: 40, respiratoryRate: 16, durationSec: 15 };
 const svgA = renderCapnographySvg(canonical);
 assert(svgA === renderCapnographySvg(canonical), "same capnography spec must render byte-identical SVG");
-assert(hash(svgA) === "00ef54f74e5f403f898ae060941d94d976a7e14fdda1c473191f8bafe22b6c00", "normal capnogram snapshot hash changed");
+assert(hash(svgA) === "b4ab1ad8c2e106ae00c22ac6e534444dd38b93f79ffa084885b05c3e96bb9545", "normal capnogram snapshot hash changed");
 
 // --- normal: sharp plateau at etco2, returns to zero baseline -------------
 {
@@ -123,6 +123,41 @@ assert(hash(svgA) === "00ef54f74e5f403f898ae060941d94d976a7e14fdda1c473191f8bafe
   const fastCycles = cycleCount(fast, 20);
   assert(slowCycles > 0, "scaling: slow RR must produce at least one cycle");
   assert(fastCycles >= slowCycles * 2 - 1, `scaling: doubling RR must roughly double cycle count (slow=${slowCycles}, fast=${fastCycles})`);
+}
+
+// --- calibration: zero line and every mmHg tick sit on a heavy grid line ---
+// Before FB01 s07 r2 the horizontal grid was anchored to the ECG origin, so
+// the tick labels fell between heavy lines. Lock zero/tick/grid alignment for
+// a flat, a normal and a rebreathing trace (rebreathing is where it matters).
+{
+  const cases: CapnographySpec[] = [
+    { kind: "capnography", pattern: "flat", etco2: 0, respiratoryRate: 12, durationSec: 15 },
+    { kind: "capnography", pattern: "normal", etco2: 38, respiratoryRate: 14, durationSec: 15 },
+    { kind: "capnography", pattern: "rebreathing", etco2: 46, baselineEtco2: 8, respiratoryRate: 14, durationSec: 15 },
+  ];
+  for (const spec of cases) {
+    const svg = renderCapnographySvg(spec);
+    const baselineY = Number(/data-baseline-y="([\d.]+)"/.exec(svg)?.[1]);
+    const zero = /<line x1="[\d.]+" y1="([\d.]+)" x2="[\d.]+" y2="([\d.]+)"[^>]*data-role="zero-baseline"/.exec(svg);
+    assert(zero && Number(zero[1]) === baselineY && Number(zero[2]) === baselineY, `${spec.pattern}: zero line must sit on data-baseline-y`);
+    const heavyY = new Set(
+      [...svg.matchAll(/<line x1="0" y1="([\d.]+)" x2="[\d.]+" y2="([\d.]+)" stroke="#e9a0ad"/g)]
+        .filter((m) => m[1] === m[2])
+        .map((m) => Number(m[1])),
+    );
+    assert(heavyY.has(baselineY), `${spec.pattern}: a heavy horizontal grid line must sit on zero`);
+    const ticks = [...svg.matchAll(/<text x="[\d.]+" y="([\d.]+)"[^>]*text-anchor="end">(\d+)<\/text>/g)];
+    assert(ticks.length >= 6, `${spec.pattern}: expected at least six mmHg tick labels`);
+    for (const [, y, value] of ticks) {
+      const tickY = baselineY - Number(value) * pxPerMmHg;
+      assert(Number(y) - 4 === tickY, `${spec.pattern}: tick ${value} label must be centred on its level`);
+      assert(heavyY.has(tickY), `${spec.pattern}: tick ${value} mmHg (y=${tickY}) must sit on a heavy grid line`);
+    }
+    const heavySorted = [...heavyY].sort((a, b) => a - b);
+    for (let i = 1; i < heavySorted.length; i += 1) {
+      assert(heavySorted[i] - heavySorted[i - 1] === 10 * pxPerMmHg, `${spec.pattern}: heavy horizontal lines must be 10 mmHg apart`);
+    }
+  }
 }
 
 console.log("capnography tests passed");
