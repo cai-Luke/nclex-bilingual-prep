@@ -4901,6 +4901,62 @@ The other six `io_record` items ask the learner to interpret the balance, not co
 
 **Checks:** tsc, test-visuals (including io-record and promoted parity after the rebaseline), validate-bank, audit (identical to main), census:check, test:schema-bank, test:exam-layout, test:audit-validate-bank, test:grading, audit:text-hygiene identical to main, build. **Render:** [docs/evidence/MAINT-2026-12-13-FB01-GAGENT-IO/README.md](docs/evidence/MAINT-2026-12-13-FB01-GAGENT-IO/README.md).
 
+## MAINT-2026-12-13-FB01-GAGENT: rationale, translation and topic batch, 19 items (FB01 Gemini agent benchmark + standalone s06)
+
+**Producer:** Claude (Opus 5.5). **Independent review:** pending (Sol). **Findings:** the rationale, translation, topic and cosmetic rows of the Gemini agent benchmark (`clanker/fullbank-01/triage/bench/GAGENT-BENCH-DISPOSITIONS.md`, G1, G2, G4–G9) and counted standalone shard 6 (`triage/wave-2/GAGENT-S06-DISPOSITIONS.md`, rows 1, 4, 7, 8, 10, 12, 19). Not included: the construction rows (MAINT-2026-12-13-FB01-GAGENT-CONSTRUCT and -IO), the protocol-in-stem pattern (rows 2, 3, 11, 15, 16, 18; waits for a reviewer rule), and `gemini_b1_02` (topic and the low-potassium-diet key go to Sol as one question; no change here).
+
+**Scope:** 34 preconditioned operations (`scripts/patches/2026-12-13-fb01-gagent-maint-{gemini,gpt,claude}.ts`): gemini 24, gpt 8, claude 2. No answer key, ID or storage-order change. One category move and three topic moves shift the census (below).
+
+| Item | Change (EN/ZH unless noted) | Source |
+|---|---|---|
+| `gemini_gap_case_chronic_hf_05` Part 1 byChoice D | "Absence of chest pain rules out coronary ischemia" → it does **not** rule out ischemia, which can be silent or atypical (older adults, women, heart failure, diabetes), and says nothing about fluid status | Bench G9. AHA/ACC 2021 chest pain guideline (atypical and silent presentations) |
+| ZH `trad_ppt_16` byChoice A, E | 迈之灵/呋塞米 and 力尿/呋塞米 → 呋塞米. 迈之灵 is a horse-chestnut product, not furosemide | s06 #4 |
+| ZH antiseptic, 7 items | 防腐(剂/溶液/消毒剂) → 消毒(剂/液) or 皮肤消毒剂: `gemini_p8_10` C, `gemini_c8_09` A, `trad_batchD_10` B, `gen_bcc_batch1_6` rationale, `gen_rrp_batch2_02` byChoice E + glossary, `gemini_sic_ngn_2026_06_21_q4` rationale, `gpt_canonical_mc_sterile_field_048` glossary. `trad_batchD_21` keeps 防腐剂 (sodium as a food preservative, correct) | Bench G1, s06 #10 |
+| ZH `gemini_d1_03_matrix_hypercalcemia` | 回路利尿剂 → 袢利尿剂 (row r2, rationale, byChoice r2, strategy). The strategy mnemonic also read 噻嗪类 = "带走"钙（保留）, where 带走 means "take away" and contradicts 保留; now 噻嗪类 = "留住"钙 | Bench G7, found while fixing |
+| ZH `gemini_p9_or_03` C + glossary | 巡航 (vehicle cruising) → 扶走 | Bench G4 |
+| ZH `claude_a_matrix_neonatal_assessment_46` glossary | molding 颅缝重叠（产瘤塑形）→ 颅骨塑形（颅缝重叠）; 产瘤 is caput succedaneum. Claude-produced item | Bench G5 |
+| ZH `gap_50_bcc_05` dropdown 1 o2 | 起避免 → 以避免 | Bench G8 |
+| ZH `gap_50_mc_02` stem, strategy | bare 档 → 文件 (3 places) | s06 #8 |
+| ZH `gpt_format10c_ect_continuation_maintenance_plan` | "index course" 指数疗程 → 首轮疗程 / 急性期首轮 ECT 疗程 (stem, byChoice 1:o2 and 3:o2, glossary, dropdown 1 o2, dropdown 3 o2) | s06 #19 |
+| `gen_hpm_batch1_5` strategy (EN) | "pneumonic" → "mnemonic" | s06 #12 |
+| Topic `gemini_d1_03_matrix_hypercalcemia` | Cardiovascular Disorders → Electrolyte Imbalances | Bench G6 |
+| Topic `opus_bcc_rehab_2026_06_10_04` | Sleep & Rest → Nutritional & Fluid Support (protein requirement) | s06 #1 |
+| Topic `gpt_u6_matrix_cloze_2026_06_09_matrix_vancomycin_monitoring_01` | Dosage Calculations → Medication Safety & Admin (hold-or-continue decisions, no calculation) | s06 #7 |
+| Category + topic `gemini_c10_06` | Reduction of Risk Potential / Laboratory & Diagnostic Tests → Physiological Adaptation / Respiratory & Infectious Disorders. No licensed RRP topic fits a croup vs epiglottitis sign matrix; reviewer to confirm the category move | Bench G2 |
+
+**Census:** the expected movement only. Session units: Reduction of Risk Potential 219→218 and Physiological Adaptation 336→337; Basic Care Nutritional & Fluid Support 57→58, Sleep & Rest 22→21; Pharmacological Medication Safety & Admin 93→94, Dosage Calculations 59→58; RRP Laboratory & Diagnostic Tests 51→50; Physiological Adaptation Cardiovascular 95→94, Respiratory & Infectious 37→38, Electrolyte Imbalances 31→32. Scored leaves move the same way (RRP 279→278, PA 446→447). `census` regenerated; `census:check` passes.
+
+**Learner history:** IDs and keys preserved, existing results stand. Option or stem text changes alter fingerprints for `gemini_p8_10`, `gemini_c8_09`, `trad_batchD_10`, `gemini_p9_or_03`, `gap_50_bcc_05`, `gap_50_mc_02`, `gemini_d1_03_matrix_hypercalcemia` and `gpt_format10c_ect_continuation_maintenance_plan` (ZH only).
+
+**Checks:** validate-bank, audit (output identical to main), census procedure as above, test:non-mcq-bias, test:schema-bank, test:topic-vocabulary, test:topic-population, audit:topic-license (clean), test:topic-license, test:storage-category-migration, audit:text-hygiene identical to main, build. **Render:** [docs/evidence/MAINT-2026-12-13-FB01-GAGENT/README.md](docs/evidence/MAINT-2026-12-13-FB01-GAGENT/README.md).
+
+**Review of r1 (`1d13006`):** Workasaurus (independent, relayed by Luke) RETURNED two touched items and accepted the rest, including the HF line, the ZH terms and the `gemini_c10_06` category move. **r2, 12 ops ([r2 patch](scripts/patches/2026-12-13-fb01-gagent-maint-r2-gemini.ts)), no key change:**
+- **`trad_ppt_16`:** the rationale and option E feedback no longer say furosemide does not affect the WBC count (the label lists leukopenia/agranulocytosis). They now say a WBC count is not a monitoring priority for furosemide in this scenario, and to monitor electrolytes and kidney function (EN/ZH). Key unchanged.
+- **`gemini_d1_03_matrix_hypercalcemia`:** row r2 keyed furosemide as routine for hypercalcemia of malignancy. It now reads "After volume repletion, administer furosemide (loop diuretic) as prescribed for signs of fluid overload" (EN/ZH), matching Endocrine Society 2023 Table 2. The rationale, r2 feedback and strategy say hydration comes first and a loop diuretic follows repletion, mainly for overload, not as routine calcium-lowering therapy. Key r2 Expected unchanged; the hydration row stays consistent.
+- Render: [r2/README.md](docs/evidence/MAINT-2026-12-13-FB01-GAGENT/r2/README.md). **Checks:** validate-bank (patch), audit identical to main, census:check, test:schema-bank, audit:text-hygiene identical to main, build.
+
+## MAINT-2026-12-13-FB01-GAGENT-CONSTRUCT: answer cues in five items (FB01 Gemini agent benchmark + standalone s06)
+
+**Producer:** Claude (Opus 5.5). **Independent review:** pending (Sol). **Findings:** bench G3 and s06 rows 5, 6, 9 and 14 (`clanker/fullbank-01/triage/bench/GAGENT-BENCH-DISPOSITIONS.md`, `triage/wave-2/GAGENT-S06-DISPOSITIONS.md`). The I&O exhibit that prints its own answer (s06 row 13) is MAINT-2026-12-13-FB01-GAGENT-IO. The protocol-in-stem rows wait for a reviewer rule.
+
+**Scope:** 16 preconditioned operations (`scripts/patches/2026-12-13-fb01-gagent-construct-{gpt,visual}.ts`). No key, ID, storage order, category or topic change.
+
+| Item | Cue | Change (EN/ZH) |
+|---|---|---|
+| `gpt_hl_sic_airborne_tb_08` s4 (keyed) | Span said "instead of a fit-tested N95 respirator" | "The nurse puts on a surgical mask before entering the room." The learner must know a surgical mask is inadequate |
+| `cap_gpt_2026_07_02_t03_001` | Hives, flushing and wheezing in the stem gave bronchospasm without the capnogram | Stem now gives sedation with fentanyl and midazolam plus an IV antibiotic 10 minutes ago and increasing work of breathing, so opioid hypoventilation, PE and allergic bronchospasm stay plausible until the shark-fin waveform is read. Rationale, option A feedback and `meta` updated; the rationale tells the nurse to then assess for hives, flushing, wheezing and hypotension. Key A unchanged |
+| `gpt_balance6a_2026_07_16_hl_disaster_emergency_preparedness_16` | Stem said "do not assume every possible use of tap water is prohibited", refuting `q16_s_all` | Sentence removed from the stem; rationale unchanged |
+| `gpt_balance3_2026_07_16_bt_dosage_calculations_09` | Only the keyed condition token showed the computed 87.2 mg/m² | Value removed from token c1, so no token shows a computed value |
+| `ekg_b1_mc_10` | Caption named the rhythm ("Sinus tachycardia …") | Caption "Cardiac monitor strip after albuterol" / 使用沙丁胺醇后的心电监护节律条 |
+
+**Census:** unchanged (`census:check` passes).
+
+**Learner history:** IDs and keys preserved. Stem, segment or token text changes alter fingerprints for all five items; existing results stand.
+
+**Checks:** validate-bank, audit (identical to main), census:check, test:non-mcq-bias, test:schema-bank, test:highlight, test:authorial-constraint-leakage, test:producer-vocabulary-leakage, test-visuals, audit:text-hygiene identical to main, build. **Render:** [docs/evidence/MAINT-2026-12-13-FB01-GAGENT-CONSTRUCT/README.md](docs/evidence/MAINT-2026-12-13-FB01-GAGENT-CONSTRUCT/README.md).
+
+**Review of r1 (`18dc6b3`):** Workasaurus (independent, relayed by Luke) RETURNED `cap_gpt_2026_07_02_t03_001` only; the other four cue fixes passed. **r2, 4 ops ([r2 patch](scripts/patches/2026-12-13-fb01-gagent-construct-r2-gpt.ts)), no key or option change:** the rationale no longer says hypoventilation and PE "do not produce this shape". It says the shark-fin pattern supports expiratory airflow obstruction, so bronchospasm is the best fit of the listed options; the recent IV antibiotic raises concern for possible anaphylaxis, but the waveform alone does not establish the cause; assess promptly, and skin signs may be absent (EN/ZH, ZH uses 严重过敏反应). Option A feedback now frames hypersensitivity as the cause to suspect and act on, not a proven one. Option A text is unchanged so the key is not the only hedged option. Render, negative submit and a with/without-exhibit check: [r2/README.md](docs/evidence/MAINT-2026-12-13-FB01-GAGENT-CONSTRUCT/r2/README.md). **Checks:** validate-bank (patch), audit identical to main, census:check, audit:text-hygiene identical to main, build.
+
 ## MAINT-2026-12-13-FB01-ADDISON: `gemini_b1_02` Addison's plan of care (FB01 Gemini agent s06 row 17)
 
 **Producer:** Claude (Opus 5.5). **Independent review:** Workasaurus set the direction (relayed by Luke, 2026-12-13); clinical re-review of this wording pending. **Finding:** s06 row 17: topic Renal & Gastrointestinal on an adrenal item, and keyed A "Maintain a low-potassium diet", which is not routine once replacement is established.

@@ -11482,7 +11482,7 @@
         {
           "id": "C",
           "en": "Cleanse the labia majora and minora with antiseptic-soaked cotton balls.",
-          "zh": "用浸有防腐剂的棉球清洗大阴唇和小阴唇。"
+          "zh": "用浸有消毒液的棉球清洗大阴唇和小阴唇。"
         }
       ],
       "correct": [
@@ -11739,7 +11739,7 @@
         {
           "id": "C",
           "en": "Walking while holding onto furniture (cruising)",
-          "zh": "扶着家具走（巡航）"
+          "zh": "扶着家具行走（扶走）"
         },
         {
           "id": "D",
@@ -11803,7 +11803,7 @@
         },
         {
           "termEn": "Cruising",
-          "termZh": "巡航/扶走",
+          "termZh": "扶走",
           "defZh": "婴儿扶着家具走，是独立行走的前奏。"
         }
       ]
@@ -24050,8 +24050,8 @@
     {
       "id": "gemini_c10_06",
       "itemType": "matrix",
-      "category": "Reduction of Risk Potential",
-      "topic": "Laboratory & Diagnostic Tests",
+      "category": "Physiological Adaptation",
+      "topic": "Respiratory & Infectious Disorders",
       "difficulty": "hard",
       "ngnSkill": "analyze_cues",
       "stem": {
@@ -30359,7 +30359,7 @@
         {
           "id": "A",
           "en": "Cleanse the skin with an antiseptic solution (e.g., chlorhexidine).",
-          "zh": "用防腐溶液（如氯己定）清洁皮肤。"
+          "zh": "用皮肤消毒液（如氯己定）清洁皮肤。"
         }
       ],
       "correct": [
@@ -31499,7 +31499,7 @@
       "id": "gemini_d1_03_matrix_hypercalcemia",
       "itemType": "matrix",
       "category": "Physiological Adaptation",
-      "topic": "Cardiovascular Disorders",
+      "topic": "Electrolyte Imbalances",
       "difficulty": "hard",
       "ngnSkill": "generate_solutions",
       "stem": {
@@ -31515,8 +31515,8 @@
           },
           {
             "id": "r2",
-            "en": "Administer furosemide (loop diuretic) as prescribed.",
-            "zh": "按医嘱给予呋塞米（回路利尿剂）。"
+            "en": "After volume repletion, administer furosemide (loop diuretic) as prescribed for signs of fluid overload.",
+            "zh": "补足血容量后，如出现液体超负荷征象，按医嘱给予呋塞米（袢利尿剂）。"
           },
           {
             "id": "r3",
@@ -31582,8 +31582,8 @@
       ],
       "rationale": {
         "correct": {
-          "en": "Hydration, when not contraindicated, and loop diuretics promote renal calcium excretion. Bed rest increases bone resorption, worsening hypercalcemia; weight-bearing activity is preferred. Thiazides decrease calcium excretion and should be avoided.",
-          "zh": "在无禁忌时补液以及使用回路利尿剂可促进肾脏排钙。卧床休息会增加骨吸收，加重高钙血症；首选负重活动。噻嗪类利尿剂减少钙排泄，应避免使用。"
+          "en": "Hydration, when not contraindicated, is the first step and promotes renal calcium excretion. A loop diuretic is given only after volume repletion, mainly to manage fluid overload, not as routine calcium-lowering treatment. Bed rest increases bone resorption, worsening hypercalcemia; weight-bearing activity is preferred. Thiazides decrease calcium excretion and should be avoided.",
+          "zh": "在无禁忌时，补液是首要措施，并可促进肾脏排钙。袢利尿剂仅在补足血容量后使用，主要用于处理液体超负荷，而非常规降钙治疗。卧床休息会增加骨吸收，加重高钙血症；首选负重活动。噻嗪类利尿剂减少钙排泄，应避免使用。"
         },
         "byChoice": [
           {
@@ -31593,8 +31593,8 @@
           },
           {
             "refId": "r2",
-            "en": "Loop diuretics (furosemide) increase calcium excretion, unlike thiazides.",
-            "zh": "与噻嗪类不同，回路利尿剂（呋塞米）会增加钙排泄。"
+            "en": "After volume repletion, a loop diuretic such as furosemide can manage fluid overload and also increases calcium excretion; unlike a thiazide, it does not raise serum calcium. It is not routine calcium-lowering therapy and is not given while the client is still volume-depleted.",
+            "zh": "补足血容量后，呋塞米等袢利尿剂可用于处理液体超负荷，同时增加钙排泄；与噻嗪类不同，它不会升高血钙。它不是常规降钙治疗，患者血容量仍不足时不应使用。"
           },
           {
             "refId": "r3",
@@ -31614,8 +31614,8 @@
         ]
       },
       "testTakingStrategy": {
-        "en": "Differentiate between diuretics: Loop = 'Lose' calcium; Thiazide = 'Take' calcium (retain). Also remember that mobility helps keep calcium in the bones.",
-        "zh": "区分利尿剂：回路利尿剂 = “丢失”钙；噻嗪类 = “带走”钙（保留）。还要记住，活动有助于将钙保留在骨骼中。"
+        "en": "Differentiate between diuretics: Loop = 'Lose' calcium; Thiazide = 'Take' calcium (retain). Rehydrate first; a loop diuretic follows only after volume repletion, for fluid overload. Also remember that mobility helps keep calcium in the bones.",
+        "zh": "区分利尿剂：袢利尿剂 = “丢失”钙；噻嗪类 = “留住”钙。先补液；袢利尿剂仅在补足血容量后用于液体超负荷。还要记住，活动有助于将钙保留在骨骼中。"
       },
       "glossary": [
         {
@@ -41325,14 +41325,14 @@
       ],
       "rationale": {
         "correct": {
-          "en": "Furosemide is a loop diuretic that causes excretion of potassium, sodium, and magnesium. It can also cause dehydration, leading to elevated BUN and creatinine (pre-renal azotemia). It does not significantly affect WBC count.",
-          "zh": "呋塞米是一种袢利尿剂，会导致钾、钠和镁的排出。它还可能导致脱水，从而引起 BUN 和肌酐升高（肾前性氮质血症）。它不会明显影响白细胞计数。"
+          "en": "Furosemide is a loop diuretic that causes excretion of potassium, sodium, and magnesium. It can also cause dehydration, leading to elevated BUN and creatinine (pre-renal azotemia). A white blood cell count is not a priority for monitoring furosemide therapy in this scenario; monitor electrolytes and kidney function.",
+          "zh": "呋塞米是一种袢利尿剂，会导致钾、钠和镁的排出。它还可能导致脱水，从而引起 BUN 和肌酐升高（肾前性氮质血症）。对本情境中的呋塞米治疗，白细胞计数不是优先监测项目；应监测电解质和肾功能。"
         },
         "byChoice": [
           {
             "refId": "A",
             "en": "Furosemide wastes potassium, increasing hypokalemia risk.",
-            "zh": "迈之灵/呋塞米会排钾，增加低钾血症风险。"
+            "zh": "呋塞米会排钾，增加低钾血症风险。"
           },
           {
             "refId": "B",
@@ -41351,8 +41351,8 @@
           },
           {
             "refId": "E",
-            "en": "Furosemide does not affect white blood cell count.",
-            "zh": "力尿/呋塞米不影响白细胞计数。"
+            "en": "A white blood cell count is not a priority for monitoring furosemide therapy in this scenario; monitor electrolytes and kidney function.",
+            "zh": "对本情境中的呋塞米治疗，白细胞计数不是优先监测项目；应监测电解质和肾功能。"
           }
         ]
       },
@@ -46732,7 +46732,7 @@
         {
           "id": "B",
           "en": "Scrub the access port with an antiseptic for at least 15 seconds.",
-          "zh": "用防腐剂擦拭通路端口至少 15 秒。"
+          "zh": "用消毒剂擦拭通路端口至少 15 秒。"
         },
         {
           "id": "C",
@@ -48574,7 +48574,7 @@
       "rationale": {
         "correct": {
           "en": "The drainage bag must remain below the bladder to prevent the backflow of urine, which can introduce bacteria into the bladder. Routine perineal care with mild soap and water is recommended; antiseptic solutions are not necessary and may cause irritation.",
-          "zh": "引流袋必须保持在膀胱以下，以防止尿液回流，尿液回流会将细菌带入膀胱。推荐使用温和的肥皂和水进行常规会阴护理；不需要使用防腐溶液，且可能引起刺激。"
+          "zh": "引流袋必须保持在膀胱以下，以防止尿液回流，尿液回流会将细菌带入膀胱。推荐使用温和的肥皂和水进行常规会阴护理；不需要使用消毒溶液，且可能引起刺激。"
         }
       },
       "testTakingStrategy": {
@@ -51243,7 +51243,7 @@
           {
             "refId": "E",
             "en": "Friction scrubbing ensures the antiseptic reaches deep layers of the skin.",
-            "zh": "摩擦擦拭可确保防腐剂到达皮肤深层。"
+            "zh": "摩擦擦拭可确保皮肤消毒剂到达皮肤深层。"
           },
           {
             "refId": "F",
@@ -51264,7 +51264,7 @@
         },
         {
           "termEn": "antiseptic",
-          "termZh": "防腐剂/消毒剂",
+          "termZh": "皮肤消毒剂",
           "defZh": "用于杀灭微生物以防止感染的物质"
         }
       ]
@@ -52106,7 +52106,7 @@
         ]
       },
       "testTakingStrategy": {
-        "en": "Remember the pneumonic 'I Am PerPlexed' for abdomen: Inspection, Auscultation, Percussion, Palpation. Note that this differs from other body systems where palpation comes before auscultation.",
+        "en": "Remember the mnemonic 'I Am PerPlexed' for abdomen: Inspection, Auscultation, Percussion, Palpation. Note that this differs from other body systems where palpation comes before auscultation.",
         "zh": "记住腹部评估的口诀：视、听、叩、触。注意这与其他身体系统的顺序不同，其他系统中触诊通常在听诊之前。"
       },
       "glossary": [
@@ -58044,7 +58044,7 @@
       "difficulty": "medium",
       "stem": {
         "en": "A nurse is educating a client regarding advance directives. Classify each of the following statements under the appropriate document.",
-        "zh": "护士正在就预设医疗指示对患者进行宣教。将以下每项陈述归类到相应的档下。"
+        "zh": "护士正在就预设医疗指示对患者进行宣教。将以下每项陈述归类到相应的文件下。"
       },
       "matrix": {
         "rows": [
@@ -58117,7 +58117,7 @@
       },
       "testTakingStrategy": {
         "en": "Differentiate between a document outlining static wishes (Living Will) versus one delegating active authority to a person (DPOAH).",
-        "zh": "区分概述静态意愿的档（生前遗嘱）与向人授予主动决策权的档（DPOAH）。"
+        "zh": "区分概述静态意愿的文件（生前遗嘱）与向人授予主动决策权的文件（DPOAH）。"
       },
       "glossary": [
         {
@@ -59253,7 +59253,7 @@
             {
               "id": "o2",
               "en": "immediately rush to the toilet to avoid accidental incontinence",
-              "zh": "立即冲向厕所起避免意外尿失禁"
+              "zh": "立即冲向厕所以避免意外尿失禁"
             },
             {
               "id": "o1",
@@ -77215,8 +77215,8 @@
               "byChoice": [
                 {
                   "refId": "D",
-                  "en": "Absence of chest pain rules out coronary ischemia but does not indicate fluid volume status.",
-                  "zh": "无胸痛排除了冠状动脉缺血，但不能指示体液容量状态。"
+                  "en": "Absence of chest pain does not rule out coronary ischemia, which can be silent or atypical, especially in older adults, women, and clients with heart failure or diabetes. It also gives no information about fluid volume status.",
+                  "zh": "无胸痛并不能排除冠状动脉缺血，因为缺血可能无症状或表现不典型，尤其见于老年人、女性以及心力衰竭或糖尿病患者。此外，无胸痛也不能反映体液容量状态。"
                 },
                 {
                   "refId": "B",
@@ -82031,7 +82031,7 @@
       "rationale": {
         "correct": {
           "en": "According to CDC guidelines, the immediate response to a needlestick injury is to wash the wound thoroughly with soap and water. Antiseptics can be used, but harsh chemicals like bleach are contraindicated because they cause tissue damage. Squeezing or pinching the wound has not been shown to reduce infection transmission. The nurse must immediately report the exposure to initiate the occupational protocol (e.g., testing the nurse and the source client, administering hepatitis B post-exposure prophylaxis if indicated).",
-          "zh": "根据 CDC 指南，被针头刺伤后的立即处理是用肥皂和水彻底清洗伤口。可以使用防腐消毒剂，但禁用家用漂白水等强刺激性化学物质，因为它们会造成组织损伤。目前没有证据表明挤压或捏夹伤口可以减少感染传播。护士必须立即报告该暴露事件，以启动职业暴露流程（如对护士和源患者进行检测、必要时给予乙肝暴露后预防治疗）。"
+          "zh": "根据 CDC 指南，被针头刺伤后的立即处理是用肥皂和水彻底清洗伤口。可以使用消毒剂，但禁用家用漂白水等强刺激性化学物质，因为它们会造成组织损伤。目前没有证据表明挤压或捏夹伤口可以减少感染传播。护士必须立即报告该暴露事件，以启动职业暴露流程（如对护士和源患者进行检测、必要时给予乙肝暴露后预防治疗）。"
         },
         "byChoice": [
           {
