@@ -1,0 +1,88 @@
+import { runPatch, replaceText } from "../patch-raw";
+
+runPatch([
+  replaceText({
+    id: "trad_ppt_16",
+    path: ["rationale", "correct", "en"],
+    before: "It does not significantly affect WBC count.",
+    after: "A white blood cell count is not a priority for monitoring furosemide therapy in this scenario; monitor electrolytes and kidney function.",
+    note: "MAINT-2026-12-13-FB01-GAGENT r2: Workasaurus r1 return: no categorical 'does not affect WBC'",
+  }),
+  replaceText({
+    id: "trad_ppt_16",
+    path: ["rationale", "correct", "zh"],
+    before: "它不会明显影响白细胞计数。",
+    after: "对本情境中的呋塞米治疗，白细胞计数不是优先监测项目；应监测电解质和肾功能。",
+    note: "MAINT-2026-12-13-FB01-GAGENT r2: Workasaurus r1 return",
+  }),
+  replaceText({
+    id: "trad_ppt_16",
+    path: ["rationale", "byChoice", {"refId": "E"}, "en"],
+    before: "Furosemide does not affect white blood cell count.",
+    after: "A white blood cell count is not a priority for monitoring furosemide therapy in this scenario; monitor electrolytes and kidney function.",
+    note: "MAINT-2026-12-13-FB01-GAGENT r2: Workasaurus r1 return",
+  }),
+  replaceText({
+    id: "trad_ppt_16",
+    path: ["rationale", "byChoice", {"refId": "E"}, "zh"],
+    before: "呋塞米不影响白细胞计数。",
+    after: "对本情境中的呋塞米治疗，白细胞计数不是优先监测项目；应监测电解质和肾功能。",
+    note: "MAINT-2026-12-13-FB01-GAGENT r2: Workasaurus r1 return",
+  }),
+  replaceText({
+    id: "gemini_d1_03_matrix_hypercalcemia",
+    path: ["matrix", "rows", {"id": "r2"}, "en"],
+    before: "Administer furosemide (loop diuretic) as prescribed.",
+    after: "After volume repletion, administer furosemide (loop diuretic) as prescribed for signs of fluid overload.",
+    note: "MAINT-2026-12-13-FB01-GAGENT r2: Workasaurus r1 return: loop diuretic only after repletion / for overload (Endocrine Society 2023 Table 2)",
+  }),
+  replaceText({
+    id: "gemini_d1_03_matrix_hypercalcemia",
+    path: ["matrix", "rows", {"id": "r2"}, "zh"],
+    before: "按医嘱给予呋塞米（袢利尿剂）。",
+    after: "补足血容量后，如出现液体超负荷征象，按医嘱给予呋塞米（袢利尿剂）。",
+    note: "MAINT-2026-12-13-FB01-GAGENT r2: Workasaurus r1 return",
+  }),
+  replaceText({
+    id: "gemini_d1_03_matrix_hypercalcemia",
+    path: ["rationale", "correct", "en"],
+    before: "Hydration, when not contraindicated, and loop diuretics promote renal calcium excretion.",
+    after: "Hydration, when not contraindicated, is the first step and promotes renal calcium excretion. A loop diuretic is given only after volume repletion, mainly to manage fluid overload, not as routine calcium-lowering treatment.",
+    note: "MAINT-2026-12-13-FB01-GAGENT r2: Workasaurus r1 return",
+  }),
+  replaceText({
+    id: "gemini_d1_03_matrix_hypercalcemia",
+    path: ["rationale", "correct", "zh"],
+    before: "在无禁忌时补液以及使用袢利尿剂可促进肾脏排钙。",
+    after: "在无禁忌时，补液是首要措施，并可促进肾脏排钙。袢利尿剂仅在补足血容量后使用，主要用于处理液体超负荷，而非常规降钙治疗。",
+    note: "MAINT-2026-12-13-FB01-GAGENT r2: Workasaurus r1 return",
+  }),
+  replaceText({
+    id: "gemini_d1_03_matrix_hypercalcemia",
+    path: ["rationale", "byChoice", {"refId": "r2"}, "en"],
+    before: "Loop diuretics (furosemide) increase calcium excretion, unlike thiazides.",
+    after: "After volume repletion, a loop diuretic such as furosemide can manage fluid overload and also increases calcium excretion; unlike a thiazide, it does not raise serum calcium. It is not routine calcium-lowering therapy and is not given while the client is still volume-depleted.",
+    note: "MAINT-2026-12-13-FB01-GAGENT r2: Workasaurus r1 return",
+  }),
+  replaceText({
+    id: "gemini_d1_03_matrix_hypercalcemia",
+    path: ["rationale", "byChoice", {"refId": "r2"}, "zh"],
+    before: "与噻嗪类不同，袢利尿剂（呋塞米）会增加钙排泄。",
+    after: "补足血容量后，呋塞米等袢利尿剂可用于处理液体超负荷，同时增加钙排泄；与噻嗪类不同，它不会升高血钙。它不是常规降钙治疗，患者血容量仍不足时不应使用。",
+    note: "MAINT-2026-12-13-FB01-GAGENT r2: Workasaurus r1 return",
+  }),
+  replaceText({
+    id: "gemini_d1_03_matrix_hypercalcemia",
+    path: ["testTakingStrategy", "en"],
+    before: "Also remember that mobility helps keep calcium in the bones.",
+    after: "Rehydrate first; a loop diuretic follows only after volume repletion, for fluid overload. Also remember that mobility helps keep calcium in the bones.",
+    note: "MAINT-2026-12-13-FB01-GAGENT r2: Workasaurus r1 return",
+  }),
+  replaceText({
+    id: "gemini_d1_03_matrix_hypercalcemia",
+    path: ["testTakingStrategy", "zh"],
+    before: "还要记住，活动有助于将钙保留在骨骼中。",
+    after: "先补液；袢利尿剂仅在补足血容量后用于液体超负荷。还要记住，活动有助于将钙保留在骨骼中。",
+    note: "MAINT-2026-12-13-FB01-GAGENT r2: Workasaurus r1 return",
+  }),
+]);
