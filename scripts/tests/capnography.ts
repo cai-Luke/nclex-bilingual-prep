@@ -58,7 +58,7 @@ const cycleCount = (series: Array<[number, number]>, thresh: number) => {
 const canonical: CapnographySpec = { kind: "capnography", pattern: "normal", etco2: 40, respiratoryRate: 16, durationSec: 15 };
 const svgA = renderCapnographySvg(canonical);
 assert(svgA === renderCapnographySvg(canonical), "same capnography spec must render byte-identical SVG");
-assert(hash(svgA) === "00ef54f74e5f403f898ae060941d94d976a7e14fdda1c473191f8bafe22b6c00", "normal capnogram snapshot hash changed");
+assert(hash(svgA) === "84496db701b550acc1520a5da1ca693810fbafeaf6e060c7fc3b6b7961f20d10", "normal capnogram snapshot hash changed");
 
 // --- normal: sharp plateau at etco2, returns to zero baseline -------------
 {

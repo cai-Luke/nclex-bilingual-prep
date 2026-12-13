@@ -233,12 +233,23 @@ export const renderCapnographySvg = (input: CapnographySpec): string => {
   }
   
   const grid = renderGrid(width, height);
+  // Zero reference and mmHg scale, so an inspiratory baseline above zero
+  // (rebreathing) can be read from the tracing itself.
+  const axisColor = "#52606d";
+  const axisLabels: string[] = [];
+  for (let box = 0; box <= requiredBoxes; box += 1) {
+    const y = baselineY - box * 10 * pxPerMmHg;
+    axisLabels.push(`<text x="${fmt(leftPadding - 4)}" y="${fmt(y + 4)}" font-family="sans-serif" font-size="12" fill="${axisColor}" text-anchor="end">${box * 10}</text>`);
+  }
+  const unitLabel = `<text x="${fmt(leftPadding - 4)}" y="${fmt(topPadding - 7)}" font-family="sans-serif" font-size="9" fill="${axisColor}" text-anchor="end">mmHg</text>`;
+  const zeroLine = `<line x1="${fmt(leftPadding)}" y1="${fmt(baselineY)}" x2="${fmt(width - rightPadding)}" y2="${fmt(baselineY)}" stroke="${axisColor}" stroke-width="1" stroke-dasharray="4 3" data-role="zero-baseline"/>`;
+  const axis = `${zeroLine}${axisLabels.join("")}${unitLabel}`;
   const trace = `<polyline points="${points.join(" ")}" fill="none" stroke="#1f2933" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`;
   
   const etco2LabelText = spec.pattern === "rosc" && spec.rosc ? `${spec.rosc.lowEtco2} → ${spec.rosc.highEtco2}` : `${spec.etco2}`;
   const label = `<text x="${fmt(width - rightPadding - 10)}" y="${fmt(topPadding + 20)}" font-family="sans-serif" font-size="16" font-weight="bold" fill="#1f2933" text-anchor="end">EtCO2: ${etco2LabelText} mmHg</text>`;
   
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${fmt(width)} ${fmt(height)}" role="img" aria-label="Capnogram" data-kind="capnography" data-pattern="${spec.pattern}" data-duration-sec="${fmt(spec.durationSec)}" data-px-per-sec="${fmt(pxPerSec)}" data-px-per-mmhg="${fmt(pxPerMmHg)}" data-baseline-y="${fmt(baselineY)}">${grid}${trace}${label}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${fmt(width)} ${fmt(height)}" role="img" aria-label="Capnogram" data-kind="capnography" data-pattern="${spec.pattern}" data-duration-sec="${fmt(spec.durationSec)}" data-px-per-sec="${fmt(pxPerSec)}" data-px-per-mmhg="${fmt(pxPerMmHg)}" data-baseline-y="${fmt(baselineY)}">${grid}${axis}${trace}${label}</svg>`;
 
 };
 
