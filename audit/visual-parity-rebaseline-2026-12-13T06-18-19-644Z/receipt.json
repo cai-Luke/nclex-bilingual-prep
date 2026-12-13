@@ -1,0 +1,171 @@
+{
+  "added": [],
+  "arithmeticEvidence": [
+    {
+      "declaredKeyed": {
+        "after": {
+          "intake_total_ml": 1210,
+          "net_balance_ml": 640,
+          "output_total_ml": 570
+        },
+        "before": {
+          "intake_total_ml": 1210,
+          "net_balance_ml": 640,
+          "output_total_ml": 570
+        }
+      },
+      "delta": "changed",
+      "kind": "io_record",
+      "parityId": "gpt_visual_smoke_2026_06_12_fib_io_net_balance_04",
+      "selfCheckErrors": {
+        "after": [],
+        "before": []
+      }
+    },
+    {
+      "declaredKeyed": {
+        "after": {
+          "intake_total_ml": 720,
+          "net_balance_ml": 145,
+          "output_total_ml": 575
+        },
+        "before": {
+          "intake_total_ml": 720,
+          "net_balance_ml": 145,
+          "output_total_ml": 575
+        }
+      },
+      "delta": "changed",
+      "kind": "io_record",
+      "parityId": "gpt_visual_smoke_2026_06_12_matrix_io_totals_06",
+      "selfCheckErrors": {
+        "after": [],
+        "before": []
+      }
+    },
+    {
+      "declaredKeyed": {
+        "after": {
+          "intake_total_ml": 660,
+          "net_balance_ml": -135,
+          "output_total_ml": 795
+        },
+        "before": {
+          "intake_total_ml": 660,
+          "net_balance_ml": -135,
+          "output_total_ml": 795
+        }
+      },
+      "delta": "changed",
+      "kind": "io_record",
+      "parityId": "gpt_visual_smoke_2026_06_12_mc_io_output_total_05",
+      "selfCheckErrors": {
+        "after": [],
+        "before": []
+      }
+    },
+    {
+      "declaredKeyed": {
+        "after": {
+          "intake_total_ml": 1200,
+          "net_balance_ml": 580,
+          "output_total_ml": 620
+        },
+        "before": {
+          "intake_total_ml": 1200,
+          "net_balance_ml": 580,
+          "output_total_ml": 620
+        }
+      },
+      "delta": "changed",
+      "kind": "io_record",
+      "parityId": "io_fib_hf_net_balance_01",
+      "selfCheckErrors": {
+        "after": [],
+        "before": []
+      }
+    },
+    {
+      "declaredKeyed": {
+        "after": {
+          "intake_total_ml": 900,
+          "net_balance_ml": 280,
+          "output_total_ml": 620
+        },
+        "before": {
+          "intake_total_ml": 900,
+          "net_balance_ml": 280,
+          "output_total_ml": 620
+        }
+      },
+      "delta": "changed",
+      "kind": "io_record",
+      "parityId": "io_fib_postop_output_total_06",
+      "selfCheckErrors": {
+        "after": [],
+        "before": []
+      }
+    }
+  ],
+  "beforeRef": "8e26d2f6f23295b3ebf46ac162e88749de832564",
+  "changed": [
+    {
+      "after": "fb4093d2b277baaccf5d9703f171a193d5f9ccb3b8a411ad5ed9561809a17d45",
+      "bank": "gpt-canonical.json",
+      "before": "18bc4417bda5e4308e3de2483b986bd07cacfbe518ba427a480a8ef4915a3095",
+      "cause": "content",
+      "kind": "io_record",
+      "location": "question",
+      "parityId": "gpt_visual_smoke_2026_06_12_fib_io_net_balance_04"
+    },
+    {
+      "after": "0cf133f65d394c65cb64bd1fc26dab8b62e56aaa0392294b24758aa812269cf3",
+      "bank": "gpt-canonical.json",
+      "before": "c4f3f6c96c7aafc4aa1c61c74181b640c47bc3526470206d2999e4aebd11f584",
+      "cause": "content",
+      "kind": "io_record",
+      "location": "question",
+      "parityId": "gpt_visual_smoke_2026_06_12_matrix_io_totals_06"
+    },
+    {
+      "after": "8b39408038b971631c0b8ae626a8ba75f6a4109f8e7e394551bd4ee02a2cb985",
+      "bank": "gpt-canonical.json",
+      "before": "bb75468eb935116bf36979f7beaebc63835ea8493f9f4bd55d8de285b1771b98",
+      "cause": "content",
+      "kind": "io_record",
+      "location": "question",
+      "parityId": "gpt_visual_smoke_2026_06_12_mc_io_output_total_05"
+    },
+    {
+      "after": "87fc03cf6736d9ae57cb838ab14fc43086498884908b88256dd3acb982cadb4f",
+      "bank": "io-canonical.json",
+      "before": "4b77da57cbcb39ea85593b06f07f67b779d66a96751636337d7323c4e21217ef",
+      "cause": "content",
+      "kind": "io_record",
+      "location": "question",
+      "parityId": "io_fib_hf_net_balance_01"
+    },
+    {
+      "after": "21d5226699d17fba7c434abc0cb372a55952d402abc56a5737789e66848cdf86",
+      "bank": "io-canonical.json",
+      "before": "9a3d3fab296b71fd904e6dfe6a8ea655193daf2dfa6cb562db87421ee4125d3d",
+      "cause": "content",
+      "kind": "io_record",
+      "location": "question",
+      "parityId": "io_fib_postop_output_total_06"
+    }
+  ],
+  "generatedAt": "2026-12-13T06:18:19.644Z",
+  "inputGitSha": "8e26d2f6f23295b3ebf46ac162e88749de832564",
+  "reason": "MAINT-2026-12-13-FB01-GAGENT-IO: showTotals:false on five io_record calculation items so the exhibit no longer prints the answer",
+  "removed": [],
+  "scope": [
+    "io_record"
+  ],
+  "totals": {
+    "added": 0,
+    "changed": 5,
+    "removed": 0,
+    "unchangedTotal": 194
+  }
+}

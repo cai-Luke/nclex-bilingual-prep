@@ -150,4 +150,23 @@ assert(
   "io_record placement must include numeric fill_in_blank",
 );
 
+{
+  const shown = renderIoRecordSvg(fixture);
+  const hidden = renderIoRecordSvg({ ...fixture, showTotals: false });
+  assert(shown === renderIoRecordSvg({ ...fixture, showTotals: true }), "showTotals: true must match the default render");
+  for (const label of ["Intake total", "Output total", "Net balance"]) {
+    assert(shown.includes(label), `default render must show ${label}`);
+    assert(!hidden.includes(label), `showTotals: false must hide ${label}`);
+  }
+  assert(!hidden.includes(">1,580<") && !hidden.includes(">1580<"), "showTotals: false must not print the intake total");
+  assert(!hidden.includes(">750<"), "showTotals: false must not print the output total");
+  assert(hidden.includes("Foley urine") && hidden.includes("Emesis"), "showTotals: false keeps every entry row");
+  assert(docTableHeight(hidden) < docTableHeight(shown), "hiding totals must shorten the table");
+  assert(validateIoRecord({ ...fixture, showTotals: false }).length === 0, "showTotals: false must validate");
+  assert(
+    codes(validateIoRecord({ ...fixture, showTotals: "no" } as unknown as IoRecordSpec)).includes("show_totals_invalid"),
+    "non-boolean showTotals must fail validation",
+  );
+}
+
 console.log("io-record tests passed");

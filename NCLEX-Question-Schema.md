@@ -521,6 +521,7 @@ Validation rules:
 - `selfCheck` requires `visual_justification` and at least one declared value in `derived_values_keyed`.
 - Supported keyed values are `intake_total_ml`, `output_total_ml`, and signed `net_balance_ml`. Each declared value must exactly equal the integer total recomputed from entries.
 - **Caption rule:** `caption` and `periodLabel` must not reveal the answer or clinical interpretation.
+- `showTotals` is an optional boolean, default `true`. By default the renderer prints derived "Intake total", "Output total" and "Net balance" rows. Set `"showTotals": false` whenever the item asks the learner to compute any of those values; otherwise the exhibit prints its own answer.
 - The independent content reviewer must verify that deriving the value is genuinely required and that the rationale interprets it correctly.
 
 ### Kind: `io_trend`
