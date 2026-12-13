@@ -4982,14 +4982,14 @@ The other six `io_record` items ask the learner to interpret the balance, not co
 
 **Producer:** Claude (Opus 5.5). **Independent review:** pending (Workasaurus). **Findings:** the T1 table in `clanker/fullbank-01/triage/codex-astra/ASTRA-INTAKE-TRIAGE.md`. Astra's pass is advisory: it earns no coverage or corroboration credit. Each defect was confirmed against bank text at `1636c98` and rechecked at `e81c2d0`. The T2 clinical calls and the 193-row T2-safety queue are not here.
 
-**Scope:** 30 preconditioned operations (`scripts/patches/2026-12-13-fb01-astra-t1-{gemini,hard-cases,gpt,visual,claude}.ts`). No answer key, option, ID, storage-order, category or topic change.
+**Scope (after r2):** 28 preconditioned operations on nine items (`scripts/patches/2026-12-13-fb01-astra-t1-{gemini,hard-cases,gpt,visual,claude}.ts`). No scoring key, option, ID, storage-order, category or topic change. Two clozapine bowtie condition-token labels change ("…severe neutropenia" → "…neutropenia"); the keyed token IDs do not.
 
 | Item | Defect → change (EN/ZH unless noted) | Astra |
 |---|---|---|
 | ZH `gemini_p3_07` rationale | 允许在手术前2小时内饮用透明液体 (drinking allowed *within* the last 2 h) → 允许健康成人在手术前2小时以前饮用透明液体，即术前最后2小时内应禁饮 | s15/047 |
 | `sa_parkland_01` strategy | "divide by 2 for the first 8-hour requirement" read as halving the 8-h amount → "Calculate the 24-hour total first, then divide it by 2 to get the volume for the first 8 hours." Key 4,200 mL unchanged | s28/038 |
 | `gemini_d9_07` option D feedback | Called 1,000 mL/hr the second-16-h rate. Now: 8,000 ÷ 8 = 1,000 starts the clock at arrival, not injury; the second-16-h rate is 500 mL/hr | s25/009 |
-| `gemini_d1_05_matrix_hypermagnesemia` stem | 5.2 mEq/L (2.15 mmol/L) → (2.6 mmol/L); Mg is divalent | s17/031 |
+| ~~`gemini_d1_05_matrix_hypermagnesemia` stem~~ | **Split out at r2** (below); not changed by this entry | s17/031 |
 | `gpt_fresh_2026_06_22_pharm_02` | ANC 650 called severe neutropenia. The condition token, rationale and glossary now say neutropenia, and the rationale grades 650 as moderate (500–999/mm3). Hold and notify keys unchanged | s21/009 |
 | `gpt_deepen_2026_06_22_bow_03` | Same at ANC 680 (token, rationale, feedback c1/a1/a3, glossary; ZH 严重/重度 removed) | s27/017 |
 | ZH `trad_pa_03` option C feedback | 去皮层强直 (decorticate) → 去大脑强直 (decerebrate), matching the option | s25/023 |
@@ -4999,6 +4999,8 @@ The other six `io_record` items ask the learner to interpret the balance, not co
 
 **Census:** unchanged (`census:check` passes).
 
-**Learner history:** IDs and keys preserved; existing results stand. Stem or token text changes alter fingerprints for `gemini_d1_05_matrix_hypermagnesemia`, `gpt_fresh_2026_06_22_pharm_02` and `gpt_deepen_2026_06_22_bow_03`.
+**Learner history:** IDs and keys preserved; existing results stand. Token text changes alter fingerprints for `gpt_fresh_2026_06_22_pharm_02` and `gpt_deepen_2026_06_22_bow_03`.
 
 **Checks:** validate-bank (all banks), audit (identical to main), census:check, test:non-mcq-bias, test:schema-bank, test:highlight, test:authorial-constraint-leakage, test:producer-vocabulary-leakage, test:grading, test:exam-layout, audit:text-hygiene identical to main, build. **Render:** [docs/evidence/MAINT-2026-12-13-FB01-ASTRA-T1/README.md](docs/evidence/MAINT-2026-12-13-FB01-ASTRA-T1/README.md).
+
+**Review of r1 (`18b950a`):** Workasaurus (independent, relayed by Luke) RETURNED `gemini_d1_05_matrix_hypermagnesemia` on its clinical framing. The 2.6 mmol/L conversion is correct, but BP 88/50 is taught as merely expected without evidence that it is stable, the two columns overlap (a toxicity finding can be expected and still need immediate intervention), and the rationale implies absent DTRs and RR 8 are typical at exactly 5.2 mEq/L. The other nine fixes passed, including both moderate-ANC labels and the hold/notify keys. **r2:** the matrix is split out of this entry (its two ops removed; the item is byte-identical to main) for a separate authoring order that redesigns the stem, rows and grading together, with its own independent review. The scope line now says no scoring key changed and names the two relabeled clozapine tokens. **Checks:** validate-bank (all banks), audit identical to main, census:check, build.

@@ -16,20 +16,6 @@ runPatch([
     note: "MAINT-2026-12-13-FB01-ASTRA-T1: Astra s25/009: feedback called 1,000 mL/hr the second-16-hour rate; that rate is 500 mL/hr",
   }),
   replaceText({
-    id: "gemini_d1_05_matrix_hypermagnesemia",
-    path: ["stem", "en"],
-    before: "5.2 mEq/L (2.15 mmol/L)",
-    after: "5.2 mEq/L (2.6 mmol/L)",
-    note: "MAINT-2026-12-13-FB01-ASTRA-T1: Astra s17/031: Mg is divalent, so 5.2 mEq/L = 2.6 mmol/L",
-  }),
-  replaceText({
-    id: "gemini_d1_05_matrix_hypermagnesemia",
-    path: ["stem", "zh"],
-    before: "5.2 mEq/L (2.15 mmol/L)",
-    after: "5.2 mEq/L (2.6 mmol/L)",
-    note: "MAINT-2026-12-13-FB01-ASTRA-T1: Astra s17/031: Mg is divalent, so 5.2 mEq/L = 2.6 mmol/L",
-  }),
-  replaceText({
     id: "trad_pa_03",
     path: ["rationale", "byChoice", {"refId": "C"}, "zh"],
     before: "去皮层强直姿势是",
