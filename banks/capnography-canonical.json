@@ -112,8 +112,8 @@
       "topic": "Procedural Complications & Dialysis",
       "difficulty": "hard",
       "stem": {
-        "en": "Immediately after endotracheal intubation of a client with absent spontaneous respirations, the nurse connects the capnography sensor. The monitor displays the following waveform. The nurse auscultates gurgling over the epigastrium and observes no chest rise. Which action should the nurse take next?",
-        "zh": "在对无自主呼吸的患者进行气管插管后，护士立即连接二氧化碳监测传感器。监护仪显示以下波形。护士听诊上腹部有咕噜声，且未观察到胸廓起伏。护士下一步应采取什么行动？"
+        "en": "Immediately after endotracheal intubation of a client with absent spontaneous respirations, the nurse connects the capnography sensor. The monitor displays the following waveform. The sensor is connected correctly, the client has a palpable pulse, and the client is being ventilated through the tube with a bag-valve device. Which action should the nurse take next?",
+        "zh": "在对无自主呼吸的患者进行气管插管后，护士立即连接二氧化碳监测传感器。监护仪显示以下波形。传感器连接正确，患者可触及脉搏，正在经导管用球囊装置通气。护士下一步应采取什么行动？"
       },
       "options": [
         {
@@ -142,46 +142,46 @@
       ],
       "rationale": {
         "correct": {
-          "en": "The capnogram shows a completely flat waveform (EtCO2 = 0) immediately after intubation. Combined with the clinical signs of epigastric gurgling and absent chest rise, this indicates esophageal intubation. The tube must be removed immediately, and the client must be oxygenated with a bag-valve-mask before reattempting intubation.",
-          "zh": "插管后二氧化碳波形图立即显示完全平坦的波形（EtCO2 = 0）。结合上腹部咕噜声和无胸廓起伏的临床体征，这表明插管进入了食管。必须立即拔除插管，并在再次尝试插管前使用球囊面罩为患者供氧。"
+          "en": "The capnogram is completely flat (EtCO2 = 0) immediately after intubation, even though the sensor is connected, the client has a pulse, and breaths are being delivered through the tube. A flat trace means tracheal placement is not confirmed, so esophageal placement is presumed until it is excluded. As presented, the best next action is to remove the tube promptly and ventilate with a bag-valve-mask before intubation is reattempted.",
+          "zh": "插管后二氧化碳波形图立即显示完全平坦（EtCO2 = 0），而此时传感器连接正确、患者有脉搏、且正经导管给予通气。平坦的波形意味着无法确认导管位于气管内，因此在排除之前应假定导管位于食管内。就本题情境而言，最佳的下一步是尽快拔除导管，并在再次插管前使用球囊面罩通气。"
         },
         "byChoice": [
           {
             "refId": "C",
-            "en": "Paralytics will not fix a misplaced tube.",
-            "zh": "肌肉松弛剂无法解决插管位置错误的问题。"
+            "en": "A paralytic does not confirm or correct tube placement.",
+            "zh": "肌肉松弛剂既不能确认也不能纠正导管位置。"
           },
           {
             "refId": "A",
-            "en": "A flat capnogram with epigastric sounds confirms esophageal placement; immediate removal is required.",
-            "zh": "平坦的波形 and 上腹部杂音证实了食管内插管；需立即拔除。"
+            "en": "With no exhaled CO2, tracheal placement is not confirmed and esophageal placement is presumed, so prompt removal and bag-valve-mask ventilation are the best next action.",
+            "zh": "没有呼出二氧化碳时，无法确认导管位于气管内，应假定导管在食管内，因此尽快拔管并用球囊面罩通气是最佳的下一步。"
           },
           {
             "refId": "D",
-            "en": "Securing a tube placed in the esophagus is dangerous and delays oxygenation.",
-            "zh": "固定插在食管内的导管是危险的，会延误氧合。"
+            "en": "Securing a tube whose tracheal placement is not confirmed is dangerous and delays effective ventilation.",
+            "zh": "固定一根未确认位于气管内的导管是危险的，会延误有效通气。"
           },
           {
             "refId": "B",
-            "en": "Suctioning will not address an esophageal intubation.",
-            "zh": "吸痰无法解决食管插管问题。"
+            "en": "Suctioning does not address a tube whose tracheal placement is not confirmed.",
+            "zh": "吸痰无法解决导管未确认位于气管内的问题。"
           }
         ]
       },
       "testTakingStrategy": {
-        "en": "A flat capnogram immediately post-intubation indicates the tube is not in the trachea.",
-        "zh": "插管后立即出现平坦的二氧化碳波形表明导管不在气管内。"
+        "en": "No exhaled CO2 right after intubation means tracheal placement is not confirmed. Presume esophageal placement until it is excluded.",
+        "zh": "插管后立即没有呼出二氧化碳，意味着无法确认导管位于气管内。在排除之前，应假定导管位于食管内。"
       },
       "glossary": [
-        {
-          "termEn": "epigastrium",
-          "termZh": "上腹部",
-          "defZh": "位于腹部正中偏上区域"
-        },
         {
           "termEn": "esophageal intubation",
           "termZh": "食管插管",
           "defZh": "错误地将气管导管插入食管而非气管"
+        },
+        {
+          "termEn": "capnography",
+          "termZh": "二氧化碳波形监测",
+          "defZh": "持续测量并显示呼出二氧化碳水平的监测方法，可用于确认气管导管位置和通气情况。"
         }
       ],
       "visual": {
@@ -196,15 +196,16 @@
         }
       },
       "meta": {
-        "visual_justification": "The flat capnogram provides the objective confirmation of no CO2 return, making it esophageal intubation instead of a right-mainstem intubation or pneumothorax.",
+        "visual_justification": "Only the flat capnogram shows that no CO2 is returning; the stem gives no auscultation or chest-rise findings, so the waveform is what shows tracheal placement is not confirmed.",
         "source": "AHA CPR Guidelines",
         "tier": "strictest",
         "skill_signature": "cap:flat/esophageal-intubation",
         "pattern_keyed": "flat",
         "stem_disambiguators": [
           "immediately after endotracheal intubation",
-          "gurgling over the epigastrium",
-          "no chest rise"
+          "sensor connected correctly",
+          "palpable pulse",
+          "ventilated through the tube"
         ]
       }
     },
