@@ -4880,6 +4880,27 @@ These imply that the events reached the Privacy Officer. They do not confirm any
 
 **Review of r2 (`2441356`):** GPT accepted every r2 edit, DKA included, except `gemini_p1_10`. There, option C feedback still said every adult needs more doses after childhood vaccination and called age 50 the start of a primary series. **r3, 2 ops ([r3 patch](scripts/patches/2026-12-12-fb01-maint-r3-gemini.ts)):** the C feedback now says adult need depends on documented vaccination history. Adults 50+ with no prior or unknown conjugate-vaccine history get a dose, and everyone else follows catch-up guidance. The A feedback is qualified the same way, in EN and ZH. Key B is unchanged. Render: B scores full marks and C is not correct ([r3/README.md](docs/evidence/MAINT-2026-12-12-FB01-MAINT/r3/README.md)).
 
+## MAINT-2026-12-13-FB01-GAGENT-IO: I&O flowsheets no longer print the total they ask for (5 items + `io_record` flag)
+
+**Producer:** Claude (Opus 5.5). **Independent review:** pending (Sol). **Finding:** s06 row 13 (`clanker/fullbank-01/triage/wave-2/GAGENT-S06-DISPOSITIONS.md`): `io_fib_postop_output_total_06` asks for the shift's output total, and the `io_record` renderer always printed "Output total 620". The renderer prints Intake total, Output total and Net balance rows for every `io_record`, so every item that asks the learner to compute one of them had the same defect.
+
+**Renderer (commit `8e26d2f`):** optional `showTotals` boolean on `io_record` (default `true`, so every other render is byte-identical). `false` drops the three derived rows. Validation rejects a non-boolean, `allowedKeys` admits the field, `scripts/tests/io-record.ts` covers both renders, and `NCLEX-Question-Schema.md` documents the rule: set `showTotals: false` whenever the item asks for a derived total.
+
+**Content, 5 `setValue` operations** (`scripts/patches/2026-12-13-fb01-gagent-io-totals-{gpt,io}.ts`), `showTotals: false` on:
+- `io_fib_postop_output_total_06` (output total)
+- `io_fib_hf_net_balance_01` (net balance)
+- `gpt_visual_smoke_2026_06_12_fib_io_net_balance_04` (net balance)
+- `gpt_visual_smoke_2026_06_12_mc_io_output_total_05` (output total)
+- `gpt_visual_smoke_2026_06_12_matrix_io_totals_06` (intake, output and net values to verify)
+
+The other six `io_record` items ask the learner to interpret the balance, not compute it, and keep their totals. No stem, key, rationale, ID, topic or census change.
+
+**Parity rebaseline:** `--scope io_record --before-ref 8e26d2f`; receipt `audit/visual-parity-rebaseline-2026-12-13T06-18-19-644Z/receipt.json`: 5 changed (cause: content), 0 added, 0 removed, every other record unchanged. The renderer commit alone passes parity with no hash movement.
+
+**Learner history:** IDs and keys preserved; existing results stand.
+
+**Checks:** tsc, test-visuals (including io-record and promoted parity after the rebaseline), validate-bank, audit (identical to main), census:check, test:schema-bank, test:exam-layout, test:audit-validate-bank, test:grading, audit:text-hygiene identical to main, build. **Render:** [docs/evidence/MAINT-2026-12-13-FB01-GAGENT-IO/README.md](docs/evidence/MAINT-2026-12-13-FB01-GAGENT-IO/README.md).
+
 ## MAINT-2026-12-13-FB01-GAGENT-CONSTRUCT: answer cues in five items (FB01 Gemini agent benchmark + standalone s06)
 
 **Producer:** Claude (Opus 5.5). **Independent review:** pending (Sol). **Findings:** bench G3 and s06 rows 5, 6, 9 and 14 (`clanker/fullbank-01/triage/bench/GAGENT-BENCH-DISPOSITIONS.md`, `triage/wave-2/GAGENT-S06-DISPOSITIONS.md`). The I&O exhibit that prints its own answer (s06 row 13) is MAINT-2026-12-13-FB01-GAGENT-IO. The protocol-in-stem rows wait for a reviewer rule.
