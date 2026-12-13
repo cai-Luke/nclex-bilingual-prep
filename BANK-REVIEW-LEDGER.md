@@ -4934,3 +4934,25 @@ The other six `io_record` items ask the learner to interpret the balance, not co
 - **`trad_ppt_16`:** the rationale and option E feedback no longer say furosemide does not affect the WBC count (the label lists leukopenia/agranulocytosis). They now say a WBC count is not a monitoring priority for furosemide in this scenario, and to monitor electrolytes and kidney function (EN/ZH). Key unchanged.
 - **`gemini_d1_03_matrix_hypercalcemia`:** row r2 keyed furosemide as routine for hypercalcemia of malignancy. It now reads "After volume repletion, administer furosemide (loop diuretic) as prescribed for signs of fluid overload" (EN/ZH), matching Endocrine Society 2023 Table 2. The rationale, r2 feedback and strategy say hydration comes first and a loop diuretic follows repletion, mainly for overload, not as routine calcium-lowering therapy. Key r2 Expected unchanged; the hydration row stays consistent.
 - Render: [r2/README.md](docs/evidence/MAINT-2026-12-13-FB01-GAGENT/r2/README.md). **Checks:** validate-bank (patch), audit identical to main, census:check, test:schema-bank, audit:text-hygiene identical to main, build.
+
+## MAINT-2026-12-13-FB01-GAGENT-CONSTRUCT: answer cues in five items (FB01 Gemini agent benchmark + standalone s06)
+
+**Producer:** Claude (Opus 5.5). **Independent review:** pending (Sol). **Findings:** bench G3 and s06 rows 5, 6, 9 and 14 (`clanker/fullbank-01/triage/bench/GAGENT-BENCH-DISPOSITIONS.md`, `triage/wave-2/GAGENT-S06-DISPOSITIONS.md`). The I&O exhibit that prints its own answer (s06 row 13) is MAINT-2026-12-13-FB01-GAGENT-IO. The protocol-in-stem rows wait for a reviewer rule.
+
+**Scope:** 16 preconditioned operations (`scripts/patches/2026-12-13-fb01-gagent-construct-{gpt,visual}.ts`). No key, ID, storage order, category or topic change.
+
+| Item | Cue | Change (EN/ZH) |
+|---|---|---|
+| `gpt_hl_sic_airborne_tb_08` s4 (keyed) | Span said "instead of a fit-tested N95 respirator" | "The nurse puts on a surgical mask before entering the room." The learner must know a surgical mask is inadequate |
+| `cap_gpt_2026_07_02_t03_001` | Hives, flushing and wheezing in the stem gave bronchospasm without the capnogram | Stem now gives sedation with fentanyl and midazolam plus an IV antibiotic 10 minutes ago and increasing work of breathing, so opioid hypoventilation, PE and allergic bronchospasm stay plausible until the shark-fin waveform is read. Rationale, option A feedback and `meta` updated; the rationale tells the nurse to then assess for hives, flushing, wheezing and hypotension. Key A unchanged |
+| `gpt_balance6a_2026_07_16_hl_disaster_emergency_preparedness_16` | Stem said "do not assume every possible use of tap water is prohibited", refuting `q16_s_all` | Sentence removed from the stem; rationale unchanged |
+| `gpt_balance3_2026_07_16_bt_dosage_calculations_09` | Only the keyed condition token showed the computed 87.2 mg/m² | Value removed from token c1, so no token shows a computed value |
+| `ekg_b1_mc_10` | Caption named the rhythm ("Sinus tachycardia …") | Caption "Cardiac monitor strip after albuterol" / 使用沙丁胺醇后的心电监护节律条 |
+
+**Census:** unchanged (`census:check` passes).
+
+**Learner history:** IDs and keys preserved. Stem, segment or token text changes alter fingerprints for all five items; existing results stand.
+
+**Checks:** validate-bank, audit (identical to main), census:check, test:non-mcq-bias, test:schema-bank, test:highlight, test:authorial-constraint-leakage, test:producer-vocabulary-leakage, test-visuals, audit:text-hygiene identical to main, build. **Render:** [docs/evidence/MAINT-2026-12-13-FB01-GAGENT-CONSTRUCT/README.md](docs/evidence/MAINT-2026-12-13-FB01-GAGENT-CONSTRUCT/README.md).
+
+**Review of r1 (`18dc6b3`):** Workasaurus (independent, relayed by Luke) RETURNED `cap_gpt_2026_07_02_t03_001` only; the other four cue fixes passed. **r2, 4 ops ([r2 patch](scripts/patches/2026-12-13-fb01-gagent-construct-r2-gpt.ts)), no key or option change:** the rationale no longer says hypoventilation and PE "do not produce this shape". It says the shark-fin pattern supports expiratory airflow obstruction, so bronchospasm is the best fit of the listed options; the recent IV antibiotic raises concern for possible anaphylaxis, but the waveform alone does not establish the cause; assess promptly, and skin signs may be absent (EN/ZH, ZH uses 严重过敏反应). Option A feedback now frames hypersensitivity as the cause to suspect and act on, not a proven one. Option A text is unchanged so the key is not the only hedged option. Render, negative submit and a with/without-exhibit check: [r2/README.md](docs/evidence/MAINT-2026-12-13-FB01-GAGENT-CONSTRUCT/r2/README.md). **Checks:** validate-bank (patch), audit identical to main, census:check, audit:text-hygiene identical to main, build.

@@ -73764,8 +73764,8 @@
           },
           {
             "id": "s4",
-            "en": "The nurse enters the room wearing a surgical mask instead of a fit-tested N95 respirator. ",
-            "zh": "护士戴着外科口罩而不是经过密合度测试的 N95 呼吸器进入病房。",
+            "en": "The nurse puts on a surgical mask before entering the room. ",
+            "zh": "护士戴上外科口罩后进入病房。",
             "selectable": true
           },
           {
@@ -106683,8 +106683,8 @@
       "difficulty": "medium",
       "ngnSkill": "prioritize_hypotheses",
       "stem": {
-        "en": "During recovery from procedural sedation, a client who just received an IV antibiotic develops facial flushing, scattered hives, expiratory wheezing, and increasing work of breathing. Oxygen saturation is 91% on supplemental oxygen. The capnogram is shown. Which complication best explains the capnogram?",
-        "zh": "一名患者在诊疗操作镇静后的恢复期接受了静脉抗生素治疗，随即出现面部潮红、散在荨麻疹、呼气性哮鸣音，呼吸做功增加。吸氧时血氧饱和度为 91%。呼气末二氧化碳波形图如下。哪种并发症最能解释这一波形？"
+        "en": "During recovery from procedural sedation with IV fentanyl and midazolam, a client who received an IV antibiotic 10 minutes ago develops increasing work of breathing. Oxygen saturation is 91% on supplemental oxygen. The capnogram is shown. Which complication best explains the capnogram?",
+        "zh": "一名患者在静脉使用芬太尼和咪达唑仑进行诊疗操作镇静后的恢复期，10 分钟前接受了静脉抗生素治疗，现出现呼吸做功增加。吸氧时血氧饱和度为 91%。呼气末二氧化碳波形图如下。哪种并发症最能解释这一波形？"
       },
       "visual": {
         "kind": "capnography",
@@ -106725,8 +106725,8 @@
       ],
       "rationale": {
         "correct": {
-          "en": "The sloped, shark-fin capnogram indicates obstructive airway physiology. In the setting of hives, wheezing, and recent IV antibiotic exposure, bronchospasm from an allergic reaction is the best explanation.",
-          "zh": "倾斜的鲨鱼鳍样二氧化碳波形提示气道阻塞。结合患者刚静脉使用抗生素、出现荨麻疹和哮鸣音，过敏反应引起的支气管痉挛最能解释该波形。"
+          "en": "The shark-fin pattern supports expiratory airflow obstruction, making bronchospasm the best fit of the listed options. The recent IV antibiotic raises concern for possible anaphylaxis; the waveform alone does not establish its cause. Assess promptly for anaphylaxis; skin signs may be absent.",
+          "zh": "鲨鱼鳍样波形提示呼气气流受阻，因此在所列选项中支气管痉挛最符合。近期静脉使用抗生素提示需警惕严重过敏反应，但单凭波形不能确定病因。应立即评估是否发生严重过敏反应；即使没有皮肤症状也不能排除。"
         },
         "byChoice": [
           {
@@ -106746,8 +106746,8 @@
           },
           {
             "refId": "A",
-            "en": "This option matches both the visual pattern of obstruction and the stem cues of allergic reaction with wheezing.",
-            "zh": "这一选项既符合波形所示的气道阻塞，也符合题干中过敏反应伴哮鸣音的表现。"
+            "en": "Bronchospasm is the best fit for the obstructive waveform, and the recent IV antibiotic makes a hypersensitivity reaction the cause to suspect and act on, although the waveform alone does not prove it.",
+            "zh": "支气管痉挛最符合波形所示的气流受阻；近期静脉使用抗生素，应首先怀疑并按过敏反应处理，但单凭波形不能证实病因。"
           }
         ]
       },
@@ -106773,15 +106773,15 @@
         }
       ],
       "meta": {
-        "visual_justification": "The learner must identify the shark-fin obstructive morphology rather than rely on wheezing alone.",
+        "visual_justification": "Opioid hypoventilation, pulmonary embolism and an allergic reaction are all plausible after sedation plus a new IV antibiotic; only the shark-fin obstructive morphology identifies bronchospasm.",
         "source": "American Society of Anesthesiologists, Standards for Basic Anesthetic Monitoring; and Bhavani-Shankar K et al., Capnometry and anaesthesia, Canadian Journal of Anaesthesia, 1992; describe waveform morphology for obstruction, rebreathing, disconnection, and confirmation of ventilation.",
         "tier": "strictest",
         "skill_signature": "cap:shark_fin/allergic-bronchospasm-differentiation",
         "pattern_keyed": "shark_fin",
         "stem_disambiguators": [
           "recent IV antibiotic exposure",
-          "hives and flushing",
-          "expiratory wheezing"
+          "opioid and benzodiazepine sedation",
+          "increasing work of breathing"
         ]
       }
     },
@@ -116708,8 +116708,8 @@
           "tokens": [
             {
               "id": "c1",
-              "en": "Ordered dose is above the protocol range (87.2 mg/m²)",
-              "zh": "医嘱剂量高于方案范围（87.2 mg/m²）"
+              "en": "Ordered dose is above the protocol range",
+              "zh": "医嘱剂量高于方案范围"
             },
             {
               "id": "c3",
@@ -121691,8 +121691,8 @@
       "difficulty": "easy",
       "ngnSkill": "take_action",
       "stem": {
-        "en": "A hospital is under a municipal boil-water advisory and has activated its emergency water plan. Highlight the actions consistent with the plan. Apply restrictions according to the intended use and patient risk; do not assume every possible use of tap water is prohibited.",
-        "zh": "医院所在市政区域发布了煮沸用水警示，医院已启动紧急供水计划。请标出符合计划的行动。应根据用水目的和患者风险实施限制，不要假设所有自来水用途都被禁止。"
+        "en": "A hospital is under a municipal boil-water advisory and has activated its emergency water plan. Highlight the actions consistent with the plan.",
+        "zh": "医院所在市政区域发布了煮沸用水警示，医院已启动紧急供水计划。请标出符合计划的行动。"
       },
       "highlight": {
         "segments": [
