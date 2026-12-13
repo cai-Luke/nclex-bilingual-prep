@@ -1,0 +1,98 @@
+{
+  "added": [],
+  "arithmeticEvidence": [
+    {
+      "declaredKeyed": {
+        "after": {
+          "infusion_volume_ml": 600
+        },
+        "before": {
+          "infusion_volume_ml": 600
+        }
+      },
+      "delta": "changed",
+      "kind": "device_screen",
+      "parityId": "dev_enteral_volume_shift_01",
+      "selfCheckErrors": {
+        "after": [],
+        "before": []
+      }
+    },
+    {
+      "declaredKeyed": {
+        "after": {
+          "max_demands_1h": 6,
+          "max_dose_1h_mg": 1.4
+        },
+        "before": {
+          "max_demands_1h": 6,
+          "max_dose_1h_mg": 1.4
+        }
+      },
+      "delta": "changed",
+      "kind": "device_screen",
+      "parityId": "dev_pca_max_dose_basal_01",
+      "selfCheckErrors": {
+        "after": [],
+        "before": []
+      }
+    }
+  ],
+  "beforeRef": "e81c2d067e2620010a0722b9d85eaddd5393dec5",
+  "changed": [
+    {
+      "after": "81b39275b3b78a5fe9a17ae4170363d7b3e529eefd376ae6e39310793e356597",
+      "bank": "device-canonical.json",
+      "before": "c02ecd58932ce5337a3dce5c6d7160954434bee9b6c552cab1bc15f7dbfd53b6",
+      "cause": "content",
+      "kind": "device_screen",
+      "location": "question",
+      "parityId": "dev_enteral_volume_shift_01"
+    },
+    {
+      "after": "5366c81838d54993c881d3e054bafe86d7332fc022f37ee21d5167b6eb348fbe",
+      "bank": "device-canonical.json",
+      "before": "1089d64d5d16f75314a356c57003dcbe2a5e4d4a86c60e8bf7920cd025e73836",
+      "cause": "content",
+      "kind": "device_screen",
+      "location": "question",
+      "parityId": "dev_pca_max_dose_basal_01"
+    }
+  ],
+  "generatedAt": "2026-12-13T18:23:10.466Z",
+  "inputGitSha": "e81c2d067e2620010a0722b9d85eaddd5393dec5",
+  "reason": "MAINT-2026-12-13-FB01-S07-CONSTRUCT: device_screen answer leaks removed (2 items) and decorative rhythm strip removed from ekg_b2_mc_05; content-caused",
+  "removed": [
+    {
+      "bank": "visual-canonical.json",
+      "before": "9da51fed8670f3d4f8f49e6cdd1496669f5c5f2d648a453bec371216f044163d",
+      "cause": "content",
+      "kind": "rhythm_strip",
+      "location": "question",
+      "parityId": "ekg_b2_mc_05",
+      "priorProofSurface": [
+        "universal_self_check"
+      ],
+      "removalReason": "record removed from banks/visual-canonical.json"
+    }
+  ],
+  "scope": [
+    "device_screen",
+    "rhythm_strip"
+  ],
+  "totals": {
+    "added": 0,
+    "changed": 2,
+    "removed": 1,
+    "unchangedTotal": 196
+  },
+  "visualReview": {
+    "certificationRequired": true,
+    "contactSheet": "audit/visual-parity-rebaseline-2026-12-13T18-23-10-466Z/rendered/contact-sheet.png",
+    "sampleRule": "all tracing deltas",
+    "sampledParityIds": [
+      "ekg_b2_mc_05"
+    ],
+    "totalTracingDeltas": 1
+  }
+}
