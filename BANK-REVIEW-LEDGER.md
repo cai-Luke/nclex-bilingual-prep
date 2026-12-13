@@ -4879,3 +4879,20 @@ These imply that the events reached the Privacy Officer. They do not confirm any
 - **Grading:** 7 items submitted positive and negative in the browser; `case_dka_01` checked in the bank (rationale only, key identical to main). [r2/README.md](docs/evidence/MAINT-2026-12-12-FB01-MAINT/r2/README.md). **Checks:** validate-bank, audit GATE PASSED (no change vs main beyond the slot tally), census:check, audit:text-hygiene unchanged, test:non-mcq-bias, test:schema-bank, build.
 
 **Review of r2 (`2441356`):** GPT accepted every r2 edit, DKA included, except `gemini_p1_10`. There, option C feedback still said every adult needs more doses after childhood vaccination and called age 50 the start of a primary series. **r3, 2 ops ([r3 patch](scripts/patches/2026-12-12-fb01-maint-r3-gemini.ts)):** the C feedback now says adult need depends on documented vaccination history. Adults 50+ with no prior or unknown conjugate-vaccine history get a dose, and everyone else follows catch-up guidance. The A feedback is qualified the same way, in EN and ZH. Key B is unchanged. Render: B scores full marks and C is not correct ([r3/README.md](docs/evidence/MAINT-2026-12-12-FB01-MAINT/r3/README.md)).
+
+## MAINT-2026-12-13-FB01-ADDISON: `gemini_b1_02` Addison's plan of care (FB01 Gemini agent s06 row 17)
+
+**Producer:** Claude (Opus 5.5). **Independent review:** Workasaurus set the direction (relayed by Luke, 2026-12-13); clinical re-review of this wording pending. **Finding:** s06 row 17: topic Renal & Gastrointestinal on an adrenal item, and keyed A "Maintain a low-potassium diet", which is not routine once replacement is established.
+
+**Scope:** 7 `setValue` operations ([patch](scripts/patches/2026-12-13-fb01-addison-b1-02-gemini.ts)). Key IDs unchanged (A, B, C, D, E); the meaning of keyed A changes.
+- **Option A:** "Maintain a low-potassium diet" → "Keep scheduled electrolyte checks and follow any dietary restriction the provider prescribes." (EN/ZH)
+- **Option D:** lifelong glucocorticoid replacement, plus mineralocorticoid replacement **when aldosterone deficiency is confirmed** (EN/ZH).
+- **Rationale, A and D feedback, strategy:** hyperkalemia can occur before treatment; once replacement is adjusted, potassium is followed with scheduled electrolyte checks, not a standing low-potassium diet; salt may need to increase in heat, humidity or heavy sweating. The strategy drops "potassium moves opposite to sodium".
+- **Topic:** Renal & Gastrointestinal Disorders → Endocrine & Neurological Disorders.
+- Source: Endocrine Society primary adrenal insufficiency guideline (2016) §§3.7–3.8, https://pmc.ncbi.nlm.nih.gov/articles/PMC4880116/.
+
+**Census:** Physiological Adaptation Endocrine & Neurological 51→52 and Renal & Gastrointestinal 50→49 (units); 66→67 and 66→65 (leaves). `census` regenerated; `census:check` passes.
+
+**Learner history:** ID and key IDs preserved; option A and D text changes alter the fingerprint.
+
+**Checks:** validate-bank (patch), audit identical to main, census procedure, audit:topic-license, test:schema-bank, test:topic-population, test:non-mcq-bias, test:shuffle, audit:text-hygiene identical to main, build. **Render:** [docs/evidence/MAINT-2026-12-13-FB01-ADDISON/README.md](docs/evidence/MAINT-2026-12-13-FB01-ADDISON/README.md).
