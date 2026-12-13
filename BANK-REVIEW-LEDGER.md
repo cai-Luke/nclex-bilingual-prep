@@ -4956,3 +4956,25 @@ The other six `io_record` items ask the learner to interpret the balance, not co
 **Checks:** validate-bank, audit (identical to main), census:check, test:non-mcq-bias, test:schema-bank, test:highlight, test:authorial-constraint-leakage, test:producer-vocabulary-leakage, test-visuals, audit:text-hygiene identical to main, build. **Render:** [docs/evidence/MAINT-2026-12-13-FB01-GAGENT-CONSTRUCT/README.md](docs/evidence/MAINT-2026-12-13-FB01-GAGENT-CONSTRUCT/README.md).
 
 **Review of r1 (`18dc6b3`):** Workasaurus (independent, relayed by Luke) RETURNED `cap_gpt_2026_07_02_t03_001` only; the other four cue fixes passed. **r2, 4 ops ([r2 patch](scripts/patches/2026-12-13-fb01-gagent-construct-r2-gpt.ts)), no key or option change:** the rationale no longer says hypoventilation and PE "do not produce this shape". It says the shark-fin pattern supports expiratory airflow obstruction, so bronchospasm is the best fit of the listed options; the recent IV antibiotic raises concern for possible anaphylaxis, but the waveform alone does not establish the cause; assess promptly, and skin signs may be absent (EN/ZH, ZH uses 严重过敏反应). Option A feedback now frames hypersensitivity as the cause to suspect and act on, not a proven one. Option A text is unchanged so the key is not the only hedged option. Render, negative submit and a with/without-exhibit check: [r2/README.md](docs/evidence/MAINT-2026-12-13-FB01-GAGENT-CONSTRUCT/r2/README.md). **Checks:** validate-bank (patch), audit identical to main, census:check, audit:text-hygiene identical to main, build.
+
+## MAINT-2026-12-13-FB01-S07-CONSTRUCT: exhibits that print the answer and visuals that aren't needed (FB01 Gemini agent standalone s07)
+
+**Producer:** Claude (Opus 5.5). **Independent review:** pending (Workasaurus). **Findings:** counted standalone shard 7 (`clanker/fullbank-01/triage/wave-3/GAGENT-S07-DISPOSITIONS.md`) rows 11, 12, 14, 16 and 17, plus one more item from the row-14 sweep. Row 5 (capnogram baseline) is MAINT-2026-12-13-FB01-CAPNO-AXIS. Row 18 (protocol in stem) waits for the reviewer rule.
+
+**Scope:** 14 preconditioned operations (`scripts/patches/2026-12-13-fb01-s07-construct-{device,visual,capnography}.ts`). No key, ID, storage-order, category or topic change.
+
+| Item | Cue | Change (EN/ZH) |
+|---|---|---|
+| `dev_enteral_volume_shift_01` | The pump screen showed VTBI 600 mL, which is the answer asked for | VTBI setting removed; rate 75 mL/hr and duration 480 min remain, so 600 mL must be computed. Keyed derivation unchanged |
+| `dev_pca_max_dose_basal_01` | Sweep of all 12 `device_screen` items for a setting equal to the keyed answer: the 1 hr limit (1.4 mg) equalled the asked-for maximum | Limit setting removed; caption "PCA dose-limit settings" → "Current PCA pump settings" / 当前PCA泵设置. The other 10 items have no such setting. (In `gpt_visual_smoke_…_enteral_duration_10`, VTBI 240 mL matches 240 *min*, but the answer is 4 hours and VTBI is a needed input, so no change) |
+| `ekg_b2_mc_05` | The question asks only how to give adenosine, so the strip is not needed (the stem already says SVT at 190) | Decorative rhythm strip removed. The pinned promoted-visual population drops 199 → 198 (question 195 → 194) in `scripts/tests/{visual-parity-promoted,promoted-visual-parity-survey}.ts`, and the survey manifest is regenerated |
+| `ekg_b4_mc_03` | The stem listed every VT feature (regular, 160, wide uniform QRS 0.16 s, no P waves) | That sentence removed, so the strip must be read. Option D feedback "described as highly regular" → "this strip is regular" |
+| `cap_02` | Epigastric gurgling and no chest rise settled esophageal intubation without the capnogram; ZH feedback had an untranslated "and" | The stem now says the sensor is connected correctly, the client has a palpable pulse and is being bag-ventilated through the tube, which rules out disconnection and no-flow explanations so the flat waveform decides. Rationale, option A feedback (ZH "and" gone), `meta`, and glossary (epigastrium → capnography) updated. Key A unchanged |
+
+**Census:** visual counts only (rhythm_strip 50→49, svt 4→3, visuals 199→198). `census` regenerated; `census:check` passes.
+
+**Learner history:** IDs and keys preserved; existing results stand. Stem text changes alter fingerprints for `ekg_b4_mc_03` and `cap_02`.
+
+**Visual parity:** [receipt](audit/visual-parity-rebaseline-2026-12-13T18-23-10-466Z/receipt.json). Two changed and one removed, all content-caused, with no renderer change. The removed strip's tracing is in the receipt's contact sheet for Luke's visual sign-off.
+
+**Checks:** validate-bank (all banks), audit (identical to main), census:check, test-visuals, test:non-mcq-bias, test:schema-bank, test:highlight, test:authorial-constraint-leakage, test:producer-vocabulary-leakage, test:grading, test:exam-layout, audit:text-hygiene identical to main, build. **Render:** [docs/evidence/MAINT-2026-12-13-FB01-S07-CONSTRUCT/README.md](docs/evidence/MAINT-2026-12-13-FB01-S07-CONSTRUCT/README.md).
