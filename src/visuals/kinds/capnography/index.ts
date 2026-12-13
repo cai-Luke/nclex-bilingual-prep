@@ -1,4 +1,4 @@
-import { fmt, pxPerSec, renderGrid, secondsToPx } from "../../primitives/graphPaper";
+import { ECG_SCALE, fmt, pxPerSec, secondsToPx } from "../../primitives/graphPaper";
 import { type VisualError, type VisualKindModule } from "../../registry";
 import { type CapnographySpec } from "./types";
 
@@ -203,6 +203,30 @@ export const selfCheckCapnography = (spec: CapnographySpec, _question: any): Vis
 // Map 10 mmHg to 1 large box (30px). pxPerMmHg = 3.
 export const pxPerMmHg = 3;
 
+// Horizontal grid anchored to the capnogram zero (baselineY): one minor line per
+// 2 mmHg and a heavy line every 10 mmHg. Vertical lines are drawn exactly as the
+// shared renderGrid draws them.
+const renderCapnographyGrid = (width: number, height: number, baselineY: number): string => {
+  const minorStep = ECG_SCALE.pxPerMm;
+  const vertical: string[] = [];
+  for (let x = 0; x <= width; x += minorStep) {
+    const major = Math.round(x / minorStep) % ECG_SCALE.largeBoxMm === 0;
+    vertical.push(
+      `<line x1="${fmt(x)}" y1="0" x2="${fmt(x)}" y2="${fmt(height)}" stroke="${major ? "#e9a0ad" : "#f7cbd3"}" stroke-width="${major ? "1" : "0.5"}"/>`,
+    );
+  }
+  const horizontal: string[] = [];
+  const offset = baselineY % minorStep;
+  for (let y = offset; y <= height + 1e-9; y += minorStep) {
+    const steps = Math.round((baselineY - y) / minorStep);
+    const major = ((steps % ECG_SCALE.largeBoxMm) + ECG_SCALE.largeBoxMm) % ECG_SCALE.largeBoxMm === 0;
+    horizontal.push(
+      `<line x1="0" y1="${fmt(y)}" x2="${fmt(width)}" y2="${fmt(y)}" stroke="${major ? "#e9a0ad" : "#f7cbd3"}" stroke-width="${major ? "1" : "0.5"}"/>`,
+    );
+  }
+  return vertical.join("") + horizontal.join("");
+};
+
 export const renderCapnographySvg = (input: CapnographySpec): string => {
   const spec = normalizeSpec(input);
   const leftPadding = 30; 
@@ -232,7 +256,9 @@ export const renderCapnographySvg = (input: CapnographySpec): string => {
     points.push(`${fmt(x)},${fmt(y)}`);
   }
   
-  const grid = renderGrid(width, height);
+  // Vertical (time) lines match the shared grid. Horizontal lines are
+  // anchored to the trace's zero, so every heavy line is a 10 mmHg step.
+  const grid = renderCapnographyGrid(width, height, baselineY);
   // Zero reference and mmHg scale, so an inspiratory baseline above zero
   // (rebreathing) can be read from the tracing itself.
   const axisColor = "#52606d";
