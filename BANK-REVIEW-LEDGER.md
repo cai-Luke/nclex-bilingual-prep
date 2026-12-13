@@ -4879,3 +4879,23 @@ These imply that the events reached the Privacy Officer. They do not confirm any
 - **Grading:** 7 items submitted positive and negative in the browser; `case_dka_01` checked in the bank (rationale only, key identical to main). [r2/README.md](docs/evidence/MAINT-2026-12-12-FB01-MAINT/r2/README.md). **Checks:** validate-bank, audit GATE PASSED (no change vs main beyond the slot tally), census:check, audit:text-hygiene unchanged, test:non-mcq-bias, test:schema-bank, build.
 
 **Review of r2 (`2441356`):** GPT accepted every r2 edit, DKA included, except `gemini_p1_10`. There, option C feedback still said every adult needs more doses after childhood vaccination and called age 50 the start of a primary series. **r3, 2 ops ([r3 patch](scripts/patches/2026-12-12-fb01-maint-r3-gemini.ts)):** the C feedback now says adult need depends on documented vaccination history. Adults 50+ with no prior or unknown conjugate-vaccine history get a dose, and everyone else follows catch-up guidance. The A feedback is qualified the same way, in EN and ZH. Key B is unchanged. Render: B scores full marks and C is not correct ([r3/README.md](docs/evidence/MAINT-2026-12-12-FB01-MAINT/r3/README.md)).
+
+## MAINT-2026-12-13-FB01-GAGENT-CONSTRUCT: answer cues in five items (FB01 Gemini agent benchmark + standalone s06)
+
+**Producer:** Claude (Opus 5.5). **Independent review:** pending (Sol). **Findings:** bench G3 and s06 rows 5, 6, 9 and 14 (`clanker/fullbank-01/triage/bench/GAGENT-BENCH-DISPOSITIONS.md`, `triage/wave-2/GAGENT-S06-DISPOSITIONS.md`). The I&O exhibit that prints its own answer (s06 row 13) is MAINT-2026-12-13-FB01-GAGENT-IO. The protocol-in-stem rows wait for a reviewer rule.
+
+**Scope:** 16 preconditioned operations (`scripts/patches/2026-12-13-fb01-gagent-construct-{gpt,visual}.ts`). No key, ID, storage order, category or topic change.
+
+| Item | Cue | Change (EN/ZH) |
+|---|---|---|
+| `gpt_hl_sic_airborne_tb_08` s4 (keyed) | Span said "instead of a fit-tested N95 respirator" | "The nurse puts on a surgical mask before entering the room." The learner must know a surgical mask is inadequate |
+| `cap_gpt_2026_07_02_t03_001` | Hives, flushing and wheezing in the stem gave bronchospasm without the capnogram | Stem now gives sedation with fentanyl and midazolam plus an IV antibiotic 10 minutes ago and increasing work of breathing, so opioid hypoventilation, PE and allergic bronchospasm stay plausible until the shark-fin waveform is read. Rationale, option A feedback and `meta` updated; the rationale tells the nurse to then assess for hives, flushing, wheezing and hypotension. Key A unchanged |
+| `gpt_balance6a_2026_07_16_hl_disaster_emergency_preparedness_16` | Stem said "do not assume every possible use of tap water is prohibited", refuting `q16_s_all` | Sentence removed from the stem; rationale unchanged |
+| `gpt_balance3_2026_07_16_bt_dosage_calculations_09` | Only the keyed condition token showed the computed 87.2 mg/m² | Value removed from token c1, so no token shows a computed value |
+| `ekg_b1_mc_10` | Caption named the rhythm ("Sinus tachycardia …") | Caption "Cardiac monitor strip after albuterol" / 使用沙丁胺醇后的心电监护节律条 |
+
+**Census:** unchanged (`census:check` passes).
+
+**Learner history:** IDs and keys preserved. Stem, segment or token text changes alter fingerprints for all five items; existing results stand.
+
+**Checks:** validate-bank, audit (identical to main), census:check, test:non-mcq-bias, test:schema-bank, test:highlight, test:authorial-constraint-leakage, test:producer-vocabulary-leakage, test-visuals, audit:text-hygiene identical to main, build. **Render:** [docs/evidence/MAINT-2026-12-13-FB01-GAGENT-CONSTRUCT/README.md](docs/evidence/MAINT-2026-12-13-FB01-GAGENT-CONSTRUCT/README.md).
