@@ -5086,7 +5086,7 @@ The other six `io_record` items ask the learner to interpret the balance, not co
 - row 7, the glossary "ect" mid-word highlight (an app fix in its own PR);
 - rows 13 and 14 (weak; kept unless a reviewer agrees).
 
-**Scope:** 44 preconditioned operations (`scripts/patches/2026-12-14-fb01-s08-{gemini,visual,gpt,mar,claude}.ts`). No answer key, option, ID, storage-order or category change.
+**Scope:** 44 preconditioned operations (`scripts/patches/2026-12-14-fb01-s08-{gemini,visual,gpt,mar,claude}.ts`). Scoring keys, option and token IDs, storage order and categories are unchanged. ZH option and token text is corrected where listed.
 
 | Item | Change (EN/ZH unless noted) | Source |
 |---|---|---|
@@ -5136,3 +5136,15 @@ The other six `io_record` items ask the learner to interpret the balance, not co
 - build.
 
 **Render:** [docs/evidence/MAINT-2026-12-14-FB01-S08/README.md](docs/evidence/MAINT-2026-12-14-FB01-S08/README.md).
+
+**Independent review of r1 (`d9113c4`):** Workasaurus (relayed by Luke, 2026-12-14) RETURNED one clinical point: the lithium rationale. Everything else passed: the five topic moves, the code-translation sweep, the sterile-field stem, both ECG decisions, and the 44 scoped operations with keys, IDs, ordering and categories preserved. Workasaurus also ruled on held row 6: use 120 mL oral water. The r1 Mobitz screenshot showed the key labelled but a wrong option selected, so it was not proof of a keyed attempt; r2 replaces it.
+
+**r2, 13 operations ([claude](scripts/patches/2026-12-14-fb01-s08-r2-claude.ts), [gpt](scripts/patches/2026-12-14-fb01-s08-r2-gpt.ts)). Keys, tokens and IDs are unchanged.**
+- **`opus_case_lithium_toxicity_bowtie` (EN/ZH).** The overall rationale, cond1, act1, act3 and the strategy no longer cite "progressive neurotoxicity" or make dialysis depend on fluids failing. They now anchor the indication in the documented obtundation with severe neurotoxicity (myoclonus, fasciculations) and impaired eGFR. Extracorporeal treatment is recommended for decreased consciousness regardless of the lithium level (EXTRIP, https://www.extrip-workgroup.org/lithium), and IV fluids are supportive, not a gate. The thiazide interaction and aspiration wording from r1 stand.
+- **`gpt_visual_smoke_2026_06_12_matrix_io_totals_06` (s08 row 6).**
+  - The intake entry "PO ice chips 120 mL" becomes "PO water 120 mL". Raw ice chips are commonly counted at about half volume (OpenStax Clinical Nursing Skills 19.2), and this item tests arithmetic.
+  - The r1 byChoice now reads "IV fluid and oral water" / 口服饮水.
+  - Intake 720, output 575, net +145 and all keys are unchanged.
+  - Parity: [receipt](audit/visual-parity-rebaseline-2026-12-14T02-08-19-667Z/receipt.json), scope `io_record`, before-ref `d9113c4`: 1 changed (cause content), 196 unchanged.
+- **Render:** [r2/README.md](docs/evidence/MAINT-2026-12-14-FB01-S08/r2/README.md).
+- **Checks:** validate-bank, audit and audit:text-hygiene identical to main; census:check; test-visuals; build.
