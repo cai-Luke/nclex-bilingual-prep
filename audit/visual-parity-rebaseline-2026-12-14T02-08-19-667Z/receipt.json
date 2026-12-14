@@ -1,0 +1,51 @@
+{
+  "added": [],
+  "arithmeticEvidence": [
+    {
+      "declaredKeyed": {
+        "after": {
+          "intake_total_ml": 720,
+          "net_balance_ml": 145,
+          "output_total_ml": 575
+        },
+        "before": {
+          "intake_total_ml": 720,
+          "net_balance_ml": 145,
+          "output_total_ml": 575
+        }
+      },
+      "delta": "changed",
+      "kind": "io_record",
+      "parityId": "gpt_visual_smoke_2026_06_12_matrix_io_totals_06",
+      "selfCheckErrors": {
+        "after": [],
+        "before": []
+      }
+    }
+  ],
+  "beforeRef": "d9113c48d0427fe1b19d98971b8ee879d132c1f3",
+  "changed": [
+    {
+      "after": "1ea511a860d947c4b6a99bc54c7929a1e504e2725906d777ce176b70e3b48939",
+      "bank": "gpt-canonical.json",
+      "before": "0cf133f65d394c65cb64bd1fc26dab8b62e56aaa0392294b24758aa812269cf3",
+      "cause": "content",
+      "kind": "io_record",
+      "location": "question",
+      "parityId": "gpt_visual_smoke_2026_06_12_matrix_io_totals_06"
+    }
+  ],
+  "generatedAt": "2026-12-14T02:08:19.667Z",
+  "inputGitSha": "5f00bed1b8216da491303cb732bc36b4cf4e955a",
+  "reason": "MAINT-2026-12-14-FB01-S08 r2: io_totals_06 intake label PO ice chips -> PO water",
+  "removed": [],
+  "scope": [
+    "io_record"
+  ],
+  "totals": {
+    "added": 0,
+    "changed": 1,
+    "removed": 0,
+    "unchangedTotal": 196
+  }
+}

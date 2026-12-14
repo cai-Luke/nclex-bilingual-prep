@@ -2,8 +2,8 @@
 
 # NCLEX Bank Census
 
-Generated: 2026-12-13T21:44:35.252Z
-Input Git SHA: bd7aa7e286f5f8e5f3c28cabed8a532492d26ec2
+Generated: 2026-12-14T01:54:42.581Z
+Input Git SHA: 11b673228aa01a7604abdbc47e872b430a131609
 
 ## Session-Unit Inventory and Delivery Capacity
 
@@ -46,14 +46,14 @@ Population basis: top-level delivery units. Category, topic, item-type, and diff
 
 ### Session-Unit Topic Concentration
 
-- Management of Care: Prioritization & Delegation (81), Legal & Ethical Principles (74), Discharge Planning & Handoff (48), Confidentiality & HIPAA (32), Client Advocacy (31), Conflict Resolution (20), Caregiver Role Strain & Family Coping (4)
+- Management of Care: Prioritization & Delegation (81), Legal & Ethical Principles (73), Discharge Planning & Handoff (49), Confidentiality & HIPAA (32), Client Advocacy (31), Conflict Resolution (20), Caregiver Role Strain & Family Coping (4)
 - Safety and Infection Prevention and Control: Patient & Environment Safety (76), Transmission-Based Precautions (56), Standard Precautions & Hygiene (39), PPE & Sterile Technique (32), Disaster & Emergency Preparedness (24), Transfusion & Blood Products (7), Medication Safety & Admin (4), Skin & Wound Care (3)
 - Health Promotion and Maintenance: Adult Health & Wellness (49), Maternal-Newborn Care & Teaching (35), Pediatric & Adolescent Health (34), Chronic Disease Management & Lifestyle (28), Pediatric & Toddler Safety (20), Reproductive & Endocrine Health (20)
 - Psychosocial Integrity: Mental Health Disorders (66), Suicide & Crisis Intervention (33), Therapeutic Communication (32), Substance Use & Withdrawal (25), Electroconvulsive Therapy (ECT) (16), Caregiver Role Strain & Family Coping (12)
-- Basic Care and Comfort: Nutritional & Fluid Support (58), Elimination & Comfort (35), Mobility & Immobility (31), Palliative & Supportive Care (24), Sleep & Rest (21), Skin & Wound Care (16)
-- Pharmacological and Parenteral Therapies: Medication Safety & Admin (94), Dosage Calculations (58), Anticoagulant Therapy (47), Cardiovascular & Endocrine Medications (43), Parenteral Nutrition (24), Psychotropic Medications (24), Burn Management (16), IV Fluid Calculations (11), Transfusion & Blood Products (7), Laboratory & Diagnostic Tests (1)
-- Reduction of Risk Potential: Procedural Complications & Dialysis (63), Laboratory & Diagnostic Tests (50), Perioperative Care (43), Intrapartum Fetal Monitoring (18), ABG & Acid-Base Interpretation (17), Maternal-Newborn Care & Teaching (10), Burn Management (7), Oncology & Immunotherapy Complications (4), Skin & Wound Care (3), Transfusion & Blood Products (1)
-- Physiological Adaptation: Cardiovascular Disorders (93), Endocrine & Neurological Disorders (53), Renal & Gastrointestinal Disorders (48), Respiratory & Infectious Disorders (41), Electrolyte Imbalances (32), Sepsis & Septic Shock (21), Diabetic Ketoacidosis (DKA) (19), Oncology & Immunotherapy Complications (13), Burn Management (10), Maternal-Newborn Care & Teaching (8)
+- Basic Care and Comfort: Nutritional & Fluid Support (58), Elimination & Comfort (35), Mobility & Immobility (32), Palliative & Supportive Care (24), Sleep & Rest (20), Skin & Wound Care (16)
+- Pharmacological and Parenteral Therapies: Medication Safety & Admin (94), Dosage Calculations (57), Anticoagulant Therapy (47), Cardiovascular & Endocrine Medications (44), Parenteral Nutrition (24), Psychotropic Medications (24), Burn Management (16), IV Fluid Calculations (11), Transfusion & Blood Products (7), Laboratory & Diagnostic Tests (1)
+- Reduction of Risk Potential: Procedural Complications & Dialysis (63), Laboratory & Diagnostic Tests (51), Perioperative Care (43), Intrapartum Fetal Monitoring (18), ABG & Acid-Base Interpretation (17), Maternal-Newborn Care & Teaching (9), Burn Management (7), Oncology & Immunotherapy Complications (4), Skin & Wound Care (3), Transfusion & Blood Products (1)
+- Physiological Adaptation: Cardiovascular Disorders (94), Endocrine & Neurological Disorders (53), Renal & Gastrointestinal Disorders (47), Respiratory & Infectious Disorders (41), Electrolyte Imbalances (32), Sepsis & Septic Shock (21), Diabetic Ketoacidosis (DKA) (19), Oncology & Immunotherapy Complications (13), Burn Management (10), Maternal-Newborn Care & Teaching (8)
 
 ### Session-Unit Item-Type Inventory
 
@@ -284,14 +284,14 @@ Population basis: standalone top-level questions plus embedded case-study questi
 
 ### Scored-Leaf Topic Concentration
 
-- Management of Care: Prioritization & Delegation (106), Legal & Ethical Principles (89), Discharge Planning & Handoff (77), Confidentiality & HIPAA (37), Client Advocacy (36), Conflict Resolution (30), Caregiver Role Strain & Family Coping (6)
+- Management of Care: Prioritization & Delegation (106), Legal & Ethical Principles (88), Discharge Planning & Handoff (78), Confidentiality & HIPAA (37), Client Advocacy (36), Conflict Resolution (30), Caregiver Role Strain & Family Coping (6)
 - Safety and Infection Prevention and Control: Patient & Environment Safety (83), Transmission-Based Precautions (66), Standard Precautions & Hygiene (41), Disaster & Emergency Preparedness (34), PPE & Sterile Technique (33), Transfusion & Blood Products (19), Skin & Wound Care (7), Medication Safety & Admin (6)
 - Health Promotion and Maintenance: Adult Health & Wellness (80), Chronic Disease Management & Lifestyle (51), Maternal-Newborn Care & Teaching (37), Pediatric & Adolescent Health (37), Pediatric & Toddler Safety (27), Reproductive & Endocrine Health (20)
 - Psychosocial Integrity: Mental Health Disorders (78), Suicide & Crisis Intervention (59), Therapeutic Communication (45), Caregiver Role Strain & Family Coping (33), Substance Use & Withdrawal (30), Electroconvulsive Therapy (ECT) (16)
-- Basic Care and Comfort: Nutritional & Fluid Support (67), Elimination & Comfort (44), Mobility & Immobility (44), Palliative & Supportive Care (29), Sleep & Rest (28), Skin & Wound Care (22)
-- Pharmacological and Parenteral Therapies: Medication Safety & Admin (120), Dosage Calculations (73), Anticoagulant Therapy (57), Cardiovascular & Endocrine Medications (55), Psychotropic Medications (36), Parenteral Nutrition (30), Burn Management (17), IV Fluid Calculations (12), Transfusion & Blood Products (8), Laboratory & Diagnostic Tests (2)
-- Reduction of Risk Potential: Laboratory & Diagnostic Tests (81), Procedural Complications & Dialysis (66), Perioperative Care (54), Intrapartum Fetal Monitoring (22), ABG & Acid-Base Interpretation (21), Maternal-Newborn Care & Teaching (13), Burn Management (8), Oncology & Immunotherapy Complications (7), Skin & Wound Care (3), Transfusion & Blood Products (1)
-- Physiological Adaptation: Cardiovascular Disorders (109), Endocrine & Neurological Disorders (68), Renal & Gastrointestinal Disorders (64), Electrolyte Imbalances (54), Respiratory & Infectious Disorders (48), Sepsis & Septic Shock (29), Oncology & Immunotherapy Complications (28), Diabetic Ketoacidosis (DKA) (22), Maternal-Newborn Care & Teaching (13), Burn Management (12)
+- Basic Care and Comfort: Nutritional & Fluid Support (67), Mobility & Immobility (45), Elimination & Comfort (44), Palliative & Supportive Care (29), Sleep & Rest (27), Skin & Wound Care (22)
+- Pharmacological and Parenteral Therapies: Medication Safety & Admin (120), Dosage Calculations (72), Anticoagulant Therapy (57), Cardiovascular & Endocrine Medications (56), Psychotropic Medications (36), Parenteral Nutrition (30), Burn Management (17), IV Fluid Calculations (12), Transfusion & Blood Products (8), Laboratory & Diagnostic Tests (2)
+- Reduction of Risk Potential: Laboratory & Diagnostic Tests (82), Procedural Complications & Dialysis (66), Perioperative Care (54), Intrapartum Fetal Monitoring (22), ABG & Acid-Base Interpretation (21), Maternal-Newborn Care & Teaching (12), Burn Management (8), Oncology & Immunotherapy Complications (7), Skin & Wound Care (3), Transfusion & Blood Products (1)
+- Physiological Adaptation: Cardiovascular Disorders (110), Endocrine & Neurological Disorders (68), Renal & Gastrointestinal Disorders (63), Electrolyte Imbalances (54), Respiratory & Infectious Disorders (48), Sepsis & Septic Shock (29), Oncology & Immunotherapy Complications (28), Diabetic Ketoacidosis (DKA) (22), Maternal-Newborn Care & Teaching (13), Burn Management (12)
 
 ### Scored-Leaf Item-Type Distribution
 
@@ -362,11 +362,11 @@ PRIORITIZE_TOPICS:
 
 AVOID_TOPICS:
 - Medication Safety & Admin (126)
-- Cardiovascular Disorders (109)
+- Cardiovascular Disorders (110)
 - Prioritization & Delegation (106)
-- Legal & Ethical Principles (89)
+- Legal & Ethical Principles (88)
+- Laboratory & Diagnostic Tests (84)
 - Patient & Environment Safety (83)
-- Laboratory & Diagnostic Tests (83)
 - Adult Health & Wellness (80)
 - Mental Health Disorders (78)
 
@@ -374,7 +374,7 @@ AVOID_TOPICS:
 
 Population basis: independent recursive traversal of question-level visuals, case exhibits, staged case exhibits, and embedded-leaf visuals. This section uses neither the session-unit nor scored-leaf denominator.
 
-Total visual artifacts: 198
+Total visual artifacts: 197
 
 ### Visual Artifacts by Kind
 
@@ -388,7 +388,7 @@ Total visual artifacts: 198
 - lab_trend: 20 (gpt_u3_labtrend_2026_06_09_b_cloze_inr_amiodarone_09, gpt_u3_labtrend_2026_06_09_b_cloze_sodium_overcorrection_08, gpt_u3_labtrend_2026_06_09_b_fib_creatinine_increase_10, gpt_u3_labtrend_2026_06_09_b_matrix_dka_potassium_glucose_04, gpt_u3_labtrend_2026_06_09_b_matrix_neutropenia_wbc_05, …+15)
 - mar: 11 (gpt_fresh_2026_06_22_vis_01, gpt_fresh_2026_06_22_vis_05, gpt_fresh_2026_06_22_vis_06, mar_acetaminophen_duplicate_products_04, mar_av_nodal_blockers_1600_01, …+6)
 - medication_label: 13 (gpt_fresh_2026_06_22_vis_02, gpt_fresh_2026_06_22_vis_03, gpt_fresh_2026_06_22_vis_07, gpt_visual_smoke_2026_06_12_fib_medlabel_heparin_rate_07, gpt_visual_smoke_2026_06_12_mc_medlabel_tablet_quantity_08, …+8)
-- rhythm_strip: 49 (ekg_b1_matrix_09, ekg_b1_mc_01, ekg_b1_mc_02, ekg_b1_mc_04, ekg_b1_mc_05, …+44)
+- rhythm_strip: 48 (ekg_b1_matrix_09, ekg_b1_mc_01, ekg_b1_mc_02, ekg_b1_mc_04, ekg_b1_mc_05, …+43)
 - vitals_trend: 29 (cs_thyroid_storm_main, vit_01, vit_02, vit_03, vit_04, …+24)
 
 ### Rhythm Subtype Artifacts
@@ -399,7 +399,7 @@ Total visual artifacts: 198
 - avb_1: 3
 - avb_2_mobitz1: 2
 - avb_2_mobitz2: 2
-- avb_3: 3
+- avb_3: 2
 - pvc: 3
 - sinus: 4
 - sinus_brady: 6

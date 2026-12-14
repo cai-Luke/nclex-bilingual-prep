@@ -4351,7 +4351,7 @@
       "difficulty": "easy",
       "ngnSkill": "take_action",
       "stem": {
-        "en": "While setting up a sterile field, the nurse turns away to this option question. What should the nurse do next?",
+        "en": "While setting up a sterile field, the nurse turns away to answer a question. What should the nurse do next?",
         "zh": "护士在准备无菌区时转身回答问题。护士下一步应怎么做？"
       },
       "options": [
@@ -17311,7 +17311,7 @@
       "id": "gpt_gap_2026_06_10_or_mobility_progression_03",
       "itemType": "ordered_response",
       "category": "Basic Care and Comfort",
-      "topic": "Sleep & Rest",
+      "topic": "Mobility & Immobility",
       "difficulty": "medium",
       "ngnSkill": "take_action",
       "stem": {
@@ -40855,7 +40855,7 @@
             "volumeMl": 600
           },
           {
-            "label": "PO ice chips",
+            "label": "PO water",
             "volumeMl": 120
           }
         ],
@@ -40961,8 +40961,8 @@
         "byChoice": [
           {
             "refId": "r1",
-            "en": "This intake total correctly adds the IV fluid and ice chips.",
-            "zh": "此摄入量正确相加静脉液和冰屑。"
+            "en": "This intake total correctly adds the IV fluid and oral water.",
+            "zh": "此摄入量正确相加静脉液和口服饮水。"
           },
           {
             "refId": "r2",
@@ -84822,7 +84822,7 @@
       "ngnSkill": "recognize_cues",
       "stem": {
         "en": "The nurse reviews a provider order set for a hospitalized client. The chart contains a signed, scanned directive stating do-not-resuscitate and do-not-intubate preferences. Facility policy requires code-status conflicts to be clarified before orders are implemented. Highlight the order-set entry that requires clarification.",
-        "zh": "护士查看一名住院患者的医嘱集。病历中有已签署并扫描的指示文件，说明患者选择不复苏和不插管。机构政策要求在执行医嘱前澄清任何代码状态冲突。请标出需要澄清的医嘱集条目。"
+        "zh": "护士查看一名住院患者的医嘱集。病历中有已签署并扫描的指示文件，说明患者选择不复苏和不插管。机构政策要求在执行医嘱前澄清任何抢救状态冲突。请标出需要澄清的医嘱集条目。"
       },
       "highlight": {
         "segments": [
@@ -84840,7 +84840,7 @@
           {
             "id": "s3",
             "en": "Code status: Full code; perform resuscitation and intubation if clinically indicated.",
-            "zh": "代码状态：全力抢救；如有临床指征，进行复苏和插管。",
+            "zh": "抢救状态：全力抢救；如有临床指征，进行复苏和插管。",
             "selectable": true
           },
           {
@@ -84869,7 +84869,7 @@
           {
             "refId": "s2",
             "en": "A diet order after a swallow screen does not conflict with the documented code-status preference.",
-            "zh": "吞咽筛查后的饮食医嘱与已记录的代码状态意愿不冲突。"
+            "zh": "吞咽筛查后的饮食医嘱与已记录的抢救状态意愿不冲突。"
           },
           {
             "refId": "s3",
@@ -84884,7 +84884,7 @@
           {
             "refId": "s5",
             "en": "A case-management consult supports discharge planning and does not conflict with code status.",
-            "zh": "个案管理会诊有助于出院计划，与代码状态不冲突。"
+            "zh": "个案管理会诊有助于出院计划，与抢救状态不冲突。"
           }
         ]
       },
@@ -91409,12 +91409,12 @@
       "ngnSkill": "analyze_cues",
       "stem": {
         "en": "Facility policy states: if a client arrests and the code status cannot be verified in the health record or with a valid transfer document, staff begin resuscitation while another team member verifies code status. A long-term care resident arrives without paperwork. The family says, 'There is a DNR somewhere,' but the electronic record visible to the ED lists full code. The client becomes pulseless and apneic. Complete the bowtie.",
-        "zh": "机构政策规定：若患者心搏骤停且无法在病历或有效转诊文件中核实代码状态，工作人员应开始复苏，同时由另一名团队成员核实代码状态。某长期护理机构居民到达急诊时未携带文件。家属说：“应该有 DNR 文件”，但急诊可见电子病历显示为全力抢救。患者随后无脉搏、无呼吸。请完成弓形题。"
+        "zh": "机构政策规定：若患者心搏骤停且无法在病历或有效转诊文件中核实抢救状态，工作人员应开始复苏，同时由另一名团队成员核实抢救状态。某长期护理机构居民到达急诊时未携带文件。家属说：“应该有 DNR 文件”，但急诊可见电子病历显示为全力抢救。患者随后无脉搏、无呼吸。请完成弓形题。"
       },
       "rationale": {
         "correct": {
           "en": "This is a code-status/order conflict with unverifiable DNR documentation. Under the stated policy, resuscitation begins while another team member verifies the directive and communicates the discrepancy.",
-          "zh": "这是代码状态与医嘱/文件冲突，且 DNR 文件无法核实。根据题干政策，应开始复苏，同时由另一名团队成员核实指示并沟通不一致之处。"
+          "zh": "这是抢救状态与医嘱/文件冲突，且 DNR 文件无法核实。根据题干政策，应开始复苏，同时由另一名团队成员核实指示并沟通不一致之处。"
         },
         "byChoice": [
           {
@@ -91430,12 +91430,12 @@
           {
             "refId": "c15",
             "en": "Routine transfer paperwork delay does not address the active arrest and code-status conflict.",
-            "zh": "常规转诊文件延迟不能处理当前心搏骤停和代码状态冲突。"
+            "zh": "常规转诊文件延迟不能处理当前心搏骤停和抢救状态冲突。"
           },
           {
             "refId": "a17",
             "en": "Starting resuscitation follows the policy when code status cannot be verified.",
-            "zh": "无法核实代码状态时开始复苏，符合题干政策。"
+            "zh": "无法核实抢救状态时开始复苏，符合题干政策。"
           },
           {
             "refId": "a18",
@@ -91465,7 +91465,7 @@
           {
             "refId": "p19",
             "en": "Room assignment preference does not guide code-status decisions during arrest.",
-            "zh": "病房偏好不能指导心搏骤停时的代码状态决策。"
+            "zh": "病房偏好不能指导心搏骤停时的抢救状态决策。"
           },
           {
             "refId": "p20",
@@ -91494,7 +91494,7 @@
             {
               "id": "c13",
               "en": "Code-status conflict with no verified DNR available during arrest",
-              "zh": "心搏骤停时无已核实 DNR 的代码状态冲突"
+              "zh": "心搏骤停时无已核实 DNR 的抢救状态冲突"
             },
             {
               "id": "c14",
@@ -91513,7 +91513,7 @@
             {
               "id": "a18",
               "en": "Have another team member verify code status and transfer documents",
-              "zh": "请另一名团队成员核实代码状态和转诊文件"
+              "zh": "请另一名团队成员核实抢救状态和转诊文件"
             },
             {
               "id": "a20",
@@ -92001,7 +92001,7 @@
       "ngnSkill": "take_action",
       "stem": {
         "en": "A hospitalized client with decision-making capacity tells the nurse, 'I want to change my code status from full code to DNR.' The current chart still lists full code. Facility policy states: assess immediate safety and capacity cues, notify the provider, ensure the provider discusses and writes the appropriate order if indicated, update the care team after the order is entered, and document the client's statement and notifications. Place the actions in order.",
-        "zh": "一名住院且有决策能力的患者告诉护士：“我想把代码状态从全力抢救改为 DNR。”当前病历仍显示全力抢救。机构政策规定：评估即时安全和决策能力线索；通知医师；确保医师沟通并在适当时开立相应医嘱；医嘱录入后更新照护团队；记录患者陈述和通知情况。请按顺序排列措施。"
+        "zh": "一名住院且有决策能力的患者告诉护士：“我想把抢救状态从全力抢救改为 DNR。”当前病历仍显示全力抢救。机构政策规定：评估即时安全和决策能力线索；通知医师；确保医师沟通并在适当时开立相应医嘱；医嘱录入后更新照护团队；记录患者陈述和通知情况。请按顺序排列措施。"
       },
       "rationale": {
         "correct": {
@@ -92022,23 +92022,23 @@
           {
             "refId": "B",
             "en": "Provider notification is needed because code-status orders require provider action under the stated policy.",
-            "zh": "根据题干政策，代码状态医嘱需要医师处理，因此必须通知医师。"
+            "zh": "根据题干政策，抢救状态医嘱需要医师处理，因此必须通知医师。"
           },
           {
             "refId": "D",
             "en": "Updating the team after order entry prevents care that conflicts with the new code status.",
-            "zh": "医嘱录入后更新团队，可避免照护与新代码状态相冲突。"
+            "zh": "医嘱录入后更新团队，可避免照护与新抢救状态相冲突。"
           },
           {
             "refId": "C",
             "en": "The provider discussion and order entry make the code-status change actionable in the chart.",
-            "zh": "医师沟通并录入医嘱后，代码状态变更才可在病历中执行。"
+            "zh": "医师沟通并录入医嘱后，抢救状态变更才可在病历中执行。"
           }
         ]
       },
       "testTakingStrategy": {
         "en": "A client's request to change code status requires prompt escalation for provider order entry; the nurse does not independently change the code-status order.",
-        "zh": "患者要求更改代码状态时，需要及时升级给医师开立医嘱；护士不能自行更改代码状态医嘱。"
+        "zh": "患者要求更改抢救状态时，需要及时升级给医师开立医嘱；护士不能自行更改抢救状态医嘱。"
       },
       "glossary": [],
       "options": [
@@ -92065,7 +92065,7 @@
         {
           "id": "C",
           "en": "Ensure the provider discussion occurs and the code-status order is entered if indicated.",
-          "zh": "确保医师完成沟通，并在适当时录入代码状态医嘱。"
+          "zh": "确保医师完成沟通，并在适当时录入抢救状态医嘱。"
         }
       ],
       "correct": [

@@ -1,0 +1,41 @@
+{
+  "added": [],
+  "arithmeticEvidence": [],
+  "beforeRef": "11b673228aa01a7604abdbc47e872b430a131609",
+  "changed": [],
+  "generatedAt": "2026-12-14T01:54:37.181Z",
+  "inputGitSha": "11b673228aa01a7604abdbc47e872b430a131609",
+  "reason": "MAINT-2026-12-14-FB01-S08: ekg_b3_sata_08 strip removed (s08 #3)",
+  "removed": [
+    {
+      "bank": "visual-canonical.json",
+      "before": "bf4a2f6cda6bb872ca2d36dfed1de3ea13386440e0953b969192553c11ba8a38",
+      "cause": "content",
+      "kind": "rhythm_strip",
+      "location": "question",
+      "parityId": "ekg_b3_sata_08",
+      "priorProofSurface": [
+        "universal_self_check"
+      ],
+      "removalReason": "record removed from banks/visual-canonical.json"
+    }
+  ],
+  "scope": [
+    "rhythm_strip"
+  ],
+  "totals": {
+    "added": 0,
+    "changed": 0,
+    "removed": 1,
+    "unchangedTotal": 197
+  },
+  "visualReview": {
+    "certificationRequired": true,
+    "contactSheet": "audit/visual-parity-rebaseline-2026-12-14T01-54-37-181Z/rendered/contact-sheet.png",
+    "sampleRule": "all tracing deltas",
+    "sampledParityIds": [
+      "ekg_b3_sata_08"
+    ],
+    "totalTracingDeltas": 1
+  }
+}

@@ -5078,3 +5078,73 @@ The other six `io_record` items ask the learner to interpret the balance, not co
 **Review of r1 (`9c8249f`):** Workasaurus (independent, relayed by Luke) confirmed the zero line and trace are right, and that the waveform polylines of all 25 capnograms are identical before and after. It RETURNED on calibration: every tick level sat off the heavy horizontal grid, because the grid was anchored to the ECG origin (rebreathing example: zero y=168, 10 mmHg y=138; heavy lines at y=120 and 150). **r2 (renderer only):** the capnogram now draws its own horizontal grid anchored to the trace zero, with a minor line every 2 mmHg and a heavy line every 10 mmHg. Vertical lines are unchanged, and the shared `renderGrid` and other renderers are untouched. A new regression in `scripts/tests/capnography.ts` (flat, normal, rebreathing) asserts the zero line is on `data-baseline-y`, a heavy line sits on zero and on every tick, and heavy lines are 10 mmHg apart. It fails on r1 and passes on r2. A bank scan shows 25/25 polylines unchanged and ticks on heavy lines. Parity: [r2 receipt](audit/visual-parity-rebaseline-2026-12-13T18-45-35-781Z/receipt.json), 25 changed, all renderer-caused. Render: [r2/README.md](docs/evidence/MAINT-2026-12-13-FB01-CAPNO-AXIS/r2/README.md). **Checks:** test-visuals, tsc, audit identical to main, build. Luke's visual sign-off is still required.
 
 **Independent r2 review (Workasaurus, relayed by Luke, 2026-12-13): renderer ACCEPT** at `e772d60dcf2123660e53a05218d0d32bae802b29`. Workasaurus independently verified that all 25 trace polylines are unchanged and that all 25 capnograms have their zero and 10-mmHg ticks on heavy grid lines. The focused regression passed and the revised crop is readable. Luke's visual sign-off on the revised capnogram is still needed. Review only; merge waits for Luke.
+
+## MAINT-2026-12-14-FB01-S08: topics, two ECG strips, code-status ZH, lithium bowtie rationale and a stray stem rewrite (FB01 Gemini agent standalone s08)
+
+**Producer:** Claude (Opus 5.5). **Independent review:** pending (Workasaurus). **Findings:** counted standalone shard 8 (`clanker/fullbank-01/triage/wave-4/GAGENT-S08-DISPOSITIONS.md`), rows 1–5 and 8–12. Not included:
+- row 6, the ice-chip I&O key (held for the reviewer);
+- row 7, the glossary "ect" mid-word highlight (an app fix in its own PR);
+- rows 13 and 14 (weak; kept unless a reviewer agrees).
+
+**Scope:** 44 preconditioned operations (`scripts/patches/2026-12-14-fb01-s08-{gemini,visual,gpt,mar,claude}.ts`). Scoring keys, option and token IDs, storage order and categories are unchanged. ZH option and token text is corrected where listed.
+
+| Item | Change (EN/ZH unless noted) | Source |
+|---|---|---|
+| `trad_batchD_16` topic | Maternal-Newborn Care & Teaching → Laboratory & Diagnostic Tests (CKD labs) | s08 #1 |
+| `ekg_b3_sata_08` topic | Renal & Gastrointestinal Disorders → Cardiovascular Disorders | s08 #2 |
+| `gemini_d5_06` topic | Legal & Ethical Principles → Discharge Planning & Handoff (insulin return demonstration, home-health referral) | s08 #8 |
+| `gpt_gap_2026_06_10_or_mobility_progression_03` topic | Sleep & Rest → Mobility & Immobility | s08 #10 |
+| `mar_digoxin_low_pulse_due_08` topic | Dosage Calculations → Cardiovascular & Endocrine Medications (hold decision, no calculation) | s08 #12 |
+| `ekg_b3_sata_08` visual | Strip removed. The stem states complete heart block at 30/min and asks for signs of compromise, so the strip was decorative. Same treatment as `ekg_b2_mc_05` in MAINT-2026-12-13-FB01-S07-CONSTRUCT | s08 #3 |
+| `ekg_b3_mc_03` stem, caption | The stem described the Wenckebach pattern in words (PR lengthens until a P wave has no QRS), so the strip wasn't needed. The sentence is removed, so the learner identifies the rhythm from the strip. The caption "…demonstrating conduction block pattern" becomes "Telemetry tracing" / 遥测图. Same treatment as `ekg_b4_mc_03`. Rationale unchanged | s08 #5 |
+| ZH code status, 3 items, 19 strings | 代码状态 → 抢救状态, the term the code-status case uses: `gpt_deepen_2026_06_22_esc_05` (stem, rationale, tokens), `gpt_deepen_2026_06_22_esc_10`, `gpt_fresh_2026_06_22_moc_04` | s08 #4 and a bank sweep |
+| ZH sweep for the same mistranslation | `opus2_case_code_status_01` 发生代码事件 → 发生心搏骤停抢救事件 (Claude-produced). `gemini_backfill_or_cardio_01` 急救代码团队 → 急救团队. 灰色代码 (Code Gray) and the billing and diagnosis codes are correct and stay | s08 #4 sweep |
+| `opus_case_lithium_toxicity_bowtie` rationale (Claude-produced) | Removed claims the stem does not support:<br>• "and volume depletion" → thiazides reduce renal lithium clearance;<br>• "acute kidney injury" → impaired eGFR;<br>• cond2 "hyperreflexia, and clonus" → the stem's myoclonic jerks and facial fasciculations with obtundation;<br>• cond3 "vomiting and diarrhea contributed" → the stem reports no vomiting or diarrhea;<br>• act2 "active vomiting" → obtundation impairs airway protection;<br>• act3 "Four hours of vigorous hydration" → aggressive IV hydration;<br>• param4 "Serum calcium is normal here" → dropped.<br>Keys and tokens unchanged | s08 #9, same pattern as the s07 PE bowtie |
+| `gpt_canonical_mc_sterile_field_048` stem (EN) | "turns away to this option question" → "turns away to answer a question". This is the only instance in the bank; ZH already read 回答问题 | s08 #11 |
+
+**Visual parity:** the receipt is `audit/visual-parity-rebaseline-2026-12-14T01-54-37-181Z/receipt.json`, with scope `rhythm_strip` and before-ref `11b6732`. One record (`ekg_b3_sata_08`, cause content) is removed; there are 0 added, 0 changed and 197 unchanged. The pinned promoted counts go 198→197 (`visual-parity-promoted.ts`, survey population) and question location 194→193, and the survey is regenerated.
+
+**Census:** only the expected topic movement and one fewer rhythm strip (197 visual artifacts).
+- Session units:
+  - Legal & Ethical Principles 74→73
+  - Discharge Planning & Handoff 48→49
+  - Mobility & Immobility 31→32
+  - Sleep & Rest 21→20
+  - Dosage Calculations 58→57
+  - Cardiovascular & Endocrine Medications 43→44
+  - RRP Laboratory & Diagnostic Tests 50→51
+  - RRP Maternal-Newborn 10→9
+  - Cardiovascular Disorders 93→94
+  - Renal & Gastrointestinal Disorders 48→47
+- Category totals are unchanged.
+
+**Learner history:** IDs and keys are preserved, and existing results stand. Stem or token text changes alter fingerprints for:
+- `ekg_b3_mc_03`;
+- `gpt_canonical_mc_sterile_field_048`;
+- `ekg_b3_sata_08` (visual removed);
+- the three code-status items (ZH only).
+
+**Checks:**
+- validate-bank, audit, audit:text-hygiene: identical to main;
+- census:check;
+- test:non-mcq-bias, test:schema-bank, test:topic-vocabulary, test:topic-population;
+- audit:topic-license (clean), test:topic-license;
+- test:storage-category-migration, test:highlight;
+- test:authorial-constraint-leakage, test:producer-vocabulary-leakage;
+- test:grading, test:exam-layout;
+- test-visuals;
+- build.
+
+**Render:** [docs/evidence/MAINT-2026-12-14-FB01-S08/README.md](docs/evidence/MAINT-2026-12-14-FB01-S08/README.md).
+
+**Independent review of r1 (`d9113c4`):** Workasaurus (relayed by Luke, 2026-12-14) RETURNED one clinical point: the lithium rationale. Everything else passed: the five topic moves, the code-translation sweep, the sterile-field stem, both ECG decisions, and the 44 scoped operations with keys, IDs, ordering and categories preserved. Workasaurus also ruled on held row 6: use 120 mL oral water. The r1 Mobitz screenshot showed the key labelled but a wrong option selected, so it was not proof of a keyed attempt; r2 replaces it.
+
+**r2, 13 operations ([claude](scripts/patches/2026-12-14-fb01-s08-r2-claude.ts), [gpt](scripts/patches/2026-12-14-fb01-s08-r2-gpt.ts)). Keys, tokens and IDs are unchanged.**
+- **`opus_case_lithium_toxicity_bowtie` (EN/ZH).** The overall rationale, cond1, act1, act3 and the strategy no longer cite "progressive neurotoxicity" or make dialysis depend on fluids failing. They now anchor the indication in the documented obtundation with severe neurotoxicity (myoclonus, fasciculations) and impaired eGFR. Extracorporeal treatment is recommended for decreased consciousness regardless of the lithium level (EXTRIP, https://www.extrip-workgroup.org/lithium), and IV fluids are supportive, not a gate. The thiazide interaction and aspiration wording from r1 stand.
+- **`gpt_visual_smoke_2026_06_12_matrix_io_totals_06` (s08 row 6).**
+  - The intake entry "PO ice chips 120 mL" becomes "PO water 120 mL". Raw ice chips are commonly counted at about half volume (OpenStax Clinical Nursing Skills 19.2), and this item tests arithmetic.
+  - The r1 byChoice now reads "IV fluid and oral water" / 口服饮水.
+  - Intake 720, output 575, net +145 and all keys are unchanged.
+  - Parity: [receipt](audit/visual-parity-rebaseline-2026-12-14T02-08-19-667Z/receipt.json), scope `io_record`, before-ref `d9113c4`: 1 changed (cause content), 196 unchanged.
+- **Render:** [r2/README.md](docs/evidence/MAINT-2026-12-14-FB01-S08/r2/README.md).
+- **Checks:** validate-bank, audit and audit:text-hygiene identical to main; census:check; test-visuals; build.
