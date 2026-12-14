@@ -56,6 +56,69 @@ The committed NGN item-type set is complete. Rationale/dyad scoring and an expli
 
 > Milestones dated **2026-06-23 and earlier** are archived in [`Archive/PROJECT-HISTORY-ARCHIVE.md`](Archive/PROJECT-HISTORY-ARCHIVE.md). Only the current arc (2026-06-24 onward) is kept here.
 
+### FULLBANK-01 Repair Waves: Shards s01, s06, s07 and the Astra Advisory Pass (Dec 12–13)
+
+FULLBANK-01 is the whole-bank Clanker campaign. Its packet and triage live in `/mnt/project-files/clanker/fullbank-01/`. These twelve PRs repair the real findings from Workasaurus standalone shard s01, the Instinct sweep, the Gemini agent benchmark and shards s06 and s07, plus the Codex Astra advisory pass. Astra earns no coverage credit. Claude produced every repair. Review was independent: Sol and GPT reviewed wave 1, and Workasaurus reviewed from #159 on. Luke approved each merge.
+
+- **Wave 1 (Dec 12; s01 and the sweep).**
+  - **#155, `2a7a7c2`, adrenal crisis.** `gemini_b1_05` is re-keyed from saline at 200 mL/hr to hydrocortisone. Saline may start alongside it, so neither treatment waits for the other. Ledger `MAINT-2026-12-12-FB01-ADRENAL`.
+  - **#157, `dec2fbf`, construction batch (12 items).**
+    - The drain blank grades only "4" under a stated q4h protocol.
+    - The `p7_09` row is walker-specific.
+    - The COPD case P2 cue is removed.
+    - Ledger `…-CONSTRUCT`.
+  - **#156, `3f396cb`, priority keys.**
+    - The ABG compensation numbers are now called estimates.
+    - The C. diff stem now supports its existing key.
+    - The keyed HIPAA photo option names the unauthorized disclosure, not the device. Every key ID is unchanged.
+    - Ledger `…-KEYS`.
+  - **#158, `1636c98`, 20 items of rationale, ZH and topic fixes.** These include PCV history in `p1_10` and acetone versus Kussmaul breathing in `case_dka_01`. Ledger `…-MAINT`.
+- **Gemini agent wave (Dec 13; benchmark and s06).**
+  - **#161, `99ca67a`.** `io_record` gains an optional `showTotals` field (default `true`). Five items that ask for a total no longer print it. Ledger `MAINT-2026-12-13-FB01-GAGENT-IO`.
+  - **#159, `4d04b11`, 19 items of rationale, ZH and topic fixes.**
+    - Chest-pain absence no longer rules out ischemia.
+    - ZH antiseptic is 消毒剂.
+    - The hypercalcemia matrix row r2 keeps its key but now reads furosemide after volume repletion for signs of fluid overload; the rationale says a loop diuretic is not routine calcium-lowering treatment.
+    - `gemini_c10_06` moves to Physiological Adaptation.
+    - Ledger `…-GAGENT`.
+  - **#160, `e81c2d0`, five construction cues.** These include the TB surgical mask, the anaphylaxis capnogram stem and the `ekg_b1_mc_10` caption. Ledger `…-GAGENT-CONSTRUCT`.
+  - **#162, `bba4a04`, `gemini_b1_02` Addison's.** Electrolyte monitoring replaces a blanket low-potassium diet. Ledger `…-ADDISON`.
+- **s07 and Astra (Dec 13).**
+  - **#163, `95bcdab`, rationale, ZH and topic batch.**
+    - The transfusion reaction wording is now "implicated unit".
+    - PE troponin is hedged.
+    - `vit_05` and `gemini_d8_06` move from RRP to Physiological Adaptation.
+    - Ledger `…-S07`.
+  - **#164, `e5241ec`, construction batch.**
+    - The enteral pump no longer prints VTBI.
+    - PCA no longer prints its 1-hour limit.
+    - The `ekg_b2_mc_05` strip is removed, so the pinned promoted visual counts go 199→198 and 195→194.
+    - The `ekg_b4_mc_03` and `cap_02` stems are rewritten. `cap_02` now says to presume esophageal placement until it is excluded.
+    - Ledger `…-S07-CONSTRUCT`.
+  - **#165, `11a6aa8`, nine Astra T1 text and arithmetic defects.** No scoring key changed, but two clozapine bowtie condition labels did. Ledger `…-ASTRA-T1`.
+  - **#166, `11b6732`, capnogram renderer.**
+    - It adds a dashed zero baseline, 0/10/20… mmHg labels and a grid anchored to zero, with an alignment regression test.
+    - 25 capnography visuals are rebaselined.
+    - Luke gave visual sign-off.
+    - Ledger `…-CAPNO-AXIS`.
+
+**Release checks:** a Pages deploy and the 72-check smoke, hosted and on `file://`, followed every merge window. All passed. The last runs were `release-smoke-1636c98/`, `release-smoke-e81c2d0/` and `release-smoke-11b6732/`. A separate release check by Workasaurus/Luke confirmed `11b6732` live and rendered `cap_02`, the rebreathing capnogram and the stripless adenosine item.
+
+**Held, not repaired:**
+- the hypermagnesemia matrix, which is split out of #165 for authoring and carries 2.6 mmol/L;
+- Braden's all-"Increased risk" matrix;
+- the s07 clinical calls (digoxin, seizure order, MI morphine);
+- item-by-item protocol-in-stem repairs;
+- Astra's T2 clinical calls and T2-safety queue;
+- the clozapine P5 ordering question;
+- Reye "always".
+
+**Lessons:**
+- Every one of these PRs appends to `BANK-REVIEW-LEDGER.md`. Merge one at a time, then reconcile the ledger and census with a merge commit that keeps both entries. Don't commit census changes that are only volatile stamps.
+- If a visual's removal leaves the answer unchanged, remove the visual. Removing a promoted visual means updating the pinned parity counts and the survey.
+- A renderer change goes in its own commit before its parity rebaseline, so the receipt can attribute each changed record.
+- A merge redeploys Pages, so nothing merges while a finder run is open on the frozen build.
+
 ### P5 Stage-Split Round: HIPAA Options and Six Cases (Dec 11–12)
 
 Luke merged seven P5 authoring PRs. Each is a preconditioned field patch on one parent, with a ledger entry, GPT Pro and Gemini Neon review, and a build-bound render packet under `docs/evidence/`. Claude authored the HIPAA cases, wound teach-back and pressure injury. Codex authored SCC, TPN and warfarin from Claude's brief (`AgentCommons/clanker-p5-triage/CODEX-BRIEF-STAGE-SPLIT-SCC-TPN-WARFARIN-2026-12-11.md`), and Claude revised them after review.
