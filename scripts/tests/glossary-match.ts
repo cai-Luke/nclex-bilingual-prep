@@ -17,6 +17,8 @@ assert.deepEqual(hits("Standard Precautions apply; CAUTI risk.", "CAUTI"), ["CAU
 assert.deepEqual(hits("NSTEMI and STEMI differ.", "STEMI"), ["STEMI"]);
 assert.deepEqual(hits("Dehydration differs from hydration.", "hydration"), ["hydration"]);
 assert.deepEqual(hits("Phosphate and a pH of 7.30.", "pH"), ["pH"]);
+// A term ending in a short word must end there too (opus_icit_case_01).
+assert.deepEqual(hits("Elevated troponin in a patient; troponin I is 0.9 ng/mL.", "troponin I"), ["troponin I"]);
 
 // Suffixes still match: plural abbreviations and inflected ordinary words.
 assert.deepEqual(hits("Avoid NSAIDs and MAOIs.", "NSAID", "MAOI"), ["NSAID", "MAOI"]);

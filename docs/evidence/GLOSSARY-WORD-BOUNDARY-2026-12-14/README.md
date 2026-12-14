@@ -8,7 +8,7 @@ The fix is in `src/glossaryMatch.ts`:
 - Ordinary words still take suffixes, as in "restraints" or "late decelerations".
 - Matching stays case-insensitive.
 
-Bank survey: 11,080 matches existed before. 64 of them stop matching, and all 64 began inside a word. Examples are "dic" in "indicates", "iv" in "deliver", "cauti" in "Precautions", "STEMI" in "NSTEMI", "hydration" in "dehydration" and "dermis" in "epidermis". No match that starts at a word boundary is lost. `scripts/tests/glossary-match.ts` (`npm run test:glossary-match`) pins the cases and re-checks every canonical bank.
+Bank survey: 11,080 matches existed before and 11,016 remain, with no new ones. Of the 64 removed, 63 began inside a word. The 64th was a false trailing-boundary match: "troponin I" inside "troponin in a patient" (`opus_icit_case_01`). Examples are "dic" in "indicates", "iv" in "deliver", "cauti" in "Precautions", "STEMI" in "NSTEMI", "hydration" in "dehydration" and "dermis" in "epidermis". No wanted highlight is lost (independently confirmed by Workasaurus at r1). `scripts/tests/glossary-match.ts` (`npm run test:glossary-match`) pins the cases and re-checks every canonical bank.
 
 Render: the item was built from this branch and opened from `dist/index.html` over `file://` in Preview Lab (`?dev=1`, Newest). Every matrix row was answered, then Submit was pressed. The script is `glossary-check.mjs`.
 
