@@ -94,6 +94,7 @@ import { STANDALONE_SPLIT_VISUAL_KINDS, getVisibleCaseStages, usesStandaloneVisu
 import { useAppUpdate } from "./appUpdate";
 import { formatAppBuildDiagnostic } from "../lib/app-update-core";
 import type { AppBuildInfo } from "../lib/app-build-info";
+import { glossaryExpression } from "./glossaryMatch";
 import type {
   AdaptiveSessionSnapshot,
   AnswerEvent,
@@ -4481,11 +4482,9 @@ function GlossaryText({
   onTerm?: TermSelectHandler;
 }) {
   if (!onTerm || glossary.length === 0) return <>{text}</>;
-  const terms = glossary
-    .filter((term) => term.termEn.trim().length > 0)
-    .sort((left, right) => right.termEn.length - left.termEn.length);
-  if (terms.length === 0) return <>{text}</>;
-  const expression = new RegExp(`(${terms.map((term) => escapeRegex(term.termEn)).join("|")})`, "gi");
+  const terms = glossary.filter((term) => term.termEn.trim().length > 0);
+  const expression = glossaryExpression(terms);
+  if (!expression) return <>{text}</>;
   const parts = text.split(expression);
   return (
     <>
@@ -5199,7 +5198,6 @@ const updateAdaptiveAfterAnswer = (adaptive: AdaptiveSessionSnapshot, question: 
 
 const uniqueSorted = (values: string[]) => Array.from(new Set(values)).sort((left, right) => left.localeCompare(right));
 
-const escapeRegex = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 // Tracks the last single-tap utterance so that re-tapping the *same* text
 // alternates the playback rate (normal -> 0.8x -> normal ...). Playing any new
