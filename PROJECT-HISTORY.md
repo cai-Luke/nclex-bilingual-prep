@@ -78,7 +78,7 @@ FULLBANK-01 is the whole-bank Clanker campaign. Its packet and triage live in `/
   - **#159, `4d04b11`, 19 items of rationale, ZH and topic fixes.**
     - Chest-pain absence no longer rules out ischemia.
     - ZH antiseptic is 消毒剂.
-    - The hypercalcemia matrix keys a loop diuretic only after volume repletion.
+    - The hypercalcemia matrix row r2 keeps its key but now reads furosemide after volume repletion for signs of fluid overload; the rationale says a loop diuretic is not routine calcium-lowering treatment.
     - `gemini_c10_06` moves to Physiological Adaptation.
     - Ledger `…-GAGENT`.
   - **#160, `e81c2d0`, five construction cues.** These include the TB surgical mask, the anaphylaxis capnogram stem and the `ekg_b1_mc_10` caption. Ledger `…-GAGENT-CONSTRUCT`.
