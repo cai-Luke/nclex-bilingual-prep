@@ -5148,3 +5148,23 @@ The other six `io_record` items ask the learner to interpret the balance, not co
   - Parity: [receipt](audit/visual-parity-rebaseline-2026-12-14T02-08-19-667Z/receipt.json), scope `io_record`, before-ref `d9113c4`: 1 changed (cause content), 196 unchanged.
 - **Render:** [r2/README.md](docs/evidence/MAINT-2026-12-14-FB01-S08/r2/README.md).
 - **Checks:** validate-bank, audit and audit:text-hygiene identical to main; census:check; test-visuals; build.
+
+## MAINT-2026-12-15-FB01-REWRITE-D — Exact lithium report limits and boundary regression tests
+
+**Producer** — Codex / Astra. **Independent review** — pending, Workasaurus. **Findings** — `clanker/fullbank-01/repairs/HELD-CALLS-DISPOSITIONS-2026-12-15.md` as relayed in the released group D brief.
+
+**Scope** — 8 preconditioned `setValue` operations through `scripts/patch-raw.ts` in canonical mode with this ledger ID as the reason. [`2026-12-15-fb01-rewrite-d-gemini.ts`](scripts/patches/2026-12-15-fb01-rewrite-d-gemini.ts) (8).
+
+| Item | Change (EN/ZH) and scoring | Source |
+|---|---|---|
+| `gen_psi_batch2_05` | Use the supplied institutional reference for a 12-hour trough, separate the result from the interval and avoid a toxicity cliff. Keep b1 = 0.6 and b2 = 1.2 mEq/L. Both numeric tolerances change from ±0.1 to 0. Add 11 real-item cases in `scripts/tests/grading.ts`. | [Michigan Medicine MLabs](https://mlabs.umich.edu/tests/lithium), [ISBD/IGSLI](https://pmc.ncbi.nlm.nih.gov/articles/PMC6688930/), [Lithium label](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=59d0e8e3-bc0b-0cc1-e063-6394a90a0a6d) |
+
+All item IDs, categories, topics and item types are preserved. All other keys and IDs are unchanged.
+
+**Census** — No inventory or visual changes. No regeneration.
+
+**Learner history** — The stem, prompts and tolerance changes alter this item's fingerprint. Stored results remain as submitted. Changed fingerprints can flag earlier attempts for review.
+
+**Checks** — Passed `validate-bank -- banks/*.json` (13/13), `audit` and `audit:text-hygiene` (both byte-identical to the pinned base, including existing warnings), `census:check`, `test:schema-bank`, `test:non-mcq-bias`, `test:grading`, `test:highlight`, `test:bowtie`, `coverage-report`, `npx tsc -b --pretty false` and `build` including build identity.
+
+**Render** — [Keyed bilingual screenshots and fingerprints](docs/evidence/MAINT-2026-12-15-FB01-REWRITE-D/README.md).

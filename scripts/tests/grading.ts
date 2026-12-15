@@ -279,4 +279,35 @@ assert.deepEqual(
   );
 }
 
+// FB01 D: protect the actual report limits against either blank regaining a tolerance.
+{
+  const file = join(import.meta.dirname, "..", "..", "banks", "gemini-canonical.json");
+  const bank: { questions: Question[] } = JSON.parse(readFileSync(file, "utf8"));
+  const item = bank.questions.find((q) => q.id === "gen_psi_batch2_05");
+  assert.ok(item?.itemType === "fill_in_blank", "expected the lithium report item");
+  const cases: [string, string, number][] = [
+    ["0.6", "1.2", 2],
+    [".6", "1.20", 2],
+    ["0.60", "1.2", 2],
+    ["0.5", "1.2", 1],
+    ["0.59", "1.2", 1],
+    ["0.61", "1.2", 1],
+    ["0.6", "1.19", 1],
+    ["0.6", "1.21", 1],
+    ["0.6", "1.3", 1],
+    ["0.5", "1.3", 0],
+    ["1.2", "0.6", 0],
+  ];
+  for (const [b1, b2, earned] of cases) {
+    const answer = { blanks: { b1, b2 } };
+    const context: string = `${item.id} lower=${b1}, upper=${b2}`;
+    assert.deepEqual(scoreQuestion(item, answer), { earned, possible: 2 }, context);
+    assert.equal(gradeQuestion(item, answer), earned === 2, context);
+  }
+  assert.deepEqual(item.blanks.map((b) => [b.id, b.numeric?.value, b.numeric?.tolerance]), [
+    ["b1", 0.6, 0],
+    ["b2", 1.2, 0],
+  ]);
+}
+
 console.log("grading tests passed");
