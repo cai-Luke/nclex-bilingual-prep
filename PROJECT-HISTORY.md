@@ -56,6 +56,28 @@ The committed NGN item-type set is complete. Rationale/dyad scoring and an expli
 
 > Milestones dated **2026-06-23 and earlier** are archived in [`Archive/PROJECT-HISTORY-ARCHIVE.md`](Archive/PROJECT-HISTORY-ARCHIVE.md). Only the current arc (2026-06-24 onward) is kept here.
 
+### FULLBANK-01 Shard s08 Repairs and Glossary Word Boundaries (Dec 14)
+
+Claude produced all three PRs. Workasaurus reviewed them to r2 and Neon accepted the final heads; Luke approved the merges.
+
+- **#167, `8d5f8a1`.** The PROJECT-HISTORY entry for #155–#166 below.
+- **#168, `617aa66`, s08 content batch.** Ledger `MAINT-2026-12-14-FB01-S08`.
+  - **Topics:** five moves.
+  - **ECG strips:** the `ekg_b3_sata_08` strip is removed, because the stem gives the block and the rate. The pinned promoted visual counts go 198→197 and 194→193. The `ekg_b3_mc_03` stem no longer describes the Wenckebach pattern, so the learner reads it from the strip.
+  - **ZH code status:** 代码状态 → 抢救状态, plus the related 代码 fixes.
+  - **Lithium bowtie:** the dialysis indication is anchored in the documented obtundation (EXTRIP), with IV fluids supportive rather than a gate.
+  - **Sterile field:** the stem's "this option question" is fixed.
+  - **`matrix_io_totals_06`:** records 120 mL PO water instead of ice chips. Totals and keys are unchanged.
+- **#169, `bb5d9fb`, glossary help.** Terms must start at a word boundary. A term whose last word is an abbreviation must also end at one. This fixes "ECT" lighting up inside "electroconvulsive" and "expected". `test:glossary-match` checks every canonical bank. A follow-up stops a single-letter abbreviation from taking a plural "s", so "troponin I" no longer matches "troponin is".
+
+**Release checks:** Pages is live at `bb5d9fb`. The smoke passed 72/72 hosted and 72/72 on `file://` (`release-smoke-bb5d9fb/`).
+
+**Held:**
+- s08 rows 13 and 14;
+- the hypermagnesemia and Braden matrices;
+- the s07 clinical calls;
+- Astra's T2 calls and its 193 T2-safety rows.
+
 ### FULLBANK-01 Repair Waves: Shards s01, s06, s07 and the Astra Advisory Pass (Dec 12–13)
 
 FULLBANK-01 is the whole-bank Clanker campaign. Its packet and triage live in `/mnt/project-files/clanker/fullbank-01/`. These twelve PRs repair the real findings from Workasaurus standalone shard s01, the Instinct sweep, the Gemini agent benchmark and shards s06 and s07, plus the Codex Astra advisory pass. Astra earns no coverage credit. Claude produced every repair. Review was independent: Sol and GPT reviewed wave 1, and Workasaurus reviewed from #159 on. Luke approved each merge.
