@@ -5184,3 +5184,11 @@ All item IDs, categories, topics and item types are preserved. All other keys an
 **Key and learner history** — `b1` changes from 0.6 mEq/L to 12 h with zero tolerance. Removing `b2` (1.2 mEq/L) reduces new attempts from two possible points to one. The item ID stays the same. Last set preserves earlier scores and flags the changed fingerprint. Saved answers containing `b2` fail the current ID check.
 
 **Census and checks** — No inventory or visual change. All 13 banks validated. Both audits matched the pinned base, including existing warnings. Census check, grading, schema, bias, highlight, bowtie, review memory, visuals, coverage, TypeScript and production build passed. [Offline screenshots, 11 input cases and fingerprints](docs/evidence/MAINT-2026-12-15-FB01-REWRITE-D/r2/README.md).
+
+### r3 — Name the governing label
+
+**Producer** — Claude, applying the reviewer's wording. Luke approved a wording-only fix and a branch push on 2026-12-15. **Independent review** — Workasaurus (GPT Pro) RETURNed r2 at `b16a680` with one blocker: the stem left the formulation and label implicit. Capsule PI §2.3 gives 12 h, but extended-release labeling gives 8–12 h. Pinned review: ChatGPT 6b21b873 (relayed by Luke). Workasaurus's targeted re-review of the r3 head is pending.
+
+**Scope** — [Two preconditioned `replaceText` operations](scripts/patches/2026-12-15-fb01-rewrite-d-r3-gemini.ts) change only the final sentence of the EN and ZH stem, using the reviewer's text. The key (12 h), the zero tolerance, the prompt, the rationale and the strategy are unchanged. No grader change was made; the shared parseFloat junk-input behavior is a separate backlog item.
+
+**Checks** — All 13 banks validated. Both audits are byte-identical to r2. These passed: census check, schema, grading, bias, highlight, bowtie, review memory, visuals and build. The fingerprint changed again (`74614a08…` → `c2c6a3ad…`). [Offline render and details](docs/evidence/MAINT-2026-12-15-FB01-REWRITE-D/r3/README.md).
