@@ -5148,3 +5148,27 @@ The other six `io_record` items ask the learner to interpret the balance, not co
   - Parity: [receipt](audit/visual-parity-rebaseline-2026-12-14T02-08-19-667Z/receipt.json), scope `io_record`, before-ref `d9113c4`: 1 changed (cause content), 196 unchanged.
 - **Render:** [r2/README.md](docs/evidence/MAINT-2026-12-14-FB01-S08/r2/README.md).
 - **Checks:** validate-bank, audit and audit:text-hygiene identical to main; census:check; test-visuals; build.
+
+## MAINT-2026-12-15-FB01-REWRITE-B — Emergency responses, adult START and feeding-tube verification
+
+**Producer** — Codex / Astra. **Independent review** — pending, Workasaurus. **Findings** — `clanker/fullbank-01/repairs/HELD-CALLS-DISPOSITIONS-2026-12-15.md` as relayed in the released group B brief.
+
+**Scope** — 54 preconditioned `setValue` operations through `scripts/patch-raw.ts` in canonical mode with this ledger ID as the reason. [`2026-12-15-fb01-rewrite-b-gemini.ts`](scripts/patches/2026-12-15-fb01-rewrite-b-gemini.ts) (30), [`2026-12-15-fb01-rewrite-b-visual.ts`](scripts/patches/2026-12-15-fb01-rewrite-b-visual.ts) (24).
+
+| Item | Change (EN/ZH) and scoring | Source |
+|---|---|---|
+| `trad_ppt_14` | Vancomycin C → B. Stop and assess ABCs and vitals first. Reserve restart for an assessed, resolved infusion reaction under orders or protocol. Distinguish anaphylaxis. | [UCSF](https://idmp.ucsf.edu/VIRGuideline) |
+| `rhy_vtach_001` | Pulseless VT onset only. A,B,C,F → A,B,F. Drop immediate epinephrine C from the key. Use the strip to select unsynchronized defibrillation alongside CPR and ventilation. | [AHA 2025 arrest algorithm](https://www.heart.org/-/media/CPR-Files/CPR-Guidelines-Files/2025-Algorithms/Algorithm-ACLS-CA-250527.pdf) |
+| `ekg_b4_sata_07` | VF onset only. A,B,C,E → A,B,C. E now means giving epinephrine at collapse. Both arrest items distinguish preparation from later administration during CPR following shock two. | [AHA 2025 arrest algorithm](https://www.heart.org/-/media/CPR-Files/CPR-Guidelines-Files/2025-Algorithms/Algorithm-ACLS-CA-250527.pdf) |
+| `trad_batchB_24` | Explicit adult START. C → D because the breathing patient cannot follow commands. Explain persistent apnea after airway repositioning separately. | [HHS START](https://chemm.hhs.gov/incident-primer/triage/start-triage), [USFA field guide](https://www.usfa.fema.gov/downloads/pdf/publications/field_operations_guide.pdf#page=204) |
+| `gen_rrp_batch1_09` | Keep ordered response. A→B→C→D becomes A→C→B→D across initial radiographic clearance, baseline marking, a later check and response to suspected displacement. Air auscultation is excluded from all steps. | [AACN](https://www.aacn.org/clinical-resources/practice-alerts/initial-and-ongoing-verification-of-feeding-tube-placement-in-adults), [AACN recommendations](https://www.aacn.org/newsroom/feeding-tube-placement) |
+
+All item IDs, categories, topics and item types are preserved. All other keys and IDs are unchanged.
+
+**Census** — No inventory or visual changes. No regeneration.
+
+**Learner history** — All five fingerprints changed. Stored results remain as submitted. Changed fingerprints can flag earlier attempts for review.
+
+**Checks** — Passed `validate-bank -- banks/*.json` (13/13), `audit` and `audit:text-hygiene` (both byte-identical to the pinned base, including existing warnings), `census:check`, `test:schema-bank`, `test:non-mcq-bias`, `test:grading`, `test:highlight`, `test:bowtie`, `test-visuals`, `coverage-report`, `npx tsc -b --pretty false` and `build` including build identity.
+
+**Render** — [Keyed bilingual screenshots and fingerprints](docs/evidence/MAINT-2026-12-15-FB01-REWRITE-B/README.md).
