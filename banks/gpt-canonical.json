@@ -5961,42 +5961,42 @@
       "difficulty": "medium",
       "ngnSkill": "analyze_cues",
       "stem": {
-        "en": "For each assessment finding in a client with an asthma exacerbation, select whether it is expected in moderate distress or indicates deterioration.",
-        "zh": "针对哮喘急性加重患者的每项评估发现，选择其属于中度窘迫的预期表现还是提示病情恶化。"
+        "en": "In primary care, the nurse assesses adults with acute asthma exacerbations. Each row describes a different client. Use the most concerning feature to classify the presentation. Assume there are no other severe features.",
+        "zh": "在基层医疗机构，护士评估多名哮喘急性发作的成人。每行描述一名不同的患者。请依据最严重的表现判断发作程度，假设无其他重症表现。"
       },
       "matrix": {
         "rows": [
           {
             "id": "r1",
-            "en": "Wheezing and speaking in short phrases.",
-            "zh": "喘鸣，并只能短句说话。"
+            "en": "Alert, speaking in phrases with expiratory wheezing and breathing 26 times/min.",
+            "zh": "神志清醒，能说短语，呼气时有哮鸣音，呼吸每分钟 26 次。"
           },
           {
             "id": "r2",
-            "en": "Sudden absence of breath sounds with increasing fatigue.",
-            "zh": "呼吸音突然消失并疲劳加重。"
+            "en": "Very little air movement, a silent chest and blue lips.",
+            "zh": "气流极弱，出现静默胸和口唇发绀。"
           },
           {
             "id": "r3",
-            "en": "Use of accessory muscles.",
-            "zh": "使用辅助呼吸肌。"
+            "en": "Alert, prefers sitting up and has a peak expiratory flow of 60% of personal best.",
+            "zh": "神志清醒，喜欢坐位，呼气峰流量为个人最佳值的 60%。"
           },
           {
             "id": "r4",
-            "en": "Drowsiness and rising carbon dioxide level.",
-            "zh": "嗜睡且二氧化碳水平升高。"
+            "en": "Becoming drowsy despite less audible wheezing.",
+            "zh": "哮鸣音减弱，但患者逐渐嗜睡。"
           }
         ],
         "columns": [
           {
             "id": "c2",
-            "en": "Deterioration",
-            "zh": "病情恶化"
+            "en": "Severe or life-threatening",
+            "zh": "重度或危及生命"
           },
           {
             "id": "c1",
-            "en": "Moderate distress",
-            "zh": "中度窘迫"
+            "en": "Moderate",
+            "zh": "中度"
           }
         ],
         "selectionMode": "single_per_row"
@@ -6029,51 +6029,51 @@
       ],
       "rationale": {
         "correct": {
-          "en": "Wheezing, short phrases, and accessory muscle use are concerning but common in moderate exacerbation. Silent chest, fatigue, drowsiness, and carbon dioxide retention signal impending respiratory failure.",
-          "zh": "喘鸣、短句说话和使用辅助呼吸肌令人担忧，但可见于中度急性加重。胸部无声、疲劳、嗜睡和二氧化碳潴留提示即将发生呼吸衰竭。"
+          "en": "Speaking in phrases or a peak expiratory flow of 60% of personal best fits a moderate presentation in the absence of severe signs. A silent chest can reflect critically reduced airflow. Cyanosis or drowsiness signals immediate danger to life and requires emergency escalation.",
+          "zh": "无重症表现时，能说短语或呼气峰流量为个人最佳值的 60% 符合中度发作。静默胸可提示气流严重受限。发绀或嗜睡提示生命受到直接威胁，应立即启动急救。"
         },
         "byChoice": [
           {
             "refId": "r1",
-            "en": "Wheezing and short phrases show distress but not necessarily failure.",
-            "zh": "喘鸣和短句说话显示窘迫，但不一定已衰竭。"
+            "en": "Phrase speech, wheezing and this increased respiratory rate fit a moderate pattern in an alert adult without severe features.",
+            "zh": "该成人神志清醒，能说短语，有哮鸣音且呼吸增快，无重症表现，符合中度发作。"
           },
           {
             "refId": "r2",
-            "en": "A silent chest can mean air movement is severely reduced.",
-            "zh": "胸部无声可能意味着气流严重减少。"
+            "en": "A silent chest with cyanosis indicates life-threatening airflow limitation and oxygenation failure.",
+            "zh": "静默胸伴发绀提示气流严重受限、氧合障碍，危及生命。"
           },
           {
             "refId": "r3",
-            "en": "Accessory muscle use is expected with increased work of breathing.",
-            "zh": "呼吸做功增加时可见辅助呼吸肌使用。"
+            "en": "A peak flow of 60% falls within the moderate range of 50–70% of personal best in this setting.",
+            "zh": "在此情境下，呼气峰流量为个人最佳值的 60%，处于中度发作的 50% 至 70% 范围内。"
           },
           {
             "refId": "r4",
-            "en": "Drowsiness and rising carbon dioxide suggest ventilatory failure.",
-            "zh": "嗜睡和二氧化碳升高提示通气衰竭。"
+            "en": "Drowsiness is life-threatening even when wheezing becomes quieter. Check for respiratory failure immediately.",
+            "zh": "即使哮鸣音减弱，嗜睡仍提示生命危险，应立即评估有无呼吸衰竭。"
           }
         ]
       },
       "testTakingStrategy": {
-        "en": "In asthma, less wheezing with worse appearance can be more dangerous than loud wheezing.",
-        "zh": "哮喘题中，喘鸣减少但状态更差可能比响亮喘鸣更危险。"
+        "en": "Check alertness, color and air movement before interpreting wheeze intensity. A dangerous feature takes priority over milder findings.",
+        "zh": "判断哮鸣音强弱前，先看意识、肤色和气流情况。出现危险征象时应以最严重的表现为准。"
       },
       "glossary": [
         {
-          "termEn": "accessory muscles",
-          "termZh": "辅助呼吸肌",
-          "defZh": "呼吸困难时帮助胸廓扩张的颈部和胸部肌肉。"
+          "termEn": "peak expiratory flow",
+          "termZh": "呼气峰流量",
+          "defZh": "用力呼气时达到的最高气流速度。"
         },
         {
-          "termEn": "carbon dioxide retention",
-          "termZh": "二氧化碳潴留",
-          "defZh": "通气不足导致二氧化碳在血中升高。"
+          "termEn": "cyanosis",
+          "termZh": "发绀",
+          "defZh": "皮肤或黏膜呈青紫色的表现。"
         },
         {
           "termEn": "silent chest",
-          "termZh": "胸部无声",
-          "defZh": "气流极少导致听不到呼吸音的危险表现。"
+          "termZh": "静默胸",
+          "defZh": "气流极度减少，听诊几乎听不到呼吸音的危重表现。"
         }
       ]
     },
@@ -9725,30 +9725,30 @@
       "difficulty": "medium",
       "ngnSkill": "take_action",
       "stem": {
-        "en": "A client is admitted with suspected bacterial meningitis. Classify each nursing action.",
-        "zh": "一位疑似细菌性脑膜炎患者入院。请对每项护理行动进行分类。"
+        "en": "An adult is admitted with suspected meningococcal meningitis. Effective antibiotics are about to begin. Classify each nursing action for this client.",
+        "zh": "一名疑似脑膜炎奈瑟菌性脑膜炎的成人入院，即将开始有效的抗菌治疗。请判断针对该患者的各项护理措施是否恰当。"
       },
       "matrix": {
         "rows": [
           {
             "id": "r1",
-            "en": "Place the client on droplet precautions.",
-            "zh": "对患者实施飞沫隔离。"
+            "en": "Add Droplet Precautions to Standard Precautions on admission.",
+            "zh": "入院时在标准预防基础上加用飞沫预防措施。"
           },
           {
             "id": "r2",
-            "en": "Wear a surgical mask when providing close care.",
-            "zh": "近距离护理时佩戴外科口罩。"
+            "en": "Put on a surgical mask when entering the client’s room.",
+            "zh": "进入患者病室时戴外科口罩。"
           },
           {
             "id": "r3",
-            "en": "Use only standard precautions because meningitis is not transmissible.",
-            "zh": "仅使用标准预防，因为脑膜炎不会传播。"
+            "en": "Use Standard Precautions alone as soon as the first antibiotic dose is given.",
+            "zh": "给予首剂抗菌药物后立即改为仅采取标准预防措施。"
           },
           {
             "id": "r4",
-            "en": "Limit close exposure until effective therapy has been initiated per policy.",
-            "zh": "按政策在有效治疗开始前限制近距离暴露。"
+            "en": "Continue Droplet Precautions with Standard Precautions until 24 hours of effective antibiotic therapy have elapsed.",
+            "zh": "在有效抗菌治疗开始后的 24 小时内持续采取飞沫预防和标准预防措施。"
           }
         ],
         "columns": [
@@ -9793,46 +9793,51 @@
       ],
       "rationale": {
         "correct": {
-          "en": "Suspected bacterial meningitis requires droplet precautions in addition to standard precautions. Close-care masking and limiting exposure reduce transmission risk.",
-          "zh": "疑似细菌性脑膜炎除标准预防外还需要飞沫隔离。近距离护理佩戴口罩并限制暴露可降低传播风险。"
+          "en": "Suspected meningococcal disease calls for Standard plus Droplet Precautions through the first 24 hours of effective antibiotic therapy. Continue Standard Precautions afterward. Isolation duration depends on the organism. Evaluate qualifying close contacts separately for antibiotic prophylaxis.",
+          "zh": "疑似脑膜炎奈瑟菌感染时，应同时采取标准预防和飞沫预防措施，直至有效抗菌治疗满 24 小时。之后仍须执行标准预防。隔离时长取决于病原体。应另行评估符合暴露条件的密切接触者是否需要预防性使用抗菌药物。"
         },
         "byChoice": [
           {
             "refId": "r1",
-            "en": "Droplet precautions are appropriate for suspected bacterial meningitis.",
-            "zh": "疑似细菌性脑膜炎适合实施飞沫隔离。"
+            "en": "Start droplet protection on suspicion because respiratory secretions can transmit meningococci.",
+            "zh": "怀疑感染时就应采取飞沫预防措施，因为呼吸道分泌物可传播脑膜炎奈瑟菌。"
           },
           {
             "refId": "r2",
-            "en": "A surgical mask protects staff during close contact.",
-            "zh": "近距离接触时外科口罩可保护工作人员。"
+            "en": "A surgical mask on room entry provides droplet protection. An unprotected exposure to respiratory secretions requires a separate assessment.",
+            "zh": "进入病室时戴外科口罩有助于防护飞沫。若在无防护下接触呼吸道分泌物，需另行评估。"
           },
           {
             "refId": "r3",
-            "en": "Standard precautions alone are not sufficient for suspected bacterial meningitis.",
-            "zh": "疑似细菌性脑膜炎仅标准预防不足。"
+            "en": "The first dose starts the interval only if the antibiotic is effective. Droplet Precautions still apply.",
+            "zh": "只有抗菌药物有效时，首剂才标志着计时开始。此时仍需飞沫预防。"
           },
           {
             "refId": "r4",
-            "en": "Reducing close exposure is consistent with droplet-precaution practice.",
-            "zh": "减少近距离暴露符合飞沫隔离实践。"
+            "en": "Count 24 hours from the start of effective therapy for meningococcal disease.",
+            "zh": "脑膜炎奈瑟菌感染的 24 小时应从有效治疗开始时算起。"
           }
         ]
       },
       "testTakingStrategy": {
-        "en": "Match respiratory-spread infections to droplet or airborne precautions based on the route of transmission.",
-        "zh": "根据传播途径，将呼吸道传播感染对应到飞沫或空气隔离。"
+        "en": "Identify the suspected organism and when effective treatment began. Consider exposure management as a separate decision.",
+        "zh": "先明确疑似病原体及有效治疗开始的时间，再单独判断暴露后应采取的措施。"
       },
       "glossary": [
         {
-          "termEn": "bacterial meningitis",
-          "termZh": "细菌性脑膜炎",
-          "defZh": "细菌感染脑膜导致的严重炎症。"
+          "termEn": "meningococcal meningitis",
+          "termZh": "脑膜炎奈瑟菌性脑膜炎",
+          "defZh": "由脑膜炎奈瑟菌引起的脑膜炎。"
         },
         {
-          "termEn": "droplet precautions",
-          "termZh": "飞沫隔离",
-          "defZh": "用于防止较大呼吸道飞沫传播的隔离措施。"
+          "termEn": "Droplet Precautions",
+          "termZh": "飞沫预防",
+          "defZh": "为减少呼吸道飞沫传播而在标准预防基础上增加的防护措施。"
+        },
+        {
+          "termEn": "prophylaxis",
+          "termZh": "预防性用药",
+          "defZh": "此处指为符合暴露条件的接触者使用抗菌药物以预防发病。"
         }
       ]
     },
@@ -115507,8 +115512,8 @@
       },
       "rationale": {
         "correct": {
-          "en": "The client has SGLT2 inhibitor-associated ketoacidosis despite a glucose below the level commonly expected in classic DKA. Empagliflozin should be withheld and the client needs urgent ketoacidosis treatment with prescribed fluids and insulin. Ketones/anion gap and potassium are essential response and safety parameters.",
-          "zh": "尽管血糖低于经典 DKA 常见水平，患者仍符合 SGLT2 抑制剂相关酮症酸中毒。应停用恩格列净，并紧急按医嘱给予补液和胰岛素治疗。酮体/阴离子间隙和血钾是关键疗效与安全指标。"
+          "en": "Empagliflozin use, ketosis and metabolic acidosis with glucose 168 mg/dL suggest euglycemic diabetic ketoacidosis. Hold empagliflozin and seek urgent treatment. Begin prescribed IV fluids with dextrose from the outset. Check potassium and correct significant hypokalemia before starting insulin. Run dextrose concurrently with insulin from its first dose.",
+          "zh": "服用恩格列净期间出现酮症和代谢性酸中毒，血糖为 168 mg/dL，提示血糖不显著升高的糖尿病酮症酸中毒。应暂缓使用恩格列净并紧急求治。从一开始就遵医嘱静脉补液并给予葡萄糖。使用胰岛素前检查血钾并纠正明显低钾血症。从首剂胰岛素起就应同时输注葡萄糖。"
         },
         "byChoice": [
           {
@@ -115533,8 +115538,8 @@
           },
           {
             "refId": "a2",
-            "en": "Prescribed IV fluids and insulin address dehydration and ketone production; dextrose may be needed as glucose falls.",
-            "zh": "医嘱静脉补液和胰岛素可纠正脱水并抑制酮体生成；血糖下降时可能需要葡萄糖。"
+            "en": "Insulin suppresses ketone production. Give dextrose concurrently from the start of insulin therapy to reduce hypoglycemia risk. Do not wait for glucose to fall.",
+            "zh": "胰岛素抑制酮体生成。从开始使用胰岛素时就应同时输注葡萄糖以降低低血糖风险，无须等待血糖下降。"
           },
           {
             "refId": "a3",
@@ -115548,13 +115553,13 @@
           },
           {
             "refId": "p1",
-            "en": "Falling ketones and closure of the anion gap indicate resolution of ketoacidosis.",
-            "zh": "酮体下降和阴离子间隙闭合提示酮症酸中毒缓解。"
+            "en": "Assess resolution with blood beta-hydroxybutyrate plus venous pH or bicarbonate. The anion gap alone can mislead after fluid treatment.",
+            "zh": "应结合血 β-羟丁酸和静脉血 pH 或碳酸氢盐判断酮症酸中毒是否缓解。补液后单看阴离子间隙可能产生误判。"
           },
           {
             "refId": "p2",
-            "en": "Insulin shifts potassium intracellularly, so potassium requires close monitoring and replacement as prescribed.",
-            "zh": "胰岛素使钾进入细胞，因此需要密切监测并按医嘱补钾。"
+            "en": "Insulin lowers serum potassium. If potassium is below 3.5 mmol/L, replace it as prescribed and delay insulin until it exceeds 3.5 mmol/L. Keep monitoring throughout treatment.",
+            "zh": "胰岛素会降低血钾。若血钾低于 3.5 mmol/L，应遵医嘱补钾，待血钾高于 3.5 mmol/L 后再使用胰岛素，并在治疗期间持续监测。"
           },
           {
             "refId": "p3",
@@ -115569,8 +115574,8 @@
         ]
       },
       "testTakingStrategy": {
-        "en": "Do not let a glucose below 250 mg/dL distract from ketones, high-anion-gap acidosis, and SGLT2 inhibitor exposure.",
-        "zh": "不要因为血糖低于 250 mg/dL 而忽视酮体、高阴离子间隙酸中毒和 SGLT2 抑制剂暴露。"
+        "en": "Recognize ketosis and acidosis even when glucose is only mildly elevated. Check potassium before insulin and plan dextrose with the first insulin dose.",
+        "zh": "即使血糖仅轻度升高，也要识别酮症和酸中毒。使用胰岛素前检查血钾，并从首剂胰岛素起同时给予葡萄糖。"
       },
       "glossary": [
         {
@@ -115579,14 +115584,19 @@
           "defZh": "通过增加尿糖排泄降低血糖的一类药物。"
         },
         {
-          "termEn": "euglycemic ketoacidosis",
-          "termZh": "血糖不显著升高的酮症酸中毒",
-          "defZh": "血糖不高或仅轻度升高时发生的酮症和代谢性酸中毒。"
+          "termEn": "euglycemic diabetic ketoacidosis",
+          "termZh": "血糖不显著升高的糖尿病酮症酸中毒",
+          "defZh": "血糖正常或仅轻度升高时出现的糖尿病酮症酸中毒。"
         },
         {
-          "termEn": "anion gap",
-          "termZh": "阴离子间隙",
-          "defZh": "用于识别未测量阴离子增加性代谢性酸中毒的计算值。"
+          "termEn": "beta-hydroxybutyrate",
+          "termZh": "β-羟丁酸",
+          "defZh": "糖尿病酮症酸中毒时升高的主要酮体，可用于监测治疗反应。"
+        },
+        {
+          "termEn": "dextrose",
+          "termZh": "葡萄糖",
+          "defZh": "此处指静脉给予的葡萄糖，用于降低胰岛素治疗期间的低血糖风险。"
         }
       ],
       "meta": {
@@ -115636,8 +115646,8 @@
             },
             {
               "id": "a2",
-              "en": "Begin prescribed isotonic IV fluids and insulin protocol, adding dextrose as indicated",
-              "zh": "开始医嘱等渗静脉补液和胰岛素方案，并按需要加入葡萄糖"
+              "en": "Start prescribed IV fluids with dextrose now and give insulin with dextrose once potassium is safe",
+              "zh": "立即按医嘱静脉补液并给予葡萄糖，确认血钾安全后在输注葡萄糖的同时给予胰岛素"
             },
             {
               "id": "a3",
@@ -115673,8 +115683,8 @@
             },
             {
               "id": "p1",
-              "en": "Serum ketones and anion-gap closure",
-              "zh": "血清酮体和阴离子间隙闭合"
+              "en": "Blood beta-hydroxybutyrate and venous pH or serum bicarbonate",
+              "zh": "血 β-羟丁酸以及静脉血 pH 或血清碳酸氢盐"
             }
           ],
           "correct": [

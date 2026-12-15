@@ -5196,3 +5196,27 @@ All item IDs, categories, topics and item types are preserved. All other keys an
 **Checks** — Passed `validate-bank -- banks/*.json` (13/13), `audit` and `audit:text-hygiene` (both byte-identical to the pinned base, including existing warnings), `census:check`, `test:schema-bank`, `test:non-mcq-bias`, `test:grading`, `test:highlight`, `test:bowtie`, `test-visuals`, `coverage-report`, `npx tsc -b --pretty false` and `build` including build identity.
 
 **Render** — [Keyed bilingual screenshots and fingerprints](docs/evidence/MAINT-2026-12-15-FB01-REWRITE-B/README.md).
+
+## MAINT-2026-12-15-FB01-REWRITE-C — Bilingual feedback, precautions, asthma patterns and clozapine ANC
+
+**Producer** — Codex / Astra. **Independent review** — pending, Workasaurus. **Findings** — `clanker/fullbank-01/repairs/HELD-CALLS-DISPOSITIONS-2026-12-15.md` as relayed in the released group C brief.
+
+**Scope** — 37 preconditioned `setValue` operations through `scripts/patch-raw.ts` in canonical mode with this ledger ID as the reason. [`2026-12-15-fb01-rewrite-c-gemini.ts`](scripts/patches/2026-12-15-fb01-rewrite-c-gemini.ts) (10), [`2026-12-15-fb01-rewrite-c-gpt.ts`](scripts/patches/2026-12-15-fb01-rewrite-c-gpt.ts) (27).
+
+| Item | Change (EN/ZH) and scoring | Source |
+|---|---|---|
+| `gpt_balance2_2026_07_15_bt_cardiovascular_endocrine_medications_12` | Retain a2 and p1. Use dextrose from the outset, check potassium before insulin and follow ketones plus acid-base recovery. | [2024 consensus](https://pmc.ncbi.nlm.nih.gov/articles/PMC11272983/) |
+| `gemini_backfill_hl_physadapt_12` | Only s3 feedback changes. Keep hypothermia selected and use passive insulation with supportive care. | [Endotext](https://www.ncbi.nlm.nih.gov/sites/books/NBK279007/) |
+| `gpt_canonical_matrix_meningitis_precautions_105` | Specify suspected meningococcal meningitis, Standard plus Droplet through 24 hours of effective therapy and separate exposure assessment. | [CDC Appendix A](https://www.cdc.gov/infection-control/hcp/isolation-precautions/appendix-a-type-duration.html), [CDC V.C.3.a](https://www.cdc.gov/infection-control/hcp/isolation-precautions/recommendations.html) |
+| `gpt_canonical_matrix_asthma_exacerbation_065` | Use the authorized r3 alternative (peak flow 60% of personal best). Keep c1 moderate and use c2 for severe or life-threatening signs. | [GINA 2026](https://ginasthma.org/wp-content/uploads/2026/07/GINA-Summary-Guide-2026-WEB-WMS.pdf#page=36) |
+| `gemini_b2_09` | Replace WBC with confirmed on-treatment ANC in an adult without documented Duffy-null associated counts. D is 800 cells/µL. A is mild neutropenia with intensified monitoring. | [Clozapine label](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4bb4e035-7dbc-4582-8e46-3f128f6c2790) |
+
+All item IDs, categories, topics and item types are preserved. All other keys and IDs are unchanged.
+
+**Census** — No inventory or visual changes. No regeneration.
+
+**Learner history** — Four fingerprints changed. The s3 feedback-only correction leaves the highlight fingerprint unchanged. Stored results remain as submitted. Changed fingerprints can flag earlier attempts for review.
+
+**Checks** — Passed `validate-bank -- banks/*.json` (13/13), `audit` and `audit:text-hygiene` (both byte-identical to the pinned base, including existing warnings), `census:check`, `test:schema-bank`, `test:non-mcq-bias`, `test:grading`, `test:highlight`, `test:bowtie`, `coverage-report`, `npx tsc -b --pretty false` and `build` including build identity.
+
+**Render** — [Keyed bilingual screenshots and fingerprints](docs/evidence/MAINT-2026-12-15-FB01-REWRITE-C/README.md).
