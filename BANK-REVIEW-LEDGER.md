@@ -5149,7 +5149,9 @@ The other six `io_record` items ask the learner to interpret the balance, not co
 - **Render:** [r2/README.md](docs/evidence/MAINT-2026-12-14-FB01-S08/r2/README.md).
 - **Checks:** validate-bank, audit and audit:text-hygiene identical to main; census:check; test-visuals; build.
 
-## MAINT-2026-12-15-FB01-REWRITE-D — Exact lithium report limits and boundary regression tests
+## MAINT-2026-12-15-FB01-REWRITE-D — Lithium monitoring fill-in
+
+### r1 — Exact report limits (superseded by r2)
 
 **Producer** — Codex / Astra. **Independent review** — pending, Workasaurus. **Findings** — `clanker/fullbank-01/repairs/HELD-CALLS-DISPOSITIONS-2026-12-15.md` as relayed in the released group D brief.
 
@@ -5168,3 +5170,17 @@ All item IDs, categories, topics and item types are preserved. All other keys an
 **Checks** — Passed `validate-bank -- banks/*.json` (13/13), `audit` and `audit:text-hygiene` (both byte-identical to the pinned base, including existing warnings), `census:check`, `test:schema-bank`, `test:non-mcq-bias`, `test:grading`, `test:highlight`, `test:bowtie`, `coverage-report`, `npx tsc -b --pretty false` and `build` including build identity.
 
 **Render** — [Keyed bilingual screenshots and fingerprints](docs/evidence/MAINT-2026-12-15-FB01-REWRITE-D/README.md).
+
+### r2 — Check the timing of a lithium trough sample
+
+**Producer** — Codex / Astra. **Independent review** — Workasaurus re-review pending. Luke held #174 because both r1 answers appeared in the report.
+
+**Scope** — [Six preconditioned field changes and one removal](scripts/patches/2026-12-15-fb01-rewrite-d-r2-gemini.ts) via `scripts/patch-raw.ts` in canonical mode with this ledger ID as the reason. No shared grader or renderer changes.
+
+| Item | Change in English and Simplified Chinese | Sources |
+|---|---|---|
+| `gen_psi_batch2_05` | Keep the lab result and reference interval for the twice-daily regimen. Ask for the labeled interval from evening dose to trough draw. Explain individualized targets and the possibility of toxicity within the reported interval. | [Lithium carbonate §2.3](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1c320bff-b4d5-42f2-b2b5-238564fe9589), [MLabs](https://mlabs.umich.edu/tests/lithium), [ISBD/IGSLI Table 5](https://pmc.ncbi.nlm.nih.gov/articles/PMC6688930/) |
+
+**Key and learner history** — `b1` changes from 0.6 mEq/L to 12 h with zero tolerance. Removing `b2` (1.2 mEq/L) reduces new attempts from two possible points to one. The item ID stays the same. Last set preserves earlier scores and flags the changed fingerprint. Saved answers containing `b2` fail the current ID check.
+
+**Census and checks** — No inventory or visual change. All 13 banks validated. Both audits matched the pinned base, including existing warnings. Census check, grading, schema, bias, highlight, bowtie, review memory, visuals, coverage, TypeScript and production build passed. [Offline screenshots, 11 input cases and fingerprints](docs/evidence/MAINT-2026-12-15-FB01-REWRITE-D/r2/README.md).

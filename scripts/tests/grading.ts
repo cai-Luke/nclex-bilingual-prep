@@ -279,35 +279,42 @@ assert.deepEqual(
   );
 }
 
-// FB01 D: protect the actual report limits against either blank regaining a tolerance.
+// FB01 D: the report supplies concentrations. The learner supplies the target draw time.
 {
   const file = join(import.meta.dirname, "..", "..", "banks", "gemini-canonical.json");
   const bank: { questions: Question[] } = JSON.parse(readFileSync(file, "utf8"));
   const item = bank.questions.find((q) => q.id === "gen_psi_batch2_05");
   assert.ok(item?.itemType === "fill_in_blank", "expected the lithium report item");
-  const cases: [string, string, number][] = [
-    ["0.6", "1.2", 2],
-    [".6", "1.20", 2],
-    ["0.60", "1.2", 2],
-    ["0.5", "1.2", 1],
-    ["0.59", "1.2", 1],
-    ["0.61", "1.2", 1],
-    ["0.6", "1.19", 1],
-    ["0.6", "1.21", 1],
-    ["0.6", "1.3", 1],
-    ["0.5", "1.3", 0],
-    ["1.2", "0.6", 0],
-  ];
-  for (const [b1, b2, earned] of cases) {
-    const answer = { blanks: { b1, b2 } };
-    const context: string = `${item.id} lower=${b1}, upper=${b2}`;
-    assert.deepEqual(scoreQuestion(item, answer), { earned, possible: 2 }, context);
-    assert.equal(gradeQuestion(item, answer), earned === 2, context);
+  assert.equal(item.visual, undefined, "check any added exhibit for the lithium answer");
+  for (const pair of [item.stem, ...item.blanks.map((b) => b.prompt)]) {
+    for (const text of [pair.en, pair.zh]) {
+      assert.doesNotMatch(text.normalize("NFKC"), /12|twelve|十二/iu, "the question gives away the draw time");
+    }
   }
-  assert.deepEqual(item.blanks.map((b) => [b.id, b.numeric?.value, b.numeric?.tolerance]), [
-    ["b1", 0.6, 0],
-    ["b2", 1.2, 0],
+  assert.deepEqual(item.blanks.map(({ id, acceptable, numeric }) => ({ id, acceptable, numeric })), [
+    { id: "b1", acceptable: ["12"], numeric: { value: 12, tolerance: 0, unit: "h" } },
   ]);
+  assert.deepEqual(getCorrectAnswer(item), { blanks: { b1: "12" } });
+  const cases: [string, number][] = [
+    ["12", 1],
+    ["12.0", 1],
+    [" 12.00 ", 1],
+    ["11", 0],
+    ["13", 0],
+    ["11.99", 0],
+    ["12.01", 0],
+    ["0.6", 0],
+    ["1.2", 0],
+    ["", 0],
+    ["   ", 0],
+  ];
+  for (const [b1, earned] of cases) {
+    const answer = { blanks: { b1 } };
+    const context: string = `${item.id} hours=${JSON.stringify(b1)}`;
+    assert.equal(getAnswerCompleteness(item, answer), b1.trim().length > 0, context);
+    assert.deepEqual(scoreQuestion(item, answer), { earned, possible: 1 }, context);
+    assert.equal(gradeQuestion(item, answer), earned === 1, context);
+  }
 }
 
 console.log("grading tests passed");

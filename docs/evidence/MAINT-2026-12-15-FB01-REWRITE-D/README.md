@@ -1,5 +1,7 @@
 # MAINT-2026-12-15-FB01-REWRITE-D
 
+**[Current evidence for r2](r2/README.md)** covers the single timing blank. The original two-limit exercise and results below are retained as the r1 record.
+
 The production build opened offline in a fresh headless Chrome context per item at `file:///…/dist/index.html?dev=1`. In Settings → Open Preview Lab → Newest → Live answer, each submission below displayed **Full marks this attempt**. Screenshots show the result after **Show full Chinese**. Stored IDs below refer to bank keys. Display letters can differ.
 
 | Screenshot | Submitted key | English found | 简体中文 |
