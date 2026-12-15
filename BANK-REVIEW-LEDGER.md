@@ -5220,3 +5220,47 @@ All item IDs, categories, topics and item types are preserved. All other keys an
 **Checks** — Passed `validate-bank -- banks/*.json` (13/13), `audit` and `audit:text-hygiene` (both byte-identical to the pinned base, including existing warnings), `census:check`, `test:schema-bank`, `test:non-mcq-bias`, `test:grading`, `test:highlight`, `test:bowtie`, `coverage-report`, `npx tsc -b --pretty false` and `build` including build identity.
 
 **Render** — [Keyed bilingual screenshots and fingerprints](docs/evidence/MAINT-2026-12-15-FB01-REWRITE-C/README.md).
+
+## MAINT-2026-12-15-FB01-REWRITE-D — Lithium monitoring fill-in
+
+### r1 — Exact report limits (superseded by r2)
+
+**Producer** — Codex / Astra. **Independent review** — pending, Workasaurus. **Findings** — `clanker/fullbank-01/repairs/HELD-CALLS-DISPOSITIONS-2026-12-15.md` as relayed in the released group D brief.
+
+**Scope** — 8 preconditioned `setValue` operations through `scripts/patch-raw.ts` in canonical mode with this ledger ID as the reason. [`2026-12-15-fb01-rewrite-d-gemini.ts`](scripts/patches/2026-12-15-fb01-rewrite-d-gemini.ts) (8).
+
+| Item | Change (EN/ZH) and scoring | Source |
+|---|---|---|
+| `gen_psi_batch2_05` | Use the supplied institutional reference for a 12-hour trough, separate the result from the interval and avoid a toxicity cliff. Keep b1 = 0.6 and b2 = 1.2 mEq/L. Both numeric tolerances change from ±0.1 to 0. Add 11 real-item cases in `scripts/tests/grading.ts`. | [Michigan Medicine MLabs](https://mlabs.umich.edu/tests/lithium), [ISBD/IGSLI](https://pmc.ncbi.nlm.nih.gov/articles/PMC6688930/), [Lithium label](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=59d0e8e3-bc0b-0cc1-e063-6394a90a0a6d) |
+
+All item IDs, categories, topics and item types are preserved. All other keys and IDs are unchanged.
+
+**Census** — No inventory or visual changes. No regeneration.
+
+**Learner history** — The stem, prompts and tolerance changes alter this item's fingerprint. Stored results remain as submitted. Changed fingerprints can flag earlier attempts for review.
+
+**Checks** — Passed `validate-bank -- banks/*.json` (13/13), `audit` and `audit:text-hygiene` (both byte-identical to the pinned base, including existing warnings), `census:check`, `test:schema-bank`, `test:non-mcq-bias`, `test:grading`, `test:highlight`, `test:bowtie`, `coverage-report`, `npx tsc -b --pretty false` and `build` including build identity.
+
+**Render** — [Keyed bilingual screenshots and fingerprints](docs/evidence/MAINT-2026-12-15-FB01-REWRITE-D/README.md).
+
+### r2 — Check the timing of a lithium trough sample
+
+**Producer** — Codex / Astra. **Independent review** — Workasaurus re-review pending. Luke held #174 because both r1 answers appeared in the report.
+
+**Scope** — [Six preconditioned field changes and one removal](scripts/patches/2026-12-15-fb01-rewrite-d-r2-gemini.ts) via `scripts/patch-raw.ts` in canonical mode with this ledger ID as the reason. No shared grader or renderer changes.
+
+| Item | Change in English and Simplified Chinese | Sources |
+|---|---|---|
+| `gen_psi_batch2_05` | Keep the lab result and reference interval for the twice-daily regimen. Ask for the labeled interval from evening dose to trough draw. Explain individualized targets and the possibility of toxicity within the reported interval. | [Lithium carbonate §2.3](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1c320bff-b4d5-42f2-b2b5-238564fe9589), [MLabs](https://mlabs.umich.edu/tests/lithium), [ISBD/IGSLI Table 5](https://pmc.ncbi.nlm.nih.gov/articles/PMC6688930/) |
+
+**Key and learner history** — `b1` changes from 0.6 mEq/L to 12 h with zero tolerance. Removing `b2` (1.2 mEq/L) reduces new attempts from two possible points to one. The item ID stays the same. Last set preserves earlier scores and flags the changed fingerprint. Saved answers containing `b2` fail the current ID check.
+
+**Census and checks** — No inventory or visual change. All 13 banks validated. Both audits matched the pinned base, including existing warnings. Census check, grading, schema, bias, highlight, bowtie, review memory, visuals, coverage, TypeScript and production build passed. [Offline screenshots, 11 input cases and fingerprints](docs/evidence/MAINT-2026-12-15-FB01-REWRITE-D/r2/README.md).
+
+### r3 — Name the governing label
+
+**Producer** — Claude, applying the reviewer's wording. Luke approved a wording-only fix and a branch push on 2026-12-15. **Independent review** — Workasaurus (GPT Pro) RETURNed r2 at `b16a680` with one blocker: the stem left the formulation and label implicit. Capsule PI §2.3 gives 12 h, but extended-release labeling gives 8–12 h. Pinned review: ChatGPT 6b21b873 (relayed by Luke). Workasaurus's targeted re-review of the r3 head is pending.
+
+**Scope** — [Two preconditioned `replaceText` operations](scripts/patches/2026-12-15-fb01-rewrite-d-r3-gemini.ts) change only the final sentence of the EN and ZH stem, using the reviewer's text. The key (12 h), the zero tolerance, the prompt, the rationale and the strategy are unchanged. No grader change was made; the shared parseFloat junk-input behavior is a separate backlog item.
+
+**Checks** — All 13 banks validated. Both audits are byte-identical to r2. These passed: census check, schema, grading, bias, highlight, bowtie, review memory, visuals and build. The fingerprint changed again (`74614a08…` → `c2c6a3ad…`). [Offline render and details](docs/evidence/MAINT-2026-12-15-FB01-REWRITE-D/r3/README.md).
