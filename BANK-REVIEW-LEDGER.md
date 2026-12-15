@@ -5148,3 +5148,27 @@ The other six `io_record` items ask the learner to interpret the balance, not co
   - Parity: [receipt](audit/visual-parity-rebaseline-2026-12-14T02-08-19-667Z/receipt.json), scope `io_record`, before-ref `d9113c4`: 1 changed (cause content), 196 unchanged.
 - **Render:** [r2/README.md](docs/evidence/MAINT-2026-12-14-FB01-S08/r2/README.md).
 - **Checks:** validate-bank, audit and audit:text-hygiene identical to main; census:check; test-visuals; build.
+
+## MAINT-2026-12-15-FB01-REWRITE-A — Held clinical decisions in five bilingual items
+
+**Producer** — Codex / Astra. **Independent review** — pending, Workasaurus. **Findings** — `clanker/fullbank-01/repairs/HELD-CALLS-DISPOSITIONS-2026-12-15.md` as relayed in the released group A brief.
+
+**Scope** — 47 preconditioned `setValue` operations through `scripts/patch-raw.ts` in canonical mode with this ledger ID as the reason. [`2026-12-15-fb01-rewrite-a-gemini.ts`](scripts/patches/2026-12-15-fb01-rewrite-a-gemini.ts) (28), [`2026-12-15-fb01-rewrite-a-claude.ts`](scripts/patches/2026-12-15-fb01-rewrite-a-claude.ts) (12), [`2026-12-15-fb01-rewrite-a-gpt.ts`](scripts/patches/2026-12-15-fb01-rewrite-a-gpt.ts) (7).
+
+| Item | Change (EN/ZH) and scoring | Source |
+|---|---|---|
+| `gemini_d1_05_matrix_hypermagnesemia` | Separate escalation from monitoring at 5.2 mEq/L (2.6 mmol/L). New symptomatic hypotension changes r3 from c1 to c2. Reflex loss is a toxicity warning. | [Magnesium label](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e175d329-315f-4f3b-bb4c-06ad4e042967), [Mg conversion](https://www.moh.gov.sa/Ministry/MediaCenter/Publications/Documents/Adults-Electrolyte-Replacement-Therapy-protocol.pdf#page=8) |
+| `opus_bcc_rehab_2026_06_10_01` | Use Braden subscales with observed sensory loss, skin moisture and diet history. Age still matters clinically. r5 changes from c1 to c2. | [AHRQ slides 18–20](https://www.ahrq.gov/patient-safety/settings/hospital/resource/pressureinjury/workshop/slides3.html), [Bergstrom 1987](https://pubmed.ncbi.nlm.nih.gov/3299278/) |
+| `gemini_jun05_a_mc_digoxin_toxicity_26` | Ask about the dose with bedside stability, pulse and rhythm supplied. Keep B. The competing pulse check was stored as A. All four IDs retained. | [Digoxin label §5.3](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=41c16cff-b03e-405e-a617-d6f45d3ce2bd) |
+| `gpt_canonical_or_seizure_safety_032` | Combine timing with protection in B. Remove redundant option C and its feedback. C→B→A→D→E becomes B→A→D→E. The safe turn precedes the end of jerking in this scenario. | [AHA/Red Cross](https://cpr.heart.org/en/resuscitation-science/2024-first-aid-guidelines), [CDC](https://www.cdc.gov/epilepsy/first-aid-for-seizures/index.html) |
+| `gemini_b1_07` | Add c4 for opioid analgesia after maximal tolerated anti-ischemic therapy. Morphine r1 moves from c1 to c4. Explain delayed oral P2Y12 effect. | [2025 ACS guideline, Table 6](https://www.jacc.org/doi/full/10.1016/j.jacc.2024.11.009) |
+
+All item IDs, categories, topics and item types are preserved. All other keys and IDs are unchanged.
+
+**Census** — No inventory or visual changes. No regeneration.
+
+**Learner history** — All five fingerprints changed. Stored results remain as submitted. Changed fingerprints can flag earlier attempts for review.
+
+**Checks** — Passed `validate-bank -- banks/*.json` (13/13), `audit` and `audit:text-hygiene` (both byte-identical to the pinned base, including existing warnings), `census:check`, `test:schema-bank`, `test:non-mcq-bias`, `test:grading`, `test:highlight`, `test:bowtie`, `coverage-report`, `npx tsc -b --pretty false` and `build` including build identity.
+
+**Render** — [Keyed bilingual screenshots and fingerprints](docs/evidence/MAINT-2026-12-15-FB01-REWRITE-A/README.md).
