@@ -56,6 +56,10 @@ The committed NGN item-type set is complete. Rationale/dyad scoring and an expli
 
 > Milestones dated **2026-06-23 and earlier** are archived in [`Archive/PROJECT-HISTORY-ARCHIVE.md`](Archive/PROJECT-HISTORY-ARCHIVE.md). Only the current arc (2026-06-24 onward) is kept here.
 
+### FULLBANK-01 Held Clinical Rewrites (Dec 15)
+
+PRs #171–#174 integrate 16 reviewed bilingual standalone repairs after shard 09 closed. The authoritative evidence and exact accepted heads are in [the bank review ledger](BANK-REVIEW-LEDGER.md#fb01-ad--final-independent-acceptance-2026-12-15). The lithium item uses #174 r3 only; prior versions are historical. Existing question IDs, inventory, and saved results were preserved. Individual Promotion Gates and combined bank, grading, visuals and production build checks passed. No new shard was started.
+
 ### FULLBANK-01 Shard s08 Repairs and Glossary Word Boundaries (Dec 14)
 
 Claude produced all three PRs. Workasaurus reviewed them to r2 and Neon accepted the final heads; Luke approved the merges.
