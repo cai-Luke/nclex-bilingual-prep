@@ -2360,6 +2360,26 @@ h4 {
   background: var(--control-bg);
 }
 
+/* Pre-submit row status for case-study matrix parts: selection state only, never correctness. */
+.matrix-table tr.matrix-row-unanswered th {
+  box-shadow: inset 4px 0 0 var(--state-missed-text);
+}
+
+.matrix-row-progress > span {
+  margin-left: 0.35em;
+}
+
+.matrix-row-unanswered-marker {
+  display: inline-block;
+  margin-top: 0.3rem;
+  border-radius: 999px;
+  padding: 0.1rem 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--state-missed-text);
+  background: var(--state-missed-surface);
+}
+
 .cloze-panel {
   min-width: 0;
   border: 1px solid var(--border);
