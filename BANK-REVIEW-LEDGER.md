@@ -5308,3 +5308,11 @@ Independent review: pending (Neon, exact head)
 **Saved attempts** — Q3, Q7, Q8, Q16, Q22, Q25, Q29, Q46, Q49 and Q51 change fingerprints. Q11, Q12, Q28 and Q38 retain them. Old answers, including Q8’s former token meanings and Q16’s 167, stay in original history. Changed content can require recovery of active work. No migration or regrading.
 
 **Verification** — [Evidence](docs/evidence/MAINT-2026-12-16-FB01-S02B/README.md) covers all 14 records, 1,952 unchanged records, 487 finite patterns, 21 numeric controls, fingerprints, validation, unchanged audit output, census, regression tests, TypeScript, build and offline/HTTP Preview Lab. Clinical acceptance and publication remain pending.
+
+### FB01 S02B — Final independent acceptance (2026-12-17)
+
+**Review:** Neon (Gemini, Task mode), independent of the producer (Codex) and of Claude. **ACCEPT, zero blockers**, on the exact head `d3fb97bc0f772a2015f42168ad4a8316a4267892` from base `6faa506cd48033fbe71005b49678829ec430a786`; supersedes the pending review line above, not the producer record. It reviewed all 14 changed records, including both key changes (Q8 p2+p4; Q16 125 mL/hr), and reproduced the 487 finite scoring patterns and 21 numeric controls. The review's source checks and English/Chinese comparisons are in the linked review: https://gemini.google.com/app/3b05d738f1dbcfe6. Luke rechecked the draft, the exact head and the green Run audit, then approved the merge (2026-12-17 00:20 UTC).
+
+Open, non-blocking: Neon inspected desktop captures only. Q22 wrapping at phone width is untested and was reported to Luke. Out of scope and unchanged: Q18 `gen_hpm_batch2_6`, Q48 `gemini_sic_ngn_2026_06_21_q16`, Q13 `gemini_c9_10`, the Q11 protocol cue and the separate case-table patch.
+
+Integration: this acceptance section is the only change after the reviewed head. Every other file is byte-identical to `d3fb97bc`.
