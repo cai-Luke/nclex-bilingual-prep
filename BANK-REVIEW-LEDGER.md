@@ -5333,3 +5333,21 @@ Independent review: pending (non-Claude, exact head)
 Held, not changed: MMR route by product (PRIORIX SC only; M-M-R II SC or IM). Keyed A and the strategy state SC without qualification; this is a separate pre-existing precision issue awaiting Luke's decision.
 
 **Verification** — [Evidence](docs/evidence/MAINT-2026-12-17-FB01-S10/README.md).
+
+### FB01 S10 — Final independent acceptance (2026-12-17)
+
+**Review:** GPT Pro, independent of the producer (Claude). **ACCEPT** on the exact head `2151f6fded098622f5eceb7f36607bb4392d9a05` against base `ce1b8e89bac8990d9ce2557acdd8320a19af4fe7`. This supersedes the pending review line above. Pro retrieved both bank revisions itself and confirmed:
+- exactly two changed records, with byte-identical patch reproduction;
+- ENA ESI v5 and CDC/ACIP support for both changes;
+- EN/ZH parity;
+- 46 numeric inputs and all 64 MMR answer combinations through the unchanged grader;
+- a passing Promotion Gate.
+
+It did not rerun Preview Lab or the full suite. Luke rechecked the same head, base and gate, and approved the merge (2026-12-17 06:46 UTC). Full review: https://chatgpt.com/c/6b238099-e3a8-83e9-be57-3f82144714b7.
+
+**Non-blocking issues, all pre-existing and deferred:**
+- the shared numeric-prefix parser;
+- the compressed severe-pain wording in the ESI strategy;
+- qualifying the MMR route by product.
+
+**Integration:** this section is the only change after the reviewed head.
