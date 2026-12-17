@@ -5383,3 +5383,11 @@ It did not rerun Preview Lab or the full suite. Luke rechecked the same head, ba
 **Saved attempts** — All keys, IDs and stored orders are unchanged. Previous fingerprints register as changed for A1, A2, B1, B2, B6, B10 and B11. B10 includes a selectable action. The other six items retain their fingerprints.
 
 **Verification** — [Preview Lab captures and check results](docs/evidence/MAINT-2026-12-17-FB01-W8/README.md). The aggregate audit matches the base. Three additional regression failures also reproduce on the base.
+
+### FB01 Wave 8 — Final independent acceptance (2026-12-17)
+
+**Review** — Gemini Neon, independent of Codex production, **ACCEPT** at exact content head `4eaf27cc0884eb45f41e2ec2eed2563ca8358528`, against the prior audited head `3ae2102850066ebd67d889dd7776383a54638116` and original base `505d54c4e159d7e7a5d7fb3a25165e2c5f4d12e4`. The initial review cleared 12 records and returned B8 only; the targeted re-review cleared that blocker on the corrected head. In stored D feedback, EN and ZH separately distinguish anticipated hand contact (gloves) from skin or clothing exposure (gown) under [CDC Core Practices §5d](https://www.cdc.gov/infection-control/hcp/core-practices/). Airborne Precautions alone do not impose both. The only bank delta since the original review is those two feedback fields; no key, order, or fingerprint changes in the correction. [Promotion Gate passed on the reviewed head](https://github.com/cai-Luke/nclex-bilingual-prep/actions/runs/50112962517).
+
+**Evidence boundary** — Neon inspected the pinned repository records and patches; it did not rerun the full local suite or visually inspect the producer screenshots. The separate s03 clinical follow-up is out of scope.
+
+**Integration** — This acceptance entry is the only change after the reviewed head.
