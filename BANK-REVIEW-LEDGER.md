@@ -5316,3 +5316,38 @@ Independent review: pending (Neon, exact head)
 Open, non-blocking: Neon inspected desktop captures only. Q22 wrapping at phone width is untested and was reported to Luke. Out of scope and unchanged: Q18 `gen_hpm_batch2_6`, Q48 `gemini_sic_ngn_2026_06_21_q16`, Q13 `gemini_c9_10`, the Q11 protocol cue and the separate case-table patch.
 
 Integration: this acceptance section is the only change after the reviewed head. Every other file is byte-identical to `d3fb97bc`.
+
+## MAINT-2026-12-17-FB01-S10 — Standalone 10 held clinical calls
+
+**Producer** — Claude. **Source** — Workasaurus's independent adjudication of the two held s10 calls (2026-12-17 03:20 UTC, against main 3e7b1e8), which supplied the EN/ZH wording used verbatim. Finder: Gemini s10 (`fb01-w6-gagent-s10`); `gap_50_mc_11` was also flagged by the Instinct sweep (advisory).
+
+Independent review: pending (non-Claude, exact head)
+
+**Scope** — Two preconditioned patches through `scripts/patch-raw.ts` (`scripts/patches/2026-12-17-fb01-s10-held-calls-{gemini,claude}.ts`, `--strict-parity`).
+
+| ID | Change | Source |
+|---|---|---|
+| `gap_50_mc_11` | **Key 1 → 2** (acceptable 2 / level 2 / two; numeric 2, tolerance 0). Stem adds that the client is alert and needs no immediate lifesaving intervention, and drops the doubled "level". Rationale: suspected ACS is high risk (ESI 2); ESI 1 requires immediate lifesaving intervention. | [ENA ESI v5, decision points A/B](https://d1w2w5dpazlk1u.cloudfront.net/ENA/pdf/729e51c2-2e61-4a39-ba83-441d729c71d1.pdf#page=18) |
+| `claude_a_sata_mmr_vaccine_48` | Feedback for stored option F: mild acute illness, with or without low-grade fever, is neither a contraindication nor a precaution; moderate or severe acute illness is a precaution. Key unchanged. | [CDC Pink Book ch. 2](https://www.cdc.gov/pinkbook/hcp/table-of-contents/chapter-2-general-best-practice-guidance.html); [ACIP Table 4-1](https://www.cdc.gov/vaccines/hcp/imz-best-practices/contraindications-precautions.html) |
+
+Held, not changed: MMR route by product (PRIORIX SC only; M-M-R II SC or IM). Keyed A and the strategy state SC without qualification; this is a separate pre-existing precision issue awaiting Luke's decision.
+
+**Verification** — [Evidence](docs/evidence/MAINT-2026-12-17-FB01-S10/README.md).
+
+### FB01 S10 — Final independent acceptance (2026-12-17)
+
+**Review:** GPT Pro, independent of the producer (Claude). **ACCEPT** on the exact head `2151f6fded098622f5eceb7f36607bb4392d9a05` against base `ce1b8e89bac8990d9ce2557acdd8320a19af4fe7`. This supersedes the pending review line above. Pro retrieved both bank revisions itself and confirmed:
+- exactly two changed records, with byte-identical patch reproduction;
+- ENA ESI v5 and CDC/ACIP support for both changes;
+- EN/ZH parity;
+- 46 numeric inputs and all 64 MMR answer combinations through the unchanged grader;
+- a passing Promotion Gate.
+
+It did not rerun Preview Lab or the full suite. Luke rechecked the same head, base and gate, and approved the merge (2026-12-17 06:46 UTC). Full review: https://chatgpt.com/c/6b238099-e3a8-83e9-be57-3f82144714b7.
+
+**Non-blocking issues, all pre-existing and deferred:**
+- the shared numeric-prefix parser;
+- the compressed severe-pain wording in the ESI strategy;
+- qualifying the MMR route by product.
+
+**Integration:** this section is the only change after the reviewed head.
