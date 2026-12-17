@@ -5351,3 +5351,33 @@ It did not rerun Preview Lab or the full suite. Luke rechecked the same head, ba
 - qualifying the MMR route by product.
 
 **Integration:** this section is the only change after the reviewed head.
+
+## MAINT-2026-12-17-FB01-W8 — Wave 8 s11 and s03 repairs
+
+**Producer** — Codex. Helpers located source passages and Preview Lab controls. Codex wrote the patch and ran the checks.
+
+**Sources** — Clanker run `fb01-w8-gagent-s11`, final export SHA-256 `4ccc72daf3afdd102b82f1b3669c8c68b5989b86ec625b6152cfb598bb4696de`. GPT Pro independently adjudicated A1 and A2 on 2026-12-17 (RETURN / HOLD-pending-rewrite, no re-keys). The patch uses the supplied wording and implements the accompanying feedback and strategy directions. Claude triaged B1–B2 from s11 and B3–B11 from `fb01-w8-gptdot-s03`, final export SHA-256 `5612b5a1fd05e52ac9dbb6780e84f5db5b20c086162831b8c86d8191ac433bd0`. All B findings await reviewer confirmation.
+
+Independent review: pending. A non-Claude reviewer must check the bilingual implementation at the exact head SHA. The earlier adjudication covers the findings only.
+
+**Scope** — [Preconditioned field patch](scripts/patches/2026-12-17-fb01-w8.ts) through `scripts/patch-raw.ts` in place on the Gemini, GPT and visual canonical banks with `--allow-canonical --reason MAINT-2026-12-17-FB01-W8`.
+
+| Item | ID | Change and reference for review |
+|---|---|---|
+| A1 | `gen_psi_batch2_08` | Ask about reporting while safety and fracture care continue. Remove bruise aging. Keep C and D feedback and the topic. See [NY §413](https://www.nysenate.gov/legislation/laws/SOS/413), [§415](https://www.nysenate.gov/legislation/laws/SOS/415) and [AAP](https://doi.org/10.1542/peds.2024-070074). |
+| A2 | `gemini_c9_06` | Rebuild the four postoperative cues and explanations. Remove the unused glossary term. See [thyroid hematoma guidance](https://doi.org/10.1111/anae.15585), [hip replacement guidance](https://cpmedcarepoints.tgh.org/CPG_Hip%20Replace_Fall2014.pdf#page=4) and [gastric tube care](https://www.ppno.ca/wp-content/uploads/2022/01/Care-of-the-Adult-Patient-with-Gastric-Tubes-3.pdf#page=8). |
+| B1 | `gemini_ppt_ngn_2026_06_22_q6` | Match the English infusion duration in the Chinese stem. |
+| B2 | `gemini_d9_01` | Translate the [bolus](https://www.medlineplus.gov/ency/patientinstructions/000496.htm) in distractor A as rapid infusion. |
+| B3 | `gpt_format13_kawasaki_highlight` | Include the boundary in the rationale and s5 feedback. See [AHA Figure 1C](https://www.ahajournals.org/doi/pdf/10.1161/CIR.0000000000001324#page=1) and the [CHOP pathway](https://www.chop.edu/clinical-pathway/kawasaki-disease-incomplete-kawasaki-disease-clinical-pathway). |
+| B4 | `fhr_gemini_smoke_2026_06_13_05` | Align the strategy with the [NICHD workshop duration criteria](https://onlinelibrary.wiley.com/doi/full/10.1111/j.1552-6909.2008.00284.x). |
+| B5 | `ekg_b1_mc_02` | Correct pacing and atropine feedback in A and C. See [AHA adult advanced life support](https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-advanced-life-support/). |
+| B6 | `gemini_p9_mc_04` | Clarify who swallows in Chinese option A. The separate latch and nose-contact review remains open. |
+| B7 | `gemini_jun05_a_matrix_delirium_22` | Qualify reversibility in the strategy. See [NICE CG103](https://www.nice.org.uk/guidance/cg103/chapter/Recommendations). |
+| B8 | `gemini_jun05_a_sata_airborne_precautions_03` | Expand the exposure list in D as supplied. Check whether “them” and “它们” imply both gloves and gown for every exposure. [CDC IV.B.2–3](https://www.cdc.gov/infection-control/hcp/isolation-precautions/summary-recommendations.html) gives separate indications. |
+| B9 | `gen_rrp_batch1_01` | Match the English dose hold in Chinese feedback B. See [Queensland Health](https://www.health.qld.gov.au/__data/assets/pdf_file/0015/1152213/statewide-anticoagulant-guideline.pdf#page=85). |
+| B10 | `gpt_format7c_exercise_hypoglycemia_bowtie` | Clarify the prescriber role in the Chinese action, rationale and feedback. |
+| B11 | `gemini_d4_06` | Clarify supervision in English option D. See [NSW Health inpatient guidance](https://www.health.nsw.gov.au/mentalhealth/resources/Publications/inpatient-adult-eating-disorders.pdf#page=12). |
+
+**Saved attempts** — All keys, IDs and stored orders are unchanged. Previous fingerprints register as changed for A1, A2, B1, B2, B6, B10 and B11. B10 includes a selectable action. The other six items retain their fingerprints.
+
+**Verification** — [Preview Lab captures and check results](docs/evidence/MAINT-2026-12-17-FB01-W8/README.md). The aggregate audit matches the base. Three additional regression failures also reproduce on the base.
