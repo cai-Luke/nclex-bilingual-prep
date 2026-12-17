@@ -5356,9 +5356,11 @@ It did not rerun Preview Lab or the full suite. Luke rechecked the same head, ba
 
 **Producer** — Codex. Helpers located source passages and Preview Lab controls. Codex wrote the patch and ran the checks.
 
-**Sources** — Clanker run `fb01-w8-gagent-s11`, final export SHA-256 `4ccc72daf3afdd102b82f1b3669c8c68b5989b86ec625b6152cfb598bb4696de`. GPT Pro independently adjudicated A1 and A2 on 2026-12-17 (RETURN / HOLD-pending-rewrite, no re-keys). The patch uses the supplied wording and implements the accompanying feedback and strategy directions. Claude triaged B1–B2 from s11 and B3–B11 from `fb01-w8-gptdot-s03`, final export SHA-256 `5612b5a1fd05e52ac9dbb6780e84f5db5b20c086162831b8c86d8191ac433bd0`. All B findings await reviewer confirmation.
+**Sources** — Clanker run `fb01-w8-gagent-s11`, final export SHA-256 `4ccc72daf3afdd102b82f1b3669c8c68b5989b86ec625b6152cfb598bb4696de`. GPT Pro independently adjudicated A1 and A2 on 2026-12-17 (RETURN / HOLD-pending-rewrite, no re-keys). The patch uses the supplied wording and implements the accompanying feedback and strategy directions. Claude triaged B1–B2 from s11 and B3–B11 from `fb01-w8-gptdot-s03`, final export SHA-256 `5612b5a1fd05e52ac9dbb6780e84f5db5b20c086162831b8c86d8191ac433bd0`.
 
-Independent review: pending. A non-Claude reviewer must check the bilingual implementation at the exact head SHA. The earlier adjudication covers the findings only.
+**Independent review** — Neon reviewed `3ae2102850066ebd67d889dd7776383a54638116` against `505d54c4e159d7e7a5d7fb3a25165e2c5f4d12e4` and returned B8 only. The other 12 items, keys, order, scope and fingerprints passed at that head. The wording “them” / “它们” could extend the glove indications to gowns.
+
+**B8 correction** — Codex applied Neon's supplied EN/ZH feedback verbatim to stored D using `--b8-return-only --strict-parity`. A helper checked the patch replay approach. [CDC Core Practices §5d](https://www.cdc.gov/infection-control/hcp/core-practices/) separates anticipated hand contact from tasks that could expose skin or soil clothing. Targeted independent re-review is pending on the new head. No merge approval.
 
 **Scope** — [Preconditioned field patch](scripts/patches/2026-12-17-fb01-w8.ts) through `scripts/patch-raw.ts` in place on the Gemini, GPT and visual canonical banks with `--allow-canonical --reason MAINT-2026-12-17-FB01-W8`.
 
@@ -5373,7 +5375,7 @@ Independent review: pending. A non-Claude reviewer must check the bilingual impl
 | B5 | `ekg_b1_mc_02` | Correct pacing and atropine feedback in A and C. See [AHA adult advanced life support](https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-advanced-life-support/). |
 | B6 | `gemini_p9_mc_04` | Clarify who swallows in Chinese option A. The separate latch and nose-contact review remains open. |
 | B7 | `gemini_jun05_a_matrix_delirium_22` | Qualify reversibility in the strategy. See [NICE CG103](https://www.nice.org.uk/guidance/cg103/chapter/Recommendations). |
-| B8 | `gemini_jun05_a_sata_airborne_precautions_03` | Expand the exposure list in D as supplied. Check whether “them” and “它们” imply both gloves and gown for every exposure. [CDC IV.B.2–3](https://www.cdc.gov/infection-control/hcp/isolation-precautions/summary-recommendations.html) gives separate indications. |
+| B8 | `gemini_jun05_a_sata_airborne_precautions_03` | Explain glove and gown indications separately in D feedback. Key `["A","B","C","E"]` unchanged. |
 | B9 | `gen_rrp_batch1_01` | Match the English dose hold in Chinese feedback B. See [Queensland Health](https://www.health.qld.gov.au/__data/assets/pdf_file/0015/1152213/statewide-anticoagulant-guideline.pdf#page=85). |
 | B10 | `gpt_format7c_exercise_hypoglycemia_bowtie` | Clarify the prescriber role in the Chinese action, rationale and feedback. |
 | B11 | `gemini_d4_06` | Clarify supervision in English option D. See [NSW Health inpatient guidance](https://www.health.nsw.gov.au/mentalhealth/resources/Publications/inpatient-adult-eating-disorders.pdf#page=12). |

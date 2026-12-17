@@ -378,8 +378,27 @@ const visual: PatchOp[] = [
   }),
 ];
 
+// Neon returned B8 at 3ae2102850066ebd67d889dd7776383a54638116. The default replay
+// applies these two corrections after the original s03 substitutions, before writing.
+const b8Return: PatchOp[] = [
+  setValue({
+    id: "gemini_jun05_a_sata_airborne_precautions_03",
+    path: ["rationale", "byChoice", { refId: "D" }, "en"],
+    before: "Gown and gloves are part of contact precautions. Standard precautions dictate when to use them for airborne isolated patients (when contact with blood, body fluids, mucous membranes, nonintact skin or contaminated equipment is anticipated). They are not routine requirements for airborne precautions alone.",
+    after: "Airborne Precautions alone do not routinely require a gown and gloves. Under Standard Precautions, wear gloves when contact with blood, other potentially infectious material, mucous membranes, nonintact or potentially contaminated skin, or contaminated equipment is reasonably anticipated. Wear a gown when the task could expose skin or soil clothing through contact with blood, body fluids, secretions, or excretions.",
+    note: "Separate glove and gown indications per CDC Core Practices §5d.",
+  }),
+  setValue({
+    id: "gemini_jun05_a_sata_airborne_precautions_03",
+    path: ["rationale", "byChoice", { refId: "D" }, "zh"],
+    before: "隔离衣和手套是接触预防措施的一部分。标准预防措施规定了何时对空气隔离患者使用它们（预期接触血液、体液、黏膜、破损皮肤或污染设备时）。它们不是仅针对空气传播预防措施的常规要求。",
+    after: "仅实施空气传播预防措施时，并非必须常规穿隔离衣和戴手套。按照标准预防措施，合理预期会接触血液、其他可能具有传染性的物质、黏膜、破损或可能受污染的皮肤，或受污染的设备时，应戴手套。操作可能使皮肤接触血液、体液、分泌物或排泄物，或使衣物受到这些物质污染时，应穿隔离衣。",
+    note: "Separate glove and gown indications per CDC Core Practices §5d.",
+  }),
+];
+
 const patches = new Map([
-  [resolve("banks/gemini-canonical.json"), gemini],
+  [resolve("banks/gemini-canonical.json"), [...gemini, ...b8Return]],
   [resolve("banks/gpt-canonical.json"), gpt],
   [resolve("banks/visual-canonical.json"), visual],
 ]);
@@ -391,4 +410,11 @@ const ops = patches.get(input);
 if (!ops || resolve(flag("--out") ?? "") !== input || flag("--reason") !== "MAINT-2026-12-17-FB01-W8") {
   throw new Error("Expected an in-place FB01 W8 bank patch with reason MAINT-2026-12-17-FB01-W8.");
 }
-runPatch(ops);
+if (args.includes("--b8-return-only")) {
+  if (input !== resolve("banks/gemini-canonical.json")) {
+    throw new Error("The B8 return applies only to the reviewed Gemini bank.");
+  }
+  runPatch(b8Return);
+} else {
+  runPatch(ops);
+}
