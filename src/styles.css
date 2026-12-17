@@ -2365,8 +2365,30 @@ h4 {
   box-shadow: inset 4px 0 0 var(--state-missed-text);
 }
 
-.matrix-row-progress > span {
-  margin-left: 0.35em;
+/* Short bilingual status labels: keep EN, the 需要中文 reveal and ZH on one wrapping line. */
+.bilingual-text.status-bilingual {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.15rem 0.4em;
+  font-size: inherit;
+}
+
+.status-bilingual .english-line,
+.status-bilingual .chinese-line {
+  display: inline;
+}
+
+.status-bilingual .chinese-line {
+  color: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+.status-bilingual .inline-reveal {
+  min-height: 1.4rem;
+  padding: 0 0.35rem;
+  font-size: 0.72rem;
 }
 
 .matrix-row-unanswered-marker {

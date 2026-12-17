@@ -3732,7 +3732,11 @@ function MatrixControl({
                 <BilingualText pair={row} mode={languageMode} glossary={question.glossary} onTerm={onTerm} />
                 {rowUnanswered && (
                   <span className="matrix-row-unanswered-marker">
-                    Unanswered{languageMode === "always" && <span lang="zh-CN"> · 未作答</span>}
+                    <BilingualText
+                      pair={{ en: "Unanswered", zh: "未作答" }}
+                      mode={languageMode}
+                      className="status-bilingual"
+                    />
                   </span>
                 )}
               </th>
@@ -4369,12 +4373,14 @@ function CaseActivePart({
         )}
         {matrixRowProgress && (
           <span className="type-pill matrix-row-progress" aria-live="polite">
-            {matrixRowProgress.answered} of {matrixRowProgress.total} rows answered
-            {languageMode === "always" && (
-              <span lang="zh-CN">
-                · 已作答 {matrixRowProgress.answered}/{matrixRowProgress.total} 行
-              </span>
-            )}
+            <BilingualText
+              pair={{
+                en: `${matrixRowProgress.answered} of ${matrixRowProgress.total} rows answered`,
+                zh: `已作答 ${matrixRowProgress.answered}/${matrixRowProgress.total} 行`,
+              }}
+              mode={languageMode}
+              className="status-bilingual"
+            />
           </span>
         )}
       </div>
