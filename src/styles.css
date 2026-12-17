@@ -2360,6 +2360,48 @@ h4 {
   background: var(--control-bg);
 }
 
+/* Pre-submit row status for case-study matrix parts: selection state only, never correctness. */
+.matrix-table tr.matrix-row-unanswered th {
+  box-shadow: inset 4px 0 0 var(--state-missed-text);
+}
+
+/* Short bilingual status labels: keep EN, the 需要中文 reveal and ZH on one wrapping line. */
+.bilingual-text.status-bilingual {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.15rem 0.4em;
+  font-size: inherit;
+}
+
+.status-bilingual .english-line,
+.status-bilingual .chinese-line {
+  display: inline;
+}
+
+.status-bilingual .chinese-line {
+  color: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+.status-bilingual .inline-reveal {
+  min-height: 1.4rem;
+  padding: 0 0.35rem;
+  font-size: 0.72rem;
+}
+
+.matrix-row-unanswered-marker {
+  display: inline-block;
+  margin-top: 0.3rem;
+  border-radius: 999px;
+  padding: 0.1rem 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--state-missed-text);
+  background: var(--state-missed-surface);
+}
+
 .cloze-panel {
   min-width: 0;
   border: 1px solid var(--border);

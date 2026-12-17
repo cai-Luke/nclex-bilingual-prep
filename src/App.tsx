@@ -55,6 +55,7 @@ import {
   gradeQuestion,
   scoreQuestion,
 } from "./grading";
+import { getMatrixRowProgress, isMatrixRowAnswered } from "./matrixRowProgress";
 import {
   buildQuestionReviewIndex,
   lookupQuestionIds,
@@ -3125,6 +3126,7 @@ function QuestionAnswerControl({
   onControlledCasePartChange,
   showAllCaseStages = false,
   casePartRescuePrompts,
+  showMatrixRowStatus = false,
 }: {
   question: Question;
   answer: AnswerState;
@@ -3142,6 +3144,7 @@ function QuestionAnswerControl({
   onControlledCasePartChange?: (partId: string) => void;
   showAllCaseStages?: boolean;
   casePartRescuePrompts?: Record<string, GptRescuePrompt>;
+  showMatrixRowStatus?: boolean;
 }) {
   if (
     question.itemType === "multiple_choice" ||
@@ -3180,6 +3183,7 @@ function QuestionAnswerControl({
         languageMode={languageMode}
         onTerm={onTerm}
         onAnswer={onAnswer}
+        showRowStatus={showMatrixRowStatus}
       />
     );
   }
@@ -3681,6 +3685,7 @@ function MatrixControl({
   languageMode,
   onTerm,
   onAnswer,
+  showRowStatus = false,
 }: {
   question: Extract<Question, { itemType: "matrix" }>;
   answer: AnswerState;
@@ -3688,8 +3693,10 @@ function MatrixControl({
   languageMode: LanguageMode;
   onTerm?: TermSelectHandler;
   onAnswer: (answer: AnswerState) => void;
+  showRowStatus?: boolean;
 }) {
   const matrixAnswer = answer.matrix ?? {};
+  const markUnanswered = showRowStatus && !submitted;
   const correctByRow = new Map(question.correct.map((entry) => [entry.rowId, entry.columnIds]));
   const toggleCell = (rowId: string, columnId: string) => {
     if (submitted) return;
@@ -3717,10 +3724,21 @@ function MatrixControl({
           </tr>
         </thead>
         <tbody>
-          {question.matrix.rows.map((row) => (
-            <tr key={row.id}>
+          {question.matrix.rows.map((row) => {
+            const rowUnanswered = markUnanswered && !isMatrixRowAnswered(answer, row.id);
+            return (
+            <tr key={row.id} className={rowUnanswered ? "matrix-row-unanswered" : undefined}>
               <th scope="row">
                 <BilingualText pair={row} mode={languageMode} glossary={question.glossary} onTerm={onTerm} />
+                {rowUnanswered && (
+                  <span className="matrix-row-unanswered-marker">
+                    <BilingualText
+                      pair={{ en: "Unanswered", zh: "未作答" }}
+                      mode={languageMode}
+                      className="status-bilingual"
+                    />
+                  </span>
+                )}
               </th>
               {question.matrix.columns.map((column) => {
                 const selected = matrixAnswer[row.id]?.includes(column.id) ?? false;
@@ -3742,7 +3760,8 @@ function MatrixControl({
                 );
               })}
             </tr>
-          ))}
+            );
+          })}
         </tbody>
       </table>
     </div>
@@ -4328,6 +4347,8 @@ function CaseActivePart({
   const caseResult = submitted ? historicalAttempt ? historicalAttempt.parts?.[caseQuestion.id]?.result : gradeQuestion(caseQuestion, answer) : undefined;
   const caseScore = submitted ? historicalAttempt ? historicalAttempt.parts?.[caseQuestion.id]?.score : scoreQuestion(caseQuestion, answer) : undefined;
   const complete = getAnswerCompleteness(caseQuestion, answer);
+  const matrixRowProgress =
+    !submitted && caseQuestion.itemType === "matrix" ? getMatrixRowProgress(caseQuestion, answer) : undefined;
   const statusClass = submitted ? (caseResult ? "correct" : "incorrect") : complete ? "complete" : "";
   const content = (
     <section
@@ -4349,6 +4370,18 @@ function CaseActivePart({
           </span>
         ) : (
           <span className={complete ? "type-pill" : "missed-pill"}>{complete ? "Complete" : "Incomplete"}</span>
+        )}
+        {matrixRowProgress && (
+          <span className="type-pill matrix-row-progress" aria-live="polite">
+            <BilingualText
+              pair={{
+                en: `${matrixRowProgress.answered} of ${matrixRowProgress.total} rows answered`,
+                zh: `已作答 ${matrixRowProgress.answered}/${matrixRowProgress.total} 行`,
+              }}
+              mode={languageMode}
+              className="status-bilingual"
+            />
+          </span>
         )}
       </div>
       <VisualStimulus
@@ -4374,6 +4407,7 @@ function CaseActivePart({
         voiceEnabled={voiceEnabled}
         onTerm={onTerm}
         onAnswer={onAnswer}
+        showMatrixRowStatus
       />
       {submitted && (
         <RationalePanel
