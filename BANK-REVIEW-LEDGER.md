@@ -5391,3 +5391,36 @@ It did not rerun Preview Lab or the full suite. Luke rechecked the same head, ba
 **Evidence boundary** — Neon inspected the pinned repository records and patches; it did not rerun the full local suite or visually inspect the producer screenshots. The separate s03 clinical follow-up is out of scope.
 
 **Integration** — This acceptance entry is the only change after the reviewed head.
+
+## MAINT-2026-12-18-FB01-W9-MECH — Wave 9 mechanical repairs (s13, s04)
+
+**Producer** — Claude. Claude also triaged the source findings, so every item needs independent non-Claude review at the exact head before merge.
+
+**Sources** — Clanker runs `fb01-w9-gagent-s13`, final export SHA-256 `d3af6a916a0045163cd7d152f6fd27cffc61bc220cd5d6ce00267442ceb65a00`, and `fb01-w9-gptdot-s04`, final export SHA-256 `de0caf7cfab74c79fed5bb578299ac387a2ba24db1c68dfc328a9547442405a3`, both at `8d2f0ba7ee3de7c17ca7274add3f7325f4e0962a`. Only mechanical findings are included: translation, displayed-label references, an internal numeric contradiction, a chart-text mismatch, English friction and two acceptable-answer synonyms. Clinical, key, construction, visual-necessity and topic calls are held for independent review.
+
+**Scope** — Preconditioned field patches through `scripts/patch-raw.ts` with `--allow-canonical --reason MAINT-2026-12-18-FB01-W9-MECH`: [gemini](scripts/patches/2026-12-18-fb01-w9-mech-gemini.ts), [gpt](scripts/patches/2026-12-18-fb01-w9-mech-gpt.ts), [vitals](scripts/patches/2026-12-18-fb01-w9-mech-vitals.ts), [hard-cases](scripts/patches/2026-12-18-fb01-w9-mech-hard-cases.ts).
+
+| # | ID | Run | Change |
+|---|---|---|---|
+| M1 | `gemini_c6_05` | s13 | ZH option A: 半私立病房 → 双人病房 (semi-private = shared room). |
+| M2 | `gemini_backfill_hl_legal_10` | s13 | EN/ZH rationale cite displayed H1–H5 instead of internal s2–s6 (selectable segments, `App.tsx` marker order). |
+| M3 | `gemini_backfill_hl_cardio_02` | s13 | Same as M2. |
+| M4 | `vit_03` | s13 | EN/ZH rationale: chart shows HR and MAP only; drop the SBP claim. |
+| M5 | `gpt_deepen_2026_06_22_b_moc2_07` | s13 | Accept "home health", "home health visits" (equivalent to accepted "home health nursing"). |
+| M6 | `gpt_gap_jun11_fib_norovirus_outbreak_02` | s13 | Blank 2 accepts "bleach" (equivalent to accepted "chlorine bleach"). |
+| M7 | `gpt_gap_2026_06_12_nonmcq_balanced_cloze_food_med_access_08` | s04 | ZH 食物不安全 → 食物获取无保障 in dropdown option and glossary term. |
+| M8 | `gpt_2026_07_03_2114_t3_insulin_correction_fib_04` | s04 | ZH blank label and feedback unit translated (单位). |
+| M9 | `sa_blood_transfusion_01` | s04 | ZH option: saline connected to the Y-set, not inserted into the blood bag. |
+| M10 | `vit_gpt_2026_07_02_t01_002` | s04 | ZH stem surgery name and feedback terms (脉搏, 脉压, 出血) translated. |
+| M11 | `gpt_canonical_cloze_panic_attack_051` | s04 | ZH grounding: 接地技巧 → 着陆（回到当下）技巧 in rationale and glossary term. |
+| M12 | `gemini_jun05_a_matrix_autonomic_dysreflexia_35` | s04 | ZH rationale 荒燥 → 出汗 (matches EN, R2 feedback, strategy). Row r4 two-defensible call held. |
+| M13 | `gemini_d4_01` | s04 | EN/ZH feedback A: Mg 1.8 is inside both stated ranges; no longer called low. |
+| M14 | `gpt_gap_2026_06_10_b_or_wheelchair_transfer_03` | s04 | EN/ZH option A: wheelchair placed so the bed is on the client's stronger side. |
+
+**Keys and grading** — No key, ID or stored order changes. Through `scoreStandaloneQuestion`: M5 "home health" 1/1, "hospice" 0/1; M6 "bleach" 2/2, "alcohol" 1/2.
+
+**Saved attempts** — `questionFingerprint` changes for M1, M5, M6, M7, M8, M9, M10, M14; the other six keep their fingerprints.
+
+**Verification** — `tsc -b`, `validate-bank` (all banks), topic population/license/vocabulary, `audit` (gate passed), `test:schema-bank`, `test:grading`, `test:highlight`, `test:glossary-match`, `census:check` passed locally on the candidate.
+
+**Independent review** — Pending.
