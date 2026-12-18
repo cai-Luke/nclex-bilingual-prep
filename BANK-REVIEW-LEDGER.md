@@ -5391,3 +5391,34 @@ It did not rerun Preview Lab or the full suite. Luke rechecked the same head, ba
 **Evidence boundary** — Neon inspected the pinned repository records and patches; it did not rerun the full local suite or visually inspect the producer screenshots. The separate s03 clinical follow-up is out of scope.
 
 **Integration** — This acceptance entry is the only change after the reviewed head.
+
+## MAINT-2026-12-18-FB01-W9-SAFETY — Wave 9 clinical safety repairs (A1–A3)
+
+**Producer** — Claude, implementing GPT Pro's independent Wave 9 adjudication (2026-12-17), items A1–A3 only, with Pro's exact EN/ZH wording. Claude triaged the source findings, so this needs an independent non-Claude implementation review at the exact head before merge.
+
+**Sources** — Clanker runs `fb01-w9-gptdot-s04` (final export SHA-256 prefix `de0caf7c`) and the Wave 9 triage, at base `8d2f0ba7ee3de7c17ca7274add3f7325f4e0962a`. Clinical sources as cited by Pro: the 2024 ADA/EASD/JBDS/AACE/DTS hyperglycemic-crises consensus (doi:10.2337/dci24-0032; PMC11343900), the Houston Methodist 2025 DKA order set, ADA hospital hypoglycemia guidance and CDC hypoglycemia guidance. Pro's citations to the order set and CDC are not reproduced as links in the return.
+
+**Scope** — Preconditioned field patches through `scripts/patch-raw.ts` with `--allow-canonical --reason MAINT-2026-12-18-FB01-W9-SAFETY`: [gemini](scripts/patches/2026-12-18-fb01-w9-safety-gemini.ts), [gpt](scripts/patches/2026-12-18-fb01-w9-safety-gpt.ts).
+
+| # | ID | Change |
+|---|---|---|
+| A1 | `gemini_c10_03` | DKA with K 3.4 mEq/L on running insulin. The stem now has a separate insulin line, adequate urine output, persistent ketonemia and a protocol in effect. The cloze becomes fluids, electrolyte and plan. Blank 1 o1 is now D5 in 0.9% NaCl. Blank 3 options: o9 continue insulin, o7 pause insulin pending K replacement and a repeat test, o8 increase insulin. Rationale, feedback o1/o4/o7 and strategy are rewritten: resume insulin only once K > 3.5. **Keys 1:o1, 2:o4, 3:o7 kept; blank 3's assessed decision is reversed** (from "insulin shifts K and glucose is falling", which implied continuing insulin, to "pause insulin"). |
+| A2 | `gemini_d10_06` | ABG pH 7.25 → 7.32 in EN/ZH so the set is internally consistent: 6.1 + log10(15 / (0.03 × 30)) = 7.3218, and Winter's formula gives an expected PaCO₂ of 30.5 ± 2. Rationale and strategy are rewritten. Key unchanged. |
+| A3 | `or_hypoglycemia_actions_026` | Single successful trajectory: the stem states safe swallowing, oral intake permitted and resolution after one treatment, and tiles B–D carry the results (58 then 92 mg/dL). **Tile A (escalation if persistent) and its feedback are removed. Key B,C,D,E,A → B,C,D,E**; the maximum stays 1 (exact order). The stored order of the remaining tiles is unchanged (E,C,D,B). Feedback C, rationale and strategy are rewritten. The `diaphoretic` glossary entry is left unchanged. |
+
+**Keys and grading** — Through `scoreStandaloneQuestion`, old record versus new:
+- A1: key 3/3 → 3/3. o9 in blank 3 scores 2/3 → 2/3, and o8 scores 2/3 → 2/3.
+- A2: key 3/3 → 3/3.
+- A3: the old full key B,C,D,E,A scored 1/1. The new key B,C,D,E scores 1/1, and C,B,D,E scores 0/1.
+
+**Opening order** — `getOrderedResponseInitialOrder` now opens A3 as C,D,E,B. It is not solved: no tile is in its keyed position, and it scores 0/1. The old opening order was D,B,A,C,E.
+
+**Saved attempts** — `questionFingerprint` changes for all three records, so earlier saved attempts no longer match. A3's earlier attempts were graded on the five-tile key. A1's blank 3 assessed a different decision.
+
+**Out of scope** — A4 (`gap_50_mc_13`, HOLD), B8 (autonomic dysreflexia r4, HOLD), B10 (eye irrigation, parked) and every other Wave 9 B/C/D/E item.
+
+**Overlap** — No shared IDs with #180 (`MAINT-2026-12-18-FB01-W9-MECH`) or #181 (`MAINT-2026-12-18-FB01-S03PRO`). All three PRs append to this ledger, so later merges must keep every entry.
+
+**Verification** — These passed locally: `tsc -b`, `validate-bank` (all banks), topic population/license/vocabulary, `audit` (gate passed), `test:schema-bank`, `test:grading`, `test:highlight`, `test:glossary-match` and `census:check`. A before/after comparison shows exactly these 3 records changed, with bank counts unchanged.
+
+**Independent review** — Pending.

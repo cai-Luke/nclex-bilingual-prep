@@ -23738,12 +23738,12 @@
       "difficulty": "hard",
       "ngnSkill": "generate_solutions",
       "stem": {
-        "en": "A client is being treated for Diabetic Ketoacidosis (DKA). The latest labs show: Blood glucose 240 mg/dL, Potassium 3.4 mEq/L, and pH 7.28. The client is currently receiving 0.9% Normal Saline with 10 units/hr of regular insulin. Complete the statement regarding the next steps in management.",
-        "zh": "一名患者正因糖尿病酮症酸中毒 (DKA) 接受治疗。最新的实验室检查显示：血糖 240 mg/dL，钾 3.4 mEq/L，pH 7.28。患者目前正在接受 0.9% 生理盐水及每小时 10 单位的普通胰岛素。完成关于下一步管理措施的陈述。"
+        "en": "An adult is receiving IV 0.9% sodium chloride and a separate regular insulin infusion at 10 units/hr for diabetic ketoacidosis. Urine output is adequate. Blood glucose has fallen to 240 mg/dL, potassium is 3.4 mEq/L, venous pH is 7.28, and ketonemia persists. The hospital's DKA treatment protocol is in effect.",
+        "zh": "一名成人患者因糖尿病酮症酸中毒正在静脉输注0.9%氯化钠溶液，并通过另一条输液通路以10单位/小时持续输注普通胰岛素。尿量充足。血糖已降至240 mg/dL，血钾为3.4 mEq/L，静脉血pH为7.28，酮血症仍未消退。正在执行医院的糖尿病酮症酸中毒治疗流程。"
       },
       "clozeStem": {
-        "en": "The nurse should anticipate changing the IV fluid to {{1}} and adding {{2}} to the IV regimen because {{3}}.",
-        "zh": "护士应预期将静脉输液更改为 {{1}} 并在静脉方案中添加 {{2}}，因为 {{3}}。"
+        "en": "Under the protocol, the nurse should anticipate {{1}} for ongoing fluid therapy, {{2}} for electrolyte replacement, and a plan to {{3}}.",
+        "zh": "根据治疗流程，护士应预计后续补液使用{{1}}，补充电解质使用{{2}}，并计划{{3}}。"
       },
       "dropdowns": [
         {
@@ -23751,8 +23751,8 @@
           "options": [
             {
               "id": "o1",
-              "en": "5% Dextrose with 0.45% Normal Saline",
-              "zh": "5% 葡萄糖 0.45% 生理盐水"
+              "en": "5% dextrose in 0.9% sodium chloride",
+              "zh": "含5%葡萄糖的0.9%氯化钠溶液"
             },
             {
               "id": "o2",
@@ -23793,18 +23793,18 @@
           "options": [
             {
               "id": "o9",
-              "en": "hypoglycemia is the primary risk when pH is below 7.30",
-              "zh": "当 pH 值低于 7.30 时，低血糖是首要风险"
+              "en": "continue insulin at the current rate",
+              "zh": "以原速继续输注胰岛素"
             },
             {
               "id": "o7",
-              "en": "insulin causes potassium to shift into cells and glucose is dropping before ketosis is resolved",
-              "zh": "胰岛素导致钾转移到细胞内，且在酮症解决之前血糖正在下降"
+              "en": "pause insulin pending potassium replacement and repeat testing",
+              "zh": "暂停输注胰岛素，补钾并复查血钾后再决定何时恢复输注"
             },
             {
               "id": "o8",
-              "en": "the client is experiencing hypernatremia and metabolic alkalosis",
-              "zh": "患者正经历高钠血症和代谢性碱中毒"
+              "en": "increase the insulin rate to correct acidosis faster",
+              "zh": "加快胰岛素输注以更快纠正酸中毒"
             }
           ],
           "correct": "o7"
@@ -23812,30 +23812,30 @@
       ],
       "rationale": {
         "correct": {
-          "en": "In DKA management, once blood glucose falls below 250 mg/dL, dextrose is added to the IV fluids (e.g., D5 1/2NS) to prevent hypoglycemia while continuing insulin to resolve ketosis. Potassium must be replaced when levels are low-normal because insulin therapy shifts potassium into the cells, potentially leading to life-threatening hypokalemia.",
-          "zh": "在 DKA 管理中，一旦血糖降至 250 mg/dL 以下，应在静脉输液中添加葡萄糖（如 D5 1/2NS），以在继续使用胰岛素解决酮症的同时预防低血糖。当钾水平处于低限正常值时必须进行补充，因为胰岛素治疗会将钾转移到细胞内，可能导致危及生命的低钾血症。"
+          "en": "At a potassium level of 3.4 mEq/L, pause IV insulin per protocol, promptly notify the prescriber, and administer prescribed potassium replacement. Insulin shifts potassium into cells and can worsen hypokalemia. Resume insulin only after repeat potassium exceeds 3.5 mEq/L. If glucose remains below 250 mg/dL while ketosis persists, give dextrose-containing isotonic fluid and resume insulin at the reduced protocol rate.",
+          "zh": "血钾为3.4 mEq/L时，应按流程暂停静脉输注胰岛素，立即通知开方者并遵医嘱补钾。胰岛素使钾进入细胞，可能加重低钾血症。复查血钾高于3.5 mEq/L后方可恢复胰岛素输注。如果酮症仍未消退且血糖低于250 mg/dL，应给予含葡萄糖的等渗补液，并按流程以较低速度恢复胰岛素输注。"
         },
         "byChoice": [
           {
             "refId": "o1",
-            "en": "D5 1/2NS is standard when glucose < 250 mg/dL in DKA.",
-            "zh": "DKA 中当血糖 < 250 mg/dL 时，D5 1/2NS 是标准用药。"
+            "en": "Dextrose helps prevent hypoglycemia while treatment of persistent ketosis continues.",
+            "zh": "葡萄糖有助于在继续治疗未消退的酮症时预防低血糖。"
           },
           {
             "refId": "o4",
-            "en": "Potassium must be supplemented early in DKA treatment as levels drop with insulin.",
-            "zh": "在 DKA 治疗中必须尽早补充钾，因为钾水平会随胰岛素使用而下降。"
+            "en": "Prescribed potassium replacement is needed because the potassium level is already low.",
+            "zh": "血钾已经偏低，需要遵医嘱补钾。"
           },
           {
             "refId": "o7",
-            "en": "This correctly explains the physiological shifts and the need to prevent hypoglycemia during continued insulin therapy.",
-            "zh": "这正确解释了生理转移以及在持续胰岛素治疗期间预防低血糖的必要性。"
+            "en": "Pause insulin at this potassium level and resume only after repeat testing confirms potassium above 3.5 mEq/L.",
+            "zh": "此时应暂停胰岛素输注，复查确认血钾高于3.5 mEq/L后方可恢复。"
           }
         ]
       },
       "testTakingStrategy": {
-        "en": "Focus on the 'two-pronged' approach to DKA: resolving the acidosis with insulin while carefully managing electrolytes and preventing rapid glucose drops.",
-        "zh": "关注 DKA 的“两手抓”方法：使用胰岛素解决酸中毒，同时仔细管理电解质并预防血糖快速下降。"
+        "en": "Check potassium safety before adjusting insulin for the glucose level.",
+        "zh": "根据血糖调整胰岛素前，先评估血钾是否处于安全范围。"
       },
       "glossary": [
         {
@@ -33029,8 +33029,8 @@
       "difficulty": "hard",
       "ngnSkill": "analyze_cues",
       "stem": {
-        "en": "A client with chronic kidney disease presents with lethargy and deep, rapid respirations. The nurse analyzes the ABG results: pH 7.25, PaCO2 30 mmHg, HCO3 15 mEq/L.",
-        "zh": "一名患有慢性肾脏病的患者出现嗜睡以及深快呼吸。护士分析 ABG 结果：pH 7.25，PaCO2 30 mmHg，HCO3 15 mEq/L。"
+        "en": "A client with chronic kidney disease presents with lethargy and deep, rapid respirations. The ABG results are pH 7.32, PaCO₂ 30 mm Hg, and HCO₃⁻ 15 mEq/L.",
+        "zh": "一名慢性肾脏病患者出现嗜睡及深快呼吸。动脉血气分析结果为pH 7.32、PaCO₂ 30 mmHg、HCO₃⁻ 15 mEq/L。"
       },
       "matrix": {
         "rows": [
@@ -33096,13 +33096,13 @@
       ],
       "rationale": {
         "correct": {
-          "en": "The pH < 7.35 and low HCO3 indicate metabolic acidosis. The low PaCO2 shows the lungs are trying to compensate by blowing off CO2 (Kussmaul respirations). Since the pH is not back to normal, it is partially compensated.",
-          "zh": "pH < 7.35 且 HCO3 低指示代谢性酸中毒。低 PaCO2 表明肺部正试图通过排出 CO2（库斯莫尔呼吸）来进行代偿。由于 pH 值未恢复正常，因此属于部分代偿。"
+          "en": "Low pH and bicarbonate indicate metabolic acidosis. PaCO₂ is within the expected compensatory range of 28.5–32.5 mm Hg. Respiratory compensation is appropriate, but acidemia persists, corresponding to partial compensation in this classification. The described breathing pattern is consistent with Kussmaul respirations.",
+          "zh": "pH和碳酸氢根降低提示代谢性酸中毒。PaCO₂处于预期代偿范围28.5至32.5 mmHg内。呼吸代偿适当，但仍存在酸血症，在本题分类中属于部分代偿。所描述的呼吸模式符合库斯莫尔呼吸。"
         }
       },
       "testTakingStrategy": {
-        "en": "Use the ROME (Respiratory Opposite, Metabolic Equal) mnemonic and check the pH for compensation status.",
-        "zh": "使用 ROME 助记词并检查 pH 值以确定代偿状态。"
+        "en": "Identify the primary disturbance and compare the measured PaCO₂ with the expected compensatory response.",
+        "zh": "判断原发性酸碱失衡类型，并比较实测PaCO₂与预期代偿值。"
       },
       "glossary": [
         {
