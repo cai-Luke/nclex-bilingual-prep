@@ -5396,7 +5396,11 @@ It did not rerun Preview Lab or the full suite. Luke rechecked the same head, ba
 
 **Producer** — Claude, implementing GPT Pro's independent Wave 9 adjudication (2026-12-17), items A1–A3 only, with Pro's exact EN/ZH wording. Claude triaged the source findings, so this needs an independent non-Claude implementation review at the exact head before merge.
 
-**Sources** — Clanker runs `fb01-w9-gptdot-s04` (final export SHA-256 prefix `de0caf7c`) and the Wave 9 triage, at base `8d2f0ba7ee3de7c17ca7274add3f7325f4e0962a`. Clinical sources as cited by Pro: the 2024 ADA/EASD/JBDS/AACE/DTS hyperglycemic-crises consensus (doi:10.2337/dci24-0032; PMC11343900), the Houston Methodist 2025 DKA order set, ADA hospital hypoglycemia guidance and CDC hypoglycemia guidance. Pro's citations to the order set and CDC are not reproduced as links in the return.
+**Sources** — Clanker runs `fb01-w9-gptdot-s04` (final export SHA-256 prefix `de0caf7c`) and the Wave 9 triage, at base `8d2f0ba7ee3de7c17ca7274add3f7325f4e0962a`. Clinical sources as cited by Pro: the 2024 ADA/EASD/JBDS/AACE/DTS hyperglycemic-crises consensus (doi:10.2337/dci24-0032; PMC11343900), the Houston Methodist 2025 DKA order set, ADA hospital hypoglycemia guidance and CDC hypoglycemia guidance. Direct citations (supplied by the independent reviewer):
+- 2024 consensus: https://pmc.ncbi.nlm.nih.gov/articles/PMC11343900/. Delay insulin until K > 3.5; add dextrose below 250 mg/dL.
+- Houston Methodist DKA/HHS order set (2025), which covers an already-running infusion: https://it.houstonmethodist.org/wp-content/uploads/2025/03/3361_HM_IP_ENDO_DIABETIC_KETOACIDOSIS_DKA_HYPERGLYCEMIAC_HYPEROSMOLAR_STATE_HHS_MANAGEMENT-1-1.pdf
+- ADA Standards of Care, section 16, Diabetes Care in the Hospital: https://diabetesjournals.org/care/article/50/Supplement_1/S383/173028/16-Diabetes-Care-in-the-Hospital-Standards-of-Care
+- CDC, treatment of low blood sugar, including the recovery snack: https://www.cdc.gov/diabetes/treatment/treatment-low-blood-sugar-hypoglycemia.html
 
 **Scope** — Preconditioned field patches through `scripts/patch-raw.ts` with `--allow-canonical --reason MAINT-2026-12-18-FB01-W9-SAFETY`: [gemini](scripts/patches/2026-12-18-fb01-w9-safety-gemini.ts), [gpt](scripts/patches/2026-12-18-fb01-w9-safety-gpt.ts).
 
@@ -5421,4 +5425,14 @@ It did not rerun Preview Lab or the full suite. Luke rechecked the same head, ba
 
 **Verification** — These passed locally: `tsc -b`, `validate-bank` (all banks), topic population/license/vocabulary, `audit` (gate passed), `test:schema-bank`, `test:grading`, `test:highlight`, `test:glossary-match` and `census:check`. A before/after comparison shows exactly these 3 records changed, with bank counts unchanged.
 
-**Independent review** — Pending.
+**Independent review** — Workasaurus, reviewing for Luke, **ACCEPT** of the implementation at exact head `64d2ac3918725e1b38b96bf93e19b55cc8056fee` (Promotion Gate run 50211533807). The reviewer compared the full EN/ZH records with Pro's text and all canonical IDs and orders against base and confirmed:
+- Only the three authorized records changed, and there is no shared scorer change.
+- All three fingerprints changed, and the glossary was retained.
+- Real-grader checks:
+  - A1: the key scores 3/3; continue or increase scores 2/3.
+  - A2: the same three keys score 3/3; pH is 7.32185 and the expected PaCO₂ is 30.5 ± 2.
+  - A3: the question opens as C,D,E,B for 0/1; the new key B,C,D,E scores 1/1; the old five-tile answer and the B/C swap both score 0/1.
+
+This is an implementation acceptance, not Luke's merge approval.
+
+**Integration** — This acceptance entry and its citations are the only change after the accepted head; no clinical text changed. The ledger append at the end of the file must be reconciled with #180 and #181 if they are integrated in sequence.
