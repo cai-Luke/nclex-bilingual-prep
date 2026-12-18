@@ -5391,3 +5391,36 @@ It did not rerun Preview Lab or the full suite. Luke rechecked the same head, ba
 **Evidence boundary** — Neon inspected the pinned repository records and patches; it did not rerun the full local suite or visually inspect the producer screenshots. The separate s03 clinical follow-up is out of scope.
 
 **Integration** — This acceptance entry is the only change after the reviewed head.
+
+## MAINT-2026-12-18-FB01-S03PRO — Shard 03 GPT Pro adjudication (10 records)
+
+**Producer** — Claude, implementing GPT Pro's independent adjudication of the FB01 shard 03 clinical and construction calls (2026-12-17) with Pro's EN/ZH wording. Claude triaged the source findings, and `claude_a_sata_pancreatitis_care_28` is Claude-produced, so Pro's ruling decides that item and every item needs an independent non-Claude implementation review at the exact head before merge.
+
+**Source** — Clanker run `fb01-w8-gptdot-s03` (final export SHA-256 prefix `5612b5a1`) at build `505d54c`. Base for this change is `8d2f0ba7ee3de7c17ca7274add3f7325f4e0962a`.
+
+**Scope** — Preconditioned field patches through `scripts/patch-raw.ts` with `--allow-canonical --reason MAINT-2026-12-18-FB01-S03PRO`: [gemini](scripts/patches/2026-12-18-fb01-s03-pro-gemini.ts), [claude](scripts/patches/2026-12-18-fb01-s03-pro-claude.ts), [gpt](scripts/patches/2026-12-18-fb01-s03-pro-gpt.ts).
+
+| # | ID | Change |
+|---|---|---|
+| P1 | `gemini_d3_07` | NG placement: stem separates displacement checks from placement verification. Options A, B, D, E, rationale, all feedback and strategy rewritten. **Re-key A,B,D,E → A,B,E**: D (aspirate appearance) is now a distractor. |
+| P2 | `gemini_d10_01` | Acute HF cloze: oxygen is already under way in the stem. Keys 1:o1 and 2:o1 kept. |
+| P3 | `gemini_c8_05` | Thoracentesis: feedback A and C and strategy; positioning does not treat pneumothorax. Key D kept. |
+| P4 | `gemini_p5_09` | Restraint matrix: stem, rows r2 (quick-release knot) and r3 (individualized monitoring per policy), rationale and strategy. Keys kept; r3's meaning changed. Aligns with the `#175` restraint cohort. |
+| P5 | `claude_a_sata_pancreatitis_care_28` | Mild acute pancreatitis: early low-fat oral feeding as tolerated (ACG 2024). Stem, options A, B, D, rationale, all feedback and strategy rewritten; NPO glossary entry removed. **Key A,B,C,E kept, but option A's meaning is reversed** (fasting → early feeding). |
+| P6 | `gemini_sic_ngn_2026_06_21_q8` | C. diff clause 3 in the EN/ZH rationale and feedback r3: soap-and-water qualified by visible soiling and outbreak context. Keys kept. The adjacent r2 influenza mask wording is **held** and unchanged. |
+| P7 | `gpt_canonical_mc_cdiff_precautions_080` | Stem sets an outbreak context; rationale, feedback D and strategy. Key D kept. |
+| P8 | `gemini_p9_mc_04` | Latch: option D no longer requires nose contact ("nostrils are unobstructed"); rationale and feedback D. Key D kept, D's meaning changed. Option A ZH from `#178` B6 is unchanged. |
+| P9 | `gpt_fresh_2026_06_22_pharm_08` | HIT cloze: answer-bearing protocol wording removed from the stem; rationale and feedback d2_o1, d2_o4. Keys kept. |
+| P10 | `gpt_balance6a_2026_07_16_bt_perioperative_care_13_r2` | Bowtie action token `q13_a_stop` drops the cross-zone LAST label. Keys kept. |
+
+**Held** — `mar_av_nodal_blockers_1600_01` (Pro HOLD for redesign) is not touched.
+
+**Keys and grading** — Only P1 changes a key. No option IDs or stored orders change. Through `scoreStandaloneQuestion` on P1: A,B,E 3/3; the former full answer A,B,D,E 2/3; A,B 2/3; all five 1/3.
+
+**Saved attempts** — `questionFingerprint` changes for P1, P2, P4, P5, P7, P8, P9 and P10. P3 and P6 change only rationale and strategy text and keep their fingerprints. Prior P1 attempts that included D were scored under the old key.
+
+**Overlap** — No shared IDs with `#180` (`MAINT-2026-12-18-FB01-W9-MECH`). Both PRs append to this ledger, so the second to merge must keep both entries.
+
+**Verification** — `tsc -b`, `validate-bank` (all banks), topic population/license/vocabulary, `audit` (gate passed), `test:schema-bank`, `test:grading`, `test:highlight`, `test:glossary-match` and `census:check` passed locally. A before/after comparison shows exactly these 10 records changed.
+
+**Independent review** — Pending.
