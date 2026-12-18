@@ -58,14 +58,14 @@ The committed NGN item-type set is complete. Rationale/dyad scoring and an expli
 
 ### FULLBANK-01 s02b, s10 and Wave 8 Repairs (Dec 17)
 
-Four PRs merged between Clanker shards, each with Luke's explicit approval and every finder lane idle. Each independent acceptance is recorded in [the bank review ledger](BANK-REVIEW-LEDGER.md); post-acceptance commits changed only the ledger.
+Four PRs merged between Clanker shards, each with Luke's explicit approval and every finder lane idle. For the three bank PRs (#175, #177, #178) the independent acceptance is recorded in [the bank review ledger](BANK-REVIEW-LEDGER.md), and the only commit after the accepted head was that ledger entry. #176 is UI-only and has no ledger entry.
 
 - **#175, `3e7b1e8`, s02b repairs.** Codex produced 14 bilingual records; Neon accepted head `d3fb97bc`. Ledger `MAINT-2026-12-16-FB01-S02B`. Includes the restraint cohort (Q12, Q46, Q51) on one policy-based standard. Q18 and Q48 held for redesign.
-- **#176, `ce1b8e8`, case matrix row count.** The UI states how many rows a case matrix has. Pro accepted head `d863ee2`.
+- **#176, `ce1b8e8`, case matrix row count.** UI only. The case matrix states how many rows it has. GPT Pro accepted head `d863ee2` in an independent review outside the repo.
 - **#177, `505d54c`, s10 held calls.** `gap_50_mc_11` re-keyed to ESI 2 with a boundary stem; `claude_a_sata_mmr_vaccine_48` refId F feedback replaced. Pro accepted `2151f6f`. Ledger `MAINT-2026-12-17-FB01-S10`. The MMR route qualification stays held.
 - **#178, `8d2f0ba`, wave 8 bounded repairs.** Codex produced 13 records from shards s11 and s03 with no key changes: `gen_psi_batch2_08` and `gemini_c9_06` rewritten to GPT Pro's adjudicated EN/ZH text, plus two s11 ZH fixes and nine s03 rationale, strategy and wording fixes. Neon accepted head `4eaf27cc`. Ledger `MAINT-2026-12-17-FB01-W8`.
 
-**Coverage:** counted standalone shards s01–s03 and s06–s12 are credited, 547 of 1,966 units.
+**Coverage (pre–Wave 9 snapshot):** counted standalone shards s01–s03 and s06–s12 were credited, 547 of 1,966 units.
 
 **Held:** the s03 GPT Pro returns (NG placement re-key, pancreatitis early feeding, AHF oxygen, thoracentesis, restraint `gemini_p5_09`, two C. difficile items, latch, HIT cloze and LAST bowtie cues) go in a separate later PR; the AV-nodal MAR and the s11 capnogram are held for visual-necessity redesign; three s11 topic moves are deferred.
 
