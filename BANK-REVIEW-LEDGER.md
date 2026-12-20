@@ -5626,3 +5626,28 @@ The reviewer's checks:
 The reviewer did not regenerate browser captures or rerun the full suite. A focused independent recheck at the r2 head is pending.
 
 **Independent review (r2): ACCEPT** — Workasaurus (independent, reviewing for Luke) accepted the exact head `2ca7562acaf19f5df418d9576876acef311981fd` on 2026-12-20, for Luke's final review. The full-bank delta from r1 to r2 is only the EN/ZH r4 strings, which removes the cue. Unchanged: the approved post-submit >3.5 threshold and monitoring, the chart, the keys and the scorer. The reviewer re-ran all 81 matrix states against base (identical), checked both updated committed producer renders (exact bilingual r4; 4/4 and 3/4) and verified Promotion Gate 50640051709. The reviewer did not generate fresh renders or run the full suite. The r1 primary-source and Fig. 4 derivation still applies. Luke approved release together with #185 (cleared 2026-12-20 12:09 ET). Integration merged main (#185, `db4fd22`); this record's learner content is byte-identical to the reviewed head.
+
+## MAINT-2026-12-20-FB01-W10-MECH — Wave 10 mechanical EN/ZH parity fixes (s05)
+
+**Producer** — Claude. Claude also triaged the source findings, so every item needs independent non-Claude review at the exact head before merge. No item is Claude-produced.
+
+**Sources** — Clanker run `fb01-w10-gptdot-s05`, final export SHA-256 `40558e8a76ec4c680640f71d83fdb999b0c3feb6895857bbbebb8f1f925021f2`, at `3a4f98730767c64e322e68de876eff45e1ee859d`. Q numbers are positions in the frozen queue `queue-standalone-05-of-32-3a4f987.tsv`. Only translation, wording-parity and instruction-clarity findings are included. Clinical, key, construction, visual-necessity, topic and UI calls are held (docket: `clanker/fullbank-01/repairs/w10/W10-HELD-DOCKET.md` in project files).
+
+**Scope** — Preconditioned field patches through `scripts/patch-raw.ts` with `--allow-canonical --reason MAINT-2026-12-20-FB01-W10-MECH`: [gemini](scripts/patches/2026-12-20-fb01-w10-mech-gemini.ts).
+
+| # | ID | Run | Change |
+|---|---|---|---|
+| W1 | `gemini_u5_fib_or_2026_06_09_fib_bmi_05` | s05 Q19 | ZH strategy said to square height "before dividing by weight" (reversed). EN/ZH now: square the height first, then divide the weight by that value. Blank, accepted answer (32) and tolerance unchanged. |
+| W2 | `trad_batchD_04` | s05 Q1 | ZH option D only: said clear liquids may be stopped within the final 2 hours; now matches the existing conditional EN (clear liquids may continue until 2 hours before sedation unless told otherwise). |
+| W3 | `gen_psi_batch1_1` | s05 Q42 | ZH stem 晚期癌症 (advanced) → 终末期癌症 (terminal), matching EN "terminal cancer". The rationale's denial inference is held, not changed. |
+| W4 | `gemini_p7_05` | s05 Q44 | EN/ZH stem instruction: "click to specify the appropriate type of isolation precautions" → "For each condition, select all appropriate isolation precautions." / 针对每种疾病，选择所有适用的隔离预防措施。 No row-specific cue; selection mode `multiple_per_row` and the four row keys unchanged. |
+
+**Keys and grading** — No key, ID, option order, acceptable-answer or scoring change.
+
+**Saved attempts** — `questionFingerprint` changes for W2, W3, W4; W1 keeps its fingerprint.
+
+**r1 review (Workasaurus, reviewing for Luke) at `804b450b9a5d69ec4cd961ff1331ba0f6e243bb5`: RETURN.** W1, W2, W3 accepted (W1: CDC metric formula, 72 ÷ 1.5² = 32; W2: ASA 2023 practice guideline, healthy adults for elective procedures, clear liquids until 2 h, doi:10.1097/ALN.0000000000004381; W3 parity only). W4: replace the singular instruction rather than append a sentence; reviewer wording used. W5 (`gpt_case_pressure_injury_prevention_mobility_01_bowtie`, sacral → coccygeal) removed from this PR and moved to the held docket, because its rationale also asserts findings the rendered stem does not supply. Provenance corrected: the BMI item is s05 Q19, not Q17.
+
+**Verification** — see the PR body for the exact-head check list.
+
+**Independent review (r2): ACCEPT** — Workasaurus (independent, reviewing for Luke) passed the focused re-review of r2 at exact head `950b8036e288f5a37e9da557b0f47f4fab69b1ff` on 2026-12-20, with CI green, for Luke's final review. Luke cleared the merge on 2026-12-20 at 12:09 ET. Integration merged main (#185 `db4fd22`, #184 `737e3d0`). #185 also edits `banks/gemini-canonical.json` (M1, M2 and M5). Both record sets are preserved, and the four W1–W4 records are byte-identical to the reviewed head.
