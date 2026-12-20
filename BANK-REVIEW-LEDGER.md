@@ -5513,7 +5513,7 @@ This is an implementation acceptance, not Luke's merge approval.
 
 ## MAINT-2026-12-20-FB01-W11-S15-MECH — Wave 11 s15 mechanical repairs
 
-**Producer** — Codex. Claude triaged the findings. Independent non-Claude review of all seven items at the exact PR head is pending. The clinical review floor applies to M1, M3, M4, M5 and M6. The reviewer must independently derive each changed claim from authoritative sources, quote the passages compared in both languages where applicable, and record the reviewer, sources and result here before acceptance. Unresolved clinical questions remain `needs-human-clinical-review`.
+**Producer** — Codex. Claude triaged the findings. Workasaurus returned r1 for the M4 correction below. Independent non-Claude re-review at the exact r2 head is pending. The clinical review floor applies to M1, M3, M4, M5 and M6. The reviewer must independently derive each changed claim from authoritative sources, quote the passages compared in both languages where applicable, and record the reviewer, sources and result here before acceptance. Unresolved clinical questions remain `needs-human-clinical-review`.
 
 **Sources** — Gemini Clanker run `fb01-w11-gagent-s15`, final export SHA-256 `0619b79bd83e7449c8ab657c394500c193fcda13ea0f361f4660d26eaaca84ee`, build `3a4f98730767c64e322e68de876eff45e1ee859d`. Q numbers refer to the frozen s15 queue. Luke specified 抽取 for M5.
 
@@ -5531,8 +5531,8 @@ This is an implementation acceptance, not Luke's merge approval.
 
 **Producer checks for review**
 
-- M4 follows the supplied feedback exactly. ZH uses “优先监测的参数” while the prompt asks for “向上级沟通的两项事实”. The p8 explanation appears after submission. The keyed facts remain p5 and p6.
-- M5 r4 specifies a single syringe with Regular first, keyed c1 (Safe Practice / 安全操作). The [Humulin R U-100 label](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b519bd83-038c-4ec5-a231-a51ec5cc291f) identifies a clear short-acting insulin and says “Humulin R should be drawn into the syringe first.” The [Humulin N label](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f6edd793-440b-40c2-96b5-c16133b7a921) identifies cloudy intermediate-acting NPH. [Injection technique guidance](https://pmc.ncbi.nlm.nih.gov/articles/PMC5477451/) explains contamination of the Regular vial if reversed. [臺中榮民總醫院](https://ihealth.vghtc.gov.tw/media/894) uses “抽取” and “先抽澄清的短效胰島素，再抽混濁的中效胰島素”. Only the r4 feedback changed. The row and overall ZH rationale still use 吸入 outside the patch scope.
+- M4 r2 aligns “priority fact to communicate” / “应优先上报的事实” with “Two facts to communicate up the chain” / “向上级沟通的两项事实”. The p8 explanation appears after submission. The keyed facts remain p5 and p6.
+- M5 r4 specifies a single syringe with Regular first, keyed c1 (Safe Practice / 安全操作). The [Humulin R U-100 label](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b519bd83-038c-4ec5-a231-a51ec5cc291f) identifies a clear short-acting insulin and says “Humulin R should be drawn into the syringe first.” The [Humulin N label](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f6edd793-440b-40c2-96b5-c16133b7a921) identifies cloudy intermediate-acting NPH. [Injection technique guidance](https://pmc.ncbi.nlm.nih.gov/articles/PMC5477451/) explains contamination of the Regular vial if reversed. [臺中榮民總醫院](https://ihealth.vghtc.gov.tw/media/894) uses “抽取” and “先抽澄清的短效胰島素，再抽混濁的中效胰島素”. Only the r4 feedback changed. See the two separate legacy wording flags below.
 - M7 shows the topic before submission on desktop. Both stems already name lithium / 锂盐. The new label gives no row finding, interaction or follow-up decision. All eight choices appeared unselected without feedback.
 
 **Keys and grading** — No key, accepted answer, ID, stored order, visual or scoring change. Against the base, `scoreStandaloneQuestion` and `gradeQuestion` matched for 356 response combinations, including all 32 M5 and 16 M7 row assignments.
@@ -5556,3 +5556,12 @@ This is an implementation acceptance, not Luke's merge approval.
 - `npm run audit` returned `GATE PASSED` with distributional and text-hygiene warnings. Integrity reported `INSUFFICIENT` with no raw drafts.
 - Confirmed drift, regenerated and inspected both census artifacts, then passed `census:check`. Cardiovascular & Endocrine Medications moved from 44 to 43 session units and 56 to 55 scored leaves. Psychotropic Medications moved from 24 to 25 and 36 to 37 respectively. Totals stayed fixed.
 - Verified EN/ZH in the file build’s Preview Lab using Newest and 需要中文. Screenshots show [M1](docs/evidence/MAINT-2026-12-20-FB01-W11-S15-MECH/M1.png) (stored D, displayed B), [M4](docs/evidence/MAINT-2026-12-20-FB01-W11-S15-MECH/M4.png) (p8, displayed P4) and [M6](docs/evidence/MAINT-2026-12-20-FB01-W11-S15-MECH/M6.png) (stored D, displayed A).
+
+**Independent review (r1)** — Workasaurus returned `ea77704e677e335d85bf88aba7e40c480c3d92b1` for one correction after [Promotion Gate passed](https://github.com/cai-Luke/nclex-bilingual-prep/actions/runs/50653151396). The prompt asks for facts to communicate to leadership. The p8 distractor feedback used “priority parameter” / “优先监测的参数”. The reviewer also confirmed M5 r4 feedback uses 抽取 and cited the [Humulin R label](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b519bd83-038c-4ec5-a231-a51ec5cc291f) for short-acting Regular and the draw-first instruction in §2.5.
+
+**r2** — Codex applied Workasaurus’s wording verbatim through the [r2 GPT patch](scripts/patches/2026-12-20-fb01-w11-s15-mech-r2-gpt.ts) with both r1 strings as preconditions. Only `gpt_deepen_2026_06_22_esc_02` → `rationale.byChoice[refId=p8].en` and `.zh` changed in the banks. The [refreshed M4 capture](docs/evidence/MAINT-2026-12-20-FB01-W11-S15-MECH/M4.png) shows both lines at P4. The token remains fourth in the same slot, with p5 and p6 keyed. All 108 M4 response combinations matched r1, including 54 with p8. The key scored 5/5 and replacing p6 with p8 scored 4/5. All fingerprints stayed the same from r1 to r2. The local checks above passed again with identical audit advisories and a clean census check. No census regeneration in r2.
+
+**M5 legacy wording flagged separately** — Both fields remain unchanged pending separate scope.
+
+- `matrix.rows[id=r4].zh` uses “吸入同一个注射器中” and “吸入注射器”, explicitly describing the syringe.
+- `rationale.correct.zh` point 4 uses “在 NPH（浑浊）胰岛素之前吸入普通（清亮）胰岛素”.
