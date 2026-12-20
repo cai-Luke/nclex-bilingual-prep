@@ -5531,7 +5531,7 @@ The chart displays K⁺ in mEq/L, which is numerically equal to mmol/L for potas
 | Field | Change |
 |---|---|
 | Row r2 EN/ZH | Was "requires prompt follow-up before continuing insulin unchanged". Now: insulin should not continue unchanged; pause it and escalate the low potassium under the applicable DKA protocol or orders. |
-| Row r4 EN/ZH | Was "may need potassium replacement according to provider orders and ongoing monitoring". Now: needs potassium replacement under the DKA protocol or provider orders, with repeat potassium checks, before insulin resumes. |
+| Row r4 EN/ZH | Was "may need potassium replacement according to provider orders and ongoing monitoring". Now (r2): "The client needs potassium replacement under the DKA protocol or provider orders, with repeat potassium checks." / 患者需要按 DKA 方案或医嘱补钾，并复查血钾。 |
 | Rationale (correct) EN/ZH | Explains the insulin–potassium shift and dysrhythmia risk. Under the protocol or orders: pause insulin, report, replace K as ordered, monitor rhythm, recheck K. Resume insulin only when K is above 3.5 mEq/L (3.5 mmol/L) under that plan. |
 | Feedback r2 EN/ZH | K fell from 4.6 to 3.1. Below 3.5, insulin is paused and the result escalated under the protocol or orders rather than continued unchanged. |
 | Feedback r4 EN/ZH | Replace K as the protocol or orders direct, with cardiac monitoring and repeat checks; resume insulin only once K is above 3.5. |
@@ -5543,3 +5543,14 @@ The new text gives no fixed infusion rate and no nurse-initiated prescribing. It
 **Saved attempts** — `questionFingerprint` changes for this record, so earlier saved attempts no longer match. The keyed answers themselves are unchanged.
 
 **Evidence** — [docs/evidence/MAINT-2026-12-20-FB01-W10-DKA](docs/evidence/MAINT-2026-12-20-FB01-W10-DKA/README.md): grader comparison and EN/ZH rendered checks (key and r2-wrong).
+
+**r1 review (Workasaurus, reviewing for Luke) at `a125c4b12ded4d6e66fd3cac532bfe23fbe1489b`: RETURN for one bounded pre-submit cue.** The clinical safety wording was judged sound. The finding: the pre-submit row r4 said "before insulin resumes" / 然后才能恢复胰岛素, which presupposes the pause that r2 asks learners to classify. r2 replaces only those two strings with the reviewer's wording. The restart threshold (>3.5) and the monitoring stay in post-submit feedback, unchanged.
+
+The reviewer's checks:
+- read the actual Fig. 4 from the Diabetologia co-publication (https://media.springernature.com/full/springer-static/image/art%3A10.1007%2Fs00125-024-06183-8/MediaObjects/125_2024_6183_Fig4_HTML.png). Below 3.5 the pathway replaces potassium until it is above 3.5. There is no universal rule at exactly 3.5.
+- noted that the consensus Potassium section addresses delaying insulin initiation, and that the MWL NHS adult DKA protocol (https://sthk.merseywestlancs.nhs.uk/media/.resources/667a90763ff1c7.45085985.pdf#page=39) explicitly supports halting an active infusion below 3.5.
+- compared the 20-record bank, all ten text leaves, and the unchanged chart and keys.
+- ran all 81 matrix states through the pinned, unchanged scorer; every score matched.
+- inspected both producer screenshots and confirmed CI.
+
+The reviewer did not regenerate browser captures or rerun the full suite. A focused independent recheck at the r2 head is pending.

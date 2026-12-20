@@ -20,14 +20,14 @@ runPatch([
     id: "gpt_u3_labtrend_2026_06_09_b_matrix_dka_potassium_glucose_04",
     path: ["matrix","rows",{"id":"r4"},"en"],
     before: "The client may need potassium replacement according to provider orders and ongoing monitoring.",
-    after: "The client needs potassium replacement under the DKA protocol or provider orders, with repeat potassium checks, before insulin resumes.",
+    after: "The client needs potassium replacement under the DKA protocol or provider orders, with repeat potassium checks.",
     note: "W10 s05 Q6 safety (Luke-approved DKA draft 2026-12-20): K 3.1 mEq/L (= mmol/L; chart unit) during IV insulin; teach pausing insulin, escalating/replacing K under protocol or orders, rechecking, resuming only when K > 3.5 mEq/L (mmol/L) (2024 hyperglycemic crises consensus, doi:10.2337/dci24-0032).",
   }),
   setValue({
     id: "gpt_u3_labtrend_2026_06_09_b_matrix_dka_potassium_glucose_04",
     path: ["matrix","rows",{"id":"r4"},"zh"],
     before: "患者可能需要按医嘱补钾并持续监测。",
-    after: "患者需要按 DKA 方案或医嘱补钾，并复查血钾，然后才能恢复胰岛素。",
+    after: "患者需要按 DKA 方案或医嘱补钾，并复查血钾。",
     note: "W10 s05 Q6 safety (Luke-approved DKA draft 2026-12-20): K 3.1 mEq/L (= mmol/L; chart unit) during IV insulin; teach pausing insulin, escalating/replacing K under protocol or orders, rechecking, resuming only when K > 3.5 mEq/L (mmol/L) (2024 hyperglycemic crises consensus, doi:10.2337/dci24-0032).",
   }),
   setValue({
