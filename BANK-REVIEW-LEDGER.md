@@ -5511,6 +5511,122 @@ This is an implementation acceptance, not Luke's merge approval.
 
 **Integration** — This acceptance entry and its citations are the only change after the accepted head; no clinical text changed. The ledger append at the end of the file must be reconciled with #180 and #181 if they are integrated in sequence.
 
+## MAINT-2026-12-20-FB01-W11-S15-MECH — Wave 11 s15 mechanical repairs
+
+**Producer** — Codex. Claude triaged the findings. Workasaurus returned r1 for the M4 correction below. Independent non-Claude re-review at the exact r2 head is pending. The clinical review floor applies to M1, M3, M4, M5 and M6. The reviewer must independently derive each changed claim from authoritative sources, quote the passages compared in both languages where applicable, and record the reviewer, sources and result here before acceptance. Unresolved clinical questions remain `needs-human-clinical-review`.
+
+**Sources** — Gemini Clanker run `fb01-w11-gagent-s15`, final export SHA-256 `0619b79bd83e7449c8ab657c394500c193fcda13ea0f361f4660d26eaaca84ee`, build `3a4f98730767c64e322e68de876eff45e1ee859d`. Q numbers refer to the frozen s15 queue. Luke specified 抽取 for M5.
+
+**Scope** — Preconditioned field patches through `scripts/patch-raw.ts` with `--allow-canonical --reason MAINT-2026-12-20-FB01-W11-S15-MECH` in [gemini](scripts/patches/2026-12-20-fb01-w11-s15-mech-gemini.ts), [gpt](scripts/patches/2026-12-20-fb01-w11-s15-mech-gpt.ts), [claude](scripts/patches/2026-12-20-fb01-w11-s15-mech-claude.ts).
+
+| # | ID | Run | Change and producer source |
+|---|---|---|---|
+| M1 | `gemini_c8_09` | s15 Q52 | ZH option D, final step, D feedback and glossary use 封闭敷料 for “occlusive dressing.” [NSW Emergency Care Institute](https://aci.health.nsw.gov.au/networks/eci/clinical/tools/respiratory/pleural-effusion/pleural-tap-thoracentesis) specifies a sterile occlusive dressing after thoracentesis. |
+| M2 | `gemini_p2_08` | s15 Q6 | EN cloze uses “ensure … and provide” with both placeholders intact. The [delegation rights](https://www.ncsbn.org/public-files/NCSBN_Delegation_Guidelines.pdf#page=4) and ZH stay the same. |
+| M3 | `gpt_format7c_heart_failure_action_plan_bowtie` | s15 Q46 | EN feedback for `cond_deconditioning` now says “isolated deconditioning,” matching 单纯体能下降. The [AHA](https://www.heart.org/en/health-topics/heart-failure/warning-signs-of-heart-failure) links edema and weight gain to fluid retention. |
+| M4 | `gpt_deepen_2026_06_22_esc_02` | s15 Q2 | EN/ZH feedback now addresses p8 “Name of the transporter assigned” / “被安排转运人员的姓名”. The [contrast history](https://radiology.ucsf.edu/patient-care/health-professionals/patient-safety-healthcare-professionals/ct-and-x-ray-contrast-guidelines/info) bears on risk. The stem’s policy governs escalation. Neither depends on the name. |
+| M5 | `gemini_backfill_mx_medsafe_06` | s15 Q15 | EN/ZH r4 feedback identifies Regular as short-acting / 短效（普通） and NPH as intermediate-acting / 中效. Both describe drawing clear Regular first / 在 NPH（浊）之前抽取普通（清）胰岛素. See the label check below. |
+| M6 | `claude_a_sata_tracheostomy_09` | s15 Q17 | ZH option D, correct rationale and D feedback use 预开口 for split gauze. [Stoma care guidance](https://pmc.ncbi.nlm.nih.gov/articles/PMC8365473/) distinguishes pre-split dressings from cutting standard gauze, which can leave loose fibers. |
+| M7 | `gpt_canonical_matrix_lithium_034` | s15 Q45 | Moved [lithium](https://www.nimh.nih.gov/health/topics/mental-health-medications) to Psychotropic Medications within Pharmacological and Parenteral Therapies under [the existing topic license](src/topics.ts). |
+
+**Producer checks for review**
+
+- M4 r2 aligns “priority fact to communicate” / “应优先上报的事实” with “Two facts to communicate up the chain” / “向上级沟通的两项事实”. The p8 explanation appears after submission. The keyed facts remain p5 and p6.
+- M5 r4 specifies a single syringe with Regular first, keyed c1 (Safe Practice / 安全操作). The [Humulin R U-100 label](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b519bd83-038c-4ec5-a231-a51ec5cc291f) identifies a clear short-acting insulin and says “Humulin R should be drawn into the syringe first.” The [Humulin N label](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f6edd793-440b-40c2-96b5-c16133b7a921) identifies cloudy intermediate-acting NPH. [Injection technique guidance](https://pmc.ncbi.nlm.nih.gov/articles/PMC5477451/) explains contamination of the Regular vial if reversed. [臺中榮民總醫院](https://ihealth.vghtc.gov.tw/media/894) uses “抽取” and “先抽澄清的短效胰島素，再抽混濁的中效胰島素”. Only the r4 feedback changed. See the two separate legacy wording flags below.
+- M7 shows the topic before submission on desktop. Both stems already name lithium / 锂盐. The new label gives no row finding, interaction or follow-up decision. All eight choices appeared unselected without feedback.
+
+**Keys and grading** — No key, accepted answer, ID, stored order, visual or scoring change. Against the base, `scoreStandaloneQuestion` and `gradeQuestion` matched for 356 response combinations, including all 32 M5 and 16 M7 row assignments.
+
+**Saved attempts** — [questionFingerprint](src/completedMemory.ts) changes for M1, M2 and M6 only. Previous matching fingerprints for these items will show as changed. Stored scores were left intact.
+
+| Item | Before | After |
+|---|---|---|
+| M1 | `fnv1a64-v1:ffc4e5b941b9c76a` | `fnv1a64-v1:4b2868b78f074cd7` |
+| M2 | `fnv1a64-v1:165343aaf7b04d43` | `fnv1a64-v1:c559418d202c962e` |
+| M3 | `fnv1a64-v1:91985f1ffac65aa2` | `fnv1a64-v1:91985f1ffac65aa2` |
+| M4 | `fnv1a64-v1:4be775e15b6f64b0` | `fnv1a64-v1:4be775e15b6f64b0` |
+| M5 | `fnv1a64-v1:84700e197df98c76` | `fnv1a64-v1:84700e197df98c76` |
+| M6 | `fnv1a64-v1:99b452e4c13519ac` | `fnv1a64-v1:37d3c0c1fd11d2ee` |
+| M7 | `fnv1a64-v1:ea5e0b3553f20af8` | `fnv1a64-v1:ea5e0b3553f20af8` |
+
+**Verification** — Local candidate
+
+- Compared all 13 banks to the base. Exactly 14 fields in seven records changed. All other fields matched, including the order of 1,966 top-level and 731 embedded IDs.
+- Passed TypeScript, validation of all banks, topic population/license/vocabulary, schema-bank, grading, highlight, glossary-match, decisions-format and production build with build identity validation.
+- `npm run audit` returned `GATE PASSED` with distributional and text-hygiene warnings. Integrity reported `INSUFFICIENT` with no raw drafts.
+- Confirmed drift, regenerated and inspected both census artifacts, then passed `census:check`. Cardiovascular & Endocrine Medications moved from 44 to 43 session units and 56 to 55 scored leaves. Psychotropic Medications moved from 24 to 25 and 36 to 37 respectively. Totals stayed fixed.
+- Verified EN/ZH in the file build’s Preview Lab using Newest and 需要中文. Screenshots show [M1](docs/evidence/MAINT-2026-12-20-FB01-W11-S15-MECH/M1.png) (stored D, displayed B), [M4](docs/evidence/MAINT-2026-12-20-FB01-W11-S15-MECH/M4.png) (p8, displayed P4) and [M6](docs/evidence/MAINT-2026-12-20-FB01-W11-S15-MECH/M6.png) (stored D, displayed A).
+
+**Independent review (r1)** — Workasaurus returned `ea77704e677e335d85bf88aba7e40c480c3d92b1` for one correction after [Promotion Gate passed](https://github.com/cai-Luke/nclex-bilingual-prep/actions/runs/50653151396). The prompt asks for facts to communicate to leadership. The p8 distractor feedback used “priority parameter” / “优先监测的参数”. The reviewer also confirmed M5 r4 feedback uses 抽取 and cited the [Humulin R label](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b519bd83-038c-4ec5-a231-a51ec5cc291f) for short-acting Regular and the draw-first instruction in §2.5.
+
+**r2** — Codex applied Workasaurus’s wording verbatim through the [r2 GPT patch](scripts/patches/2026-12-20-fb01-w11-s15-mech-r2-gpt.ts) with both r1 strings as preconditions. Only `gpt_deepen_2026_06_22_esc_02` → `rationale.byChoice[refId=p8].en` and `.zh` changed in the banks. The [refreshed M4 capture](docs/evidence/MAINT-2026-12-20-FB01-W11-S15-MECH/M4.png) shows both lines at P4. The token remains fourth in the same slot, with p5 and p6 keyed. All 108 M4 response combinations matched r1, including 54 with p8. The key scored 5/5 and replacing p6 with p8 scored 4/5. All fingerprints stayed the same from r1 to r2. The local checks above passed again with identical audit advisories and a clean census check. No census regeneration in r2.
+
+**M5 legacy wording flagged separately** — Both fields remain unchanged pending separate scope.
+
+- `matrix.rows[id=r4].zh` uses “吸入同一个注射器中” and “吸入注射器”, explicitly describing the syringe.
+- `rationale.correct.zh` point 4 uses “在 NPH（浑浊）胰岛素之前吸入普通（清亮）胰岛素”.
+
+**Independent review (r2): ACCEPT** — Workasaurus (independent, reviewing for Luke) accepted the exact head `a15b3a7adf35214b2f3df5bf08abdf7cc7597c45` (base `3a4f98730767c64e322e68de876eff45e1ee859d`) on 2026-12-20 for Luke's final review. The reviewer:
+- compared all canonical banks at r1 and at base;
+- reconciled the full r2 delta: exactly seven records and 14 eligible strings versus base, and r2 changed only the M4 p8 EN/ZH learner data plus its patch, ledger and render;
+- confirmed Promotion Gate 50653827274 passed and the diff check is clean;
+- found no change to keys, order, scorer, acceptable answers or visual data.
+
+The reviewer inspected the committed bilingual M4 capture from the producer; this was not a new browser smoke. Provenance cited:
+- M1: UC San Diego thoracentesis SP042, p. 5, "Cover the insertion site with a sterile occlusive dressing" (https://health.ucsd.edu/globalassets/content/for-health-care-professionals/medical-staff/standardized-procedures/sp042-thoracentesis-adult.pdf#page=5).
+- M3: AHA, managing heart failure symptoms (https://www.heart.org/en/health-topics/heart-failure/warning-signs-of-heart-failure/managing-heart-failure-symptoms/).
+- M5: DailyMed Humulin R, classification and §2.5 (https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b519bd83-038c-4ec5-a231-a51ec5cc291f). The two legacy 吸入 strings stay out of scope and are not endorsed.
+- M6: TRAMS stoma care, p. 2, "Pre-cut Y non-woven gauze … Do not cut ordinary gauze dressings" (https://tracheostomyteam.org/wp-content/uploads/2023/11/TRACHEOSTOMY-STOMA-CARE.pdf#page=2).
+- M7: taxonomy only.
+
+Fingerprints changed for M1, M2 and M6, per the producer. Luke cleared the merge on 2026-12-20 at 12:09 ET. This acceptance commit changes the ledger only.
+
+## MAINT-2026-12-20-FB01-W10-DKA — DKA potassium safety (s05 Q6)
+
+**Producer** — Claude, on Luke's approval of one separate DKA safety draft (2026-12-20 09:37 ET). Claude triaged the source finding, so this needs an independent non-Claude exact-head clinical review before merge. That review is pending and not claimed here.
+
+**Source** — Clanker run `fb01-w10-gptdot-s05`, final export SHA-256 `40558e8a76ec4c680640f71d83fdb999b0c3feb6895857bbbebb8f1f925021f2`, at `3a4f98730767c64e322e68de876eff45e1ee859d`. The finding (clinical_error, post, quote verified) says that at K 3.1 the item's vague follow-up and "possible" replacement could teach unsafe insulin continuation.
+
+**Clinical basis** — 2024 ADA/EASD/JBDS/AACE/DTS hyperglycemic crises consensus (doi:10.2337/dci24-0032; https://pmc.ncbi.nlm.nih.gov/articles/PMC11343900/), Potassium section:
+- start replacement once K is below 5.0 mmol/l, with a target of 4–5;
+- if K is below 3.5 mmol/l, start replacement and delay insulin until K is above 3.5 mmol/l, to avoid life-threatening arrhythmias;
+- measure K 2 h after starting insulin, then every 4 h.
+
+This is the same position as W9 A1 (`gemini_c10_03`, #182): pause insulin while K < 3.5 and resume above 3.5. The Figure 4 pathway is an image that could not be read from this environment, so the wording rests on the Potassium section text. The reviewer should confirm it against Figure 4.
+
+The chart displays K⁺ in mEq/L, which is numerically equal to mmol/L for potassium. The text therefore uses mEq/L to match the chart and states the 3.5 mmol/L equivalence once.
+
+**Scope** — One preconditioned patch through `scripts/patch-raw.ts` with `--allow-canonical --reason MAINT-2026-12-20-FB01-W10-DKA`: [lab](scripts/patches/2026-12-20-fb01-w10-dka-lab.ts), 10 text fields in one record.
+
+| Field | Change |
+|---|---|
+| Row r2 EN/ZH | Was "requires prompt follow-up before continuing insulin unchanged". Now: insulin should not continue unchanged; pause it and escalate the low potassium under the applicable DKA protocol or orders. |
+| Row r4 EN/ZH | Was "may need potassium replacement according to provider orders and ongoing monitoring". Now (r2): "The client needs potassium replacement under the DKA protocol or provider orders, with repeat potassium checks." / 患者需要按 DKA 方案或医嘱补钾，并复查血钾。 |
+| Rationale (correct) EN/ZH | Explains the insulin–potassium shift and dysrhythmia risk. Under the protocol or orders: pause insulin, report, replace K as ordered, monitor rhythm, recheck K. Resume insulin only when K is above 3.5 mEq/L (3.5 mmol/L) under that plan. |
+| Feedback r2 EN/ZH | K fell from 4.6 to 3.1. Below 3.5, insulin is paused and the result escalated under the protocol or orders rather than continued unchanged. |
+| Feedback r4 EN/ZH | Replace K as the protocol or orders direct, with cardiac monitoring and repeat checks; resume insulin only once K is above 3.5. |
+
+The new text gives no fixed infusion rate and no nurse-initiated prescribing. It does not claim the question directs continuation; the stem still says only "has been receiving". The stem, strategy, glossary, visual, chart values and meta are unchanged.
+
+**Keys and grading** — No change to row or column IDs or order, keyed pairs (r1 c1, r2 c1, r3 c2, r4 c1), selection mode or scorer. Through `scoreStandaloneQuestion`, base and candidate give identical results: key 4/4, r2 wrong 3/4, r4 wrong 3/4, all "Supported" 3/4, all "Not supported" 1/4.
+
+**Saved attempts** — `questionFingerprint` changes for this record, so earlier saved attempts no longer match. The keyed answers themselves are unchanged.
+
+**Evidence** — [docs/evidence/MAINT-2026-12-20-FB01-W10-DKA](docs/evidence/MAINT-2026-12-20-FB01-W10-DKA/README.md): grader comparison and EN/ZH rendered checks (key and r2-wrong).
+
+**r1 review (Workasaurus, reviewing for Luke) at `a125c4b12ded4d6e66fd3cac532bfe23fbe1489b`: RETURN for one bounded pre-submit cue.** The clinical safety wording was judged sound. The finding: the pre-submit row r4 said "before insulin resumes" / 然后才能恢复胰岛素, which presupposes the pause that r2 asks learners to classify. r2 replaces only those two strings with the reviewer's wording. The restart threshold (>3.5) and the monitoring stay in post-submit feedback, unchanged.
+
+The reviewer's checks:
+- read the actual Fig. 4 from the Diabetologia co-publication (https://media.springernature.com/full/springer-static/image/art%3A10.1007%2Fs00125-024-06183-8/MediaObjects/125_2024_6183_Fig4_HTML.png). Below 3.5 the pathway replaces potassium until it is above 3.5. There is no universal rule at exactly 3.5.
+- noted that the consensus Potassium section addresses delaying insulin initiation, and that the MWL NHS adult DKA protocol (https://sthk.merseywestlancs.nhs.uk/media/.resources/667a90763ff1c7.45085985.pdf#page=39) explicitly supports halting an active infusion below 3.5.
+- compared the 20-record bank, all ten text leaves, and the unchanged chart and keys.
+- ran all 81 matrix states through the pinned, unchanged scorer; every score matched.
+- inspected both producer screenshots and confirmed CI.
+
+The reviewer did not regenerate browser captures or rerun the full suite. A focused independent recheck at the r2 head is pending.
+
+**Independent review (r2): ACCEPT** — Workasaurus (independent, reviewing for Luke) accepted the exact head `2ca7562acaf19f5df418d9576876acef311981fd` on 2026-12-20, for Luke's final review. The full-bank delta from r1 to r2 is only the EN/ZH r4 strings, which removes the cue. Unchanged: the approved post-submit >3.5 threshold and monitoring, the chart, the keys and the scorer. The reviewer re-ran all 81 matrix states against base (identical), checked both updated committed producer renders (exact bilingual r4; 4/4 and 3/4) and verified Promotion Gate 50640051709. The reviewer did not generate fresh renders or run the full suite. The r1 primary-source and Fig. 4 derivation still applies. Luke approved release together with #185 (cleared 2026-12-20 12:09 ET). Integration merged main (#185, `db4fd22`); this record's learner content is byte-identical to the reviewed head.
+
 ## MAINT-2026-12-20-FB01-W10-MECH — Wave 10 mechanical EN/ZH parity fixes (s05)
 
 **Producer** — Claude. Claude also triaged the source findings, so every item needs independent non-Claude review at the exact head before merge. No item is Claude-produced.
@@ -5533,3 +5649,5 @@ This is an implementation acceptance, not Luke's merge approval.
 **r1 review (Workasaurus, reviewing for Luke) at `804b450b9a5d69ec4cd961ff1331ba0f6e243bb5`: RETURN.** W1, W2, W3 accepted (W1: CDC metric formula, 72 ÷ 1.5² = 32; W2: ASA 2023 practice guideline, healthy adults for elective procedures, clear liquids until 2 h, doi:10.1097/ALN.0000000000004381; W3 parity only). W4: replace the singular instruction rather than append a sentence; reviewer wording used. W5 (`gpt_case_pressure_injury_prevention_mobility_01_bowtie`, sacral → coccygeal) removed from this PR and moved to the held docket, because its rationale also asserts findings the rendered stem does not supply. Provenance corrected: the BMI item is s05 Q19, not Q17.
 
 **Verification** — see the PR body for the exact-head check list.
+
+**Independent review (r2): ACCEPT** — Workasaurus (independent, reviewing for Luke) passed the focused re-review of r2 at exact head `950b8036e288f5a37e9da557b0f47f4fab69b1ff` on 2026-12-20, with CI green, for Luke's final review. Luke cleared the merge on 2026-12-20 at 12:09 ET. Integration merged main (#185 `db4fd22`, #184 `737e3d0`). #185 also edits `banks/gemini-canonical.json` (M1, M2 and M5). Both record sets are preserved, and the four W1–W4 records are byte-identical to the reviewed head.
