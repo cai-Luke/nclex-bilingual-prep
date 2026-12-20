@@ -5511,24 +5511,25 @@ This is an implementation acceptance, not Luke's merge approval.
 
 **Integration** — This acceptance entry and its citations are the only change after the accepted head; no clinical text changed. The ledger append at the end of the file must be reconciled with #180 and #181 if they are integrated in sequence.
 
-## MAINT-2026-12-20-FB01-W10-MECH — Wave 10 mechanical EN/ZH parity fixes (s14, s05)
+## MAINT-2026-12-20-FB01-W10-MECH — Wave 10 mechanical EN/ZH parity fixes (s05)
 
 **Producer** — Claude. Claude also triaged the source findings, so every item needs independent non-Claude review at the exact head before merge. No item is Claude-produced.
 
-**Sources** — Clanker runs `fb01-w10-gagent-s14`, final export SHA-256 `c959b85aa33a601f41a90f457db9c157a7a1e13f45b5f36cc529662e93c838d7`, and `fb01-w10-gptdot-s05`, final export SHA-256 `40558e8a76ec4c680640f71d83fdb999b0c3feb6895857bbbebb8f1f925021f2`, both at `3a4f98730767c64e322e68de876eff45e1ee859d`. Only translation, wording-parity and instruction-clarity findings are included. Clinical, key, construction, visual-necessity, topic and UI calls are held (docket: `clanker/fullbank-01/repairs/w10/W10-HELD-DOCKET.md` in project files).
+**Sources** — Clanker run `fb01-w10-gptdot-s05`, final export SHA-256 `40558e8a76ec4c680640f71d83fdb999b0c3feb6895857bbbebb8f1f925021f2`, at `3a4f98730767c64e322e68de876eff45e1ee859d`. Q numbers are positions in the frozen queue `queue-standalone-05-of-32-3a4f987.tsv`. Only translation, wording-parity and instruction-clarity findings are included. Clinical, key, construction, visual-necessity, topic and UI calls are held (docket: `clanker/fullbank-01/repairs/w10/W10-HELD-DOCKET.md` in project files).
 
-**Scope** — Preconditioned field patches through `scripts/patch-raw.ts` with `--allow-canonical --reason MAINT-2026-12-20-FB01-W10-MECH`: [gemini](scripts/patches/2026-12-20-fb01-w10-mech-gemini.ts), [gpt](scripts/patches/2026-12-20-fb01-w10-mech-gpt.ts).
+**Scope** — Preconditioned field patches through `scripts/patch-raw.ts` with `--allow-canonical --reason MAINT-2026-12-20-FB01-W10-MECH`: [gemini](scripts/patches/2026-12-20-fb01-w10-mech-gemini.ts).
 
 | # | ID | Run | Change |
 |---|---|---|---|
-| W1 | `gemini_u5_fib_or_2026_06_09_fib_bmi_05` | s05 | ZH strategy said to square height "before dividing by weight" (reversed). EN/ZH now: square the height first, then divide the weight by that value. |
-| W2 | `trad_batchD_04` | s05 | ZH option D said clear liquids may be stopped within the final 2 hours; now matches EN: clear liquids may continue until 2 hours before sedation. |
-| W3 | `gen_psi_batch1_1` | s05 | ZH stem 晚期癌症 (advanced) → 终末期癌症 (terminal), matching EN "terminal cancer". |
-| W4 | `gemini_p7_05` | s05 | Multiple-per-row matrix gave no multi-select cue. EN/ZH stem adds "A condition may require more than one type of precaution." No key or scoring change. |
-| W5 | `gpt_case_pressure_injury_prevention_mobility_01_bowtie` | s14 | EN/ZH rationale (correct, bt_cond_skin, bt_action_stopturns) said sacral/sacrum/骶尾部 where the stem says coccygeal/尾骨. The bt_cond_ssi feedback citing findings absent from the stem is held. |
+| W1 | `gemini_u5_fib_or_2026_06_09_fib_bmi_05` | s05 Q19 | ZH strategy said to square height "before dividing by weight" (reversed). EN/ZH now: square the height first, then divide the weight by that value. Blank, accepted answer (32) and tolerance unchanged. |
+| W2 | `trad_batchD_04` | s05 Q1 | ZH option D only: said clear liquids may be stopped within the final 2 hours; now matches the existing conditional EN (clear liquids may continue until 2 hours before sedation unless told otherwise). |
+| W3 | `gen_psi_batch1_1` | s05 Q42 | ZH stem 晚期癌症 (advanced) → 终末期癌症 (terminal), matching EN "terminal cancer". The rationale's denial inference is held, not changed. |
+| W4 | `gemini_p7_05` | s05 Q44 | EN/ZH stem instruction: "click to specify the appropriate type of isolation precautions" → "For each condition, select all appropriate isolation precautions." / 针对每种疾病，选择所有适用的隔离预防措施。 No row-specific cue; selection mode `multiple_per_row` and the four row keys unchanged. |
 
 **Keys and grading** — No key, ID, option order, acceptable-answer or scoring change.
 
-**Saved attempts** — `questionFingerprint` changes for W2, W3, W4; W1 and W5 keep their fingerprints.
+**Saved attempts** — `questionFingerprint` changes for W2, W3, W4; W1 keeps its fingerprint.
+
+**r1 review (Workasaurus, reviewing for Luke) at `804b450b9a5d69ec4cd961ff1331ba0f6e243bb5`: RETURN.** W1, W2, W3 accepted (W1: CDC metric formula, 72 ÷ 1.5² = 32; W2: ASA 2023 practice guideline, healthy adults for elective procedures, clear liquids until 2 h, doi:10.1097/ALN.0000000000004381; W3 parity only). W4: replace the singular instruction rather than append a sentence; reviewer wording used. W5 (`gpt_case_pressure_injury_prevention_mobility_01_bowtie`, sacral → coccygeal) removed from this PR and moved to the held docket, because its rationale also asserts findings the rendered stem does not supply. Provenance corrected: the BMI item is s05 Q19, not Q17.
 
 **Verification** — see the PR body for the exact-head check list.
