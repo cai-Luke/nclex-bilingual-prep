@@ -5510,3 +5510,49 @@ It did not rerun Preview Lab or the full suite. Luke rechecked the same head, ba
 This is an implementation acceptance, not Luke's merge approval.
 
 **Integration** — This acceptance entry and its citations are the only change after the accepted head; no clinical text changed. The ledger append at the end of the file must be reconciled with #180 and #181 if they are integrated in sequence.
+
+## MAINT-2026-12-20-FB01-W11-S15-MECH — Wave 11 s15 mechanical repairs
+
+**Producer** — Codex. Claude triaged the findings. Independent non-Claude review of all seven items at the exact PR head is pending. The clinical review floor applies to M1, M3, M4, M5 and M6. The reviewer must independently derive each changed claim from authoritative sources, quote the passages compared in both languages where applicable, and record the reviewer, sources and result here before acceptance. Unresolved clinical questions remain `needs-human-clinical-review`.
+
+**Sources** — Gemini Clanker run `fb01-w11-gagent-s15`, final export SHA-256 `0619b79bd83e7449c8ab657c394500c193fcda13ea0f361f4660d26eaaca84ee`, build `3a4f98730767c64e322e68de876eff45e1ee859d`. Q numbers refer to the frozen s15 queue. Luke specified 抽取 for M5.
+
+**Scope** — Preconditioned field patches through `scripts/patch-raw.ts` with `--allow-canonical --reason MAINT-2026-12-20-FB01-W11-S15-MECH` in [gemini](scripts/patches/2026-12-20-fb01-w11-s15-mech-gemini.ts), [gpt](scripts/patches/2026-12-20-fb01-w11-s15-mech-gpt.ts), [claude](scripts/patches/2026-12-20-fb01-w11-s15-mech-claude.ts).
+
+| # | ID | Run | Change and producer source |
+|---|---|---|---|
+| M1 | `gemini_c8_09` | s15 Q52 | ZH option D, final step, D feedback and glossary use 封闭敷料 for “occlusive dressing.” [NSW Emergency Care Institute](https://aci.health.nsw.gov.au/networks/eci/clinical/tools/respiratory/pleural-effusion/pleural-tap-thoracentesis) specifies a sterile occlusive dressing after thoracentesis. |
+| M2 | `gemini_p2_08` | s15 Q6 | EN cloze uses “ensure … and provide” with both placeholders intact. The [delegation rights](https://www.ncsbn.org/public-files/NCSBN_Delegation_Guidelines.pdf#page=4) and ZH stay the same. |
+| M3 | `gpt_format7c_heart_failure_action_plan_bowtie` | s15 Q46 | EN feedback for `cond_deconditioning` now says “isolated deconditioning,” matching 单纯体能下降. The [AHA](https://www.heart.org/en/health-topics/heart-failure/warning-signs-of-heart-failure) links edema and weight gain to fluid retention. |
+| M4 | `gpt_deepen_2026_06_22_esc_02` | s15 Q2 | EN/ZH feedback now addresses p8 “Name of the transporter assigned” / “被安排转运人员的姓名”. The [contrast history](https://radiology.ucsf.edu/patient-care/health-professionals/patient-safety-healthcare-professionals/ct-and-x-ray-contrast-guidelines/info) bears on risk. The stem’s policy governs escalation. Neither depends on the name. |
+| M5 | `gemini_backfill_mx_medsafe_06` | s15 Q15 | EN/ZH r4 feedback identifies Regular as short-acting / 短效（普通） and NPH as intermediate-acting / 中效. Both describe drawing clear Regular first / 在 NPH（浊）之前抽取普通（清）胰岛素. See the label check below. |
+| M6 | `claude_a_sata_tracheostomy_09` | s15 Q17 | ZH option D, correct rationale and D feedback use 预开口 for split gauze. [Stoma care guidance](https://pmc.ncbi.nlm.nih.gov/articles/PMC8365473/) distinguishes pre-split dressings from cutting standard gauze, which can leave loose fibers. |
+| M7 | `gpt_canonical_matrix_lithium_034` | s15 Q45 | Moved [lithium](https://www.nimh.nih.gov/health/topics/mental-health-medications) to Psychotropic Medications within Pharmacological and Parenteral Therapies under [the existing topic license](src/topics.ts). |
+
+**Producer checks for review**
+
+- M4 follows the supplied feedback exactly. ZH uses “优先监测的参数” while the prompt asks for “向上级沟通的两项事实”. The p8 explanation appears after submission. The keyed facts remain p5 and p6.
+- M5 r4 specifies a single syringe with Regular first, keyed c1 (Safe Practice / 安全操作). The [Humulin R U-100 label](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b519bd83-038c-4ec5-a231-a51ec5cc291f) identifies a clear short-acting insulin and says “Humulin R should be drawn into the syringe first.” The [Humulin N label](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f6edd793-440b-40c2-96b5-c16133b7a921) identifies cloudy intermediate-acting NPH. [Injection technique guidance](https://pmc.ncbi.nlm.nih.gov/articles/PMC5477451/) explains contamination of the Regular vial if reversed. [臺中榮民總醫院](https://ihealth.vghtc.gov.tw/media/894) uses “抽取” and “先抽澄清的短效胰島素，再抽混濁的中效胰島素”. Only the r4 feedback changed. The row and overall ZH rationale still use 吸入 outside the patch scope.
+- M7 shows the topic before submission on desktop. Both stems already name lithium / 锂盐. The new label gives no row finding, interaction or follow-up decision. All eight choices appeared unselected without feedback.
+
+**Keys and grading** — No key, accepted answer, ID, stored order, visual or scoring change. Against the base, `scoreStandaloneQuestion` and `gradeQuestion` matched for 356 response combinations, including all 32 M5 and 16 M7 row assignments.
+
+**Saved attempts** — [questionFingerprint](src/completedMemory.ts) changes for M1, M2 and M6 only. Previous matching fingerprints for these items will show as changed. Stored scores were left intact.
+
+| Item | Before | After |
+|---|---|---|
+| M1 | `fnv1a64-v1:ffc4e5b941b9c76a` | `fnv1a64-v1:4b2868b78f074cd7` |
+| M2 | `fnv1a64-v1:165343aaf7b04d43` | `fnv1a64-v1:c559418d202c962e` |
+| M3 | `fnv1a64-v1:91985f1ffac65aa2` | `fnv1a64-v1:91985f1ffac65aa2` |
+| M4 | `fnv1a64-v1:4be775e15b6f64b0` | `fnv1a64-v1:4be775e15b6f64b0` |
+| M5 | `fnv1a64-v1:84700e197df98c76` | `fnv1a64-v1:84700e197df98c76` |
+| M6 | `fnv1a64-v1:99b452e4c13519ac` | `fnv1a64-v1:37d3c0c1fd11d2ee` |
+| M7 | `fnv1a64-v1:ea5e0b3553f20af8` | `fnv1a64-v1:ea5e0b3553f20af8` |
+
+**Verification** — Local candidate
+
+- Compared all 13 banks to the base. Exactly 14 fields in seven records changed. All other fields matched, including the order of 1,966 top-level and 731 embedded IDs.
+- Passed TypeScript, validation of all banks, topic population/license/vocabulary, schema-bank, grading, highlight, glossary-match, decisions-format and production build with build identity validation.
+- `npm run audit` returned `GATE PASSED` with distributional and text-hygiene warnings. Integrity reported `INSUFFICIENT` with no raw drafts.
+- Confirmed drift, regenerated and inspected both census artifacts, then passed `census:check`. Cardiovascular & Endocrine Medications moved from 44 to 43 session units and 56 to 55 scored leaves. Psychotropic Medications moved from 24 to 25 and 36 to 37 respectively. Totals stayed fixed.
+- Verified EN/ZH in the file build’s Preview Lab using Newest and 需要中文. Screenshots show [M1](docs/evidence/MAINT-2026-12-20-FB01-W11-S15-MECH/M1.png) (stored D, displayed B), [M4](docs/evidence/MAINT-2026-12-20-FB01-W11-S15-MECH/M4.png) (p8, displayed P4) and [M6](docs/evidence/MAINT-2026-12-20-FB01-W11-S15-MECH/M6.png) (stored D, displayed A).
