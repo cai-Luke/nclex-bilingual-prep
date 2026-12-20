@@ -5580,3 +5580,49 @@ The reviewer inspected the committed bilingual M4 capture from the producer; thi
 - M7: taxonomy only.
 
 Fingerprints changed for M1, M2 and M6, per the producer. Luke cleared the merge on 2026-12-20 at 12:09 ET. This acceptance commit changes the ledger only.
+
+## MAINT-2026-12-20-FB01-W10-DKA — DKA potassium safety (s05 Q6)
+
+**Producer** — Claude, on Luke's approval of one separate DKA safety draft (2026-12-20 09:37 ET). Claude triaged the source finding, so this needs an independent non-Claude exact-head clinical review before merge. That review is pending and not claimed here.
+
+**Source** — Clanker run `fb01-w10-gptdot-s05`, final export SHA-256 `40558e8a76ec4c680640f71d83fdb999b0c3feb6895857bbbebb8f1f925021f2`, at `3a4f98730767c64e322e68de876eff45e1ee859d`. The finding (clinical_error, post, quote verified) says that at K 3.1 the item's vague follow-up and "possible" replacement could teach unsafe insulin continuation.
+
+**Clinical basis** — 2024 ADA/EASD/JBDS/AACE/DTS hyperglycemic crises consensus (doi:10.2337/dci24-0032; https://pmc.ncbi.nlm.nih.gov/articles/PMC11343900/), Potassium section:
+- start replacement once K is below 5.0 mmol/l, with a target of 4–5;
+- if K is below 3.5 mmol/l, start replacement and delay insulin until K is above 3.5 mmol/l, to avoid life-threatening arrhythmias;
+- measure K 2 h after starting insulin, then every 4 h.
+
+This is the same position as W9 A1 (`gemini_c10_03`, #182): pause insulin while K < 3.5 and resume above 3.5. The Figure 4 pathway is an image that could not be read from this environment, so the wording rests on the Potassium section text. The reviewer should confirm it against Figure 4.
+
+The chart displays K⁺ in mEq/L, which is numerically equal to mmol/L for potassium. The text therefore uses mEq/L to match the chart and states the 3.5 mmol/L equivalence once.
+
+**Scope** — One preconditioned patch through `scripts/patch-raw.ts` with `--allow-canonical --reason MAINT-2026-12-20-FB01-W10-DKA`: [lab](scripts/patches/2026-12-20-fb01-w10-dka-lab.ts), 10 text fields in one record.
+
+| Field | Change |
+|---|---|
+| Row r2 EN/ZH | Was "requires prompt follow-up before continuing insulin unchanged". Now: insulin should not continue unchanged; pause it and escalate the low potassium under the applicable DKA protocol or orders. |
+| Row r4 EN/ZH | Was "may need potassium replacement according to provider orders and ongoing monitoring". Now (r2): "The client needs potassium replacement under the DKA protocol or provider orders, with repeat potassium checks." / 患者需要按 DKA 方案或医嘱补钾，并复查血钾。 |
+| Rationale (correct) EN/ZH | Explains the insulin–potassium shift and dysrhythmia risk. Under the protocol or orders: pause insulin, report, replace K as ordered, monitor rhythm, recheck K. Resume insulin only when K is above 3.5 mEq/L (3.5 mmol/L) under that plan. |
+| Feedback r2 EN/ZH | K fell from 4.6 to 3.1. Below 3.5, insulin is paused and the result escalated under the protocol or orders rather than continued unchanged. |
+| Feedback r4 EN/ZH | Replace K as the protocol or orders direct, with cardiac monitoring and repeat checks; resume insulin only once K is above 3.5. |
+
+The new text gives no fixed infusion rate and no nurse-initiated prescribing. It does not claim the question directs continuation; the stem still says only "has been receiving". The stem, strategy, glossary, visual, chart values and meta are unchanged.
+
+**Keys and grading** — No change to row or column IDs or order, keyed pairs (r1 c1, r2 c1, r3 c2, r4 c1), selection mode or scorer. Through `scoreStandaloneQuestion`, base and candidate give identical results: key 4/4, r2 wrong 3/4, r4 wrong 3/4, all "Supported" 3/4, all "Not supported" 1/4.
+
+**Saved attempts** — `questionFingerprint` changes for this record, so earlier saved attempts no longer match. The keyed answers themselves are unchanged.
+
+**Evidence** — [docs/evidence/MAINT-2026-12-20-FB01-W10-DKA](docs/evidence/MAINT-2026-12-20-FB01-W10-DKA/README.md): grader comparison and EN/ZH rendered checks (key and r2-wrong).
+
+**r1 review (Workasaurus, reviewing for Luke) at `a125c4b12ded4d6e66fd3cac532bfe23fbe1489b`: RETURN for one bounded pre-submit cue.** The clinical safety wording was judged sound. The finding: the pre-submit row r4 said "before insulin resumes" / 然后才能恢复胰岛素, which presupposes the pause that r2 asks learners to classify. r2 replaces only those two strings with the reviewer's wording. The restart threshold (>3.5) and the monitoring stay in post-submit feedback, unchanged.
+
+The reviewer's checks:
+- read the actual Fig. 4 from the Diabetologia co-publication (https://media.springernature.com/full/springer-static/image/art%3A10.1007%2Fs00125-024-06183-8/MediaObjects/125_2024_6183_Fig4_HTML.png). Below 3.5 the pathway replaces potassium until it is above 3.5. There is no universal rule at exactly 3.5.
+- noted that the consensus Potassium section addresses delaying insulin initiation, and that the MWL NHS adult DKA protocol (https://sthk.merseywestlancs.nhs.uk/media/.resources/667a90763ff1c7.45085985.pdf#page=39) explicitly supports halting an active infusion below 3.5.
+- compared the 20-record bank, all ten text leaves, and the unchanged chart and keys.
+- ran all 81 matrix states through the pinned, unchanged scorer; every score matched.
+- inspected both producer screenshots and confirmed CI.
+
+The reviewer did not regenerate browser captures or rerun the full suite. A focused independent recheck at the r2 head is pending.
+
+**Independent review (r2): ACCEPT** — Workasaurus (independent, reviewing for Luke) accepted the exact head `2ca7562acaf19f5df418d9576876acef311981fd` on 2026-12-20, for Luke's final review. The full-bank delta from r1 to r2 is only the EN/ZH r4 strings, which removes the cue. Unchanged: the approved post-submit >3.5 threshold and monitoring, the chart, the keys and the scorer. The reviewer re-ran all 81 matrix states against base (identical), checked both updated committed producer renders (exact bilingual r4; 4/4 and 3/4) and verified Promotion Gate 50640051709. The reviewer did not generate fresh renders or run the full suite. The r1 primary-source and Fig. 4 derivation still applies. Luke approved release together with #185 (cleared 2026-12-20 12:09 ET). Integration merged main (#185, `db4fd22`); this record's learner content is byte-identical to the reviewed head.
