@@ -5510,3 +5510,36 @@ It did not rerun Preview Lab or the full suite. Luke rechecked the same head, ba
 This is an implementation acceptance, not Luke's merge approval.
 
 **Integration** — This acceptance entry and its citations are the only change after the accepted head; no clinical text changed. The ledger append at the end of the file must be reconciled with #180 and #181 if they are integrated in sequence.
+
+## MAINT-2026-12-20-FB01-W10-DKA — DKA potassium safety (s05 Q6)
+
+**Producer** — Claude, on Luke's approval of one separate DKA safety draft (2026-12-20 09:37 ET). Claude triaged the source finding, so this needs an independent non-Claude exact-head clinical review before merge. That review is pending and not claimed here.
+
+**Source** — Clanker run `fb01-w10-gptdot-s05`, final export SHA-256 `40558e8a76ec4c680640f71d83fdb999b0c3feb6895857bbbebb8f1f925021f2`, at `3a4f98730767c64e322e68de876eff45e1ee859d`. The finding (clinical_error, post, quote verified) says that at K 3.1 the item's vague follow-up and "possible" replacement could teach unsafe insulin continuation.
+
+**Clinical basis** — 2024 ADA/EASD/JBDS/AACE/DTS hyperglycemic crises consensus (doi:10.2337/dci24-0032; https://pmc.ncbi.nlm.nih.gov/articles/PMC11343900/), Potassium section:
+- start replacement once K is below 5.0 mmol/l, with a target of 4–5;
+- if K is below 3.5 mmol/l, start replacement and delay insulin until K is above 3.5 mmol/l, to avoid life-threatening arrhythmias;
+- measure K 2 h after starting insulin, then every 4 h.
+
+This is the same position as W9 A1 (`gemini_c10_03`, #182): pause insulin while K < 3.5 and resume above 3.5. The Figure 4 pathway is an image that could not be read from this environment, so the wording rests on the Potassium section text. The reviewer should confirm it against Figure 4.
+
+The chart displays K⁺ in mEq/L, which is numerically equal to mmol/L for potassium. The text therefore uses mEq/L to match the chart and states the 3.5 mmol/L equivalence once.
+
+**Scope** — One preconditioned patch through `scripts/patch-raw.ts` with `--allow-canonical --reason MAINT-2026-12-20-FB01-W10-DKA`: [lab](scripts/patches/2026-12-20-fb01-w10-dka-lab.ts), 10 text fields in one record.
+
+| Field | Change |
+|---|---|
+| Row r2 EN/ZH | Was "requires prompt follow-up before continuing insulin unchanged". Now: insulin should not continue unchanged; pause it and escalate the low potassium under the applicable DKA protocol or orders. |
+| Row r4 EN/ZH | Was "may need potassium replacement according to provider orders and ongoing monitoring". Now: needs potassium replacement under the DKA protocol or provider orders, with repeat potassium checks, before insulin resumes. |
+| Rationale (correct) EN/ZH | Explains the insulin–potassium shift and dysrhythmia risk. Under the protocol or orders: pause insulin, report, replace K as ordered, monitor rhythm, recheck K. Resume insulin only when K is above 3.5 mEq/L (3.5 mmol/L) under that plan. |
+| Feedback r2 EN/ZH | K fell from 4.6 to 3.1. Below 3.5, insulin is paused and the result escalated under the protocol or orders rather than continued unchanged. |
+| Feedback r4 EN/ZH | Replace K as the protocol or orders direct, with cardiac monitoring and repeat checks; resume insulin only once K is above 3.5. |
+
+The new text gives no fixed infusion rate and no nurse-initiated prescribing. It does not claim the question directs continuation; the stem still says only "has been receiving". The stem, strategy, glossary, visual, chart values and meta are unchanged.
+
+**Keys and grading** — No change to row or column IDs or order, keyed pairs (r1 c1, r2 c1, r3 c2, r4 c1), selection mode or scorer. Through `scoreStandaloneQuestion`, base and candidate give identical results: key 4/4, r2 wrong 3/4, r4 wrong 3/4, all "Supported" 3/4, all "Not supported" 1/4.
+
+**Saved attempts** — `questionFingerprint` changes for this record, so earlier saved attempts no longer match. The keyed answers themselves are unchanged.
+
+**Evidence** — [docs/evidence/MAINT-2026-12-20-FB01-W10-DKA](docs/evidence/MAINT-2026-12-20-FB01-W10-DKA/README.md): grader comparison and EN/ZH rendered checks (key and r2-wrong).
