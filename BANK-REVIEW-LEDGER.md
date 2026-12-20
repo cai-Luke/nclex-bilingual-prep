@@ -5565,3 +5565,18 @@ This is an implementation acceptance, not Luke's merge approval.
 
 - `matrix.rows[id=r4].zh` uses “吸入同一个注射器中” and “吸入注射器”, explicitly describing the syringe.
 - `rationale.correct.zh` point 4 uses “在 NPH（浑浊）胰岛素之前吸入普通（清亮）胰岛素”.
+
+**Independent review (r2): ACCEPT** — Workasaurus (independent, reviewing for Luke) accepted the exact head `a15b3a7adf35214b2f3df5bf08abdf7cc7597c45` (base `3a4f98730767c64e322e68de876eff45e1ee859d`) on 2026-12-20 for Luke's final review. The reviewer:
+- compared all canonical banks at r1 and at base;
+- reconciled the full r2 delta: exactly seven records and 14 eligible strings versus base, and r2 changed only the M4 p8 EN/ZH learner data plus its patch, ledger and render;
+- confirmed Promotion Gate 50653827274 passed and the diff check is clean;
+- found no change to keys, order, scorer, acceptable answers or visual data.
+
+The reviewer inspected the committed bilingual M4 capture from the producer; this was not a new browser smoke. Provenance cited:
+- M1: UC San Diego thoracentesis SP042, p. 5, "Cover the insertion site with a sterile occlusive dressing" (https://health.ucsd.edu/globalassets/content/for-health-care-professionals/medical-staff/standardized-procedures/sp042-thoracentesis-adult.pdf#page=5).
+- M3: AHA, managing heart failure symptoms (https://www.heart.org/en/health-topics/heart-failure/warning-signs-of-heart-failure/managing-heart-failure-symptoms/).
+- M5: DailyMed Humulin R, classification and §2.5 (https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b519bd83-038c-4ec5-a231-a51ec5cc291f). The two legacy 吸入 strings stay out of scope and are not endorsed.
+- M6: TRAMS stoma care, p. 2, "Pre-cut Y non-woven gauze … Do not cut ordinary gauze dressings" (https://tracheostomyteam.org/wp-content/uploads/2023/11/TRACHEOSTOMY-STOMA-CARE.pdf#page=2).
+- M7: taxonomy only.
+
+Fingerprints changed for M1, M2 and M6, per the producer. Luke cleared the merge on 2026-12-20 at 12:09 ET. This acceptance commit changes the ledger only.
