@@ -5651,3 +5651,45 @@ The reviewer did not regenerate browser captures or rerun the full suite. A focu
 **Verification** — see the PR body for the exact-head check list.
 
 **Independent review (r2): ACCEPT** — Workasaurus (independent, reviewing for Luke) passed the focused re-review of r2 at exact head `950b8036e288f5a37e9da557b0f47f4fab69b1ff` on 2026-12-20, with CI green, for Luke's final review. Luke cleared the merge on 2026-12-20 at 12:09 ET. Integration merged main (#185 `db4fd22`, #184 `737e3d0`). #185 also edits `banks/gemini-canonical.json` (M1, M2 and M5). Both record sets are preserved, and the four W1–W4 records are byte-identical to the reviewed head.
+
+## MAINT-2026-12-21-FB01-W13-S17-MECH — Wave 13 s17 mechanical EN/ZH fixes
+
+**Producer** — Claude, implementing items M1–M4 of the staged Codex work order `CODEX-WORK-ORDER-S17-MECH.txt` (sha256 `0a0fe3a0bb904eb6917dd4c203b76737d7605129022e50bf778c43d1a6c91281`) verbatim, on Luke's 2026-12-21 instruction. Needs independent non-Claude review at the exact head. Claude also triaged the findings, so the reviewer must check each changed string against the EN source and the item's own glossary, not against this entry.
+
+**Sources** — Gemini Clanker run `fb01-w13-gagent-s17`, final export SHA-256 `c387c6c4e9f18f778478bef51905de014f1e11eab6b2be11dd62b9c59fd10a03`, build `d1ca1df8e0b80603e5172ca3b1e162d63cb5c542`. Q numbers refer to the frozen s17 queue.
+
+**Scope** — Preconditioned field patches through `scripts/patch-raw.ts` with `--allow-canonical --reason MAINT-2026-12-21-FB01-W13-S17-MECH` in [gpt](scripts/patches/2026-12-21-fb01-w13-s17-mech-gpt.ts) and [gemini](scripts/patches/2026-12-21-fb01-w13-s17-mech-gemini.ts). 15 fields in four records (13 at r1; r2 adds two).
+
+| # | ID | Run | Change |
+|---|---|---|---|
+| M1 | `gpt_2026_07_03_2114_t3_hypoglycemia_cloze_rule15_06` | s17 Q22 | ZH stem spacing, two dropdown options, rationale, both choice feedbacks and strategy replace English “carbohydrate”/“hypoglycemia” with 碳水化合物/低血糖, matching the item's own glossary. Cloze placeholders `{{carbohydrate}}`/`{{recheck}}` are dropdown IDs and unchanged. EN unchanged. |
+| M2 | `trad_batchC_16` | s17 Q39 | EN/ZH general rationale: the leftover “Reporting (this option)” / “报告（该选项）” sentence is replaced (r2, below). Option B feedback replaced with the same two sentences (r2). Key A unchanged. |
+| M3 | `gemini_hl_moc_discharge_05` | s17 Q40 | ZH rationale, strategy and glossary termZh (glossary index 1, termEn “throw rugs”) replace 防滑 (“non-slip”), which reversed the hazard, with 活动小地毯. No 防滑 remains in the record. EN unchanged. |
+| M4 | `gemini_c7_06` | s17 Q51 | ZH option D drops a leaked editor comment absent from EN; ZH now matches EN. |
+
+**Out of scope** — Work-order M5 (glaucoma topic move) is held: the topic vocabulary has no eye/sensory topic, so the move is a classification choice beyond what it supports. Independent calls R1–R6 are not touched.
+
+**Keys and grading** — No key, accepted answer, ID, stored order, visual or scoring change. `scoreStandaloneQuestion` gives the same result before and after for each keyed answer (M1 2/2, M2 1/1, M3 1/1, M4 1/1).
+
+**Saved attempts** — [questionFingerprint](src/completedMemory.ts) changes for M1 and M4 only (pre-submit text changed).
+
+| Item | Before | After |
+|---|---|---|
+| M1 | `fnv1a64-v1:756e02e2aca1d956` | `fnv1a64-v1:40037aba28d77a56` |
+| M2 | `fnv1a64-v1:a827e362c1234868` | `fnv1a64-v1:a827e362c1234868` |
+| M3 | `fnv1a64-v1:412e8a86e9b76da5` | `fnv1a64-v1:412e8a86e9b76da5` |
+| M4 | `fnv1a64-v1:b5d0109798dcdbfb` | `fnv1a64-v1:868029a872274c91` |
+
+**Verification** — Local candidate
+- Compared gpt and gemini canonical banks to the base: exactly these four records changed and ID order is identical. Other banks untouched.
+- Passed TypeScript, validation of all banks, topic population/license/vocabulary, schema-bank, grading, highlight, glossary-match, census:check and decisions-format. `npm run audit` returned `GATE PASSED` (warnings present). No census change (no topic move).
+- Rendered EN/ZH in the file build's Preview Lab (Newest, 需要中文 revealed, keyed answer submitted): [M1](docs/evidence/MAINT-2026-12-21-FB01-W13-S17-MECH/m1-hypoglycemia.png), [M2](docs/evidence/MAINT-2026-12-21-FB01-W13-S17-MECH/m2-domestic-violence.png), [M3](docs/evidence/MAINT-2026-12-21-FB01-W13-S17-MECH/m3-throw-rugs.png), [M4](docs/evidence/MAINT-2026-12-21-FB01-W13-S17-MECH/m4-tpn.png). Every changed string was found in the rendered text.
+
+**r2 — M2 review fix (2026-12-21)** — The independent review of r1 (head `583685f5a21ffff05d95279c83e3d333cef8485a`) asked for one fix, and Luke accepted it. Applied only to `trad_batchC_16`, Claude producing. Private assessment stays first in this scenario, and key A is unchanged.
+- `rationale.correct`: the last sentence is now “Calling the police is not the first action in this scenario. Follow applicable reporting laws and facility policy.” / “在此情境下，报警不是首要措施。应遵循适用的报告法律和机构政策。”
+- `rationale.byChoice` refId B (police option): replaced “Reporting is necessary but usually requires more assessment or client disclosure in adults.” / “报告是必要的，但通常需要对成年人进行更多评估或患者披露。” with the same two sentences. Neither text says police reporting is mandatory for every adult, or that a legal duty can be deferred.
+- Support named in the review: WHO, *Responding to intimate partner violence and sexual violence against women* (2013), recommendation 37 (https://www.who.int/publications/i/item/9789241548595).
+- The gemini patch was regenerated from base `d1ca1df` and re-applied: 8 ops. The gpt patch and bank are byte-identical to r1. Against r1, only `trad_batchC_16` changed, and ID order is identical. The M2 fingerprint is unchanged (`a827e362c1234868`), because only post-submit text changed. M2 still scores 1/1.
+- The M2 screenshot was re-rendered at r2 and replaces the r1 image. The keyed answer was submitted, and each new EN and ZH sentence appears twice: once in the rationale and once in the police option's feedback. That option displays as letter A, because badges follow display order. None of the old r1 sentences remain. M1, M3 and M4 are not affected.
+
+**Independent re-review (r2): ACCEPT** — Workasaurus, independent of producer Claude, verified learner-facing head `c1a2ab6285b7cfe2632a54542d32f3806621f38f` on 2026-12-21. The r1 language and integrity review accepted M1/M3/M4 and required the M2 correction; those other records are unchanged. In M2, both the rationale and stable option B feedback now say “Calling the police is not the first action in this scenario. Follow applicable reporting laws and facility policy.” / “在此情境下，报警不是首要措施。应遵循适用的报告法律和机构政策。” [WHO guideline recommendations 1 and 37](https://www.who.int/publications/i/item/9789241548595) support private consultation and distinguish clinical support from blanket reporting to police. The qualifier preserves applicable reporting duties and does not suggest waiting on an immediate legal obligation. Compared exact raw bank files against r1: only these four English/Chinese rationale and feedback fields changed, GPT is identical, and key A, stable IDs, order and scoring are unchanged. Rendered screenshot and score checks are producer evidence. Luke approved merge after the fix and verification on 2026-12-21.

@@ -112856,7 +112856,7 @@
       "ngnSkill": "take_action",
       "stem": {
         "en": "A client with type 1 diabetes is awake, able to swallow, shaky, and diaphoretic before lunch. Capillary blood glucose is 58 mg/dL. A meal tray will arrive in 25 minutes.",
-        "zh": "一名 1 型糖尿病 患者午餐前清醒、能吞咽，出现发抖和出汗。指尖血糖为 58 mg/dL。餐盘将在 25 分钟后送达。"
+        "zh": "一名 1 型糖尿病患者午餐前清醒、能吞咽，出现发抖和出汗。指尖血糖为 58 mg/dL。餐盘将在 25 分钟后送达。"
       },
       "clozeStem": {
         "en": "The nurse should first give {{carbohydrate}} and then {{recheck}}.",
@@ -112869,7 +112869,7 @@
             {
               "id": "protein",
               "en": "a high-protein snack without carbohydrate",
-              "zh": "不含 carbohydrate 的高蛋白点心"
+              "zh": "不含碳水化合物的高蛋白点心"
             },
             {
               "id": "wait_meal",
@@ -112879,7 +112879,7 @@
             {
               "id": "fast15",
               "en": "15 g of fast-acting carbohydrate",
-              "zh": "15 g 快速起效 carbohydrate"
+              "zh": "15 g 快速起效碳水化合物"
             }
           ],
           "correct": "fast15"
@@ -112909,24 +112909,24 @@
       "rationale": {
         "correct": {
           "en": "A conscious client who can swallow and has blood glucose below 70 mg/dL should receive fast-acting carbohydrate promptly, then have glucose rechecked in 15 minutes. Waiting for the meal tray delays treatment of symptomatic hypoglycemia.",
-          "zh": "清醒且能吞咽、血糖低于 70 mg/dL 的患者，应立即给予快速起效 carbohydrate，然后 15 分钟后复查血糖。等待餐盘会延误对有症状 hypoglycemia 的处理。"
+          "zh": "清醒且能吞咽、血糖低于 70 mg/dL 的患者，应立即给予快速起效碳水化合物，然后 15 分钟后复查血糖。等待餐盘会延误对有症状低血糖的处理。"
         },
         "byChoice": [
           {
             "refId": "carbohydrate",
             "en": "Because the client can swallow, oral fast-acting carbohydrate is the first treatment.",
-            "zh": "因为患者能吞咽，口服快速起效 carbohydrate 是首要处理。"
+            "zh": "因为患者能吞咽，口服快速起效碳水化合物是首要处理。"
           },
           {
             "refId": "recheck",
             "en": "Rechecking in 15 minutes determines whether additional carbohydrate or escalation is needed.",
-            "zh": "15 分钟后复查可判断是否需要追加 carbohydrate 或升级处理。"
+            "zh": "15 分钟后复查可判断是否需要追加碳水化合物或升级处理。"
           }
         ]
       },
       "testTakingStrategy": {
         "en": "For hypoglycemia, first decide whether the client can safely swallow. If yes, treat promptly with fast carbohydrate and reassess soon.",
-        "zh": "hypoglycemia 题先判断患者是否能安全吞咽；若可以，立即用快速 carbohydrate 处理并尽快复评。"
+        "zh": "低血糖题先判断患者是否能安全吞咽；若可以，立即用快速起效碳水化合物处理并尽快复评。"
       },
       "glossary": [
         {
