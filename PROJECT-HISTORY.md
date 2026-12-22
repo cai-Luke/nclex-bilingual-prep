@@ -56,6 +56,22 @@ The committed NGN item-type set is complete. Rationale/dyad scoring and an expli
 
 > Milestones dated **2026-06-23 and earlier** are archived in [`Archive/PROJECT-HISTORY-ARCHIVE.md`](Archive/PROJECT-HISTORY-ARCHIVE.md). Only the current arc (2026-06-24 onward) is kept here.
 
+### FULLBANK-01 Waves 9–14 Repairs (Dec 18–22)
+
+Nine bank PRs merged between Clanker shards. Each had Luke's explicit merge clearance and came with no finder run open. Every merge redeployed Pages and passed the release smoke (72/72 hosted, 72/72 file://). Claude produced all of them except #185, which Codex produced. Each bank PR's independent acceptance (GPT Pro or Workasaurus) is recorded in [the bank review ledger](BANK-REVIEW-LEDGER.md) against the exact head. By #188, strict counted coverage stood at 1,013 of 1,966 standalone units; s15 Q35 is still provisional.
+
+- **#180, `57720a8`, wave 9 mechanical.** 14 s13/s04 fixes, no key changes. Ledger `MAINT-2026-12-18-FB01-W9-MECH`.
+- **#181, `e34b173`, s03 adjudication.** 10 records follow GPT Pro's s03 rulings. `gemini_d3_07` re-keyed A,B,D,E → A,B,E; pancreatitis moves to early feeding. Ledger `MAINT-2026-12-18-FB01-S03PRO`.
+- **#182, `3a4f987`, wave 9 safety.** Pro A1–A3: DKA pauses insulin at low K, ABG pH 7.32, hypoglycemia tile A removed. Ledger `MAINT-2026-12-18-FB01-W9-SAFETY`.
+- **#185, `db4fd22`, s15 mechanical.** Bilingual feedback, dressing terminology and the lithium topic. Ledger `MAINT-2026-12-20-FB01-W11-S15-MECH`.
+- **#184, `737e3d0`, DKA at K 3.1.** `dka_potassium_glucose_04` pauses insulin, replaces K and resumes only once K > 3.5. Keys unchanged. Ledger `MAINT-2026-12-20-FB01-W10-DKA`.
+- **#183, `d1ca1df`, wave 10 parity.** EN/ZH parity fixes from s05, no key changes. Ledger `MAINT-2026-12-20-FB01-W10-MECH`.
+- **#186, `a88ec8f`, s17 mechanical.** 4 EN/ZH fixes, including the `trad_batchC_16` police wording. Ledger `MAINT-2026-12-21-FB01-W13-S17-MECH`.
+- **#187, `a821173`, s16 mechanical.** `gemini_b8_10` ZH, and a non-medicated lotion in the UAP delegation item. Ledger `MAINT-2026-12-20-FB01-W12-S16-MECH`.
+- **#188, `5dbc966`, s18 mechanical.** Two ZH stem fixes, the dialysis "chosen by the client" option, and the pressure-area trend topic moved to Skin & Wound Care. Ledger `MAINT-2026-12-22-FB01-W14-S18-MECH`.
+
+Held, not repaired: the s18 redesigns (Q27, Q6, Q36, Q52, and the Q49 MAR/INR item), which await Luke's scope decision.
+
 ### FULLBANK-01 s02b, s10 and Wave 8 Repairs (Dec 17)
 
 Four PRs merged between Clanker shards, each with Luke's explicit approval and every finder lane idle. For the three bank PRs (#175, #177, #178) the independent acceptance is recorded in [the bank review ledger](BANK-REVIEW-LEDGER.md), and the only commit after the accepted head was that ledger entry. #176 is UI-only and has no ledger entry.
