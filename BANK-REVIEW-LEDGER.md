@@ -5724,3 +5724,62 @@ The reviewer did not regenerate browser captures or rerun the full suite. A focu
 - Rendered EN/ZH in the file build's Preview Lab (Newest, 需要中文 revealed, keyed answer submitted): [M1](docs/evidence/MAINT-2026-12-20-FB01-W12-S16-MECH/m1-histrionic.png), [M2](docs/evidence/MAINT-2026-12-20-FB01-W12-S16-MECH/m2-uap-lotion.png). Each new string rendered, the old strings (虚构型, 脱离社会模式, “prescribed lotion”, 医嘱规定的润肤露) were absent, and M2 scored 4 of 4 on the learner surface.
 
 **Independent review: ACCEPT** — Workasaurus, independent of producer Claude, reviewed the exact learner-facing head `c497c25bb4d114ce794ab80f0d063905977dec4b` against base `a88ec8f9f640bd67da10c3b03f0b4c0de16354a9` on 2026-12-22. Inspected both complete raw bilingual records at both revisions and all seven PR file patches. M1's stem uses 表演型人格障碍; stable option C accurately expresses detachment from social relationships; EN, key A and explanation are unchanged. [APA personality disorder descriptions](https://www.psychiatry.org/patients-families/personality-disorders/what-are-personality-disorders) and [APA DSM-5 feature comparison](https://www.psychiatry.org/getContentAsset/2ca2a2ed-d6f1-42c4-b390-7514945a6cf5/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/Personality-Sharp-Nelson.pdf?language=en) support the distinction. M2 s4 reads “Reposition the client every 2 hours and apply non-medicated moisturizing lotion.” / “每2小时为患者翻身并涂抹非药用保湿润肤露。” This is routine care for a stable client, subject to UAP competency, applicable law/facility policy and RN supervision; not a categorical prohibition on delegation of all topical medications. The specified repositioning interval is the assigned task here, not a universal schedule. [NCSBN delegation guidelines](https://www.ncsbn.org/public-files/NCSBN_Delegation_Guidelines.pdf#page=4) and [Texas HHS nurse aide curriculum, p.160](https://www.hhs.texas.gov/sites/default/files/documents/doing-business-with-hhs/licensing-credentialing-regulation/nurse-aide/cna.pdf#page=160) support routine skin care and delegation principles. Stable s1–s4, all other fields, IDs, order and scoring remain unchanged. Exactly four learner-facing fields changed; no scorer or other bank change. Recomputed both attempt fingerprints independently from the pinned implementation; they match the producer ledger. [Promotion Gate](https://github.com/cai-Luke/nclex-bilingual-prep/actions/runs/51053481161) passed at the reviewed head. Local suite, scorer examples and rendering are producer evidence, not independently rerun. No content blocker. Acceptance is not merge approval; Luke retains the final merge decision. Verify ledger-only follow-up and final-head green gate before release.
+
+## MAINT-2026-12-22-FB01-W14-S18-MECH — Wave 14 s18 mechanical repairs
+
+**Producer** — Claude, on Luke's 2026-12-22 instruction. Claude also triaged the findings. **Independent non-Claude review at the exact head is pending; no acceptance is claimed.** M2 is safety-relevant route wording and needs a source-backed review. M1, M3 and M4 are wording or classification only.
+
+**Sources** — Gemini Clanker run `fb01-w14-gagent-s18`, final export SHA-256 `f1a27967414f58bf232da8b71b7ec92b7d011cf76a74e436a973971b21eebd99`, build `a8211731116f7e828a52f90aafa991f63e308130`. Q numbers refer to the frozen s18 queue.
+
+**Scope** — Preconditioned field patches through `scripts/patch-raw.ts` with `--allow-canonical --reason MAINT-2026-12-22-FB01-W14-S18-MECH` in [gpt](scripts/patches/2026-12-22-fb01-w14-s18-mech-gpt.ts) and [gemini](scripts/patches/2026-12-22-fb01-w14-s18-mech-gemini.ts). Five fields in four records.
+
+| # | ID | Run | Change |
+|---|---|---|---|
+| M1 | `gpt_balance2_2026_07_15_bt_confidentiality_hipaa_03` | s18 Q15 | The ZH stem now includes the admission date that EN gives (“并附上入院日期和一张显示患者独特纹身的照片”). The c1 feedback already lists 日期 as an identifier. EN unchanged. |
+| M2 | `gemini_b8_09` | s18 Q19 | The ZH stem replaces 服用纳洛酮 (the client takes it, implying oral intake) with 给予纳洛酮 to match EN “administering”: “在为阿片类药物过量的患者给予纳洛酮后，护士最重要的行动是什么？”. Key C unchanged. |
+| M3 | `gpt_balance6b_2026_07_16_bt_procedural_complications_dialysis_14_r2` | s18 Q39 | Parameter token q14_p05 now reads “chosen by the client” / “由患者自行选择的” instead of the meta-exam “chosen by the learner” / “由答题者选择的”. It stays an unkeyed distractor, and its feedback is unchanged. |
+| M4 | `gpt_gap_2026_06_12_nonmcq_balanced_b_fib_pressure_area_trend_06` | s18 Q48 | Topic Sleep & Rest → Skin & Wound Care (a sacral pressure-injury area calculation). That topic is licensed for Basic Care and Comfort, so the category is unchanged. |
+
+**Out of scope** — These items are excluded pending independent adjudication or a separate design decision:
+- Q49 `gpt_fresh_2026_06_22_vis_01`: the MAR INR lab row. The MAR kind has no lab-row form, and a data-only fix changes where a keyed value lives.
+- Q7 topic: two licensed fits.
+- Q52 and Q18: cue findings.
+- Q6, Q25, Q36 and Q47: protocol-in-stem.
+- Q27 `sa_post_mortem_01`: the ordering key.
+
+**Keys and grading** — None changed. No ID, stored order, accepted answer, visual or scoring change. `scoreStandaloneQuestion` before and after is identical:
+- M1: keyed 5/5, wrong set 0/5.
+- M2: C 1/1, A 0/1.
+- M3: keyed 5/5, with p05 in place of p02 4/5.
+- M4: 4.4 scores 1/1.
+
+**Saved attempts** — [questionFingerprint](src/completedMemory.ts) changes for M1, M2 and M3, because pre-submit text changed. M4 is unchanged, since topic is not fingerprinted.
+
+| Item | Before | After |
+|---|---|---|
+| M1 | `fnv1a64-v1:9adac07404fd5c2e` | `fnv1a64-v1:0c63cb5adc8c3974` |
+| M2 | `fnv1a64-v1:fc72f41b73212cd4` | `fnv1a64-v1:eb9cacccbec4bda8` |
+| M3 | `fnv1a64-v1:cdeca4e8145d020b` | `fnv1a64-v1:6166837f9e45611f` |
+| M4 | `fnv1a64-v1:52e872e9e21d329f` | `fnv1a64-v1:52e872e9e21d329f` |
+
+**Census** — Regenerated. In Basic Care and Comfort, Sleep & Rest goes 20→19 session units (27→26 scored leaves) and Skin & Wound Care 16→17 (22→23). Totals are unchanged at 1,966 units and 2,552 leaves. Sleep & Rest moves one place in PRIORITIZE_TOPICS.
+
+**Verification** — Local candidate
+- Compared all 13 banks to the base field by field. Exactly these five fields changed, and ID order is identical in every bank.
+- Passed TypeScript, validation of all banks, topic population/license/vocabulary, schema-bank, grading, highlight, glossary-match, census:check and decisions-format. The production build passed with build-identity validation. `npm run audit` returned `GATE PASSED` (warnings present).
+- Rendered EN/ZH in the file build's Preview Lab (Newest, 需要中文 revealed):
+  - [M1](docs/evidence/MAINT-2026-12-22-FB01-W14-S18-MECH/m1-hipaa-admission-date.png)
+  - [M2](docs/evidence/MAINT-2026-12-22-FB01-W14-S18-MECH/m2-naloxone-route.png), keyed answer submitted
+  - [M3](docs/evidence/MAINT-2026-12-22-FB01-W14-S18-MECH/m3-pd-client-choice.png)
+  - [M4](docs/evidence/MAINT-2026-12-22-FB01-W14-S18-MECH/m4-pressure-topic.png), topic shown pre-submit
+
+  The new strings rendered, and 服用纳洛酮, “chosen by the learner”, 答题者 and the Sleep & Rest label were absent.
+
+**Independent review: ACCEPT** — Workasaurus, reviewing for Luke, independent of producer Claude, reviewed exact content head `709bd1d2f2c507ff967b090fb1d0bd4b0bd5a90d` against base `a8211731116f7e828a52f90aafa991f63e308130` on 2026-12-22 (Pro selector usage-locked, so it reviewed directly). It verified the full pinned bilingual records and all 13 bank JSONs field by field: only five fields in four records differ. IDs and order, keys, numeric tolerance, rationales, metadata and the scorer are unchanged. The patch scripts match, and the census moves 20→19 / 16→17 units and 27→26 / 22→23 leaves. It recomputed all four before/after fingerprints from the pinned algorithm, and they match this entry.
+- M1: EN includes the admission date. The corrected ZH “并附上入院日期和一张显示患者独特纹身的照片” aligns with c1 and with [HHS Safe Harbor](https://www.hhs.gov/hipaa/for-professionals/special-topics/de-identification/index.html) (admission dates and unique identifiers).
+- M2: EN “administering naloxone”. ZH “在为阿片类药物过量的患者给予纳洛酮后” is now route-neutral, unlike 服用. No other oral-naloxone language remains; the oral methadone distractor is expressly wrong. Keyed C (repeat dose with recurrent respiratory depression) stands, and the explanation requires monitoring. The US label supports IV/IM/SC use and surveillance with repeat PRN dosing ([DailyMed naloxone](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7faaedb3-227b-408d-b772-6b326638b00e)), and intranasal use ([DailyMed NARCAN](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=76b5a1ce-e601-457c-ab35-43533bba4394)).
+- M3: “A fixed antibiotic duration chosen by the client” / “由患者自行选择的固定抗生素疗程” is an unkeyed parameter. It is consistent with the p05 and a05 feedback and with ISPD guidance that prophylaxis after wet contamination is team-directed ([ISPD](https://journals.sagepub.com/doi/10.1177/08968608221080586)). Correct parameters p01/p02 are unchanged.
+- M4: the topic Skin & Wound Care is appropriate for a pressure-injury measurement. 14.0−9.6=4.4 is unchanged, and the existing 0.1 tolerance is untouched.
+- It confirmed only one open PR, which is a draft and mergeable, and [Promotion Gate 51150851096](https://github.com/cai-Luke/nclex-bilingual-prep/actions/runs/51150851096) succeeded. Local tests and screenshots are producer evidence and were not independently rerun.
+
+Acceptance is not merge approval; Luke retains the final merge decision. Held items (Q49, Q7, Q52, Q18, Q6/25/36/47, Q27) stay separate.
