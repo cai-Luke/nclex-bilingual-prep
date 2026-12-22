@@ -5824,3 +5824,39 @@ Acceptance is not merge approval; Luke retains the final merge decision. Held it
 - Compared all 13 banks to the base field by field. Exactly 25 fields in these four records changed, and ID order is identical.
 - Passed TypeScript, validation of all banks, topic population/license/vocabulary, schema-bank, grading, highlight, glossary-match, census:check and decisions-format. The production build passed with build-identity validation. `npm run audit` returned `GATE PASSED` (warnings present).
 - Rendered EN/ZH pre-submit in the file build's Preview Lab (Newest, 需要中文 revealed): [Q25](docs/evidence/MAINT-2026-12-22-FB01-W14-S18-REPAIR/q25-bcc09.png), [Q47](docs/evidence/MAINT-2026-12-22-FB01-W14-S18-REPAIR/q47-bow09.png), [Q18](docs/evidence/MAINT-2026-12-22-FB01-W14-S18-REPAIR/q18-lithium.png), [Q7](docs/evidence/MAINT-2026-12-22-FB01-W14-S18-REPAIR/q07-topic.png). The new stem, cloze and topic strings rendered, and the removed protocol sentences, the old fixed clause and the old topic were absent. Post-submit feedback strings were verified in the bank, not rendered.
+
+**r1 independent review: RETURN** — Neon task review on 2026-12-22, relayed by Luke at 21:14Z, of exact head `ac98148781a010973f00a0fc27a8d062baa90ede` against base `5dbc9665…`. Workasaurus concurs.
+- Q18 and Q7: ACCEPT.
+- Q25: RETURN. The unit-policy sentence still telegraphed the keyed hold/notify (“hold”, “unsafe”, “provider”), so it must be deleted from both stems.
+- Q47: RETURN.
+  - Monitoring must explicitly include mental status, for improvement or new confusion.
+  - The stem must say “can swallow safely”.
+  - Replace the residual diagnosis cue “hypoglycemia protocol” with a neutral glycemic-management protocol.
+  - The keyed q09_p_glucose_symptoms token must not presuppose confusion.
+  - Specify nothing by mouth plus urgent escalation if the client is unsafe to swallow or not responding.
+- Sources: ADA 2026 and the [ADA severe hypoglycemia page](https://diabetes.org/living-with-diabetes/hypoglycemia-low-blood-glucose/severe) for Q47; AHS opioid-induced neurotoxicity guideline for Q25.
+
+**r2** — [r2 patch](scripts/patches/2026-12-22-fb01-w14-s18-repair-r2-gpt.ts) applies 10 chained ops to the gpt bank. The branch was first merged with main `6a49746` (#190, history only).
+- Q25 stem EN/ZH: the policy sentence is deleted. The stem now ends with the clinical facts and “Complete the bowtie.” / “请完成蝴蝶结题。”
+- Q47 stem EN/ZH:
+  - “can swallow” → “can swallow safely” / “可吞咽” → “可安全吞咽”.
+  - “The unit has a hypoglycemia protocol.” → “The unit has a glycemic-management protocol.” / “本单位有血糖管理流程。”
+- Q47 rationale.correct EN/ZH: the last sentence now reads “Then monitor symptoms and mental status for improvement or new confusion, arrange the meal, and address recurrence risk. If the client cannot swallow safely or does not respond, give nothing by mouth and escalate urgently for emergency treatment under facility protocol, such as glucagon or IV dextrose.” The ZH is the reviewer's text, extended with 禁止经口进食 and the facility emergency treatment.
+- Keyed token q09_p_glucose_symptoms (wording only; ID and key unchanged): “Repeat glucose value, resolution of sweating and tremor, and changes in mental status” / “复查血糖值、出汗和震颤是否缓解及意识状态变化”.
+- Q18 and Q7 are unchanged from r1.
+
+**r2 verification**
+- Changes against base 5dbc966: 27 fields in the same 4 records. Against r1: 8 fields in Q25 and Q47.
+- Scores are unchanged (Q25 5/5 and 2/5; Q47 5/5 and 2/5).
+- Fingerprints after r2:
+
+| Item | Fingerprint |
+|---|---|
+| Q25 | `fnv1a64-v1:e92710edfdd7c61e` |
+| Q47 | `fnv1a64-v1:287fb30fdece5099` |
+| Q18 | `fnv1a64-v1:07a0c2a1ad23a9ce` (unchanged from r1) |
+| Q7 | `fnv1a64-v1:7514579d21b76fcc` (unchanged) |
+
+- The census is unchanged from r1 apart from volatile stamps.
+- All local checks pass, and audit reports `GATE PASSED (warnings present)`.
+- The Q25 and Q47 PNGs were re-rendered. The removed sentences, “hypoglycemia protocol” and “tremor, and confusion” are absent. The new stem and token strings are present in EN and ZH.
