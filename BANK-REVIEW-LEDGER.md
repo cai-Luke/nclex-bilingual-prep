@@ -5783,3 +5783,44 @@ The reviewer did not regenerate browser captures or rerun the full suite. A focu
 - It confirmed only one open PR, which is a draft and mergeable, and [Promotion Gate 51150851096](https://github.com/cai-Luke/nclex-bilingual-prep/actions/runs/51150851096) succeeded. Local tests and screenshots are producer evidence and were not independently rerun.
 
 Acceptance is not merge approval; Luke retains the final merge decision. Held items (Q49, Q7, Q52, Q18, Q6/25/36/47, Q27) stay separate.
+
+## MAINT-2026-12-22-FB01-W14-S18-REPAIR — Wave 14 s18 adjudicated repairs (no key changes)
+
+**Producer** — Claude, on Luke's 2026-12-22 go (“Merge #188 and stage repairs”). It implements the four REPAIR rulings of Workasaurus's independent advisory adjudication of s18 (pinned `a8211731…`), recorded in the project's `repairs/w14/S18-ADJUDICATION-DISPOSITIONS-AND-STAGED-PROPOSALS.md`. Claude drafted every new string, so **independent non-Claude, source-backed review of the exact head is pending and no acceptance is claimed.** Redesign rulings Q27, Q6, Q36, Q52 and Q49 are not touched.
+
+**Sources** — Gemini Clanker run `fb01-w14-gagent-s18`, final export SHA-256 `f1a27967414f58bf232da8b71b7ec92b7d011cf76a74e436a973971b21eebd99`. Sources named in the adjudication:
+- Q25: [AHS opioid-induced neurotoxicity guideline](https://www.albertahealthservices.ca/assets/info/ppih/if-ppih-covid-19-peolc-provincial-guideline-for-treatment-opioid-neurotoxicity.pdf) and [HDFT palliative opioid guideline p. 17](https://northyorkshireccg.nhs.uk/wp-content/uploads/2021/03/HDFT-guidelines-for-prescribing-opioids-in-palliative-care-15.06.20.pdf)
+- Q47: [ADA hypoglycemia treatment](https://diabetes.org/living-with-diabetes/hypoglycemia-low-blood-glucose/symptoms-treatment)
+- Q18: [lithium label](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d20ed2aa-aa56-4709-9e7a-9243c71465c9) and [PubMed 3138131](https://pubmed.ncbi.nlm.nih.gov/3138131/)
+- Q7: [furosemide label](https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4227fab8-a64a-1c9e-e063-6294a90a0682)
+
+**Scope** — Preconditioned patches with `--allow-canonical --reason MAINT-2026-12-22-FB01-W14-S18-REPAIR` in [gpt](scripts/patches/2026-12-22-fb01-w14-s18-repair-gpt.ts), [gemini](scripts/patches/2026-12-22-fb01-w14-s18-repair-gemini.ts) and [lab](scripts/patches/2026-12-22-fb01-w14-s18-repair-lab.ts). 25 fields in four records.
+
+| Q | ID | Change |
+|---|---|---|
+| 25 | `gpt_deepen_2026_06_23_bcc_09` | Stem EN/ZH: the protocol sentence that named the keyed condition and both actions is replaced with the non-answer-bearing “Unit policy allows the nurse to hold a scheduled medication that appears unsafe pending prompt provider review.” / “病区政策允许护士在按时用药看似不安全时暂缓给药，并尽快请医务人员复核。” ZH 蝴蝶题 → 蝴蝶结题. Feedback is rewritten to clinical reasoning: cond_opioid_neurotox no longer says “matches the stated protocol cue”; cond_terminal says prompt assessment and provider review rather than progression alone; act_hold_notify is a conditional hold pending prompt review, with urgent escalation if breathing or consciousness worsens; act_safety_assess adds assessing sedation, arousability and respirations now. No extra morphine or naloxone teaching. |
+| 47 | `gpt_deepen_2026_06_23_bow_09` | Stem EN/ZH: “The item hypoglycemia protocol says … recheck in 15 minutes.” is replaced with “The unit has a hypoglycemia protocol.” / “本单位有低血糖处理流程。” The rationale now explains 15 g, the 15-minute recheck, repeating if still below 70 mg/dL, monitoring, meal and recurrence, and urgent escalation if the client cannot swallow or doesn't respond. The a_carb and a_document_only feedback no longer cite the protocol. The optional q09_p_glucose_symptoms token wording was not changed. |
+| 18 | `gemini_ppt_ngn_2026_06_22_q3` | ClozeStem EN/ZH is the adjudicated wording: “…if they experience {{1}}. Under those conditions, the kidneys are more likely to {{2}}.” Feedback 2 replaces the absolute “renal tubules cannot distinguish…” with “Volume or sodium depletion can reduce renal lithium clearance and increase lithium retention.” The test-taking strategy is corrected to match. |
+| 7 | `gpt_u3_labtrend_2026_06_09_mc_potassium_furosemide_01` | Topic Dosage Calculations → Cardiovascular & Endocrine Medications. The category is unchanged and nothing else changes. |
+
+**Keys and grading** — No key, accepted answer, ID, token/option set or order, visual or scoring change. `scoreStandaloneQuestion` before and after is identical:
+- Q25: keyed 5/5, mixed wrong 2/5.
+- Q47: keyed 5/5, mixed wrong 2/5.
+- Q18: o1/o1 2/2, o3/o2 0/2.
+- Q7: B 1/1, A 0/1.
+
+**Saved attempts** — [questionFingerprint](src/completedMemory.ts) changes for Q25, Q47 and Q18 (pre-submit stem or cloze text). Q7 is unchanged.
+
+| Item | Before | After |
+|---|---|---|
+| Q25 | `fnv1a64-v1:36b47fc73d208d59` | `fnv1a64-v1:4df9461d7c3aaf1b` |
+| Q47 | `fnv1a64-v1:411554c303886dd4` | `fnv1a64-v1:6e0b03e89b274293` |
+| Q18 | `fnv1a64-v1:07d591a91c700f83` | `fnv1a64-v1:07a0c2a1ad23a9ce` |
+| Q7 | `fnv1a64-v1:7514579d21b76fcc` | `fnv1a64-v1:7514579d21b76fcc` |
+
+**Census** — Regenerated. In Pharmacological and Parenteral Therapies, Dosage Calculations goes 57→56 units (72→71 leaves) and Cardiovascular & Endocrine Medications 43→44 (55→56). Totals are unchanged.
+
+**Verification** — Local candidate
+- Compared all 13 banks to the base field by field. Exactly 25 fields in these four records changed, and ID order is identical.
+- Passed TypeScript, validation of all banks, topic population/license/vocabulary, schema-bank, grading, highlight, glossary-match, census:check and decisions-format. The production build passed with build-identity validation. `npm run audit` returned `GATE PASSED` (warnings present).
+- Rendered EN/ZH pre-submit in the file build's Preview Lab (Newest, 需要中文 revealed): [Q25](docs/evidence/MAINT-2026-12-22-FB01-W14-S18-REPAIR/q25-bcc09.png), [Q47](docs/evidence/MAINT-2026-12-22-FB01-W14-S18-REPAIR/q47-bow09.png), [Q18](docs/evidence/MAINT-2026-12-22-FB01-W14-S18-REPAIR/q18-lithium.png), [Q7](docs/evidence/MAINT-2026-12-22-FB01-W14-S18-REPAIR/q07-topic.png). The new stem, cloze and topic strings rendered, and the removed protocol sentences, the old fixed clause and the old topic were absent. Post-submit feedback strings were verified in the bank, not rendered.
