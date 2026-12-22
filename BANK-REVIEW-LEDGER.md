@@ -5860,3 +5860,18 @@ Acceptance is not merge approval; Luke retains the final merge decision. Held it
 - The census is unchanged from r1 apart from volatile stamps.
 - All local checks pass, and audit reports `GATE PASSED (warnings present)`.
 - The Q25 and Q47 PNGs were re-rendered. The removed sentences, “hypoglycemia protocol” and “tremor, and confusion” are absent. The new stem and token strings are present in EN and ZH.
+
+**r2 independent re-review: ACCEPT.** Neon's task re-review was relayed by Luke at 21:27Z on 2026-12-22. It covers exact content head `94d850d2ba6a4201f42721550aba58911b349831` on base `6a497467a329f6b85a0860637275355ed4c0f3f7`.
+
+- Both return items, Q25 and Q47, are resolved cleanly in EN and ZH, with no regressions.
+- Q18 and Q7 are byte-identical to the reviewed `ac981487`. All keys, IDs, orders and visuals are untouched, and so are the held redesigns.
+- Exact-head gate 51172160480 passed.
+
+Workasaurus read the exact git diff independently and confirmed:
+- Q25: the policy sentence is deleted from both stems.
+- Q47: the stem explicitly says the client can swallow safely, and names a neutral glycemic-management protocol.
+- Q47: the mental-status monitoring token no longer presupposes confusion.
+- Q47: the rationale adds urgent facility rescue, with nothing by mouth, if swallowing is unsafe or the client does not respond.
+- r2 makes 8 intended string-field changes compared with r1.
+
+The clinical rationale is consistent with the ADA and AHS sources. No new clinical edits were requested. This acceptance is recorded in a ledger-only commit, so learner content is identical to `94d850d2`. It is not merge clearance; Luke clears. The second-merge integration safeguard recorded for #191 applies here too.
