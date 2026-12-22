@@ -5783,3 +5783,47 @@ The reviewer did not regenerate browser captures or rerun the full suite. A focu
 - It confirmed only one open PR, which is a draft and mergeable, and [Promotion Gate 51150851096](https://github.com/cai-Luke/nclex-bilingual-prep/actions/runs/51150851096) succeeded. Local tests and screenshots are producer evidence and were not independently rerun.
 
 Acceptance is not merge approval; Luke retains the final merge decision. Held items (Q49, Q7, Q52, Q18, Q6/25/36/47, Q27) stay separate.
+
+## MAINT-2026-12-22-FB01-W14-S18-REDESIGN — Wave 14 s18 redesigns: Q27, Q6, Q36, Q52 (format and key changes)
+
+**Producer** — Claude. Luke picked this scope on 2026-12-22 at 20:58Z (“You can put them into the one PR”) from the project's `repairs/w14/S18-REDESIGN-SCOPE-PROPOSALS.md`. The PR carries out the redesign rulings in Workasaurus's independent advisory adjudication of s18. Claude drafted every string, key and option. **No acceptance is claimed. An independent, source-backed, non-Claude review of the exact head is pending.** Q49 (MAR and INR) stays on its own track and is not touched here.
+
+**Sources** — Gemini Clanker run `fb01-w14-gagent-s18`, final export SHA-256 `f1a27967414f58bf232da8b71b7ec92b7d011cf76a74e436a973971b21eebd99`. The sources named in the adjudication:
+- Q27: [Lothian §9.3.1](https://rightdecisions.scot.nhs.uk/media/oddbnysr/9-personal-care-after-death-last-offices.pdf), [Cornwall §6.7.11–12](https://doclibrary-rcht.cornwall.nhs.uk/DocumentsLibrary/RoyalCornwallHospitalsTrust/Clinical/PalliativeAndEndOfLifeCare/CareAfterDeathPolicy.pdf) and [RUH](https://www.ruh.nhs.uk/patients/advice_and_support/patient_affairs/documents/When_a_patient_dies.pdf)
+- Q6: [AMA Code of Medical Ethics Opinion 5.4](https://code-medical-ethics.ama-assn.org/ethics-opinions/orders-not-attempt-resuscitation-dnar)
+- Q36: [ACOG Clinical Practice Guideline No. 10 (2025)](https://pubmed.ncbi.nlm.nih.gov/40966736/)
+- Q52: [ADA Standards of Care 2026, Table 2.8](https://diabetesjournals.org/care/article/49/Supplement_1/S27/163926/2-Diagnosis-and-Classification-of-Diabetes)
+
+**Scope** — Preconditioned whole-field patches, applied with `--allow-canonical --reason MAINT-2026-12-22-FB01-W14-S18-REDESIGN`: [hard-cases](scripts/patches/2026-12-22-fb01-w14-s18-redesign-hard-cases.ts), [gpt](scripts/patches/2026-12-22-fb01-w14-s18-redesign-gpt.ts) and [gemini](scripts/patches/2026-12-22-fb01-w14-s18-redesign-gemini.ts). Four records, 25 operations. IDs, category, topic, difficulty, ngnSkill and glossary are unchanged.
+
+| Q | ID | Before | After |
+|---|---|---|---|
+| 27 | `sa_post_mortem_01` | Ordered response A,B,C,D. Strategy said “aesthetic appearance” / 美学外观. Rationale said the pillow “prevents” livor mortis. | **select_all**, care after death in an expected death, 6 options. Key **A,B,C,E**: death verified and documented; family's cultural and religious wishes; supine with the head supported and eyes closed; lines and devices handled per policy and reportability. Distractors: D, every death referred to the ME; F, family asked to leave. No livor-mortis claim. Framing is dignity and respect. |
+| 6 | `gpt_deepen_2026_06_22_esc_10` | Ordered response. The stem's facility-policy list copied the keyed five-step sequence. | **select_all**. The policy list is removed; capacity and the full-code chart are kept. Key **A,B,C**: notify the provider promptly for discussion and an order; document the statement and the notification; stay full code until a DNR order is entered. Distractors: D, the nurse changes the order; E, stop other care; F, require family agreement. |
+| 36 | `gpt_2026_08_30_1642_t1_03_oxytocin_tachysystole_sequence` | Ordered response. The stem's standing order copied the keyed sequence. | **select_all** of concurrent measures; the standing order is removed and the prescribed PRN LR bolus is kept. Key **A,B,C,D**: stop oxytocin; lateral position; prescribed bolus; prompt provider notice while assessment continues. Distractors: E, 10 L/min O2 with SpO2 98%; F, halve the rate and wait 30 minutes. |
+| 52 | `gemini_d6_gestational_diabetes_gtt_03` | Fill-in-blank recalling “140” with the 7.8 mmol/L conversion. The stem called the test a 1-hour OGTT. | **multiple_choice**, adjudication option (i). The stem states a 50-g nonfasting challenge, an explicit facility cutoff of 140 mg/dL and a result of 142 mg/dL (7.9 mmol/L). Key **A**: a positive screen, so a fasting 100-g, 3-hour diagnostic OGTT. `blanks` is removed. |
+
+**Keys and grading** — These items' keys, formats and options change on purpose. `scoreStandaloneQuestion` on the new key:
+- Q27 4/4
+- Q6 3/3
+- Q36 4/4
+- Q52 1/1
+
+Mixed answers score under the existing select_all rule. For example, Q27 A,B,C,D scores 2/4 and Q36 A,B,E scores 1/4. The old Q52 blank answer `140` no longer applies.
+
+**Saved attempts** — [questionFingerprint](src/completedMemory.ts) changes for all four records, so earlier completions of the old items are not carried over:
+
+| Q | Before | After |
+|---|---|---|
+| Q27 | `fnv1a64-v1:54c116105bff4234` | `fnv1a64-v1:122b80ee9fd27fe4` |
+| Q6 | `fnv1a64-v1:dc4a0c4b6dbbb444` | `fnv1a64-v1:4f6005f583c71660` |
+| Q36 | `fnv1a64-v1:7de07b2303e39983` | `fnv1a64-v1:c2cbd612153f99ac` |
+| Q52 | `fnv1a64-v1:bf276e306620ef78` | `fnv1a64-v1:fb1eae4f064ac808` |
+
+**Census** — Regenerated. Item types: ordered_response 186→183, select_all 223→226, fill_in_blank 199→198, multiple_choice 455→456. Session units and scored leaves are unchanged.
+
+**Verification** — Local candidate:
+- Passed: TypeScript, validation of every bank, topic population, license and vocabulary, schema-bank, grading, highlight, glossary-match, census:check and decisions-format.
+- The production build passed. `npm run audit` returned `GATE PASSED (warnings present)`, and its only change from the base is the 4-option MC slot distribution (n 455→456, still PASS).
+- Pre-submit EN/ZH renders in the file build's Preview Lab, with 需要中文 revealed: [Q27](docs/evidence/MAINT-2026-12-22-FB01-W14-S18-REDESIGN/q27-care-after-death.png), [Q6](docs/evidence/MAINT-2026-12-22-FB01-W14-S18-REDESIGN/q06-code-status.png), [Q36](docs/evidence/MAINT-2026-12-22-FB01-W14-S18-REDESIGN/q36-oxytocin.png) and [Q52](docs/evidence/MAINT-2026-12-22-FB01-W14-S18-REDESIGN/q52-gdm-screen.png). The new stems and options render. The removed policy and standing-order sentences, the “aesthetic” strategy, the ordering prompt and the whole-number blank instruction are absent.
+- Post-submit feedback was verified in the bank, not rendered.
