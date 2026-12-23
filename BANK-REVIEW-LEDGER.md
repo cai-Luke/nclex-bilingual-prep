@@ -6040,3 +6040,13 @@ This acceptance is recorded in a ledger-only commit. Luke approved the merge aft
 - **`claude_a_matrix_neonatal_assessment_46`:** rationale EN/ZH now Fahrenheit first per house style — 96.8 °F (36.0 °C), normal range 97.7–99.5 °F (36.5–37.5 °C); strategy threshold 97.7 °F (36.5 °C); r2 feedback now "Isolated acrocyanosis (blue hands and feet) with normal central color in a well-appearing newborn can be an expected early finding." (no time-only 24–48 h rule).
 - **`gpt_gap_jun11_sata_varicella_precautions_02`:** A feedback adds immediate interim closed single-room isolation with no contact with personnel or patients lacking evidence of immunity, facility infection prevention guidance, and arranging an AIIR or transfer (CDC VPD Surveillance Manual ch. 17; CDC isolation Appendix A).
 - Evidence screenshots recaptured with a taller viewport so the sticky header no longer covers the English stem.
+
+**r2 independent re-review: ACCEPT** (Workasaurus, independent exact-head review relayed by Luke on 2026-12-23 at 16:17Z). It covers content head `f092f25a2ec0ef117b546795c2cc635bd6f72a46` on base `718b0671f27fa355ede68a683c0e21afa65a2bad`.
+
+What the reviewer verified:
+- **r2 diff scope:** only the requested changes, in both locales. These are the Fahrenheit-first neonatal rationale and strategy, the r2 acrocyanosis qualifier, and the varicella A feedback (immediate closed single room, no contact with susceptible people, infection prevention arrangements).
+- **Unchanged from r1:** the enteral pump and endocarditis records accepted at r1, and every key.
+- **Render:** the recaptured varicella PNG shows the full stem and the display mapping.
+- **Gate:** exact-head gate 51378385928 is green.
+
+This acceptance is recorded in a ledger-only commit. It is not merge approval: nothing merges or deploys until Luke clears it.
