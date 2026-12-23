@@ -6186,3 +6186,40 @@ r1 (exact head `3385f181`) was accepted for the other 16 records on reviewed con
 - **Not claimed:** a post-submit screenshot or a fresh upgrade run.
 - **Out of scope:** the capnogram/shared-axis item and the legacy MRI wording.
 - This entry is review only. It is not merge approval.
+
+## MAINT-2026-12-23-FB01-W17-S20-REPAIR — s20 independent-adjudication repairs (Q2, Q22, Q42, Q44)
+
+**Producer.** Claude implemented this on Luke's clearance of 2026-12-23 16:13 ET ("Merge #196 and prepare D1/D2"). **An independent exact-head review that does not involve the text's author (GPT Pro or Neon) is pending.** Luke's separate merge clearance is also required.
+
+**Adjudication.** Workasaurus, `WORKASAURUS-S20-INDEPENDENT-ADJUDICATION-2026-12-23.md` (sha256 `5f4dc256efbb444de54041bf8b988011fba31d0bd312726593089af6a78fc160`), pinned at `2bb4c166`. The source run is `fb01-w17-gagent-s20`.
+- Every replacement string is copied verbatim from that packet; the generator asserts that each of its 46 strings occurs in the packet.
+- Fields the packet does not name keep their existing values.
+
+**Change.** [Patch](scripts/patches/2026-12-23-fb01-w17-s20-repair-gpt.ts), 12 whole-field setValue ops on 4 gpt records.
+- **`gpt_deepen_2026_06_22_b_pharm_07` (Q2):**
+  - The stem no longer contains the stated medication-safety protocol, which reproduced the keyed action and the criteria.
+  - The keyed option `action_hold_apixaban` is reworded to "withhold … promptly assess bleeding and hemodynamic status, and urgently notify the prescriber".
+  - The correct rationale and the action feedback follow the packet.
+  - Dropdown IDs, keys, the clozeStem and the 3 points are unchanged.
+- **`gpt_deepen_2026_06_23_bcc_03` (Q22):** the unit-guideline sentence is removed from the stem. The correct rationale and the ileus and abdomen feedback follow the packet. The 5 slots are unchanged.
+- **`gpt_case_nurse_provider_conflict_01_bowtie` (Q42):**
+  - The "Stage 3 synthesis" label and the narrated chain-of-command outcome are removed from the stem. The local potassium limits and the eGFR stay.
+  - The `bt_p_order` token, the correct rationale and 4 feedback entries follow the packet.
+  - The 5 slots are unchanged.
+- **`gpt_deepen_2026_06_22_b_moc1_03` (Q44):**
+  - The START card is removed from the stem, since it printed the key.
+  - The action tokens `a_report_command`, `a_tag_red` and `a_black_no_care` no longer carry the cross-zone red/black cues.
+  - The correct rationale, the `c_red_rr` and `a_black_no_care` feedback, and the strategy follow the packet.
+  - The 5 slots are unchanged.
+
+**Left verbatim for the reviewer (not covered by the packet).** These are post-submit feedback lines on Q44. Neither is a pre-submit cue.
+- `a_tag_red` still reads "Red tagging communicates immediate priority…" / 红色标签…. This is correct for this client.
+- `a_report_command` says "counts and locations", while the token now says "category and location".
+
+**Checks.**
+- Exactly 4 records differ from `b1e31886`, with record order unchanged.
+- Item types, every option/token ID, every key, the clozeStem, the points and the byChoice refId sets and order are identical. The dropdown keys were checked directly.
+- No cue terms remain in the changed records, apart from the two Q44 feedback lines above.
+- Fingerprints change for all 4: pharm_07 `c8109455→2d557043`, bcc_03 `9a81f2b1→507308b5`, conflict bowtie `53b9ce5e→794957b6`, b_moc1_03 `3c361ec8→6fd2f60a`. Saved attempts get changed-question handling: the stored score is kept, Resume goes to recovery, and nothing is regraded.
+- The census is unchanged; only the stamp moved, so it was not committed.
+- No grader, schema or renderer change.
