@@ -6149,3 +6149,40 @@ What the reviewer verified:
 - **Gate:** exact-head gate 51382407312 is green.
 
 r1 (exact head `3385f181`) was accepted for the other 16 records on reviewed content. This acceptance is recorded in a ledger-only commit. Luke approved merging #195 after #194, conditional on a clean independent reconciliation review. Nothing merges before that review.
+
+## MAINT-2026-12-23-FB01-W17-S20-MECH — s20 mechanical fixes and bow_03 cue removal
+
+**Producer.** Claude, on Luke's approval of 2026-12-23 15:35 ET (relayed by Workasaurus): "prepare the small s20 bank-only repair PR including Q48 bow_03". **An independent, non-Claude review of the exact head is pending.** Nothing has been accepted yet.
+
+**Source findings.** s20 run `fb01-w17-gagent-s20` (build `2bb4c166`, final export `b2b9a59e…`). Dispositions are in `triage/wave-17/GAGENT-S20-DISPOSITIONS.md`.
+
+**Change.** Patch-raw whole-field ops on 6 records ([vitals](scripts/patches/2026-12-23-fb01-w17-s20-mech-vitals.ts), [visual](scripts/patches/2026-12-23-fb01-w17-s20-mech-visual.ts), [capnography](scripts/patches/2026-12-23-fb01-w17-s20-mech-capnography.ts), [gpt](scripts/patches/2026-12-23-fb01-w17-s20-mech-gpt.ts), [gemini](scripts/patches/2026-12-23-fb01-w17-s20-mech-gemini.ts)). Every key, item type, option/token/row ID and point total is unchanged.
+- **`vit_06`** (Q21): the rationale no longer says systolic BP dropped, because the visual shows HR and MAP only (EN/ZH).
+- **`ekg_b5_sata_06`** (Q18): the strategy used stored-ID letters ("select A…eliminate F") that don't match the displayed order. It now uses semantic wording (EN/ZH).
+- **Topics:**
+  - `cap_01` (Q57) and `gpt_u6_matrix_cloze_2026_06_09_matrix_respiratory_deterioration_05` (Q24) → Respiratory & Infectious Disorders.
+  - `gemini_d8_05` (Q36) → Basic Care and Comfort | Mobility & Immobility.
+- **`gpt_deepen_2026_06_23_bow_03`** (Q48): the "item rule" sentence is deleted, EN/ZH. The stem keeps every clinical fact: enclosed-space fire, full-thickness chest and neck burns, singed nasal hair, soot, hoarseness, restlessness and SpO₂ 94%.
+  - Feedback for q03_c_inhalation, q03_a_delay_swelling and q03_c_hypovolemic, and the strategy, now teach the actual airway cues instead of a "stem rule". The new wording notes that CO can falsely elevate SpO₂, which matches the existing pulse-oximetry-limitations token.
+  - Tokens and keys are unchanged: c_inhalation; a_oxygen + a_airway_team; p_airway_voice + p_cohb_abg.
+
+**Out of scope.** Held: the trad_ppt_10 phenytoin topic (vocabulary gap), and the s20 judgment calls Q2, Q22, Q42, Q44 and Q52 (with Luke). No engineering.
+
+**Checks.**
+- Exactly 6 records differ from `2bb4c166`, with record order unchanged; keys and structure are identical.
+- Fingerprints: only bow_03 changes (`e4b09419→da01d90a`), so changed-question handling applies to saved attempts. The other five changed teaching or taxonomy fields only.
+- The census was regenerated: Reduction of Risk −1, Basic Care +1; total 1,966.
+- No grader, schema or renderer change.
+
+**Independent review: ACCEPT** (Workasaurus, non-Claude; relayed by Luke 2026-12-23 20:50Z) at exact head `f19930ebbc426b6fad47b2e8df141fc270123bf2` over base `2bb4c1662913d3d253f561c26eaa7b8b44862f5b`.
+- **Scope:** the reviewer compared all 13 bank JSONs (1,966 records) field by field. There are exactly 18 leaf changes, all in the 6 authorized records. Keys, order, IDs, points, visuals and the scorer are untouched. The phenytoin item and the 5 held items are unchanged.
+- **Census and fingerprints:** the census moves match expectations. The completedMemory fingerprint was reproduced: only bow_03 changes (`e4b094195fad200c→da01d90a4e0066df`).
+- **Renders:** the reviewer inspected all six PNGs.
+- **Clinical:**
+  - Q21: the chart supports the edited rationale.
+  - Q18: the wording is semantic and consistent with AHA device guidance.
+  - Q48: the facts and tokens are unchanged; the airway and SpO₂ teaching is consistent with CDC CO and ABA airway guidance.
+- **Gate:** 51433085363 passed on the exact head; `diff --check` is clean.
+- **Not claimed:** a post-submit screenshot or a fresh upgrade run.
+- **Out of scope:** the capnogram/shared-axis item and the legacy MRI wording.
+- This entry is review only. It is not merge approval.
