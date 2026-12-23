@@ -3306,20 +3306,30 @@ function BowtieControl({
                 const token = tokenById.get(current[slotIndex] ?? "");
                 const correct = token ? correctIds.has(token.id) : false;
                 const statusClass = submitted ? (correct ? "correct" : "incorrect") : token ? "filled" : "";
+                const slotLabel = token
+                  ? `${label} slot ${slotIndex + 1}: ${token.en}. ${submitted ? (correct ? "Correct." : "Incorrect.") : "Activate to clear."}`
+                  : `${label} slot ${slotIndex + 1}: empty`;
+                const clearable = !submitted && Boolean(token);
+                // The cell is a <div>, not a <button>: its text can hold the 需要中文
+                // reveal and glossary buttons, which must not sit inside another button
+                // (a disabled one swallows their clicks). A stretched sibling button
+                // carries the clear action instead.
                 return (
-                  <button
-                    className={`bowtie-slot ${statusClass}`}
-                    type="button"
+                  <div
+                    className={`bowtie-slot bowtie-cell ${statusClass}${clearable ? "" : " bowtie-inert"}`}
                     key={`${name}-${slotIndex}`}
-                    disabled={submitted || !token}
-                    aria-pressed={Boolean(token)}
-                    aria-label={
-                      token
-                        ? `${label} slot ${slotIndex + 1}: ${token.en}. ${submitted ? (correct ? "Correct." : "Incorrect.") : "Activate to clear."}`
-                        : `${label} slot ${slotIndex + 1}: empty`
-                    }
-                    onClick={() => clearSlot(slotIndex)}
+                    role={clearable ? undefined : "group"}
+                    aria-label={clearable ? undefined : slotLabel}
                   >
+                    {clearable && (
+                      <button
+                        className="bowtie-cell-action"
+                        type="button"
+                        aria-pressed
+                        aria-label={slotLabel}
+                        onClick={() => clearSlot(slotIndex)}
+                      />
+                    )}
                     <span className="bowtie-slot-number">{slotIndex + 1}</span>
                     {token ? (
                       <BilingualText
@@ -3332,7 +3342,7 @@ function BowtieControl({
                     ) : (
                       <span className="bowtie-empty">Choose a token</span>
                     )}
-                  </button>
+                  </div>
                 );
               })}
             </div>
@@ -3340,16 +3350,24 @@ function BowtieControl({
               <div className="bowtie-token-pool" aria-label={`${label} token choices`}>
                 {zone.tokens.map((token) => {
                   const selected = current.includes(token.id);
+                  const placeable = !selected && current.length < targetCount;
+                  // Same structure as the slots: no button nested in a button.
                   return (
-                    <button
-                      className={`bowtie-token ${selected ? "selected" : ""}`}
-                      type="button"
+                    <div
+                      className={`bowtie-token bowtie-cell ${selected ? "selected" : ""}${placeable ? "" : " bowtie-inert"}`}
                       key={token.id}
-                      disabled={selected || current.length >= targetCount}
-                      aria-pressed={selected}
-                      aria-label={`${token.en}${selected ? ", placed" : ""}`}
-                      onClick={() => placeToken(token.id)}
+                      role={placeable ? undefined : "group"}
+                      aria-label={placeable ? undefined : `${token.en}${selected ? ", placed" : ""}`}
                     >
+                      {placeable && (
+                        <button
+                          className="bowtie-cell-action"
+                          type="button"
+                          aria-pressed={false}
+                          aria-label={token.en}
+                          onClick={() => placeToken(token.id)}
+                        />
+                      )}
                       <BilingualText
                         pair={token}
                         mode={languageMode}
@@ -3357,7 +3375,7 @@ function BowtieControl({
                         onTerm={onTerm}
                         revealOnEnglishClick={false}
                       />
-                    </button>
+                    </div>
                   );
                 })}
               </div>
