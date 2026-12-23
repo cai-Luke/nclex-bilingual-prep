@@ -5977,3 +5977,26 @@ An earlier proposal moved the INR into the stem while keeping the rule. Workasau
 **Reviewer question.** Does the item still need the visual? Without the MAR, a learner could still guess B, because "hold" pairs naturally with a high INR. Only the MAR establishes that warfarin, not enoxaparin, is due at 2100, and it is what rules out A and D.
 
 **Sources.** The MAR gives the dose timing. [DailyMed warfarin label](https://dailymed.nlm.nih.gov/dailymed/search.cfm?labeltype=all&query=warfarin) §2: individualize dosing to the INR target, which is 2.0–3.0 for atrial fibrillation.
+
+**r1 independent review: RETURN.** Relayed by Luke at 2026-12-23 01:25Z, on exact head `bf022da7c30a28d0833c20870a11fac42948fa06`. Removing the fake lab row and the stated rule is correct. Only one record changed, EN/ZH agree, key B is preserved and the gate is green. Two issues remain:
+1. **The MAR is not yet load-bearing.** A ("because it is listed as due") and C ("administered earlier again") give away the schedule, and D lacks a response to the high INR. The reviewer supplied replacement A, C and D text so that, without the chart, a learner cannot decide between B and D.
+2. **The B rationale and the strategy over-generalize.** They imply that any INR above goal requires holding the dose, and they apply the INR to LMWH. The reasoning should tie to INR 4.6 with no bleeding, on warfarin specifically, and must not imply a general threshold or that the nurse changes the prescription.
+
+Sources: [CHEST 2012](https://pmc.ncbi.nlm.nih.gov/articles/PMC3278055/) §3.2 and §9.1; [ASH 2018](https://ashpublications.org/bloodadvances/article/2/22/3257/16107/American-Society-of-Hematology-2018-guidelines-for) recommendation 16; [DailyMed warfarin label](https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?audience=consumer&setid=7b3b6f89-1feb-4939-a95b-7ad0707f4d76).
+
+**r2.** The [r2 patch](scripts/patches/2026-12-23-fb01-w14-s18-q49-r2-gpt.ts) applies 4 whole-field ops to the same record.
+- **Options A, C, D:** replaced with the reviewer's exact EN/ZH text. Option B, the option IDs and the stored order are unchanged.
+- **rationale.correct:** now cites warfarin due at 2100, INR 4.6 well above the 2.0–3.0 target despite no bleeding, holding this dose, notifying the provider (who decides the adjustment), monitoring for bleeding, and enoxaparin already given at 0900 and not due at 2100.
+- **byChoice B:** tied to INR 4.6 on warfarin. The nurse does not change the prescription.
+- **byChoice A:** giving the dose without clarifying the INR adds bleeding risk.
+- **byChoice C:** the MAR shows enoxaparin is not due at 2100 and was given at 0900. Anticoagulants are not substituted without an order.
+- **byChoice D:** the MAR shows warfarin is scheduled at 2100, so notifying alone leaves the due dose unaddressed.
+- **testTakingStrategy:** now specific to warfarin and to a markedly elevated INR such as 4.6.
+- **meta.visual_justification:** updated.
+- **Unchanged:** the stem and the MAR are the same as r1, so the parity snapshot did not change.
+
+**r2 checks.**
+- Fingerprint `fnv1a64-v1:f2dd79aae6e58d7e`.
+- Scores unchanged: B 1/1, A 0/1.
+- All local checks pass, including test-visuals. Audit: `GATE PASSED (warnings present)`.
+- The [render](docs/evidence/MAINT-2026-12-23-FB01-W14-S18-Q49/q49-mar.png) was refreshed. All new option text is present in EN/ZH. The old text "because it is listed as due" and "administered earlier again" is absent.
