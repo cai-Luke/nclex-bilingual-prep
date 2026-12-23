@@ -87777,8 +87777,8 @@
       "difficulty": "medium",
       "ngnSkill": "take_action",
       "stem": {
-        "en": "Review the medication administration record. Per unit anticoagulant protocol, hold warfarin and notify the provider when the same-day INR is greater than 4.0. Which action should the nurse take at 2100?",
-        "zh": "查看用药记录。根据病区抗凝药物规程，如果当天 INR 大于 4.0，应暂缓华法林并通知医嘱提供者。护士在 2100 应采取哪项措施？"
+        "en": "A client with atrial fibrillation has a target INR of 2.0 to 3.0. The INR resulted at 1700 today is 4.6, and the client has no signs of bleeding. Review the medication administration record. Which action should the nurse take at 2100?",
+        "zh": "一名心房颤动患者的目标 INR 为 2.0 至 3.0。今天 1700 回报的 INR 为 4.6，患者无出血征象。请查看用药记录。护士在 2100 应采取哪项措施？"
       },
       "visual": {
         "kind": "mar",
@@ -87813,18 +87813,6 @@
                 "status": "due"
               }
             ]
-          },
-          {
-            "name": "INR (Lab Result)",
-            "dose": "Value: 4.6",
-            "route": "PO",
-            "frequency": "daily",
-            "administrations": [
-              {
-                "time": "1700",
-                "status": "given"
-              }
-            ]
           }
         ],
         "caption": {
@@ -87835,13 +87823,13 @@
       "options": [
         {
           "id": "C",
-          "en": "Give the enoxaparin dose that was administered earlier again.",
-          "zh": "再次给予之前已给过的依诺肝素。"
+          "en": "Administer enoxaparin at 2100 instead of warfarin.",
+          "zh": "在 2100 给予依诺肝素以替代华法林。"
         },
         {
           "id": "A",
-          "en": "Administer the warfarin because it is listed as due.",
-          "zh": "因华法林显示到点，应给予该药。"
+          "en": "Administer warfarin at 2100 without first clarifying the elevated INR.",
+          "zh": "不先确认 INR 升高的情况，直接在 2100 给予华法林。"
         },
         {
           "id": "B",
@@ -87850,8 +87838,8 @@
         },
         {
           "id": "D",
-          "en": "Document that no anticoagulant is scheduled at 2100.",
-          "zh": "记录 2100 没有安排抗凝药。"
+          "en": "Notify the provider of the elevated INR; there is no warfarin dose scheduled at 2100 to withhold.",
+          "zh": "通知医嘱提供者 INR 升高；2100 未安排华法林，无需暂缓该次给药。"
         }
       ],
       "correct": [
@@ -87859,35 +87847,35 @@
       ],
       "rationale": {
         "correct": {
-          "en": "The MAR shows warfarin is due at 2100 and the same-day INR is 4.6. Under the stated protocol, the nurse should hold warfarin and notify the provider.",
-          "zh": "用药记录显示 2100 华法林到点，且当天 INR 为 4.6。根据题干给出的规程，护士应暂缓华法林并通知医嘱提供者。"
+          "en": "The MAR shows warfarin 5 mg due at 2100, and today's INR of 4.6 is well above the client's 2.0 to 3.0 target, even though there is no bleeding. The nurse holds this warfarin dose and notifies the provider, who decides how to adjust warfarin therapy, and monitors for signs of bleeding. Enoxaparin was already given at 0900 and is not due at 2100.",
+          "zh": "用药记录显示 2100 华法林 5 mg 到点；今天 INR 为 4.6，虽无出血，但明显高于患者 2.0 至 3.0 的目标范围。护士应暂缓这次华法林并通知医嘱提供者，由其决定如何调整华法林治疗，同时监测出血征象。依诺肝素已于 0900 给予，2100 并未到点。"
         },
         "byChoice": [
           {
             "refId": "B",
-            "en": "Holding warfarin and notifying the provider matches the MAR finding and the stated anticoagulant protocol.",
-            "zh": "暂缓华法林并通知医嘱提供者符合用药记录所示情况和题干中的抗凝规程。"
+            "en": "With an INR of 4.6 on warfarin, holding the 2100 warfarin dose and notifying the provider lets the provider decide how to adjust therapy; the nurse does not change the prescription.",
+            "zh": "服用华法林且 INR 为 4.6 时，暂缓 2100 的华法林并通知医嘱提供者，由其决定如何调整治疗；护士不自行更改医嘱。"
           },
           {
             "refId": "D",
-            "en": "The MAR shows warfarin is scheduled at 2100, so documenting no scheduled anticoagulant would be inaccurate.",
-            "zh": "用药记录显示 2100 有华法林医嘱，因此记录没有抗凝药安排是不准确的。"
+            "en": "The MAR shows warfarin 5 mg is scheduled at 2100, so there is a dose to withhold; notifying the provider alone leaves the due dose unaddressed.",
+            "zh": "用药记录显示 2100 安排了华法林 5 mg，因此有需要暂缓的剂量；仅通知医嘱提供者会遗漏对到点剂量的处理。"
           },
           {
             "refId": "A",
-            "en": "Administering warfarin ignores the same-day INR value shown on the record and conflicts with the stated hold parameter.",
-            "zh": "给予华法林会忽视记录中的当天 INR 数值，并与题干给出的暂缓标准相冲突。"
+            "en": "Giving warfarin without first clarifying an INR of 4.6 adds to the bleeding risk of an already supratherapeutic level.",
+            "zh": "INR 为 4.6 时不先确认就给予华法林，会在已超出治疗范围的基础上进一步增加出血风险。"
           },
           {
             "refId": "C",
-            "en": "Repeating enoxaparin would duplicate a dose already documented as given at 0900.",
-            "zh": "重复给予依诺肝素会造成重复给药，因为 0900 已记录给药。"
+            "en": "The MAR shows enoxaparin is not scheduled at 2100 and was already given at 0900; one anticoagulant is not substituted for another without an order.",
+            "zh": "用药记录显示 2100 未安排依诺肝素，且已于 0900 给予；没有医嘱不得用一种抗凝药替代另一种。"
           }
         ]
       },
       "testTakingStrategy": {
-        "en": "When a MAR item includes a safety threshold, match the due medication with the relevant lab or status cell before choosing the nursing action.",
-        "zh": "当用药记录题包含安全阈值时，先把到点药物与相关化验或状态格对应起来，再选择护理措施。"
+        "en": "When warfarin is due, compare today's INR with the client's target range; a markedly elevated INR such as 4.6 is reported to the provider before the dose is given.",
+        "zh": "华法林到点时，将今天的 INR 与患者目标范围比较；INR 明显升高（如 4.6）时，应在给药前报告医嘱提供者。"
       },
       "glossary": [
         {
@@ -87902,26 +87890,22 @@
         }
       ],
       "meta": {
-        "visual_justification": "The correct action requires reading both the 2100 warfarin due cell and the INR value shown only in the MAR visual.",
+        "visual_justification": "Only the MAR shows that warfarin is scheduled at 2100 (separating B from D) and that enoxaparin was given at 0900 and is not due at 2100 (ruling out C); the stem gives only the INR and target range.",
         "tier": "Tier 1",
-        "source": "closed-world unit anticoagulant protocol stated in stem",
-        "skill_signature": "MAR anticoagulant due-dose check against lab-linked hold parameter",
+        "source": "INR target range and value stated in stem; MAR supplies due and given doses",
+        "skill_signature": "MAR anticoagulant due-dose check against a supratherapeutic INR",
         "stem_disambiguators": [
-          "same-day INR threshold is stated in the stem",
+          "INR value and target range are stated in the stem",
           "warfarin due time is only in the MAR",
-          "INR value is only in the MAR"
+          "enoxaparin 0900 given status is only in the MAR"
         ],
         "keyed_cells": [
           {
             "medication": "warfarin",
             "time": "2100"
-          },
-          {
-            "medication": "INR (Lab Result)",
-            "time": "1700"
           }
         ],
-        "keyed_relationship": "warfarin_due_2100_with_same_day_inr_4_6",
+        "keyed_relationship": "warfarin_due_2100_with_inr_4_6_above_target",
         "derived_values_keyed": {}
       }
     },

@@ -5942,3 +5942,77 @@ The reviewer fetched the exact git objects and compared every bank record and th
 - Reconciliation made no learner-facing change, so Neon's earlier clinical ACCEPT stands.
 
 Luke had already cleared #189 and #191 in sequence. This acceptance is recorded in a ledger-only commit.
+
+## MAINT-2026-12-23-FB01-W14-S18-Q49 — s18 Q49 MAR/INR item-only rewrite (key unchanged)
+
+**Producer.** Claude, on Luke's approval at 2026-12-23 01:14Z ("I'll approve a rewrite of the question"). The fix is item-only: the MAR schema and renderer are unchanged. **An independent, non-Claude check of the exact head is pending.** Luke's stated merge condition is that "another clanker just checks that it was written properly". Nothing has been accepted yet.
+
+**Defect.** `gpt_fresh_2026_06_22_vis_01` was flagged in s18 run `fb01-w14-gagent-s18`, final export `f1a27967…`. Two problems:
+- The INR lab value was charted inside the MAR as if it were a medication ("INR (Lab Result)", dose "Value: 4.6", PO, daily, "given" at 1700). The MAR kind has no lab row.
+- The stem supplied the hold rule ("hold warfarin and notify the provider when the same-day INR is greater than 4.0"), and the keyed option restated it.
+
+An earlier proposal moved the INR into the stem while keeping the rule. Workasaurus rejected it. This rewrite also drops the rule.
+
+**Change.** [Patch](scripts/patches/2026-12-23-fb01-w14-s18-q49-gpt.ts): 5 whole-field ops on one record.
+- **Stem (EN/ZH):** "A client with atrial fibrillation has a target INR of 2.0 to 3.0. The INR resulted at 1700 today is 4.6, and the client has no signs of bleeding. Review the medication administration record. Which action should the nurse take at 2100?" The stem doesn't say which anticoagulants are scheduled. The warfarin 2100 due cell and the enoxaparin 0900 given cell appear only in the MAR.
+- **`visual.medications`:** the INR pseudo-medication row is removed. Enoxaparin and warfarin are unchanged.
+- **Rationale and byChoice (EN/ZH):** the reasoning now comes from the supratherapeutic INR versus the target range (bleeding risk), not from a supplied protocol. A and B are rewritten. C and D keep their text.
+- **`testTakingStrategy`:** rewritten to "compare the most recent INR with the target range before giving a due anticoagulant".
+- **`meta`:** visual justification, disambiguators and keyed cells updated (the INR cell is removed).
+- **Unchanged:** options, key B, ID, category, topic, difficulty, ngnSkill and glossary.
+
+**Visual parity.** `npm run parity:rebaseline -- --scope mar` ([receipt](audit/visual-parity-rebaseline-2026-12-23T01-16-42-558Z/receipt.json)) reports exactly one change: this item's SVG hash `b9cb41d5…` → `34d53fe7…`, cause "content". The other 196 visuals are unchanged. The `survey:promoted-visual-parity` manifest was regenerated; its only change is this item's keyed cells.
+
+**Grading.** Unchanged. B scores 1/1 and A scores 0/1 both before and after.
+
+**Saved attempts.** [questionFingerprint](src/completedMemory.ts) changes from `fnv1a64-v1:b22b8a30d42f4e1b` to `fnv1a64-v1:94310f9f6e6772a2`.
+
+**Census.** Only the volatile stamps change, so the census files are not committed.
+
+**Verification.** Local candidate:
+- Passed: test-visuals (parity and survey), TypeScript, validation of all banks, topic population/license/vocabulary, schema-bank, grading, highlight, glossary-match, census:check and decisions-format.
+- `npm run audit` returned `GATE PASSED (warnings present)`.
+- EN/ZH pre-submit [render](docs/evidence/MAINT-2026-12-23-FB01-W14-S18-Q49/q49-mar.png): the MAR shows two rows, and the new stem shows in both languages. "INR (Lab Result)", "Value: 4.6" and the protocol sentence are absent.
+
+**Reviewer question.** Does the item still need the visual? Without the MAR, a learner could still guess B, because "hold" pairs naturally with a high INR. Only the MAR establishes that warfarin, not enoxaparin, is due at 2100, and it is what rules out A and D.
+
+**Sources.** The MAR gives the dose timing. [DailyMed warfarin label](https://dailymed.nlm.nih.gov/dailymed/search.cfm?labeltype=all&query=warfarin) §2: individualize dosing to the INR target, which is 2.0–3.0 for atrial fibrillation.
+
+**r1 independent review: RETURN.** Relayed by Luke at 2026-12-23 01:25Z, on exact head `bf022da7c30a28d0833c20870a11fac42948fa06`. Removing the fake lab row and the stated rule is correct. Only one record changed, EN/ZH agree, key B is preserved and the gate is green. Two issues remain:
+1. **The MAR is not yet load-bearing.** A ("because it is listed as due") and C ("administered earlier again") give away the schedule, and D lacks a response to the high INR. The reviewer supplied replacement A, C and D text so that, without the chart, a learner cannot decide between B and D.
+2. **The B rationale and the strategy over-generalize.** They imply that any INR above goal requires holding the dose, and they apply the INR to LMWH. The reasoning should tie to INR 4.6 with no bleeding, on warfarin specifically, and must not imply a general threshold or that the nurse changes the prescription.
+
+Sources: [CHEST 2012](https://pmc.ncbi.nlm.nih.gov/articles/PMC3278055/) §3.2 and §9.1; [ASH 2018](https://ashpublications.org/bloodadvances/article/2/22/3257/16107/American-Society-of-Hematology-2018-guidelines-for) recommendation 16; [DailyMed warfarin label](https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?audience=consumer&setid=7b3b6f89-1feb-4939-a95b-7ad0707f4d76).
+
+**r2.** The [r2 patch](scripts/patches/2026-12-23-fb01-w14-s18-q49-r2-gpt.ts) applies 4 whole-field ops to the same record.
+- **Options A, C, D:** replaced with the reviewer's exact EN/ZH text. Option B, the option IDs and the stored order are unchanged.
+- **rationale.correct:** now cites warfarin due at 2100, INR 4.6 well above the 2.0–3.0 target despite no bleeding, holding this dose, notifying the provider (who decides the adjustment), monitoring for bleeding, and enoxaparin already given at 0900 and not due at 2100.
+- **byChoice B:** tied to INR 4.6 on warfarin. The nurse does not change the prescription.
+- **byChoice A:** giving the dose without clarifying the INR adds bleeding risk.
+- **byChoice C:** the MAR shows enoxaparin is not due at 2100 and was given at 0900. Anticoagulants are not substituted without an order.
+- **byChoice D:** the MAR shows warfarin is scheduled at 2100, so notifying alone leaves the due dose unaddressed.
+- **testTakingStrategy:** now specific to warfarin and to a markedly elevated INR such as 4.6.
+- **meta.visual_justification:** updated.
+- **Unchanged:** the stem and the MAR are the same as r1, so the parity snapshot did not change.
+
+**r2 checks.**
+- Fingerprint `fnv1a64-v1:f2dd79aae6e58d7e`.
+- Scores unchanged: B 1/1, A 0/1.
+- All local checks pass, including test-visuals. Audit: `GATE PASSED (warnings present)`.
+- The [render](docs/evidence/MAINT-2026-12-23-FB01-W14-S18-Q49/q49-mar.png) was refreshed. All new option text is present in EN/ZH. The old text "because it is listed as due" and "administered earlier again" is absent.
+
+**r2 independent re-review: ACCEPT.** Luke relayed a focused independent re-review on 2026-12-23 at 01:34Z. It covers exact head `7e1a75d36c73b75bc5f4bcc3442e29ec22c439dc` on base `abe36361c9165f187a6fb14ac5f4274e599f712f`.
+
+What the reviewer verified:
+- **Diff scope:** the exact git diff changes one record only. The ID is stable, the key is still B, and the stored option order is still C/A/B/D.
+- **Unchanged from r1:** the stem and the MAR.
+- **Option wording:** A, C and D use the exact bilingual wording requested.
+- **Chart dependence:** choosing between B and D needs the MAR, because D correctly notifies the provider but wrongly says no warfarin dose is scheduled. A and C no longer carry any chart cue.
+- **Rationale and feedback:** specific to an INR of 4.6 on warfarin with no bleeding. The provider decides the dose adjustment, there is no substitution, and there is no general hold rule. The strategy is specific to warfarin.
+- **Sources:** CHEST 2012 §3.2 and §9.1, ASH 2018 rec 16 (VTE), and the DailyMed label.
+- **Render:** the reviewer viewed the committed q49-mar.png. It shows both languages and two real MAR rows, with no pseudo-medication and none of the earlier cues.
+- **Gate:** exact-head gate 51218615752 is green.
+
+The local score, fingerprint and test results are the producer's evidence; there are no scorer or renderer changes.
+
+This acceptance is recorded in a ledger-only commit. Luke approved the merge after a clean review.
