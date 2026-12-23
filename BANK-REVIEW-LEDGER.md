@@ -6199,12 +6199,12 @@ r1 (exact head `3385f181`) was accepted for the other 16 records on reviewed con
 - **Type:** `ordered_response` → `select_all`.
 - **Key:** A,B,C,D,E,F → **A,D,E,F**.
 - **Options:** A and D–F are reworded. Old B and C are folded into A. New distractors G (discharge because the equipment was delivered) and H (delay escalation until documentation is done) are added.
-- **Display order:** A, D, E, F, G, H. The packet doesn't fix one, so the reviewer should confirm this order.
+- **Display order:** stored and displayed as D, G, A, F, H, E, so the four keyed options are not listed first. The app relabels by position, so learners see the keyed options at positions A, C, D and F. The reviewer should confirm this order.
 - **Scoring:** the existing plus-minus select-all scorer gives /4. No grader change.
 - The question ID, glossary, category, topic, difficulty and ngnSkill are unchanged.
 
 **Saved attempts.** Evidence in [history-check](docs/evidence/MAINT-2026-12-23-FB01-W17-S20-Q52/history-check.ts), output in `history-check.txt`, ALL PASS.
-- **Fingerprint:** `2187d1e6b8c1ea27 → 2768110f446186de`.
+- **Fingerprint:** `2187d1e6b8c1ea27 → 1b1feaa382c556a4`.
 - **Old attempts:** two saved ordered attempts were tested, the finder's A,B,C,D,F,E (0/1) and the exact old key (1/1).
   - Each keeps its stored /1 score and its completed-set entry is "changed". Neither is regraded to /4.
   - In-progress Resume goes to recovery because the fingerprint no longer matches.
