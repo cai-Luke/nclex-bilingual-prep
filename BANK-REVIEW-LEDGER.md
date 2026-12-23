@@ -6223,3 +6223,10 @@ r1 (exact head `3385f181`) was accepted for the other 16 records on reviewed con
 - Fingerprints change for all 4: pharm_07 `c8109455→2d557043`, bcc_03 `9a81f2b1→507308b5`, conflict bowtie `53b9ce5e→794957b6`, b_moc1_03 `3c361ec8→6fd2f60a`. Saved attempts get changed-question handling: the stored score is kept, Resume goes to recovery, and nothing is regraded.
 - The census is unchanged; only the stamp moved, so it was not committed.
 - No grader, schema or renderer change.
+
+**r2 (MAINT-2026-12-23-FB01-W17-S20-REPAIR).** Independent review by GPT-6.3 Astra Pro (non-Claude, not the text's author; relayed by Luke 2026-12-23 21:33Z) at r1 `2b789f41`: Q2, Q22 and Q42 ACCEPT; Q44 RETURN, solely for residual post-submit feedback.
+- [r2 patch](scripts/patches/2026-12-23-fb01-w17-s20-repair-r2-gpt.ts) is one op on `gpt_deepen_2026_06_22_b_moc1_03` `rationale.byChoice`:
+  - `p_perfusion_commands`: no longer calls these the next START decision points or says they change urgency. RR 34 already makes this nonwalking adult immediate/red, and reassessment detects deterioration. The reviewer's EN/ZH text is used verbatim.
+  - `a_report_command`: now matches its token ("category and location"). The reviewer's EN/ZH text is used verbatim, with a straight apostrophe.
+  - `c_red_rr`: now names "this breathing nonwalking adult" / 该…不能行走…的成人. I wrote this wording at the reviewer's request.
+- No answer-surface, key or ID change. The fingerprint is unchanged (`6fd2f60a`), because feedback is not part of it.
