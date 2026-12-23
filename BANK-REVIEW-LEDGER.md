@@ -5942,3 +5942,38 @@ The reviewer fetched the exact git objects and compared every bank record and th
 - Reconciliation made no learner-facing change, so Neon's earlier clinical ACCEPT stands.
 
 Luke had already cleared #189 and #191 in sequence. This acceptance is recorded in a ledger-only commit.
+
+## MAINT-2026-12-23-FB01-W14-S18-Q49 — s18 Q49 MAR/INR item-only rewrite (key unchanged)
+
+**Producer.** Claude, on Luke's approval at 2026-12-23 01:14Z ("I'll approve a rewrite of the question"). The fix is item-only: the MAR schema and renderer are unchanged. **An independent, non-Claude check of the exact head is pending.** Luke's stated merge condition is that "another clanker just checks that it was written properly". Nothing has been accepted yet.
+
+**Defect.** `gpt_fresh_2026_06_22_vis_01` was flagged in s18 run `fb01-w14-gagent-s18`, final export `f1a27967…`. Two problems:
+- The INR lab value was charted inside the MAR as if it were a medication ("INR (Lab Result)", dose "Value: 4.6", PO, daily, "given" at 1700). The MAR kind has no lab row.
+- The stem supplied the hold rule ("hold warfarin and notify the provider when the same-day INR is greater than 4.0"), and the keyed option restated it.
+
+An earlier proposal moved the INR into the stem while keeping the rule. Workasaurus rejected it. This rewrite also drops the rule.
+
+**Change.** [Patch](scripts/patches/2026-12-23-fb01-w14-s18-q49-gpt.ts): 5 whole-field ops on one record.
+- **Stem (EN/ZH):** "A client with atrial fibrillation has a target INR of 2.0 to 3.0. The INR resulted at 1700 today is 4.6, and the client has no signs of bleeding. Review the medication administration record. Which action should the nurse take at 2100?" The stem doesn't say which anticoagulants are scheduled. The warfarin 2100 due cell and the enoxaparin 0900 given cell appear only in the MAR.
+- **`visual.medications`:** the INR pseudo-medication row is removed. Enoxaparin and warfarin are unchanged.
+- **Rationale and byChoice (EN/ZH):** the reasoning now comes from the supratherapeutic INR versus the target range (bleeding risk), not from a supplied protocol. A and B are rewritten. C and D keep their text.
+- **`testTakingStrategy`:** rewritten to "compare the most recent INR with the target range before giving a due anticoagulant".
+- **`meta`:** visual justification, disambiguators and keyed cells updated (the INR cell is removed).
+- **Unchanged:** options, key B, ID, category, topic, difficulty, ngnSkill and glossary.
+
+**Visual parity.** `npm run parity:rebaseline -- --scope mar` ([receipt](audit/visual-parity-rebaseline-2026-12-23T01-16-42-558Z/receipt.json)) reports exactly one change: this item's SVG hash `b9cb41d5…` → `34d53fe7…`, cause "content". The other 196 visuals are unchanged. The `survey:promoted-visual-parity` manifest was regenerated; its only change is this item's keyed cells.
+
+**Grading.** Unchanged. B scores 1/1 and A scores 0/1 both before and after.
+
+**Saved attempts.** [questionFingerprint](src/completedMemory.ts) changes from `fnv1a64-v1:b22b8a30d42f4e1b` to `fnv1a64-v1:94310f9f6e6772a2`.
+
+**Census.** Only the volatile stamps change, so the census files are not committed.
+
+**Verification.** Local candidate:
+- Passed: test-visuals (parity and survey), TypeScript, validation of all banks, topic population/license/vocabulary, schema-bank, grading, highlight, glossary-match, census:check and decisions-format.
+- `npm run audit` returned `GATE PASSED (warnings present)`.
+- EN/ZH pre-submit [render](docs/evidence/MAINT-2026-12-23-FB01-W14-S18-Q49/q49-mar.png): the MAR shows two rows, and the new stem shows in both languages. "INR (Lab Result)", "Value: 4.6" and the protocol sentence are absent.
+
+**Reviewer question.** Does the item still need the visual? Without the MAR, a learner could still guess B, because "hold" pairs naturally with a high INR. Only the MAR establishes that warfarin, not enoxaparin, is due at 2100, and it is what rules out A and D.
+
+**Sources.** The MAR gives the dose timing. [DailyMed warfarin label](https://dailymed.nlm.nih.gov/dailymed/search.cfm?labeltype=all&query=warfarin) §2: individualize dosing to the INR target, which is 2.0–3.0 for atrial fibrillation.
