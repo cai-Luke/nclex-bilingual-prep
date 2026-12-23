@@ -6033,3 +6033,10 @@ This acceptance is recorded in a ledger-only commit. Luke approved the merge aft
 - Exactly four records differ from `718b0671`; keys and item types identical. Fingerprints: neonatal `8a0080d459a4d82c→2f0c14d060829614`, d3_05 `3e7dae688786a498→da3c48bf5a0114cf`, IE `99aa27649e7d8762→b22b52c976fd6eab`, varicella `f1e06672444bf21b→c4c642a3997531b0` (answer surface changed, as expected; changed-question handling applies to saved attempts).
 - Renders (EN and ZH layers, [evidence](docs/evidence/MAINT-2026-12-23-FB01-W16-SAFETY/)): new strings present in both languages; "infusion pump", 输液泵, "if not immune" and "Core body temperature" absent.
 - No grader, schema, renderer or topic change; no census change.
+
+**r1 independent review: RETURN** (Workasaurus, 2026-12-23 16:09Z, exact head `e82997b5d60313a6a8ae78d8472c3195649ad68b` on `718b0671`). Enteral pump and endocarditis accepted; two bounded fixes requested on the newborn and varicella records. Acceptance will be recorded only after re-review.
+
+**r2 change.** Patches [claude](scripts/patches/2026-12-23-fb01-w16-safety-r2-claude.ts) and [gpt](scripts/patches/2026-12-23-fb01-w16-safety-r2-gpt.ts), 3 ops; keys unchanged; teaching fields only, so fingerprints are unchanged from r1.
+- **`claude_a_matrix_neonatal_assessment_46`:** rationale EN/ZH now Fahrenheit first per house style — 96.8 °F (36.0 °C), normal range 97.7–99.5 °F (36.5–37.5 °C); strategy threshold 97.7 °F (36.5 °C); r2 feedback now "Isolated acrocyanosis (blue hands and feet) with normal central color in a well-appearing newborn can be an expected early finding." (no time-only 24–48 h rule).
+- **`gpt_gap_jun11_sata_varicella_precautions_02`:** A feedback adds immediate interim closed single-room isolation with no contact with personnel or patients lacking evidence of immunity, facility infection prevention guidance, and arranging an AIIR or transfer (CDC VPD Surveillance Manual ch. 17; CDC isolation Appendix A).
+- Evidence screenshots recaptured with a taller viewport so the sticky header no longer covers the English stem.
