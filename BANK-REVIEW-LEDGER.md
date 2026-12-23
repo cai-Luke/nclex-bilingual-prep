@@ -6033,3 +6033,18 @@ This acceptance is recorded in a ledger-only commit. Luke approved the merge aft
 - Renders (EN and ZH layers, [evidence](docs/evidence/MAINT-2026-12-23-FB01-W16-REDESIGN/)): new stems and options present in both languages; "Place the following", "laryngospasm", "Priority #", "below what value", "Absolute Contraindication" and 绝对禁忌症 absent.
 - Census regenerated: ordered_response −2, fill_in_blank −1, multiple_choice +3 (gemini and overall).
 - No grader, schema or renderer change. Clanker coverage for these four units goes stale by content hash and needs fresh review in a later shard.
+
+**r1 independent review: ACCEPT** (Workasaurus, independent exact-head review relayed by Luke on 2026-12-23 at 16:17Z). It covers content head `aacc4c1d4be6fadacb9d1aad941c82ff66024494` on base `718b0671f27fa355ede68a683c0e21afa65a2bad`.
+
+What the reviewer verified:
+- **Diff scope:** the bank diff is exactly four records. Metadata, order and IDs are unchanged. It makes three MC conversions and keeps the MRI row mapping.
+- **Census:** the total stays 1,966, with ordered response −2, fill-in-the-blank −1 and multiple choice +3.
+- **Renders:** all four committed bilingual PNGs were inspected, with no learner text missing.
+- **Epiglottitis B:** RCH acute upper airway obstruction guideline (position of choice, minimal distress, emergency airway expertise, investigations deferred until the airway is secure). Both locales teach calling emergency help concurrently, not waiting.
+- **ECT A:** 2023 clinical practice guideline (PMC10096214): anesthetic care until breathing returns, vital-sign monitoring, nothing by mouth until fully conscious. The stem's inadequate ventilation supports immediate airway and ventilation support, not a gag check alone or waiting.
+- **MRI c1/c1/c2/c2:** SCMR 2024 (PMC11211236), FDA cochlear-implant MRI safety guidance, FDA screening information for professionals, and Paragard PI §5.10 all require verified conditions. The hip row is cleared for this exam specifically, not on generic titanium safety. EN and ZH are precise.
+- **Fibrinogen B:** EASL 2022 rates stable paracentesis as low risk, and AASLD finds no evidence for prophylactic correction. There is no universal 100 cutoff and no blanket rule against reporting, so B is defensible. The glossary removals are acceptable.
+- **History:** the reviewer reran the pinned `history-check.ts` on extracted files, and all 29 checks passed (old scores, changed compatibility, fingerprints, new keys and maximum points). They also inspected `App.tsx`: the summary uses the stored `attempt.score`, and `hydrateSession` detects a fingerprint mismatch before checking saved-answer compatibility and keeps the snapshot. This is a helper test plus code inspection; no browser upgrade UI test was observed. A disposable old-to-new saved-set fixture (Last set score, Resume recovery, an unaffected control) is to be added to the release smoke if it is not already covered.
+- **Gate:** exact-head gate 51378426844 is green.
+
+This acceptance is recorded in a ledger-only commit. It is not merge approval: nothing merges or deploys until Luke clears it. When batch A merges first, this branch must be reconciled onto the merged base: keep both ledger entries, regenerate the census, and have the final reconciliation independently rechecked.
