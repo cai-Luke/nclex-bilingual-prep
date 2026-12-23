@@ -6173,3 +6173,16 @@ r1 (exact head `3385f181`) was accepted for the other 16 records on reviewed con
 - Fingerprints: only bow_03 changes (`e4b09419→da01d90a`), so changed-question handling applies to saved attempts. The other five changed teaching or taxonomy fields only.
 - The census was regenerated: Reduction of Risk −1, Basic Care +1; total 1,966.
 - No grader, schema or renderer change.
+
+**Independent review: ACCEPT** (Workasaurus, non-Claude; relayed by Luke 2026-12-23 20:50Z) at exact head `f19930ebbc426b6fad47b2e8df141fc270123bf2` over base `2bb4c1662913d3d253f561c26eaa7b8b44862f5b`.
+- **Scope:** the reviewer compared all 13 bank JSONs (1,966 records) field by field. There are exactly 18 leaf changes, all in the 6 authorized records. Keys, order, IDs, points, visuals and the scorer are untouched. The phenytoin item and the 5 held items are unchanged.
+- **Census and fingerprints:** the census moves match expectations. The completedMemory fingerprint was reproduced: only bow_03 changes (`e4b094195fad200c→da01d90a4e0066df`).
+- **Renders:** the reviewer inspected all six PNGs.
+- **Clinical:**
+  - Q21: the chart supports the edited rationale.
+  - Q18: the wording is semantic and consistent with AHA device guidance.
+  - Q48: the facts and tokens are unchanged; the airway and SpO₂ teaching is consistent with CDC CO and ABA airway guidance.
+- **Gate:** 51433085363 passed on the exact head; `diff --check` is clean.
+- **Not claimed:** a post-submit screenshot or a fresh upgrade run.
+- **Out of scope:** the capnogram/shared-axis item and the legacy MRI wording.
+- This entry is review only. It is not merge approval.
