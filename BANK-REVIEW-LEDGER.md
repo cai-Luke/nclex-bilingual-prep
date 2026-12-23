@@ -6016,3 +6016,47 @@ What the reviewer verified:
 The local score, fingerprint and test results are the producer's evidence; there are no scorer or renderer changes.
 
 This acceptance is recorded in a ledger-only commit. Luke approved the merge after a clean review.
+
+## MAINT-2026-12-23-FB01-W16-MAINT — s19/s29 maintenance repairs (batch C)
+
+**Producer.** Claude, on Luke's instruction of 2026-12-23 15:59Z (relayed by Workasaurus): "then C including the confirmed mechanical fixes. Keep engineering and the 25 unadjudicated cue flags out of C." **An independent, non-Claude review of the exact head is pending.** Nothing has been accepted yet.
+
+**Source findings.** s19 run `fb01-w15-gagent-s19` (final export `9a05bc7c…`) and s29 run `fb01-w16-claude-s29` (final export `f7b79cd2…`). Dispositions are in `triage/wave-15/GAGENT-S19-DISPOSITIONS.md` and `triage/wave-16/CLAUDE-S29-DISPOSITIONS.md`. The three Pro items use GPT-6.3 Astra Pro's independent adjudication `PRO-ADJUDICATION-S19-S29-RETURN-2026-12-23.md` (sha256 `ee355fb0e10b9c55369ef247882e538d006056275564ea7655f443e510694748`).
+
+**Change.** Patch-raw whole-field ops on 18 records in five banks ([gemini](scripts/patches/2026-12-23-fb01-w16-maint-gemini.ts), [gpt](scripts/patches/2026-12-23-fb01-w16-maint-gpt.ts), [vitals](scripts/patches/2026-12-23-fb01-w16-maint-vitals.ts), [visual](scripts/patches/2026-12-23-fb01-w16-maint-visual.ts), [claude](scripts/patches/2026-12-23-fb01-w16-maint-claude.ts)). Every key, item type, option/token/row ID and point total is unchanged.
+
+Pro REPAIR text, applied verbatim except where noted:
+- **`gen_rrp_batch2_02`** (s29 Q1, CVC dressing): stem, all six options by stored ID, rationale, byChoice, strategy, and the CLABSI glossary entry (ZH term 中心静脉导管相关血流感染, with no English in defZh). Key A,B,D,E.
+- **`gen_hpm_batch2_9`** (s29 Q12, scoliosis screen): stem names standing inspection and the Adams forward bend test, option E is routine tape-measure leg lengths for every student, and the rationale and E feedback are replaced. Key A–D.
+- **`vit_10`** (s29 Q15, malignant hyperthermia): stem now says 18 minutes and points to the chart and table, matching the visual. The rationale, all four byChoice entries, the strategy, the MH defZh, option ZH (B 严重过敏反应, D 脓毒症) and `meta.visual_justification` and `stem_disambiguators` are replaced to match. **Deviation:** the rationale gives temperatures Fahrenheit first, 98.6 °F (37.0 °C) to 105.4 °F (40.8 °C), per house style; Pro gave Celsius only. Key C. Visual data and expected_trend are unchanged.
+
+Mechanical fixes:
+- **ZH:**
+  - `claude_a_cloze_aki_20` (Q5): 液体挑战 → 补液试验.
+  - `gemini_hpm_ngn_2026_06_22_q10` (Q10): 暴食症 → 神经性贪食症.
+  - `gpt_format15_transfusion_anaphylaxis_cues_highlight` (Q25): 过敏性休克 → 严重过敏反应 in 6 strings.
+  - `gpt_fresh_2026_06_22_moc_05` (Q26) and `gpt_canonical_matrix_scope_assignment_050` (Q48): LPN 执业护士 → 持照实用护士, charge nurse 责任护士 → 负责护士.
+  - `gemini_c4_03` (Q36): 属灵顾问 → 灵性关怀顾问.
+  - `gemini_b7_10` (Q39): 防御感 → 肌卫.
+  - `gemini_c7_02` (Q45): 熏制肉类 → 腌制肉类.
+- **EN:**
+  - `gemini_c10_06` (Q19): epiglottis → epiglottitis.
+  - `gemini_b2_04` (Q54): removed the rebuttal of an unmentioned three-hour bed-rest rule, EN/ZH.
+  - `gpt_format14_measles_hcp_dropdown` (Q55): each feedback now names its option, the authoring jargon is gone, and the strategy is plain language.
+  - `gpt_format9a_suspected_uterine_rupture` (Q52): "category 1 birth" → "emergency cesarean birth" (紧急剖宫产) in the rationale, token q3a2 and glossary. The ZH q3c2 now means labor after a prior cesarean.
+- **s19 cue fixes:**
+  - `ekg_b2_mc_01` (s19 Q33): the stem no longer narrates the strip.
+  - `gpt_deepen_2026_06_23_bow_04` (s19 Q43): the "item rule" sentence is deleted, EN/ZH.
+- **Topics:**
+  - `gemini_c2_01` (Q28) → Basic Care and Comfort | Palliative & Supportive Care.
+  - `gemini_b7_10` (Q39) → Physiological Adaptation | Renal & Gastrointestinal Disorders.
+  - Q48 → Prioritization & Delegation.
+  - **Held:** Q20 `trad_pa_25` (compartment syndrome). Physiological Adaptation has no licensed musculoskeletal topic, so the move needs a category call.
+
+**Out of scope.** No engineering: vitals dual-axis scale, numeric parser and capnogram are untouched. The 25 answer_cued flags are not acted on.
+
+**Checks.**
+- Exactly 18 records differ from `718b0671`, with record order unchanged and every key identical (dropdown, highlight and bowtie keys checked directly).
+- Fingerprints change on 13 answer-surface records, so changed-question handling applies to saved attempts. They stay the same on `gemini_b2_04`, `gemini_c10_06`, `gemini_c2_01`, `gemini_c7_02` and `gpt_format14_measles_hcp_dropdown`, whose changes are teaching or metadata fields only.
+- The census was regenerated: category moves Psychosocial −1, Basic Care +1, Reduction of Risk −1, Physiological Adaptation +1. The total is 1,966.
+- No grader, schema or renderer change.
