@@ -6072,3 +6072,14 @@ Mechanical fixes:
   - The rationale, the moderate-variability feedback and the strategy now teach the actual late-deceleration timing, with no "stem definition", "stem rule" or "in this stem" hedge.
   - The rationale adds prompt notification of the obstetric provider, ongoing reassessment, and correcting low maternal blood pressure (ACOG intrauterine resuscitation; NICE NG229).
 - The answer surface changed on the bowtie token and the transfusion ZH stem, so both fingerprints change again; changed-question handling applies.
+
+**r2 independent re-review: ACCEPT** (Workasaurus, independent exact-head review relayed by Luke on 2026-12-23 at 16:39Z). It covers content head `2946cd9f9e388f0b30a00f657361d8e5e072e1a2` on base `718b0671f27fa355ede68a683c0e21afa65a2bad`.
+
+What the reviewer verified:
+- **r2 diff scope:** only the two scoped learner records, plus the ledger, patch and render evidence. Keys and IDs are unchanged, and the other 16 records accepted at r1 are unchanged.
+- **Transfusion item:** the ZH duplicate is removed, and txa_flank EN/ZH no longer falsely excludes hemolysis.
+- **Bowtie item:** the bowtie parameter token no longer cross-cues the condition. The rationale and strategy teach the actual timing, correcting low blood pressure and prompt escalation.
+- **Render:** both PNGs were inspected.
+- **Gate:** exact-head gate 51382407312 is green.
+
+r1 (exact head `3385f181`) was accepted for the other 16 records on reviewed content. This acceptance is recorded in a ledger-only commit. Luke approved merging #195 after #194, conditional on a clean independent reconciliation review. Nothing merges before that review.
