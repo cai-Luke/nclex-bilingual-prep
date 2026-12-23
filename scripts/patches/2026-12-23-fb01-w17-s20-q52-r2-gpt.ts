@@ -1,0 +1,13 @@
+// MAINT-2026-12-23-FB01-W17-S20-Q52 r2 · Q52 option E ZH per Astra Pro RETURN (gpt-canonical)
+// Preconditions from ca1f97dcf931c4943f9bb468140cfff5b407f448
+import { runPatch, setValue } from "../patch-raw";
+
+runPatch([
+  setValue({
+    id: "gpt_deepen_2026_06_22_moc_05",
+    path: ["options"],
+    before: [{"id": "D", "en": "Seek agreement on evaluating the client's understanding and ability to use the oxygen equipment through teach-back and return demonstration.", "zh": "争取达成一致，以回授法和回示操作评估患者对氧疗设备的理解及使用能力。"}, {"id": "G", "en": "Proceed with discharge on the basis that the oxygen equipment has already been delivered.", "zh": "仅因氧疗设备已经送达就继续安排患者出院。"}, {"id": "A", "en": "Discuss the specific safety concern privately and respectfully, listen to the colleague's assessment, and identify the shared goal of safe discharge.", "zh": "私下以尊重的方式讨论具体的安全担忧，听取同事的评估，并明确安全出院这一共同目标。"}, {"id": "F", "en": "Document relevant assessments, safety concerns, communications and the agreed plan, if one is reached.", "zh": "记录相关评估、安全担忧、沟通情况及已达成的计划（如达成一致）。"}, {"id": "H", "en": "Delay escalation of an unresolved safety concern until documentation is complete.", "zh": "在完成所有记录前，推迟对仍未解决的安全问题进行升级报告。"}, {"id": "E", "en": "Promptly escalate an unresolved safety concern to the charge nurse through the appropriate chain of command.", "zh": "对仍未解决的安全问题，及时按适当的指挥链向当班责任护士升级报告。"}],
+    after: [{"id": "D", "en": "Seek agreement on evaluating the client's understanding and ability to use the oxygen equipment through teach-back and return demonstration.", "zh": "争取达成一致，以回授法和回示操作评估患者对氧疗设备的理解及使用能力。"}, {"id": "G", "en": "Proceed with discharge on the basis that the oxygen equipment has already been delivered.", "zh": "仅因氧疗设备已经送达就继续安排患者出院。"}, {"id": "A", "en": "Discuss the specific safety concern privately and respectfully, listen to the colleague's assessment, and identify the shared goal of safe discharge.", "zh": "私下以尊重的方式讨论具体的安全担忧，听取同事的评估，并明确安全出院这一共同目标。"}, {"id": "F", "en": "Document relevant assessments, safety concerns, communications and the agreed plan, if one is reached.", "zh": "记录相关评估、安全担忧、沟通情况及已达成的计划（如达成一致）。"}, {"id": "H", "en": "Delay escalation of an unresolved safety concern until documentation is complete.", "zh": "在完成所有记录前，推迟对仍未解决的安全问题进行升级报告。"}, {"id": "E", "en": "Promptly escalate an unresolved safety concern to the charge nurse through the appropriate chain of command.", "zh": "若安全问题仍未解决，应及时按指挥链向当班护理组长（charge nurse）上报。"}],
+    note: "MAINT-2026-12-23-FB01-W17-S20-Q52 r2: Astra Pro RETURN on #198: option E ZH \"当班责任护士\" can read as the bedside assigned nurse; replaced with the reviewer's ZH (当班护理组长（charge nurse）). EN, ID E, key A,D,E,F and order D,G,A,F,H,E unchanged.",
+  }),
+]);

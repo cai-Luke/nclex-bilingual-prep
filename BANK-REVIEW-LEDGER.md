@@ -6233,3 +6233,38 @@ r1 (exact head `3385f181`) was accepted for the other 16 records on reviewed con
 
 **Independent review: final ACCEPT** (MAINT-2026-12-23-FB01-W17-S20-REPAIR). GPT-6.3 Astra Pro, which is non-Claude and did not write the replacement text, accepted the exact head `925b3eb8b5b902dcbf0ba04bbd88102322d7d6fd` over base `b1e318863be1d5cd5751876ea9b19b09a7be5c98` (gate 51443584567). Luke relayed the review at 2026-12-23 21:45Z, and his own check of the head deltas and gates was recorded with it. All blockers are resolved and there are no new findings. The three Q44 feedback lines are correct in both languages. Q2, Q22 and Q42 are byte-identical to the accepted r1. Pro reran all 652 complete answer combinations. Keys, IDs, points and presentation are unchanged, and the fingerprints are 2d557043, 507308b5, 794957b6 and 6fd2f60a.
 This entry is review only. It is not merge approval; Luke's separate merge clearance is required.
+
+## MAINT-2026-12-23-FB01-W17-S20-Q52 — s20 Q52 moc_05 redesigned as select-all
+
+**Producer.** Claude implemented this on Luke's clearance of 2026-12-23 16:13 ET ("Merge #196 and prepare D1/D2"). **An independent exact-head review that does not involve the text's author (GPT Pro or Neon) is pending.** Luke's separate merge clearance is also required.
+
+**Adjudication.** Workasaurus REDESIGN in `WORKASAURUS-S20-INDEPENDENT-ADJUDICATION-2026-12-23.md` (sha256 `5f4dc256…`).
+- Finding: the ordered key A,B,C,D,E,F forced escalation after a plan had already been agreed. The finder's A,B,C,D,F,E scored 0 but is not universally correct either.
+- Ruling: convert to select-all rather than re-key. All text is verbatim from the packet; the generator asserts it.
+
+**Change.** [Patch](scripts/patches/2026-12-23-fb01-w17-s20-q52-gpt.ts) to `gpt_deepen_2026_06_22_moc_05` only, with 6 whole-field ops: itemType, stem, options, correct, rationale and testTakingStrategy.
+- **Type:** `ordered_response` → `select_all`.
+- **Key:** A,B,C,D,E,F → **A,D,E,F**.
+- **Options:** A and D–F are reworded. Old B and C are folded into A. New distractors G (discharge because the equipment was delivered) and H (delay escalation until documentation is done) are added.
+- **Display order:** stored and displayed as D, G, A, F, H, E, so the four keyed options are not listed first. The app relabels by position, so learners see the keyed options at positions A, C, D and F. The reviewer should confirm this order.
+- **Scoring:** the existing plus-minus select-all scorer gives /4. No grader change.
+- The question ID, glossary, category, topic, difficulty and ngnSkill are unchanged.
+
+**Saved attempts.** Evidence in [history-check](docs/evidence/MAINT-2026-12-23-FB01-W17-S20-Q52/history-check.ts), output in `history-check.txt`, ALL PASS.
+- **Fingerprint:** `2187d1e6b8c1ea27 → 1b1feaa382c556a4`.
+- **Old attempts:** two saved ordered attempts were tested, the finder's A,B,C,D,F,E (0/1) and the exact old key (1/1).
+  - Each keeps its stored /1 score and its completed-set entry is "changed". Neither is regraded to /4.
+  - In-progress Resume goes to recovery because the fingerprint no longer matches.
+  - The old answer IDs don't fit the new option set, because B and C are gone, so they can't be silently reread as selections.
+- **Neighbour:** `moc_04` in the same set stays "match".
+- **New scoring:** ADEF 4/4, ADE 3/4, all six 2/4, G, H or G+H 0/4, nothing selected 0/4, A+G 0/4, A+D+G 1/4.
+
+**Census** regenerated: ordered_response −1 and select_all +1, in the gpt bank and in total.
+
+**r2 (MAINT-2026-12-23-FB01-W17-S20-Q52).** Independent review by GPT-6.3 Astra Pro (non-Claude, not the text's author; relayed by Luke 2026-12-23 21:33Z) on r1 `a5999b57`, confirmed at `ca1f97dc`: the clinical redesign is ACCEPTED, but one blocker was RETURNED. In option E's Chinese, "当班责任护士" can be read as the bedside assigned nurse rather than the charge nurse.
+- [r2 patch](scripts/patches/2026-12-23-fb01-w17-s20-q52-r2-gpt.ts) replaces only E's Chinese, using the reviewer's text verbatim: "若安全问题仍未解决，应及时按指挥链向当班护理组长（charge nurse）上报。"
+- The English text, ID E, the key A,D,E,F and the order D,G,A,F,H,E (shown as A–F, with the keyed options at A, C, D and F) are unchanged.
+- The fingerprint is now `2187d1e6b8c1ea27 → b45d73d694fe6619`, which supersedes `1b1feaa3` above. The history-check was rerun and ALL PASS.
+
+**Independent review: final ACCEPT** (MAINT-2026-12-23-FB01-W17-S20-Q52). GPT-6.3 Astra Pro, which is non-Claude and did not write the replacement text, accepted the exact head `8e2b687018f9525787f0746f2e2f4fa929be7aed` over base `b1e318863be1d5cd5751876ea9b19b09a7be5c98` (gate 51444070485). Luke relayed the review at 2026-12-23 21:45Z, and his own check of the head deltas and gates was recorded with it. All blockers are resolved. The intermediate reorder and the final option E Chinese are correct, and all six regenerated PNGs were verified. The display mapping and scores were confirmed: ACDF displayed (ADEF stored) 4/4; ACF (ADE) 3/4; all six 2/4; ABC (ADG) 1/4; BE (GH) 0/4. Pro ran all 64 subsets and 1,957 sequences, and the fingerprint is b45d73d694fe6619. Production hydration keeps the old 0/1 and 1/1 scores and the mixed-set scores, and recovery keeps the snapshot. The history-check output was reproduced. The producer's Mac same-origin fixture at 8e2b6870 passed 115/115; Pro did not rerun it.
+This entry is review only. It is not merge approval; Luke's separate merge clearance is required.
