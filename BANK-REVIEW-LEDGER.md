@@ -5875,3 +5875,70 @@ Workasaurus read the exact git diff independently and confirmed:
 - r2 makes 8 intended string-field changes compared with r1.
 
 The clinical rationale is consistent with the ADA and AHS sources. No new clinical edits were requested. This acceptance is recorded in a ledger-only commit, so learner content is identical to `94d850d2`. It is not merge clearance; Luke clears. The second-merge integration safeguard recorded for #191 applies here too.
+
+## MAINT-2026-12-22-FB01-W14-S18-REDESIGN — Wave 14 s18 redesigns: Q27, Q6, Q36, Q52 (format and key changes)
+
+**Producer** — Claude. Luke picked this scope on 2026-12-22 at 20:58Z (“You can put them into the one PR”) from the project's `repairs/w14/S18-REDESIGN-SCOPE-PROPOSALS.md`. The PR carries out the redesign rulings in Workasaurus's independent advisory adjudication of s18. Claude drafted every string, key and option. **No acceptance is claimed. An independent, source-backed, non-Claude review of the exact head is pending.** Q49 (MAR and INR) stays on its own track and is not touched here.
+
+**Sources** — Gemini Clanker run `fb01-w14-gagent-s18`, final export SHA-256 `f1a27967414f58bf232da8b71b7ec92b7d011cf76a74e436a973971b21eebd99`. The sources named in the adjudication:
+- Q27: [Lothian §9.3.1](https://rightdecisions.scot.nhs.uk/media/oddbnysr/9-personal-care-after-death-last-offices.pdf), [Cornwall §6.7.11–12](https://doclibrary-rcht.cornwall.nhs.uk/DocumentsLibrary/RoyalCornwallHospitalsTrust/Clinical/PalliativeAndEndOfLifeCare/CareAfterDeathPolicy.pdf) and [RUH](https://www.ruh.nhs.uk/patients/advice_and_support/patient_affairs/documents/When_a_patient_dies.pdf)
+- Q6: [AMA Code of Medical Ethics Opinion 5.4](https://code-medical-ethics.ama-assn.org/ethics-opinions/orders-not-attempt-resuscitation-dnar)
+- Q36: [ACOG Clinical Practice Guideline No. 10 (2025)](https://pubmed.ncbi.nlm.nih.gov/40966736/)
+- Q52: [ADA Standards of Care 2026, Table 2.8](https://diabetesjournals.org/care/article/49/Supplement_1/S27/163926/2-Diagnosis-and-Classification-of-Diabetes)
+
+**Scope** — Preconditioned whole-field patches, applied with `--allow-canonical --reason MAINT-2026-12-22-FB01-W14-S18-REDESIGN`: [hard-cases](scripts/patches/2026-12-22-fb01-w14-s18-redesign-hard-cases.ts), [gpt](scripts/patches/2026-12-22-fb01-w14-s18-redesign-gpt.ts) and [gemini](scripts/patches/2026-12-22-fb01-w14-s18-redesign-gemini.ts). Four records, 25 operations. IDs, category, topic, difficulty, ngnSkill and glossary are unchanged.
+
+| Q | ID | Before | After |
+|---|---|---|---|
+| 27 | `sa_post_mortem_01` | Ordered response A,B,C,D. Strategy said “aesthetic appearance” / 美学外观. Rationale said the pillow “prevents” livor mortis. | **select_all**, care after death in an expected death, 6 options. Key **A,B,C,E**: death verified and documented; family's cultural and religious wishes; supine with the head supported and eyes closed; lines and devices handled per policy and reportability. Distractors: D, every death referred to the ME; F, family asked to leave. No livor-mortis claim. Framing is dignity and respect. |
+| 6 | `gpt_deepen_2026_06_22_esc_10` | Ordered response. The stem's facility-policy list copied the keyed five-step sequence. | **select_all**. The policy list is removed; capacity and the full-code chart are kept. Key **A,B,C**: notify the provider promptly for discussion and an order; document the statement and the notification; stay full code until a DNR order is entered. Distractors: D, the nurse changes the order; E, stop other care; F, require family agreement. |
+| 36 | `gpt_2026_08_30_1642_t1_03_oxytocin_tachysystole_sequence` | Ordered response. The stem's standing order copied the keyed sequence. | **select_all** of concurrent measures; the standing order is removed and the prescribed PRN LR bolus is kept. Key **A,B,C,D**: stop oxytocin; lateral position; prescribed bolus; prompt provider notice while assessment continues. Distractors: E, 10 L/min O2 with SpO2 98%; F, halve the rate and wait 30 minutes. |
+| 52 | `gemini_d6_gestational_diabetes_gtt_03` | Fill-in-blank recalling “140” with the 7.8 mmol/L conversion. The stem called the test a 1-hour OGTT. | **multiple_choice**, adjudication option (i). The stem states a 50-g nonfasting challenge, an explicit facility cutoff of 140 mg/dL and a result of 142 mg/dL (7.9 mmol/L). Key **A**: a positive screen, so a fasting 100-g, 3-hour diagnostic OGTT. `blanks` is removed. |
+
+**Keys and grading** — These items' keys, formats and options change on purpose. `scoreStandaloneQuestion` on the new key:
+- Q27 4/4
+- Q6 3/3
+- Q36 4/4
+- Q52 1/1
+
+Mixed answers score under the existing select_all rule. For example, Q27 A,B,C,D scores 2/4 and Q36 A,B,E scores 1/4. The old Q52 blank answer `140` no longer applies.
+
+**Saved attempts** — [questionFingerprint](src/completedMemory.ts) changes for all four records, so earlier completions of the old items are not carried over:
+
+| Q | Before | After |
+|---|---|---|
+| Q27 | `fnv1a64-v1:54c116105bff4234` | `fnv1a64-v1:122b80ee9fd27fe4` |
+| Q6 | `fnv1a64-v1:dc4a0c4b6dbbb444` | `fnv1a64-v1:4f6005f583c71660` |
+| Q36 | `fnv1a64-v1:7de07b2303e39983` | `fnv1a64-v1:c2cbd612153f99ac` |
+| Q52 | `fnv1a64-v1:bf276e306620ef78` | `fnv1a64-v1:fb1eae4f064ac808` |
+
+**Census** — Regenerated. Item types: ordered_response 186→183, select_all 223→226, fill_in_blank 199→198, multiple_choice 455→456. Session units and scored leaves are unchanged.
+
+**Verification** — Local candidate:
+- Passed: TypeScript, validation of every bank, topic population, license and vocabulary, schema-bank, grading, highlight, glossary-match, census:check and decisions-format.
+- The production build passed. `npm run audit` returned `GATE PASSED (warnings present)`, and its only change from the base is the 4-option MC slot distribution (n 455→456, still PASS).
+- Pre-submit EN/ZH renders in the file build's Preview Lab, with 需要中文 revealed: [Q27](docs/evidence/MAINT-2026-12-22-FB01-W14-S18-REDESIGN/q27-care-after-death.png), [Q6](docs/evidence/MAINT-2026-12-22-FB01-W14-S18-REDESIGN/q06-code-status.png), [Q36](docs/evidence/MAINT-2026-12-22-FB01-W14-S18-REDESIGN/q36-oxytocin.png) and [Q52](docs/evidence/MAINT-2026-12-22-FB01-W14-S18-REDESIGN/q52-gdm-screen.png). The new stems and options render. The removed policy and standing-order sentences, the “aesthetic” strategy, the ordering prompt and the whole-number blank instruction are absent.
+- Post-submit feedback was verified in the bank, not rendered.
+
+**Independent review: ACCEPT** — Neon task review on 2026-12-22, relayed by Luke at 21:23Z, of exact content head `537b7651264b60e4f67844ff8fdd619aeca6cdcd` against base `6a497467a329f6b85a0860637275355ed4c0f3f7`. Workasaurus read the exact git diff separately and concurs on scope, keys and wording. It also confirmed that the scorer fingerprint uses the canonical answer surface.
+- **Q27, select_all A,B,C,E:** accepted. An expected death, verified and documented per policy. Religious wishes are honored where possible. Device handling depends on facility policy and medical-examiner reportability. Positioning is about dignity. D and F are false. There is no rigid order and no overclaim about livor mortis. Source: [Cornwall care-after-death policy](https://doclibrary-rcht.cornwall.nhs.uk/DocumentsLibrary/RoyalCornwallHospitalsTrust/Clinical/PalliativeAndEndOfLifeCare/CareAfterDeathPolicy.pdf).
+- **Q6, select_all A,B,C:** accepted. Prompt provider discussion and order. Document the client's request and the notification. Full code stands until the new order. The nurse does not change the chart independently. Other care continues. A capacitated adult does not need family consent. Sources: [AMA Opinion 5.4](https://code-medical-ethics.ama-assn.org/ethics-opinions/orders-not-attempt-resuscitation-dnar) and the ANA DNR position statement.
+- **Q36, select_all A,B,C,D:** accepted. Stop oxytocin, position laterally, give the prescribed PRN LR bolus, and notify the provider promptly, with reassessment running alongside. No routine oxygen at SpO2 98%. Source: [ACOG CPG 10 (2025)](https://pubmed.ncbi.nlm.nih.gov/40966736/).
+- **Q52, MC A:** accepted. A 50 g nonfasting 1 h screen at 26 weeks, with an explicit 140 cutoff and a result of 142, is a positive screen, not a diagnosis. Next is the 100 g fasting 3 h OGTT. Source: [ADA 2026 Table 2.8](https://diabetesjournals.org/care/article/49/Supplement_1/S27/163926/2-Diagnosis-and-Classification-of-Diabetes).
+- **Also checked:** EN/ZH parity and exact keys pass. The 13-file diff touches four IDs, and their metadata and glossary are retained. Q49 and #189 are untouched. Census item-type deltas are correct, with totals of 1,966 units and 2,552 leaves. Gate 51169838826 is green.
+- **Not checked independently:** the four PNGs are present and nonempty but were not visually inspected. Local grader, test and build results and the exact fingerprint values are producer-only.
+- **Nonblocking notes:** Q27's ZH 保持身体对线 reads slightly orthopedic. Q6 implies an adult but doesn't say so. No edits are required for this acceptance.
+
+This acceptance is recorded in a ledger-only commit, so learner content stays identical to `537b7651`. It is not merge clearance; Luke clears the merge. Whichever of #189 and #191 lands second must first reconcile the shared gpt and gemini banks and both ledger entries, confirm that both sets of accepted records survive, regenerate BANK-CENSUS.md and census.json from the combined state, rerun the gate, and get re-review of any learner-facing change at the exact final head.
+
+**Integration review: ACCEPT.** Workasaurus's independent review was relayed by Luke on 2026-12-23 at 01:01Z. It covers the exact reconciled head `8a26dea76d198a87946883f25535d76cf28e5029` on base `be36116d05d8d4a53b1962b851c24b4a0e2a215d` (#189 merged).
+
+The reviewer fetched the exact git objects and compared every bank record and the bank metadata against the original base, both accepted content pins and the new main.
+- All eight intended records match the full accepted structures exactly: the four from #189 and the four from #191.
+- Every other record, including order and metadata, is unchanged, and the two sets do not overlap.
+- Every non-bank file outside the census and ledger matches the intended union.
+- The ledger equals both appended entries byte for byte.
+- Both census changes are correct: #189's topic move is retained, and #191's format deltas are applied. The census check passed in CI, and gate 51213680066 is green.
+- Reconciliation made no learner-facing change, so Neon's earlier clinical ACCEPT stands.
+
+Luke had already cleared #189 and #191 in sequence. This acceptance is recorded in a ledger-only commit.
