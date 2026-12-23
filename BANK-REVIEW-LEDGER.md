@@ -6017,6 +6017,72 @@ The local score, fingerprint and test results are the producer's evidence; there
 
 This acceptance is recorded in a ledger-only commit. Luke approved the merge after a clean review.
 
+## MAINT-2026-12-23-FB01-W16-SAFETY — s19/s29 same-key safety repairs (batch A)
+
+**Producer.** Claude, on Luke's instruction of 2026-12-23 15:59Z (relayed by Workasaurus: "Proceed with the staged A/B/C plan, starting with A"). Text is GPT-6.3 Astra Pro's independent adjudication `PRO-ADJUDICATION-S19-S29-RETURN-2026-12-23.md` (sha256 `ee355fb0e10b9c55369ef247882e538d006056275564ea7655f443e510694748`), applied verbatim except where noted. **An independent, non-Claude review of the exact head is pending.** Nothing has been accepted yet.
+
+**Source findings.** s19 run `fb01-w15-gagent-s19` (final export `9a05bc7c…`), s29 run `fb01-w16-claude-s29` (final export `f7b79cd2…`). Pro ranked all four as fix-before-further-exposure.
+
+**Change.** Whole-field ops via patch-raw on four records; keys, item types, option/token/row IDs and point totals unchanged.
+- **`gemini_d3_05`** (s29 Q7, [patch](scripts/patches/2026-12-23-fb01-w16-safety-gemini.ts)): stem now "enteral formula … through a feeding tube … enteral feeding pump" (ZH 肠内营养泵, was 输液泵); rationale adds enteral pump and compatible enteral set; glossary "Infusion pump" replaced by "Enteral feeding pump". Key 60 mL/hr, tolerance 0.
+- **`gemini_gap_bt_infective_endocarditis_03`** (s19 Q7, same patch): parameters prompt narrowed to "Bedside assessments for fever response and possible cerebral embolic complications"; p2 "Body temperature trend" (was "Core body temperature"); a1 ordered sets by separate venipunctures before the first dose; a2 prompt empiric antibiotics after cultures; a3 now "Initiate systemic anticoagulation solely to prevent embolization…"; rationale and byChoice a1–a4, p2–p4 replaced; strategy no longer says cultures "must" precede antibiotics; ZH stem adds 响亮 (EN "loud"). Keys c1, a1+a2, p1+p2.
+- **`claude_a_matrix_neonatal_assessment_46`** (s29 Q29, [patch](scripts/patches/2026-12-23-fb01-w16-safety-claude.ts)): stem specifies a term newborn after an uncomplicated vaginal birth; rationale and r3 feedback classify 36.0 °C as mild hypothermia (below 36.5–37.5 °C), replacing "low-normal"; strategy and acrocyanosis glossary no longer time-only. Key r1–r5 unchanged (r3 follow-up). Claude-authored item; Claude did not judge the clinical content.
+- **`gpt_gap_jun11_sata_varicella_precautions_02`** (s29 Q31, [patch](scripts/patches/2026-12-23-fb01-w16-safety-gpt.ts)): option C now "Assign personnel with evidence of varicella immunity when available and follow the facility's respiratory protection policy for room entry."; D "on room entry"; E "if tolerated"; rationale and C feedback replaced. **Claude-drafted (no exact Pro text):** A feedback adds "If none is available, escalate to infection prevention to arrange appropriate placement or transfer." / "如无此类病房，应上报感染防控部门，以安排合适的安置或转院。" — reviewer please confirm. Key A–E.
+
+**Checks.**
+- Exactly four records differ from `718b0671`; keys and item types identical. Fingerprints: neonatal `8a0080d459a4d82c→2f0c14d060829614`, d3_05 `3e7dae688786a498→da3c48bf5a0114cf`, IE `99aa27649e7d8762→b22b52c976fd6eab`, varicella `f1e06672444bf21b→c4c642a3997531b0` (answer surface changed, as expected; changed-question handling applies to saved attempts).
+- Renders (EN and ZH layers, [evidence](docs/evidence/MAINT-2026-12-23-FB01-W16-SAFETY/)): new strings present in both languages; "infusion pump", 输液泵, "if not immune" and "Core body temperature" absent.
+- No grader, schema, renderer or topic change; no census change.
+
+**r1 independent review: RETURN** (Workasaurus, 2026-12-23 16:09Z, exact head `e82997b5d60313a6a8ae78d8472c3195649ad68b` on `718b0671`). Enteral pump and endocarditis accepted; two bounded fixes requested on the newborn and varicella records. Acceptance will be recorded only after re-review.
+
+**r2 change.** Patches [claude](scripts/patches/2026-12-23-fb01-w16-safety-r2-claude.ts) and [gpt](scripts/patches/2026-12-23-fb01-w16-safety-r2-gpt.ts), 3 ops; keys unchanged; teaching fields only, so fingerprints are unchanged from r1.
+- **`claude_a_matrix_neonatal_assessment_46`:** rationale EN/ZH now Fahrenheit first per house style — 96.8 °F (36.0 °C), normal range 97.7–99.5 °F (36.5–37.5 °C); strategy threshold 97.7 °F (36.5 °C); r2 feedback now "Isolated acrocyanosis (blue hands and feet) with normal central color in a well-appearing newborn can be an expected early finding." (no time-only 24–48 h rule).
+- **`gpt_gap_jun11_sata_varicella_precautions_02`:** A feedback adds immediate interim closed single-room isolation with no contact with personnel or patients lacking evidence of immunity, facility infection prevention guidance, and arranging an AIIR or transfer (CDC VPD Surveillance Manual ch. 17; CDC isolation Appendix A).
+- Evidence screenshots recaptured with a taller viewport so the sticky header no longer covers the English stem.
+
+**r2 independent re-review: ACCEPT** (Workasaurus, independent exact-head review relayed by Luke on 2026-12-23 at 16:17Z). It covers content head `f092f25a2ec0ef117b546795c2cc635bd6f72a46` on base `718b0671f27fa355ede68a683c0e21afa65a2bad`.
+
+What the reviewer verified:
+- **r2 diff scope:** only the requested changes, in both locales. These are the Fahrenheit-first neonatal rationale and strategy, the r2 acrocyanosis qualifier, and the varicella A feedback (immediate closed single room, no contact with susceptible people, infection prevention arrangements).
+- **Unchanged from r1:** the enteral pump and endocarditis records accepted at r1, and every key.
+- **Render:** the recaptured varicella PNG shows the full stem and the display mapping.
+- **Gate:** exact-head gate 51378385928 is green.
+
+This acceptance is recorded in a ledger-only commit. It is not merge approval: nothing merges or deploys until Luke clears it.
+
+## MAINT-2026-12-23-FB01-W16-REDESIGN — s19/s29 safety redesigns (batch B)
+
+**Producer.** Claude, on Luke's instruction of 2026-12-23 15:59Z (relayed by Workasaurus: "prepare B immediately afterward … For B retain IDs and verify historical attempts are not regraded against revised keys; include rendered bilingual evidence"). Replacement items are GPT-6.3 Astra Pro's independent adjudication `PRO-ADJUDICATION-S19-S29-RETURN-2026-12-23.md` (sha256 `ee355fb0e10b9c55369ef247882e538d006056275564ea7655f443e510694748`), applied verbatim. **An independent, non-Claude review of the exact head is pending.** Nothing has been accepted yet. Branch is cut from `718b0671` separately from batch A (`MAINT-2026-12-23-FB01-W16-SAFETY`); the records do not overlap, and whichever merges second reconciles the ledger tail and census.
+
+**Change.** [Patch](scripts/patches/2026-12-23-fb01-w16-redesign-gemini.ts): 24 whole-field ops on four gemini records; IDs retained.
+- **`gemini_jun05_a_or_epiglottitis_33`** (s19 Q9): `ordered_response` → `multiple_choice`, key **B** ("Keep the child calm in the preferred position while summoning expert airway assistance and preparing rescue equipment."). New stem, options A–D, rationale, byChoice and strategy; the laryngospasm claim and its glossary entry removed.
+- **`gemini_d4_04`** (s29 Q30): `ordered_response` → `multiple_choice`, key **A** (airway patency and assisted ventilation with the anesthesia team for inadequate respirations after ECT). Priority numbers removed; the gag reflex alone no longer clears oral intake.
+- **`gemini_c8_07`** (s29 Q49): `fill_in_blank` → `multiple_choice`, key **B** (review a fibrinogen of 95 mg/dL in clinical context and follow reporting policy; no universal cancellation or prophylactic-correction threshold). Blank `b1` removed.
+- **`gemini_p3_09`** (s29 Q41): matrix redesign. Columns now "Additional MR safety review required" / "May proceed under documented conditions"; rows state the documentation for each implant; stem, rationale and strategy replaced; the "contraindication" glossary entry removed (term no longer used). Row-to-column key unchanged (r1, r2 → c1; r3, r4 → c2); `single_per_row`; 4 points.
+
+**Checks.**
+- Exactly four records differ from `718b0671`. Fingerprints: epiglottitis `f1bf5308384bc4f0→5584c0e717367aff`, ECT `90adcc8c45904c6c→08c10a1589b4bc13`, fibrinogen `94bebefd05a4aaea→101fc1a2b2ad8ffa`, MRI `2df75c2fd1b95838→294efb155b273197`.
+- **Historical attempts** ([script](docs/evidence/MAINT-2026-12-23-FB01-W16-REDESIGN/history-check.ts), [output](docs/evidence/MAINT-2026-12-23-FB01-W16-REDESIGN/history-check.txt), all PASS): an attempt captured on each pre-redesign record keeps its stored result and score in the completed set; `entryCompatibility` classes it `changed` against the new record, so the summary does not pair it with the new stem or regrade it; a resumed in-progress set containing one of these IDs enters the existing "This set needs recovery" state with saved work kept. Each new MC option scores 1/1 only for the new key; the MRI matrix still scores 4/4 on the unchanged mapping.
+- Renders (EN and ZH layers, [evidence](docs/evidence/MAINT-2026-12-23-FB01-W16-REDESIGN/)): new stems and options present in both languages; "Place the following", "laryngospasm", "Priority #", "below what value", "Absolute Contraindication" and 绝对禁忌症 absent.
+- Census regenerated: ordered_response −2, fill_in_blank −1, multiple_choice +3 (gemini and overall).
+- No grader, schema or renderer change. Clanker coverage for these four units goes stale by content hash and needs fresh review in a later shard.
+
+**r1 independent review: ACCEPT** (Workasaurus, independent exact-head review relayed by Luke on 2026-12-23 at 16:17Z). It covers content head `aacc4c1d4be6fadacb9d1aad941c82ff66024494` on base `718b0671f27fa355ede68a683c0e21afa65a2bad`.
+
+What the reviewer verified:
+- **Diff scope:** the bank diff is exactly four records. Metadata, order and IDs are unchanged. It makes three MC conversions and keeps the MRI row mapping.
+- **Census:** the total stays 1,966, with ordered response −2, fill-in-the-blank −1 and multiple choice +3.
+- **Renders:** all four committed bilingual PNGs were inspected, with no learner text missing.
+- **Epiglottitis B:** RCH acute upper airway obstruction guideline (position of choice, minimal distress, emergency airway expertise, investigations deferred until the airway is secure). Both locales teach calling emergency help concurrently, not waiting.
+- **ECT A:** 2023 clinical practice guideline (PMC10096214): anesthetic care until breathing returns, vital-sign monitoring, nothing by mouth until fully conscious. The stem's inadequate ventilation supports immediate airway and ventilation support, not a gag check alone or waiting.
+- **MRI c1/c1/c2/c2:** SCMR 2024 (PMC11211236), FDA cochlear-implant MRI safety guidance, FDA screening information for professionals, and Paragard PI §5.10 all require verified conditions. The hip row is cleared for this exam specifically, not on generic titanium safety. EN and ZH are precise.
+- **Fibrinogen B:** EASL 2022 rates stable paracentesis as low risk, and AASLD finds no evidence for prophylactic correction. There is no universal 100 cutoff and no blanket rule against reporting, so B is defensible. The glossary removals are acceptable.
+- **History:** the reviewer reran the pinned `history-check.ts` on extracted files, and all 29 checks passed (old scores, changed compatibility, fingerprints, new keys and maximum points). They also inspected `App.tsx`: the summary uses the stored `attempt.score`, and `hydrateSession` detects a fingerprint mismatch before checking saved-answer compatibility and keeps the snapshot. This is a helper test plus code inspection; no browser upgrade UI test was observed. A disposable old-to-new saved-set fixture (Last set score, Resume recovery, an unaffected control) is to be added to the release smoke if it is not already covered.
+- **Gate:** exact-head gate 51378426844 is green.
+
+This acceptance is recorded in a ledger-only commit. It is not merge approval: nothing merges or deploys until Luke clears it. When batch A merges first, this branch must be reconciled onto the merged base: keep both ledger entries, regenerate the census, and have the final reconciliation independently rechecked.
+
 ## MAINT-2026-12-23-FB01-W16-MAINT — s19/s29 maintenance repairs (batch C)
 
 **Producer.** Claude, on Luke's instruction of 2026-12-23 15:59Z (relayed by Workasaurus): "then C including the confirmed mechanical fixes. Keep engineering and the 25 unadjudicated cue flags out of C." **An independent, non-Claude review of the exact head is pending.** Nothing has been accepted yet.

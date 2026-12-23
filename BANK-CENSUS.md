@@ -2,8 +2,8 @@
 
 # NCLEX Bank Census
 
-Generated: 2026-12-23T16:24:58.497Z
-Input Git SHA: 718b0671f27fa355ede68a683c0e21afa65a2bad
+Generated: 2026-12-23T16:41:51.048Z
+Input Git SHA: d01fca7fa3c26130439b2389c61083a895d07399
 
 ## Session-Unit Inventory and Delivery Capacity
 
@@ -59,13 +59,13 @@ Population basis: top-level delivery units. Category, topic, item-type, and diff
 
 - case_study: 145
 - bowtie: 164
-- ordered_response: 183
+- ordered_response: 181
 - highlight: 195
-- fill_in_blank: 198
+- fill_in_blank: 197
 - dropdown_cloze: 199
 - matrix: 200
 - select_all: 226
-- multiple_choice: 456
+- multiple_choice: 459
 
 `case_study` is a delivery container here, not a scored item type.
 
@@ -297,12 +297,12 @@ Population basis: standalone top-level questions plus embedded case-study questi
 
 - bowtie: 164
 - highlight: 217
-- fill_in_blank: 224
-- ordered_response: 236
+- fill_in_blank: 223
+- ordered_response: 234
 - dropdown_cloze: 290
 - matrix: 344
 - select_all: 385
-- multiple_choice: 692
+- multiple_choice: 695
 
 ### Scored-Leaf Difficulty Distribution
 
@@ -333,20 +333,21 @@ Over-served categories:
 Under-served scored item types:
 - bowtie: 164
 - highlight: 217
-- fill_in_blank: 224
-- ordered_response: 236
+- fill_in_blank: 223
+- ordered_response: 234
 - dropdown_cloze: 290
 
 ### Prompt Parameters
 
 PRIORITIZE_TOPICS:
 - Intrapartum Fetal Monitoring — add: ordered_response
+- Electroconvulsive Therapy (ECT) — add: ordered_response
 - ABG & Acid-Base Interpretation — add: select_all
 - Management of Care (381 vs target 459)
 - bowtie (164 vs target 319.0)
 - highlight (217 vs target 319.0)
-- fill_in_blank (224 vs target 319.0)
-- ordered_response (236 vs target 319.0)
+- fill_in_blank (223 vs target 319.0)
+- ordered_response (234 vs target 319.0)
 - dropdown_cloze (290 vs target 319.0)
 - IV Fluid Calculations
 - Electroconvulsive Therapy (ECT)
