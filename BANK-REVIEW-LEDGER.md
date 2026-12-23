@@ -6213,3 +6213,8 @@ r1 (exact head `3385f181`) was accepted for the other 16 records on reviewed con
 - **New scoring:** ADEF 4/4, ADE 3/4, all six 2/4, G, H or G+H 0/4, nothing selected 0/4, A+G 0/4, A+D+G 1/4.
 
 **Census** regenerated: ordered_response −1 and select_all +1, in the gpt bank and in total.
+
+**r2 (MAINT-2026-12-23-FB01-W17-S20-Q52).** Independent review by GPT-6.3 Astra Pro (non-Claude, not the text's author; relayed by Luke 2026-12-23 21:33Z) on r1 `a5999b57`, confirmed at `ca1f97dc`: the clinical redesign is ACCEPTED, but one blocker was RETURNED. In option E's Chinese, "当班责任护士" can be read as the bedside assigned nurse rather than the charge nurse.
+- [r2 patch](scripts/patches/2026-12-23-fb01-w17-s20-q52-r2-gpt.ts) replaces only E's Chinese, using the reviewer's text verbatim: "若安全问题仍未解决，应及时按指挥链向当班护理组长（charge nurse）上报。"
+- The English text, ID E, the key A,D,E,F and the order D,G,A,F,H,E (shown as A–F, with the keyed options at A, C, D and F) are unchanged.
+- The fingerprint is now `2187d1e6b8c1ea27 → b45d73d694fe6619`, which supersedes `1b1feaa3` above. The history-check was rerun and ALL PASS.
