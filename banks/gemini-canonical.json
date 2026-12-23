@@ -34600,8 +34600,8 @@
       "topic": "Nutritional & Fluid Support",
       "difficulty": "medium",
       "stem": {
-        "en": "A healthcare provider orders an enteral feeding of 240 mL to be administered over 4 hours. At what rate should the nurse set the infusion pump in mL/hr? (Enter numerical value only.)",
-        "zh": "医疗保健提供者开具了 240 毫升肠内营养液，要求在 4 小时内输注完毕。护士应将输液泵的速度设置为多少毫升/小时？（仅输入数值。）"
+        "en": "A healthcare provider orders 240 mL of enteral formula to be delivered through a feeding tube over 4 hours. At what rate should the nurse set the enteral feeding pump in mL/hr? Enter the numerical value only.",
+        "zh": "医嘱要求通过喂养管在4小时内给予240毫升肠内营养液。护士应将肠内营养泵的流速设置为多少毫升/小时？仅输入数值。"
       },
       "blanks": [
         {
@@ -34622,8 +34622,8 @@
       ],
       "rationale": {
         "correct": {
-          "en": "Calculation: Total volume (240 mL) divided by total time (4 hours) = 60 mL/hr.",
-          "zh": "计算：总容量 (240 mL) 除以总时间 (4 小时) = 60 mL/hr。"
+          "en": "Divide the prescribed volume by the administration time. 240 mL ÷ 4 hr = 60 mL/hr. Use an enteral feeding pump and compatible enteral administration set.",
+          "zh": "用医嘱规定的总量除以给入时间。240毫升 ÷ 4小时 = 60毫升/小时。应使用肠内营养泵及配套的肠内营养输注管路。"
         }
       },
       "testTakingStrategy": {
@@ -34632,9 +34632,9 @@
       },
       "glossary": [
         {
-          "termEn": "Infusion pump",
-          "termZh": "输液泵",
-          "defZh": "一种精确控制液体进入患者体内的医疗设备。"
+          "termEn": "Enteral feeding pump",
+          "termZh": "肠内营养泵",
+          "defZh": "用于通过喂养管将营养液按设定流速送入胃肠道的专用设备。"
         }
       ]
     },
@@ -74657,7 +74657,7 @@
       "ngnSkill": "take_action",
       "stem": {
         "en": "A 45-year-old male with a history of intravenous drug use presents to the emergency department with a fever of 102.5 °F (39.2 °C), fatigue, a new loud systolic murmur, and painful, tender, red nodules on his fingertips (Osler's nodes). The nurse is planning care.",
-        "zh": "一名有静脉注射毒品病史的45岁男性因发热102.5 °F (39.2 °C)、疲劳、新出现的心脏收缩期杂音以及手指尖上出现疼痛、压痛的红色结节（奥斯勒结节）就诊于急诊科。护士正在制定护理计划。"
+        "zh": "一名有静脉注射毒品病史的45岁男性因发热102.5 °F (39.2 °C)、疲劳、新出现的响亮收缩期心脏杂音以及手指尖上出现疼痛、压痛的红色结节（奥斯勒结节）就诊于急诊科。护士正在制定护理计划。"
       },
       "bowtie": {
         "condition": {
@@ -74692,8 +74692,8 @@
           "tokens": [
             {
               "id": "a3",
-              "en": "Administer prescribed systemic anticoagulants",
-              "zh": "给予医嘱的全身性抗凝剂"
+              "en": "Initiate systemic anticoagulation solely to prevent embolization from infected valve vegetations.",
+              "zh": "仅为预防感染性瓣膜赘生物脱落引起栓塞而开始全身抗凝治疗。"
             },
             {
               "id": "a4",
@@ -74702,13 +74702,13 @@
             },
             {
               "id": "a2",
-              "en": "Initiate broad-spectrum IV antibiotics after blood cultures",
-              "zh": "在采集血培养后开始广谱静脉抗生素"
+              "en": "Start prescribed empiric IV antibiotics promptly after collecting blood cultures.",
+              "zh": "采集血培养标本后，及时按医嘱开始经验性静脉抗生素治疗。"
             },
             {
               "id": "a1",
-              "en": "Obtain blood cultures from two separate sites",
-              "zh": "从两个独立部位采集血培养"
+              "en": "Obtain the ordered sets of peripheral blood cultures using separate venipunctures before the first antibiotic dose.",
+              "zh": "在首次给予抗生素前，按医嘱通过不同的外周静脉穿刺采集多组血培养标本。"
             }
           ],
           "correct": [
@@ -74718,14 +74718,14 @@
         },
         "parameters": {
           "prompt": {
-            "en": "Parameters to monitor",
-            "zh": "应监测的指标"
+            "en": "Bedside assessments for fever response and possible cerebral embolic complications",
+            "zh": "用于评估发热变化及可能发生的脑栓塞并发症的床旁监测项目"
           },
           "tokens": [
             {
               "id": "p2",
-              "en": "Core body temperature",
-              "zh": "核心体温"
+              "en": "Body temperature trend",
+              "zh": "体温变化趋势"
             },
             {
               "id": "p1",
@@ -74751,8 +74751,8 @@
       },
       "rationale": {
         "correct": {
-          "en": "The client presents with classic features of infective endocarditis (IE), including a history of IV drug use, fever, new murmur, and Osler's nodes. Priority actions are to obtain blood cultures from at least two separate sites to identify the causative organism, followed by initiating prescribed broad-spectrum IV antibiotics. Key parameters to monitor include body temperature (to assess response to therapy) and neurological status. Neurological assessment is vital because vegetations on the heart valves can break off and embolize, causing an ischemic stroke. Systemic anticoagulation is not routinely recommended for native valve IE and can increase the risk of hemorrhagic transformation of embolic strokes. An exercise stress test is contraindicated due to the risk of valvular dysfunction and embolization.",
-          "zh": "该患者表现出感染性心内膜炎 (IE) 的典型特征，包括静脉注射毒品史、发热、新发杂音和奥斯勒结节。优先处理措施是从至少两个不同部位获取血培养以鉴定病原微生物，然后开始使用医嘱的广谱静脉抗生素。要监测的关键指标包括体温（评估治疗效果）和神经系统状态。神经系统评估至关重要，因为心瓣膜上的赘生物可能会脱落并导致栓塞，从而引起缺血性脑卒中。不常规推荐对自体瓣膜IE进行全身抗凝，因为这会增加栓塞性脑卒中出血性转化的风险。由于存在瓣膜功能障碍和栓塞的风险，禁止进行运动负荷试验。"
+          "en": "Fever, a new murmur, injection drug use and painful Osler nodes suggest infective endocarditis. Obtain multiple peripheral blood-culture sets promptly before starting prescribed empiric IV antibiotics whenever feasible. Do not wait for culture results or delay urgent antimicrobial treatment in an unstable patient. Monitor neurological status for possible cerebral embolism and temperature trends as one indicator of treatment response. Renal function also requires monitoring because the infection and some antibiotics can injure the kidneys. Infective endocarditis alone is not an indication to initiate anticoagulation.",
+          "zh": "发热、新出现的心脏杂音、注射毒品史和疼痛性奥斯勒结节提示感染性心内膜炎。条件允许时，应在开始医嘱规定的经验性静脉抗生素治疗前，及时采集多组外周静脉血培养标本。无需等待培养结果，病情不稳定时也不应因采样而延误紧急抗感染治疗。监测神经系统状态以发现可能的脑栓塞，并将体温变化趋势作为评估治疗反应的指标之一。感染本身及部分抗生素均可能损害肾脏，因此也需要监测肾功能。感染性心内膜炎本身并非开始抗凝治疗的指征。"
         },
         "byChoice": [
           {
@@ -74772,23 +74772,23 @@
           },
           {
             "refId": "a1",
-            "en": "Obtaining blood cultures before starting antibiotics is crucial for bacteriological diagnosis.",
-            "zh": "在开始使用抗生素前获取血培养对细菌学诊断至关重要。"
+            "en": "Multiple culture sets obtained before antibiotics improve organism identification.",
+            "zh": "抗生素治疗前采集多组血培养标本有助于鉴定病原体。"
           },
           {
             "refId": "a2",
-            "en": "IV antibiotics must be started promptly once blood cultures are obtained to prevent cardiac tissue destruction.",
-            "zh": "采集血培养后必须立即开始静脉抗生素治疗，以防止心脏组织破坏。"
+            "en": "Prompt empiric treatment is followed by adjustment according to microbiological results.",
+            "zh": "应及时开始经验性治疗，随后根据微生物学检查结果调整用药。"
           },
           {
             "refId": "a3",
-            "en": "Anticoagulants are avoided in native valve IE because they increase the risk of intracerebral hemorrhage from septic emboli.",
-            "zh": "自体瓣膜心内膜炎患者避免使用抗凝剂，因为抗凝会增加因脓毒性栓子引起脑出血的风险。"
+            "en": "Anticoagulation is not started solely for IE-related embolic prevention. Existing indications require individualized review.",
+            "zh": "不应仅为预防感染性心内膜炎相关栓塞而开始抗凝。已有抗凝指征时需进行个体化评估。"
           },
           {
             "refId": "a4",
-            "en": "Exercise stress testing is contraindicated in unstable patients with suspected valvular vegetation due to embolization risk.",
-            "zh": "对于疑似瓣膜赘生物的不稳定患者，由于存在栓塞风险，禁止进行运动负荷试验。"
+            "en": "Exercise testing is inappropriate during the acute assessment of suspected infective endocarditis.",
+            "zh": "急性期评估疑似感染性心内膜炎时，不宜进行运动负荷试验。"
           },
           {
             "refId": "p1",
@@ -74797,24 +74797,24 @@
           },
           {
             "refId": "p2",
-            "en": "Monitoring body temperature determines response to antimicrobial therapy and resolution of infection.",
-            "zh": "监测体温可以判断抗微生物治疗的效果和感染的消退情况。"
+            "en": "Temperature trends contribute to assessment of response. Fever resolution alone cannot establish eradication of infection.",
+            "zh": "体温变化趋势有助于评估治疗反应。仅凭退热不能确定感染已被清除。"
           },
           {
             "refId": "p3",
-            "en": "Renal function monitoring is important, but neurological and temperature assessments are more immediate priorities for acute complication tracking.",
-            "zh": "监测肾功能虽重要，但神经状态和体温评估是追踪急性并发症的更直接的首要任务。"
+            "en": "Creatinine is important for detecting renal injury, but it does not directly assess fever response or cerebral embolism.",
+            "zh": "肌酐有助于发现肾损伤，但不能直接评估发热变化或脑栓塞。"
           },
           {
             "refId": "p4",
-            "en": "A chest tube is not present in this client, making this parameter irrelevant.",
-            "zh": "该患者没有放置胸腔引流管，因此该指标无关。"
+            "en": "The scenario provides no indication that a chest tube is present.",
+            "zh": "本情境未提示患者留置胸腔引流管。"
           }
         ]
       },
       "testTakingStrategy": {
-        "en": "Associate IV drug use and fever with infective endocarditis. Recognize that embolic stroke is a major risk, requiring close neurological monitoring, and blood culture collection must precede antibiotic therapy.",
-        "zh": "将静脉注射毒品和发热与感染性心内膜炎联系起来。认识到栓塞性脑卒中是一个主要风险，需要密切的神经系统监测，且在给予抗生素治疗前必须先采集血培养。"
+        "en": "Associate IV drug use and fever with infective endocarditis. Recognize that embolic stroke is a major risk, requiring close neurological monitoring. Obtain cultures promptly before antibiotics when feasible without delaying emergency treatment.",
+        "zh": "将静脉注射毒品和发热与感染性心内膜炎联系起来。认识到栓塞性脑卒中是一个主要风险，需要密切的神经系统监测。在不延误紧急治疗的前提下，尽可能于使用抗生素前及时采集血培养标本。"
       },
       "glossary": [
         {
