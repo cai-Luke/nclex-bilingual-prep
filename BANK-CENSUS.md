@@ -2,8 +2,8 @@
 
 # NCLEX Bank Census
 
-Generated: 2026-12-23T20:37:28.612Z
-Input Git SHA: 2bb4c1662913d3d253f561c26eaa7b8b44862f5b
+Generated: 2026-12-23T21:19:28.847Z
+Input Git SHA: b1e318863be1d5cd5751876ea9b19b09a7be5c98
 
 ## Session-Unit Inventory and Delivery Capacity
 
@@ -59,12 +59,12 @@ Population basis: top-level delivery units. Category, topic, item-type, and diff
 
 - case_study: 145
 - bowtie: 164
-- ordered_response: 181
+- ordered_response: 180
 - highlight: 195
 - fill_in_blank: 197
 - dropdown_cloze: 199
 - matrix: 200
-- select_all: 226
+- select_all: 227
 - multiple_choice: 459
 
 `case_study` is a delivery container here, not a scored item type.
@@ -298,10 +298,10 @@ Population basis: standalone top-level questions plus embedded case-study questi
 - bowtie: 164
 - highlight: 217
 - fill_in_blank: 223
-- ordered_response: 234
+- ordered_response: 233
 - dropdown_cloze: 290
 - matrix: 344
-- select_all: 385
+- select_all: 386
 - multiple_choice: 695
 
 ### Scored-Leaf Difficulty Distribution
@@ -334,7 +334,7 @@ Under-served scored item types:
 - bowtie: 164
 - highlight: 217
 - fill_in_blank: 223
-- ordered_response: 234
+- ordered_response: 233
 - dropdown_cloze: 290
 
 ### Prompt Parameters
@@ -347,7 +347,7 @@ PRIORITIZE_TOPICS:
 - bowtie (164 vs target 319.0)
 - highlight (217 vs target 319.0)
 - fill_in_blank (223 vs target 319.0)
-- ordered_response (234 vs target 319.0)
+- ordered_response (233 vs target 319.0)
 - dropdown_cloze (290 vs target 319.0)
 - IV Fluid Calculations
 - Electroconvulsive Therapy (ECT)

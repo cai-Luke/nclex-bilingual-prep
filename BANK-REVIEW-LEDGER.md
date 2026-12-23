@@ -6186,3 +6186,30 @@ r1 (exact head `3385f181`) was accepted for the other 16 records on reviewed con
 - **Not claimed:** a post-submit screenshot or a fresh upgrade run.
 - **Out of scope:** the capnogram/shared-axis item and the legacy MRI wording.
 - This entry is review only. It is not merge approval.
+
+## MAINT-2026-12-23-FB01-W17-S20-Q52 — s20 Q52 moc_05 redesigned as select-all
+
+**Producer.** Claude implemented this on Luke's clearance of 2026-12-23 16:13 ET ("Merge #196 and prepare D1/D2"). **An independent exact-head review that does not involve the text's author (GPT Pro or Neon) is pending.** Luke's separate merge clearance is also required.
+
+**Adjudication.** Workasaurus REDESIGN in `WORKASAURUS-S20-INDEPENDENT-ADJUDICATION-2026-12-23.md` (sha256 `5f4dc256…`).
+- Finding: the ordered key A,B,C,D,E,F forced escalation after a plan had already been agreed. The finder's A,B,C,D,F,E scored 0 but is not universally correct either.
+- Ruling: convert to select-all rather than re-key. All text is verbatim from the packet; the generator asserts it.
+
+**Change.** [Patch](scripts/patches/2026-12-23-fb01-w17-s20-q52-gpt.ts) to `gpt_deepen_2026_06_22_moc_05` only, with 6 whole-field ops: itemType, stem, options, correct, rationale and testTakingStrategy.
+- **Type:** `ordered_response` → `select_all`.
+- **Key:** A,B,C,D,E,F → **A,D,E,F**.
+- **Options:** A and D–F are reworded. Old B and C are folded into A. New distractors G (discharge because the equipment was delivered) and H (delay escalation until documentation is done) are added.
+- **Display order:** A, D, E, F, G, H. The packet doesn't fix one, so the reviewer should confirm this order.
+- **Scoring:** the existing plus-minus select-all scorer gives /4. No grader change.
+- The question ID, glossary, category, topic, difficulty and ngnSkill are unchanged.
+
+**Saved attempts.** Evidence in [history-check](docs/evidence/MAINT-2026-12-23-FB01-W17-S20-Q52/history-check.ts), output in `history-check.txt`, ALL PASS.
+- **Fingerprint:** `2187d1e6b8c1ea27 → 2768110f446186de`.
+- **Old attempts:** two saved ordered attempts were tested, the finder's A,B,C,D,F,E (0/1) and the exact old key (1/1).
+  - Each keeps its stored /1 score and its completed-set entry is "changed". Neither is regraded to /4.
+  - In-progress Resume goes to recovery because the fingerprint no longer matches.
+  - The old answer IDs don't fit the new option set, because B and C are gone, so they can't be silently reread as selections.
+- **Neighbour:** `moc_04` in the same set stays "match".
+- **New scoring:** ADEF 4/4, ADE 3/4, all six 2/4, G, H or G+H 0/4, nothing selected 0/4, A+G 0/4, A+D+G 1/4.
+
+**Census** regenerated: ordered_response −1 and select_all +1, in the gpt bank and in total.

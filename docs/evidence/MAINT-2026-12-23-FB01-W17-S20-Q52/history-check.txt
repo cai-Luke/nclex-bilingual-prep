@@ -1,0 +1,28 @@
+PASS item type ordered_response -> select_all
+PASS new key A,D,E,F
+PASS fingerprint fnv1a64-v1:2187d1e6b8c1ea27 -> fnv1a64-v1:2768110f446186de
+PASS control gpt_deepen_2026_06_22_moc_04 fingerprint unchanged (mixed-set neighbour)
+PASS finder order A,B,C,D,F,E: scored 0/1 on old ordered record
+PASS finder order A,B,C,D,F,E: completed-set entry vs new record = changed
+PASS finder order A,B,C,D,F,E: stored score preserved 0/1, not regraded to /4
+PASS finder order A,B,C,D,F,E: control entry in same set = match
+PASS finder order A,B,C,D,F,E: in-progress resume -> recovery "This question has changed since this set."
+PASS finder order A,B,C,D,F,E: old answer does not fit new option set (B/C gone), so it cannot be silently reread as a selection
+     (for reference only, never applied: rescoring that answer as select_all would give 2/4)
+PASS exact old key A,B,C,D,E,F: scored 1/1 on old ordered record
+PASS exact old key A,B,C,D,E,F: completed-set entry vs new record = changed
+PASS exact old key A,B,C,D,E,F: stored score preserved 1/1, not regraded to /4
+PASS exact old key A,B,C,D,E,F: control entry in same set = match
+PASS exact old key A,B,C,D,E,F: in-progress resume -> recovery "This question has changed since this set."
+PASS exact old key A,B,C,D,E,F: old answer does not fit new option set (B/C gone), so it cannot be silently reread as a selection
+     (for reference only, never applied: rescoring that answer as select_all would give 2/4)
+PASS new select_all A,D,E,F -> 4/4
+PASS new select_all A,D,E -> 3/4
+PASS new select_all A,D,E,F,G,H -> 2/4
+PASS new select_all G -> 0/4
+PASS new select_all H -> 0/4
+PASS new select_all G,H -> 0/4
+PASS new select_all (none) -> 0/4
+PASS new select_all A,G -> 0/4
+PASS new select_all A,D,G -> 1/4
+ALL PASS
