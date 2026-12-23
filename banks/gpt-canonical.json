@@ -67232,8 +67232,8 @@
       "difficulty": "hard",
       "ngnSkill": "take_action",
       "stem": {
-        "en": "Stage 3 synthesis: A post-operative client with CKD had a potassium of 3.1 mEq/L. A covering resident ordered potassium chloride 40 mEq in 100 mL normal saline to infuse through a peripheral IV over 1 hour, despite a unit protocol limiting peripheral potassium to 10 mEq/100 mL and 10 mEq/hr and requiring renal-function verification. The nurse questioned the order; the resident insisted it be run without addressing the protocol or eGFR 34 mL/min. The nurse used the chain of command, the unsafe order was not administered, and a revised order of 10 mEq in 100 mL over 1 hour was obtained. Complete the bow-tie diagram.",
-        "zh": "第 3 阶段综合：一名合并 CKD 的术后患者血钾 3.1 mEq/L。值班住院医开出氯化钾 40 mEq 加入 100 mL 生理盐水、经外周 IV 1 小时输完的医嘱；但病区流程规定外周补钾限于 10 mEq/100 mL 和 10 mEq/hr，并要求核对肾功能。护士质疑该医嘱；住院医坚持执行，却未回应流程或 eGFR 34 mL/min 的问题。护士按指挥链处理，未执行不安全医嘱，并取得 10 mEq/100 mL、1 小时输完的修正医嘱。请完成蝴蝶结图。"
+        "en": "A post-operative client with chronic kidney disease has a potassium of 3.1 mEq/L and an eGFR of 34 mL/min. A covering resident orders potassium chloride 40 mEq in 100 mL normal saline to infuse through a peripheral IV over 1 hour. The unit protocol limits peripheral potassium to 10 mEq/100 mL and 10 mEq/hr and requires renal-function verification. The nurse questions the order, but the resident insists it be administered without addressing the protocol limits or renal function. Complete the bowtie.",
+        "zh": "一名合并慢性肾病的术后患者血钾为 3.1 mEq/L，eGFR 为 34 mL/min。值班住院医开出氯化钾 40 mEq 加入 100 mL 生理盐水、经外周静脉 1 小时输完的医嘱。病区流程规定外周静脉补钾限于 10 mEq/100 mL 和 10 mEq/hr，并要求核实肾功能。护士质疑医嘱，但住院医坚持执行，未回应流程限值或肾功能问题。请完成蝴蝶结图。"
       },
       "bowtie": {
         "condition": {
@@ -67315,8 +67315,8 @@
             },
             {
               "id": "bt_p_order",
-              "en": "Revised order is protocol-compliant and original unsafe order is not administered",
-              "zh": "修正医嘱符合流程，且原始不安全医嘱未被执行"
+              "en": "Original unsafe order is not administered; any revised order meets protocol limits and renal function is verified before administration.",
+              "zh": "不执行原始不安全医嘱；任何修正医嘱均须符合流程限值，给药前须核实肾功能。"
             }
           ],
           "correct": [
@@ -67327,19 +67327,19 @@
       },
       "rationale": {
         "correct": {
-          "en": "The condition is an unsafe medication-order conflict, not a personality issue. The priority nursing actions are to use structured assertive communication and, when the concern is not resolved, to withhold the unsafe order while escalating through the chain of command. Monitoring should confirm that the unsafe order was replaced by a protocol-compliant order and that the potassium replacement is effective and tolerated.",
-          "zh": "本题的情况是不安全用药医嘱引发的安全冲突，不是单纯人际问题。优先护理措施是使用结构化坚定沟通；若担忧未解决，则暂缓不安全医嘱并按指挥链升级处理。监测应确认不安全医嘱已被符合流程的医嘱取代，并确认补钾有效且患者可耐受。"
+          "en": "The order conflicts with objective medication-safety limits and requires renal-function review. Use structured assertive safety communication; if the concern remains unresolved, withhold the unsafe order and escalate through the chain of command while obtaining a safe treatment plan. Confirm that the original order was not administered and that any replacement order is appropriate for the client and protocol, including renal review before administration. Monitor potassium, cardiac rhythm and IV-site tolerance during prescribed replacement.",
+          "zh": "医嘱违反客观用药安全限值，且需要核实肾功能。应采用结构化、坚定的安全沟通；若安全问题仍未解决，应暂停不安全医嘱并按指挥链升级处理，同时争取安全治疗方案。确认原医嘱未被执行，且任何替代医嘱均符合患者情况和流程，包括给药前核实肾功能。在按医嘱补钾期间监测血钾、心律以及静脉输注部位的耐受情况。"
         },
         "byChoice": [
           {
             "refId": "bt_c_safety_conflict",
-            "en": "This is the correct condition because the order conflicts with explicit potassium protocol limits and the client has worsening renal function.",
-            "zh": "这是正确情况，因为医嘱与明确的补钾流程限制冲突，且患者肾功能恶化。"
+            "en": "The order exceeds explicit peripheral potassium limits and the client has impaired renal function requiring verification.",
+            "zh": "医嘱超过明确规定的外周静脉补钾限值，且患者肾功能受损，需要核实。"
           },
           {
             "refId": "bt_c_personality",
-            "en": "The resident's irritated tone is a communication barrier, but the conflict is grounded in objective safety data.",
-            "zh": "住院医语气不耐烦是沟通障碍，但冲突根源是客观安全资料。"
+            "en": "The disagreement concerns objective safety data rather than personality alone.",
+            "zh": "分歧涉及客观安全资料，而非单纯性格冲突。"
           },
           {
             "refId": "bt_c_preference",
@@ -67368,8 +67368,8 @@
           },
           {
             "refId": "bt_p_order",
-            "en": "This directly evaluates whether the safety process corrected the unsafe order before harm occurred.",
-            "zh": "这直接评价安全流程是否在伤害发生前纠正了不安全医嘱。"
+            "en": "This verifies that the unsafe order was not administered and that any alternative was reviewed for protocol compliance and renal appropriateness before administration.",
+            "zh": "这可确认不安全医嘱未被执行，且任何替代方案均在给药前核实是否符合流程及患者肾功能情况。"
           },
           {
             "refId": "bt_p_k_rhythm_iv",
@@ -67383,8 +67383,8 @@
           },
           {
             "refId": "bt_p_workload",
-            "en": "The resident's workload may explain irritation, but it is not an objective safety outcome for this client.",
-            "zh": "住院医工作量可能解释其不耐烦，但不是该患者的客观安全结果。"
+            "en": "The resident's workload does not measure the client's safety or resolution of the unsafe order.",
+            "zh": "住院医的工作量不能衡量患者安全或不安全医嘱是否得到纠正。"
           }
         ]
       },
@@ -95172,8 +95172,8 @@
       "difficulty": "medium",
       "ngnSkill": "prioritize_hypotheses",
       "stem": {
-        "en": "A hospital disaster plan uses adult START triage. The triage card states: clients who can walk are tagged green; if not breathing after one airway repositioning, tag black; if breathing with RR greater than 30/min, tag red; if RR is 30/min or less, assess perfusion and commands. A nurse triages a nonwalking adult after a bus crash. The client is breathing at 34/min, has a palpable radial pulse, and follows the command to squeeze the nurse's hand. Complete the diagram.",
-        "zh": "医院灾难预案采用成人 START 分诊。分诊卡规定：能行走者标记绿色；调整一次气道后仍无呼吸者标记黑色；有呼吸且呼吸频率大于 30 次/分者标记红色；若呼吸频率为 30 次/分或以下，再评估灌注和是否能服从指令。护士在巴士事故后分诊一名不能行走的成人。该患者呼吸 34 次/分，桡动脉脉搏可触及，并能按护士指令握手。完成图示。"
+        "en": "A hospital disaster plan uses adult START triage. A nurse triages a nonwalking adult after a bus crash. The client is breathing at 34/min, has a palpable radial pulse, and follows the command to squeeze the nurse's hand. Complete the diagram.",
+        "zh": "医院灾难预案采用成人 START 分诊。护士在巴士事故后分诊一名不能行走的成人。该患者呼吸 34 次/分，桡动脉脉搏可触及，并能按护士指令握手。请完成图示。"
       },
       "bowtie": {
         "condition": {
@@ -95213,8 +95213,8 @@
           "tokens": [
             {
               "id": "a_report_command",
-              "en": "Report the red-tag location and count through the incident command/triage channel",
-              "zh": "通过事件指挥/分诊通道报告红色标签患者的位置和数量"
+              "en": "Report the client's triage category and location through the incident command/triage channel.",
+              "zh": "通过事件指挥/分诊通道报告患者的分诊类别和位置。"
             },
             {
               "id": "a_send_green",
@@ -95223,13 +95223,13 @@
             },
             {
               "id": "a_black_no_care",
-              "en": "Tag black and provide no further reassessment",
-              "zh": "标记黑色且不再复评"
+              "en": "Assign the client to the deceased/expectant category solely because the client cannot walk.",
+              "zh": "仅因患者不能行走，就将其归入死亡/预期死亡类别。"
             },
             {
               "id": "a_tag_red",
-              "en": "Apply a red tag and move the client to the immediate treatment area when transport is available",
-              "zh": "挂红色标签，并在可转运时送往立即治疗区"
+              "en": "Apply the appropriate triage tag and arrange transfer to the corresponding treatment area as directed.",
+              "zh": "挂上相应的分诊标签，并按指挥安排转运至对应治疗区。"
             },
             {
               "id": "a_splint_now",
@@ -95277,14 +95277,14 @@
       },
       "rationale": {
         "correct": {
-          "en": "Under the provided START rule, respiratory rate greater than 30/min is sufficient for a red/immediate tag before perfusion or command-following changes the category. The nurse should tag, move/report through the disaster command structure, and continue rapid reassessment of airway, respirations, perfusion, and command-following.",
-          "zh": "根据题干给出的 START 规则，呼吸频率大于 30 次/分已足以标记红色/立即处理，灌注或服从指令不能再把该患者降级。护士应标记、通过灾难指挥结构转运/报告，并快速复评气道、呼吸、灌注和服从指令能力。"
+          "en": "Adult START classifies a breathing nonwalking adult with respiratory rate above 30/min as immediate/red. Intact radial pulse and command-following do not override this criterion. Tag and report the assigned priority, arrange transfer through the disaster command structure, and continue rapid reassessment of airway, respirations, perfusion, and command-following.",
+          "zh": "成人 START 分诊将有自主呼吸、不能行走且呼吸频率大于 30 次/分的成人划为立即/红色类别。桡动脉脉搏可触及及能够服从指令，均不能抵消这一标准。按类别标记并报告优先级，通过灾难指挥系统安排转运，并快速复评气道、呼吸、灌注及服从指令能力。"
         },
         "byChoice": [
           {
             "refId": "c_red_rr",
-            "en": "Correct. The START card in the stem classifies a respiratory rate greater than 30/min as red.",
-            "zh": "正确。题干 START 卡规定呼吸频率大于 30 次/分即为红色。"
+            "en": "Correct. Adult START assigns red/immediate priority to this breathing nonwalking adult because the respiratory rate is above 30/min.",
+            "zh": "正确。成人 START 分诊将该有自主呼吸、不能行走且呼吸频率大于 30 次/分的成人划为红色/立即类别。"
           },
           {
             "refId": "c_yellow_follows",
@@ -95308,8 +95308,8 @@
           },
           {
             "refId": "a_report_command",
-            "en": "Correct. Disaster management requires communicating counts and locations through the incident command/triage channel.",
-            "zh": "正确。灾难管理要求通过事件指挥/分诊通道沟通数量和位置。"
+            "en": "Reporting the client's triage category and location helps coordinate treatment and transport.",
+            "zh": "报告患者的分诊类别和位置有助于协调治疗与转运。"
           },
           {
             "refId": "a_splint_now",
@@ -95323,8 +95323,8 @@
           },
           {
             "refId": "a_black_no_care",
-            "en": "Incorrect. The client is breathing; black tagging is reserved in the stem for not breathing after airway repositioning.",
-            "zh": "错误。患者有呼吸；题干规定黑色用于调整气道后仍无呼吸者。"
+            "en": "Inability to walk initiates further triage; it does not establish a deceased/expectant category. This client is breathing spontaneously. Reassess triage categories as condition and resources change.",
+            "zh": "不能行走意味着需要进一步分诊，而非直接判定为死亡/预期死亡类别。该患者有自主呼吸。应随病情及资源变化复评分诊类别。"
           },
           {
             "refId": "p_resp_airway",
@@ -95333,8 +95333,8 @@
           },
           {
             "refId": "p_perfusion_commands",
-            "en": "Correct. These are the next START decision points and can change urgency if the client deteriorates.",
-            "zh": "正确。这些是 START 的后续决策点，若患者恶化会改变紧急程度。"
+            "en": "Correct. The respiratory rate already establishes immediate priority. Reassess perfusion and command-following to detect deterioration and report changes promptly.",
+            "zh": "正确。呼吸频率已达到立即处理标准。复评灌注和服从指令的能力，以发现病情恶化并及时报告变化。"
           },
           {
             "refId": "p_pain_score",
@@ -95349,8 +95349,8 @@
         ]
       },
       "testTakingStrategy": {
-        "en": "Use the triage algorithm in the order given. Do not let a later normal finding erase an earlier red criterion.",
-        "zh": "按题干给出的分诊算法顺序判断。不要让后面正常的发现抵消前面已满足的红色标准。"
+        "en": "Apply adult START in algorithm order. A normal finding at a later decision point does not cancel an earlier immediate/red criterion.",
+        "zh": "按成人 START 算法顺序判断。后续判断点的正常表现不能抵消已满足的立即/红色标准。"
       },
       "glossary": [
         {
@@ -97236,8 +97236,8 @@
       "difficulty": "hard",
       "ngnSkill": "prioritize_hypotheses",
       "stem": {
-        "en": "A client takes apixaban for atrial fibrillation. The medication safety protocol states: hold the next apixaban dose, assess bleeding, and notify the prescriber for black tarry stool, active bleeding, or a hemoglobin decrease of 2 g/dL or more. Today the client reports black tarry stool. Hemoglobin decreased from 13.1 g/dL yesterday to 10.8 g/dL today. Blood pressure is 102/64 mm Hg and heart rate is 112/min. Complete the statement.",
-        "zh": "一名因心房颤动服用阿哌沙班的患者。用药安全流程规定：若出现黑色柏油样便、活动性出血，或血红蛋白下降 ≥2 g/dL，应暂停下一次阿哌沙班，评估出血，并通知开方者。今天患者报告黑色柏油样便。血红蛋白从昨天 13.1 g/dL 降至今天 10.8 g/dL。血压 102/64 mm Hg，心率 112 次/分。请完成陈述。"
+        "en": "A client takes apixaban for atrial fibrillation. Today the client reports black tarry stool. Hemoglobin decreased from 13.1 g/dL yesterday to 10.8 g/dL today. Blood pressure is 102/64 mm Hg and heart rate is 112/min. Complete the statement.",
+        "zh": "一名因心房颤动服用阿哌沙班的患者今天报告黑色柏油样便。血红蛋白从昨天 13.1 g/dL 降至今天 10.8 g/dL。血压 102/64 mm Hg，心率 112 次/分。请完成陈述。"
       },
       "clozeStem": {
         "en": "The nurse should {{action}} because the findings are most consistent with {{condition}}; the priority laboratory parameter to trend is {{parameter}}.",
@@ -97254,8 +97254,8 @@
             },
             {
               "id": "action_hold_apixaban",
-              "en": "hold the next apixaban dose, assess bleeding, and notify the prescriber",
-              "zh": "暂停下一次阿哌沙班，评估出血，并通知开方者"
+              "en": "withhold the next scheduled apixaban dose, promptly assess bleeding and hemodynamic status, and urgently notify the prescriber",
+              "zh": "暂停下一次计划给予的阿哌沙班，迅速评估出血和血流动力学状态，并紧急通知开方者"
             },
             {
               "id": "action_switch_warfarin",
@@ -97325,14 +97325,14 @@
       ],
       "rationale": {
         "correct": {
-          "en": "Black tarry stool and a hemoglobin drop of 2.3 g/dL each meet the stated protocol’s criteria for suspected bleeding on apixaban. The protocol threshold for a hemoglobin drop is 2 g/dL or more. Hold the next dose per protocol, assess bleeding and stability, and notify the prescriber. Trend hemoglobin and hematocrit to follow blood loss. INR and aPTT are unsuitable for routine monitoring of apixaban effect.",
-          "zh": "黑色柏油样便和血红蛋白下降 2.3 g/dL 均符合题干所述阿哌沙班用药期间疑似出血的流程触发条件。该流程的血红蛋白下降阈值为至少 2 g/dL。按流程暂停下一次给药，评估出血和病情稳定性，并通知开方者。追踪血红蛋白和血细胞比容以评估失血情况。INR 和 aPTT 不适用于常规监测阿哌沙班的抗凝作用。"
+          "en": "Melena and a hemoglobin decrease of 2.3 g/dL suggest clinically significant gastrointestinal bleeding while anticoagulated. The nurse should withhold the next scheduled dose, promptly assess bleeding and hemodynamic status, and urgently notify the prescriber. Activate the emergency response system if instability develops. The treating team determines further interruption, reversal if indicated, and resumption after bleeding is controlled. Trend hemoglobin and hematocrit; INR and aPTT do not reliably quantify apixaban effect.",
+          "zh": "黑便和血红蛋白下降 2.3 g/dL 提示抗凝期间有临床意义的胃肠道出血。护士应暂停下一次计划给药，迅速评估出血和血流动力学状态，并紧急通知开方者。若出现病情不稳定，应启动紧急应急流程。进一步暂停用药、必要时逆转抗凝以及出血控制后恢复用药，由治疗团队决定。追踪血红蛋白和血细胞比容；INR 和 aPTT 不能可靠地量化阿哌沙班的抗凝作用。"
         },
         "byChoice": [
           {
             "refId": "action_hold_apixaban",
-            "en": "Correct. This matches the stated protocol and includes the immediate nursing assessment before escalation.",
-            "zh": "正确。这符合题干流程，并包含升级报告前的立即护理评估。"
+            "en": "Suspected significant active bleeding requires withholding the scheduled dose and urgent assessment and provider notification; routine dosing should not continue pending evaluation.",
+            "zh": "疑似有临床意义的活动性出血时，应暂停计划给药，迅速评估并紧急通知医务人员；在评估前不应继续常规给药。"
           },
           {
             "refId": "action_give_extra_apixaban",
@@ -98852,8 +98852,8 @@
       "difficulty": "hard",
       "ngnSkill": "prioritize_hypotheses",
       "stem": {
-        "en": "A client admitted with abdominal pain has increasing cramping, abdominal distention, nausea, and repeated emesis with a fecal odor. The client reports no stool or flatus for 2 days. Bowel sounds are high-pitched and frequent. The unit guideline states that suspected mechanical bowel obstruction is managed by keeping the client NPO, notifying the provider, preparing for prescribed decompression, and avoiding laxatives or enemas until obstruction is ruled out. Complete the bowtie.",
-        "zh": "一名因腹痛入院的患者出现逐渐加重的绞痛、腹胀、恶心，并反复呕吐带粪臭味的内容物。患者诉 2 天无排便、无排气。肠鸣音高调且频繁。单元指南规定：疑似机械性肠梗阻时应禁食、通知医务人员、准备按医嘱减压，并在排除梗阻前避免使用泻药或灌肠。请完成蝴蝶题。"
+        "en": "A client admitted with abdominal pain has increasing cramping, abdominal distention, nausea, and repeated emesis with a fecal odor. The client reports no stool or flatus for 2 days. Bowel sounds are high-pitched and frequent. Complete the bowtie.",
+        "zh": "一名因腹痛入院的患者出现逐渐加重的绞痛、腹胀、恶心，并反复呕吐带粪臭味的内容物。患者诉 2 天无排便、无排气。肠鸣音高调且频繁。请完成蝴蝶结图。"
       },
       "bowtie": {
         "condition": {
@@ -98957,8 +98957,8 @@
       },
       "rationale": {
         "correct": {
-          "en": "Cramping pain, distention, feculent emesis, absent stool and flatus, and high-pitched bowel sounds point to mechanical bowel obstruction. The stated guideline supports NPO status, provider notification, and preparation for decompression while avoiding laxatives, enemas, and high-fiber intake.",
-          "zh": "绞痛、腹胀、粪臭样呕吐、无排便排气以及高调肠鸣音提示机械性肠梗阻。题干指南支持禁食、通知医务人员、准备减压，同时避免泻药、灌肠和高纤维摄入。"
+          "en": "The combination of cramping pain, distention, feculent emesis and absence of stool and flatus strongly suggests mechanical bowel obstruction; bowel sounds alone cannot establish the diagnosis. Keep the client NPO, promptly notify the provider and prepare for prescribed nasogastric decompression. Avoid laxatives, enemas and oral fiber until obstruction is excluded. Monitor abdominal findings, emesis and fluid balance. Urgently escalate signs of deterioration, peritoneal irritation or hemodynamic instability.",
+          "zh": "绞痛、腹胀、粪臭样呕吐及停止排便排气这一组表现强烈提示机械性肠梗阻；不能仅凭肠鸣音确诊。让患者禁食禁饮，及时通知医务人员，并准备按医嘱进行鼻胃管减压。在排除梗阻前避免使用泻药、灌肠及经口摄入高纤维食物。监测腹部体征、呕吐及液体平衡。若出现病情恶化、腹膜刺激征或血流动力学不稳定，应紧急升级处理。"
         },
         "byChoice": [
           {
@@ -98968,8 +98968,8 @@
           },
           {
             "refId": "bcc03_cond_ileus",
-            "en": "Paralytic ileus more often has absent or hypoactive bowel sounds rather than high-pitched frequent sounds.",
-            "zh": "麻痹性肠梗阻更常见肠鸣音消失或减弱，而不是高调且频繁。"
+            "en": "Ileus can also cause distention and absent flatus; the overall obstructive symptom pattern makes mechanical obstruction more likely. Bowel sounds alone cannot reliably distinguish the two.",
+            "zh": "麻痹性肠梗阻也可引起腹胀和停止排气；整体梗阻性症状模式更支持机械性梗阻。仅凭肠鸣音不能可靠区分两者。"
           },
           {
             "refId": "bcc03_cond_constipation",
@@ -99008,8 +99008,8 @@
           },
           {
             "refId": "bcc03_param_abdomen",
-            "en": "Pain, distention, and bowel sounds indicate progression or relief of obstruction.",
-            "zh": "疼痛、腹胀和肠鸣音可反映梗阻进展或缓解。"
+            "en": "Serial abdominal findings help identify clinical change; persistent or worsening pain, tenderness or distention warrants prompt reassessment.",
+            "zh": "连续评估腹部表现有助于发现病情变化；持续或加重的疼痛、压痛或腹胀需要及时复评。"
           },
           {
             "refId": "bcc03_param_emesis",
