@@ -6060,3 +6060,15 @@ Mechanical fixes:
 - Fingerprints change on 13 answer-surface records, so changed-question handling applies to saved attempts. They stay the same on `gemini_b2_04`, `gemini_c10_06`, `gemini_c2_01`, `gemini_c7_02` and `gpt_format14_measles_hcp_dropdown`, whose changes are teaching or metadata fields only.
 - The census was regenerated: category moves Psychosocial −1, Basic Care +1, Reduction of Risk −1, Physiological Adaptation +1. The total is 1,966.
 - No grader, schema or renderer change.
+
+**r1 independent review: RETURN** (Workasaurus, 2026-12-23 16:28Z, exact head `3385f18155a774c864feccdb8faa046d4f78ed70` on `718b0671`). The reviewer returned two scoped items and found everything else acceptable on the reviewed content. Acceptance will be recorded only after re-review.
+
+**r2 change.** [Patch](scripts/patches/2026-12-23-fb01-w16-maint-r2-gpt.ts), 5 ops on 2 gpt records. Keys and token IDs are unchanged.
+- **`gpt_format15_transfusion_anaphylaxis_cues_highlight`:**
+  - The ZH stem drops the duplicated 反应 that r1's term swap created (严重过敏反应反应 → 严重过敏反应).
+  - txa_flank feedback uses the reviewer's wording, EN/ZH: absent flank or back pain does not exclude an acute hemolytic reaction, and it is not evidence of respiratory or cardiovascular involvement in anaphylaxis.
+- **`gpt_deepen_2026_06_23_bow_04`:**
+  - Parameter token p (shown before submit) now reads "Baseline fetal heart rate, variability, and recurrence of decelerations" / 胎心基线、变异性及减速是否反复出现, so it no longer names late decelerations.
+  - The rationale, the moderate-variability feedback and the strategy now teach the actual late-deceleration timing, with no "stem definition", "stem rule" or "in this stem" hedge.
+  - The rationale adds prompt notification of the obstetric provider, ongoing reassessment, and correcting low maternal blood pressure (ACOG intrauterine resuscitation; NICE NG229).
+- The answer surface changed on the bowtie token and the transfusion ZH stem, so both fingerprints change again; changed-question handling applies.
