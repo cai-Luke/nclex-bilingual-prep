@@ -6187,6 +6187,53 @@ r1 (exact head `3385f181`) was accepted for the other 16 records on reviewed con
 - **Out of scope:** the capnogram/shared-axis item and the legacy MRI wording.
 - This entry is review only. It is not merge approval.
 
+## MAINT-2026-12-23-FB01-W17-S20-REPAIR — s20 independent-adjudication repairs (Q2, Q22, Q42, Q44)
+
+**Producer.** Claude implemented this on Luke's clearance of 2026-12-23 16:13 ET ("Merge #196 and prepare D1/D2"). **An independent exact-head review that does not involve the text's author (GPT Pro or Neon) is pending.** Luke's separate merge clearance is also required.
+
+**Adjudication.** Workasaurus, `WORKASAURUS-S20-INDEPENDENT-ADJUDICATION-2026-12-23.md` (sha256 `5f4dc256efbb444de54041bf8b988011fba31d0bd312726593089af6a78fc160`), pinned at `2bb4c166`. The source run is `fb01-w17-gagent-s20`.
+- Every replacement string is copied verbatim from that packet; the generator asserts that each of its 46 strings occurs in the packet.
+- Fields the packet does not name keep their existing values.
+
+**Change.** [Patch](scripts/patches/2026-12-23-fb01-w17-s20-repair-gpt.ts), 12 whole-field setValue ops on 4 gpt records.
+- **`gpt_deepen_2026_06_22_b_pharm_07` (Q2):**
+  - The stem no longer contains the stated medication-safety protocol, which reproduced the keyed action and the criteria.
+  - The keyed option `action_hold_apixaban` is reworded to "withhold … promptly assess bleeding and hemodynamic status, and urgently notify the prescriber".
+  - The correct rationale and the action feedback follow the packet.
+  - Dropdown IDs, keys, the clozeStem and the 3 points are unchanged.
+- **`gpt_deepen_2026_06_23_bcc_03` (Q22):** the unit-guideline sentence is removed from the stem. The correct rationale and the ileus and abdomen feedback follow the packet. The 5 slots are unchanged.
+- **`gpt_case_nurse_provider_conflict_01_bowtie` (Q42):**
+  - The "Stage 3 synthesis" label and the narrated chain-of-command outcome are removed from the stem. The local potassium limits and the eGFR stay.
+  - The `bt_p_order` token, the correct rationale and 4 feedback entries follow the packet.
+  - The 5 slots are unchanged.
+- **`gpt_deepen_2026_06_22_b_moc1_03` (Q44):**
+  - The START card is removed from the stem, since it printed the key.
+  - The action tokens `a_report_command`, `a_tag_red` and `a_black_no_care` no longer carry the cross-zone red/black cues.
+  - The correct rationale, the `c_red_rr` and `a_black_no_care` feedback, and the strategy follow the packet.
+  - The 5 slots are unchanged.
+
+**Left verbatim for the reviewer (not covered by the packet).** These are post-submit feedback lines on Q44. Neither is a pre-submit cue.
+- `a_tag_red` still reads "Red tagging communicates immediate priority…" / 红色标签…. This is correct for this client.
+- `a_report_command` says "counts and locations", while the token now says "category and location".
+
+**Checks.**
+- Exactly 4 records differ from `b1e31886`, with record order unchanged.
+- Item types, every option/token ID, every key, the clozeStem, the points and the byChoice refId sets and order are identical. The dropdown keys were checked directly.
+- No cue terms remain in the changed records, apart from the two Q44 feedback lines above.
+- Fingerprints change for all 4: pharm_07 `c8109455→2d557043`, bcc_03 `9a81f2b1→507308b5`, conflict bowtie `53b9ce5e→794957b6`, b_moc1_03 `3c361ec8→6fd2f60a`. Saved attempts get changed-question handling: the stored score is kept, Resume goes to recovery, and nothing is regraded.
+- The census is unchanged; only the stamp moved, so it was not committed.
+- No grader, schema or renderer change.
+
+**r2 (MAINT-2026-12-23-FB01-W17-S20-REPAIR).** Independent review by GPT-6.3 Astra Pro (non-Claude, not the text's author; relayed by Luke 2026-12-23 21:33Z) at r1 `2b789f41`: Q2, Q22 and Q42 ACCEPT; Q44 RETURN, solely for residual post-submit feedback.
+- [r2 patch](scripts/patches/2026-12-23-fb01-w17-s20-repair-r2-gpt.ts) is one op on `gpt_deepen_2026_06_22_b_moc1_03` `rationale.byChoice`:
+  - `p_perfusion_commands`: no longer calls these the next START decision points or says they change urgency. RR 34 already makes this nonwalking adult immediate/red, and reassessment detects deterioration. The reviewer's EN/ZH text is used verbatim.
+  - `a_report_command`: now matches its token ("category and location"). The reviewer's EN/ZH text is used verbatim, with a straight apostrophe.
+  - `c_red_rr`: now names "this breathing nonwalking adult" / 该…不能行走…的成人. I wrote this wording at the reviewer's request.
+- No answer-surface, key or ID change. The fingerprint is unchanged (`6fd2f60a`), because feedback is not part of it.
+
+**Independent review: final ACCEPT** (MAINT-2026-12-23-FB01-W17-S20-REPAIR). GPT-6.3 Astra Pro, which is non-Claude and did not write the replacement text, accepted the exact head `925b3eb8b5b902dcbf0ba04bbd88102322d7d6fd` over base `b1e318863be1d5cd5751876ea9b19b09a7be5c98` (gate 51443584567). Luke relayed the review at 2026-12-23 21:45Z, and his own check of the head deltas and gates was recorded with it. All blockers are resolved and there are no new findings. The three Q44 feedback lines are correct in both languages. Q2, Q22 and Q42 are byte-identical to the accepted r1. Pro reran all 652 complete answer combinations. Keys, IDs, points and presentation are unchanged, and the fingerprints are 2d557043, 507308b5, 794957b6 and 6fd2f60a.
+This entry is review only. It is not merge approval; Luke's separate merge clearance is required.
+
 ## MAINT-2026-12-23-FB01-W17-S20-Q52 — s20 Q52 moc_05 redesigned as select-all
 
 **Producer.** Claude implemented this on Luke's clearance of 2026-12-23 16:13 ET ("Merge #196 and prepare D1/D2"). **An independent exact-head review that does not involve the text's author (GPT Pro or Neon) is pending.** Luke's separate merge clearance is also required.
