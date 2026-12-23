@@ -6082,3 +6082,70 @@ What the reviewer verified:
 - **Gate:** exact-head gate 51378426844 is green.
 
 This acceptance is recorded in a ledger-only commit. It is not merge approval: nothing merges or deploys until Luke clears it. When batch A merges first, this branch must be reconciled onto the merged base: keep both ledger entries, regenerate the census, and have the final reconciliation independently rechecked.
+
+## MAINT-2026-12-23-FB01-W16-MAINT — s19/s29 maintenance repairs (batch C)
+
+**Producer.** Claude, on Luke's instruction of 2026-12-23 15:59Z (relayed by Workasaurus): "then C including the confirmed mechanical fixes. Keep engineering and the 25 unadjudicated cue flags out of C." **An independent, non-Claude review of the exact head is pending.** Nothing has been accepted yet.
+
+**Source findings.** s19 run `fb01-w15-gagent-s19` (final export `9a05bc7c…`) and s29 run `fb01-w16-claude-s29` (final export `f7b79cd2…`). Dispositions are in `triage/wave-15/GAGENT-S19-DISPOSITIONS.md` and `triage/wave-16/CLAUDE-S29-DISPOSITIONS.md`. The three Pro items use GPT-6.3 Astra Pro's independent adjudication `PRO-ADJUDICATION-S19-S29-RETURN-2026-12-23.md` (sha256 `ee355fb0e10b9c55369ef247882e538d006056275564ea7655f443e510694748`).
+
+**Change.** Patch-raw whole-field ops on 18 records in five banks ([gemini](scripts/patches/2026-12-23-fb01-w16-maint-gemini.ts), [gpt](scripts/patches/2026-12-23-fb01-w16-maint-gpt.ts), [vitals](scripts/patches/2026-12-23-fb01-w16-maint-vitals.ts), [visual](scripts/patches/2026-12-23-fb01-w16-maint-visual.ts), [claude](scripts/patches/2026-12-23-fb01-w16-maint-claude.ts)). Every key, item type, option/token/row ID and point total is unchanged.
+
+Pro REPAIR text, applied verbatim except where noted:
+- **`gen_rrp_batch2_02`** (s29 Q1, CVC dressing): stem, all six options by stored ID, rationale, byChoice, strategy, and the CLABSI glossary entry (ZH term 中心静脉导管相关血流感染, with no English in defZh). Key A,B,D,E.
+- **`gen_hpm_batch2_9`** (s29 Q12, scoliosis screen): stem names standing inspection and the Adams forward bend test, option E is routine tape-measure leg lengths for every student, and the rationale and E feedback are replaced. Key A–D.
+- **`vit_10`** (s29 Q15, malignant hyperthermia): stem now says 18 minutes and points to the chart and table, matching the visual. The rationale, all four byChoice entries, the strategy, the MH defZh, option ZH (B 严重过敏反应, D 脓毒症) and `meta.visual_justification` and `stem_disambiguators` are replaced to match. **Deviation:** the rationale gives temperatures Fahrenheit first, 98.6 °F (37.0 °C) to 105.4 °F (40.8 °C), per house style; Pro gave Celsius only. Key C. Visual data and expected_trend are unchanged.
+
+Mechanical fixes:
+- **ZH:**
+  - `claude_a_cloze_aki_20` (Q5): 液体挑战 → 补液试验.
+  - `gemini_hpm_ngn_2026_06_22_q10` (Q10): 暴食症 → 神经性贪食症.
+  - `gpt_format15_transfusion_anaphylaxis_cues_highlight` (Q25): 过敏性休克 → 严重过敏反应 in 6 strings.
+  - `gpt_fresh_2026_06_22_moc_05` (Q26) and `gpt_canonical_matrix_scope_assignment_050` (Q48): LPN 执业护士 → 持照实用护士, charge nurse 责任护士 → 负责护士.
+  - `gemini_c4_03` (Q36): 属灵顾问 → 灵性关怀顾问.
+  - `gemini_b7_10` (Q39): 防御感 → 肌卫.
+  - `gemini_c7_02` (Q45): 熏制肉类 → 腌制肉类.
+- **EN:**
+  - `gemini_c10_06` (Q19): epiglottis → epiglottitis.
+  - `gemini_b2_04` (Q54): removed the rebuttal of an unmentioned three-hour bed-rest rule, EN/ZH.
+  - `gpt_format14_measles_hcp_dropdown` (Q55): each feedback now names its option, the authoring jargon is gone, and the strategy is plain language.
+  - `gpt_format9a_suspected_uterine_rupture` (Q52): "category 1 birth" → "emergency cesarean birth" (紧急剖宫产) in the rationale, token q3a2 and glossary. The ZH q3c2 now means labor after a prior cesarean.
+- **s19 cue fixes:**
+  - `ekg_b2_mc_01` (s19 Q33): the stem no longer narrates the strip.
+  - `gpt_deepen_2026_06_23_bow_04` (s19 Q43): the "item rule" sentence is deleted, EN/ZH.
+- **Topics:**
+  - `gemini_c2_01` (Q28) → Basic Care and Comfort | Palliative & Supportive Care.
+  - `gemini_b7_10` (Q39) → Physiological Adaptation | Renal & Gastrointestinal Disorders.
+  - Q48 → Prioritization & Delegation.
+  - **Held:** Q20 `trad_pa_25` (compartment syndrome). Physiological Adaptation has no licensed musculoskeletal topic, so the move needs a category call.
+
+**Out of scope.** No engineering: vitals dual-axis scale, numeric parser and capnogram are untouched. The 25 answer_cued flags are not acted on.
+
+**Checks.**
+- Exactly 18 records differ from `718b0671`, with record order unchanged and every key identical (dropdown, highlight and bowtie keys checked directly).
+- Fingerprints change on 13 answer-surface records, so changed-question handling applies to saved attempts. They stay the same on `gemini_b2_04`, `gemini_c10_06`, `gemini_c2_01`, `gemini_c7_02` and `gpt_format14_measles_hcp_dropdown`, whose changes are teaching or metadata fields only.
+- The census was regenerated: category moves Psychosocial −1, Basic Care +1, Reduction of Risk −1, Physiological Adaptation +1. The total is 1,966.
+- No grader, schema or renderer change.
+
+**r1 independent review: RETURN** (Workasaurus, 2026-12-23 16:28Z, exact head `3385f18155a774c864feccdb8faa046d4f78ed70` on `718b0671`). The reviewer returned two scoped items and found everything else acceptable on the reviewed content. Acceptance will be recorded only after re-review.
+
+**r2 change.** [Patch](scripts/patches/2026-12-23-fb01-w16-maint-r2-gpt.ts), 5 ops on 2 gpt records. Keys and token IDs are unchanged.
+- **`gpt_format15_transfusion_anaphylaxis_cues_highlight`:**
+  - The ZH stem drops the duplicated 反应 that r1's term swap created (严重过敏反应反应 → 严重过敏反应).
+  - txa_flank feedback uses the reviewer's wording, EN/ZH: absent flank or back pain does not exclude an acute hemolytic reaction, and it is not evidence of respiratory or cardiovascular involvement in anaphylaxis.
+- **`gpt_deepen_2026_06_23_bow_04`:**
+  - Parameter token p (shown before submit) now reads "Baseline fetal heart rate, variability, and recurrence of decelerations" / 胎心基线、变异性及减速是否反复出现, so it no longer names late decelerations.
+  - The rationale, the moderate-variability feedback and the strategy now teach the actual late-deceleration timing, with no "stem definition", "stem rule" or "in this stem" hedge.
+  - The rationale adds prompt notification of the obstetric provider, ongoing reassessment, and correcting low maternal blood pressure (ACOG intrauterine resuscitation; NICE NG229).
+- The answer surface changed on the bowtie token and the transfusion ZH stem, so both fingerprints change again; changed-question handling applies.
+
+**r2 independent re-review: ACCEPT** (Workasaurus, independent exact-head review relayed by Luke on 2026-12-23 at 16:39Z). It covers content head `2946cd9f9e388f0b30a00f657361d8e5e072e1a2` on base `718b0671f27fa355ede68a683c0e21afa65a2bad`.
+
+What the reviewer verified:
+- **r2 diff scope:** only the two scoped learner records, plus the ledger, patch and render evidence. Keys and IDs are unchanged, and the other 16 records accepted at r1 are unchanged.
+- **Transfusion item:** the ZH duplicate is removed, and txa_flank EN/ZH no longer falsely excludes hemolysis.
+- **Bowtie item:** the bowtie parameter token no longer cross-cues the condition. The rationale and strategy teach the actual timing, correcting low blood pressure and prompt escalation.
+- **Render:** both PNGs were inspected.
+- **Gate:** exact-head gate 51382407312 is green.
+
+r1 (exact head `3385f181`) was accepted for the other 16 records on reviewed content. This acceptance is recorded in a ledger-only commit. Luke approved merging #195 after #194, conditional on a clean independent reconciliation review. Nothing merges before that review.

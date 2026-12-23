@@ -4470,12 +4470,12 @@
       "id": "gpt_canonical_matrix_scope_assignment_050",
       "itemType": "matrix",
       "category": "Management of Care",
-      "topic": "Legal & Ethical Principles",
+      "topic": "Prioritization & Delegation",
       "difficulty": "medium",
       "ngnSkill": "generate_solutions",
       "stem": {
         "en": "The charge nurse is assigning tasks. Select the appropriate team member for each task.",
-        "zh": "责任护士正在分配任务。为每项任务选择合适的团队成员。"
+        "zh": "负责护士正在分配任务。为每项任务选择合适的团队成员。"
       },
       "matrix": {
         "rows": [
@@ -4504,7 +4504,7 @@
           {
             "id": "c2",
             "en": "LPN/VN",
-            "zh": "执业护士/职业护士"
+            "zh": "持照实用护士/职业护士"
           },
           {
             "id": "c3",
@@ -4548,7 +4548,7 @@
       "rationale": {
         "correct": {
           "en": "RNs handle assessment, teaching, and unstable or new conditions. LPN/VNs can give routine medications to stable clients. UAP can perform delegated basic tasks for stable clients.",
-          "zh": "注册护士负责评估、教学和不稳定或新情况。执业护士/职业护士可为稳定患者给予常规药物。无执照辅助人员可为稳定患者执行被委派的基础任务。"
+          "zh": "注册护士负责评估、教学和不稳定或新情况。持照实用护士/职业护士可为稳定患者给予常规药物。无执照辅助人员可为稳定患者执行被委派的基础任务。"
         },
         "byChoice": [
           {
@@ -4559,7 +4559,7 @@
           {
             "refId": "r2",
             "en": "Routine oral medication for a stable client is within typical LPN/VN scope.",
-            "zh": "为稳定患者给予常规口服药通常在执业护士/职业护士范围内。"
+            "zh": "为稳定患者给予常规口服药通常在持照实用护士/职业护士范围内。"
           },
           {
             "refId": "r3",
@@ -84903,7 +84903,7 @@
       "ngnSkill": "recognize_cues",
       "stem": {
         "en": "The charge nurse reviews shift notes after a reported staff conflict. Highlight the entry that requires follow-up for unprofessional conflict behavior.",
-        "zh": "责任护士在收到员工冲突报告后查看班次记录。请标出需要因不专业冲突行为而跟进的记录。"
+        "zh": "负责护士在收到员工冲突报告后查看班次记录。请标出需要因不专业冲突行为而跟进的记录。"
       },
       "highlight": {
         "segments": [
@@ -84927,13 +84927,13 @@
           {
             "id": "s4",
             "en": "The LPN stated, 'I am concerned we are using different intake totals; can we compare the flowsheet entries?'",
-            "zh": "执业护士说：“我担心我们使用的摄入量总数不一致；能否一起核对护理记录单？”",
+            "zh": "持照实用护士说：“我担心我们使用的摄入量总数不一致；能否一起核对护理记录单？”",
             "selectable": true
           },
           {
             "id": "s5",
             "en": "The charge nurse scheduled a brief huddle so both staff members could clarify the plan away from client rooms.",
-            "zh": "责任护士安排了简短讨论，让两名员工在患者房间外澄清计划。",
+            "zh": "负责护士安排了简短讨论，让两名员工在患者房间外澄清计划。",
             "selectable": true
           }
         ],
@@ -100815,8 +100815,8 @@
       "difficulty": "hard",
       "ngnSkill": "take_action",
       "stem": {
-        "en": "A client at 39 weeks is receiving oxytocin. The text-described tracing shows FHR baseline 150/min with moderate variability. With the last six contractions, the fetal heart rate begins to fall after the contraction starts, reaches its lowest point after the contraction peak, and returns to baseline after the contraction ends. Contractions occur every 90 seconds. The item rule says recurrent decelerations with nadir after the contraction peak are late decelerations and require intrauterine resuscitation. Complete the bowtie.",
-        "zh": "一名孕 39 周产妇正在使用催产素。文字描述的胎心监护显示胎心基线 150 次/分，变异性中等。最近 6 次宫缩中，胎心在宫缩开始后下降，在宫缩峰值后达到最低点，并在宫缩结束后才恢复至基线。宫缩每 90 秒一次。本题规则规定：反复出现、最低点在宫缩峰值之后的减速属于晚期减速，需要宫内复苏。请完成蝴蝶结题。"
+        "en": "A client at 39 weeks is receiving oxytocin. The text-described tracing shows FHR baseline 150/min with moderate variability. With the last six contractions, the fetal heart rate begins to fall after the contraction starts, reaches its lowest point after the contraction peak, and returns to baseline after the contraction ends. Contractions occur every 90 seconds. Complete the bowtie.",
+        "zh": "一名孕 39 周产妇正在使用催产素。文字描述的胎心监护显示胎心基线 150 次/分，变异性中等。最近 6 次宫缩中，胎心在宫缩开始后下降，在宫缩峰值后达到最低点，并在宫缩结束后才恢复至基线。宫缩每 90 秒一次。请完成蝴蝶结题。"
       },
       "bowtie": {
         "condition": {
@@ -100898,8 +100898,8 @@
             },
             {
               "id": "q04_p_fhr_pattern",
-              "en": "Baseline fetal heart rate, variability, and recurrence of late decelerations",
-              "zh": "胎心基线、变异性和晚期减速是否反复出现"
+              "en": "Baseline fetal heart rate, variability, and recurrence of decelerations",
+              "zh": "胎心基线、变异性及减速是否反复出现"
             },
             {
               "id": "q04_p_maternal_uterine",
@@ -100925,8 +100925,8 @@
       },
       "rationale": {
         "correct": {
-          "en": "The decelerations start after contractions begin, reach their nadir after the contraction peak, and recover after the contraction ends, matching the stem definition of recurrent late decelerations. Maternal repositioning, stopping oxytocin, and IV fluid support are intrauterine resuscitation actions; FHR and uterine activity show response.",
-          "zh": "胎心减速在宫缩开始后出现、最低点在宫缩峰值之后，并在宫缩结束后恢复，符合题干对反复晚期减速的定义。产妇侧卧、停止催产素和增加静脉液体属于宫内复苏措施；胎心和子宫活动可显示反应。"
+          "en": "The decelerations start after contractions begin, reach their nadir after the contraction peak, and recover after the contraction ends. This timing defines late decelerations, and their recurrence with oxytocin-driven frequent contractions suggests uteroplacental insufficiency. Maternal repositioning, stopping oxytocin, IV fluid support and correcting low maternal blood pressure are intrauterine resuscitation actions. Notify the obstetric provider promptly and keep reassessing FHR and uterine activity to judge the response.",
+          "zh": "胎心减速在宫缩开始后出现、最低点在宫缩峰值之后，并在宫缩结束后恢复，这一时间关系符合晚期减速；在催产素导致宫缩频繁的情况下反复出现，提示子宫胎盘灌注不足。产妇变换体位、停止催产素、静脉补液以及纠正产妇低血压均属于宫内复苏措施。应及时通知产科医生，并持续评估胎心和子宫活动以判断反应。"
         },
         "byChoice": [
           {
@@ -100941,8 +100941,8 @@
           },
           {
             "refId": "q04_c_reassuring",
-            "en": "Moderate variability is reassuring, but recurrent late decelerations still require action under the stem rule.",
-            "zh": "中等变异是较好信号，但题干规则下反复晚期减速仍需处理。"
+            "en": "Moderate variability is reassuring, but recurrent late decelerations still require action.",
+            "zh": "中等变异是较好信号，但反复晚期减速仍需处理。"
           },
           {
             "refId": "q04_c_early",
@@ -101002,8 +101002,8 @@
         ]
       },
       "testTakingStrategy": {
-        "en": "For text-only fetal monitoring, key on timing. A deceleration whose lowest point follows the contraction peak is treated as late in this stem.",
-        "zh": "文字版胎心监护要抓时间关系。最低点在宫缩峰值之后的减速，在本题中按晚期减速处理。"
+        "en": "For text-only fetal monitoring, key on timing. A deceleration that begins after the contraction starts, reaches its lowest point after the contraction peak, and recovers after the contraction ends is a late deceleration.",
+        "zh": "文字版胎心监护要抓时间关系。在宫缩开始后出现、最低点在宫缩峰值之后、并在宫缩结束后才恢复的减速属于晚期减速。"
       },
       "glossary": [
         {
@@ -129749,8 +129749,8 @@
       },
       "rationale": {
         "correct": {
-          "en": "The prior uterine scar plus sudden persistent pain, loss of fetal station, prolonged fetal bradycardia, and maternal shock supports suspected uterine rupture. Stop oxytocin, summon urgent obstetric help, begin maternal stabilization, and prepare for category 1 birth without waiting for a fixed observation interval. Continuous fetal response and maternal hemodynamic/perfusion findings are the most important monitoring parameters.",
-          "zh": "既往子宫瘢痕，加上突发持续疼痛、胎先露回退、胎儿持续心动过缓和母体休克，支持疑似子宫破裂。应停止缩宫素，紧急呼叫产科团队，开始母体复苏，并准备 1 类紧急分娩，不应等待固定观察时限。胎心反应及母体血流动力学/灌注指标是最重要的监测参数。"
+          "en": "The prior uterine scar plus sudden persistent pain, loss of fetal station, prolonged fetal bradycardia, and maternal shock supports suspected uterine rupture. Stop oxytocin, summon urgent obstetric help, begin maternal stabilization, and prepare for emergency cesarean birth without waiting for a fixed observation interval. Continuous fetal response and maternal hemodynamic/perfusion findings are the most important monitoring parameters.",
+          "zh": "既往子宫瘢痕，加上突发持续疼痛、胎先露回退、胎儿持续心动过缓和母体休克，支持疑似子宫破裂。应停止缩宫素，紧急呼叫产科团队，开始母体复苏，并准备紧急剖宫产，不应等待固定观察时限。胎心反应及母体血流动力学/灌注指标是最重要的监测参数。"
         },
         "byChoice": [
           {
@@ -129761,7 +129761,7 @@
           {
             "refId": "q3c2",
             "en": "Placental abruption can cause pain and fetal compromise, but loss of station in a prior-cesarean labor strongly points to rupture.",
-            "zh": "胎盘早剥可引起疼痛和胎儿受损，但既往剖宫产分娩中出现先露回退更强烈提示子宫破裂。"
+            "zh": "胎盘早剥可引起疼痛和胎儿受损，但有剖宫产史的产妇在试产中出现先露回退更强烈提示子宫破裂。"
           },
           {
             "refId": "q3c3",
@@ -129831,9 +129831,9 @@
           "defZh": "胎儿先露部在骨盆中的位置向上移动。"
         },
         {
-          "termEn": "category 1 birth",
-          "termZh": "1 类紧急分娩",
-          "defZh": "母体或胎儿生命受到直接威胁时需要尽快实施的分娩。"
+          "termEn": "emergency cesarean birth",
+          "termZh": "紧急剖宫产",
+          "defZh": "母体或胎儿生命受到直接威胁时需尽快实施的剖宫产。"
         }
       ],
       "meta": {
@@ -129892,8 +129892,8 @@
             },
             {
               "id": "q3a2",
-              "en": "Activate urgent obstetric response, begin maternal stabilization, and prepare for category 1 birth",
-              "zh": "启动紧急产科响应、开始母体复苏并准备 1 类紧急分娩"
+              "en": "Activate urgent obstetric response, begin maternal stabilization, and prepare for emergency cesarean birth",
+              "zh": "启动紧急产科响应、开始母体复苏并准备紧急剖宫产"
             }
           ],
           "correct": [
@@ -137564,60 +137564,60 @@
       ],
       "rationale": {
         "correct": {
-          "en": "CDC distinguishes these branches by presumptive immunity and prior MMR history. HCP with presumptive immunity need neither PEP nor work restriction but require day 5–21 monitoring. HCP without presumptive immunity are assessed for PEP and excluded during the same day 5–21 interval. An exposed HCP who had one MMR dose before exposure may remain at work, should receive the second dose as soon as possible once at least 28 days have passed, and should be monitored during the day 5–21 window.",
-          "zh": "CDC 根据推定免疫证据和既往 MMR 接种史区分处理路径。有推定免疫证据的医务人员无需暴露后预防或工作限制，但应在第 5–21 天窗口每日监测。无推定免疫证据者应评估暴露后预防，并在同一第 5–21 天窗口停止工作。若医务人员在暴露前已经接种过 1 剂 MMR，则可继续工作；当距第 1 剂至少 28 天时应尽快给予第 2 剂，并在第 5–21 天窗口内每日监测。"
+          "en": "CDC guidance sorts exposed personnel by presumptive immunity and prior MMR history. HCP with presumptive immunity need neither PEP nor work restriction but require day 5–21 monitoring. HCP without presumptive immunity are assessed for PEP and excluded during the same day 5–21 interval. An exposed HCP who had one MMR dose before exposure may remain at work, should receive the second dose as soon as possible once at least 28 days have passed, and should be monitored during the day 5–21 window.",
+          "zh": "CDC 指南根据推定免疫证据和既往 MMR 接种史对暴露的医务人员分别处理。有推定免疫证据的医务人员无需暴露后预防或工作限制，但应在第 5–21 天窗口每日监测。无推定免疫证据者应评估暴露后预防，并在同一第 5–21 天窗口停止工作。若医务人员在暴露前已经接种过 1 剂 MMR，则可继续工作；当距第 1 剂至少 28 天时应尽快给予第 2 剂，并在第 5–21 天窗口内每日监测。"
         },
         "byChoice": [
           {
             "refId": "r1_o1",
-            "en": "Correct for Record 1: documented presumptive immunity removes the PEP and work-restriction requirement but not symptom monitoring.",
-            "zh": "记录 1 正确：已有推定免疫证据，因此无需暴露后预防或工作限制，但仍需症状监测。"
+            "en": "Record 1, 'No postexposure prophylaxis or work restriction; monitor daily': correct. Documented presumptive immunity removes the need for postexposure prophylaxis and work restriction, but daily symptom monitoring is still needed.",
+            "zh": "记录 1，“无需暴露后预防或工作限制；每日监测”：正确。已有推定免疫证据，因此无需暴露后预防或工作限制，但仍需每日症状监测。"
           },
           {
             "refId": "r1_o2",
-            "en": "Incorrect for Record 1: this pathway applies to HCP without presumptive evidence of immunity.",
-            "zh": "记录 1 错误：此路径适用于无推定免疫证据的医务人员。"
+            "en": "Record 1, 'Assess for postexposure prophylaxis and exclude from work': incorrect. Assessment for postexposure prophylaxis and work exclusion apply to personnel without presumptive evidence of immunity.",
+            "zh": "记录 1，“评估暴露后预防，并停止工作”：错误。评估暴露后预防并停止工作适用于无推定免疫证据的医务人员。"
           },
           {
             "refId": "r1_o3",
-            "en": "Incorrect for Record 1: the scenario does not define the one-dose-before-exposure exception.",
-            "zh": "记录 1 错误：题干并未给出“暴露前仅接种 1 剂”这一例外分支。"
+            "en": "Record 1, 'Give a second MMR dose now; no work restriction': incorrect. A second-dose plan applies to personnel who received only one MMR dose before the exposure; this worker already has presumptive immunity.",
+            "zh": "记录 1，“现在给予第 2 剂 MMR；无需工作限制”：错误。第 2 剂接种方案适用于暴露前仅接种过 1 剂 MMR 的医务人员；该工作人员已有推定免疫证据。"
           },
           {
             "refId": "r2_o1",
-            "en": "Incorrect for Record 2: absence of presumptive immunity requires PEP assessment and work exclusion.",
-            "zh": "记录 2 错误：无推定免疫证据时需要评估暴露后预防并停止工作。"
+            "en": "Record 2, 'No postexposure prophylaxis or work restriction; monitor daily': incorrect. Without presumptive immunity, the worker needs assessment for postexposure prophylaxis and exclusion from work.",
+            "zh": "记录 2，“无需暴露后预防或工作限制；每日监测”：错误。无推定免疫证据时，需要评估暴露后预防并停止工作。"
           },
           {
             "refId": "r2_o2",
-            "en": "Correct for Record 2: no presumptive immunity and no prior MMR follows the PEP-assessment plus day 5–21 work-exclusion pathway.",
-            "zh": "记录 2 正确：无推定免疫证据且从未接种 MMR，应走暴露后预防评估并在第 5–21 天停止工作的路径。"
+            "en": "Record 2, 'Assess for postexposure prophylaxis and exclude from work': correct. With no presumptive immunity and no prior MMR dose, assess for postexposure prophylaxis and exclude from work from day 5 after first exposure through day 21 after last exposure.",
+            "zh": "记录 2，“评估暴露后预防，并停止工作”：正确。无推定免疫证据且从未接种 MMR，应评估暴露后预防，并从首次暴露后第 5 天至末次暴露后第 21 天停止工作。"
           },
           {
             "refId": "r2_o3",
-            "en": "Incorrect for Record 2: a second-dose pathway cannot apply when no first MMR dose was received before exposure.",
-            "zh": "记录 2 错误：暴露前从未接种第 1 剂 MMR，因此不能套用第 2 剂接种路径。"
+            "en": "Record 2, 'Give a second MMR dose now; no work restriction': incorrect. A second dose cannot apply when no MMR dose was received before the exposure.",
+            "zh": "记录 2，“现在给予第 2 剂 MMR；无需工作限制”：错误。暴露前从未接种 MMR，因此不适用第 2 剂接种方案。"
           },
           {
             "refId": "r3_o1",
-            "en": "Incorrect for Record 3: one prior MMR dose requires the source-specific second-dose action, not the fully immune branch.",
-            "zh": "记录 3 错误：既往仅有 1 剂 MMR，需要执行来源规定的第 2 剂措施，而不是按完全免疫分支处理。"
+            "en": "Record 3, 'No postexposure prophylaxis or work restriction; monitor daily': incorrect. One prior MMR dose is not full presumptive immunity; this worker needs the second dose.",
+            "zh": "记录 3，“无需暴露后预防或工作限制；每日监测”：错误。既往仅接种 1 剂 MMR 不等于具有推定免疫证据；该工作人员需要接种第 2 剂。"
           },
           {
             "refId": "r3_o2",
-            "en": "Incorrect for Record 3: CDC specifically removes work restriction for HCP who received the first MMR dose before exposure.",
-            "zh": "记录 3 错误：CDC 明确规定，若医务人员在暴露前已接种第 1 剂 MMR，则无需工作限制。"
+            "en": "Record 3, 'Assess for postexposure prophylaxis and exclude from work': incorrect. CDC does not require work restriction for personnel who received their first MMR dose before the exposure.",
+            "zh": "记录 3，“评估暴露后预防，并停止工作”：错误。CDC 规定，暴露前已接种第 1 剂 MMR 的医务人员无需工作限制。"
           },
           {
             "refId": "r3_o3",
-            "en": "Correct for Record 3: 35 days exceeds the 28-day minimum interval, so the second dose can be given now without work restriction, with monitoring.",
-            "zh": "记录 3 正确：35 天已超过至少 28 天的间隔，因此现在可给予第 2 剂，无需工作限制，但需继续监测。"
+            "en": "Record 3, 'Give a second MMR dose now; no work restriction': correct. 35 days exceeds the minimum 28-day interval between doses, so the second dose can be given now, with no work restriction and with daily monitoring.",
+            "zh": "记录 3，“现在给予第 2 剂 MMR；无需工作限制”：正确。35 天已超过两剂之间至少 28 天的间隔，因此现在可给予第 2 剂，无需工作限制，但需每日监测。"
           }
         ]
       },
       "testTakingStrategy": {
-        "en": "Treat each record as a separate source-table branch. Anchor first on presumptive immunity, then on prior MMR dose history, and preserve the exact first-exposure/last-exposure timing language.",
-        "zh": "把每份记录视为来源表中的独立分支。先判断是否有推定免疫证据，再判断既往 MMR 剂次，并保留“首次暴露/末次暴露”的精确时间表述。"
+        "en": "Treat each record separately. Check presumptive immunity first, then prior MMR doses, and note the exact first-exposure and last-exposure timing.",
+        "zh": "分别判断每份记录。先判断是否有推定免疫证据，再判断既往 MMR 剂次，并注意首次暴露和末次暴露的精确时间表述。"
       },
       "glossary": [
         {
@@ -141293,12 +141293,12 @@
       "ngnSkill": "recognize_cues",
       "stem": {
         "en": "A reaction begins minutes after a plasma-containing blood component is started. Highlight the 3 respiratory or cardiovascular findings that distinguish an anaphylactic transfusion reaction from an isolated mild allergic reaction.",
-        "zh": "开始输注含血浆的血液成分数分钟后出现反应。请标出 3 项呼吸或心血管发现：这些发现可将输血相关过敏性休克反应与单纯轻度过敏反应区分开。"
+        "zh": "开始输注含血浆的血液成分数分钟后出现反应。请标出 3 项呼吸或心血管发现：这些发现可将输血相关严重过敏反应与单纯轻度过敏反应区分开。"
       },
       "rationale": {
         "correct": {
           "en": "Tongue/laryngeal swelling with stridor, severe dyspnea with diffuse bronchospasm, and hypotension with weak pulses show respiratory and cardiovascular involvement consistent with anaphylaxis. Isolated itching or localized hives can occur with a mild allergic reaction, while normal temperature and absent flank pain do not define anaphylaxis severity.",
-          "zh": "舌/喉水肿伴喘鸣、严重呼吸困难伴弥漫性支气管痉挛，以及低血压伴脉搏微弱，显示呼吸和心血管系统受累，符合过敏性休克。单纯瘙痒或局限性荨麻疹可见于轻度过敏反应；体温正常和无腰痛不能界定过敏性休克的严重程度。"
+          "zh": "舌/喉水肿伴喘鸣、严重呼吸困难伴弥漫性支气管痉挛，以及低血压伴脉搏微弱，显示呼吸和心血管系统受累，符合严重过敏反应。单纯瘙痒或局限性荨麻疹可见于轻度过敏反应；体温正常和无腰痛不能界定严重过敏反应的严重程度。"
         },
         "byChoice": [
           {
@@ -141319,7 +141319,7 @@
           {
             "refId": "txa_pruritus",
             "en": "Incorrect: isolated itching is compatible with a mild allergic reaction and does not by itself identify anaphylaxis.",
-            "zh": "错误：单纯瘙痒可见于轻度过敏反应，不能单独识别过敏性休克。"
+            "zh": "错误：单纯瘙痒可见于轻度过敏反应，不能单独识别严重过敏反应。"
           },
           {
             "refId": "txa_hives",
@@ -141329,12 +141329,12 @@
           {
             "refId": "txa_temp",
             "en": "Incorrect: normal temperature does not distinguish anaphylaxis from a mild allergic reaction.",
-            "zh": "错误：体温正常不能区分过敏性休克与轻度过敏反应。"
+            "zh": "错误：体温正常不能区分严重过敏反应与轻度过敏反应。"
           },
           {
             "refId": "txa_flank",
-            "en": "Incorrect: absence of flank pain helps move away from hemolysis but is not respiratory or cardiovascular evidence of anaphylaxis.",
-            "zh": "错误：无腰痛有助于排除溶血，但不是过敏性休克的呼吸或心血管证据。"
+            "en": "Incorrect: absence of flank or back pain does not exclude an acute hemolytic reaction and is not evidence of respiratory or cardiovascular involvement in anaphylaxis.",
+            "zh": "错误：没有腰部或背部疼痛并不能排除急性溶血性输血反应，也不是严重过敏反应累及呼吸或心血管系统的证据。"
           }
         ]
       },
@@ -141355,7 +141355,7 @@
         },
         {
           "termEn": "anaphylaxis",
-          "termZh": "过敏性休克",
+          "termZh": "严重过敏反应",
           "defZh": "迅速发生并可累及气道、呼吸或循环的严重全身过敏反应。"
         }
       ],
