@@ -6000,3 +6000,19 @@ Sources: [CHEST 2012](https://pmc.ncbi.nlm.nih.gov/articles/PMC3278055/) §3.2 a
 - Scores unchanged: B 1/1, A 0/1.
 - All local checks pass, including test-visuals. Audit: `GATE PASSED (warnings present)`.
 - The [render](docs/evidence/MAINT-2026-12-23-FB01-W14-S18-Q49/q49-mar.png) was refreshed. All new option text is present in EN/ZH. The old text "because it is listed as due" and "administered earlier again" is absent.
+
+**r2 independent re-review: ACCEPT.** Luke relayed a focused independent re-review on 2026-12-23 at 01:34Z. It covers exact head `7e1a75d36c73b75bc5f4bcc3442e29ec22c439dc` on base `abe36361c9165f187a6fb14ac5f4274e599f712f`.
+
+What the reviewer verified:
+- **Diff scope:** the exact git diff changes one record only. The ID is stable, the key is still B, and the stored option order is still C/A/B/D.
+- **Unchanged from r1:** the stem and the MAR.
+- **Option wording:** A, C and D use the exact bilingual wording requested.
+- **Chart dependence:** choosing between B and D needs the MAR, because D correctly notifies the provider but wrongly says no warfarin dose is scheduled. A and C no longer carry any chart cue.
+- **Rationale and feedback:** specific to an INR of 4.6 on warfarin with no bleeding. The provider decides the dose adjustment, there is no substitution, and there is no general hold rule. The strategy is specific to warfarin.
+- **Sources:** CHEST 2012 §3.2 and §9.1, ASH 2018 rec 16 (VTE), and the DailyMed label.
+- **Render:** the reviewer viewed the committed q49-mar.png. It shows both languages and two real MAR rows, with no pseudo-medication and none of the earlier cues.
+- **Gate:** exact-head gate 51218615752 is green.
+
+The local score, fingerprint and test results are the producer's evidence; there are no scorer or renderer changes.
+
+This acceptance is recorded in a ledger-only commit. Luke approved the merge after a clean review.
