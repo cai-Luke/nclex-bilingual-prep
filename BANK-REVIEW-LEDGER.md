@@ -6520,3 +6520,32 @@ Patches: [gpt](scripts/patches/2026-12-24-fb01-w20-s24-mech-gpt.ts) (9 ops), [ge
 - Changed records versus base: exactly Q30 (gpt) and Q17, Q56, Q45 (gemini). Census: Q45 topic counts only.
 - **Evidence (r2):** history-check ALL PASS on the 4 records; exhaustive response sets Q30 32/32, Q17 31/31, Q56 31/31, Q45 81/81 score identically. Only Q30's fingerprint changes (`41ce3504da18a495` → `42336fb762510c96`). The bowtie identity limitation the reviewer noted no longer applies, since no bowtie record is in scope. Captures `r2-<id>-pre.png` and `r2-<id>.png` (card only, sticky header hidden, ZH revealed) for all four records: Q30 five clients, 5 of 5; Q17 no segment IDs, BP 112/68, 3 of 3; Q56 new strategy and A feedback EN/ZH, old wording absent, 4 of 4; Q45 new topic visible pre-submit, 4 of 4.
 
+
+## MAINT-2026-12-24-FB01-S24-Q21Q25 — s24 Q21 fire-response cue and Q25 refeeding order disclosure (2 records, keys unchanged)
+
+Source: Neon's independent read-only adjudication of the seven s24 holds at `c9c00cb` (relayed by Luke 2026-12-24 23:02Z, with Workasaurus's review caveats). Neon cleared Q21 and Q25 for a narrow repair with no key, category or visual change. Base: live `c9c00cbcc9428eaa22dced9b0358d6c2456da388`. Producer: Claude, using Neon's text adjusted for the Workasaurus caveats. It needs an independent non-Claude exact-head review before Luke's merge clearance.
+
+- **Q21 `gen_sic_batch1_09`** (gemini, ordered response):
+  - **Stem.** "…in the correct order based on the RACE acronym" (根据 RACE 缩写) becomes "…in the correct priority order" (按正确的优先顺序). The stem had named the answer pattern.
+  - **Option A.** Now "…if it can be done safely" (在能确保安全的情况下).
+  - **Option D.** Now limited to a small fire, a nurse who is trained and authorized under the facility fire plan, and a clear exit, "otherwise evacuate".
+  - **Rationale and strategy.** The main rationale, A/B/D feedback and the strategy state that RACE is an institutional mnemonic, not law, and that the facility's written fire plan governs. They cite OSHA 29 CFR 1910.157: (b)(2) says employees not designated by the emergency action plan evacuate; (g) covers education and training for designated users. They also say to rescue only if safe and to alarm promptly.
+  - **Glossary.** "acronym" is replaced by "mnemonic" (记忆口诀).
+  - **Unchanged:** option C, the C feedback, option IDs and their stored order, and the key A,B,C,D.
+- **Q25 `gpt_2026_09_12_0609_t2_04`** (gpt, bowtie):
+  - **Stem.** The sentence that disclosed both keyed actions ("the nutrition team has prescribed electrolyte replacement and a temporary 50% reduction in PN dextrose…") becomes "The provider and nutrition support team have been notified of these findings." (医生和营养支持团队已获知上述结果。)
+  - **Tokens.** a_replace and a_reduce now begin "Anticipate and…" (预期并按医嘱…) and keep "prescribed", so prescriber authority stays.
+  - **Rationale.** The main rationale gives the computed drops (about 65%, 28% and 42%). Following the ASPEN consensus (Table 6, per the Workasaurus caveat), a ~50% calorie reduction applies when electrolytes fall precipitously or are difficult to correct, with cessation if severe. The amount is the team's decision, not a universal rule. It adds magnesium monitoring and thiamine per order. The a_replace and a_reduce feedback say the prescriber or team sets doses and amounts.
+  - **Unchanged:** the condition, the other tokens and feedback, the token IDs and their order, and the key (c_refeed; a_replace, a_reduce; p_phos, p_k).
+
+Patches: [gemini](scripts/patches/2026-12-24-fb01-s24-q21-q25-gemini.ts) (17 ops), [gpt](scripts/patches/2026-12-24-fb01-s24-q21-q25-gpt.ts) (12 ops), both generated against base `c9c00cb`.
+
+**Evidence** in `docs/evidence/MAINT-2026-12-24-FB01-S24-Q21Q25/`:
+- `history-check.ts`, extended for bowtie zone keys, ordered token IDs and an exhaustive bowtie pass, reports ALL PASS (30 checks).
+- Exhaustive response sets score identically on old and new records: Q21 24/24 permutations, Q25 300/300 bowtie sets.
+- Both fingerprints change (Q21 `3e2cb8c56f3f29a9` → `25f2ec6caec29549`; Q25 `8f04d8716a421ed7` → `9e1a03a5e46ab2e2`). Stored scores are kept, completed entries are classed as changed, and nothing is regraded.
+- Captures cover pre- and post-submit with ZH revealed.
+
+**Not verified here.** The ASPEN article page refused fetches from this environment, so the reviewer must check the Table 6 wording. OSHA 1910.157(b)(2) and (g) were read at osha.gov.
+
+**Not in this PR.** The other s24 holds (Q11, Q37, Q52, Q33 with its injection-site siblings, Q32) are staged for Luke's decisions.
