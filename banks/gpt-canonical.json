@@ -35869,7 +35869,7 @@
       "ngnSkill": "recognize_cues",
       "stem": {
         "en": "A client newly diagnosed with rheumatoid arthritis says, \"I want to use my family's traditional herbal compresses and prayer along with the treatment plan.\" Which response by the nurse is best?",
-        "zh": "一名新诊断类风湿关节炎的患者说：“我想在治疗计划之外，同时使用家里的传统草药热敷和祈祷。”护士的最佳回应是什么？"
+        "zh": "一名新诊断类风湿关节炎的患者说：“我想在治疗计划之外，同时使用家里的传统草药敷布和祈祷。”护士的最佳回应是什么？"
       },
       "options": [
         {
@@ -35885,7 +35885,7 @@
         {
           "id": "A",
           "en": "\"Tell me what the compresses contain and how you use them so we can include what is safe with your care plan.\"",
-          "zh": "“请告诉我热敷里有什么、您如何使用，这样我们可以把安全的做法纳入照护计划。”"
+          "zh": "“请告诉我敷布里有什么、您如何使用，这样我们可以把安全的做法纳入照护计划。”"
         },
         {
           "id": "C",
@@ -35941,8 +35941,8 @@
         },
         {
           "termEn": "Herbal compress",
-          "termZh": "草药热敷",
-          "defZh": "使用草药材料和温热敷料进行局部护理的传统做法。"
+          "termZh": "草药敷布",
+          "defZh": "用含草药的敷布外敷的做法。"
         }
       ]
     },
@@ -103431,7 +103431,7 @@
           {
             "id": "cue09_s06",
             "en": "Nurse says, ‘I cannot let anyone be hit. I will listen while we both keep our bodies safe.’",
-            "zh": "护士说：“我不能让任何人被打。只要我们都保持身体安全，我会听你说。”",
+            "zh": "护士说：“我不能让任何人挨打。我会听你说，我们一起确保彼此安全。”",
             "selectable": true
           },
           {
@@ -122980,39 +122980,15 @@
       "difficulty": "medium",
       "ngnSkill": "take_action",
       "stem": {
-        "en": "Thick meconium is newly noted during labor. The fetal heart tracing is currently normal, and maternal observations are stable. Highlight the actions consistent with the supplied guideline for meconium in labor.",
-        "zh": "产程中刚发现浓稠胎粪。当前胎心监护正常，产妇观察结果稳定。请标出符合所给产程胎粪指南的行动。"
+        "en": "Thick meconium is newly noted during labor. The fetal heart tracing is currently normal, and maternal observations are stable. Highlight the nursing actions appropriate for this new finding.",
+        "zh": "产程中刚发现浓稠胎粪。当前胎心监护正常，产妇观察结果稳定。请标出针对这一新发现应采取的护理措施。"
       },
       "highlight": {
         "segments": [
           {
-            "id": "q15_s01",
-            "en": "Characterize and document the meconium finding.",
-            "zh": "描述并记录胎粪情况。",
-            "selectable": true
-          },
-          {
             "id": "q15_s02",
             "en": "Complete a full maternal and fetal risk assessment.",
             "zh": "完成全面的产妇和胎儿风险评估。",
-            "selectable": true
-          },
-          {
-            "id": "q15_s03",
-            "en": "Explain that meconium can increase risk and discuss continuous cardiotocography (CTG) monitoring.",
-            "zh": "说明胎粪可能增加风险，并讨论连续胎心宫缩监护（CTG）。",
-            "selectable": true
-          },
-          {
-            "id": "q15_s04",
-            "en": "Support the woman's informed choice after the monitoring options are discussed.",
-            "zh": "在讨论监护选项后，支持产妇作出知情选择。",
-            "selectable": true
-          },
-          {
-            "id": "q15_s05",
-            "en": "Continue reassessing maternal observations, the fetal tracing, and other risk factors.",
-            "zh": "继续重新评估产妇观察结果、胎心监护以及其他风险因素。",
             "selectable": true
           },
           {
@@ -123022,15 +122998,39 @@
             "selectable": true
           },
           {
+            "id": "q15_s01",
+            "en": "Characterize and document the meconium finding.",
+            "zh": "描述并记录胎粪情况。",
+            "selectable": true
+          },
+          {
+            "id": "q15_s03",
+            "en": "Explain the increased risk and offer continuous cardiotocography (CTG), discussing the options with the woman.",
+            "zh": "说明风险增加，向产妇提出连续胎心宫缩监护（CTG）的建议，并与她讨论可选方案。",
+            "selectable": true
+          },
+          {
             "id": "q15_s07",
             "en": "Continue the prior monitoring plan without discussing the new meconium finding or CTG option.",
             "zh": "不讨论新出现的胎粪或连续CTG选项，直接维持原监护计划。",
             "selectable": true
           },
           {
+            "id": "q15_s05",
+            "en": "Continue reassessing maternal observations, the fetal tracing, and other risk factors.",
+            "zh": "继续重新评估产妇观察结果、胎心监护以及其他风险因素。",
+            "selectable": true
+          },
+          {
             "id": "q15_s08",
             "en": "Ignore any later fetal-tracing change because the tracing is normal now.",
             "zh": "因为当前胎心监护正常，所以忽略以后出现的任何监护变化。",
+            "selectable": true
+          },
+          {
+            "id": "q15_s04",
+            "en": "Support the woman's informed choice after the monitoring options are discussed.",
+            "zh": "在讨论监护选项后，支持产妇作出知情选择。",
             "selectable": true
           }
         ],
@@ -123044,8 +123044,8 @@
       },
       "rationale": {
         "correct": {
-          "en": "New meconium should be characterized and incorporated into a full maternal-fetal risk assessment. The woman should receive an explanation of the increased risk and a discussion of continuous CTG, retain informed choice, and continue to be reassessed. Meconium alone does not mandate emergency cesarean birth.",
-          "zh": "新出现的胎粪应被描述，并纳入全面的母胎风险评估。应向产妇说明风险增加并讨论连续CTG，同时保留其知情选择，并持续重新评估。仅有胎粪并不自动要求紧急剖宫产。"
+          "en": "New meconium should be characterized and incorporated into a full maternal-fetal risk assessment. The woman should receive an explanation of the increased risk and a discussion of continuous CTG, retain informed choice, and continue to be reassessed. Meconium alone does not mandate emergency cesarean birth. These steps follow NICE NG229 (Fetal monitoring in labour).",
+          "zh": "新出现的胎粪应被描述，并纳入全面的母胎风险评估。应向产妇说明风险增加并讨论连续CTG，同时保留其知情选择，并持续重新评估。仅有胎粪并不自动要求紧急剖宫产。上述做法符合 NICE NG229《产程胎儿监护》指南。"
         },
         "byChoice": [
           {
@@ -123060,8 +123060,8 @@
           },
           {
             "refId": "q15_s03",
-            "en": "The guideline calls for explaining the increased risk and discussing continuous CTG monitoring.",
-            "zh": "指南要求说明风险增加，并讨论连续CTG监护。"
+            "en": "NICE NG229 recommends offering continuous CTG and discussing monitoring choices.",
+            "zh": "NICE NG229 指南建议向产妇提供连续胎心宫缩监护的选择，并与她讨论监护方式。"
           },
           {
             "refId": "q15_s04",
