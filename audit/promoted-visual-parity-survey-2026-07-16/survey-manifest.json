@@ -23,7 +23,7 @@
       "visual-canonical.json",
       "vitals-canonical.json"
     ],
-    "records": 196,
+    "records": 195,
     "registeredKinds": 12,
     "representedKinds": 12
   },
@@ -39,11 +39,11 @@
       "lab_trend": 20,
       "mar": 11,
       "medication_label": 13,
-      "rhythm_strip": 47,
+      "rhythm_strip": 46,
       "vitals_trend": 29
     },
     "byLocation": {
-      "question": 192,
+      "question": 191,
       "questionRationale": 0,
       "caseExhibit": 1,
       "caseStageExhibit": 1,
@@ -132,7 +132,7 @@
         "caseQuestionRationale": 0
       },
       "rhythm_strip": {
-        "question": 44,
+        "question": 43,
         "questionRationale": 0,
         "caseExhibit": 1,
         "caseStageExhibit": 0,
@@ -149,7 +149,7 @@
       }
     },
     "byTier": {
-      "calibrated-tracing": 78,
+      "calibrated-tracing": 77,
       "load-bearing-arithmetic": 50,
       "chart-trend": 53,
       "spatial-anatomical": 18,
@@ -1532,31 +1532,6 @@
       "recognizedKeyedCells": []
     },
     {
-      "parityId": "ekg_b1_mc_08",
-      "kind": "rhythm_strip",
-      "location": "question",
-      "bank": "visual-canonical.json",
-      "parentQuestionId": "ekg_b1_mc_08",
-      "ownerId": "ekg_b1_mc_08",
-      "carrierQuestionId": "ekg_b1_mc_08",
-      "carrierRoute": "top-level-question",
-      "rendererModule": "src/visuals/kinds/rhythmStrip/index.ts",
-      "proposedTiers": [
-        "calibrated-tracing"
-      ],
-      "renderDeterministic": true,
-      "renderError": null,
-      "selfCheckErrors": [],
-      "declaredKeyedPresent": false,
-      "recognizedProofSurfaces": [],
-      "recognizedDerivedKeys": [],
-      "recognizedKeyedSettings": [],
-      "recognizedExpectedTrendCount": 0,
-      "recognizedCrossover": false,
-      "recognizedKeyedRelationship": false,
-      "recognizedKeyedCells": []
-    },
-    {
       "parityId": "ekg_b1_mc_10",
       "kind": "rhythm_strip",
       "location": "question",
@@ -1589,6 +1564,31 @@
       "parentQuestionId": "ekg_b1_sata_03",
       "ownerId": "ekg_b1_sata_03",
       "carrierQuestionId": "ekg_b1_sata_03",
+      "carrierRoute": "top-level-question",
+      "rendererModule": "src/visuals/kinds/rhythmStrip/index.ts",
+      "proposedTiers": [
+        "calibrated-tracing"
+      ],
+      "renderDeterministic": true,
+      "renderError": null,
+      "selfCheckErrors": [],
+      "declaredKeyedPresent": false,
+      "recognizedProofSurfaces": [],
+      "recognizedDerivedKeys": [],
+      "recognizedKeyedSettings": [],
+      "recognizedExpectedTrendCount": 0,
+      "recognizedCrossover": false,
+      "recognizedKeyedRelationship": false,
+      "recognizedKeyedCells": []
+    },
+    {
+      "parityId": "ekg_b1_sata_07",
+      "kind": "rhythm_strip",
+      "location": "question",
+      "bank": "visual-canonical.json",
+      "parentQuestionId": "ekg_b1_sata_07",
+      "ownerId": "ekg_b1_sata_07",
+      "carrierQuestionId": "ekg_b1_sata_07",
       "carrierRoute": "top-level-question",
       "rendererModule": "src/visuals/kinds/rhythmStrip/index.ts",
       "proposedTiers": [
@@ -1864,31 +1864,6 @@
       "parentQuestionId": "ekg_b3_mc_01",
       "ownerId": "ekg_b3_mc_01",
       "carrierQuestionId": "ekg_b3_mc_01",
-      "carrierRoute": "top-level-question",
-      "rendererModule": "src/visuals/kinds/rhythmStrip/index.ts",
-      "proposedTiers": [
-        "calibrated-tracing"
-      ],
-      "renderDeterministic": true,
-      "renderError": null,
-      "selfCheckErrors": [],
-      "declaredKeyedPresent": false,
-      "recognizedProofSurfaces": [],
-      "recognizedDerivedKeys": [],
-      "recognizedKeyedSettings": [],
-      "recognizedExpectedTrendCount": 0,
-      "recognizedCrossover": false,
-      "recognizedKeyedRelationship": false,
-      "recognizedKeyedCells": []
-    },
-    {
-      "parityId": "ekg_b3_mc_02",
-      "kind": "rhythm_strip",
-      "location": "question",
-      "bank": "visual-canonical.json",
-      "parentQuestionId": "ekg_b3_mc_02",
-      "ownerId": "ekg_b3_mc_02",
-      "carrierQuestionId": "ekg_b3_mc_02",
       "carrierRoute": "top-level-question",
       "rendererModule": "src/visuals/kinds/rhythmStrip/index.ts",
       "proposedTiers": [

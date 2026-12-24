@@ -2,8 +2,8 @@
 
 # NCLEX Bank Census
 
-Generated: 2026-12-24T02:11:36.934Z
-Input Git SHA: f8c984ce1b428954b8f8800c1be004d8efb3e56d
+Generated: 2026-12-24T03:20:38.936Z
+Input Git SHA: 819ffb0c357cd95eec3a5f7eeb226fd9b6659968
 
 ## Session-Unit Inventory and Delivery Capacity
 
@@ -53,7 +53,7 @@ Population basis: top-level delivery units. Category, topic, item-type, and diff
 - Basic Care and Comfort: Nutritional & Fluid Support (58), Elimination & Comfort (35), Mobility & Immobility (33), Palliative & Supportive Care (25), Sleep & Rest (19), Skin & Wound Care (17)
 - Pharmacological and Parenteral Therapies: Medication Safety & Admin (94), Dosage Calculations (56), Anticoagulant Therapy (47), Cardiovascular & Endocrine Medications (44), Psychotropic Medications (25), Parenteral Nutrition (24), Burn Management (16), IV Fluid Calculations (11), Transfusion & Blood Products (7), Laboratory & Diagnostic Tests (1)
 - Reduction of Risk Potential: Procedural Complications & Dialysis (61), Laboratory & Diagnostic Tests (51), Perioperative Care (43), Intrapartum Fetal Monitoring (18), ABG & Acid-Base Interpretation (17), Maternal-Newborn Care & Teaching (9), Burn Management (7), Oncology & Immunotherapy Complications (4), Skin & Wound Care (3), Transfusion & Blood Products (1)
-- Physiological Adaptation: Cardiovascular Disorders (95), Endocrine & Neurological Disorders (51), Renal & Gastrointestinal Disorders (47), Respiratory & Infectious Disorders (43), Electrolyte Imbalances (32), Sepsis & Septic Shock (21), Diabetic Ketoacidosis (DKA) (19), Oncology & Immunotherapy Complications (13), Burn Management (10), Maternal-Newborn Care & Teaching (8)
+- Physiological Adaptation: Cardiovascular Disorders (95), Endocrine & Neurological Disorders (51), Renal & Gastrointestinal Disorders (48), Respiratory & Infectious Disorders (43), Electrolyte Imbalances (31), Sepsis & Septic Shock (21), Diabetic Ketoacidosis (DKA) (19), Oncology & Immunotherapy Complications (13), Burn Management (10), Maternal-Newborn Care & Teaching (8)
 
 ### Session-Unit Item-Type Inventory
 
@@ -291,7 +291,7 @@ Population basis: standalone top-level questions plus embedded case-study questi
 - Basic Care and Comfort: Nutritional & Fluid Support (67), Mobility & Immobility (46), Elimination & Comfort (44), Palliative & Supportive Care (30), Sleep & Rest (26), Skin & Wound Care (23)
 - Pharmacological and Parenteral Therapies: Medication Safety & Admin (120), Dosage Calculations (71), Anticoagulant Therapy (57), Cardiovascular & Endocrine Medications (56), Psychotropic Medications (37), Parenteral Nutrition (30), Burn Management (17), IV Fluid Calculations (12), Transfusion & Blood Products (8), Laboratory & Diagnostic Tests (2)
 - Reduction of Risk Potential: Laboratory & Diagnostic Tests (82), Procedural Complications & Dialysis (64), Perioperative Care (54), Intrapartum Fetal Monitoring (22), ABG & Acid-Base Interpretation (21), Maternal-Newborn Care & Teaching (12), Burn Management (8), Oncology & Immunotherapy Complications (7), Skin & Wound Care (3), Transfusion & Blood Products (1)
-- Physiological Adaptation: Cardiovascular Disorders (111), Endocrine & Neurological Disorders (66), Renal & Gastrointestinal Disorders (63), Electrolyte Imbalances (54), Respiratory & Infectious Disorders (50), Sepsis & Septic Shock (29), Oncology & Immunotherapy Complications (28), Diabetic Ketoacidosis (DKA) (22), Maternal-Newborn Care & Teaching (13), Burn Management (12)
+- Physiological Adaptation: Cardiovascular Disorders (111), Endocrine & Neurological Disorders (66), Renal & Gastrointestinal Disorders (64), Electrolyte Imbalances (53), Respiratory & Infectious Disorders (50), Sepsis & Septic Shock (29), Oncology & Immunotherapy Complications (28), Diabetic Ketoacidosis (DKA) (22), Maternal-Newborn Care & Teaching (13), Burn Management (12)
 
 ### Scored-Leaf Item-Type Distribution
 
@@ -376,7 +376,7 @@ AVOID_TOPICS:
 
 Population basis: independent recursive traversal of question-level visuals, case exhibits, staged case exhibits, and embedded-leaf visuals. This section uses neither the session-unit nor scored-leaf denominator.
 
-Total visual artifacts: 196
+Total visual artifacts: 194
 
 ### Visual Artifacts by Kind
 
@@ -390,7 +390,7 @@ Total visual artifacts: 196
 - lab_trend: 20 (gpt_u3_labtrend_2026_06_09_b_cloze_inr_amiodarone_09, gpt_u3_labtrend_2026_06_09_b_cloze_sodium_overcorrection_08, gpt_u3_labtrend_2026_06_09_b_fib_creatinine_increase_10, gpt_u3_labtrend_2026_06_09_b_matrix_dka_potassium_glucose_04, gpt_u3_labtrend_2026_06_09_b_matrix_neutropenia_wbc_05, …+15)
 - mar: 11 (gpt_fresh_2026_06_22_vis_01, gpt_fresh_2026_06_22_vis_05, gpt_fresh_2026_06_22_vis_06, mar_acetaminophen_duplicate_products_04, mar_av_nodal_blockers_1600_01, …+6)
 - medication_label: 13 (gpt_fresh_2026_06_22_vis_02, gpt_fresh_2026_06_22_vis_03, gpt_fresh_2026_06_22_vis_07, gpt_visual_smoke_2026_06_12_fib_medlabel_heparin_rate_07, gpt_visual_smoke_2026_06_12_mc_medlabel_tablet_quantity_08, …+8)
-- rhythm_strip: 47 (ekg_b1_matrix_09, ekg_b1_mc_01, ekg_b1_mc_02, ekg_b1_mc_04, ekg_b1_mc_05, …+42)
+- rhythm_strip: 45 (ekg_b1_matrix_09, ekg_b1_mc_01, ekg_b1_mc_02, ekg_b1_mc_04, ekg_b1_mc_05, …+40)
 - vitals_trend: 29 (cs_thyroid_storm_main, vit_01, vit_02, vit_03, vit_04, …+24)
 
 ### Rhythm Subtype Artifacts
@@ -398,14 +398,14 @@ Total visual artifacts: 196
 - afib: 6
 - aflutter: 2
 - asystole: 4
-- avb_1: 3
+- avb_1: 2
 - avb_2_mobitz1: 2
 - avb_2_mobitz2: 2
 - avb_3: 2
 - pvc: 3
 - sinus: 4
 - sinus_brady: 6
-- sinus_tach: 3
+- sinus_tach: 2
 - svt: 3
 - vfib: 3
 - vtach: 4
