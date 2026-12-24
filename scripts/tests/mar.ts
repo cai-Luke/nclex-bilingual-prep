@@ -271,12 +271,23 @@ assert(nestedViewports(contained).every(viewport => viewport.overflow === "hidde
 assert(!contained.includes("<clipPath"), "contained table must not emit clip IDs");
 
 const css = readFileSync(new URL("../../src/styles.css", import.meta.url), "utf8");
-for (const selector of [".rhythm-strip-svg.vis-mar svg", ".visual-focus-body .rhythm-strip-svg.vis-mar svg"]) {
+const cssBlock = (selector: string) => {
   const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const block = css.match(new RegExp(`${escaped}\\s*\\{([^}]*)\\}`))?.[1];
   assert(block, `${selector} CSS block must exist`);
-  assert(/width:\s*auto;/.test(block) && /min-width:\s*600px;/.test(block) && /max-width:\s*none;/.test(block), `${selector} must preserve intrinsic MAR width`);
-}
+  return block!;
+};
+// Ordinary card: the MAR keeps its emitted intrinsic size and scrolls when narrower.
+const ordinaryMar = cssBlock(".rhythm-strip-svg.vis-mar svg");
+assert(/width:\s*auto;/.test(ordinaryMar) && /min-width:\s*600px;/.test(ordinaryMar) && /max-width:\s*none;/.test(ordinaryMar), "ordinary MAR must preserve intrinsic MAR width");
+// Focus mode magnifies to the dialog width but never compresses below the emitted canvas width.
+const focusMar = cssBlock(".visual-focus-body .rhythm-strip-svg.vis-mar svg");
+assert(/(^|[^-])width:\s*100%;/.test(focusMar), "focus MAR must fill the dialog width");
+assert(/min-width:\s*var\(--mar-intrinsic-width,\s*600px\);/.test(focusMar), "focus MAR must never shrink below the emitted canvas width");
+assert(/max-width:\s*max\(75rem,\s*var\(--mar-intrinsic-width,\s*600px\)\);/.test(focusMar), "focus MAR cap must never be below the emitted canvas width");
+assert(/height:\s*auto;/.test(focusMar), "focus MAR must scale height with width");
+const stimulus = readFileSync(new URL("../../src/visuals/VisualStimulus.tsx", import.meta.url), "utf8");
+assert(stimulus.includes('"--mar-intrinsic-width"'), "VisualStimulus must expose the emitted MAR canvas width");
 assert(css.endsWith("\n"), "styles.css must retain its final newline");
 pass("frozen legacy SVG, variable measurement, containment, and ordinary/focus CSS width contracts verified");
 
