@@ -1,0 +1,54 @@
+{
+  "added": [],
+  "arithmeticEvidence": [],
+  "beforeRef": "f8c984ce1b428954b8f8800c1be004d8efb3e56d",
+  "changed": [],
+  "generatedAt": "2026-12-24T01:56:48.040Z",
+  "inputGitSha": "b14736682d6a3abdaac5874604ac46f6f28ac9b8",
+  "reason": "MAINT-2026-12-24-FB01-W18-S21-SAFETY: rhythm strips removed from ekg_b1_mc_08 (Q37) and ekg_b3_mc_02 (Q7), text-only per Pro adjudication",
+  "removed": [
+    {
+      "bank": "visual-canonical.json",
+      "before": "08085256a556adc696ff456413528097ef36d125f50afe93a86115e51341ff57",
+      "cause": "content",
+      "kind": "rhythm_strip",
+      "location": "question",
+      "parityId": "ekg_b1_mc_08",
+      "priorProofSurface": [
+        "universal_self_check"
+      ],
+      "removalReason": "record removed from banks/visual-canonical.json"
+    },
+    {
+      "bank": "visual-canonical.json",
+      "before": "c59ed48ef55c6311cd0b883877c8ac3330f4f854eb11c2f0e900c1007f3d6cc5",
+      "cause": "content",
+      "kind": "rhythm_strip",
+      "location": "question",
+      "parityId": "ekg_b3_mc_02",
+      "priorProofSurface": [
+        "universal_self_check"
+      ],
+      "removalReason": "record removed from banks/visual-canonical.json"
+    }
+  ],
+  "scope": [
+    "rhythm_strip"
+  ],
+  "totals": {
+    "added": 0,
+    "changed": 0,
+    "removed": 2,
+    "unchangedTotal": 195
+  },
+  "visualReview": {
+    "certificationRequired": true,
+    "contactSheet": "audit/visual-parity-rebaseline-2026-12-24T01-56-48-040Z/rendered/contact-sheet.png",
+    "sampleRule": "all tracing deltas",
+    "sampledParityIds": [
+      "ekg_b1_mc_08",
+      "ekg_b3_mc_02"
+    ],
+    "totalTracingDeltas": 2
+  }
+}

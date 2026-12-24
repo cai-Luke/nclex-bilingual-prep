@@ -262,7 +262,7 @@ assert.equal(survey.population.scannedBanks, 13);
 assert.equal(survey.population.banksWithVisuals, 13);
 assert.equal(survey.population.scannedBankFiles.length, 13);
 assert.deepEqual(survey.population.scannedBankFiles, [...survey.population.scannedBankFiles].sort());
-assert.equal(survey.population.records, 197);
+assert.equal(survey.population.records, 195);
 assert.equal(survey.population.registeredKinds, 12);
 assert.equal(survey.findings.identityCollisions.length, 0);
 assert.equal(survey.findings.selfCheckFailures.length, 0);
@@ -273,7 +273,7 @@ assert.equal(survey.findings.ioTrendRecordsWithoutProof.length, 0);
 assert.equal(survey.findings.marRecordsWithoutProof.length, 0);
 assert.deepEqual(survey.findings.unclassifiedKinds, []);
 assert.deepEqual(survey.counts.byLocation, {
-  question: 193,
+  question: 191,
   questionRationale: 0,
   caseExhibit: 1,
   caseStageExhibit: 1,
