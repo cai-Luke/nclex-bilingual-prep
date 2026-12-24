@@ -1,5 +1,5 @@
 import { chromium } from 'playwright';
-// usage: KEY="opt text" rc.mjs <distIndexUrl> <outPrefix> <questionId> <expectText...>
+// usage (a leading ! marks a string that must be ABSENT after submit): KEY="opt text" rc.mjs <distIndexUrl> <outPrefix> <questionId> <expectText...>
 const [url, out, qid, ...expect] = process.argv.slice(2);
 const b = await chromium.launch({ args: ['--allow-file-access-from-files'] });
 const p = await (await b.newContext({ viewport:{width:1280,height:900} })).newPage();
@@ -12,6 +12,22 @@ await p.locator('.preview-controls label:has-text("Question") select').selectOpt
 await p.waitForTimeout(300);
 if (process.env.PART) { await p.locator('.preview-case-controls select').selectOption(process.env.PART); await p.waitForTimeout(300); }
 const canvas = p.locator('.preview-canvas');
+// PRE=1: also capture the pre-submit view (with ZH revealed) before answering.
+if (process.env.PRE) {
+  const z = canvas.getByText('需要中文', {exact:true}); for (let i = (await z.count()) - 1; i >= 0; i--) { try { await z.nth(i).click({timeout:2000}); } catch {} }
+  try { await canvas.getByRole('button', { name: /Show full Chinese/ }).first().click({timeout:2000}); } catch {}
+  await p.waitForTimeout(300);
+  const pre = await canvas.innerText();
+  await p.screenshot({path:`${out}-${qid}-pre.png`, fullPage:true});
+  console.log(qid, '| pre-submit expected:', JSON.stringify(expect.filter(e=>!e.startsWith('!')).map(e=>[e, pre.includes(e)])));
+}
+// MATRIX="2,3,3,1,1": 1-based display column to click in each row, then Submit.
+if (process.env.MATRIX) {
+  const rows = canvas.locator('.matrix-table tbody tr'); const picks = process.env.MATRIX.split(',').map(Number);
+  for (let i=0;i<picks.length;i++) { await rows.nth(i).locator('td button').nth(picks[i]-1).click(); await p.waitForTimeout(100); }
+  await canvas.getByRole('button', { name: /Submit/ }).click();
+  await p.waitForTimeout(400);
+}
 if (process.env.KEYSEL) {
   const sels = p.locator('.question-card select');
   const labs = process.env.KEYSEL.split('||');
@@ -44,5 +60,5 @@ await p.waitForTimeout(300);
 const txt = await canvas.innerText();
 await p.screenshot({path:`${out}-${qid}.png`, fullPage:true});
 const status = (txt.match(/\b(Full marks|Correct|Incorrect|Partially correct)[^\n]*/)||[''])[0];
-console.log(qid, '| result:', status, '| expected strings:', JSON.stringify(expect.map(e=>[e, txt.includes(e)])));
+console.log(qid, '| result:', status, '| expected strings:', JSON.stringify(expect.map(e=>e.startsWith('!') ? [e, !txt.includes(e.slice(1))] : [e, txt.includes(e)])));
 await b.close();
