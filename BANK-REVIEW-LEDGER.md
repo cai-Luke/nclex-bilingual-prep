@@ -6520,3 +6520,20 @@ Patches: [gpt](scripts/patches/2026-12-24-fb01-w20-s24-mech-gpt.ts) (9 ops), [ge
 - Changed records versus base: exactly Q30 (gpt) and Q17, Q56, Q45 (gemini). Census: Q45 topic counts only.
 - **Evidence (r2):** history-check ALL PASS on the 4 records; exhaustive response sets Q30 32/32, Q17 31/31, Q56 31/31, Q45 81/81 score identically. Only Q30's fingerprint changes (`41ce3504da18a495` → `42336fb762510c96`). The bowtie identity limitation the reviewer noted no longer applies, since no bowtie record is in scope. Captures `r2-<id>-pre.png` and `r2-<id>.png` (card only, sticky header hidden, ZH revealed) for all four records: Q30 five clients, 5 of 5; Q17 no segment IDs, BP 112/68, 3 of 3; Q56 new strategy and A feedback EN/ZH, old wording absent, 4 of 4; Q45 new topic visible pre-submit, 4 of 4.
 
+
+## MAINT-2026-12-24-FB01-S24-INJ01-BLEB — injection_site `_01` rationale claims a bleb the diagram does not show (1 record, key unchanged)
+
+Source: s24 Q33 sibling review. Neon cleared the injection-site siblings as guided, and Workasaurus asked that the rendered `_01` be inspected before the false bleb claim is repaired (Luke relay, 2026-12-24 23:02Z), then that it go as a separate isolated draft (23:14Z). Base: live `c9c00cbcc9428eaa22dced9b0358d6c2456da388`. Producer: Claude. It needs an independent non-Claude exact-head review before Luke's merge clearance.
+
+**Render evidence.** The `injection_site` renderer (`src/visuals/kinds/injection_site/index.ts`, `renderInjectionSite`) draws only the layer bands, an optional blood channel (intravenous only), the needle, the syringe barrel and a 3.5-unit tip dot. It has no bleb or wheal element. The live capture of `_01` (intradermal) in this folder shows the tip in the dermis and no raised skin surface.
+
+- **`gpt_injection_smoke_2026_06_15_mc_intradermal_01`** (gpt, single best answer):
+  - **Rationale.correct.** "…with the tip in the dermis and a small bleb is consistent with intradermal administration" (并出现小皮丘) becomes "A shallow needle angle with the tip in the dermis, just below the epidermis, is consistent with intradermal administration." (针头角度很浅，针尖位于表皮下方的真皮层，符合皮内给药。)
+  - **Glossary.** The "Bleb / 皮丘" entry is removed, since the term no longer appears in the item.
+  - **Unchanged:** stem, options, option order, per-choice feedback, strategy, visual spec and the key (A, Intradermal).
+
+Patch: [gpt](scripts/patches/2026-12-24-fb01-s24-inj01-bleb-gpt.ts) (3 ops), generated against `c9c00cb`.
+
+**Evidence** in `docs/evidence/MAINT-2026-12-24-FB01-S24-INJ01-BLEB/`: history check ALL PASS (exhaustive 4/4 response sets score identically; the fingerprint `8a0d7c2cd259d7b5` is unchanged because only rationale and glossary text changed). Pre- and post-submit captures with ZH shown confirm the new text and that no "bleb" or 皮丘 appears.
+
+**Not in this PR.** Siblings `_02` and `_05` (redesign held for Luke, D4), and the other s24 holds.
