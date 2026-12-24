@@ -6385,3 +6385,25 @@ This entry is review only. It is not merge approval; Luke's separate merge clear
 - The [r2 gemini patch](scripts/patches/2026-12-24-fb01-w18-s21-cues-r2-gemini.ts) replaces only `gemini_jun05_b_cloze_dysphagia_19.rationale.byChoice[refId=1].zh`, so the bolus passes through the pharynx into the esophagus rather than "通过喉部". EN, the 收下颌 option and scoring are unchanged.
 - Fingerprints are unchanged from r1 (Q55 `0d53711aae8c731b`, Q8 `306f849288cb78d3`). The history-check was rerun and its output is identical: 36 PASS lines plus ALL PASS. Renders `r2-ekg_b1_sata_07.png` and `r2-gemini_jun05_b_cloze_dysphagia_19.png` show the new EN and ZH after submit.
 - Visual counts on this branch are unchanged by r2 (196 combined). Integration with #200 must regenerate the pins against the preceding revision (expected 194 combined, 190 question-level, 45 rhythm strips).
+
+## MAINT-2026-12-24-FB01-W19-S22-MECH — s22 mechanical batch (7 records, keys unchanged)
+
+Source: Gemini finder run `fb01-w19-gagent-s22` (credited 67/67), dispositions `triage/wave-19/GAGENT-S22-DISPOSITIONS.md` §B. Luke authorized this bounded bank-only draft on 2026-12-24 03:45Z. Base: live `530422caaa93377570ffecce8b48a39f0f123e88`. Producer: Claude. It needs an independent non-Claude exact-head review before Luke's merge clearance.
+
+- **Q47 `gpt_case_svc_syndrome_01_bowtie`** (gpt): the stem never says lowering the head of bed caused desaturation or that symptoms worsen with position. Removed "and previously caused desaturation in this client" from `act_lower_hob` feedback and "positional worsening" from `cond_svc_airway` feedback, EN and ZH (4 ops, [patch](scripts/patches/2026-12-24-fb01-w19-s22-mech-gpt.ts)). Key, tokens and the rest of the text unchanged.
+- **Q25 `gemini_c10_05`** (gemini): `dropdowns[1].options[o2].zh` 趋势伦伯卧位 → 特伦德伦堡卧位, matching the bank's existing usage; （头低脚高位） kept ([patch](scripts/patches/2026-12-24-fb01-w19-s22-mech-gemini.ts)). Option ID and key unchanged; the fingerprint changes because option text is part of it.
+- **Topic-only moves**, no other field touched:
+  - Q12 `ekg_b3_mc_09`, Q42 `ekg_b4_sata_09`, Q48 `ekg_pacer_failure_to_capture_2026_07_01`: Electrolyte Imbalances → Cardiovascular Disorders ([patch](scripts/patches/2026-12-24-fb01-w19-s22-mech-visual.ts)).
+  - Q23 `gpt_case_gbs_respiratory_compromise_01_bowtie`: Cardiovascular Disorders → Endocrine & Neurological Disorders ([patch](scripts/patches/2026-12-24-fb01-w19-s22-mech-hard-cases.ts)).
+  - Q56 `gemini_c7_01` (lithium): Cardiovascular & Endocrine Medications → Psychotropic Medications (gemini patch).
+
+**Evidence** in `docs/evidence/MAINT-2026-12-24-FB01-W19-S22-MECH/`: history-check ALL PASS (only Q25's fingerprint changes; nothing regraded), Preview Lab renders for Q47 and Q25 after submit.
+
+**Census** regenerated (topic counts only). Gate: `tsc -b`, validate-bank on all canonicals, the `npm run -s test:*` suite, `test-visuals`, and `npm run -s audit` → GATE PASSED (warnings present).
+
+**Not in this PR.** Q62 and Q65 clinical calls and the s21 Q8 EN residual (with Astra Pro). Q12/Q42 strip necessity and caption cue, Q23 stem cue and the Q1/Q5/Q10 protocol-in-stem cues (construction list). Q31 FHR axis render. Q37 topic (needs a category change). The answered-matrix overflow is a separate UI-only draft.
+
+**r2 (MAINT-2026-12-24-FB01-W19-S22-MECH).** The independent exact-head review of r1 `81ecaa61193fd460a6f82d401ad23fed76c2de4a` (relayed by Luke 2026-12-24 03:58Z) ACCEPTED the six other records and the four Q47 deletions, and RETURNED one same-class residual in Q47.
+- The [r2 patch](scripts/patches/2026-12-24-fb01-w19-s22-mech-r2-gpt.ts) replaces `gpt_case_svc_syndrome_01_bowtie.rationale.byChoice[refId=cond_heart_failure].en` and `.zh` with the reviewer's text verbatim. The old text asserted "no crackles or lower-extremity edema", which the stem never gives. Key and tokens are unchanged.
+- The branch also merges main `a1e2480` (#205, CSS only); no bank, ledger or census overlap.
+- History-check rerun: identical to r1 (Q47's fingerprint unchanged). Render `r2-gpt_case_svc_syndrome_01_bowtie.png` shows the new EN and ZH after submit.
