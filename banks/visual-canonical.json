@@ -1088,20 +1088,8 @@
       "topic": "Renal & Gastrointestinal Disorders",
       "difficulty": "medium",
       "stem": {
-        "en": "The nurse is caring for a client who was admitted with severe gastroenteritis, vomiting, and diarrhea. The client's ECG shows the following rhythm at a rate of 125 beats per minute. The client is dizzy and has dry mucous membranes with a blood pressure of 88/50 mmHg. Which prescription should the nurse implement first?",
-        "zh": "护士正在护理一名因严重胃肠炎、呕吐和腹泻入院的患者。患者心电图显示以下心律，心率为每分钟125次。患者感到头晕，黏膜干燥，血压为88/50 mmHg。护士首先应该执行哪项医嘱？"
-      },
-      "visual": {
-        "kind": "rhythm_strip",
-        "rhythm": "sinus_tach",
-        "rateBpm": 125,
-        "durationSec": 6,
-        "seed": 108,
-        "calibrationPulse": true,
-        "caption": {
-          "en": "Lead II rhythm strip on telemetry",
-          "zh": "遥测监护上的II导联心律条图"
-        }
+        "en": "An adult with severe gastroenteritis, vomiting and diarrhea has no known heart or kidney failure. The emergency team is at the bedside. The monitor shows sinus tachycardia at 125 beats/min. The client is dizzy and has dry mucous membranes with a blood pressure of 88/50 mmHg. Which prescription should the nurse implement first?",
+        "zh": "一名成人因严重胃肠炎出现呕吐和腹泻，无已知心力衰竭或肾衰竭。急救团队已到床旁。监护仪显示窦性心动过速，心率 125 次/分。患者感到头晕，黏膜干燥，血压为88/50 mmHg。护士首先应该执行哪项医嘱？"
       },
       "options": [
         {
@@ -1116,8 +1104,8 @@
         },
         {
           "id": "D",
-          "en": "Infuse 0.9% normal saline at 250 mL/hour",
-          "zh": "以每小时 250 mL 的速度输注 0.9% 生理盐水"
+          "en": "Give 500 mL of 0.9% sodium chloride IV over less than 15 minutes, then reassess perfusion and signs of fluid overload.",
+          "zh": "在不到 15 分钟内静脉快速输注 0.9% 氯化钠溶液 500 mL，随后复评灌注及有无液体过负荷表现。"
         },
         {
           "id": "A",
@@ -1130,24 +1118,24 @@
       ],
       "rationale": {
         "correct": {
-          "en": "The client is showing signs of hypovolemic shock (dizziness, dry mucous membranes, low blood pressure) secondary to fluid loss from gastroenteritis. The sinus tachycardia is a compensatory physiological response to maintain cardiac output. The correct primary action is volume resuscitation using isotonic IV fluids (0.9% normal saline). Lowering the heart rate pharmacologically with a beta-blocker (metoprolol) would destroy the compensatory mechanism and cause severe hemodynamic collapse.",
-          "zh": "患者表现出继发于胃肠炎体液丢失的低容量性休克体征（头晕、黏膜干燥、低血压）。窦性心动过速是维持心输出量的代偿性生理反应。正确的首要措施是使用等渗静脉液体（0.9%生理盐水）进行容量复苏。若使用β受体阻滞剂（美托洛尔）进行药物降心率，会破坏这一代偿机制并导致严重的血流动力学崩溃。"
+          "en": "Fluid losses and hypotension suggest hypovolemic shock. Begin rapid isotonic crystalloid resuscitation with close monitoring. Reassess blood pressure, perfusion and breathing after the bolus. Slowing compensatory tachycardia with metoprolol could worsen hypotension.",
+          "zh": "大量失液伴低血压提示低血容量性休克。应在密切监测下快速输注等渗晶体液复苏，快速补液后复评血压、灌注和呼吸。用美托洛尔减慢代偿性心动过速可能加重低血压。"
         },
         "byChoice": [
           {
             "refId": "B",
-            "en": "Administering a beta-blocker like metoprolol would block the compensatory tachycardia, leading to severe hypotension and hypoperfusion in a hypovolemic client.",
-            "zh": "静脉注射像美托洛尔这样的β受体阻滞剂会阻断代偿性心动过速，导致低血容量患者出现严重的低血压和灌注不足。"
+            "en": "Slowing compensatory tachycardia with metoprolol could worsen hypotension.",
+            "zh": "用美托洛尔减慢代偿性心动过速可能加重低血压。"
           },
           {
             "refId": "D",
-            "en": "Correct. The primary treatment for sinus tachycardia secondary to hypovolemia is fluid resuscitation to restore vascular volume.",
-            "zh": "正确。继发于低血容量的窦性心动过速的首要治疗是进行液体复苏以恢复血管内容量。"
+            "en": "Fluid losses and hypotension suggest hypovolemic shock. Begin rapid isotonic crystalloid resuscitation with close monitoring. Reassess blood pressure, perfusion and breathing after the bolus.",
+            "zh": "大量失液伴低血压提示低血容量性休克。应在密切监测下快速输注等渗晶体液复苏，快速补液后复评血压、灌注和呼吸。"
           },
           {
             "refId": "C",
-            "en": "Synchronized cardioversion is contraindicated for sinus tachycardia because the rhythm is a compensatory response, not an electrical reentry issue.",
-            "zh": "同步电复律是窦性心动过速的禁忌证，因为该心律是一种代偿性反应，而非电生理折返问题。"
+            "en": "Cardioversion does not treat compensatory sinus tachycardia from volume loss.",
+            "zh": "电复律不能纠正失液引起的代偿性窦性心动过速。"
           },
           {
             "refId": "A",
@@ -1163,7 +1151,7 @@
       "glossary": [
         {
           "termEn": "hypovolemic shock",
-          "termZh": "低容量性休克",
+          "termZh": "低血容量性休克",
           "defZh": "由于血管内血容量急剧减少导致组织灌注不足的休克状态"
         },
         {
@@ -2459,27 +2447,14 @@
       "topic": "Cardiovascular & Endocrine Medications",
       "difficulty": "medium",
       "stem": {
-        "en": "A client admitted with coronary artery disease has a cardiac monitor showing the following rhythm. The PR interval is 0.28 seconds. The client is alert, oriented, and denies chest pain or dizziness. The blood pressure is 128/80 mmHg. metoprolol 50 mg PO twice daily is scheduled to be given, and facility protocol requires holding AV nodal blocking agents if the PR interval exceeds 0.24 seconds. Which action should the nurse take next?",
-        "zh": "一名因冠心病入院的患者，心电监护仪显示以下心律。PR间期为0.28秒。患者意识清楚、定向力完整，否认胸痛和头晕。血压为128/80 mmHg。医嘱有美托洛尔 50 mg 口服 每日两次需发放，并且医院方案要求若PR间期超过0.24秒则停用房室结阻滞剂。护士下一步应采取哪项行动？"
-      },
-      "visual": {
-        "kind": "rhythm_strip",
-        "rhythm": "avb_1",
-        "rateBpm": 64,
-        "durationSec": 6,
-        "seed": 302,
-        "calibrationPulse": true,
-        "prSec": 0.28,
-        "caption": {
-          "en": "Stable telemetry strip on medical-surgical unit",
-          "zh": "内外科病房上稳定的遥测心电条图"
-        }
+        "en": "A client admitted with coronary artery disease has a heart rate of 64/min and a PR interval of 0.28 seconds on telemetry. The client is alert, oriented, and denies chest pain or dizziness. The blood pressure is 128/80 mmHg. Metoprolol 50 mg PO twice daily is due. Facility protocol requires holding the dose of an AV nodal blocker if the PR interval exceeds 0.24 seconds. Which action should the nurse take next?",
+        "zh": "一名因冠心病入院的患者心电监护显示心率 64 次/分，PR 间期 0.28 秒。患者意识清楚、定向力完整，否认胸痛和头晕。血压为128/80 mmHg。患者现应按医嘱口服美托洛尔 50 mg，每日两次。医院规定，若 PR 间期超过 0.24 秒，应暂缓给予本次房室结阻滞剂。护士下一步应采取哪项行动？"
       },
       "options": [
         {
           "id": "C",
           "en": "Hold the metoprolol and notify the healthcare provider",
-          "zh": "暂停使用美托洛尔并通知医生"
+          "zh": "暂缓本次美托洛尔给药并通知医生"
         },
         {
           "id": "A",
@@ -2488,8 +2463,8 @@
         },
         {
           "id": "B",
-          "en": "Prepare for transcutaneous pacemaker insertion",
-          "zh": "准备经皮起搏器植入"
+          "en": "Prepare for transcutaneous pacing.",
+          "zh": "准备进行经皮心脏起搏。"
         },
         {
           "id": "D",
@@ -2502,19 +2477,19 @@
       ],
       "rationale": {
         "correct": {
-          "en": "Beta-blockers (like metoprolol) slow conduction through the AV node and can worsen atrioventricular blocks, potentially progressing a first-degree block to a more severe second- or third-degree heart block. In a client with a documented PR interval prolongation (first-degree AV block), the nurse should hold beta-blockers and notify the provider. Pacing and atropine are not indicated because the client is hemodynamically stable and asymptomatic.",
-          "zh": "β受体阻滞剂（如美托洛尔）会减慢通过房室结的传导，可能会加重房室传导阻滞，从而可能将一度房室传导阻滞恶化为更严重的二度或三度房室传导阻滞。对于已被证实有PR间期延长（一度房室传导阻滞）的患者，护士应暂停使用β受体阻滞剂并通知医生。阿托品和起搏治疗无指征，因为患者目前血流动力学稳定且没有症状。"
+          "en": "Metoprolol slows AV nodal conduction. The PR interval of 0.28 seconds exceeds this facility's 0.24-second limit. Hold this dose and notify the prescriber. The client is stable and asymptomatic, so neither atropine nor pacing is indicated.",
+          "zh": "美托洛尔可减慢房室结传导。PR 间期为 0.28 秒，超过本院规定的 0.24 秒界值。应暂缓本次给药并通知处方医师。患者病情稳定且无症状，无需给予阿托品或起搏。"
         },
         "byChoice": [
           {
             "refId": "A",
-            "en": "Giving beta-blockers when a block already exists can worsen the conduction delay, leading to symptomatic bradycardia or complete block.",
-            "zh": "在已经存在传导阻滞时给予β受体阻滞剂会加重传导延迟，导致有症状的心动过缓或完全性阻滞。"
+            "en": "Giving this dose would violate the stated hold parameter and could further slow AV conduction.",
+            "zh": "患者的 PR 间期已超过本院规定的界值，此时仍给予美托洛尔会违反暂缓给药规定，并可能进一步减慢房室传导。"
           },
           {
             "refId": "C",
-            "en": "Correct. The nurse should withhold metoprolol because it is an AV node blocking agent that can cause progression of the heart block.",
-            "zh": "正确。护士应暂停美托洛尔，因为它是房室结阻滞剂，可导致房室传导阻滞进行性加重。"
+            "en": "Metoprolol slows AV nodal conduction. The PR interval of 0.28 seconds exceeds this facility's 0.24-second limit. Hold this dose and notify the prescriber. The client is stable and asymptomatic, so neither atropine nor pacing is indicated.",
+            "zh": "美托洛尔可减慢房室结传导。PR 间期为 0.28 秒，超过本院规定的 0.24 秒界值。应暂缓本次给药并通知处方医师。患者病情稳定且无症状，无需给予阿托品或起搏。"
           },
           {
             "refId": "B",
@@ -2529,8 +2504,8 @@
         ]
       },
       "testTakingStrategy": {
-        "en": "Identify metoprolol as a beta-blocker. Recall that beta-blockers prolong AV conduction. Since the EKG already shows a prolonged PR interval (first-degree AV block), giving the drug is unsafe. Choose the option to hold the drug and notify the provider.",
-        "zh": "识别美托洛尔为β受体阻滞剂。回忆β受体阻滞剂会延长房室传导。由于心电图已显示PR间期延长（一度房室传导阻滞），用药是不安全的。选择停药并通知医生的选项。"
+        "en": "Identify the drug's effect on conduction and compare the measured PR interval with the applicable order or protocol.",
+        "zh": "判断药物对传导的影响，并将实测 PR 间期与适用医嘱或规程中的界值比较。"
       },
       "glossary": [
         {

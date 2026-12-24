@@ -6269,6 +6269,77 @@ This entry is review only. It is not merge approval; Luke's separate merge clear
 **Independent review: final ACCEPT** (MAINT-2026-12-23-FB01-W17-S20-Q52). GPT-6.3 Astra Pro, which is non-Claude and did not write the replacement text, accepted the exact head `8e2b687018f9525787f0746f2e2f4fa929be7aed` over base `b1e318863be1d5cd5751876ea9b19b09a7be5c98` (gate 51444070485). Luke relayed the review at 2026-12-23 21:45Z, and his own check of the head deltas and gates was recorded with it. All blockers are resolved. The intermediate reorder and the final option E Chinese are correct, and all six regenerated PNGs were verified. The display mapping and scores were confirmed: ACDF displayed (ADEF stored) 4/4; ACF (ADE) 3/4; all six 2/4; ABC (ADG) 1/4; BE (GH) 0/4. Pro ran all 64 subsets and 1,957 sequences, and the fingerprint is b45d73d694fe6619. Production hydration keeps the old 0/1 and 1/1 scores and the mixed-set scores, and recovery keeps the snapshot. The history-check output was reproduced. The producer's Mac same-origin fixture at 8e2b6870 passed 115/115; Pro did not rerun it.
 This entry is review only. It is not merge approval; Luke's separate merge clearance is required.
 
+## MAINT-2026-12-24-FB01-W18-S21-SAFETY — s21 priority safety repairs (Q37, Q51, Q7, Q26, Q38, Q3, Q39)
+
+**Producer.** Claude implemented this on Luke's instruction of 2026-12-24 01:51Z: prepare tightly bounded draft bank-only PRs from the independent report's proposed text, not from Claude's own clinical judgment. **An independent exact-head review that does not involve Claude (GPT Pro or Neon) is pending.** Luke's separate merge clearance is also required. Nothing merges while a finder run is open.
+
+**Adjudication.** Workasaurus (GPT Pro) independent adjudication of `fb01-w18-claude-s21`, `WORKASAURUS-S21-INDEPENDENT-ADJUDICATION-2026-12-23.md` (sha256 `6ad8bad2977bd5700dab659a2b314661caf5d8fbd6e731d429a25dd07731156e`), sections A1, A2, A6, A8, A9, A10, A13, C2–3 and C20–21, plus the Q7 row of its ZH table. Pro reviewed the records at 78a65038; the bank is byte-identical at base f8c984ce.
+
+**Change.** Bank-only patches, whole-field `setValue` with before-values asserted: [visual](scripts/patches/2026-12-24-fb01-w18-s21-safety-visual.ts) 28 ops, [gpt](scripts/patches/2026-12-24-fb01-w18-s21-safety-gpt.ts) 35, [claude](scripts/patches/2026-12-24-fb01-w18-s21-safety-claude.ts) 18, [gemini](scripts/patches/2026-12-24-fb01-w18-s21-safety-gemini.ts) 6. **No key, option ID, token ID, item type or option order changes.**
+- **Q37 `ekg_b1_mc_08`** (A8): D becomes "Give 500 mL of 0.9% sodium chloride IV over less than 15 minutes, then reassess perfusion and signs of fluid overload." The stem now names an adult with no known heart or kidney failure, the team at the bedside, and "The monitor shows sinus tachycardia at 125 beats/min." Main, D, B and C feedback use Pro's text. Pro's main/D/B paragraph is split by sentence: D gets the fluid sentences, B gets the metoprolol sentence. **The rhythm strip is removed** (Pro's text-only option; C20–21). The glossary termZh is aligned to 低血容量性休克.
+- **Q7 `ekg_b3_mc_02`** (A2, C2–3, ZH): the stem states HR 64/min and PR 0.28 s in text and the facility's strict >0.24 s hold rule. B becomes "Prepare for transcutaneous pacing." Main and C feedback, A feedback and strategy use Pro's text. ZH uses 暂缓本次给药 in place of 停用. Option C's ZH is "暂缓本次美托洛尔给药并通知医生": Pro named the field, but the exact sentence is the producer's, so **the reviewer should confirm it.** **The rhythm strip is removed** (decorative for this medication decision).
+- **Q26 adrenal crisis cloze** (A6): main, strategy, blank 1 feedback and the cloze frame use Pro's text. 2/o1 becomes "IV hydrocortisone and isotonic fluids", and "as ordered" moves into the frame.
+- **Q38 `claude_a_sata_ckd_diet_19`** (A9; Claude-authored item, text from Pro): option A becomes the potassium-results-and-dietitian statement. Main and strategy are identical Pro text, and A–F feedback is Pro's. "All must be restricted" / 均需限制 is gone. Pro wrote the apostrophes as ’; they are stored as ASCII '.
+- **Q3 `gpt_deepen_2026_06_22_esc_04`** (A1): the a14 token, a14 feedback and the main rationale's action sentences use Pro's text. The condition sentence is kept.
+- **Q39 `easy_burns_01`** (A10): main and D feedback ("Of these actions, assess airway patency first…") and strategy use Pro's text.
+- **Q51 postpartum preeclampsia bowtie** (A13): Pro's sentence is added to the stem after the labs (15 minutes apart; alert, can swallow; orders verified; neither magnesium nor an antihypertensive given). The act_hold_antihypertensive, act_mag_load, act_ir_nifedipine and param_mag_safety tokens use Pro's text. Pro's action paragraph replaces the main rationale's action and monitoring sentences and the hold feedback. 癫痫预防/癫痫风险 become 预防子痫发作/子痫发作风险 in feedback and the glossary.
+
+**Visuals.** 197 → 195 promoted visuals (question location 193 → 191). The rhythm_strip parity snapshots were rebaselined (`audit/visual-parity-rebaseline-2026-12-24T01-56-48-040Z/`), the survey was regenerated, and the pins were updated in `visual-parity-promoted.ts` and `promoted-visual-parity-survey.ts`. `npm run test-visuals` passes.
+
+**Saved attempts.** Evidence in [history-check](docs/evidence/MAINT-2026-12-24-FB01-W18-S21-SAFETY/history-check.ts), output in `history-check.txt`, ALL PASS (83 checks).
+- Six records change fingerprint, so completed-set entries are "changed" and an in-progress Resume goes to recovery.
+- Q39's fingerprint is unchanged (only rationale and strategy changed), so its entries stay "match".
+- For a canonical and a deliberately imperfect saved answer on each record, the stored score is kept and the old and new records score identically. Saved IDs still fit. Nothing is regraded.
+
+**Render check.** Offline Preview Lab on a local build of this head (`render-check.mjs`, PNGs in the evidence folder). All expected EN/ZH strings were present on each record. Keyed answers scored full on Q37, Q7, Q38, Q39 and Q26. Q37 and Q7 render with no strip. The bowtie rationale text (Q51, Q3) was verified in the bank; only pre-submit tokens and stem were rendered.
+
+**Census** regenerated (visual count only). Gate: `tsc -b`, validate-bank on all canonicals, the listed `npm run -s test:*` suite, `test-visuals`, and `npm run -s audit` → GATE PASSED (warnings present).
+
+**Not in this PR.** Q29 and Q50 are held for Luke's redesign decision. PR 2/3/4 items are separate. The shared ECG renderer, numeric parser, MAR focus and feedback markers are untouched.
+
+**r2 (MAINT-2026-12-24-FB01-W18-S21-SAFETY).** The independent GPT Pro exact-head review of r1 `f8d4d2840113514bebecc91322db854eeabd67ec` (relayed by Luke 2026-12-24 02:20Z; `PR200-PRO-RETURN.md` sha256 `ee8887c8f06bc54c2d9f41706f3854699c21cb32ca93c1f6cd9f6a2d72c31f6e`) ACCEPTED Q37, Q51, Q26, Q38, Q3 and Q39, and RETURNED Q7 on one field. There were no holds or rekeys.
+- The [r2 patch](scripts/patches/2026-12-24-fb01-w18-s21-safety-r2-visual.ts) replaces only `ekg_b3_mc_02.rationale.byChoice[refId=A].zh` (displayed B), using the reviewer's text verbatim: "患者的 PR 间期已超过本院规定的界值，此时仍给予美托洛尔会违反暂缓给药规定，并可能进一步减慢房室传导。"
+- English, option C ZH and every other field are unchanged.
+- Q7's fingerprint is still `26394961ec1da7a9`, because feedback is not part of it. The history-check was rerun and ALL PASS.
+- Render `r2-ekg_b3_mc_02.png`: the new ZH is shown and the old sentence is absent.
+
+## MAINT-2026-12-24-FB01-W18-S21-SCOPE — s21 prerequisite and scope repairs (Q30, Q44, Q34, Q28, Q41, Q49)
+
+**Producer.** Claude implemented this on Luke's instruction of 2026-12-24 01:51Z, using the independent report's proposed text. **An independent exact-head review that does not involve Claude (GPT Pro or Neon) is pending.** Luke's separate merge clearance is also required. Nothing merges while a finder run is open.
+
+**Adjudication.** Workasaurus (GPT Pro) independent adjudication of `fb01-w18-claude-s21` (sha256 `6ad8bad2977bd5700dab659a2b314661caf5d8fbd6e731d429a25dd07731156e`): sections B2, A11, B3, C19, the taxonomy note, and the Q28/Q41/Q49 rows of the ZH table. The bank is byte-identical at base f8c984ce to the reviewed 78a65038.
+
+**Change.** Bank-only patches with before-values asserted: [burn](scripts/patches/2026-12-24-fb01-w18-s21-scope-burn.ts) 6 ops, [gemini](scripts/patches/2026-12-24-fb01-w18-s21-scope-gemini.ts) 21, [hard-cases](scripts/patches/2026-12-24-fb01-w18-s21-scope-hard-cases.ts) 23, and the Q34 [token order](scripts/patches/2026-12-24-fb01-w18-s21-scope-order-hard-cases.ts) 2 (applied after the text patch). **No key, option or token ID, or item type changes.**
+- **Q30 `burn_mc_resuscitation_threshold_02`** (B2): Pro's depth sentence is added before the final question. Main and A feedback use Pro's text. The map is kept, and the total is not printed.
+- **Q44 `gemini_p3_01`** (A11): stem, option B, main and B feedback (one text), and C feedback use Pro's text. B is not a second key.
+- **Q34 `gpt_r1_regen_case_celiac_01_bowtie`** (B3, C19):
+  - "Stage 3 summary" / 第3阶段摘要 is deleted, and the final task uses Pro's text.
+  - cond_celiac_dh becomes "Celiac disease" / 乳糜泻.
+  - The act_dexa, act_stop_supp and act_biopsy_now tokens use Pro's text, and so do the main rationale and the act_dexa, param_hgb_ferritin, param_b12, param_esr_crp and cond_ibs feedback.
+  - Tokens are intermixed: actions are stored as biopsy_now, gfd, stop_supp, dexa (keyed at 2 and 4), and parameters as ttg, esr_crp, hgb_ferritin, b12 (keyed at 1 and 3). **This order is the producer's choice.**
+  - Topic moves Electrolyte Imbalances → Renal & Gastrointestinal Disorders, which is licensed for Physiological Adaptation.
+- **Q28 `trad_batchB_02`** (ZH table):
+  - The ZH stem uses "持证实用护士（LPN，美国护士执照类别，与注册护士 RN 不同）".
+  - Pro's setting sentence ("In this setting, trained LPNs provide routine care… IV push analgesia and the initial comprehensive assessment are reserved for the RN.") is added **to the stem**. That placement is the producer's reading of "add", and it now states the unit rule behind C and E. **The reviewer should confirm the placement.**
+  - The ZH main uses 病情危重或护理复杂 in place of 高敏锐度. E feedback is Pro's text, and the uniform "NCLEX scope" is removed.
+  - The EN main's "(except IV push in most jurisdictions)" is left unchanged because Pro gave no replacement.
+- **Q41 `easy_prioritization_04`** (ZH table): the ZH stem uses 持证实用护士或持证职业护士（LPN/LVN）. A and C feedback are narrowed to local scope and demonstrated competence. **That wording is the producer's**, since Pro gave a direction but no text.
+- **Q49 `gemini_jun05_a_fib_peds_calc_58`** (ZH table): in b1 feedback, 流速为 becomes 本次口服药液的体积为. The answer 4.7 and the tolerance are unchanged; the precision-policy question stays separate.
+
+**Saved attempts.** Evidence in [history-check](docs/evidence/MAINT-2026-12-24-FB01-W18-S21-SCOPE/history-check.ts), output in `history-check.txt`, ALL PASS (71 checks).
+- Five fingerprints changed, so completed-set entries are "changed" and Resume goes to recovery.
+- Q49's fingerprint is unchanged (feedback only), so its entries stay "match".
+- Stored scores are kept and the old and new records score identically. Nothing is regraded.
+
+**Render check.** Offline Preview Lab on a local build of this head. All expected strings were present. Keyed answers scored full on Q30, Q44, Q28, Q41 and Q49. Q34 renders without "Stage 3".
+
+**Census** regenerated: Renal & GI +1, Electrolyte Imbalances −1. The gate is green.
+
+**r2 (MAINT-2026-12-24-FB01-W18-S21-SCOPE).** The independent GPT Pro exact-head review of r1 `dd18a129a8e65967e11ab32bab16d4d6039407b7` (relayed by Luke 2026-12-24 02:31Z; `Project-Shrimp-PR201-203-Independent-Review-2026-12-23.md` sha256 `b0a4da8e98715fcd0f926a211e0ced1fbb527611123cffc229fb2409f118956d`) ACCEPTED Q30, Q44, Q34, Q41 and Q49, and RETURNED Q28 on its main rationale only. There were no holds or rekeys.
+- The [r2 patch](scripts/patches/2026-12-24-fb01-w18-s21-scope-r2-gemini.ts) replaces only `trad_batchB_02.rationale.correct.en` and `.zh`, using the reviewer's text verbatim. The "most parenteral medications" and "most jurisdictions" generalizations are gone. The stem, options, key, byChoice and strategy are unchanged.
+- Q28's fingerprint is still `366e4deaae5f3986`, because the rationale is not part of it.
+- Evidence: the history-check's partial answer for fill-in items is now a real miss (Q49 submits 4.6 and scores 0/1) instead of repeating the key, as the reviewer asked. Rerun: 70 PASS lines plus ALL PASS. Render `r2-trad_batchB_02.png` shows the new EN and ZH after submit.
+
 ## MAINT-2026-12-24-FB01-W18-S21-CLINICAL — s21 clinical completion and ZH repairs (Q14, Q18, Q13, Q24, Q45, Q47, Q53, Q22)
 
 **Producer.** Claude implemented this on Luke's instruction of 2026-12-24 01:51Z, using the independent report's proposed text. **An independent exact-head review that does not involve Claude (GPT Pro or Neon) is pending.** Luke's separate merge clearance is also required. Nothing merges while a finder run is open.

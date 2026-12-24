@@ -338,12 +338,12 @@ const worktreesAfterFailure = execFileSync("git", ["worktree", "list", "--porcel
 assert.equal(worktreesAfterFailure, worktreesBefore, "failed callbacks must not leave a registered worktree");
 
 const beforeState = await renderStateAtRef(head);
-assert.equal(beforeState.length, 197, "the before-ref worktree must render the old source tree and full bank population");
+assert.equal(beforeState.length, 195, "the before-ref worktree must render the old source tree and full bank population");
 const worktreesAfterSuccess = execFileSync("git", ["worktree", "list", "--porcelain"], { encoding: "utf8" });
 assert.equal(worktreesAfterSuccess, worktreesBefore, "successful renders must not leave a registered worktree");
 
 const liveCount = await verifyCommittedPromotedBaseline();
-assert.equal(liveCount, 197);
+assert.equal(liveCount, 195);
 
 const legacySnapshot = JSON.parse(await readFile(LEGACY_SNAPSHOT_PATH, "utf8")) as Record<string, unknown>;
 assert.equal(Object.hasOwn(legacySnapshot, "svgHashes"), false);
@@ -360,4 +360,4 @@ assert.equal(initialReceipt.u0Migration?.allStructurallyEligible, true);
 assert.equal(initialReceipt.u0Migration?.migrated?.length, 3);
 assert(initialReceipt.u0Migration?.migrated?.every((record) => record.equal === true));
 
-console.log("promoted visual parity tests passed (197 snapshots, bootstrap/steady-state mechanics, clean before-ref worktree)");
+console.log("promoted visual parity tests passed (195 snapshots, bootstrap/steady-state mechanics, clean before-ref worktree)");
