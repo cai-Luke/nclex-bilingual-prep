@@ -1,0 +1,139 @@
+{
+  "id": "gemini_b2_07",
+  "itemType": "matrix",
+  "category": "Pharmacological and Parenteral Therapies",
+  "topic": "Cardiovascular & Endocrine Medications",
+  "difficulty": "medium",
+  "stem": {
+    "en": "The nurse is evaluating two clients who are taking ACE inhibitors. Client A reports a persistent cough. Client B presents with sudden swelling of the lips and tongue. Identify the characteristic for each finding.",
+    "zh": "护士正在评估两名服用 ACE 抑制剂的患者。患者 A 报告持续咳嗽。患者 B 出现嘴唇和舌头突然肿胀。请识别每种发现的特征。"
+  },
+  "matrix": {
+    "rows": [
+      {
+        "id": "r1",
+        "en": "Persistent dry cough",
+        "zh": "持续性干咳"
+      },
+      {
+        "id": "r2",
+        "en": "Angioedema",
+        "zh": "血管性水肿"
+      },
+      {
+        "id": "r3",
+        "en": "Requires immediate medical attention",
+        "zh": "需要立即就医"
+      },
+      {
+        "id": "r4",
+        "en": "Often resolves by switching to an ARB",
+        "zh": "通常通过改用 ARB 解决"
+      },
+      {
+        "id": "r5",
+        "en": "Linked to bradykinin accumulation",
+        "zh": "与缓激肽积累有关"
+      }
+    ],
+    "columns": [
+      {
+        "id": "c3",
+        "en": "Both",
+        "zh": "两者均有"
+      },
+      {
+        "id": "c1",
+        "en": "Cough Only",
+        "zh": "仅咳嗽"
+      },
+      {
+        "id": "c2",
+        "en": "Angioedema Only",
+        "zh": "仅血管性水肿"
+      }
+    ],
+    "selectionMode": "single_per_row"
+  },
+  "correct": [
+    {
+      "rowId": "r1",
+      "columnIds": [
+        "c1"
+      ]
+    },
+    {
+      "rowId": "r2",
+      "columnIds": [
+        "c2"
+      ]
+    },
+    {
+      "rowId": "r3",
+      "columnIds": [
+        "c2"
+      ]
+    },
+    {
+      "rowId": "r4",
+      "columnIds": [
+        "c3"
+      ]
+    },
+    {
+      "rowId": "r5",
+      "columnIds": [
+        "c3"
+      ]
+    }
+  ],
+  "rationale": {
+    "correct": {
+      "en": "Both side effects are related to bradykinin. Cough is annoying but not an emergency; angioedema is a life-threatening airway emergency. Both usually necessitate switching drug classes.",
+      "zh": "这两种副作用都与缓激肽有关。咳嗽令人烦恼但不是紧急情况；血管性水肿是危及生命的气道紧急情况。两者通常都需要更换药物类别。"
+    },
+    "byChoice": [
+      {
+        "refId": "r1",
+        "en": "A hallmark side effect of ACE inhibitors.",
+        "zh": "ACE 抑制剂的标志性副作用。"
+      },
+      {
+        "refId": "r2",
+        "en": "Localized swelling that can obstruct the airway.",
+        "zh": "局部肿胀，可能阻塞气道。"
+      },
+      {
+        "refId": "r3",
+        "en": "Angioedema can lead to total airway obstruction quickly.",
+        "zh": "血管性水肿可迅速导致气道完全阻塞。"
+      },
+      {
+        "refId": "r4",
+        "en": "Angiotensin II Receptor Blockers (ARBs) do not affect bradykinin and are often used as alternatives.",
+        "zh": "血管紧张素 II 受体阻滞剂 (ARB) 不影响缓激肽，通常用作替代品。"
+      },
+      {
+        "refId": "r5",
+        "en": "Inhibition of ACE prevents the breakdown of bradykinin, leading to both issues.",
+        "zh": "抑制 ACE 会阻止缓激肽的分解，从而导致这两个问题。"
+      }
+    ]
+  },
+  "testTakingStrategy": {
+    "en": "Distinguish between a common 'nuisance' side effect and a rare 'lethal' adverse reaction.",
+    "zh": "区分常见的“讨厌”副作用和罕见的“致命”不良反应。"
+  },
+  "glossary": [
+    {
+      "termEn": "Angioedema",
+      "termZh": "血管性水肿",
+      "defZh": "皮肤深层、皮下组织或粘膜的快速肿胀。"
+    },
+    {
+      "termEn": "Bradykinin",
+      "termZh": "缓激肽",
+      "defZh": "一种引起血管舒张和炎症的肽。"
+    }
+  ]
+}
