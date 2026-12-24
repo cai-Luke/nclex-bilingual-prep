@@ -67,7 +67,7 @@ assert(hasCode({ ...base, decelerations: [{ type: "variable", nadirSec: 80, dept
 const svg = renderFetalMonitoringSvg(base);
 assert(svg === renderFetalMonitoringSvg(base), "same fetal monitoring spec must render byte-identical SVG");
 assert(
-  hash(svg) === "0053950c3f4f2752d3386398e688e88ccf0d1ade024e4555bd04dfa0012ffd83",
+  hash(svg) === "0af6f33c054a89371f0699fd9fe346d1d97d001de52e48da738b14bea5e40df4",
   "canonical fetal-monitoring SVG snapshot changed",
 );
 assert(!svg.includes("NaN") && !svg.includes("undefined"), "render must not leak NaN/undefined");

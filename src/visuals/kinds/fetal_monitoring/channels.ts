@@ -24,7 +24,8 @@ export const UA_MAX_MMHG = 100;
 const LABEL_GUTTER = 82;
 const RIGHT_PADDING = 18;
 const TOP_PADDING = 18;
-const BOTTOM_PADDING = 28;
+// 40 (was 28): leaves room for the "Time (min)" title below the minute labels; at 28 the centered title overlapped the middle label (s22 Q31).
+const BOTTOM_PADDING = 40;
 const PANEL_GAP = 24;
 const FHR_PANEL_HEIGHT = 238;
 const UA_PANEL_HEIGHT = 150;
