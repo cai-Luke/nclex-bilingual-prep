@@ -6296,3 +6296,9 @@ This entry is review only. It is not merge approval; Luke's separate merge clear
 **Census** regenerated (visual count only). Gate: `tsc -b`, validate-bank on all canonicals, the listed `npm run -s test:*` suite, `test-visuals`, and `npm run -s audit` → GATE PASSED (warnings present).
 
 **Not in this PR.** Q29 and Q50 are held for Luke's redesign decision. PR 2/3/4 items are separate. The shared ECG renderer, numeric parser, MAR focus and feedback markers are untouched.
+
+**r2 (MAINT-2026-12-24-FB01-W18-S21-SAFETY).** The independent GPT Pro exact-head review of r1 `f8d4d2840113514bebecc91322db854eeabd67ec` (relayed by Luke 2026-12-24 02:20Z; `PR200-PRO-RETURN.md` sha256 `ee8887c8f06bc54c2d9f41706f3854699c21cb32ca93c1f6cd9f6a2d72c31f6e`) ACCEPTED Q37, Q51, Q26, Q38, Q3 and Q39, and RETURNED Q7 on one field. There were no holds or rekeys.
+- The [r2 patch](scripts/patches/2026-12-24-fb01-w18-s21-safety-r2-visual.ts) replaces only `ekg_b3_mc_02.rationale.byChoice[refId=A].zh` (displayed B), using the reviewer's text verbatim: "患者的 PR 间期已超过本院规定的界值，此时仍给予美托洛尔会违反暂缓给药规定，并可能进一步减慢房室传导。"
+- English, option C ZH and every other field are unchanged.
+- Q7's fingerprint is still `26394961ec1da7a9`, because feedback is not part of it. The history-check was rerun and ALL PASS.
+- Render `r2-ekg_b3_mc_02.png`: the new ZH is shown and the old sentence is absent.
