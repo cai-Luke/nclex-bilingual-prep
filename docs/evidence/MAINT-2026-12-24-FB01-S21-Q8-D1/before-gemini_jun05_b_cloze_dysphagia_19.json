@@ -1,0 +1,89 @@
+{
+  "id": "gemini_jun05_b_cloze_dysphagia_19",
+  "itemType": "dropdown_cloze",
+  "category": "Basic Care and Comfort",
+  "topic": "Nutritional & Fluid Support",
+  "difficulty": "medium",
+  "ngnSkill": "take_action",
+  "stem": {
+    "en": "After swallowing assessment, a client with post-stroke dysphagia has an individualized feeding plan that recommends upright positioning and a chin-down posture. The nurse prepares to assist with feeding.",
+    "zh": "一名脑卒中后吞咽困难患者接受吞咽评估后，其个体化进食计划建议保持直立并采用低头姿势。护士准备协助患者进食。"
+  },
+  "clozeStem": {
+    "en": "The nurse should position the client at {{1}} and instruct the client to use a {{2}} when swallowing.",
+    "zh": "护士应将患者置于 {{1}} 卧位，并指导患者在吞咽时使用 {{2}} 姿势。"
+  },
+  "dropdowns": [
+    {
+      "id": "1",
+      "options": [
+        {
+          "id": "o3",
+          "en": "0 degrees (flat supine)",
+          "zh": "0度 (平卧位)"
+        },
+        {
+          "id": "o1",
+          "en": "90 degrees (high Fowler's)",
+          "zh": "90度 (高 Fowler's 卧位)"
+        },
+        {
+          "id": "o2",
+          "en": "30 degrees (semi-Fowler's)",
+          "zh": "30度 (半 Fowler's 卧位)"
+        }
+      ],
+      "correct": "o1"
+    },
+    {
+      "id": "2",
+      "options": [
+        {
+          "id": "o1",
+          "en": "chin-tuck position",
+          "zh": "收下颌"
+        },
+        {
+          "id": "o3",
+          "en": "head-turned-sideways position",
+          "zh": "头部转向一侧"
+        },
+        {
+          "id": "o2",
+          "en": "neck-hyperextended position",
+          "zh": "颈部过伸"
+        }
+      ],
+      "correct": "o1"
+    }
+  ],
+  "rationale": {
+    "correct": {
+      "en": "Upright positioning supports safer oral intake. The nurse should also cue the chin-down posture specified in this client's individualized plan; this maneuver may improve airway protection for selected swallowing impairments but is not universal.",
+      "zh": "直立体位有助于更安全地经口进食。护士还应提示患者采用其个体化计划规定的低头姿势；该动作可改善部分特定吞咽障碍的气道保护，但并非普遍适用。"
+    },
+    "byChoice": [
+      {
+        "refId": "1",
+        "en": "Sitting fully upright is the optimal posture to allow gravity to guide food safely past the larynx.",
+        "zh": "按该患者的进食计划，完全坐直有助于食物在重力作用下经咽部进入食管，减少误入气道的风险。"
+      },
+      {
+        "refId": "2",
+        "en": "The prescribed chin-down posture may improve airway protection for this client's assessed swallowing pattern.",
+        "zh": "根据该患者评估出的吞咽模式，医嘱规定的低头姿势可改善气道保护。"
+      }
+    ]
+  },
+  "testTakingStrategy": {
+    "en": "Follow the individualized swallowing plan. Upright positioning is broadly useful, while chin-down and other postures depend on the assessed swallowing impairment.",
+    "zh": "应遵循个体化吞咽计划。直立体位通常有益，而低头及其他姿势取决于评估出的吞咽障碍。"
+  },
+  "glossary": [
+    {
+      "termEn": "aspiration",
+      "termZh": "误吸",
+      "defZh": "指异物或流质、食物被吸入气道和肺部的过程，可导致化学性肺炎。"
+    }
+  ]
+}
