@@ -6300,3 +6300,8 @@ This entry is review only. It is not merge approval; Luke's separate merge clear
 **Render check.** Offline Preview Lab on a local build of this head. All expected strings were present. Keyed answers scored full on Q30, Q44, Q28, Q41 and Q49. Q34 renders without "Stage 3".
 
 **Census** regenerated: Renal & GI +1, Electrolyte Imbalances −1. The gate is green.
+
+**r2 (MAINT-2026-12-24-FB01-W18-S21-SCOPE).** The independent GPT Pro exact-head review of r1 `dd18a129a8e65967e11ab32bab16d4d6039407b7` (relayed by Luke 2026-12-24 02:31Z; `Project-Shrimp-PR201-203-Independent-Review-2026-12-23.md` sha256 `b0a4da8e98715fcd0f926a211e0ced1fbb527611123cffc229fb2409f118956d`) ACCEPTED Q30, Q44, Q34, Q41 and Q49, and RETURNED Q28 on its main rationale only. There were no holds or rekeys.
+- The [r2 patch](scripts/patches/2026-12-24-fb01-w18-s21-scope-r2-gemini.ts) replaces only `trad_batchB_02.rationale.correct.en` and `.zh`, using the reviewer's text verbatim. The "most parenteral medications" and "most jurisdictions" generalizations are gone. The stem, options, key, byChoice and strategy are unchanged.
+- Q28's fingerprint is still `366e4deaae5f3986`, because the rationale is not part of it.
+- Evidence: the history-check's partial answer for fill-in items is now a real miss (Q49 submits 4.6 and scores 0/1) instead of repeating the key, as the reviewer asked. Rerun: 70 PASS lines plus ALL PASS. Render `r2-trad_batchB_02.png` shows the new EN and ZH after submit.

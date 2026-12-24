@@ -34,6 +34,8 @@ const partial = (q: any): AnswerState => {
   else if (q.itemType === "dropdown_cloze") { const d = q.dropdowns[0]; a.dropdowns[d.id] = d.options.find((o: any) => o.id !== d.correct).id; }
   else if (q.itemType === "matrix") { const r = q.rows[0]; a.matrix[r.id] = [q.columns.find((c: any) => !r.correct.includes(c.id)).id]; }
   else if (q.itemType === "highlight") a.segments = a.segments.slice(1);
+  // r2: a real fill-in miss (numeric value - 0.1, e.g. 4.7 -> 4.6) instead of repeating the key.
+  else if (q.itemType === "fill_in_blank") { const b = q.blanks[0]; a.blanks[b.id] = b.numeric ? String(+(b.numeric.value - 0.1).toFixed(4)) : "__wrong__"; }
   return a;
 };
 
