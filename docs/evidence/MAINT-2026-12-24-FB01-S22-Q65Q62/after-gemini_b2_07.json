@@ -1,0 +1,139 @@
+{
+  "id": "gemini_b2_07",
+  "itemType": "matrix",
+  "category": "Pharmacological and Parenteral Therapies",
+  "topic": "Cardiovascular & Endocrine Medications",
+  "difficulty": "medium",
+  "stem": {
+    "en": "Two clients take ACE inhibitors. Client A has a persistent cough without swelling or breathing difficulty. Client B has sudden lip and tongue swelling. For each row, select whether the statement applies to ACE inhibitor–related cough, angioedema, or both.",
+    "zh": "两名患者均服用 ACE 抑制剂。患者 A 持续咳嗽，无肿胀或呼吸困难。患者 B 的嘴唇和舌头突然肿胀。请逐行判断各项描述适用于 ACE 抑制剂相关的咳嗽、血管性水肿，还是两者均适用。"
+  },
+  "matrix": {
+    "rows": [
+      {
+        "id": "r1",
+        "en": "Typically nonproductive and may linger for weeks after the ACE inhibitor is stopped",
+        "zh": "通常无痰，停用 ACE 抑制剂后仍可持续数周"
+      },
+      {
+        "id": "r2",
+        "en": "May cause abdominal pain if the bowel wall is involved",
+        "zh": "累及肠壁时可引起腹痛"
+      },
+      {
+        "id": "r3",
+        "en": "Requires emergency airway assessment in the client described",
+        "zh": "就题中患者的表现而言，需要紧急评估气道"
+      },
+      {
+        "id": "r4",
+        "en": "Can first appear after months of uneventful ACE inhibitor use",
+        "zh": "即使此前服用 ACE 抑制剂数月无不适，之后仍可首次出现"
+      },
+      {
+        "id": "r5",
+        "en": "Linked to bradykinin accumulation",
+        "zh": "与缓激肽积累有关"
+      }
+    ],
+    "columns": [
+      {
+        "id": "c3",
+        "en": "Both",
+        "zh": "两者均有"
+      },
+      {
+        "id": "c1",
+        "en": "Cough Only",
+        "zh": "仅咳嗽"
+      },
+      {
+        "id": "c2",
+        "en": "Angioedema Only",
+        "zh": "仅血管性水肿"
+      }
+    ],
+    "selectionMode": "single_per_row"
+  },
+  "correct": [
+    {
+      "rowId": "r1",
+      "columnIds": [
+        "c1"
+      ]
+    },
+    {
+      "rowId": "r2",
+      "columnIds": [
+        "c2"
+      ]
+    },
+    {
+      "rowId": "r3",
+      "columnIds": [
+        "c2"
+      ]
+    },
+    {
+      "rowId": "r4",
+      "columnIds": [
+        "c3"
+      ]
+    },
+    {
+      "rowId": "r5",
+      "columnIds": [
+        "c3"
+      ]
+    }
+  ],
+  "rationale": {
+    "correct": {
+      "en": "Client B’s sudden lip and tongue swelling suggests angioedema. Activate emergency help, assess and protect the airway immediately, and stop the ACE inhibitor. Monitor until symptoms fully resolve and remain absent. After ACE inhibitor–induced angioedema, avoid all ACE inhibitors. Assess Client A’s isolated cough and discuss treatment with the prescriber.",
+      "zh": "患者 B 的嘴唇和舌头突然肿胀，提示血管性水肿。立即呼叫急救支援，评估并保护气道，同时停用 ACE 抑制剂。持续监测，直至症状完全消退并保持稳定。发生 ACE 抑制剂所致血管性水肿后，应避免再次使用任何 ACE 抑制剂。评估患者 A 单独出现的咳嗽，并与开方者讨论治疗方案。"
+    },
+    "byChoice": [
+      {
+        "refId": "r1",
+        "en": "ACE inhibitor cough is usually dry. It commonly improves within 1–4 weeks after withdrawal but can last longer. For intolerable cough, the prescriber may choose an ARB to treat hypertension.",
+        "zh": "ACE 抑制剂所致咳嗽通常为干咳，停药后多在 1–4 周内改善，也可能持续更久。若咳嗽难以耐受，开方者可考虑改用 ARB 治疗高血压。"
+      },
+      {
+        "refId": "r2",
+        "en": "Angioedema can affect the bowel wall and cause abdominal pain, even without facial swelling.",
+        "zh": "血管性水肿可累及肠壁并引起腹痛，即使面部没有肿胀也可能发生。"
+      },
+      {
+        "refId": "r3",
+        "en": "Tongue swelling can rapidly obstruct the airway. Do not wait for breathing difficulty. Client A has an isolated cough without these warning signs.",
+        "zh": "舌肿胀可迅速阻塞气道，切勿等到出现呼吸困难才处理。患者 A 仅有咳嗽，无上述危险征象。"
+      },
+      {
+        "refId": "r4",
+        "en": "Both reactions can begin months after treatment starts. An ARB does not treat acute angioedema. After complete resolution, any later ARB use requires prescriber review of the indication, timing and risk of recurrence.",
+        "zh": "两种反应都可能在开始治疗数月后才出现。ARB 不能治疗急性血管性水肿。症状完全消退后，如考虑使用 ARB，须由开方者评估适应证、用药时机和复发风险。"
+      },
+      {
+        "refId": "r5",
+        "en": "ACE inhibition slows bradykinin breakdown. Bradykinin accumulation can cause angioedema and may contribute to cough.",
+        "zh": "抑制 ACE 会减慢缓激肽的分解。缓激肽积聚可引起血管性水肿，也可能参与咳嗽的发生。"
+      }
+    ]
+  },
+  "testTakingStrategy": {
+    "en": "Look first for a threat to the airway. Separate immediate care from decisions about future medication.",
+    "zh": "先识别气道是否受到威胁，再区分紧急处理与后续用药决策。"
+  },
+  "glossary": [
+    {
+      "termEn": "Angioedema",
+      "termZh": "血管性水肿",
+      "defZh": "皮肤深层、皮下组织或粘膜的快速肿胀。"
+    },
+    {
+      "termEn": "Bradykinin",
+      "termZh": "缓激肽",
+      "defZh": "一种引起血管舒张和炎症的肽。"
+    }
+  ]
+}
