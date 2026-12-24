@@ -1,0 +1,97 @@
+--- visual:ekg_b1_mc_08 (multiple_choice)
+PASS item type unchanged (multiple_choice)
+     fingerprint fnv1a64-v1:3c50a8d74259900f -> fnv1a64-v1:c790781e0511288f (changed)
+PASS canonical: same score on old and new record (1/1)
+PASS canonical: saved answer IDs still fit the new record
+PASS canonical: completed-set entry vs new record = changed
+PASS canonical: stored score kept 1/1
+PASS canonical: in-progress resume sees fingerprint mismatch -> recovery
+PASS partial: same score on old and new record (0/1)
+PASS partial: saved answer IDs still fit the new record
+PASS partial: completed-set entry vs new record = changed
+PASS partial: stored score kept 0/1
+PASS partial: in-progress resume sees fingerprint mismatch -> recovery
+PASS new record canonical answer = 1/1
+--- visual:ekg_b3_mc_02 (multiple_choice)
+PASS item type unchanged (multiple_choice)
+     fingerprint fnv1a64-v1:86f1d255d5665713 -> fnv1a64-v1:26394961ec1da7a9 (changed)
+PASS canonical: same score on old and new record (1/1)
+PASS canonical: saved answer IDs still fit the new record
+PASS canonical: completed-set entry vs new record = changed
+PASS canonical: stored score kept 1/1
+PASS canonical: in-progress resume sees fingerprint mismatch -> recovery
+PASS partial: same score on old and new record (0/1)
+PASS partial: saved answer IDs still fit the new record
+PASS partial: completed-set entry vs new record = changed
+PASS partial: stored score kept 0/1
+PASS partial: in-progress resume sees fingerprint mismatch -> recovery
+PASS new record canonical answer = 1/1
+--- gpt:gpt_u6_matrix_cloze_2026_06_09_cloze_adrenal_crisis_07 (dropdown_cloze)
+PASS item type unchanged (dropdown_cloze)
+     fingerprint fnv1a64-v1:c4a752ad2998b2f8 -> fnv1a64-v1:0926ba8e17bf80a5 (changed)
+PASS canonical: same score on old and new record (3/3)
+PASS canonical: saved answer IDs still fit the new record
+PASS canonical: completed-set entry vs new record = changed
+PASS canonical: stored score kept 3/3
+PASS canonical: in-progress resume sees fingerprint mismatch -> recovery
+PASS partial: same score on old and new record (2/3)
+PASS partial: saved answer IDs still fit the new record
+PASS partial: completed-set entry vs new record = changed
+PASS partial: stored score kept 2/3
+PASS partial: in-progress resume sees fingerprint mismatch -> recovery
+PASS new record canonical answer = 3/3
+--- gpt:gpt_2026_06_16_case_postpartum_preeclampsia_severe_01_bowtie (bowtie)
+PASS item type unchanged (bowtie)
+     fingerprint fnv1a64-v1:56e80f2d64022e2e -> fnv1a64-v1:b0070130e22e603c (changed)
+PASS canonical: same score on old and new record (5/5)
+PASS canonical: saved answer IDs still fit the new record
+PASS canonical: completed-set entry vs new record = changed
+PASS canonical: stored score kept 5/5
+PASS canonical: in-progress resume sees fingerprint mismatch -> recovery
+PASS partial: same score on old and new record (4/5)
+PASS partial: saved answer IDs still fit the new record
+PASS partial: completed-set entry vs new record = changed
+PASS partial: stored score kept 4/5
+PASS partial: in-progress resume sees fingerprint mismatch -> recovery
+PASS new record canonical answer = 5/5
+--- gpt:gpt_deepen_2026_06_22_esc_04 (bowtie)
+PASS item type unchanged (bowtie)
+     fingerprint fnv1a64-v1:902dec95580fd639 -> fnv1a64-v1:9243a9967c992043 (changed)
+PASS canonical: same score on old and new record (5/5)
+PASS canonical: saved answer IDs still fit the new record
+PASS canonical: completed-set entry vs new record = changed
+PASS canonical: stored score kept 5/5
+PASS canonical: in-progress resume sees fingerprint mismatch -> recovery
+PASS partial: same score on old and new record (4/5)
+PASS partial: saved answer IDs still fit the new record
+PASS partial: completed-set entry vs new record = changed
+PASS partial: stored score kept 4/5
+PASS partial: in-progress resume sees fingerprint mismatch -> recovery
+PASS new record canonical answer = 5/5
+--- claude:claude_a_sata_ckd_diet_19 (select_all)
+PASS item type unchanged (select_all)
+     fingerprint fnv1a64-v1:0b4e69b20f7b3993 -> fnv1a64-v1:c7ee01a73be4120a (changed)
+PASS canonical: same score on old and new record (3/3)
+PASS canonical: saved answer IDs still fit the new record
+PASS canonical: completed-set entry vs new record = changed
+PASS canonical: stored score kept 3/3
+PASS canonical: in-progress resume sees fingerprint mismatch -> recovery
+PASS partial: same score on old and new record (2/3)
+PASS partial: saved answer IDs still fit the new record
+PASS partial: completed-set entry vs new record = changed
+PASS partial: stored score kept 2/3
+PASS partial: in-progress resume sees fingerprint mismatch -> recovery
+PASS new record canonical answer = 3/3
+--- gemini:easy_burns_01 (multiple_choice)
+PASS item type unchanged (multiple_choice)
+     fingerprint fnv1a64-v1:6bf9767bd3c11497 -> fnv1a64-v1:6bf9767bd3c11497 (same)
+PASS canonical: same score on old and new record (1/1)
+PASS canonical: saved answer IDs still fit the new record
+PASS canonical: completed-set entry vs new record = match
+PASS canonical: stored score kept 1/1
+PASS partial: same score on old and new record (0/1)
+PASS partial: saved answer IDs still fit the new record
+PASS partial: completed-set entry vs new record = match
+PASS partial: stored score kept 0/1
+PASS new record canonical answer = 1/1
+ALL PASS
