@@ -2,8 +2,8 @@
 
 # NCLEX Bank Census
 
-Generated: 2026-12-23T21:19:28.847Z
-Input Git SHA: b1e318863be1d5cd5751876ea9b19b09a7be5c98
+Generated: 2026-12-24T01:56:07.252Z
+Input Git SHA: f8c984ce1b428954b8f8800c1be004d8efb3e56d
 
 ## Session-Unit Inventory and Delivery Capacity
 
@@ -376,7 +376,7 @@ AVOID_TOPICS:
 
 Population basis: independent recursive traversal of question-level visuals, case exhibits, staged case exhibits, and embedded-leaf visuals. This section uses neither the session-unit nor scored-leaf denominator.
 
-Total visual artifacts: 197
+Total visual artifacts: 195
 
 ### Visual Artifacts by Kind
 
@@ -390,7 +390,7 @@ Total visual artifacts: 197
 - lab_trend: 20 (gpt_u3_labtrend_2026_06_09_b_cloze_inr_amiodarone_09, gpt_u3_labtrend_2026_06_09_b_cloze_sodium_overcorrection_08, gpt_u3_labtrend_2026_06_09_b_fib_creatinine_increase_10, gpt_u3_labtrend_2026_06_09_b_matrix_dka_potassium_glucose_04, gpt_u3_labtrend_2026_06_09_b_matrix_neutropenia_wbc_05, …+15)
 - mar: 11 (gpt_fresh_2026_06_22_vis_01, gpt_fresh_2026_06_22_vis_05, gpt_fresh_2026_06_22_vis_06, mar_acetaminophen_duplicate_products_04, mar_av_nodal_blockers_1600_01, …+6)
 - medication_label: 13 (gpt_fresh_2026_06_22_vis_02, gpt_fresh_2026_06_22_vis_03, gpt_fresh_2026_06_22_vis_07, gpt_visual_smoke_2026_06_12_fib_medlabel_heparin_rate_07, gpt_visual_smoke_2026_06_12_mc_medlabel_tablet_quantity_08, …+8)
-- rhythm_strip: 48 (ekg_b1_matrix_09, ekg_b1_mc_01, ekg_b1_mc_02, ekg_b1_mc_04, ekg_b1_mc_05, …+43)
+- rhythm_strip: 46 (ekg_b1_matrix_09, ekg_b1_mc_01, ekg_b1_mc_02, ekg_b1_mc_04, ekg_b1_mc_05, …+41)
 - vitals_trend: 29 (cs_thyroid_storm_main, vit_01, vit_02, vit_03, vit_04, …+24)
 
 ### Rhythm Subtype Artifacts
@@ -398,14 +398,14 @@ Total visual artifacts: 197
 - afib: 6
 - aflutter: 2
 - asystole: 4
-- avb_1: 3
+- avb_1: 2
 - avb_2_mobitz1: 2
 - avb_2_mobitz2: 2
 - avb_3: 2
 - pvc: 3
 - sinus: 4
 - sinus_brady: 6
-- sinus_tach: 4
+- sinus_tach: 3
 - svt: 3
 - vfib: 3
 - vtach: 4
