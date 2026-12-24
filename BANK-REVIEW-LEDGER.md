@@ -6495,3 +6495,21 @@ Source: Gemini finder run `fb01-w19-gagent-s22` (credited 67/67), dispositions `
 - Stored scores are kept, completed history is marked changed, and an in-progress set goes to recovery. Nothing is regraded.
 
 **Evidence.** `docs/evidence/MAINT-2026-12-24-FB01-S22-Q1Q5/`.
+
+## MAINT-2026-12-24-FB01-W20-S24-MECH — s24 mechanical batch (5 records, keys unchanged)
+
+Source: Gemini finder run `fb01-w20-gagent-s24` (credited 57/57 at `49e3d10`), dispositions `triage/wave-20/GAGENT-S24-DISPOSITIONS.md` §B. Luke asked for bounded proposed repair PRs on 2026-12-24 19:44Z. Base: live `49e3d10beb5b77719345be1f41ca416fc0590583`. Producer: Claude. It needs an independent non-Claude exact-head review before Luke's merge clearance.
+
+- **Q30 `gpt_u6_matrix_cloze_2026_06_09_matrix_shift_report_priority_14`** (gpt): the stem said "four clients" (四名患者) but the matrix lists five. Now "five clients" / 五名患者. Rows, columns and key unchanged.
+- **Q17 `gemini_ppt_ngn_2026_06_22_q5`** (gemini, highlight): the main rationale cited internal segment IDs (s2–s6) that learners never see. Removed them in EN and ZH; "Blood pressure (s5)" now gives the value shown, 112/68 mmHg. Per-choice feedback, segments and key unchanged.
+- **Q56 `gemini_jun05_a_sata_preeclampsia_31`** (gemini): strategy "pathopharmacology" → "pathophysiology"; ZH 病理药理生理学 → 病理生理学.
+- **Q45 `gemini_b1_08`** (gemini): topic-only move within Physiological Adaptation, Renal & Gastrointestinal Disorders → Endocrine & Neurological Disorders (Addison disease).
+- **Q52 `gpt_case_overdue_preventive_screening_01_bowtie`** (gpt): case-derived residue in a standalone item. The stem's "the Stage 3 follow-up visit" (第 3 阶段的随访) becomes "a follow-up visit" (本次随访); action token bt_a3 "the Stage 3 teach-back" (阶段 3 回授) becomes "today's teach-back" (本次回授); bt_c3 feedback no longer cites vital signs and labs the item never gives; a stray space in the ZH main rationale is removed. Token IDs and the key (bt_c1; bt_a1, bt_a2; bt_p1, bt_p2) unchanged.
+
+Patches: [gpt](scripts/patches/2026-12-24-fb01-w20-s24-mech-gpt.ts) (9 ops), [gemini](scripts/patches/2026-12-24-fb01-w20-s24-mech-gemini.ts) (5 ops).
+
+**Evidence** in `docs/evidence/MAINT-2026-12-24-FB01-W20-S24-MECH/`: history-check ALL PASS. Fingerprints change only for Q30 (`41ce3504da18a495` → `42336fb762510c96`) and Q52 (`0662afad51411f55` → `4f24342f3721a457`); stored scores are kept, completed entries are classed changed, and nothing is regraded. Preview Lab renders with ZH revealed, pre- and post-submit, for all four text records.
+
+**Census** regenerated (Q45 topic count only). Gate: `tsc -b`, validate-bank on all canonicals, the `npm run -s test:*` suite, `test-visuals`, and `npm run -s audit`.
+
+**Not in this PR.** Q11 and Q37 strip necessity, Q21 RACE, Q25 protocol-in-stem and Q33 labelled injection-site layer go to the independent list. Q32 PCA pump topic needs a category change (Luke). Q52's "limited health literacy" condition, which the stem never establishes, goes to the reviewer.
