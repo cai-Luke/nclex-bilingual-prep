@@ -6407,3 +6407,16 @@ Source: Gemini finder run `fb01-w19-gagent-s22` (credited 67/67), dispositions `
 - The [r2 patch](scripts/patches/2026-12-24-fb01-w19-s22-mech-r2-gpt.ts) replaces `gpt_case_svc_syndrome_01_bowtie.rationale.byChoice[refId=cond_heart_failure].en` and `.zh` with the reviewer's text verbatim. The old text asserted "no crackles or lower-extremity edema", which the stem never gives. Key and tokens are unchanged.
 - The branch also merges main `a1e2480` (#205, CSS only); no bank, ledger or census overlap.
 - History-check rerun: identical to r1 (Q47's fingerprint unchanged). Render `r2-gpt_case_svc_syndrome_01_bowtie.png` shows the new EN and ZH after submit.
+
+## MAINT-2026-12-24-FB01-S21-Q8-D1 — s21 Q8 dysphagia D1 feedback (EN/ZH)
+
+**Source.** This is the separate s21 follow-up in Astra Pro's s22 independent adjudication at `530422c` (SHA-256 `69332f34…085c3d`). Luke relayed it on 2026-12-24 at 04:13Z and asked for a low-risk change to D1 feedback only. Base `2623a5c`. [Patch](scripts/patches/2026-12-24-fb01-s21-q8-d1-gemini.ts): 2 ops.
+
+- **Q8 `gemini_jun05_b_cloze_dysphagia_19`**: `rationale.byChoice[refId=1].en` and `.zh` are replaced with the report's text, verbatim.
+  - The old text claimed that fully upright is "optimal" and that gravity guides food past the larynx. The ZH said 在重力作用下.
+  - The new text says upright positioning as planned may reduce aspiration risk, and that during a normal swallow the larynx closes as food passes through the pharynx into the esophagus.
+- Unchanged: cloze text, choices, main rationale, D2 feedback, strategy, glossary, keys (`1:o1`, `2:o1`), option order and 2-point scoring.
+
+**History.** The fingerprint is unchanged (`306f849288cb78d3`). Completed history still matches and pairs with the new explanation, and nothing is regraded.
+
+**Evidence.** `docs/evidence/MAINT-2026-12-24-FB01-S21-Q8-D1/`.
