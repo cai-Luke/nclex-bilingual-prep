@@ -6475,3 +6475,23 @@ Source: Gemini finder run `fb01-w19-gagent-s22` (credited 67/67), dispositions `
 **History.** The fingerprint is unchanged (`306f849288cb78d3`). Completed history still matches and pairs with the new explanation, and nothing is regraded.
 
 **Evidence.** `docs/evidence/MAINT-2026-12-24-FB01-S21-Q8-D1/`.
+
+## MAINT-2026-12-24-FB01-S22-Q1Q5 — s22 construction repairs (Q1 enteral tube declogging order, Q5 combined-pill eligibility)
+
+**Source.** Astra Pro's s22 addendum (`Project-Shrimp-S22-Addendum-Q1-Q5-Q10.md`, SHA-256 `a306c3fe…f8dec8`), relayed by Luke 2026-12-24 04:32Z. Luke ruled: Q1 REPAIR, Q5 REPAIR, Q10 ACCEPT with no edit. The text below is used verbatim. Base `9405ac3`. [Patch](scripts/patches/2026-12-24-fb01-s22-q1-q5-gpt.ts): 14 field ops.
+
+- **Q1 `gpt_format9c_enteral_tube_occlusion`** (ordered_response):
+  - Changed: the EN/ZH stem, which now states persistent blockage after each attempt and confirmed authorization; option C, which drops "If water fails" / 若水冲洗无效; and option D, which drops "If patency is still not restored" / 若仍未恢复通畅.
+  - Kept: options A and B, all feedback, the key A, B, C, D, and the stored order A, C, B, D.
+- **Q5 `gpt_2026_09_12_0609_t1_03`** (highlight):
+  - The EN/ZH stem now makes each criterion independently sufficient.
+  - Segments s2 and s4 now describe clinician-confirmed findings without the diagnosis labels: a reversible focal visual symptom, and a deep-vein clot with no trigger, after completed treatment, with no current anticoagulant.
+  - The s2 feedback is aligned to the new wording.
+  - Kept: the s1, s3 and s5 text, the other feedback, the key s2, s4, and the segment order.
+- **Q10 `gpt_format9c_pn_peripheral_central_access`**: accepted with no edit. The optional stem clarification was not applied.
+
+**History.** All 82 complete responses score identically, as the addendum states.
+- Fingerprints change exactly as predicted: Q1 `f2f44aa5001c5f67` → `771c8ed09ea85899`, and Q5 `ac1ad0e3ffd3f9f7` → `16e73d9a862fbc94`.
+- Stored scores are kept, completed history is marked changed, and an in-progress set goes to recovery. Nothing is regraded.
+
+**Evidence.** `docs/evidence/MAINT-2026-12-24-FB01-S22-Q1Q5/`.

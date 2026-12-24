@@ -1,0 +1,92 @@
+{
+  "id": "gpt_format9c_enteral_tube_occlusion",
+  "itemType": "ordered_response",
+  "category": "Basic Care and Comfort",
+  "topic": "Nutritional & Fluid Support",
+  "difficulty": "medium",
+  "ngnSkill": "take_action",
+  "stem": {
+    "en": "A client's gastrostomy feeding tube will not flush. Stop the feeding and medication administration. Tube placement has been verified according to facility policy. Place the supplied ASPEN-based declogging actions in order. Any enzyme preparation or mechanical declogging device must be authorized by the prescriber and facility protocol.",
+    "zh": "一名患者的胃造口喂养管无法冲洗。停止喂养和经管给药。已依机构政策确认导管位置。请按顺序排列所给的、基于 ASPEN 的疏通措施。任何酶制剂或机械疏通装置均须经处方人员授权并符合机构流程。"
+  },
+  "rationale": {
+    "correct": {
+      "en": "First rule out an external clamp, kink, or connector obstruction. Water is the first-line declogging fluid; use a large enteral syringe with gentle back-and-forth pressure and allow time for the water to penetrate the clog. If water fails, an institution-approved pancreatic-enzyme solution, enzymatic kit, or mechanical device is second line when authorized. If patency still cannot be restored, stop repeated attempts and arrange expert evaluation or tube replacement. Acidic beverages can worsen formula-protein precipitation, and excessive force or sharp objects can damage the tube.",
+      "zh": "首先排除外部夹闭、扭结或连接处阻塞。水是首选疏通液；应使用大容量肠内注射器轻柔地来回加压，并留出时间让水渗入堵塞物。若水无效，在获得授权时可使用机构认可的胰酶溶液、酶疏通套件或机械装置作为二线措施。若仍不能恢复通畅，应停止反复尝试，并安排专科评估或更换导管。酸性饮料可能加重配方蛋白沉淀，过度用力或尖锐物也可能损坏导管。"
+    },
+    "byChoice": [
+      {
+        "refId": "A",
+        "en": "A visible external obstruction is corrected before any solution is forced into the tube.",
+        "zh": "在向导管内推注任何液体前，应先纠正可见的外部阻塞。"
+      },
+      {
+        "refId": "C",
+        "en": "Authorized enzyme preparations or declogging devices are second-line options after water fails.",
+        "zh": "水冲洗无效后，经授权的酶制剂或疏通装置属于二线选择。"
+      },
+      {
+        "refId": "D",
+        "en": "Persistent occlusion after the approved sequence requires expert evaluation or tube replacement rather than escalating force.",
+        "zh": "完成批准的步骤后仍堵塞，应安排专科评估或更换导管，而不是加大力量。"
+      },
+      {
+        "refId": "B",
+        "en": "Warm water with gentle pressure is the first-line attempt to restore patency.",
+        "zh": "用温水轻柔加压是恢复通畅的首选尝试。"
+      }
+    ]
+  },
+  "testTakingStrategy": {
+    "en": "Use the least forceful reversible step first: external mechanics, water, authorized second-line declogging, then expert evaluation.",
+    "zh": "先采用力量最小且可逆的步骤：检查外部机械问题、用水冲洗、使用经授权的二线疏通措施，最后安排专科评估。"
+  },
+  "glossary": [
+    {
+      "termEn": "tube occlusion",
+      "termZh": "导管堵塞",
+      "defZh": "喂养管管腔被配方、药物或沉积物阻塞。"
+    },
+    {
+      "termEn": "enteral syringe",
+      "termZh": "肠内注射器",
+      "defZh": "为肠内连接系统设计、用于冲洗或给药的大容量注射器。"
+    },
+    {
+      "termEn": "declogging",
+      "termZh": "疏通",
+      "defZh": "采用批准的方法恢复喂养管管腔通畅。"
+    }
+  ],
+  "meta": {
+    "source": "ASPEN Safe Practices for Enteral Nutrition Therapy, Section 7, EAD patency and tube-occlusion recommendations (external obstruction check; water first line; authorized pancreatic-enzyme solution, enzymatic kit, or mechanical device second line; avoid acidic beverages and excessive pressure), https://aspenjournals.onlinelibrary.wiley.com/doi/10.1177/0148607116673053"
+  },
+  "options": [
+    {
+      "id": "A",
+      "en": "Inspect the full external tubing and connectors; release any closed clamp and straighten any kink.",
+      "zh": "检查全部外部管路和连接处；打开关闭的夹子并拉直任何扭结。"
+    },
+    {
+      "id": "C",
+      "en": "If water fails, use the institution-approved pancreatic-enzyme preparation, enzymatic kit, or mechanical declogging device as authorized.",
+      "zh": "若水冲洗无效，按授权使用机构认可的胰酶制剂、酶疏通套件或机械疏通装置。"
+    },
+    {
+      "id": "B",
+      "en": "Using a large enteral syringe, instill warm water with gentle back-and-forth pressure and allow it time to penetrate the clog.",
+      "zh": "使用大容量肠内注射器，以轻柔来回压力注入温水，并留出时间让水渗入堵塞物。"
+    },
+    {
+      "id": "D",
+      "en": "If patency is still not restored, stop repeated attempts and notify the prescriber or nutrition-support team for tube evaluation or replacement.",
+      "zh": "若仍未恢复通畅，停止反复尝试，并通知处方人员或营养支持团队评估或更换导管。"
+    }
+  ],
+  "correct": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ]
+}
