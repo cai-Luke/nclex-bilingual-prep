@@ -1,0 +1,104 @@
+{
+  "id": "gpt_2026_09_12_0609_t1_03",
+  "itemType": "highlight",
+  "category": "Health Promotion and Maintenance",
+  "topic": "Reproductive & Endocrine Health",
+  "difficulty": "medium",
+  "ngnSkill": "recognize_cues",
+  "stem": {
+    "en": "A 28-year-old requests a combined estrogen-progestin contraceptive pill. The clinic follows U.S. MEC guidance: migraine with aura and a prior unprovoked deep-vein thrombosis in a person no longer taking anticoagulation make this method an unacceptable health risk. Highlight the history findings that meet those criteria.",
+    "zh": "一名 28 岁女性希望使用雌激素与孕激素复方口服避孕药。诊所遵循美国避孕医学适用标准：有先兆偏头痛，以及既往发生无明确诱因的深静脉血栓且目前未接受抗凝治疗，均使此类避孕方法具有不可接受的健康风险。标出符合这些标准的病史。"
+  },
+  "rationale": {
+    "correct": {
+      "en": "The documented visual aura and prior unprovoked DVT require a different contraceptive plan. A family history of breast cancer, treated menstrual cramps and stable uncomplicated varicose veins do not equal those contraindicating histories.",
+      "zh": "有记录的视觉先兆及既往无明确诱因的深静脉血栓提示需要选择其他避孕方案。乳腺癌家族史、经处理的痛经及稳定且无并发症的静脉曲张，不等同于有先兆偏头痛或深静脉血栓病史。"
+    },
+    "byChoice": [
+      {
+        "refId": "s1",
+        "en": "A mother’s breast cancer is family history, not the client having current breast cancer.",
+        "zh": "母亲患乳腺癌属于家族史，不等于患者本人当前患乳腺癌。"
+      },
+      {
+        "refId": "s2",
+        "en": "A neurologist-documented visual aura meets the migraine-with-aura criterion.",
+        "zh": "神经科医生记录的视觉先兆符合有先兆偏头痛这一标准。"
+      },
+      {
+        "refId": "s3",
+        "en": "Uncomplicated stable varicose veins are distinct from a history of deep venous thrombosis.",
+        "zh": "稳定且无并发症的静脉曲张不同于深静脉血栓病史。"
+      },
+      {
+        "refId": "s4",
+        "en": "The unprovoked deep clot with completed anticoagulation meets the stated high-risk history.",
+        "zh": "既往无明确诱因的深静脉血栓，且已结束抗凝治疗，符合题干所述高风险病史。"
+      },
+      {
+        "refId": "s5",
+        "en": "Menstrual cramps responsive to ibuprofen do not establish either listed contraindication.",
+        "zh": "布洛芬可缓解的痛经并不符合题干列出的禁忌标准。"
+      }
+    ]
+  },
+  "testTakingStrategy": {
+    "en": "Distinguish the client’s own vascular/neurologic history from family history or superficial vein changes.",
+    "zh": "区分患者本人的血管及神经系统病史、家族史与浅表静脉改变。"
+  },
+  "glossary": [
+    {
+      "termEn": "migraine with aura",
+      "termZh": "有先兆偏头痛",
+      "defZh": "头痛前后伴特定局灶性神经症状的偏头痛类型。"
+    },
+    {
+      "termEn": "unprovoked DVT",
+      "termZh": "无明确诱因的深静脉血栓",
+      "defZh": "未发现手术、创伤等暂时诱因的深静脉血栓。"
+    }
+  ],
+  "highlight": {
+    "segments": [
+      {
+        "id": "intro",
+        "en": "Contraceptive history:",
+        "zh": "避孕咨询病史："
+      },
+      {
+        "id": "s2",
+        "en": "My neurologist diagnosed migraine with visual aura: zigzag lights precede the headache.",
+        "zh": "神经科医生诊断我有视觉先兆偏头痛：头痛前会看到锯齿状闪光。",
+        "selectable": true
+      },
+      {
+        "id": "s4",
+        "en": "I had an unprovoked DVT two years ago and completed anticoagulation; I take no anticoagulant now.",
+        "zh": "两年前我曾发生无明确诱因的深静脉血栓，已完成抗凝疗程，目前不服抗凝药。",
+        "selectable": true
+      },
+      {
+        "id": "s1",
+        "en": "My mother was treated for breast cancer at age 60; I have never had breast cancer.",
+        "zh": "我母亲 60 岁时接受过乳腺癌治疗，我本人从未患乳腺癌。",
+        "selectable": true
+      },
+      {
+        "id": "s3",
+        "en": "I have longstanding painless varicose veins with no superficial clot or inflammation.",
+        "zh": "我长期有无痛性静脉曲张，没有浅表血栓或炎症。",
+        "selectable": true
+      },
+      {
+        "id": "s5",
+        "en": "My regular menstrual cramps improve with ibuprofen.",
+        "zh": "我平时的痛经服用布洛芬后可缓解。",
+        "selectable": true
+      }
+    ],
+    "correct": [
+      "s2",
+      "s4"
+    ]
+  }
+}
