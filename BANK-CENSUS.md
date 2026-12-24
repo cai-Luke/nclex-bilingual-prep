@@ -2,8 +2,8 @@
 
 # NCLEX Bank Census
 
-Generated: 2026-12-23T21:19:28.847Z
-Input Git SHA: b1e318863be1d5cd5751876ea9b19b09a7be5c98
+Generated: 2026-12-24T02:03:11.359Z
+Input Git SHA: f8c984ce1b428954b8f8800c1be004d8efb3e56d
 
 ## Session-Unit Inventory and Delivery Capacity
 
@@ -53,7 +53,7 @@ Population basis: top-level delivery units. Category, topic, item-type, and diff
 - Basic Care and Comfort: Nutritional & Fluid Support (58), Elimination & Comfort (35), Mobility & Immobility (33), Palliative & Supportive Care (25), Sleep & Rest (19), Skin & Wound Care (17)
 - Pharmacological and Parenteral Therapies: Medication Safety & Admin (94), Dosage Calculations (56), Anticoagulant Therapy (47), Cardiovascular & Endocrine Medications (44), Psychotropic Medications (25), Parenteral Nutrition (24), Burn Management (16), IV Fluid Calculations (11), Transfusion & Blood Products (7), Laboratory & Diagnostic Tests (1)
 - Reduction of Risk Potential: Procedural Complications & Dialysis (61), Laboratory & Diagnostic Tests (51), Perioperative Care (43), Intrapartum Fetal Monitoring (18), ABG & Acid-Base Interpretation (17), Maternal-Newborn Care & Teaching (9), Burn Management (7), Oncology & Immunotherapy Complications (4), Skin & Wound Care (3), Transfusion & Blood Products (1)
-- Physiological Adaptation: Cardiovascular Disorders (94), Endocrine & Neurological Disorders (52), Renal & Gastrointestinal Disorders (47), Respiratory & Infectious Disorders (43), Electrolyte Imbalances (32), Sepsis & Septic Shock (21), Diabetic Ketoacidosis (DKA) (19), Oncology & Immunotherapy Complications (13), Burn Management (10), Maternal-Newborn Care & Teaching (8)
+- Physiological Adaptation: Cardiovascular Disorders (94), Endocrine & Neurological Disorders (52), Renal & Gastrointestinal Disorders (48), Respiratory & Infectious Disorders (43), Electrolyte Imbalances (31), Sepsis & Septic Shock (21), Diabetic Ketoacidosis (DKA) (19), Oncology & Immunotherapy Complications (13), Burn Management (10), Maternal-Newborn Care & Teaching (8)
 
 ### Session-Unit Item-Type Inventory
 
@@ -291,7 +291,7 @@ Population basis: standalone top-level questions plus embedded case-study questi
 - Basic Care and Comfort: Nutritional & Fluid Support (67), Mobility & Immobility (46), Elimination & Comfort (44), Palliative & Supportive Care (30), Sleep & Rest (26), Skin & Wound Care (23)
 - Pharmacological and Parenteral Therapies: Medication Safety & Admin (120), Dosage Calculations (71), Anticoagulant Therapy (57), Cardiovascular & Endocrine Medications (56), Psychotropic Medications (37), Parenteral Nutrition (30), Burn Management (17), IV Fluid Calculations (12), Transfusion & Blood Products (8), Laboratory & Diagnostic Tests (2)
 - Reduction of Risk Potential: Laboratory & Diagnostic Tests (82), Procedural Complications & Dialysis (64), Perioperative Care (54), Intrapartum Fetal Monitoring (22), ABG & Acid-Base Interpretation (21), Maternal-Newborn Care & Teaching (12), Burn Management (8), Oncology & Immunotherapy Complications (7), Skin & Wound Care (3), Transfusion & Blood Products (1)
-- Physiological Adaptation: Cardiovascular Disorders (110), Endocrine & Neurological Disorders (67), Renal & Gastrointestinal Disorders (63), Electrolyte Imbalances (54), Respiratory & Infectious Disorders (50), Sepsis & Septic Shock (29), Oncology & Immunotherapy Complications (28), Diabetic Ketoacidosis (DKA) (22), Maternal-Newborn Care & Teaching (13), Burn Management (12)
+- Physiological Adaptation: Cardiovascular Disorders (110), Endocrine & Neurological Disorders (67), Renal & Gastrointestinal Disorders (64), Electrolyte Imbalances (53), Respiratory & Infectious Disorders (50), Sepsis & Septic Shock (29), Oncology & Immunotherapy Complications (28), Diabetic Ketoacidosis (DKA) (22), Maternal-Newborn Care & Teaching (13), Burn Management (12)
 
 ### Scored-Leaf Item-Type Distribution
 
