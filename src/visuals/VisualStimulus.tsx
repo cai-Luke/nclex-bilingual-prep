@@ -4,6 +4,7 @@ import {
   useId,
   useRef,
   useState,
+  type CSSProperties,
   type KeyboardEvent,
   type MouseEvent,
 } from "react";
@@ -35,6 +36,12 @@ function VisualGraphic({
   const svgClassName = ["rhythm-strip-svg", `vis-${visual.kind}`, shapeClass]
     .filter(Boolean)
     .join(" ");
+  // MAR grids grow wider than 600 for dense time slots. Expose the emitted
+  // canvas width so focus mode can magnify without ever compressing below it.
+  const marWidth = visual.kind === "mar" ? /\bwidth="([\d.]+)"/.exec(svg)?.[1] : undefined;
+  const svgStyle = marWidth
+    ? ({ "--mar-intrinsic-width": `${marWidth}px` } as CSSProperties)
+    : undefined;
   return (
     <figure
       className={`rhythm-strip ${onActivate ? "visual-enlarge-target" : ""}`}
@@ -45,6 +52,7 @@ function VisualGraphic({
     >
       <div
         className={svgClassName}
+        style={svgStyle}
         dangerouslySetInnerHTML={{ __html: svg }}
       />
       {caption && <figcaption>{caption}</figcaption>}
