@@ -6407,3 +6407,29 @@ Source: Gemini finder run `fb01-w19-gagent-s22` (credited 67/67), dispositions `
 - The [r2 patch](scripts/patches/2026-12-24-fb01-w19-s22-mech-r2-gpt.ts) replaces `gpt_case_svc_syndrome_01_bowtie.rationale.byChoice[refId=cond_heart_failure].en` and `.zh` with the reviewer's text verbatim. The old text asserted "no crackles or lower-extremity edema", which the stem never gives. Key and tokens are unchanged.
 - The branch also merges main `a1e2480` (#205, CSS only); no bank, ledger or census overlap.
 - History-check rerun: identical to r1 (Q47's fingerprint unchanged). Render `r2-gpt_case_svc_syndrome_01_bowtie.png` shows the new EN and ZH after submit.
+
+## MAINT-2026-12-24-FB01-S22-Q65Q62 — s22 priority clinical repairs (Q65 ACE inhibitor cough/angioedema, Q62 decerebrate posturing)
+
+**Source.** Astra Pro's independent adjudication at `530422c` (`Project-Shrimp-S22-Independent-Adjudication-2026-12-23.md`, SHA-256 `69332f347780d7c5d5dea57701638ab590a29beee31de0f4b060190248085c3d`), relayed by Luke 2026-12-24 04:13Z. Luke asked for these two records only, using the report's preferred repairs. Same stable keys, ID order and scoring mechanism. No standalone rekey, and no retroactive regrade. Text is the report's, verbatim, with one exception. In Q65 r3 ZH feedback, 无上述危险征象 becomes 无这些危险征象 ("these", matching the EN "these warning signs"), because `audit:references` fails 上述 as positional language. Base `2623a5c`. [Patch](scripts/patches/2026-12-24-fb01-s22-q65-q62-gemini.ts), 45 field ops.
+
+- **Q65 `gemini_b2_07`** (matrix, single per row):
+  - Changed in EN and ZH: the stem; rows r1–r4; `rationale.correct`; feedback r1–r5; `testTakingStrategy`.
+  - r4 "Often resolves by switching to an ARB" is replaced by the delayed-onset row "Can first appear after months of uneventful ACE inhibitor use". The ARB-switch teaching is gone.
+  - r1 and r2 no longer echo the column names: r2 is now the intestinal angioedema row. r3 is scoped to emergency airway assessment.
+  - Kept: r5 text, the columns (display order c3, c1, c2), the key c1, c2, c2, c3, c3, the glossary and the metadata.
+- **Q62 `gemini_b10_06`** (select_all):
+  - Option text for stored A (display C) and stored C (display D) is replaced by the report's two distractors: abnormal flexion, and purposeful localization.
+  - Also changed: `rationale.correct` (no longer says "more severe brainstem damage"); all six feedback entries; `testTakingStrategy`; and glossary[0] `decerebrate posturing` `defZh`, which no longer localizes the lesion.
+  - Kept: the stem, B/D/E/F option text, the order E, D, A, C, F, B, the key B, D, E, the maximum of 3, and the pronation glossary.
+
+**History.** Stored attempts keep their captured score, and nothing is regraded.
+- Both fingerprints change, exactly as the report predicted: Q65 `fc48c8be7a9f653e` → `4ebdc5b1398d6d59` and Q62 `09fc5aa1c2167de5` → `241018eb4daf342c`.
+- Completed history on either record is marked changed, and an in-progress set goes to recovery.
+- Old A/C selections on Q62, and old r4 selections on Q65, must not be read as answers to the new text.
+
+**Evidence** in `docs/evidence/MAINT-2026-12-24-FB01-S22-Q65Q62/`:
+- history-check ALL PASS. It covers all 243 Q65 matrices and all 63 Q62 subsets, which score identically on the old and new record. Keys and ID order are unchanged.
+- Before/after records in both languages.
+- Renders before and after submit.
+
+**Not in this PR.** Q12/Q42 ECG and s21 Q8 D1 are separate drafts. Still held: the Q23 redesign (owner decision), the Q37 category, Q1/Q5/Q10 (pending Pro's addendum) and Q31's axis.
