@@ -1,0 +1,110 @@
+{
+  "id": "ekg_b4_sata_09",
+  "itemType": "select_all",
+  "category": "Physiological Adaptation",
+  "topic": "Cardiovascular Disorders",
+  "difficulty": "medium",
+  "stem": {
+    "en": "A client is in cardiac arrest, and the monitor displays asystole. Which interventions should the nurse perform immediately? Select all that apply.",
+    "zh": "一名患者发生心脏骤停，监护仪显示心室停搏。护士应立即执行哪些干预措施？选择所有适用项。"
+  },
+  "visual": {
+    "kind": "rhythm_strip",
+    "rhythm": "asystole",
+    "rateBpm": 0,
+    "durationSec": 6,
+    "seed": 409,
+    "calibrationPulse": true,
+    "caption": {
+      "en": "Cardiac arrest with asystole baseline",
+      "zh": "伴心室停搏基线的心脏骤停"
+    }
+  },
+  "options": [
+    {
+      "id": "A",
+      "en": "Deliver an unsynchronized shock (defibrillation) immediately",
+      "zh": "立即进行非同步电击（除颤）"
+    },
+    {
+      "id": "E",
+      "en": "Prepare the client for synchronized cardioversion at 100 Joules",
+      "zh": "准备为患者进行 100 焦耳的同步电复律"
+    },
+    {
+      "id": "B",
+      "en": "Perform high-quality continuous chest compressions",
+      "zh": "进行高质量持续胸外按压"
+    },
+    {
+      "id": "D",
+      "en": "Search for and treat reversible causes of cardiac arrest (H's and T's)",
+      "zh": "寻找并治疗心脏骤停的可逆原因（5H和5T）"
+    },
+    {
+      "id": "F",
+      "en": "Confirm the rhythm in a second lead",
+      "zh": "在第二导联中确认心律"
+    },
+    {
+      "id": "C",
+      "en": "Administer epinephrine 1 mg intravenously as soon as access is established",
+      "zh": "建立通路后立即静脉注射肾上腺素 1 mg"
+    }
+  ],
+  "correct": [
+    "B",
+    "C",
+    "D",
+    "F"
+  ],
+  "rationale": {
+    "correct": {
+      "en": "Asystole is a non-shockable rhythm. Therefore, defibrillation (shocking) and synchronized cardioversion are contraindicated and ineffective because there is no electrical activity to reset. Immediate actions include high-quality CPR (chest compressions), intravenous epinephrine 1 mg, search for reversible causes (such as hypoxia, hypovolemia, acidosis, hypo/hyperkalemia, hypothermia—the H's and T's), and confirming the rhythm in a second lead to ensure it is not fine VFib or a loose monitor lead.",
+      "zh": "心室停搏属于不可除颤的心律。因此，除颤（电击）和同步电复律是禁忌且无效的，因为没有电活动可供重置。立即执行的措施包括高质量CPR（胸外按压）、静脉注射肾上腺素 1 mg、寻找可逆病因（如缺氧、低容量、酸中毒、低/高钾血症、低体温——5H和5T）以及在第二导联中确认心律以确保其不是细颤或导联脱落。"
+    },
+    "byChoice": [
+      {
+        "refId": "A",
+        "en": "Asystole is a non-shockable rhythm; delivering a shock is contraindicated as it wastes time and damages the myocardium.",
+        "zh": "心室停搏属于不可除颤的心律；电除颤是禁忌的，因为这会浪费时间并损害心肌。"
+      },
+      {
+        "refId": "B",
+        "en": "Correct. High-quality CPR is the foundation of asystole cardiac arrest management.",
+        "zh": "正确。高质量CPR是心室停搏心脏骤停处理的基础。"
+      },
+      {
+        "refId": "C",
+        "en": "Correct. Epinephrine is the primary drug indicated for asystole to stimulate vascular tone and perfusion.",
+        "zh": "正确。肾上腺素是适用于心室停搏的首选药物，以刺激血管张力和灌注。"
+      },
+      {
+        "refId": "D",
+        "en": "Correct. Identifying and treating reversible causes (H's and T's) is crucial for restoring a pulse in asystole.",
+        "zh": "正确。寻找并治疗可逆性病因（5H和5T）对于恢复心室停搏患者的脉搏至关重要。"
+      },
+      {
+        "refId": "E",
+        "en": "Synchronized cardioversion requires a pulse and R waves, neither of which are present in asystole.",
+        "zh": "同步电复律需要有脉搏和R波，而这两者在心室停搏中均不存在。"
+      },
+      {
+        "refId": "F",
+        "en": "Correct. Confirming the flatline in at least two leads is required to rule out fine ventricular fibrillation (which is shockable) or lead detachment.",
+        "zh": "正确。需要在至少两个导联中确认平线，以排除细室颤（可除颤）或导联脱落。"
+      }
+    ]
+  },
+  "testTakingStrategy": {
+    "en": "Remember which arrest rhythms are shockable versus non-shockable. Shockable: VFib and pulseless VTach. Non-shockable: Asystole and PEA. Eliminate all electrical shock therapies (defibrillation, cardioversion) for asystole. Select CPR, drug administration (epinephrine), checking a second lead, and looking for reversible causes.",
+    "zh": "记住哪些骤停心律是可除颤的，哪些是不可除颤的。可除颤：室颤和无脉室速。不可除颤：心室停搏和PEA。排除心室停搏的所有电击治疗（除颤、电复律）。选择CPR、药物给药（肾上腺素）、检查第二导联并寻找可逆病因。"
+  },
+  "glossary": [
+    {
+      "termEn": "H's and T's",
+      "termZh": "5H和5T",
+      "defZh": "高级心脏生命支持中用于归纳心脏骤停常见可逆原因的记忆方法（如低容量、缺氧、酸中毒、张力性气胸等）"
+    }
+  ]
+}
