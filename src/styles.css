@@ -3701,6 +3701,18 @@ h4 {
 .option-row > .response-status { grid-column: 3; }
 .ordered-row > .response-status { grid-column: 2; }
 .matrix-table td button small { display: block; font-size: .7rem; }
+/* Answered matrix cells: let the button grow to hold its status label ("Correct" / "Not correct") instead of overflowing the fixed 2.2rem box. Display only. */
+.matrix-table td button[aria-disabled="true"]:has(small) {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .1rem;
+  width: auto;
+  min-width: 2.2rem;
+  padding: .25rem .5rem;
+}
+.matrix-table td button[aria-disabled="true"] small { white-space: nowrap; line-height: 1.2; }
 
 /* Learner Shell R3 Concept A: shell hierarchy; Study engines stay unchanged. */
 :where(button, a, input, select, textarea, summary, [tabindex]):focus-visible {
