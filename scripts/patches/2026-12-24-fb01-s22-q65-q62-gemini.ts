@@ -126,7 +126,7 @@ runPatch([
     id: "gemini_b2_07",
     path: ["rationale", "byChoice", {"refId": "r3"}, "zh"],
     before: "血管性水肿可迅速导致气道完全阻塞。",
-    after: "舌肿胀可迅速阻塞气道，切勿等到出现呼吸困难才处理。患者 A 仅有咳嗽，无上述危险征象。",
+    after: "舌肿胀可迅速阻塞气道，切勿等到出现呼吸困难才处理。患者 A 仅有咳嗽，无这些危险征象。",
     note: "S22 Q65 (Pro adjudication 69332f34, preferred repair; key c1,c2,c2,c3,c3 kept)",
   }),
   setValue({

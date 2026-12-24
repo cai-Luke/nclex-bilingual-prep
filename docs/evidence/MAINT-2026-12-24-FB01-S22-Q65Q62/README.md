@@ -11,3 +11,4 @@ Base `2623a5c56d56cdf1ba097c5ae249c4f68f78fd90`. Text source: Astra Pro's s22 in
 - `render-check.mjs` renders in the Preview Lab with ZH revealed. A string with a leading `!` must be absent.
   - `r1-*-pre.png`: pre-submit view. New rows and options show, and no feedback text is visible before submit.
   - `r1-*.png`: after the keyed answer. Q65 shows 5 of 5 points and Q62 shows 3/3 with the new feedback. The old ARB-switch, "nuisance", "more severe brainstem damage" and "Characteristic of decorticate posturing." texts are absent.
+- One deviation from the report's text: in the Q65 r3 ZH feedback, 上述 is changed to 这些, because `audit:references` fails 上述 as positional language. The meaning matches the EN "these warning signs".

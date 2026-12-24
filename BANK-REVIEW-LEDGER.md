@@ -6410,7 +6410,7 @@ Source: Gemini finder run `fb01-w19-gagent-s22` (credited 67/67), dispositions `
 
 ## MAINT-2026-12-24-FB01-S22-Q65Q62 — s22 priority clinical repairs (Q65 ACE inhibitor cough/angioedema, Q62 decerebrate posturing)
 
-**Source.** Astra Pro's independent adjudication at `530422c` (`Project-Shrimp-S22-Independent-Adjudication-2026-12-23.md`, SHA-256 `69332f347780d7c5d5dea57701638ab590a29beee31de0f4b060190248085c3d`), relayed by Luke 2026-12-24 04:13Z. Luke asked for these two records only, using the report's preferred repairs. Same stable keys, ID order and scoring mechanism. No standalone rekey, and no retroactive regrade. Text is the report's, verbatim. Base `2623a5c`. [Patch](scripts/patches/2026-12-24-fb01-s22-q65-q62-gemini.ts), 45 field ops.
+**Source.** Astra Pro's independent adjudication at `530422c` (`Project-Shrimp-S22-Independent-Adjudication-2026-12-23.md`, SHA-256 `69332f347780d7c5d5dea57701638ab590a29beee31de0f4b060190248085c3d`), relayed by Luke 2026-12-24 04:13Z. Luke asked for these two records only, using the report's preferred repairs. Same stable keys, ID order and scoring mechanism. No standalone rekey, and no retroactive regrade. Text is the report's, verbatim, with one exception. In Q65 r3 ZH feedback, 无上述危险征象 becomes 无这些危险征象 ("these", matching the EN "these warning signs"), because `audit:references` fails 上述 as positional language. Base `2623a5c`. [Patch](scripts/patches/2026-12-24-fb01-s22-q65-q62-gemini.ts), 45 field ops.
 
 - **Q65 `gemini_b2_07`** (matrix, single per row):
   - Changed in EN and ZH: the stem; rows r1–r4; `rationale.correct`; feedback r1–r5; `testTakingStrategy`.
