@@ -1,0 +1,87 @@
+--- gpt:gpt_case_svc_syndrome_01_bowtie (bowtie)
+PASS item type unchanged (bowtie)
+     fingerprint fnv1a64-v1:9aacdefa928e06f6 -> fnv1a64-v1:9aacdefa928e06f6 (same)
+PASS canonical: same score on old and new record (5/5)
+PASS canonical: saved answer IDs still fit the new record
+PASS canonical: completed-set entry vs new record = match
+PASS canonical: stored score kept 5/5
+PASS partial: same score on old and new record (4/5)
+PASS partial: saved answer IDs still fit the new record
+PASS partial: completed-set entry vs new record = match
+PASS partial: stored score kept 4/5
+PASS new record canonical answer = 5/5
+--- gemini:gemini_c10_05 (dropdown_cloze)
+PASS item type unchanged (dropdown_cloze)
+     fingerprint fnv1a64-v1:7735909b93447f03 -> fnv1a64-v1:858be12638216220 (changed)
+PASS canonical: same score on old and new record (3/3)
+PASS canonical: saved answer IDs still fit the new record
+PASS canonical: completed-set entry vs new record = changed
+PASS canonical: stored score kept 3/3
+PASS canonical: in-progress resume sees fingerprint mismatch -> recovery
+PASS partial: same score on old and new record (2/3)
+PASS partial: saved answer IDs still fit the new record
+PASS partial: completed-set entry vs new record = changed
+PASS partial: stored score kept 2/3
+PASS partial: in-progress resume sees fingerprint mismatch -> recovery
+PASS new record canonical answer = 3/3
+--- visual:ekg_b3_mc_09 (multiple_choice)
+PASS item type unchanged (multiple_choice)
+     fingerprint fnv1a64-v1:ea4917923fe412d1 -> fnv1a64-v1:ea4917923fe412d1 (same)
+PASS canonical: same score on old and new record (1/1)
+PASS canonical: saved answer IDs still fit the new record
+PASS canonical: completed-set entry vs new record = match
+PASS canonical: stored score kept 1/1
+PASS partial: same score on old and new record (0/1)
+PASS partial: saved answer IDs still fit the new record
+PASS partial: completed-set entry vs new record = match
+PASS partial: stored score kept 0/1
+PASS new record canonical answer = 1/1
+--- visual:ekg_b4_sata_09 (select_all)
+PASS item type unchanged (select_all)
+     fingerprint fnv1a64-v1:778342f6414a757b -> fnv1a64-v1:778342f6414a757b (same)
+PASS canonical: same score on old and new record (4/4)
+PASS canonical: saved answer IDs still fit the new record
+PASS canonical: completed-set entry vs new record = match
+PASS canonical: stored score kept 4/4
+PASS partial: same score on old and new record (3/4)
+PASS partial: saved answer IDs still fit the new record
+PASS partial: completed-set entry vs new record = match
+PASS partial: stored score kept 3/4
+PASS new record canonical answer = 4/4
+--- visual:ekg_pacer_failure_to_capture_2026_07_01 (multiple_choice)
+PASS item type unchanged (multiple_choice)
+     fingerprint fnv1a64-v1:716b4b2671a66494 -> fnv1a64-v1:716b4b2671a66494 (same)
+PASS canonical: same score on old and new record (1/1)
+PASS canonical: saved answer IDs still fit the new record
+PASS canonical: completed-set entry vs new record = match
+PASS canonical: stored score kept 1/1
+PASS partial: same score on old and new record (0/1)
+PASS partial: saved answer IDs still fit the new record
+PASS partial: completed-set entry vs new record = match
+PASS partial: stored score kept 0/1
+PASS new record canonical answer = 1/1
+--- hard-cases:gpt_case_gbs_respiratory_compromise_01_bowtie (bowtie)
+PASS item type unchanged (bowtie)
+     fingerprint fnv1a64-v1:9c164d164450aef1 -> fnv1a64-v1:9c164d164450aef1 (same)
+PASS canonical: same score on old and new record (5/5)
+PASS canonical: saved answer IDs still fit the new record
+PASS canonical: completed-set entry vs new record = match
+PASS canonical: stored score kept 5/5
+PASS partial: same score on old and new record (4/5)
+PASS partial: saved answer IDs still fit the new record
+PASS partial: completed-set entry vs new record = match
+PASS partial: stored score kept 4/5
+PASS new record canonical answer = 5/5
+--- gemini:gemini_c7_01 (multiple_choice)
+PASS item type unchanged (multiple_choice)
+     fingerprint fnv1a64-v1:55a201d6629b36d8 -> fnv1a64-v1:55a201d6629b36d8 (same)
+PASS canonical: same score on old and new record (1/1)
+PASS canonical: saved answer IDs still fit the new record
+PASS canonical: completed-set entry vs new record = match
+PASS canonical: stored score kept 1/1
+PASS partial: same score on old and new record (0/1)
+PASS partial: saved answer IDs still fit the new record
+PASS partial: completed-set entry vs new record = match
+PASS partial: stored score kept 0/1
+PASS new record canonical answer = 1/1
+ALL PASS
