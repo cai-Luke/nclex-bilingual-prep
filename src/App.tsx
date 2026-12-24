@@ -152,6 +152,15 @@ type GptRescuePrompt = {
   prominent?: boolean;
 };
 
+// Per-choice feedback labels bowtie tokens S1.., A1.., P1.. by stored token
+// order, which is also the order the token pool displays. BowtieControl prints
+// the same label on each token so learners can match feedback to tokens.
+const BOWTIE_MARKER_PREFIX = { condition: "S", actions: "A", parameters: "P" } as const;
+
+function bowtieTokenMarker(zoneName: keyof typeof BOWTIE_MARKER_PREFIX, index: number): string {
+  return `${BOWTIE_MARKER_PREFIX[zoneName]}${index + 1}`;
+}
+
 function buildChoiceMarkerMap(question: Question): Map<string, string> {
   const markers = new Map<string, string>();
 
@@ -170,13 +179,9 @@ function buildChoiceMarkerMap(question: Question): Map<string, string> {
       });
       break;
     case "bowtie":
-      ([
-        ["condition", "S"],
-        ["actions", "A"],
-        ["parameters", "P"],
-      ] as const).forEach(([zoneName, prefix]) => {
+      (["condition", "actions", "parameters"] as const).forEach((zoneName) => {
         question.bowtie[zoneName].tokens.forEach((token, index) => {
-          markers.set(token.id, `${prefix}${index + 1}`);
+          markers.set(token.id, bowtieTokenMarker(zoneName, index));
         });
       });
       break;
@@ -3285,6 +3290,10 @@ function BowtieControl({
         const tokenById = new Map(zone.tokens.map((token) => [token.id, token]));
         const current = Array.from(new Set((placements[name] ?? []).filter((id) => tokenById.has(id)))).slice(0, targetCount);
         const correctIds = new Set(Array.isArray(zone.correct) ? zone.correct : [zone.correct]);
+        const markerById = new Map(zone.tokens.map((token, index) => [token.id, bowtieTokenMarker(name, index)]));
+        const markerChip = (tokenId: string) => (
+          <span className="bowtie-token-marker">{markerById.get(tokenId)}</span>
+        );
         const prompt = zone.prompt ?? { en: label, zh: name === "actions" ? "应采取的措施" : name === "condition" ? "最可能的病情" : "应监测的指标" };
 
         const placeToken = (tokenId: string) => {
@@ -3331,6 +3340,7 @@ function BowtieControl({
                       />
                     )}
                     <span className="bowtie-slot-number">{slotIndex + 1}</span>
+                    {token && markerChip(token.id)}
                     {token ? (
                       <BilingualText
                         pair={token}
@@ -3368,6 +3378,7 @@ function BowtieControl({
                           onClick={() => placeToken(token.id)}
                         />
                       )}
+                      {markerChip(token.id)}
                       <BilingualText
                         pair={token}
                         mode={languageMode}
@@ -3386,14 +3397,33 @@ function BowtieControl({
                 {zone.tokens
                   .filter((token) => correctIds.has(token.id))
                   .map((token) => (
-                    <BilingualText
-                      pair={token}
-                      mode={languageMode}
-                      glossary={question.glossary}
-                      onTerm={onTerm}
-                      className="bowtie-key-token"
-                      key={token.id}
-                    />
+                    <div className="bowtie-key-row" key={token.id}>
+                      {markerChip(token.id)}
+                      <BilingualText
+                        pair={token}
+                        mode={languageMode}
+                        glossary={question.glossary}
+                        onTerm={onTerm}
+                        className="bowtie-key-token"
+                      />
+                    </div>
+                  ))}
+                {/* The token pool is gone after Submit; list the rest so every
+                    S/A/P label in the per-choice feedback has a visible token. */}
+                <strong className="bowtie-key-other-heading">Other tokens / 其他选项:</strong>
+                {zone.tokens
+                  .filter((token) => !correctIds.has(token.id))
+                  .map((token) => (
+                    <div className="bowtie-key-row bowtie-key-other" key={token.id}>
+                      {markerChip(token.id)}
+                      <BilingualText
+                        pair={token}
+                        mode={languageMode}
+                        glossary={question.glossary}
+                        onTerm={onTerm}
+                        className="bowtie-key-token"
+                      />
+                    </div>
                   ))}
               </div>
             )}
