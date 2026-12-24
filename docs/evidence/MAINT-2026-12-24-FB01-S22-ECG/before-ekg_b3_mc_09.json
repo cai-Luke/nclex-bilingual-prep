@@ -1,0 +1,87 @@
+{
+  "id": "ekg_b3_mc_09",
+  "itemType": "multiple_choice",
+  "category": "Physiological Adaptation",
+  "topic": "Cardiovascular Disorders",
+  "difficulty": "medium",
+  "stem": {
+    "en": "A client is admitted to the telemetry unit with a third-degree AV block and a ventricular rate of 32 beats per minute. Which definitive treatment should the nurse anticipate the provider prescribing for this client?",
+    "zh": "一名患有三度房室传导阻滞且心室率为每分钟32次的患者收治入遥测病房。护士应预期医生会为该患者开具哪种确定性的治疗方案？"
+  },
+  "visual": {
+    "kind": "rhythm_strip",
+    "rhythm": "avb_3",
+    "rateBpm": 32,
+    "durationSec": 6,
+    "seed": 309,
+    "calibrationPulse": true,
+    "caption": {
+      "en": "Complete heart block at 32 bpm requiring pacing",
+      "zh": "心率为32次/分、需要起搏的完全性心脏传导阻滞"
+    }
+  },
+  "options": [
+    {
+      "id": "C",
+      "en": "Permanent pacemaker insertion",
+      "zh": "永久性起搏器植入"
+    },
+    {
+      "id": "A",
+      "en": "Long-term oral atropine therapy",
+      "zh": "长期口服阿托品治疗"
+    },
+    {
+      "id": "D",
+      "en": "Daily intravenous boluses of calcium gluconate",
+      "zh": "每日静脉推注葡萄糖酸钙"
+    },
+    {
+      "id": "B",
+      "en": "Coronary angioplasty with stent placement",
+      "zh": "伴支架置入的冠状动脉血管成形术"
+    }
+  ],
+  "correct": [
+    "C"
+  ],
+  "rationale": {
+    "correct": {
+      "en": "The definitive, long-term treatment for third-degree (complete) AV block is the insertion of a permanent pacemaker. Pacemakers provide regular electrical impulses directly to the myocardium to ensure a safe, sustained ventricular rate and maintain cardiac output. Atropine is generally ineffective for long-term therapy and incomplete for complete blocks. Angioplasty is not a direct treatment for conduction tissue block unless active ischemia is present. Calcium gluconate is not used for heart block.",
+      "zh": "三度（完全性）房室传导阻滞的确定性、长期治疗方案是植入永久性起搏器。起搏器直接向心肌提供规律的电冲动，以确保安全、持续的心室率并维持心输出量。阿托品通常不适用于长期治疗，且对完全性阻滞效果有限。血管成形术不是传导系统阻滞的直接治疗方法，除非存在急性缺血。葡萄糖酸钙不用于心脏传导阻滞。"
+    },
+    "byChoice": [
+      {
+        "refId": "C",
+        "en": "Correct. Permanent pacemaker insertion is the definitive treatment for complete heart block to restore cardiac pacing.",
+        "zh": "正确。植入永久性起搏器是完全性心脏传导阻滞以恢复心脏起搏的确定性治疗。"
+      },
+      {
+        "refId": "A",
+        "en": "Atropine is not available as an oral medication for long-term cardiac pacing and is ineffective for complete blocks.",
+        "zh": "阿托品没有口服剂型可用于长期心脏起搏，且对完全性阻滞无效。"
+      },
+      {
+        "refId": "B",
+        "en": "While CAD can cause blocks, angioplasty is not the immediate, direct treatment to restore cardiac conduction in complete heart block.",
+        "zh": "虽然冠心病可引起传导阻滞，但在完全性心脏传导阻滞中，血管成形术不是恢复心脏传导的直接、首选治疗。"
+      },
+      {
+        "refId": "D",
+        "en": "Calcium gluconate stabilizes the heart during hyperkalemia but does not treat complete AV dissociation.",
+        "zh": "葡萄糖酸钙可在高钾血症期间稳定心脏，但不治疗完全性房室分离。"
+      }
+    ]
+  },
+  "testTakingStrategy": {
+    "en": "Focus on the word 'definitive' in the stem. While temporary pacing is an emergency bridge, a permanent pacemaker is the only definitive long-term solution to ensure electrical conduction in complete heart block. Eliminate drugs and surgical procedures that do not directly address conduction.",
+    "zh": "关注题干中的“确定性”一词。虽然临时起搏是紧急过渡，但永久性起搏器是确保完全性传导阻滞中电传导的唯一确定性长期解决方案。排除不直接解决传导问题的药物和手术程序。"
+  },
+  "glossary": [
+    {
+      "termEn": "pacemaker",
+      "termZh": "起搏器",
+      "defZh": "一种人工植入的电子仪器，通过电极导线向心肌发送电脉冲来控制心律"
+    }
+  ]
+}

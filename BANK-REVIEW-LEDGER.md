@@ -6407,3 +6407,32 @@ Source: Gemini finder run `fb01-w19-gagent-s22` (credited 67/67), dispositions `
 - The [r2 patch](scripts/patches/2026-12-24-fb01-w19-s22-mech-r2-gpt.ts) replaces `gpt_case_svc_syndrome_01_bowtie.rationale.byChoice[refId=cond_heart_failure].en` and `.zh` with the reviewer's text verbatim. The old text asserted "no crackles or lower-extremity edema", which the stem never gives. Key and tokens are unchanged.
 - The branch also merges main `a1e2480` (#205, CSS only); no bank, ledger or census overlap.
 - History-check rerun: identical to r1 (Q47's fingerprint unchanged). Render `r2-gpt_case_svc_syndrome_01_bowtie.png` shows the new EN and ZH after submit.
+
+## MAINT-2026-12-24-FB01-S22-ECG — s22 ECG construction and teaching repairs (Q12 complete heart block, Q42 asystole)
+
+**Source.** The text is from Astra Pro's independent adjudication at `530422c` (SHA-256 `69332f34…085c3d`), relayed by Luke at 2026-12-24 04:13Z. It is used verbatim. Luke asked for no rekey: qualify permanent pacing and the adult CPR, epinephrine and lead-verification teaching, and remove a strip only where appropriate. Base `2623a5c`.
+
+**Text.** The [text patch](scripts/patches/2026-12-24-fb01-s22-ecg-text-visual.ts) has 32 ops.
+- **Q12 `ekg_b3_mc_09`**: EN and ZH changes to the stem, `rationale.correct`, all four feedback entries and the strategy.
+  - The stem now says adult, persistent and acquired, with reversible and physiologic causes excluded.
+  - The universal atropine and calcium claims and "restore conduction" are removed.
+  - Options, the key `C` and the order `C,A,D,B` are kept.
+- **Q42 `ekg_b4_sata_09`**: EN and ZH changes to the stem (adult, apparent asystole, initial management), options B, C and F, `rationale.correct`, feedback A, E and F, and the strategy.
+  - CPR now includes ventilation and minimizes interruptions.
+  - Epinephrine 1 mg is given IV, or IO when IV access is delayed or infeasible.
+  - Lead verification happens at the scheduled rhythm check without delaying CPR.
+  - "Damages the myocardium" is removed.
+  - Option D, feedback B, C and D, the key `B,C,D,F` and the order `A,E,B,D,F,C` are kept.
+
+**Strips.** The [strip patch](scripts/patches/2026-12-24-fb01-s22-ecg-strips-visual.ts) is a separate commit that removes both `visual` objects.
+- Q12's caption "requiring pacing" / 需要起搏, which is also its accessible name, named the keyed treatment.
+- Q42's strip only repeated the stem's asystole and is dispensable for a management task. Pro: "Remove it if converting to text-only."
+- Visual pins are now 192 total, 188 question-level and 43 rhythm strips. Rebaseline receipt: `audit/visual-parity-rebaseline-2026-12-24T04-23-45-570Z/`. It removes 2 snapshots, changes none and leaves 192 unchanged; the removed hashes match the report.
+- The parity test and survey pins are updated and the survey manifest is regenerated. The census is regenerated (194 → 192, rhythm_strip 45 → 43).
+- If the reviewer wants Q42's strip kept, drop that op and restore 193/189/44.
+
+**History.** Both fingerprints change exactly as the report predicted: Q12 `ea4917923fe412d1` → `a2a23cfcb15e8e46`, Q42 `778342f6414a757b` → `3f271207b162ceed`. Stored scores are kept, completed history is marked changed, and an in-progress set goes to recovery. Nothing is regraded.
+
+**Evidence.** `docs/evidence/MAINT-2026-12-24-FB01-S22-ECG/`.
+
+**Not in this PR.** Q65/Q62 (separate draft), s21 Q8 D1 (separate draft), the Q23 redesign, the Q37 category, Q1/Q5/Q10, and the Q31 axis.
