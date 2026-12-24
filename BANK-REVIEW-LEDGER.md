@@ -6402,3 +6402,8 @@ Source: Gemini finder run `fb01-w19-gagent-s22` (credited 67/67), dispositions `
 **Census** regenerated (topic counts only). Gate: `tsc -b`, validate-bank on all canonicals, the `npm run -s test:*` suite, `test-visuals`, and `npm run -s audit` → GATE PASSED (warnings present).
 
 **Not in this PR.** Q62 and Q65 clinical calls and the s21 Q8 EN residual (with Astra Pro). Q12/Q42 strip necessity and caption cue, Q23 stem cue and the Q1/Q5/Q10 protocol-in-stem cues (construction list). Q31 FHR axis render. Q37 topic (needs a category change). The answered-matrix overflow is a separate UI-only draft.
+
+**r2 (MAINT-2026-12-24-FB01-W19-S22-MECH).** The independent exact-head review of r1 `81ecaa61193fd460a6f82d401ad23fed76c2de4a` (relayed by Luke 2026-12-24 03:58Z) ACCEPTED the six other records and the four Q47 deletions, and RETURNED one same-class residual in Q47.
+- The [r2 patch](scripts/patches/2026-12-24-fb01-w19-s22-mech-r2-gpt.ts) replaces `gpt_case_svc_syndrome_01_bowtie.rationale.byChoice[refId=cond_heart_failure].en` and `.zh` with the reviewer's text verbatim. The old text asserted "no crackles or lower-extremity edema", which the stem never gives. Key and tokens are unchanged.
+- The branch also merges main `a1e2480` (#205, CSS only); no bank, ledger or census overlap.
+- History-check rerun: identical to r1 (Q47's fingerprint unchanged). Render `r2-gpt_case_svc_syndrome_01_bowtie.png` shows the new EN and ZH after submit.
