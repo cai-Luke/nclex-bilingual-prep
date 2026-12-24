@@ -1,0 +1,43 @@
+base-78a6503: 35/42 passed
+PASS  tap: pool reveal click (pre)
+PASS  tap: pool reveal did not place
+PASS  tap: pool reveal Enter (pre)
+PASS  tap: pool reveal Space (pre)
+PASS  tap: keyboard reveal did not place
+PASS  place by click
+PASS  place by keyboard Enter
+PASS  actions full
+PASS  full zone: extra token not placed
+FAIL  full zone: inert token reveal works
+FAIL  placed (selected) token reveal works
+PASS  filled slot reveal click (pre)
+PASS  filled slot reveal did not clear
+PASS  filled slot reveal Enter (pre)
+PASS  clear slot by click
+PASS  clear slot by keyboard Enter
+PASS  key submit scores 5 of 5  [5 of 5 points]
+PASS  post-submit slot reveal click condition1  [no-reveal]
+FAIL  post-submit slot reveal click actions2  [ok]
+FAIL  post-submit slot reveal click parameters1  [ok]
+FAIL  post-submit slot reveal click parameters2  [ok]
+PASS  post-submit pool hidden (unchanged behavior)
+PASS  post-submit key panel reveal Enter  [ok]
+PASS  post-submit slot click does not clear
+PASS  post-submit score unchanged
+FAIL  no nested <button> in bowtie  [4]
+PASS  no page errors
+PASS  touch: pool reveal tap
+PASS  touch: place by tap
+PASS  touch: filled slot reveal tap
+PASS  touch: clear by tap
+PASS  touch: partial submit scores 1 of 5  [1 of 5 points]
+FAIL  touch: post-submit slot reveal tap  [ok]
+PASS  touch: no page errors
+PASS  always: no 需要中文 buttons
+PASS  always: zh shown iff always
+PASS  always: 4-of-5 answer scores 4 of 5  [4 of 5 points]
+PASS  always: no page errors
+PASS  off: no 需要中文 buttons
+PASS  off: zh shown iff always
+PASS  off: 4-of-5 answer scores 4 of 5  [4 of 5 points]
+PASS  off: no page errors

@@ -2466,6 +2466,11 @@ h4 {
 
 .bowtie-slot,
 .bowtie-token {
+  position: relative;
+  box-sizing: border-box;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  padding: 0.55rem 0.8rem;
   width: 100%;
   min-height: 3.5rem;
   font-size: calc(1rem * var(--font-scale));
@@ -2512,19 +2517,73 @@ h4 {
   font-weight: 900;
 }
 
+/* Bowtie cells are <div>s. The clear/place action is a transparent button
+   stretched over the whole cell, so a tap anywhere still acts, while the
+   需要中文 reveal and glossary buttons sit above it as siblings, never nested. */
+.bowtie-cell-action {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  min-height: 0;
+  border: 0;
+  border-radius: inherit;
+  padding: 0;
+  background: transparent;
+}
+
+.bowtie-cell-action:hover:not(:disabled) {
+  border: 0;
+  background: transparent;
+}
+
+.bowtie-cell-action:focus-visible {
+  outline: 2px solid var(--state-selected-border);
+  outline-offset: 2px;
+}
+
+.bowtie-cell > :not(.bowtie-cell-action) {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.bowtie-cell button:not(.bowtie-cell-action) {
+  pointer-events: auto;
+}
+
+.bowtie-slot:not(.bowtie-inert):hover {
+  border-color: var(--control-hover-border);
+  background: var(--control-hover-bg);
+}
+
+/* Same look a disabled button had before. */
+.bowtie-cell.bowtie-inert {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.bowtie-cell.bowtie-inert .inline-reveal,
+.bowtie-cell.bowtie-inert .term-button {
+  cursor: pointer;
+}
+
 .bowtie-empty {
   color: var(--text-muted);
   font-weight: 700;
 }
 
 .bowtie-token {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
   border-color: var(--border);
   color: var(--text);
   background: var(--surface);
 }
 
-.bowtie-token:hover:not(:disabled),
-.bowtie-token:focus-visible {
+.bowtie-token:not(.bowtie-inert):hover,
+.bowtie-token:has(> .bowtie-cell-action:focus-visible) {
   border-color: var(--state-selected-border);
   background: var(--state-selected-surface);
 }
