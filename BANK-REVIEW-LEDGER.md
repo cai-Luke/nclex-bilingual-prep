@@ -6520,3 +6520,34 @@ Patches: [gpt](scripts/patches/2026-12-24-fb01-w20-s24-mech-gpt.ts) (9 ops), [ge
 - Changed records versus base: exactly Q30 (gpt) and Q17, Q56, Q45 (gemini). Census: Q45 topic counts only.
 - **Evidence (r2):** history-check ALL PASS on the 4 records; exhaustive response sets Q30 32/32, Q17 31/31, Q56 31/31, Q45 81/81 score identically. Only Q30's fingerprint changes (`41ce3504da18a495` → `42336fb762510c96`). The bowtie identity limitation the reviewer noted no longer applies, since no bowtie record is in scope. Captures `r2-<id>-pre.png` and `r2-<id>.png` (card only, sticky header hidden, ZH revealed) for all four records: Q30 five clients, 5 of 5; Q17 no segment IDs, BP 112/68, 3 of 3; Q56 new strategy and A feedback EN/ZH, old wording absent, 4 of 4; Q45 new topic visible pre-submit, 4 of 4.
 
+
+## MAINT-2026-12-24-FB01-S24-Q21Q25 — s24 Q21 fire-response cue and Q25 refeeding order disclosure (2 records, keys unchanged)
+
+Source: Neon's independent read-only adjudication of the seven s24 holds at `c9c00cb` (relayed by Luke 2026-12-24 23:02Z, with Workasaurus's review caveats). Neon cleared Q21 and Q25 for a narrow repair with no key, category or visual change. Base: live `c9c00cbcc9428eaa22dced9b0358d6c2456da388`. Producer: Claude, using Neon's text adjusted for the Workasaurus caveats. It needs an independent non-Claude exact-head review before Luke's merge clearance.
+
+**Review history.** r1 (`b5c74dbc`) got a Workasaurus RETURN on 2026-12-24 (23:14Z): both records directionally good, no key concern, three bounded corrections. r2 applies them and replaces the r1 patch pair with a single regenerated pair against `c9c00cb`.
+
+- **Q21 `gen_sic_batch1_09`** (gemini, ordered response):
+  - **Stem.** "…in the correct order based on the RACE acronym" (根据 RACE 缩写) becomes "…in the correct priority order" (按正确的优先顺序). The stem had named the answer pattern.
+  - **Option A.** Now "…if it can be done safely" (在能确保安全的情况下).
+  - **Option D (r2).** "Extinguish a small fire only if trained and authorized, with the right extinguisher and a clear exit; otherwise evacuate." It now requires an appropriate extinguisher and is shorter.
+  - **Rationale and strategy (r2).** RACE is an institutional mnemonic, not law, and the facility's written fire plan governs. The OSHA 29 CFR 1910.157 wording is conditional: (g)(1) education where extinguishers are provided for general employee use, (g)(3) training for employees the plan designates, and (b)(2) evacuation for other staff when the plan limits use to designated employees. Rescue only if safe, sound the alarm promptly, and confine only when safe (C feedback). D feedback says to evacuate if conditions become unsafe, with no unconditional requirement to stay until confinement.
+  - **Glossary.** "acronym" is replaced by "mnemonic" (记忆口诀).
+  - **Unchanged:** option C text, option IDs and their stored order, and the key A,B,C,D.
+- **Q25 `gpt_2026_09_12_0609_t2_04`** (gpt, bowtie):
+  - **Stem (r2).** The sentence that disclosed both keyed actions becomes "The provider and nutrition support team have been notified of these findings." (医生和营养支持团队已获知上述结果。) The task line asks for "two treatment orders the nurse should anticipate" (护士应预期的两项治疗医嘱).
+  - **Action tokens (r2).** All four are parallel, noun-based and carry no prescriptive cue specific to the keyed tokens: a_increase "Rapid increase in calories to correct weakness" (ZH already matched, unchanged), a_reduce "Temporary reduction in PN dextrose", a_replace "Electrolyte replacement", a_diurese "Loop diuretic before electrolyte replacement".
+  - **Rationale (r2).** Computed drops (about 65%, 28% and 42%). The nurse anticipates the orders, then gives the replacement and implements the reduction as the prescriber or nutrition support team orders. ASPEN consensus (Table 6): reduce calories or dextrose by about 50% when levels fall precipitously or are difficult to correct; the team may consider pausing nutrition support if levels are severely or life-threateningly low or falling precipitously. Not a universal rule. Magnesium monitoring and thiamine as ordered. The a_replace and a_reduce feedback keep prescriber authorization in EN and ZH.
+  - **Unchanged:** the condition, the parameter tokens, the a_increase and a_diurese feedback, the token IDs and their order, and the key (c_refeed; a_replace, a_reduce; p_phos, p_k).
+
+Patches: [gemini](scripts/patches/2026-12-24-fb01-s24-q21-q25-r2-gemini.ts) (19 ops), [gpt](scripts/patches/2026-12-24-fb01-s24-q21-q25-r2-gpt.ts) (15 ops), both generated against base `c9c00cb`. The r1 patch pair is removed.
+
+**Evidence** in `docs/evidence/MAINT-2026-12-24-FB01-S24-Q21Q25/` (refreshed for r2):
+- `history-check.ts` reports ALL PASS (30 checks).
+- Exhaustive response sets score identically on old and new records: Q21 24/24 permutations, Q25 300/300 bowtie sets.
+- Both fingerprints change (Q21 `3e2cb8c56f3f29a9` → `eeacfd6c4414b171`; Q25 `8f04d8716a421ed7` → `3ddde9e17989d69f`). Stored scores are kept, completed entries are classed as changed, and nothing is regraded.
+- Captures cover pre- and post-submit with ZH revealed.
+
+**Sources.** OSHA 1910.157 read at osha.gov. ASPEN Table 6 (Da Silva et al., Nutr Clin Pract 2020, doi:10.1002/ncp.10474) was confirmed by the reviewer; the article page refused fetches from this environment.
+
+**Not in this PR.** The other s24 holds (Q11, Q37, Q52, Q33 with its injection-site siblings, Q32) are staged for Luke's decisions. The injection-site `_01` bleb rationale is a separate draft.
