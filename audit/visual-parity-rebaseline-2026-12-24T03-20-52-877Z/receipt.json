@@ -1,0 +1,41 @@
+{
+  "added": [],
+  "arithmeticEvidence": [],
+  "beforeRef": "142f7f3041ed61fe36eefb0914bf225763e3d627",
+  "changed": [],
+  "generatedAt": "2026-12-24T03:20:52.877Z",
+  "inputGitSha": "8be56402094005959f0e003d2e9585f71d03eb46",
+  "reason": "FB01 s21 #203 Q55 strip removal, refreshed onto 142f7f3 (after #200-#202)",
+  "removed": [
+    {
+      "bank": "visual-canonical.json",
+      "before": "0a06f990b945a466f227c5b4ef87d64a5ce706ae1cc0b09d1a723835c14560e1",
+      "cause": "content",
+      "kind": "rhythm_strip",
+      "location": "question",
+      "parityId": "ekg_b1_sata_07",
+      "priorProofSurface": [
+        "universal_self_check"
+      ],
+      "removalReason": "record removed from banks/visual-canonical.json"
+    }
+  ],
+  "scope": [
+    "rhythm_strip"
+  ],
+  "totals": {
+    "added": 0,
+    "changed": 0,
+    "removed": 1,
+    "unchangedTotal": 194
+  },
+  "visualReview": {
+    "certificationRequired": true,
+    "contactSheet": "audit/visual-parity-rebaseline-2026-12-24T03-20-52-877Z/rendered/contact-sheet.png",
+    "sampleRule": "all tracing deltas",
+    "sampledParityIds": [
+      "ekg_b1_sata_07"
+    ],
+    "totalTracingDeltas": 1
+  }
+}

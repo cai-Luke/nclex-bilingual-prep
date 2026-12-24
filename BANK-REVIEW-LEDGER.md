@@ -6362,3 +6362,26 @@ This entry is review only. It is not merge approval; Luke's separate merge clear
 - Stored scores are kept and nothing is regraded.
 
 **Render check.** Offline Preview Lab on a local build of this head. Expected strings are present and removed strings are absent. Keyed answers scored full on Q18, Q45 and Q22. Census unchanged (stamp-only drift not committed). The gate is green.
+
+## MAINT-2026-12-24-FB01-W18-S21-CUES — s21 cue repairs with exact text (Q16, Q55, Q8 ZH)
+
+**Producer.** Claude implemented this on Luke's instruction of 2026-12-24 01:51Z, using the independent report's proposed text. **An independent exact-head review that does not involve Claude (GPT Pro or Neon) is pending.** Luke's separate merge clearance is also required. Nothing merges while a finder run is open.
+
+**Adjudication.** Workasaurus (GPT Pro) independent adjudication of `fb01-w18-claude-s21` (sha256 `6ad8bad2977bd5700dab659a2b314661caf5d8fbd6e731d429a25dd07731156e`), Part C rows C4, C10 and C28–29, the Q55 interpretation paragraph, and the taxonomy note. Only items with exact replacement text are included. Q12 (MAR option rewrite) and Q52 (redesign) are held.
+
+**Change.** Bank-only patches with before-values asserted: [gpt](scripts/patches/2026-12-24-fb01-w18-s21-cues-gpt.ts) 8 ops, [visual](scripts/patches/2026-12-24-fb01-w18-s21-cues-visual.ts) 8, [gemini](scripts/patches/2026-12-24-fb01-w18-s21-cues-gemini.ts) 1. **No key, ID or item type changes.**
+- **Q16 `gpt_format9c_delayed_hemolytic_reaction`** (C10): the blank 3 frame, 2/o1, 3/o1 and 3/o2 use Pro's text. 3/o3 and the post-submit reasoning are kept.
+- **Q55 `ekg_b1_sata_07`**: the stem question, option E and A feedback use Pro's text, which removes 向左侧回流至肺部. **The rhythm strip is removed**, because the caption named the rhythm and the item is answerable from text. The topic moves Endocrine & Neurological Disorders → Cardiovascular Disorders, which is licensed for Physiological Adaptation.
+- **Q8 `gemini_jun05_b_cloze_dysphagia_19`** (C4, ZH only): 2/o1 ZH "收下颌（下巴触胸）" → "收下颌". The C4 application redesign is not attempted.
+
+**Visuals.** 197 → 196 on this branch (question location 193 → 192): rhythm_strip rebaseline `audit/visual-parity-rebaseline-2026-12-24T02-11-41-744Z/`, and the pins and survey are updated. **If MAINT-2026-12-24-FB01-W18-S21-SAFETY (which removes two strips) merges first, this branch must be refreshed and rebaselined to 194.**
+
+**Saved attempts.** [history-check](docs/evidence/MAINT-2026-12-24-FB01-W18-S21-CUES/history-check.ts), ALL PASS (37 checks). All three fingerprints changed, so entries are "changed" and Resume goes to recovery. Stored scores are kept and nothing is regraded.
+
+**Render check.** Offline Preview Lab: keyed answers scored full on all three. New strings are present, and the removed strings (向左侧回流, 下巴触胸, the strip caption) are absent. Census regenerated (topic move). The gate is green.
+
+**r2 (MAINT-2026-12-24-FB01-W18-S21-CUES).** The independent GPT Pro exact-head review of r1 `70e2cc6f84dd4153d178f32576378fa6f99d706a` (relayed by Luke 2026-12-24 02:31Z; `Project-Shrimp-PR201-203-Independent-Review-2026-12-23.md` sha256 `b0a4da8e98715fcd0f926a211e0ced1fbb527611123cffc229fb2409f118956d`) ACCEPTED Q16 and RETURNED Q55 and Q8 on feedback fields only. There were no holds or rekeys.
+- The [r2 visual patch](scripts/patches/2026-12-24-fb01-w18-s21-cues-r2-visual.ts) replaces, using the reviewer's text verbatim, `ekg_b1_sata_07` `rationale.correct`, `rationale.byChoice` refIds B, C and D (displayed A, C and B), and `testTakingStrategy`, each in EN and ZH (10 fields). The explanations no longer infer low output from blood pressure alone or treat warm skin and strong pulses as excluding shock. Options, key, the A/E/F feedback and the strip removal are unchanged.
+- The [r2 gemini patch](scripts/patches/2026-12-24-fb01-w18-s21-cues-r2-gemini.ts) replaces only `gemini_jun05_b_cloze_dysphagia_19.rationale.byChoice[refId=1].zh`, so the bolus passes through the pharynx into the esophagus rather than "通过喉部". EN, the 收下颌 option and scoring are unchanged.
+- Fingerprints are unchanged from r1 (Q55 `0d53711aae8c731b`, Q8 `306f849288cb78d3`). The history-check was rerun and its output is identical: 36 PASS lines plus ALL PASS. Renders `r2-ekg_b1_sata_07.png` and `r2-gemini_jun05_b_cloze_dysphagia_19.png` show the new EN and ZH after submit.
+- Visual counts on this branch are unchanged by r2 (196 combined). Integration with #200 must regenerate the pins against the preceding revision (expected 194 combined, 190 question-level, 45 rhythm strips).

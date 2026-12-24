@@ -1,0 +1,41 @@
+{
+  "added": [],
+  "arithmeticEvidence": [],
+  "beforeRef": "f8c984ce1b428954b8f8800c1be004d8efb3e56d",
+  "changed": [],
+  "generatedAt": "2026-12-24T02:11:41.744Z",
+  "inputGitSha": "c41507bae5b6c0d9f4c61da5f830752967f24bc9",
+  "reason": "MAINT-2026-12-24-FB01-W18-S21-CUES: rhythm strip removed from ekg_b1_sata_07 (Q55), text-only per Pro adjudication C28-29",
+  "removed": [
+    {
+      "bank": "visual-canonical.json",
+      "before": "0a06f990b945a466f227c5b4ef87d64a5ce706ae1cc0b09d1a723835c14560e1",
+      "cause": "content",
+      "kind": "rhythm_strip",
+      "location": "question",
+      "parityId": "ekg_b1_sata_07",
+      "priorProofSurface": [
+        "universal_self_check"
+      ],
+      "removalReason": "record removed from banks/visual-canonical.json"
+    }
+  ],
+  "scope": [
+    "rhythm_strip"
+  ],
+  "totals": {
+    "added": 0,
+    "changed": 0,
+    "removed": 1,
+    "unchangedTotal": 196
+  },
+  "visualReview": {
+    "certificationRequired": true,
+    "contactSheet": "audit/visual-parity-rebaseline-2026-12-24T02-11-41-744Z/rendered/contact-sheet.png",
+    "sampleRule": "all tracing deltas",
+    "sampledParityIds": [
+      "ekg_b1_sata_07"
+    ],
+    "totalTracingDeltas": 1
+  }
+}

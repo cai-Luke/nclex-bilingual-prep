@@ -23,7 +23,7 @@
       "visual-canonical.json",
       "vitals-canonical.json"
     ],
-    "records": 195,
+    "records": 194,
     "registeredKinds": 12,
     "representedKinds": 12
   },
@@ -39,11 +39,11 @@
       "lab_trend": 20,
       "mar": 11,
       "medication_label": 13,
-      "rhythm_strip": 46,
+      "rhythm_strip": 45,
       "vitals_trend": 29
     },
     "byLocation": {
-      "question": 191,
+      "question": 190,
       "questionRationale": 0,
       "caseExhibit": 1,
       "caseStageExhibit": 1,
@@ -132,7 +132,7 @@
         "caseQuestionRationale": 0
       },
       "rhythm_strip": {
-        "question": 43,
+        "question": 42,
         "questionRationale": 0,
         "caseExhibit": 1,
         "caseStageExhibit": 0,
@@ -149,7 +149,7 @@
       }
     },
     "byTier": {
-      "calibrated-tracing": 77,
+      "calibrated-tracing": 76,
       "load-bearing-arithmetic": 50,
       "chart-trend": 53,
       "spatial-anatomical": 18,
@@ -1564,31 +1564,6 @@
       "parentQuestionId": "ekg_b1_sata_03",
       "ownerId": "ekg_b1_sata_03",
       "carrierQuestionId": "ekg_b1_sata_03",
-      "carrierRoute": "top-level-question",
-      "rendererModule": "src/visuals/kinds/rhythmStrip/index.ts",
-      "proposedTiers": [
-        "calibrated-tracing"
-      ],
-      "renderDeterministic": true,
-      "renderError": null,
-      "selfCheckErrors": [],
-      "declaredKeyedPresent": false,
-      "recognizedProofSurfaces": [],
-      "recognizedDerivedKeys": [],
-      "recognizedKeyedSettings": [],
-      "recognizedExpectedTrendCount": 0,
-      "recognizedCrossover": false,
-      "recognizedKeyedRelationship": false,
-      "recognizedKeyedCells": []
-    },
-    {
-      "parityId": "ekg_b1_sata_07",
-      "kind": "rhythm_strip",
-      "location": "question",
-      "bank": "visual-canonical.json",
-      "parentQuestionId": "ekg_b1_sata_07",
-      "ownerId": "ekg_b1_sata_07",
-      "carrierQuestionId": "ekg_b1_sata_07",
       "carrierRoute": "top-level-question",
       "rendererModule": "src/visuals/kinds/rhythmStrip/index.ts",
       "proposedTiers": [
