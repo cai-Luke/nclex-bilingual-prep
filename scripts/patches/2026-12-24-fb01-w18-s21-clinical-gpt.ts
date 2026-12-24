@@ -56,7 +56,7 @@ runPatch([
     id: "gpt_balance6b_2026_07_16_hl_intrapartum_fetal_monitoring_15",
     path: ["rationale", "correct", "zh"],
     before: "新出现的胎粪应被描述，并纳入全面的母胎风险评估。应向产妇说明风险增加并讨论连续CTG，同时保留其知情选择，并持续重新评估。仅有胎粪并不自动要求紧急剖宫产。",
-    after: "新出现的胎粪应被描述，并纳入全面的母胎风险评估。应向产妇说明风险增加并讨论连续CTG，同时保留其知情选择，并持续重新评估。仅有胎粪并不自动要求紧急剖宫产。上述做法符合 NICE NG229《产程胎儿监护》指南。",
+    after: "新出现的胎粪应被描述，并纳入全面的母胎风险评估。应向产妇说明风险增加并讨论连续CTG，同时保留其知情选择，并持续重新评估。仅有胎粪并不自动要求紧急剖宫产。这些做法符合 NICE NG229《产程胎儿监护》指南。",
     note: "s21 Q24 REPAIR (Workasaurus s21 independent adjudication 2026-12-23 (sha 6ad8bad2), B1, C13): \"supplied guideline\" had no visible referent; s03 offers continuous CTG; NICE NG229 named; five keyed segments no longer listed first. Keys s01-s05 unchanged.",
   }),
   setValue({
