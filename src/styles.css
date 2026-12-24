@@ -1609,11 +1609,15 @@ h4 {
 }
 
 .visual-focus-body .rhythm-strip-svg.vis-mar svg {
-  width: auto;
-  min-width: 600px;
-  max-width: none;
-  /* No max-width cap inside focus mode either: preserve readable MAR width
-     and allow future wider grids to scroll rather than compress. */
+  /* Focus mode magnifies the MAR to the dialog width (up to 75rem, about 2x
+     for the standard 600px grid). It never shrinks below the emitted canvas
+     width, so narrow screens and wider future grids still scroll rather than
+     compress. */
+  width: 100%;
+  min-width: var(--mar-intrinsic-width, 600px);
+  max-width: max(75rem, var(--mar-intrinsic-width, 600px));
+  height: auto;
+  margin-inline: auto;
 }
 
 .visual-focus-body .rhythm-strip-svg.vis-io_record svg,
