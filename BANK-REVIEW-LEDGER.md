@@ -6339,3 +6339,26 @@ This entry is review only. It is not merge approval; Luke's separate merge clear
 - The [r2 patch](scripts/patches/2026-12-24-fb01-w18-s21-scope-r2-gemini.ts) replaces only `trad_batchB_02.rationale.correct.en` and `.zh`, using the reviewer's text verbatim. The "most parenteral medications" and "most jurisdictions" generalizations are gone. The stem, options, key, byChoice and strategy are unchanged.
 - Q28's fingerprint is still `366e4deaae5f3986`, because the rationale is not part of it.
 - Evidence: the history-check's partial answer for fill-in items is now a real miss (Q49 submits 4.6 and scores 0/1) instead of repeating the key, as the reviewer asked. Rerun: 70 PASS lines plus ALL PASS. Render `r2-trad_batchB_02.png` shows the new EN and ZH after submit.
+
+## MAINT-2026-12-24-FB01-W18-S21-CLINICAL — s21 clinical completion and ZH repairs (Q14, Q18, Q13, Q24, Q45, Q47, Q53, Q22)
+
+**Producer.** Claude implemented this on Luke's instruction of 2026-12-24 01:51Z, using the independent report's proposed text. **An independent exact-head review that does not involve Claude (GPT Pro or Neon) is pending.** Luke's separate merge clearance is also required. Nothing merges while a finder run is open.
+
+**Adjudication.** Workasaurus (GPT Pro) independent adjudication of `fb01-w18-claude-s21` (sha256 `6ad8bad2977bd5700dab659a2b314661caf5d8fbd6e731d429a25dd07731156e`): sections A3, A4, A5, B1, C13, the Q45 additional clinical repair, and the Q22/Q45/Q47/Q53 rows of the ZH table. The bank is byte-identical at base f8c984ce to the reviewed 78a65038.
+
+**Change.** Bank-only patches with before-values asserted: [gemini](scripts/patches/2026-12-24-fb01-w18-s21-clinical-gemini.ts) 44 ops, [gpt](scripts/patches/2026-12-24-fb01-w18-s21-clinical-gpt.ts) 13, and the Q24 [segment order](scripts/patches/2026-12-24-fb01-w18-s21-clinical-order-gpt.ts) 1 (applied after the text patch). **No key, ID or item type changes.**
+- **Q14 `gemini_d9_10`** (A4): stem task, rows r1–r3, column c1 (hint removed), main, strategy and the procalcitonin glossary definition use Pro's text. The stem keeps its opening "acute resuscitation phase" clause, with "laboratory results" changed to "findings". **Pro labels the row contexts as authoring proposals that add clinical facts**, so the reviewer should confirm them.
+- **Q18 `gen_hpm_batch2_1`** (A5): stem scoped to average NTD risk. Main and C feedback name the 4,000 mcg higher-risk dose, and D feedback is Pro's text.
+- **Q13 `gemini_backfill_bt_wellness_09`** (A3): a2, a3 and a4 feedback use Pro's text. In the main, Pro's a3 and a4 sentences replace the two overgeneralized sentences, and the vaccine qualifier there is **producer wording** mirroring Pro's a2 text.
+- **Q24 `gpt_balance6b_2026_07_16_hl_intrapartum_fetal_monitoring_15`** (B1, C13): the final stem sentence, q15_s03 and the s03 feedback use Pro's text. The main adds "These steps follow NICE NG229 (Fetal monitoring in labour)." (**producer wording**). Segments are stored in Pro's order 02, 06, 01, 03, 07, 05, 08, 04, so the keyed segments show at 1, 3, 4, 6 and 8.
+- **Q45 `gemini_jun05_a_mc_ibd_diet_46`**: option B, the main, B feedback and strategy use Pro's text, which removes 伤口愈合. **A and D feedback are producer sentences** built around Pro's "may aggravate symptoms in some people".
+- **Q47 `gpt_deepen_2026_06_23_cue_09`**: cue09_s06 ZH is Pro's text (只要 removed).
+- **Q53 `gemini_jun05_a_matrix_asthma_exacerbation_07`**: r2 ZH is Pro's text (静音胸 no longer named before submit).
+- **Q22 `gpt_gap_jun11_mc_cultural_beliefs_care_03`**: 热敷 → 敷布 in the stem, option A and the glossary, per Pro.
+
+**Saved attempts.** Evidence in [history-check](docs/evidence/MAINT-2026-12-24-FB01-W18-S21-CLINICAL/history-check.ts), output in `history-check.txt`, ALL PASS (95 checks).
+- Seven fingerprints changed, so those entries are "changed" and Resume goes to recovery.
+- Q13's fingerprint is unchanged (rationale only), so its entries stay "match".
+- Stored scores are kept and nothing is regraded.
+
+**Render check.** Offline Preview Lab on a local build of this head. Expected strings are present and removed strings are absent. Keyed answers scored full on Q18, Q45 and Q22. Census unchanged (stamp-only drift not committed). The gate is green.
