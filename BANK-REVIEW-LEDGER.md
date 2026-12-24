@@ -6268,3 +6268,20 @@ This entry is review only. It is not merge approval; Luke's separate merge clear
 
 **Independent review: final ACCEPT** (MAINT-2026-12-23-FB01-W17-S20-Q52). GPT-6.3 Astra Pro, which is non-Claude and did not write the replacement text, accepted the exact head `8e2b687018f9525787f0746f2e2f4fa929be7aed` over base `b1e318863be1d5cd5751876ea9b19b09a7be5c98` (gate 51444070485). Luke relayed the review at 2026-12-23 21:45Z, and his own check of the head deltas and gates was recorded with it. All blockers are resolved. The intermediate reorder and the final option E Chinese are correct, and all six regenerated PNGs were verified. The display mapping and scores were confirmed: ACDF displayed (ADEF stored) 4/4; ACF (ADE) 3/4; all six 2/4; ABC (ADG) 1/4; BE (GH) 0/4. Pro ran all 64 subsets and 1,957 sequences, and the fingerprint is b45d73d694fe6619. Production hydration keeps the old 0/1 and 1/1 scores and the mixed-set scores, and recovery keeps the snapshot. The history-check output was reproduced. The producer's Mac same-origin fixture at 8e2b6870 passed 115/115; Pro did not rerun it.
 This entry is review only. It is not merge approval; Luke's separate merge clearance is required.
+
+## MAINT-2026-12-24-FB01-W18-S21-CUES — s21 cue repairs with exact text (Q16, Q55, Q8 ZH)
+
+**Producer.** Claude implemented this on Luke's instruction of 2026-12-24 01:51Z, using the independent report's proposed text. **An independent exact-head review that does not involve Claude (GPT Pro or Neon) is pending.** Luke's separate merge clearance is also required. Nothing merges while a finder run is open.
+
+**Adjudication.** Workasaurus (GPT Pro) independent adjudication of `fb01-w18-claude-s21` (sha256 `6ad8bad2977bd5700dab659a2b314661caf5d8fbd6e731d429a25dd07731156e`), Part C rows C4, C10 and C28–29, the Q55 interpretation paragraph, and the taxonomy note. Only items with exact replacement text are included. Q12 (MAR option rewrite) and Q52 (redesign) are held.
+
+**Change.** Bank-only patches with before-values asserted: [gpt](scripts/patches/2026-12-24-fb01-w18-s21-cues-gpt.ts) 8 ops, [visual](scripts/patches/2026-12-24-fb01-w18-s21-cues-visual.ts) 8, [gemini](scripts/patches/2026-12-24-fb01-w18-s21-cues-gemini.ts) 1. **No key, ID or item type changes.**
+- **Q16 `gpt_format9c_delayed_hemolytic_reaction`** (C10): the blank 3 frame, 2/o1, 3/o1 and 3/o2 use Pro's text. 3/o3 and the post-submit reasoning are kept.
+- **Q55 `ekg_b1_sata_07`**: the stem question, option E and A feedback use Pro's text, which removes 向左侧回流至肺部. **The rhythm strip is removed**, because the caption named the rhythm and the item is answerable from text. The topic moves Endocrine & Neurological Disorders → Cardiovascular Disorders, which is licensed for Physiological Adaptation.
+- **Q8 `gemini_jun05_b_cloze_dysphagia_19`** (C4, ZH only): 2/o1 ZH "收下颌（下巴触胸）" → "收下颌". The C4 application redesign is not attempted.
+
+**Visuals.** 197 → 196 on this branch (question location 193 → 192): rhythm_strip rebaseline `audit/visual-parity-rebaseline-2026-12-24T02-11-41-744Z/`, and the pins and survey are updated. **If MAINT-2026-12-24-FB01-W18-S21-SAFETY (which removes two strips) merges first, this branch must be refreshed and rebaselined to 194.**
+
+**Saved attempts.** [history-check](docs/evidence/MAINT-2026-12-24-FB01-W18-S21-CUES/history-check.ts), ALL PASS (37 checks). All three fingerprints changed, so entries are "changed" and Resume goes to recovery. Stored scores are kept and nothing is regraded.
+
+**Render check.** Offline Preview Lab: keyed answers scored full on all three. New strings are present, and the removed strings (向左侧回流, 下巴触胸, the strip caption) are absent. Census regenerated (topic move). The gate is green.
