@@ -1,3 +1,4 @@
+import { numericUnitLabel } from "./numericUnitLabels";
 import { captureAttempt, questionFingerprint, makeCompletedSet, entryCompatibility, answerFitsQuestion } from "./completedMemory";
 import { commitSubmission, completeSession, loadCompletedSet, subscribePersistence, type PersistenceStatus } from "./storage";
 import type { CompletedSet, LaunchIntent, SessionReturnView, SubmittedAttempt } from "./types";
@@ -3729,7 +3730,17 @@ function FillInBlankControl({
                 inputMode={blank.numeric ? "decimal" : "text"}
                 onChange={(event) => onAnswer({ ...answer, blanks: { ...blanks, [blank.id]: event.target.value } })}
               />
-              {blank.numeric?.unit && <span>{blank.numeric.unit}</span>}
+              {blank.numeric?.unit && (
+                <span className="blank-unit">
+                  <BilingualText
+                    key={`${question.id}:${blank.id}`}
+                    pair={numericUnitLabel(blank.numeric.unit, `${question.id}:${blank.id}`)}
+                    mode={languageMode}
+                    className="blank-unit-text"
+                    revealOnEnglishClick={false}
+                  />
+                </span>
+              )}
             </div>
           </label>
         );

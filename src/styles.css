@@ -2311,9 +2311,21 @@ h4 {
   align-items: center;
 }
 
-.blank-input-row span {
+.blank-input-row .blank-unit {
   color: var(--text-muted);
   font-weight: 800;
+}
+
+.blank-unit .bilingual-text {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.4rem;
+}
+
+.blank-unit .chinese-line {
+  margin: 0;
+  font-weight: 700;
 }
 
 .matrix-wrap {

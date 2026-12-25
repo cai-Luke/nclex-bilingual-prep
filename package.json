@@ -128,7 +128,9 @@
     "test:session-sampler": "tsx scripts/tests/session-sampler.ts",
     "test:db-v7": "node --import tsx scripts/tests/db-v7-cleanup.mjs",
     "test:db-v7:browser": "node --import tsx scripts/tests/db-v7-browser.mjs",
-    "test:mar-focus:browser": "node scripts/tests/mar-focus-browser.mjs"
+    "test:mar-focus:browser": "node scripts/tests/mar-focus-browser.mjs",
+    "test:numeric-unit-labels": "tsx scripts/tests/numeric-unit-labels.ts",
+    "test:numeric-unit-labels:browser": "node scripts/tests/numeric-unit-labels-browser.mjs"
   },
   "dependencies": {
     "@vitejs/plugin-react": "^5.1.1",
