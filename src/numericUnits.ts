@@ -117,6 +117,10 @@ const DIETARY_CALORIES = [
 // Ages: 岁 is accepted only where the blank asks for an age (start/stop age).
 // Interval and duration blanks (every 2 years, 15 years since quitting) keep 年.
 const AGE_YEARS = ["岁", "周岁"];
+// PCA demand count: the localized unit label for this one blank is 次 (display
+// map in #217), so the label the learner sees must also grade. 次 counts
+// demands here; it is not a global alias of "doses".
+const PCA_DEMANDS = ["次"];
 
 const SLOT_GROUPS: Record<string, readonly string[]> = {
   "gemini_b5_01:b1": DIETARY_CALORIES,
@@ -128,6 +132,7 @@ const SLOT_GROUPS: Record<string, readonly string[]> = {
   "gpt_gap_jun11_fib_colorectal_screening_01:b1": AGE_YEARS,
   "gpt_gap_jun11_fib_cervical_screening_02:b1": AGE_YEARS,
   "gpt_gap_jun11_fib_lung_cancer_screening_03:b2": AGE_YEARS,
+  "dev_pca_lockout_max_demands_01:b1": PCA_DEMANDS,
 };
 
 /** Reviewed per-blank extras, keyed "<question id>:<blank id>", values normalized. */

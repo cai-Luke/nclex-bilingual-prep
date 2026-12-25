@@ -159,6 +159,24 @@ duration("gpt_gap_2026_06_10_b_fib_lung_screening_07:b3", "15");
 duration("gpt_gap_jun11_fib_colorectal_screening_01:b2", "10");
 duration("gpt_gap_jun11_fib_cervical_screening_02:b2", "3");
 // Author words still score through the exact-text path.
+// Combined #216/#217 review (WORKASAURUS-PR216-217-COMBINED-SUFFIX-REVIEW-2026-12-25): the PCA
+// demand blank shows 次 in Chinese, so 次 grades there and only there.
+slotCases("dev_pca_lockout_max_demands_01:b1", [
+  ["7", true], ["7次", true], ["7 次", true], ["7 doses", true], ["7剂", true],
+  ["8次", false], ["8 次", false], ["7 次数", false], ["7 times", false], ["7 hours", false],
+]);
+{
+  // 次 stays rejected on every other numeric blank, whatever its declared unit.
+  let otherDoses = 0;
+  for (const [slot, entry] of byId) {
+    if (slot === "dev_pca_lockout_max_demands_01:b1") continue;
+    const n = String(entry.blank.numeric.value);
+    assert.equal(score(entry.question, entry.blank, `${n} 次`), false, `${slot}: 次 must not grade outside the PCA slot`);
+    otherDoses++;
+  }
+  assert.equal(otherDoses, blanks.length - 1);
+  console.log(`次 rejected on all ${otherDoses} other numeric blanks`);
+}
 slotCases("gpt_gap_2026_06_10_b_fib_mammography_screening_06:b2", [["every 2 years", true], ["biennial", true], ["two", true]]);
 slotCases("gpt_gap_2026_06_10_b_fib_mammography_screening_06:b1", [["age 40", true], ["40 years", true]]);
 // Points: 分 is points, never minutes.
@@ -181,9 +199,9 @@ slotCases("gpt_gap_2026_06_10_b_fib_mammography_screening_06:b1", [["age 40", tr
 for (const slot of NUMERIC_SLOT_ALIASES.keys()) {
   const entry = byId.get(slot);
   assert.ok(entry, `slot ${slot} is not a numeric blank`);
-  assert.ok(["calories", "kcal", "years"].includes(normalizeUnit(entry.blank.numeric.unit ?? "")), `slot ${slot} unit`);
+  assert.ok(["calories", "kcal", "years", "doses"].includes(normalizeUnit(entry.blank.numeric.unit ?? "")), `slot ${slot} unit`);
 }
-assert.equal(NUMERIC_SLOT_ALIASES.size, 9, "reviewed slot count changed; review it");
+assert.equal(NUMERIC_SLOT_ALIASES.size, 10, "reviewed slot count changed; review it");
 
 
 // ---- Bank sweep ----
