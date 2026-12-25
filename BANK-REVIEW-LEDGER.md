@@ -6720,3 +6720,22 @@ Patch: [gemini r2](scripts/patches/2026-12-25-fb01-s28-safety-r2-gemini.ts), 8 o
 Q33 was accepted, and the Q40 hold was confirmed. Q5 option A feedback now uses the reviewer's exact EN/ZH: "Avoid touching the contaminated outside of the gloves with bare skin. When removing the second glove, slide ungloved fingers under its cuff and peel it off inside out." The source is CDC Isolation Precautions Appendix A, PPE removal figure. No other field changed.
 
 Patch: [gpt r2](scripts/patches/2026-12-25-fb01-s28-ppe-r2-gpt.ts), 1 op, generated against `991b4359`. History check vs `198e9366` is ALL PASS: 720 + 4 exhaustive response sets.
+
+## MAINT-2026-12-25-FB01-S26-SAFETY — s26 safety group: Q12 insulin/potassium, Q57 shingles, Q1 hypoglycemia, Q5 digoxin, Q16 apixaban, Q48 RRT (6 records, 13 ops, keys unchanged)
+
+**Source:** Astra Pro independent s26 adjudication (ASTRA-PRO-S26-INDEPENDENT-ADJUDICATION-2026-12-25.md, sha256 ff25364d…f6f7), items R1, R2, R7, R8.1–R8.3 and M2. Luke (2026-12-25 07:43Z) allowed separate bounded draft PRs for independent-review-supported, key-preserving safety and routine edits while s27 runs; no merge or deploy.
+
+**Base and producer:** main `1b6bef19c346fb70b35d770e7f41b85a3682b3b8`. Producer is Claude. Every string is Pro's exact EN/ZH; there is no Claude text in this entry. A non-Claude exact-head review is required.
+
+- **Q12 `gpt_u6_matrix_cloze_2026_06_09_matrix_potassium_shift_insulin_15`** (R1; matrix r1→c2, r2→c1, r3→c2, r4→c1, r5→c2): r1 and r5 feedback now say notify, hold per the IV insulin protocol, replace and recheck K before resuming; rationale and strategy replaced. The severe-hyperglycemia scope is kept; the DKA-specific stem is an owner option and is not used.
+- **Q57 `gap_50_sic_03`** (R2; r1→c1, r2→c4, r3→c2, r4→c3): strategy now follows CDC Appendix A for localized vs disseminated or immunocompromised zoster.
+- **Q1 `gpt_deepen_2026_06_22_b_pharm_05`** (R7; b1 = 15, tolerance 0, acceptable list unchanged): the stem no longer states the protocol interval; rationale, b1 feedback and strategy now teach the 15–15 rule.
+- **Q5 `gemini_d2_digoxin_02`** (R8.1; key C): stored B (magnesium) feedback says 1.8 mg/dL is within common adult reference intervals.
+- **Q16 `gpt_pharm_easy_medium_2026_06_21_b_highlight_apixaban_bleeding_rec_07`** (R8.2; key s3, s4, s5): s3 feedback no longer says "chronic".
+- **Q48 `gpt_deepen_2026_06_22_b_moc1_01`** (R8.3 + M2; bowtie key unchanged): c_rrt_postop_bleeding feedback names the three stated criteria met; p_dressing_bleeding EN "load-bearing cue" → "key cue".
+
+**Unchanged:** all keys, IDs and their order; acceptable-answer lists; categories and topics. No grader, renderer or schema change.
+
+**Patches:** [gpt](scripts/patches/2026-12-25-fb01-s26-safety-gpt.ts) (11 ops) and [gemini](scripts/patches/2026-12-25-fb01-s26-safety-gemini.ts) (2 ops), generated against `1b6bef19`.
+
+**Evidence:** `docs/evidence/MAINT-2026-12-25-FB01-S26-SAFETY/`. History check ALL PASS, exhaustive on every record (32, 256, 15 FIB probes, 4, 31, 450). Only Q1's fingerprint changes (stem), so its saved attempts are kept and classed "changed".
