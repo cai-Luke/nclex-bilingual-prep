@@ -1,0 +1,69 @@
+--- gpt:gpt_balance6a_2026_07_16_hl_intrapartum_fetal_monitoring_15 (highlight)
+PASS item type unchanged (highlight)
+     fingerprint fnv1a64-v1:5ed3ef0fcbb49c25 -> fnv1a64-v1:5a4d4d3331b91063 (changed)
+PASS canonical: same score on old and new record (5/5)
+PASS canonical: saved answer IDs still fit the new record
+PASS canonical: completed-set entry vs new record = changed
+PASS canonical: stored score kept 5/5
+PASS canonical: in-progress resume sees fingerprint mismatch -> recovery
+PASS partial: same score on old and new record (4/5)
+PASS partial: saved answer IDs still fit the new record
+PASS partial: completed-set entry vs new record = changed
+PASS partial: stored score kept 4/5
+PASS partial: in-progress resume sees fingerprint mismatch -> recovery
+PASS exhaustive: 255/255 response sets score identically on old and new record (1 full-credit set)
+PASS stored key unchanged ["q15_s_help","q15_s_event","q15_s_stop","q15_s_position","q15_s_prepare"]
+PASS stored option/row/column ID order unchanged ["q15_s_help","q15_s_event","q15_s_stop","q15_s_position","q15_s_prepare","q15_s_wait","q15_s_auto","q15_s_increase"]
+PASS new record canonical answer = 5/5
+--- gpt:gpt_u6_matrix_cloze_2026_06_09_cloze_febrile_neutropenia_10 (dropdown_cloze)
+PASS item type unchanged (dropdown_cloze)
+     fingerprint fnv1a64-v1:bc622e2e03bb0396 -> fnv1a64-v1:8fbd1b0c116aa837 (changed)
+PASS canonical: same score on old and new record (3/3)
+PASS canonical: saved answer IDs still fit the new record
+PASS canonical: completed-set entry vs new record = changed
+PASS canonical: stored score kept 3/3
+PASS canonical: in-progress resume sees fingerprint mismatch -> recovery
+PASS partial: same score on old and new record (2/3)
+PASS partial: saved answer IDs still fit the new record
+PASS partial: completed-set entry vs new record = changed
+PASS partial: stored score kept 2/3
+PASS partial: in-progress resume sees fingerprint mismatch -> recovery
+PASS exhaustive: 27/27 response sets score identically on old and new record (1 full-credit set)
+PASS stored key unchanged [["1","o1"],["2","o1"],["3","o1"]]
+PASS stored option/row/column ID order unchanged [["o1","o3","o2"],["o2","o3","o1"],["o3","o1","o2"]]
+PASS new record canonical answer = 3/3
+--- gpt:mc_colonoscopy_screening_009 (multiple_choice)
+PASS item type unchanged (multiple_choice)
+     fingerprint fnv1a64-v1:c9d0cc06a9c7ac6f -> fnv1a64-v1:4c4213f8f8ca391d (changed)
+PASS canonical: same score on old and new record (1/1)
+PASS canonical: saved answer IDs still fit the new record
+PASS canonical: completed-set entry vs new record = changed
+PASS canonical: stored score kept 1/1
+PASS canonical: in-progress resume sees fingerprint mismatch -> recovery
+PASS partial: same score on old and new record (0/1)
+PASS partial: saved answer IDs still fit the new record
+PASS partial: completed-set entry vs new record = changed
+PASS partial: stored score kept 0/1
+PASS partial: in-progress resume sees fingerprint mismatch -> recovery
+PASS exhaustive: 4/4 response sets score identically on old and new record (1 full-credit set)
+PASS stored key unchanged ["D"]
+PASS stored option/row/column ID order unchanged ["A","D","B","C"]
+PASS new record canonical answer = 1/1
+--- gemini:gemini_d2_insulin_04 (select_all)
+PASS item type unchanged (select_all)
+     fingerprint fnv1a64-v1:fb7411fd118c17cb -> fnv1a64-v1:5fdcc2652dbe9302 (changed)
+PASS canonical: same score on old and new record (4/4)
+PASS canonical: saved answer IDs still fit the new record
+PASS canonical: completed-set entry vs new record = changed
+PASS canonical: stored score kept 4/4
+PASS canonical: in-progress resume sees fingerprint mismatch -> recovery
+PASS partial: same score on old and new record (3/4)
+PASS partial: saved answer IDs still fit the new record
+PASS partial: completed-set entry vs new record = changed
+PASS partial: stored score kept 3/4
+PASS partial: in-progress resume sees fingerprint mismatch -> recovery
+PASS exhaustive: 31/31 response sets score identically on old and new record (1 full-credit set)
+PASS stored key unchanged ["A","C","D","E"]
+PASS stored option/row/column ID order unchanged ["D","C","E","B","A"]
+PASS new record canonical answer = 4/4
+ALL PASS

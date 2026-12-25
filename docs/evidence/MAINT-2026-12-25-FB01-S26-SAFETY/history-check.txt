@@ -1,0 +1,94 @@
+--- gpt:gpt_u6_matrix_cloze_2026_06_09_matrix_potassium_shift_insulin_15 (matrix)
+PASS item type unchanged (matrix)
+     fingerprint fnv1a64-v1:760a56cbcaaed43d -> fnv1a64-v1:760a56cbcaaed43d (same)
+PASS canonical: same score on old and new record (5/5)
+PASS canonical: saved answer IDs still fit the new record
+PASS canonical: completed-set entry vs new record = match
+PASS canonical: stored score kept 5/5
+PASS partial: same score on old and new record (4/5)
+PASS partial: saved answer IDs still fit the new record
+PASS partial: completed-set entry vs new record = match
+PASS partial: stored score kept 4/5
+PASS exhaustive: 32/32 response sets score identically on old and new record (1 full-credit set)
+PASS stored key unchanged [{"rowId":"r1","columnIds":["c2"]},{"rowId":"r2","columnIds":["c1"]},{"rowId":"r3","columnIds":["c2"]},{"rowId":"r4","columnIds":["c1"]},{"rowId":"r5","columnIds":["c2"]}]
+PASS stored option/row/column ID order unchanged [["r1","r2","r3","r4","r5"],["c2","c1"]]
+PASS new record canonical answer = 5/5
+--- gemini:gap_50_sic_03 (matrix)
+PASS item type unchanged (matrix)
+     fingerprint fnv1a64-v1:2ed569e74ecf94aa -> fnv1a64-v1:2ed569e74ecf94aa (same)
+PASS canonical: same score on old and new record (4/4)
+PASS canonical: saved answer IDs still fit the new record
+PASS canonical: completed-set entry vs new record = match
+PASS canonical: stored score kept 4/4
+PASS partial: same score on old and new record (3/4)
+PASS partial: saved answer IDs still fit the new record
+PASS partial: completed-set entry vs new record = match
+PASS partial: stored score kept 3/4
+PASS exhaustive: 256/256 response sets score identically on old and new record (1 full-credit set)
+PASS stored key unchanged [{"rowId":"r1","columnIds":["c1"]},{"rowId":"r2","columnIds":["c4"]},{"rowId":"r3","columnIds":["c2"]},{"rowId":"r4","columnIds":["c3"]}]
+PASS stored option/row/column ID order unchanged [["r1","r2","r3","r4"],["c4","c3","c2","c1"]]
+PASS new record canonical answer = 4/4
+--- gpt:gpt_deepen_2026_06_22_b_pharm_05 (fill_in_blank)
+PASS item type unchanged (fill_in_blank)
+     fingerprint fnv1a64-v1:dd5aad8988e1287a -> fnv1a64-v1:9319fbb4577e9cb0 (changed)
+PASS canonical: same score on old and new record (1/1)
+PASS canonical: saved answer IDs still fit the new record
+PASS canonical: completed-set entry vs new record = changed
+PASS canonical: stored score kept 1/1
+PASS canonical: in-progress resume sees fingerprint mismatch -> recovery
+PASS partial: same score on old and new record (0/1)
+PASS partial: saved answer IDs still fit the new record
+PASS partial: completed-set entry vs new record = changed
+PASS partial: stored score kept 0/1
+PASS partial: in-progress resume sees fingerprint mismatch -> recovery
+     probes(new): {"b1":"15"}=1 | {"b1":"15 min"}=1 | {"b1":"15 minutes"}=1 | {"b1":"15 分钟"}=1 | {"b1":""}=0 | {"b1":"abc"}=0 | {"b1":"0"}=0 | {"b1":"15.0"}=1 | {"b1":"15.00"}=1 | {"b1":"15.01"}=0 | {"b1":"14.99"}=0 | {"b1":"15 hours"}=0 | {"b1":"15x"}=0 | {"b1":"16"}=0 | {"b1":"14"}=0
+PASS exhaustive: 15/15 response sets score identically on old and new record (6 full-credit set)
+PASS stored key unchanged undefined
+PASS stored option/row/column ID order unchanged [null,null]
+PASS new record canonical answer = 1/1
+--- gemini:gemini_d2_digoxin_02 (multiple_choice)
+PASS item type unchanged (multiple_choice)
+     fingerprint fnv1a64-v1:62b70a292243de75 -> fnv1a64-v1:62b70a292243de75 (same)
+PASS canonical: same score on old and new record (1/1)
+PASS canonical: saved answer IDs still fit the new record
+PASS canonical: completed-set entry vs new record = match
+PASS canonical: stored score kept 1/1
+PASS partial: same score on old and new record (0/1)
+PASS partial: saved answer IDs still fit the new record
+PASS partial: completed-set entry vs new record = match
+PASS partial: stored score kept 0/1
+PASS exhaustive: 4/4 response sets score identically on old and new record (1 full-credit set)
+PASS stored key unchanged ["C"]
+PASS stored option/row/column ID order unchanged ["B","A","D","C"]
+PASS new record canonical answer = 1/1
+--- gpt:gpt_pharm_easy_medium_2026_06_21_b_highlight_apixaban_bleeding_rec_07 (highlight)
+PASS item type unchanged (highlight)
+     fingerprint fnv1a64-v1:99451dc39675ee91 -> fnv1a64-v1:99451dc39675ee91 (same)
+PASS canonical: same score on old and new record (3/3)
+PASS canonical: saved answer IDs still fit the new record
+PASS canonical: completed-set entry vs new record = match
+PASS canonical: stored score kept 3/3
+PASS partial: same score on old and new record (2/3)
+PASS partial: saved answer IDs still fit the new record
+PASS partial: completed-set entry vs new record = match
+PASS partial: stored score kept 2/3
+PASS exhaustive: 31/31 response sets score identically on old and new record (1 full-credit set)
+PASS stored key unchanged ["s3","s4","s5"]
+PASS stored option/row/column ID order unchanged ["s1","s2","s3","s4","s5","s6"]
+PASS new record canonical answer = 3/3
+--- gpt:gpt_deepen_2026_06_22_b_moc1_01 (bowtie)
+PASS item type unchanged (bowtie)
+     fingerprint fnv1a64-v1:08d68c8b15fa68f0 -> fnv1a64-v1:08d68c8b15fa68f0 (same)
+PASS canonical: same score on old and new record (5/5)
+PASS canonical: saved answer IDs still fit the new record
+PASS canonical: completed-set entry vs new record = match
+PASS canonical: stored score kept 5/5
+PASS partial: same score on old and new record (4/5)
+PASS partial: saved answer IDs still fit the new record
+PASS partial: completed-set entry vs new record = match
+PASS partial: stored score kept 4/5
+PASS exhaustive: 450/450 response sets score identically on old and new record (1 full-credit set)
+PASS stored key unchanged ["c_rrt_postop_bleeding",["a_activate_rrt","a_abc_bleeding"],["p_bp_hr_mental","p_dressing_bleeding"]]
+PASS stored option/row/column ID order unchanged [["c_routine_call","c_rrt_postop_bleeding","c_expected_pain"],["a_abc_bleeding","a_walk_bathroom","a_activate_rrt","a_wait_surgeon","a_give_opioid"],["p_pain_goal","p_bp_hr_mental","p_dressing_bleeding","p_bowel_sounds"]]
+PASS new record canonical answer = 5/5
+ALL PASS
