@@ -6741,3 +6741,5 @@ Patch: [gpt r2](scripts/patches/2026-12-25-fb01-s28-ppe-r2-gpt.ts), 1 op, genera
 **Patches:** [gpt](scripts/patches/2026-12-25-fb01-s26-construct-gpt.ts) (16 ops) and [gemini](scripts/patches/2026-12-25-fb01-s26-construct-gemini.ts) (1 op), generated against `1b6bef19`.
 
 **Evidence:** `docs/evidence/MAINT-2026-12-25-FB01-S26-CONSTRUCT/`. History check ALL PASS, exhaustive (255, 27, 4, 31). All 4 fingerprints change, so saved attempts are kept and classed "changed".
+
+**R2 (2026-12-25, Q45 only):** Workasaurus/Astra exact-head review of `babeb3ec` returned Q45 (reviewer corrects its own earlier ZH). Two ZH ops with the reviewer's exact text: `clozeStem.zh` = "该患者当前最主要的紧急风险是{{1}}。护士应预计需要{{2}}。同时，{{3}}。" and dropdown 2 `o1.zh` = "在首次给予经验性广谱抗生素前及时从适当部位采集血培养标本，但不得因此延误抗生素治疗". [R2 patch](scripts/patches/2026-12-25-fb01-s26-construct-r2-gpt.ts). English and all other fields/records unchanged. History check ALL PASS (27/27); fingerprint now `fnv1a64-v1:044fb7ea02a15d4f`.
