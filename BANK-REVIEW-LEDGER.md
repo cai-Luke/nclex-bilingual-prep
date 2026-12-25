@@ -6720,3 +6720,24 @@ Patch: [gemini r2](scripts/patches/2026-12-25-fb01-s28-safety-r2-gemini.ts), 8 o
 Q33 was accepted, and the Q40 hold was confirmed. Q5 option A feedback now uses the reviewer's exact EN/ZH: "Avoid touching the contaminated outside of the gloves with bare skin. When removing the second glove, slide ungloved fingers under its cuff and peel it off inside out." The source is CDC Isolation Precautions Appendix A, PPE removal figure. No other field changed.
 
 Patch: [gpt r2](scripts/patches/2026-12-25-fb01-s28-ppe-r2-gpt.ts), 1 op, generated against `991b4359`. History check vs `198e9366` is ALL PASS: 720 + 4 exhaustive response sets.
+
+## MAINT-2026-12-25-FB01-S26-CONSTRUCT — s26 construct group: Q44 fetal bradycardia, Q45 febrile neutropenia, Q61 colorectal screening, Q46 insulin teaching (4 records, 17 ops, keys unchanged)
+
+**Source:** Astra Pro independent s26 adjudication (sha256 ff25364d…f6f7), items C2, C3, C5 and C8. Luke (2026-12-25 07:43Z) allowed separate bounded draft PRs while s27 runs; no merge or deploy.
+
+**Base and producer:** main `1b6bef19c346fb70b35d770e7f41b85a3682b3b8`. Producer is Claude. Pro's exact EN/ZH is used where Pro supplied it; the strings marked **(Claude text)** are linked-field reconciliations Pro asked for without exact wording. A non-Claude exact-head review is required.
+
+- **Q44 `gpt_balance6a_2026_07_16_hl_intrapartum_fetal_monitoring_15`** (C2; key q15_s_help, q15_s_event, q15_s_stop, q15_s_position, q15_s_prepare):
+  - Stem: NICE is expanded and the 3-minute threshold sentence is replaced with Pro's source phrase. The closing "this pathway"/该流程 becomes "this guidance"/该指导 **(Claude text, antecedent fix)**.
+  - Keyed q15_s_prepare now says begin preparing for urgent birth at 3 minutes (NICE NG229 §1.5.9), no longer conditional on persistence.
+  - Distractor q15_s_auto now says operative delivery solely because 3 minutes was reached.
+  - q15_s_stop and q15_s_prepare feedback and the rationale are Pro's; q15_s_auto feedback **(Claude text)** explains expediting as a separate decision. Strategy kept.
+- **Q45 `gpt_u6_matrix_cloze_2026_06_09_cloze_febrile_neutropenia_10`** (C3; 1→o1, 2→o1, 3→o1): cloze frame, dropdown 2 o1 and dropdown 3 o1 are Pro's. The rationale and dropdown 2/3 feedback **(Claude text)** drop the universal protective-isolation claim and the "if it does not delay" cue.
+- **Q61 `mc_colonoscopy_screening_009`** (C5; key D): stored A becomes "Wait until age 60…" with Pro's feedback (USPSTF age 45).
+- **Q46 `gemini_d2_insulin_04`** (C8; key A, C, D, E): stem widened to safe insulin therapy and related self-care. Nothing else changed.
+
+**Unchanged:** all keys, IDs and their order. No grader, renderer or schema change.
+
+**Patches:** [gpt](scripts/patches/2026-12-25-fb01-s26-construct-gpt.ts) (16 ops) and [gemini](scripts/patches/2026-12-25-fb01-s26-construct-gemini.ts) (1 op), generated against `1b6bef19`.
+
+**Evidence:** `docs/evidence/MAINT-2026-12-25-FB01-S26-CONSTRUCT/`. History check ALL PASS, exhaustive (255, 27, 4, 31). All 4 fingerprints change, so saved attempts are kept and classed "changed".
