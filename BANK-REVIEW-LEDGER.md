@@ -6855,3 +6855,27 @@ Patch: [gpt r2](scripts/patches/2026-12-25-fb01-s28-ppe-r2-gpt.ts), 1 op, genera
 **Patch:** [gemini](scripts/patches/2026-12-25-fb01-s31-triage-gemini.ts), 11 ops.
 
 **Evidence:** `docs/evidence/MAINT-2026-12-25-FB01-S31-TRIAGE/`. History check ALL PASS (31 + 31 exhaustive response sets).
+
+## MAINT-2026-12-25-FB01-S31-CAPNOGRAM — s31 Q41 esophageal-intubation capnogram: bedside giveaways removed, distractor strengthened (1 record, 11 ops, key unchanged)
+
+**Source:** Astra 6.3 Pro s31 adjudication (sha256 336cffaf…8664), decisions C6 + A5, REPAIR. Luke authorized bounded drafts on 2026-12-25 04:00Z, with Q41 drafted only if a combined visual-necessity check holds. That check holds; see `VISUAL-NECESSITY-CHECK.md`. No merge.
+
+**Base:** main `8c0fbdda083ca6538841fa3cf7ba3d4ed613bc52`. **Producer:** Claude. Astra's EN/ZH is used verbatim except where marked **(Claude text)**. A non-Claude exact-head review is required, including of the necessity check.
+
+- **`cap_gpt_2026_07_02_t01_002`** (key A,B,E; option IDs, order and the flat capnography payload are unchanged).
+- **Astra verbatim:**
+  - **Stem.** It now describes an adult with a pulse, straightforward mask ventilation, a functioning capnograph and no leak. The three bedside giveaways are gone: no chest rise, epigastric gurgling and absent breath sounds.
+  - **Stored C.** It now reads "Continue ventilating through the tube while checking its depth and securing it". This replaces the condensation-confirms-placement strawman.
+  - **Correct rationale.** It follows the PUMA consensus order: exclude an equipment fault, remove the tube, rescue with bag-mask and 100% O₂, then prepare another attempt. This also fixes the old ordering contradiction.
+  - **Feedback for B, C and D.** "bag-mask" and "esophageal ventilation" are translated in ZH.
+  - **Strategy.**
+  - **Glossary defZh** for endotracheal and esophageal intubation. Untranslated English words are removed.
+- **(Claude text):** `meta.stem_disambiguators` and `meta.visual_justification`, rewritten to match the new stem as Astra directed.
+- **Not changed:** A and E feedback.
+- **Sources:** PUMA airway consensus (Anaesthesia 2022); AHA 2025 ALS.
+
+**Unchanged:** key, visual payload, renderer, grader and schema.
+
+**Patch:** [gpt](scripts/patches/2026-12-25-fb01-s31-capnogram-gpt.ts), 11 ops.
+
+**Evidence:** `docs/evidence/MAINT-2026-12-25-FB01-S31-CAPNOGRAM/`.
