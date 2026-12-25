@@ -6921,3 +6921,24 @@ Patch: [gpt r2](scripts/patches/2026-12-25-fb01-s28-ppe-r2-gpt.ts), 1 op, genera
 **Evidence:** `docs/evidence/MAINT-2026-12-25-FB01-S26-CONSTRUCT/`. History check ALL PASS, exhaustive (255, 27, 4, 31). All 4 fingerprints change, so saved attempts are kept and classed "changed".
 
 **R2 (2026-12-25, Q45 only):** Workasaurus/Astra exact-head review of `babeb3ec` returned Q45 (reviewer corrects its own earlier ZH). Two ZH ops with the reviewer's exact text: `clozeStem.zh` = "该患者当前最主要的紧急风险是{{1}}。护士应预计需要{{2}}。同时，{{3}}。" and dropdown 2 `o1.zh` = "在首次给予经验性广谱抗生素前及时从适当部位采集血培养标本，但不得因此延误抗生素治疗". [R2 patch](scripts/patches/2026-12-25-fb01-s26-construct-r2-gpt.ts). English and all other fields/records unchanged. History check ALL PASS (27/27); fingerprint now `fnv1a64-v1:044fb7ea02a15d4f`.
+
+## MAINT-2026-12-25-FB01-S26-LANGUAGE — s26 wording and ZH group: Q3, Q41, Q9, Q22, Q36, Q47, Q50, Q58 (8 records, 10 ops, keys unchanged)
+
+**Source:** Astra Pro independent s26 adjudication (sha256 ff25364d…f6f7), items M1, M4, M7, M8, M11, M12, M13 and M14. M2 travels with Q48 in MAINT-2026-12-25-FB01-S26-SAFETY. M3, M5, M6, M9 and M10 stay held with their constructs.
+
+**Base and producer:** main `1b6bef19c346fb70b35d770e7f41b85a3682b3b8`. Producer is Claude. Every string is Pro's exact wording; there is no Claude text. A non-Claude exact-head review is required.
+
+- **Q3 `gpt_balance5_2026_07_16_bt_perioperative_care_17`** (M1): action token q17_a1 EN/ZH and q17_c3 feedback EN/ZH. The token drops Pro's closing period/。 so it matches the sibling tokens, none of which end in punctuation; a period on one keyed token would be a cue.
+- **Q41 `gpt_u3_labtrend_2026_06_09_b_fib_creatinine_increase_10`** (M4): EN "receiving IV contrast" → "who received IV contrast". ZH kept. U9 legend issue is separate.
+- **Q9 `gpt_canonical_cloze_mania_safety_115`** (M7): dropdown 1 feedback ZH.
+- **Q22 `gen_bcc_batch1_2`** (M8): strategy EN/ZH names whole grains, legumes, fruits and vegetables.
+- **Q36 `gemini_d8_07`** (M11): rationale ZH taping sentence.
+- **Q47 `easy_med_safety_01`** (M12): stem ZH 给药.
+- **Q50 `gemini_p8_03`** (M13): stem ZH 执业实用护士（LPN） and stored B ZH.
+- **Q58 `gpt_canonical_sata_preeclampsia_031`** (M14): C feedback ZH 下垂性踝部水肿. Option C itself unchanged.
+
+**Unchanged:** all keys, IDs and their order; numeric value, tolerance and acceptable list on Q41. No grader, renderer or schema change.
+
+**Patches:** [gpt](scripts/patches/2026-12-25-fb01-s26-language-gpt.ts) (4 ops), [gemini](scripts/patches/2026-12-25-fb01-s26-language-gemini.ts) (5 ops) and [lab](scripts/patches/2026-12-25-fb01-s26-language-lab.ts) (1 op), generated against `1b6bef19`.
+
+**Evidence:** `docs/evidence/MAINT-2026-12-25-FB01-S26-LANGUAGE/`. History check ALL PASS, exhaustive on every record. Fingerprints change for Q3, Q41, Q47 and Q50 (token or stem text).
