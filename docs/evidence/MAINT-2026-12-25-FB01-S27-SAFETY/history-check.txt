@@ -1,0 +1,152 @@
+--- gpt:gpt_pharm_easy_medium_2026_06_21_a_fib_enoxaparin_volume_02 (fill_in_blank)
+PASS item type unchanged (fill_in_blank)
+     fingerprint fnv1a64-v1:42b396c894db1bd0 -> fnv1a64-v1:af7d20ed10b097bd (changed)
+PASS canonical: same score on old and new record (1/1)
+PASS canonical: saved answer IDs still fit the new record
+PASS canonical: completed-set entry vs new record = changed
+PASS canonical: stored score kept 1/1
+PASS canonical: in-progress resume sees fingerprint mismatch -> recovery
+PASS partial: same score on old and new record (0/1)
+PASS partial: saved answer IDs still fit the new record
+PASS partial: completed-set entry vs new record = changed
+PASS partial: stored score kept 0/1
+PASS partial: in-progress resume sees fingerprint mismatch -> recovery
+     probes(new): {"b1":"0.30"}=1 | {"b1":"0.30 mL"}=1 | {"b1":"0.3"}=1 | {"b1":"0.3 mL"}=1 | {"b1":""}=0 | {"b1":"abc"}=0 | {"b1":"0"}=0 | {"b1":"0.31"}=0 | {"b1":"0.29"}=0 | {"b1":"0.3 hours"}=0 | {"b1":"0.3x"}=0 | {"b1":"1.3"}=0 | {"b1":"-0.7"}=0
+PASS exhaustive: 13/13 response sets score identically on old and new record (4 full-credit set)
+PASS stored key unchanged undefined
+PASS stored option/row/column ID order unchanged [null,null]
+PASS new record canonical answer = 1/1
+--- gemini:gemini_d2_doac_02 (select_all)
+PASS item type unchanged (select_all)
+     fingerprint fnv1a64-v1:6695eddb211ffed2 -> fnv1a64-v1:2f09565a18df2d20 (changed)
+PASS canonical: same score on old and new record (3/3)
+PASS canonical: saved answer IDs still fit the new record
+PASS canonical: completed-set entry vs new record = changed
+PASS canonical: stored score kept 3/3
+PASS canonical: in-progress resume sees fingerprint mismatch -> recovery
+PASS partial: same score on old and new record (2/3)
+PASS partial: saved answer IDs still fit the new record
+PASS partial: completed-set entry vs new record = changed
+PASS partial: stored score kept 2/3
+PASS partial: in-progress resume sees fingerprint mismatch -> recovery
+PASS exhaustive: 31/31 response sets score identically on old and new record (1 full-credit set)
+PASS stored key unchanged ["A","C","D"]
+PASS stored option/row/column ID order unchanged ["C","E","A","B","D"]
+PASS new record canonical answer = 3/3
+--- gemini:gemini_jun05_a_mc_advance_directives_01 (multiple_choice)
+PASS item type unchanged (multiple_choice)
+     fingerprint fnv1a64-v1:948436494757aa44 -> fnv1a64-v1:df525860e2845872 (changed)
+PASS canonical: same score on old and new record (1/1)
+PASS canonical: saved answer IDs still fit the new record
+PASS canonical: completed-set entry vs new record = changed
+PASS canonical: stored score kept 1/1
+PASS canonical: in-progress resume sees fingerprint mismatch -> recovery
+PASS partial: same score on old and new record (0/1)
+PASS partial: saved answer IDs still fit the new record
+PASS partial: completed-set entry vs new record = changed
+PASS partial: stored score kept 0/1
+PASS partial: in-progress resume sees fingerprint mismatch -> recovery
+PASS exhaustive: 4/4 response sets score identically on old and new record (1 full-credit set)
+PASS stored key unchanged ["A"]
+PASS stored option/row/column ID order unchanged ["B","D","A","C"]
+PASS new record canonical answer = 1/1
+--- gemini:gemini_p3_03 (multiple_choice)
+PASS item type unchanged (multiple_choice)
+     fingerprint fnv1a64-v1:3ec304e22d2d28f3 -> fnv1a64-v1:412d60d87c1e76d8 (changed)
+PASS canonical: same score on old and new record (1/1)
+PASS canonical: saved answer IDs still fit the new record
+PASS canonical: completed-set entry vs new record = changed
+PASS canonical: stored score kept 1/1
+PASS canonical: in-progress resume sees fingerprint mismatch -> recovery
+PASS partial: same score on old and new record (0/1)
+PASS partial: saved answer IDs still fit the new record
+PASS partial: completed-set entry vs new record = changed
+PASS partial: stored score kept 0/1
+PASS partial: in-progress resume sees fingerprint mismatch -> recovery
+PASS exhaustive: 4/4 response sets score identically on old and new record (1 full-credit set)
+PASS stored key unchanged ["A"]
+PASS stored option/row/column ID order unchanged ["C","D","A","B"]
+PASS new record canonical answer = 1/1
+--- gemini:easy_burns_03 (multiple_choice)
+PASS item type unchanged (multiple_choice)
+     fingerprint fnv1a64-v1:d45354c393a250a3 -> fnv1a64-v1:d45354c393a250a3 (same)
+PASS canonical: same score on old and new record (1/1)
+PASS canonical: saved answer IDs still fit the new record
+PASS canonical: completed-set entry vs new record = match
+PASS canonical: stored score kept 1/1
+PASS partial: same score on old and new record (0/1)
+PASS partial: saved answer IDs still fit the new record
+PASS partial: completed-set entry vs new record = match
+PASS partial: stored score kept 0/1
+PASS exhaustive: 4/4 response sets score identically on old and new record (1 full-credit set)
+PASS stored key unchanged ["C"]
+PASS stored option/row/column ID order unchanged ["D","C","B","A"]
+PASS new record canonical answer = 1/1
+--- gemini:easy_mental_health_01 (multiple_choice)
+PASS item type unchanged (multiple_choice)
+     fingerprint fnv1a64-v1:54cd7c2d507e5386 -> fnv1a64-v1:54cd7c2d507e5386 (same)
+PASS canonical: same score on old and new record (1/1)
+PASS canonical: saved answer IDs still fit the new record
+PASS canonical: completed-set entry vs new record = match
+PASS canonical: stored score kept 1/1
+PASS partial: same score on old and new record (0/1)
+PASS partial: saved answer IDs still fit the new record
+PASS partial: completed-set entry vs new record = match
+PASS partial: stored score kept 0/1
+PASS exhaustive: 4/4 response sets score identically on old and new record (1 full-credit set)
+PASS stored key unchanged ["A"]
+PASS stored option/row/column ID order unchanged ["C","D","B","A"]
+PASS new record canonical answer = 1/1
+--- gemini:gemini_p6_burn_02 (fill_in_blank)
+PASS item type unchanged (fill_in_blank)
+     fingerprint fnv1a64-v1:42beabffdd60fa17 -> fnv1a64-v1:4dac98bcef21d4fd (changed)
+PASS canonical: same score on old and new record (1/1)
+PASS canonical: saved answer IDs still fit the new record
+PASS canonical: completed-set entry vs new record = changed
+PASS canonical: stored score kept 1/1
+PASS canonical: in-progress resume sees fingerprint mismatch -> recovery
+PASS partial: same score on old and new record (0/1)
+PASS partial: saved answer IDs still fit the new record
+PASS partial: completed-set entry vs new record = changed
+PASS partial: stored score kept 0/1
+PASS partial: in-progress resume sees fingerprint mismatch -> recovery
+     probes(new): {"b1":"600"}=1 | {"b1":""}=0 | {"b1":"abc"}=0 | {"b1":"0"}=0 | {"b1":"600.0"}=1 | {"b1":"600.00"}=1 | {"b1":"600.01"}=0 | {"b1":"599.99"}=0 | {"b1":"600 hours"}=0 | {"b1":"600x"}=0 | {"b1":"600 mL/hr"}=1 | {"b1":"601"}=0 | {"b1":"599"}=0
+PASS exhaustive: 13/13 response sets score identically on old and new record (4 full-credit set)
+PASS stored key unchanged undefined
+PASS stored option/row/column ID order unchanged [null,null]
+PASS new record canonical answer = 1/1
+--- gemini:gemini_d1_10_cloze_mag_electrolyte_link (dropdown_cloze)
+PASS item type unchanged (dropdown_cloze)
+     fingerprint fnv1a64-v1:cfb3d67041a2dba8 -> fnv1a64-v1:b07073969010fff3 (changed)
+PASS canonical: same score on old and new record (3/3)
+PASS canonical: saved answer IDs still fit the new record
+PASS canonical: completed-set entry vs new record = changed
+PASS canonical: stored score kept 3/3
+PASS canonical: in-progress resume sees fingerprint mismatch -> recovery
+PASS partial: same score on old and new record (2/3)
+PASS partial: saved answer IDs still fit the new record
+PASS partial: completed-set entry vs new record = changed
+PASS partial: stored score kept 2/3
+PASS partial: in-progress resume sees fingerprint mismatch -> recovery
+PASS exhaustive: 27/27 response sets score identically on old and new record (1 full-credit set)
+PASS stored key unchanged [["1","o1"],["2","o1"],["3","o1"]]
+PASS stored option/row/column ID order unchanged [["o2","o3","o1"],["o2","o3","o1"],["o2","o3","o1"]]
+PASS new record canonical answer = 3/3
+--- gemini:gemini_u5_fib_or_2026_06_09_or_trach_12 (ordered_response)
+PASS item type unchanged (ordered_response)
+     fingerprint fnv1a64-v1:6bc587de5ed0aad9 -> fnv1a64-v1:d10f0f2fbfe1e577 (changed)
+PASS canonical: same score on old and new record (1/1)
+PASS canonical: saved answer IDs still fit the new record
+PASS canonical: completed-set entry vs new record = changed
+PASS canonical: stored score kept 1/1
+PASS canonical: in-progress resume sees fingerprint mismatch -> recovery
+PASS partial: same score on old and new record (0/1)
+PASS partial: saved answer IDs still fit the new record
+PASS partial: completed-set entry vs new record = changed
+PASS partial: stored score kept 0/1
+PASS partial: in-progress resume sees fingerprint mismatch -> recovery
+PASS exhaustive: 120/120 response sets score identically on old and new record (1 full-credit set)
+PASS stored key unchanged ["A","B","C","D","E"]
+PASS stored option/row/column ID order unchanged ["C","B","D","A","E"]
+PASS new record canonical answer = 1/1
+ALL PASS

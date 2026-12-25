@@ -1,0 +1,46 @@
+--- gemini:trad_ppt_12 (multiple_choice)
+PASS item type unchanged (multiple_choice)
+     fingerprint fnv1a64-v1:9522588a004e901a -> fnv1a64-v1:9522588a004e901a (same)
+PASS canonical: same score on old and new record (1/1)
+PASS canonical: saved answer IDs still fit the new record
+PASS canonical: completed-set entry vs new record = match
+PASS canonical: stored score kept 1/1
+PASS partial: same score on old and new record (0/1)
+PASS partial: saved answer IDs still fit the new record
+PASS partial: completed-set entry vs new record = match
+PASS partial: stored score kept 0/1
+PASS exhaustive: 4/4 response sets score identically on old and new record (1 full-credit set)
+PASS stored key unchanged ["D"]
+PASS stored option/row/column ID order unchanged ["A","B","C","D"]
+PASS new record canonical answer = 1/1
+--- gpt:gpt_canonical_sata_preeclampsia_031 (select_all)
+PASS item type unchanged (select_all)
+     fingerprint fnv1a64-v1:2238eaa503572417 -> fnv1a64-v1:2238eaa503572417 (same)
+PASS canonical: same score on old and new record (4/4)
+PASS canonical: saved answer IDs still fit the new record
+PASS canonical: completed-set entry vs new record = match
+PASS canonical: stored score kept 4/4
+PASS partial: same score on old and new record (3/4)
+PASS partial: saved answer IDs still fit the new record
+PASS partial: completed-set entry vs new record = match
+PASS partial: stored score kept 3/4
+PASS exhaustive: 63/63 response sets score identically on old and new record (1 full-credit set)
+PASS stored key unchanged ["A","B","D","E"]
+PASS stored option/row/column ID order unchanged ["B","F","E","C","A","D"]
+PASS new record canonical answer = 4/4
+--- claude:claude_a_sata_cultural_eol_38 (select_all)
+PASS item type unchanged (select_all)
+     fingerprint fnv1a64-v1:7ba5536e5040a67d -> fnv1a64-v1:7ba5536e5040a67d (same)
+PASS canonical: same score on old and new record (4/4)
+PASS canonical: saved answer IDs still fit the new record
+PASS canonical: completed-set entry vs new record = match
+PASS canonical: stored score kept 4/4
+PASS partial: same score on old and new record (3/4)
+PASS partial: saved answer IDs still fit the new record
+PASS partial: completed-set entry vs new record = match
+PASS partial: stored score kept 3/4
+PASS exhaustive: 63/63 response sets score identically on old and new record (1 full-credit set)
+PASS stored key unchanged ["A","C","D","F"]
+PASS stored option/row/column ID order unchanged ["F","C","D","A","B","E"]
+PASS new record canonical answer = 4/4
+ALL PASS

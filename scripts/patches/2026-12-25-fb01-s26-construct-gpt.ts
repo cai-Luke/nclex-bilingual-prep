@@ -1,0 +1,118 @@
+// MAINT-2026-12-25-FB01-S26-CONSTRUCT · s26 construct group (Q44, Q45, Q61, Q46) (gpt-canonical)
+// Preconditions from 1b6bef19c346fb70b35d770e7f41b85a3682b3b8
+import { runPatch, setValue } from "../patch-raw";
+
+runPatch([
+  setValue({
+    id: "gpt_balance6a_2026_07_16_hl_intrapartum_fetal_monitoring_15",
+    path: ["stem", "en"],
+    before: "During labor, a previously normal fetal heart tracing develops a single prolonged deceleration/acute bradycardia that has lasted 3 minutes. Oxytocin is infusing. The unit pathway follows NICE guidance for acute bradycardia or a prolonged deceleration lasting 3 minutes or more. Highlight the actions supported by this pathway.",
+    after: "During labor, a previously normal fetal heart tracing develops a single prolonged deceleration/acute bradycardia that has lasted 3 minutes. Oxytocin is infusing. The unit follows guidance from the UK's National Institute for Health and Care Excellence (NICE) for this finding. Highlight the actions supported by this guidance.",
+    note: "C2 Q44 stem source phrase: Astra Pro s26 adjudication (sha ff25364d…) exact EN/ZH; key/IDs/order unchanged. Final sentence \"this pathway\"->\"this guidance\" is CLAUDE TEXT (antecedent fix).",
+  }),
+  setValue({
+    id: "gpt_balance6a_2026_07_16_hl_intrapartum_fetal_monitoring_15",
+    path: ["stem", "zh"],
+    before: "分娩过程中，原本正常的胎心监护出现一次持续3分钟的延长减速/急性心动过缓。正在输注催产素。科室流程遵循NICE关于持续3分钟或以上急性心动过缓或延长减速的指导。请标出该流程支持的行动。",
+    after: "分娩过程中，原本正常的胎心监护出现一次持续3分钟的延长减速/急性心动过缓。正在输注催产素。科室遵循英国国家卫生与临床优化研究所（NICE）针对这一情况的指导。请标出该指导支持的行动。",
+    note: "C2 Q44 stem source phrase: Astra Pro s26 adjudication (sha ff25364d…) exact EN/ZH; key/IDs/order unchanged. 该流程->该指导 is CLAUDE TEXT (antecedent fix).",
+  }),
+  setValue({
+    id: "gpt_balance6a_2026_07_16_hl_intrapartum_fetal_monitoring_15",
+    path: ["highlight", "segments", {"id": "q15_s_prepare"}],
+    before: {"id": "q15_s_prepare", "en": "Prepare for urgent birth if the abnormality persists while the rapid evaluation and corrective measures proceed.", "zh": "在快速评估和纠正措施进行期间，如异常持续，应准备紧急分娩。", "selectable": true},
+    after: {"id": "q15_s_prepare", "en": "Begin preparations for urgent birth and request neonatal support.", "zh": "开始为紧急分娩做准备，并请求新生儿救治团队支援。", "selectable": true},
+    note: "C2 Q44 Astra Pro s26 adjudication (sha ff25364d…) exact EN/ZH; key/IDs/order unchanged.",
+  }),
+  setValue({
+    id: "gpt_balance6a_2026_07_16_hl_intrapartum_fetal_monitoring_15",
+    path: ["highlight", "segments", {"id": "q15_s_auto"}],
+    before: {"id": "q15_s_auto", "en": "Proceed immediately to operative birth without first performing the rapid assessment or corrective measures.", "zh": "不先进行快速评估或纠正措施，立即实施手术分娩。", "selectable": true},
+    after: {"id": "q15_s_auto", "en": "Arrange immediate operative delivery solely because the deceleration has reached 3 minutes.", "zh": "仅因胎心减速已持续 3 分钟，就立即安排手术分娩。", "selectable": true},
+    note: "C2 Q44 Astra Pro s26 adjudication (sha ff25364d…) exact EN/ZH; key/IDs/order unchanged.",
+  }),
+  setValue({
+    id: "gpt_balance6a_2026_07_16_hl_intrapartum_fetal_monitoring_15",
+    path: ["rationale", "byChoice", {"refId": "q15_s_stop"}],
+    before: {"refId": "q15_s_stop", "en": "Reducing or stopping oxytocin is a recommended conservative measure when it is infusing.", "zh": "正在输注催产素时，减少或停止输注是推荐的保守措施。"},
+    after: {"refId": "q15_s_stop", "en": "This pathological fetal heart-rate pattern requires immediate discontinuation of oxytocin and urgent review.", "zh": "出现这种病理性胎心监护图形时，应立即停止输注催产素并紧急评估。"},
+    note: "C2 Q44 Astra Pro s26 adjudication (sha ff25364d…) exact EN/ZH; key/IDs/order unchanged.",
+  }),
+  setValue({
+    id: "gpt_balance6a_2026_07_16_hl_intrapartum_fetal_monitoring_15",
+    path: ["rationale", "byChoice", {"refId": "q15_s_prepare"}],
+    before: {"refId": "q15_s_prepare", "en": "Preparation avoids delay if the abnormality does not resolve.", "zh": "如异常不缓解，提前准备可避免分娩延误。"},
+    after: {"refId": "q15_s_prepare", "en": "Preparation begins at the 3-minute threshold so birth can be expedited promptly if indicated.", "zh": "达到 3 分钟阈值时即开始准备，以便在有指征时及时加快分娩。"},
+    note: "C2 Q44 Astra Pro s26 adjudication (sha ff25364d…) exact EN/ZH; key/IDs/order unchanged.",
+  }),
+  setValue({
+    id: "gpt_balance6a_2026_07_16_hl_intrapartum_fetal_monitoring_15",
+    path: ["rationale", "byChoice", {"refId": "q15_s_auto"}],
+    before: {"refId": "q15_s_auto", "en": "The pathway calls for rapid evaluation and corrective measures while preparing for birth, not automatic surgery without assessment.", "zh": "流程要求快速评估和纠正措施并同时准备分娩，而不是不评估就自动手术。"},
+    after: {"refId": "q15_s_auto", "en": "Reaching 3 minutes triggers urgent review, corrective measures and preparation for birth. Expediting birth is a separate decision, based on an acute event, bradycardia persisting to 9 minutes or significant risk factors.", "zh": "达到 3 分钟时，应紧急评估、采取纠正措施并为分娩做准备。是否加快分娩是另一项决定，取决于是否发现急性事件、心动过缓是否持续至 9 分钟或是否存在重大危险因素。"},
+    note: "C2 Q44 linked feedback for revised q15_s_auto: CLAUDE TEXT (reconciliation of linked field; needs independent review); key/IDs/order unchanged.",
+  }),
+  setValue({
+    id: "gpt_balance6a_2026_07_16_hl_intrapartum_fetal_monitoring_15",
+    path: ["rationale", "correct"],
+    before: {"en": "At 3 minutes, acute bradycardia or a prolonged deceleration requires urgent obstetric review, assessment for an acute cause, conservative measures such as stopping oxytocin and repositioning/correcting maternal hypotension, and preparation for urgent birth if the abnormality persists. The pathway does not support routine waiting or automatic operative delivery before rapid assessment.", "zh": "急性心动过缓或延长减速达到3分钟时，需要紧急产科评估、寻找急性原因，并采取停止催产素、改变体位及纠正母体低血压等保守措施；如异常持续，应准备紧急分娩。流程不支持常规等待，也不支持在快速评估前自动实施手术分娩。"},
+    after: {"en": "At 3 minutes, urgently seek obstetric review, assess for acute causes, stop oxytocin, correct reversible causes and prepare for urgent birth. Expedite birth if an acute event is identified or if bradycardia persists for 9 minutes, or sooner when significant risk factors warrant it. Reassess the plan if the fetal heart rate recovers.", "zh": "达到 3 分钟时，应立即请产科紧急评估，排查急性原因，停止输注催产素，纠正可逆因素，并为紧急分娩做准备。若发现急性事件，或胎儿心动过缓持续至 9 分钟，应加快分娩；存在重大危险因素时可能需要更早处理。胎心率恢复后应重新评估分娩计划。"},
+    note: "C2 Q44 Astra Pro s26 adjudication (sha ff25364d…) exact EN/ZH; key/IDs/order unchanged.",
+  }),
+  setValue({
+    id: "gpt_u6_matrix_cloze_2026_06_09_cloze_febrile_neutropenia_10",
+    path: ["clozeStem"],
+    before: {"en": "This client is at highest immediate risk for {{1}}; the nurse should anticipate {{2}} if it does not delay treatment and implement {{3}}.", "zh": "该患者当前最高风险是 {{1}}；若不会延误治疗，护士应预计 {{2}}，并实施 {{3}}。"},
+    after: {"en": "The client's highest immediate risk is {{1}}. The nurse should anticipate {{2}} and use {{3}}.", "zh": "该患者当前最主要的紧急风险是{{1}}。护士应预计需要{{2}}，并采取{{3}}。"},
+    note: "C3 Q45 Astra Pro s26 adjudication (sha ff25364d…) exact EN/ZH; key/IDs/order unchanged.",
+  }),
+  setValue({
+    id: "gpt_u6_matrix_cloze_2026_06_09_cloze_febrile_neutropenia_10",
+    path: ["dropdowns", {"id": "2"}, "options", {"id": "o1"}],
+    before: {"id": "o1", "en": "blood cultures from appropriate sites before broad-spectrum antibiotics", "zh": "在广谱抗生素前从适当部位采集血培养"},
+    after: {"id": "o1", "en": "prompt blood cultures from appropriate sites before empiric broad-spectrum antibiotics, without delaying antibiotic treatment", "zh": "在不延误经验性广谱抗生素治疗的前提下，及时从适当部位采集血培养标本"},
+    note: "C3 Q45 Astra Pro s26 adjudication (sha ff25364d…) exact EN/ZH; key/IDs/order unchanged.",
+  }),
+  setValue({
+    id: "gpt_u6_matrix_cloze_2026_06_09_cloze_febrile_neutropenia_10",
+    path: ["dropdowns", {"id": "3"}, "options", {"id": "o1"}],
+    before: {"id": "o1", "en": "protective/neutropenic precautions with strict hand hygiene", "zh": "保护性/中性粒细胞减少隔离并严格手卫生"},
+    after: {"id": "o1", "en": "strict hand hygiene and appropriate infection-prevention measures for a neutropenic client", "zh": "严格执行手卫生，并采取适用于中性粒细胞减少患者的感染预防措施"},
+    note: "C3 Q45 Astra Pro s26 adjudication (sha ff25364d…) exact EN/ZH; key/IDs/order unchanged.",
+  }),
+  setValue({
+    id: "gpt_u6_matrix_cloze_2026_06_09_cloze_febrile_neutropenia_10",
+    path: ["rationale", "correct"],
+    before: {"en": "Fever in severe neutropenia is an emergency because infection can progress rapidly to sepsis. Cultures are obtained before broad-spectrum antibiotics when this does not delay treatment, and protective precautions reduce exposure to organisms.", "zh": "严重中性粒细胞减少时发热属于急症，因为感染可迅速进展为脓毒症。若不延误治疗，应在广谱抗生素前采集培养；保护性隔离可减少病原体暴露。"},
+    after: {"en": "Fever in severe neutropenia is an emergency because infection can progress rapidly to sepsis. Blood cultures are collected promptly from appropriate sites, but collecting them must not delay empiric broad-spectrum antibiotics. Strict hand hygiene and infection-prevention measures suited to neutropenia reduce exposure to organisms.", "zh": "严重中性粒细胞减少时发热属于急症，因为感染可迅速进展为脓毒症。应及时从适当部位采集血培养标本，但不得因采集标本而延误经验性广谱抗生素治疗。严格执行手卫生并采取适用于中性粒细胞减少患者的感染预防措施，可减少病原体暴露。"},
+    note: "C3 Q45 linked rationale: CLAUDE TEXT (reconciliation of linked field; needs independent review); key/IDs/order unchanged.",
+  }),
+  setValue({
+    id: "gpt_u6_matrix_cloze_2026_06_09_cloze_febrile_neutropenia_10",
+    path: ["rationale", "byChoice", {"refId": "2"}],
+    before: {"refId": "2", "en": "Blood cultures help identify the source and organism, but they should not create a prolonged delay in starting empiric broad-spectrum antibiotics.", "zh": "血培养有助于确定感染来源和病原体，但不应造成经验性广谱抗生素的长时间延迟。"},
+    after: {"refId": "2", "en": "Blood cultures help identify the source and organism, but collecting them must not delay empiric broad-spectrum antibiotics.", "zh": "血培养有助于确定感染来源和病原体，但不得因采集血培养而延误经验性广谱抗生素治疗。"},
+    note: "C3 Q45 linked feedback: CLAUDE TEXT (reconciliation of linked field; needs independent review); key/IDs/order unchanged.",
+  }),
+  setValue({
+    id: "gpt_u6_matrix_cloze_2026_06_09_cloze_febrile_neutropenia_10",
+    path: ["rationale", "byChoice", {"refId": "3"}],
+    before: {"refId": "3", "en": "Protective/neutropenic precautions and hand hygiene reduce exposure for a client who cannot mount a normal neutrophil response.", "zh": "保护性/中性粒细胞减少隔离和手卫生可减少患者接触病原体，因为其无法产生正常中性粒细胞反应。"},
+    after: {"refId": "3", "en": "Strict hand hygiene and infection-prevention measures suited to neutropenia reduce exposure for a client who cannot mount a normal neutrophil response. A specialized protective environment is reserved for specific high-risk groups, such as allogeneic stem cell transplant recipients.", "zh": "严格执行手卫生并采取适用于中性粒细胞减少患者的感染预防措施，可减少无法产生正常中性粒细胞反应的患者接触病原体。专门的保护性环境仅用于特定高危人群，如异基因造血干细胞移植受者。"},
+    note: "C3 Q45 linked feedback (Pro: avoid implying universal protective isolation; CDC Protective Environment): CLAUDE TEXT (reconciliation of linked field; needs independent review); key/IDs/order unchanged.",
+  }),
+  setValue({
+    id: "mc_colonoscopy_screening_009",
+    path: ["options", {"id": "A"}],
+    before: {"id": "A", "en": "Use a home pregnancy test before screening.", "zh": "筛查前使用家庭妊娠试验。"},
+    after: {"id": "A", "en": "Wait until age 60 to begin routine colorectal cancer screening.", "zh": "等到 60 岁再开始常规结直肠癌筛查。"},
+    note: "C5 Q61 Astra Pro s26 adjudication (sha ff25364d…) exact EN/ZH; key/IDs/order unchanged.",
+  }),
+  setValue({
+    id: "mc_colonoscopy_screening_009",
+    path: ["rationale", "byChoice", {"refId": "A"}],
+    before: {"refId": "A", "en": "This is unrelated to colorectal cancer screening for the stated client.", "zh": "这与该患者的结直肠癌筛查无关。"},
+    after: {"refId": "A", "en": "Routine colorectal cancer screening is recommended from age 45 for average-risk adults. At age 52, this client should already be discussing screening.", "zh": "对于普通风险成年人，建议从 45 岁开始常规结直肠癌筛查。该患者已 52 岁，应当讨论筛查事宜。"},
+    note: "C5 Q61 Astra Pro s26 adjudication (sha ff25364d…) exact EN/ZH; key/IDs/order unchanged.",
+  }),
+]);
