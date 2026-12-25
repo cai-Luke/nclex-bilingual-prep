@@ -6720,3 +6720,15 @@ Patch: [gemini r2](scripts/patches/2026-12-25-fb01-s28-safety-r2-gemini.ts), 8 o
 Q33 was accepted, and the Q40 hold was confirmed. Q5 option A feedback now uses the reviewer's exact EN/ZH: "Avoid touching the contaminated outside of the gloves with bare skin. When removing the second glove, slide ungloved fingers under its cuff and peel it off inside out." The source is CDC Isolation Precautions Appendix A, PPE removal figure. No other field changed.
 
 Patch: [gpt r2](scripts/patches/2026-12-25-fb01-s28-ppe-r2-gpt.ts), 1 op, generated against `991b4359`. History check vs `198e9366` is ALL PASS: 720 + 4 exhaustive response sets.
+
+## MAINT-2026-12-25-FB01-S27-Q21 — s27 Q21 severe hypertension: state the treatment being monitored (1 record, 12 ops, key unchanged)
+
+**Source:** Astra Pro independent s27 adjudication (`ASTRA-PRO-S27-INDEPENDENT-ADJUDICATION-2026-12-25.md`, sha256 `b90caeba…3e43`, 229,310 B), REPAIR cards. Luke (2026-12-25 12:02Z) asked for bounded draft PRs using the exact reviewed EN/ZH with stable keys, IDs and order; no merge, deploy or main push.
+
+**Base and producer:** main `1b6bef19c346fb70b35d770e7f41b85a3682b3b8`. Producer is Claude. Every changed string is Pro's exact EN/ZH from the named card; there is no Claude text. A non-Claude exact-head review is required.
+
+- **Q21 `gemini_d10_09`**: Stem confirms severe-range BP on repeat, urgent antihypertensive treatment and IV magnesium sulfate infusing; neutral cloze frame; D1 o1 ZH, D1 o2 EN+ZH ("a fluid bolus"); rationale, strategy, preeclampsia glossary defZh. Keys 1→o1, 2→o1 unchanged.
+
+**Unchanged:** all keys, IDs and their order; acceptable-answer lists and tolerances; categories and topics. No grader, renderer or schema change.
+
+**Evidence:** `docs/evidence/MAINT-2026-12-25-FB01-S27-Q21/`. History check ALL PASS, exhaustive on every record.
