@@ -6568,3 +6568,41 @@ Patch: [gpt](scripts/patches/2026-12-24-fb01-s24-inj01-bleb-gpt.ts) (3 ops), gen
 **Evidence** in `docs/evidence/MAINT-2026-12-24-FB01-S24-INJ01-BLEB/`: history check ALL PASS (exhaustive 4/4 response sets score identically; the fingerprint `8a0d7c2cd259d7b5` is unchanged because only rationale and glossary text changed). Pre- and post-submit captures with ZH shown confirm the new text and that no "bleb" or 皮丘 appears.
 
 **Not in this PR.** Siblings `_02` and `_05` (redesign held for Luke, D4), and the other s24 holds.
+
+## MAINT-2026-12-25-FB01-S31-CUES — s31 cue removal: Q18 IV potassium, Q28 OSA, Q29 metformin/contrast (3 records, 16 ops, keys unchanged)
+
+**Source:** Astra 6.3 Pro s31 adjudication (sha256 336cffaf…8664), decisions C1–C3, all REPAIR. Luke authorized bounded drafts at 2026-12-25 04:00Z. No merge is authorized.
+
+**Base and producer:** main `8c0fbdda083ca6538841fa3cf7ba3d4ed613bc52`. Claude produced this. Astra's EN/ZH is used verbatim; text marked **(Claude text)** is Claude's. A non-Claude review of the exact head is required.
+
+- **Q18 `gemini_ppt_ngn_2026_06_22_q2`** (key `cond_extravasation`; `act_pump` + `act_verify_patency`; `param_site` + `param_ecg`)
+  - **Astra verbatim:**
+    - The stem no longer names the pump or ECG monitoring. It states that the rate was verified against the unit's protocol.
+    - Condition prompt: "Most relevant risk listed" / "所列风险中最相关的一项".
+    - `act_filter` feedback: filter use depends on the formulation and policy.
+    - `act_verify_patency` feedback.
+  - **(Claude text):** the correct rationale. It drops the blanket "filters are not required" claim and keeps controlled-rate administration, ECG and repeat K⁺ checks, site surveillance and the IV-push prohibition.
+  - **Source:** DailyMed concentrated KCl label.
+- **Q28 `gpt_deepen_2026_06_23_bcc_08`** (key `bcc08_cond_osa`; `act_cpap` + `act_position`; `param_oxygen` + `param_daytime`)
+  - **Astra verbatim:**
+    - The order-set sentence is replaced by a sleep-study sentence (airflow pauses despite respiratory effort) and the statement that a nighttime respiratory treatment is prescribed. Symptoms, BMI, BP and SpO₂ are unchanged.
+    - `bcc08_act_cpap` feedback.
+    - `bcc08_param_daytime` token: "tolerance of the prescribed treatment".
+  - **(Claude text):** `bcc08_param_daytime` feedback, aligned to the new token.
+  - **Sources:** AASM PAP guideline; NHLBI.
+- **Q29 `gpt_deepen_2026_06_22_bow_10`** (key `action` → a1, `parameter` → p1)
+  - **Astra verbatim:**
+    - The stem gives a stable eGFR of 50 and no AKI, IV iodinated contrast today, and states that the unit follows FDA-approved metformin labeling.
+    - Option a1: "withhold the scheduled metformin dose".
+    - The correct rationale (withhold at or before contrast; reassess eGFR at 48 h).
+    - The strategy.
+  - **(Claude text):** a1–a3 feedback. The stale stem-protocol references are removed, as Astra directed.
+  - **Source:** metformin PI §2.5. ACR 2026 differs, which is why the stem names the governing standard.
+
+**Unchanged:** all keys, token and option IDs, and the order of options. No change to the grader, renderer or schema.
+
+**Patches:**
+- [gemini](scripts/patches/2026-12-25-fb01-s31-cues-gemini.ts), 5 ops
+- [gpt](scripts/patches/2026-12-25-fb01-s31-cues-gpt.ts), 11 ops
+
+**Evidence:** `docs/evidence/MAINT-2026-12-25-FB01-S31-CUES/`. The history check is ALL PASS on exhaustive response sets.
