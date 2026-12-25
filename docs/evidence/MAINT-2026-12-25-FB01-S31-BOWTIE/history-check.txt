@@ -1,0 +1,35 @@
+--- gpt:gpt_deepen_2026_06_23_bow_08 (bowtie)
+PASS item type unchanged (bowtie)
+     fingerprint fnv1a64-v1:93aee542e37fac75 -> fnv1a64-v1:aa868cbf01ef5efe (changed)
+PASS canonical: same score on old and new record (5/5)
+PASS canonical: saved answer IDs still fit the new record
+PASS canonical: completed-set entry vs new record = changed
+PASS canonical: stored score kept 5/5
+PASS canonical: in-progress resume sees fingerprint mismatch -> recovery
+PASS partial: same score on old and new record (4/5)
+PASS partial: saved answer IDs still fit the new record
+PASS partial: completed-set entry vs new record = changed
+PASS partial: stored score kept 4/5
+PASS partial: in-progress resume sees fingerprint mismatch -> recovery
+PASS exhaustive: 900/900 response sets score identically on old and new record (1 full-credit set)
+PASS stored key unchanged ["q08_c_addisonian",["q08_a_fluids","q08_a_hydrocortisone"],["q08_p_bp_glucose","q08_p_na_k"]]
+PASS stored option/row/column ID order unchanged [["q08_c_thyroid_storm","q08_c_siadh","q08_c_addisonian","q08_c_dka"],["q08_a_fluid_restrict","q08_a_hydrocortisone","q08_a_fluids","q08_a_cooling_blanket","q08_a_insulin_drip"],["q08_p_t3_t4","q08_p_na_k","q08_p_bp_glucose","q08_p_sputum","q08_p_ketone_only"]]
+PASS new record canonical answer = 5/5
+--- gpt:gpt_format10a_postpartum_preeclampsia_severe_features (bowtie)
+PASS item type unchanged (bowtie)
+     fingerprint fnv1a64-v1:259a65a17dc1081e -> fnv1a64-v1:12d19e58a2a0bede (changed)
+PASS canonical: same score on old and new record (5/5)
+PASS canonical: saved answer IDs still fit the new record
+PASS canonical: completed-set entry vs new record = changed
+PASS canonical: stored score kept 5/5
+PASS canonical: in-progress resume sees fingerprint mismatch -> recovery
+PASS partial: same score on old and new record (4/5)
+PASS partial: saved answer IDs still fit the new record
+PASS partial: completed-set entry vs new record = changed
+PASS partial: stored score kept 4/5
+PASS partial: in-progress resume sees fingerprint mismatch -> recovery
+PASS exhaustive: 500/500 response sets score identically on old and new record (1 full-credit set)
+PASS stored key unchanged ["q4c1",["q4a1","q4a2"],["q4p1","q4p2"]]
+PASS stored option/row/column ID order unchanged [["q4c3","q4c2","q4c1","q4c5","q4c4"],["q4a4","q4a3","q4a2","q4a1"],["q4p3","q4p1","q4p4","q4p2"]]
+PASS new record canonical answer = 5/5
+ALL PASS

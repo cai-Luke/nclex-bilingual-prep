@@ -6569,6 +6569,263 @@ Patch: [gpt](scripts/patches/2026-12-24-fb01-s24-inj01-bleb-gpt.ts) (3 ops), gen
 
 **Not in this PR.** Siblings `_02` and `_05` (redesign held for Luke, D4), and the other s24 holds.
 
+## MAINT-2026-12-25-FB01-S28-ROUTINE — s28 key-safe wording, ZH and topic fixes (28 records, 48 ops, keys unchanged)
+
+Source: Clanker run `fb01-w22-claude-s28` (build `8c0fbdd`, credited 58/58), lane A of the s28 triage. Luke (2026-12-25 01:33Z) authorized drafting only clearly key-safe routine fixes, with no new clinical interpretations and no ambiguous construct or key changes, and no merge or deploy. Base: live `8c0fbdda083ca6538841fa3cf7ba3d4ed613bc52`. Producer: Claude, and the s28 finder was also Claude, so this PR needs an independent non-Claude exact-head review before Luke's merge clearance.
+
+**In this PR** (s28 sequence numbers):
+- **ZH wording (A1):** Q6 fluoride in local drinking water (EN gains "fluoride" too); Q12 离床报警器; Q15 机械软食 (stem and glossary); Q16 每日大量饮酒, 最提示, 癫痫发作, C feedback; Q18 常诱发; Q21 一次吃大餐 and risers under the bed legs; Q28 转院所需的全部病历资料; Q32 HIPAA glossary 健康保险流通与责任法案; Q34 当班负责护士 (role only); Q37 and Q54 认可 in place of 验证, Q54 患者 in place of 客户; Q47 进行该操作; Q50 口咽通气道.
+- **English wording (A2):** Q4 nausea feedback and strategy; Q11 q7_a3 and q7_p1 feedback; Q14 "correct abbreviation"; Q18 strategy; Q22 strategy; Q23 s6 feedback; Q39 stem "this tracing" (render-checked: the strip sits above the stem); Q48 names NICE NG31; Q57 option D word order (meaning and ZH unchanged); Q58 s8 "reassuring finding".
+- **Internal conflicts (A3):** Q3 a3 feedback now rebuts the option as written (documenting before calling delays escalation); Q7 strategy puts forceps under distance; Q9 removes the doubled "atrioventricular … AV"; Q44 stem "three clients" (render-checked: three are described).
+- **Topics (A4), licensed in the same category:** Q28 gemini_d5_02 → Discharge Planning & Handoff; Q49 lithium toxicity → Psychotropic Medications; Q53 mammography screening → Adult Health & Wellness.
+
+**Unchanged:** every key, option, row, column, token and segment ID and its stored order. No grader, renderer or schema change.
+
+Patches: [gemini](scripts/patches/2026-12-25-fb01-s28-routine-gemini.ts) (20 ops), [gpt](scripts/patches/2026-12-25-fb01-s28-routine-gpt.ts) (22 ops), [visual](scripts/patches/2026-12-25-fb01-s28-routine-visual.ts) (6 ops), generated against `8c0fbdd`.
+
+**Evidence** in `docs/evidence/MAINT-2026-12-25-FB01-S28-ROUTINE/`: history check ALL PASS on all 28 records (canonical and partial answers score the same on old and new records; exhaustive response sets score identically; keys and ID order unchanged). 11 fingerprints change because stem or option text changed, so saved attempts on those items are kept and classed "changed".
+
+**Not in this PR (held):** Q30 (HIPAA, in the clinical packet), Q33 (doffing family), Q51 and Q52 (clinical calls), Q11#3 (needs new reasoning), Q46 topic (no licensed RRP assessment topic; may need a category change), the matrix "Finding" column header (an App-level default, engineering lane), Q41 MAR legend and wrap (renderer), and all lane C and D items.
+
+## MAINT-2026-12-25-FB01-S28-SAFETY — s28 safety group: Q12 restraints, Q27 lithium, Q52 thermal therapy, Q15 dysphagia (4 records, 24 ops, keys unchanged)
+
+**Source:** the Astra 6.3 Pro independent adjudication of s28, which returned these four items as RETURN. The full report is ASTRA-PRO-S28-INDEPENDENT-ADJUDICATION-2026-12-25.md (Drive root, sha256 0081832d…cb26). Luke relayed it at 2026-12-25 02:15Z and asked for bounded drafts only, with no merge, and with the #218 changes kept where items overlap.
+
+**Base and producer:** the base is #218 head `198e93660f3923b4b0f3a4cf2cbce8edfb36a1cc`, so the #218 Q12 and Q15 text is the starting point. The producer is Claude. The Astra wording was used as candidate text, not copied wholesale; differences are noted below. A non-Claude review of the exact head is required.
+
+- **Q12 `gemini_sic_ngn_2026_06_21_q7`** (highlight; key s2, s3, s6):
+  - **Stem:** now states the hospital policy of reassessment at least every 2 hours. I used Astra's alternative here, so that s6 ("every 4 hours") stays a real distractor rather than an obvious one.
+  - **s2:** now reads "without determining whether less restrictive measures could keep the client safe". It no longer implies that every alternative must be tried.
+  - **s5:** now an order obtained *before* application, from the provider responsible for the client's care. It is still a correct action.
+  - **Rationale:** now teaches the CMS timing (order before application; in an emergency, during or immediately after; the 1-hour rule is the face-to-face evaluation).
+  - **s3 and s4 feedback:** the bed-frame and quick-release statements are made less absolute.
+  - **Strategy:** rewritten to match.
+  - **Sources:** 42 CFR 482.13(e) and CMS SOM Appendix A, A-0164, A-0168 and A-0175.
+- **Q27 `gpt_deepen_2026_06_22_bow_04`** (bowtie; key c1 / a1, a2 / p1, p2):
+  - **a4:** now reads "Restrict fluid intake to lower the serum lithium level", which makes the wrong purpose explicit.
+  - **a2:** now "Immediately notify…".
+  - **a4 feedback and correct rationale:** rewritten. The lithium PI (§§5, 10) and NHS SPS were cited by the adjudicator.
+  - **Not done:** the weak vancomycin and Snellen distractors are left for the construction lane.
+- **Q52 `gap_50_bcc_08`** (matrix; key r1 c1, r2 c2, r3 c2, r4 c1):
+  - **r1:** now "after stopping the infusion and assessing… checking the infusate and facility protocol before choosing a dry warm or cold pack", which is Appropriate. The unsupported warm *moist* compress and the 外渗 mistranslation are both removed.
+  - **Rationale and strategy:** no longer state universal heat rules or rupture causality.
+  - **Glossary:** 静脉输液渗出, with the duplicated 周围 removed. The rationale's 涂 becomes 敷.
+  - **Sources:** INS 2024 Standard 44, and WS/T 433—2023 §§3.7–3.8 for 渗出 vs 外渗.
+- **Q15 `gemini_d3_08`** (MC; key C):
+  - **Option C:** now "Apple juice thickened to a honey-thick consistency". I chose this over Astra's "prepared and checked to the prescribed…", which echoes the stem.
+  - **Rationale and C feedback:** now say that adding thickener alone doesn't guarantee thickness.
+  - **B feedback:** the "two swallowing mechanisms" claim is removed.
+  - **Sources:** ASHA Adult Dysphagia; NHS thickened-fluids instructions.
+
+**Unchanged:** every stored key, every option, segment, row, column and token ID, and their order. No grader, renderer or schema change.
+
+**Patches:** [gemini](scripts/patches/2026-12-25-fb01-s28-safety-gemini.ts) (20 ops) and [gpt](scripts/patches/2026-12-25-fb01-s28-safety-gpt.ts) (4 ops), generated against `198e9366`.
+
+**Evidence** is in `docs/evidence/MAINT-2026-12-25-FB01-S28-SAFETY/`. The history check passed on all 4 items:
+- Exhaustive response sets score identically: 31, 300, 16 and 4.
+- All 4 fingerprints change, so saved attempts are kept, classed "changed", and in-progress resumes go to recovery.
+
+### R2 (2026-12-25), on the Workasaurus return at `d4e4b170` (WORKASAURUS-PR219-REVIEW-2026-12-25.md, sha256 e7983354…b3db)
+Q12 and Q27 were accepted. The return asked for narrow changes on Q52 and Q15. Nothing outside these three records changed.
+
+- **Q52, stem:** "Classify each of the following actions related to heat or cold therapy as Appropriate or Inappropriate." (请将以下与冷热敷疗法相关的各项措施分类为…)
+- **Q52, r1:** "…check the infusate and facility protocol before deciding **whether** a dry warm or cold pack is indicated" (…再判断是否需要使用…). The r1 key is still c1.
+- **Q15, option C:** Pro's exact "Apple juice prepared and checked to the prescribed honey-thick consistency."
+- **Q15, rationale:** states that thickened liquids do not eliminate aspiration risk.
+- **Q15, C feedback:** aligned to the new option C.
+- **Q15, B feedback:** "liquid and solid pieces" (no thin-liquid claim).
+- **Q12, strategy (optional consistency fix, taken):** "quick-release tie or fastener".
+- **Q27 evidence:** pre-submit and review captures were added.
+
+Patch: [gemini r2](scripts/patches/2026-12-25-fb01-s28-safety-r2-gemini.ts), 8 ops, generated against `d4e4b170`. Re-running the history check against `198e9366` passes on all 4 items (31 + 300 + 16 + 4 exhaustive response sets).
+
+
+## MAINT-2026-12-25-FB01-S28-PRIVACY — s28 privacy group: Q30 directory opt-out, Q32 family disclosure (2 records, 12 ops, keys unchanged)
+
+**Source:** Astra 6.3 Pro's independent adjudication of s28 marked both items RETURN (ASTRA-PRO-S28-INDEPENDENT-ADJUDICATION-2026-12-25.md, sha256 0081832d…cb26). Luke relayed it at 2026-12-25 02:15Z, asking for bounded drafts with no merge. Base: #218 head `198e9366`. Producer: Claude, so a non-Claude exact-head review is required. Both items are among the seven process-provisional s28 units. This repair does not change their coverage status, and the sealed recheck packet still pins their `8c0fbdd` content.
+
+- **Q30 `gemini_hl_moc_hipaa_03`** (highlight; key s4):
+  - **s1** (unselectable) now states that the client opted out of the hospital directory and has not authorized media disclosure. Without that fact, confirming a location to a reporter asking by name could be a permitted directory disclosure (45 CFR 164.510(a); HHS media FAQ).
+  - **s5** is now a *verified* proxy who is *currently authorized* to make decisions.
+  - The **rationale** drops "only … those directly involved in care or authorized by the client" and lists permitted disclosures (45 CFR 164.502(g), 164.512(a)).
+  - The **s4 feedback** now names the client's location within the hospital despite the opt-out, which also settles the #218-held "facility location" wording.
+  - The **s5 feedback and strategy** are rewritten.
+- **Q32 `trad_batchB_07`** (MC; key D):
+  - The **stem** now establishes a capable client who expressly objected, and a spouse who is not the personal representative. The old "has not given permission" did not on its own bar disclosure under 45 CFR 164.510(b).
+  - **D** is now "I can't discuss those results with you. I can take a message for the client."
+  - The **rationale** and the **D and C feedback** are rewritten.
+  - The **strategy** drops "Privacy is absolute unless authorization is present".
+
+**Unchanged:** stored keys (s4; D), all segment and option IDs and their order.
+
+**Patch:** [gemini](scripts/patches/2026-12-25-fb01-s28-privacy-gemini.ts) (12 ops), generated against `198e9366`.
+
+**Evidence** is in `docs/evidence/MAINT-2026-12-25-FB01-S28-PRIVACY/`. The history check passes on both items: every exhaustive response set scores identically (15/15 and 4/4). Both fingerprints change.
+
+## MAINT-2026-12-25-FB01-S28-TEACHING — s28 teaching and source group: Q37 ECT, Q35 OCD, Q53 mammography, Q58 ICI colitis (4 records, 16 ops, keys unchanged)
+
+**Source:** Astra 6.3 Pro independent adjudication of s28 (ASTRA-PRO-S28-INDEPENDENT-ADJUDICATION-2026-12-25.md, sha256 0081832d…cb26), items returned as RETURN. Luke (2026-12-25 02:32Z) asked for this group as a bounded draft if included usage remained; no merge.
+
+**Base and producer:** #218 head `198e93660f3923b4b0f3a4cf2cbce8edfb36a1cc`. Producer is Claude. Astra's EN/ZH is used verbatim wherever it supplied text (following the #219 review, which preferred the adjudicator's exact wording). Where Astra asked for alignment without text, the Claude-written text is marked **(Claude text)** below. A non-Claude review of the exact head is required.
+
+- **Q37 `gemini_d4_09`** (MC; key A, unchanged option text):
+  - **Correct rationale (Astra verbatim):** confusion right after ECT usually clears within minutes to hours. Memory difficulties may improve over weeks, but some gaps in memories of past events can persist. The "weeks to months for both" claim is removed.
+  - **C feedback (Astra verbatim).**
+  - **Sources:** WA Chief Psychiatrist ECT guidelines v2.4 (Feb 2026); RCPsych ECT page.
+- **Q35 `gen_psi_batch2_10`** (MC; key C):
+  - **Option C (Astra verbatim):** "Work with the client to protect injured skin and gradually reduce ritual washing as part of the treatment plan." This replaces "Allow… rituals but set limits".
+  - **Correct rationale and B feedback (Astra verbatim):** B now states that giving medication is a nursing intervention.
+  - **C feedback and strategy (Claude text):** aligned to the new C and the response-prevention approach.
+  - **Sources:** NICE CG31; NIMH OCD.
+- **Q53 `gpt_gap_2026_06_10_b_fib_mammography_screening_06`** (FIB; b1 40, b2 2, tolerances, units and acceptable lists unchanged):
+  - **Stem and b2 prompt (Astra verbatim):** now name USPSTF.
+  - **Both blank explanations:** prefixed "Under the USPSTF recommendation". The b2 explanation now says "women" to match the stem.
+  - **Topic:** already Adult Health & Wellness, so not moved.
+  - **Sources:** USPSTF 2024; ACS, contrasted.
+- **Q58 `gpt_format8c_ici_colitis_escalation`** (highlight; key s2–s6):
+  - **Encounter:** changed to an in-person follow-up, so the s8 guarding/rebound exam has a source.
+  - **Astra verbatim:** the stem's opening sentence, s0, and the s8 and s1 feedback. The rest of the stem (thresholds) is unchanged.
+  - **Sources:** ASCO 2021 irAE table; SITC; HHS telehealth exam guidance.
+
+**Unchanged:** all keys and all option, blank and segment IDs and their order. No grader, renderer or schema change.
+
+**Patches:** [gemini](scripts/patches/2026-12-25-fb01-s28-teaching-gemini.ts) (7 ops) and [gpt](scripts/patches/2026-12-25-fb01-s28-teaching-gpt.ts) (9 ops), generated against `198e9366`.
+
+**Evidence:** `docs/evidence/MAINT-2026-12-25-FB01-S28-TEACHING/`. The history check is ALL PASS: response sets score identically (4, 4 and 255 exhaustive, plus FIB canonical/partial). 3 fingerprints change, so saved attempts are kept and classed "changed", and in-progress resumes go to recovery.
+
+## MAINT-2026-12-25-FB01-S28-PPE — s28 PPE family: Q5 doffing protocol, Q33 CDC Example 1 (2 records, 7 ops, keys unchanged); Q40 held
+
+**Source:** Astra 6.3 Pro independent adjudication of s28 (sha256 0081832d…cb26), section 4. Luke (2026-12-25 02:32Z) asked for this as a bounded draft, holding Q40 if it can't be repaired without a giveaway.
+
+**Base and producer:** #218 head `198e93660f3923b4b0f3a4cf2cbce8edfb36a1cc`. Producer is Claude. Astra's EN/ZH is used verbatim; the one Claude-written string is marked. A non-Claude exact-head review is required.
+
+- **Q5 `gpt_fresh_2026_06_22_sic_04`** (ordered_response; key A,B,C,D,E,F):
+  - The stem now states the unit protocol instead of an unseen "posted doffing sequence": gloves and gown removed separately, and hand hygiene right after the gown and before face protection.
+  - Option A text and the correct rationale are rewritten; the rationale notes that other approved protocols differ.
+  - Sources: CDC PPE sequence poster; PHAC Routine Practices, Appendix X.
+- **Q33 `trad_batchB_18`** (MC; key C):
+  - The stem now names CDC Example 1.
+  - The A feedback no longer contradicts key C.
+  - The correct rationale is rewritten.
+  - The strategy no longer gives the alphabetical G-G-G-M mnemonic as universal **(Claude text)**.
+- **Q40 `gpt_deepen_2026_06_22_sic_05`: HELD, unchanged.** Astra's candidate stem still supplies gloves → gown ("ungloved hands"), gown → face protection, and the hand-hygiene placement, and option F self-identifies as last. Only shield vs mask remains to reconstruct, and the result would duplicate the revised Q5. It needs an owner construct decision.
+
+**Unchanged:** all keys, all option IDs and their order. No grader, renderer or schema change.
+
+**Patches:** [gpt](scripts/patches/2026-12-25-fb01-s28-ppe-gpt.ts) (3 ops) and [gemini](scripts/patches/2026-12-25-fb01-s28-ppe-gemini.ts) (4 ops), generated against `198e9366`.
+
+**Evidence** is in `docs/evidence/MAINT-2026-12-25-FB01-S28-PPE/`. The history check is ALL PASS, exhaustive on both items: 720 and 4 response sets.
+
+### R2 (2026-12-25), on the Workasaurus return at `991b4359` (WORKASAURUS-PR222-REVIEW-2026-12-25.md, sha256 a82a8239…582c)
+Q33 was accepted, and the Q40 hold was confirmed. Q5 option A feedback now uses the reviewer's exact EN/ZH: "Avoid touching the contaminated outside of the gloves with bare skin. When removing the second glove, slide ungloved fingers under its cuff and peel it off inside out." The source is CDC Isolation Precautions Appendix A, PPE removal figure. No other field changed.
+
+Patch: [gpt r2](scripts/patches/2026-12-25-fb01-s28-ppe-r2-gpt.ts), 1 op, generated against `991b4359`. History check vs `198e9366` is ALL PASS: 720 + 4 exhaustive response sets.
+
+## MAINT-2026-12-25-FB01-S31-FEEDBACK — s31 linked-feedback and language group: Q1, Q25, Q31, Q20, Q49, Q59 (6 records, 19 ops, keys unchanged)
+
+**Source:** Astra 6.3 Pro independent adjudication of s31, ASTRA-PRO-S31-INDEPENDENT-ADJUDICATION-2026-12-25.md (52,263 B, sha256 336cffaf…8664). Decisions A1, A3, A4, A6, A7 and A8 are REPAIR. Luke authorized bounded, key-preserving drafts (2026-12-25 04:00Z). No merge.
+
+**Base and producer:** main `8c0fbdda083ca6538841fa3cf7ba3d4ed613bc52`. The producer is Claude. Astra's EN/ZH text is used verbatim, using its corrected stored IDs. Strings written by Claude are marked **(Claude text)**. This needs a non-Claude review of the exact head.
+
+- **Q1 `trad_batchD_02`** (SATA; key A, B, E):
+  - Stored option A uses Astra's mechanical minimum: "control range 25–35 seconds" / 对照范围.
+  - Astra's preferred clinical repair (a facility target of 60–80 seconds and a baseline hematocrit) needs additional owner scope, so it is **not applied**.
+- **Q25 `gemini_jun05_a_sata_bowel_elimination_20`** (SATA; key A, B, D, E):
+  - From Astra verbatim: stored C (still unkeyed) now reads "without consulting a healthcare professional"; C feedback allows an individualized stimulant-laxative plan; option A now reads "according to individual needs and any prescribed restrictions"; E feedback replaces the untranslated "and".
+  - The correct rationale drops the universal 2–3 L target and the "contraindicated" claim **(Claude text)**.
+  - Sources: AGA–ACG CIC guideline 2023; NIDDK.
+- **Q31 `trad_pa_01`** (SATA; key A, B, E):
+  - From Astra verbatim: D feedback and the matching rationale sentence now say clients are "clinically euvolemic". The strategy replaces the "everything diluted / everything concentrated" mnemonic.
+  - Source: European hyponatraemia CPG.
+- **Q20 `gemini_gap_hl_hipaa_03`** (highlight; key s2, s4, s5):
+  - From Astra verbatim: segments s2 and s5 (s5 now states the client's explicit objection), the correct rationale (internal (sN) codes removed), and s4 and s5 feedback.
+  - s2 feedback and strategy are aligned to reasonable safeguards and disclosure authority **(Claude text)**.
+  - The PHI glossary definition no longer states a blanket rule against disclosure without authorization **(Claude text)**.
+  - Sources: HHS incidental-disclosure and disposal guidance; 45 CFR 164.510(b).
+- **Q49 `gemini_hpm_ngn_2026_06_22_q7`** (ordering; key A–E): the strategy no longer calls the 5 As "alphabetical" (Astra verbatim). Source: AHRQ 5 As.
+- **Q59 `gen_psi_batch1_7`** (cloze; key 1.o1, 2.o1):
+  - Only the ZH text of distractor dropdown 1 o3 changes, to 快感缺失.
+  - The classification in dropdown 2 is **HELD** per Astra, pending an owner construct decision.
+
+**Unchanged:** all keys, all option, segment and dropdown IDs, and their order. No grader, renderer or schema change.
+
+**Patch:** [gemini](scripts/patches/2026-12-25-fb01-s31-feedback-gemini.ts), 19 ops.
+
+**Evidence:** `docs/evidence/MAINT-2026-12-25-FB01-S31-FEEDBACK/`. The history check is ALL PASS.
+
+**R2 (MAINT-2026-12-25-FB01-S31-FEEDBACK).** Workasaurus reviewed r1 `fa4fcde8fd5d55cde6f2d8612a1c68bb64d92d56` at its exact head, independently. Receipt: `WORKASAURUS-PR223-226-REVIEW-2026-12-25.md`, sha256 `f66e5692dff865db02b5a6ee4aea7e7bed23897838af1404b6dd490586039151`.
+
+- **Accepted:** Q31, Q49 and Q59 (translation only). Q1 is accepted as a terminology change only; the preferred therapeutic-target and Hct-baseline repair is still an explicit owner hold.
+- **Returned:** two fields. R2 applies the reviewer's exact EN/ZH to both:
+  - **Q25 `gemini_jun05_a_sata_bowel_elimination_20`, strategy.** The old line said to avoid any option suggesting daily stimulant dependence, which contradicted the individualized-treatment wording. It now says daily stimulant laxatives belong only in an individualized treatment plan and are not automatically recommended. Source: AGA–ACG CIC guideline.
+  - **Q20 `gemini_gap_hl_hipaa_03`, visible segment s4.** It now reads "a paper medication list containing a client's name", so the identifiable-information premise the feedback relies on is shown to the learner. Source: HHS disposal FAQ.
+- **Unchanged:** s4 keeps its ID, its selectable flag and its keyed status (key s2, s4, s5).
+- **Patch:** [gemini r2](scripts/patches/2026-12-25-fb01-s31-feedback-r2-gemini.ts), 2 ops, generated against r1.
+- **History check (`history-check-r2.txt`):** ALL PASS, 31/31 and 31/31 exhaustive.
+- **Captures:** `cap-r2-q25-*` and `cap-r2-q20-*`.
+- **Remaining:** this still needs Luke's clearance and a fresh integrated union before any merge.
+
+## MAINT-2026-12-25-FB01-S31-BOWTIE — s31 emergency bowties: Q52 adrenal crisis, Q45 postpartum severe hypertension (2 records, 14 ops, keys unchanged)
+
+**Source:** Astra 6.3 Pro s31 adjudication (sha256 336cffaf…8664), decisions C5 and C4 (REPAIR). Luke authorized bounded drafts on 2026-12-25 04:00Z and gave Q52's concurrent symptomatic hypoglycemia as the priority. No merge.
+
+**Base and producer:** main `8c0fbdda083ca6538841fa3cf7ba3d4ed613bc52`. Claude produced this; Astra's EN/ZH is used verbatim, and **(Claude text)** marks the rest. A non-Claude review of the exact head is required.
+
+- **Q52 `gpt_deepen_2026_06_23_bow_08`** (key `q08_c_addisonian`, `q08_a_fluids` + `q08_a_hydrocortisone`, `q08_p_bp_glucose` + `q08_p_na_k`):
+  - **Stem:** the "item protocol" answer rule is replaced. The team is now already giving IV dextrose for the hypoglycemia and evaluating the hyperkalemia, and the learner picks two *additional* actions. All observations and labs are unchanged.
+  - **Astra verbatim:** the correct rationale (adrenal crisis; concurrent hypoglycemia and hyperkalemia treatment), the `q08_p_bp_glucose` token (orthostatic symptoms replaced by mental status), and the insulin-infusion feedback (insulin with glucose under protocol vs indiscriminate infusion).
+  - **(Claude text):** the condition, fluid, BP/glucose parameter and T3/T4 feedback no longer refer to "the stem's rule/protocol".
+  - **Sources:** Endocrine Society PAI guideline Table 3; UK Kidney Association hyperkalaemia guideline.
+- **Q45 `gpt_format10a_postpartum_preeclampsia_severe_features`** (key q4c1, q4a1 + q4a2, q4p1 + q4p2):
+  - **Astra verbatim:** the stem task sentence no longer names the "maternal severe-hypertension pathway"; tokens q4a1 (obstetric emergency response + rapid-acting antihypertensive) and q4a2 (seizure precautions + magnesium sulfate) drop the "pathway" echo; the correct rationale gains the hypoxemia/respiratory-support sentence.
+  - **(Claude text):** q4a1 and q4a2 feedback aligned.
+  - **No clinical numbers changed.**
+  - **Sources:** AIM postpartum severe hypertension guide 2026; ACOG CO 767.
+
+**Unchanged:** all keys, token IDs and order. No grader, renderer or schema change.
+
+**Patch:** [gpt](scripts/patches/2026-12-25-fb01-s31-bowtie-gpt.ts), 14 ops.
+
+**Evidence** is in `docs/evidence/MAINT-2026-12-25-FB01-S31-BOWTIE/`. The history check passes on all 900 + 500 exhaustive response sets.
+
+## MAINT-2026-12-25-FB01-S31-CUES — s31 cue removal: Q18 IV potassium, Q28 OSA, Q29 metformin/contrast (3 records, 16 ops, keys unchanged)
+
+**Source:** Astra 6.3 Pro s31 adjudication (sha256 336cffaf…8664), decisions C1–C3, all REPAIR. Luke authorized bounded drafts at 2026-12-25 04:00Z. No merge is authorized.
+
+**Base and producer:** main `8c0fbdda083ca6538841fa3cf7ba3d4ed613bc52`. Claude produced this. Astra's EN/ZH is used verbatim; text marked **(Claude text)** is Claude's. A non-Claude review of the exact head is required.
+
+- **Q18 `gemini_ppt_ngn_2026_06_22_q2`** (key `cond_extravasation`; `act_pump` + `act_verify_patency`; `param_site` + `param_ecg`)
+  - **Astra verbatim:**
+    - The stem no longer names the pump or ECG monitoring. It states that the rate was verified against the unit's protocol.
+    - Condition prompt: "Most relevant risk listed" / "所列风险中最相关的一项".
+    - `act_filter` feedback: filter use depends on the formulation and policy.
+    - `act_verify_patency` feedback.
+  - **(Claude text):** the correct rationale. It drops the blanket "filters are not required" claim and keeps controlled-rate administration, ECG and repeat K⁺ checks, site surveillance and the IV-push prohibition.
+  - **Source:** DailyMed concentrated KCl label.
+- **Q28 `gpt_deepen_2026_06_23_bcc_08`** (key `bcc08_cond_osa`; `act_cpap` + `act_position`; `param_oxygen` + `param_daytime`)
+  - **Astra verbatim:**
+    - The order-set sentence is replaced by a sleep-study sentence (airflow pauses despite respiratory effort) and the statement that a nighttime respiratory treatment is prescribed. Symptoms, BMI, BP and SpO₂ are unchanged.
+    - `bcc08_act_cpap` feedback.
+    - `bcc08_param_daytime` token: "tolerance of the prescribed treatment".
+  - **(Claude text):** `bcc08_param_daytime` feedback, aligned to the new token.
+  - **Sources:** AASM PAP guideline; NHLBI.
+- **Q29 `gpt_deepen_2026_06_22_bow_10`** (key `action` → a1, `parameter` → p1)
+  - **Astra verbatim:**
+    - The stem gives a stable eGFR of 50 and no AKI, IV iodinated contrast today, and states that the unit follows FDA-approved metformin labeling.
+    - Option a1: "withhold the scheduled metformin dose".
+    - The correct rationale (withhold at or before contrast; reassess eGFR at 48 h).
+    - The strategy.
+  - **(Claude text):** a1–a3 feedback. The stale stem-protocol references are removed, as Astra directed.
+  - **Source:** metformin PI §2.5. ACR 2026 differs, which is why the stem names the governing standard.
+
+**Unchanged:** all keys, token and option IDs, and the order of options. No change to the grader, renderer or schema.
+
+**Patches:**
+- [gemini](scripts/patches/2026-12-25-fb01-s31-cues-gemini.ts), 5 ops
+- [gpt](scripts/patches/2026-12-25-fb01-s31-cues-gpt.ts), 11 ops
+
+**Evidence:** `docs/evidence/MAINT-2026-12-25-FB01-S31-CUES/`. The history check is ALL PASS on exhaustive response sets.
+
 ## MAINT-2026-12-25-FB01-S31-TRIAGE — s31 ESI triage Q16 and lisinopril Q14 (2 records, 11 ops, keys unchanged)
 
 **Source:** Astra 6.3 Pro s31 adjudication (sha256 336cffaf…8664), decisions B1 + A2 (Q16) and B3 (Q14), both REPAIR with no rekey. Luke authorized bounded drafts at 2026-12-25 04:00Z. This entry does not authorize a merge.
