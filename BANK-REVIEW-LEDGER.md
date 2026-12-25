@@ -6586,3 +6586,25 @@ Patches: [gemini](scripts/patches/2026-12-25-fb01-s28-routine-gemini.ts) (20 ops
 **Evidence** in `docs/evidence/MAINT-2026-12-25-FB01-S28-ROUTINE/`: history check ALL PASS on all 28 records (canonical and partial answers score the same on old and new records; exhaustive response sets score identically; keys and ID order unchanged). 11 fingerprints change because stem or option text changed, so saved attempts on those items are kept and classed "changed".
 
 **Not in this PR (held):** Q30 (HIPAA, in the clinical packet), Q33 (doffing family), Q51 and Q52 (clinical calls), Q11#3 (needs new reasoning), Q46 topic (no licensed RRP assessment topic; may need a category change), the matrix "Finding" column header (an App-level default, engineering lane), Q41 MAR legend and wrap (renderer), and all lane C and D items.
+
+## MAINT-2026-12-25-FB01-S28-PRIVACY — s28 privacy group: Q30 directory opt-out, Q32 family disclosure (2 records, 12 ops, keys unchanged)
+
+**Source:** Astra 6.3 Pro's independent adjudication of s28 marked both items RETURN (ASTRA-PRO-S28-INDEPENDENT-ADJUDICATION-2026-12-25.md, sha256 0081832d…cb26). Luke relayed it at 2026-12-25 02:15Z, asking for bounded drafts with no merge. Base: #218 head `198e9366`. Producer: Claude, so a non-Claude exact-head review is required. Both items are among the seven process-provisional s28 units. This repair does not change their coverage status, and the sealed recheck packet still pins their `8c0fbdd` content.
+
+- **Q30 `gemini_hl_moc_hipaa_03`** (highlight; key s4):
+  - **s1** (unselectable) now states that the client opted out of the hospital directory and has not authorized media disclosure. Without that fact, confirming a location to a reporter asking by name could be a permitted directory disclosure (45 CFR 164.510(a); HHS media FAQ).
+  - **s5** is now a *verified* proxy who is *currently authorized* to make decisions.
+  - The **rationale** drops "only … those directly involved in care or authorized by the client" and lists permitted disclosures (45 CFR 164.502(g), 164.512(a)).
+  - The **s4 feedback** now names the client's location within the hospital despite the opt-out, which also settles the #218-held "facility location" wording.
+  - The **s5 feedback and strategy** are rewritten.
+- **Q32 `trad_batchB_07`** (MC; key D):
+  - The **stem** now establishes a capable client who expressly objected, and a spouse who is not the personal representative. The old "has not given permission" did not on its own bar disclosure under 45 CFR 164.510(b).
+  - **D** is now "I can't discuss those results with you. I can take a message for the client."
+  - The **rationale** and the **D and C feedback** are rewritten.
+  - The **strategy** drops "Privacy is absolute unless authorization is present".
+
+**Unchanged:** stored keys (s4; D), all segment and option IDs and their order.
+
+**Patch:** [gemini](scripts/patches/2026-12-25-fb01-s28-privacy-gemini.ts) (12 ops), generated against `198e9366`.
+
+**Evidence** is in `docs/evidence/MAINT-2026-12-25-FB01-S28-PRIVACY/`. The history check passes on both items: every exhaustive response set scores identically (15/15 and 4/4). Both fingerprints change.
