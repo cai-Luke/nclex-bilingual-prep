@@ -11,7 +11,7 @@ import assert from "node:assert/strict";
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { getCorrectAnswer, parseNumericAnswer, scoreQuestion } from "../../src/grading";
-import { NUMERIC_UNIT_ALIASES, normalizeUnit } from "../../src/numericUnits";
+import { NUMERIC_SLOT_ALIASES, NUMERIC_UNIT_ALIASES, normalizeUnit } from "../../src/numericUnits";
 import type { FillInBlankQuestion, Question } from "../../src/types";
 
 type Blank = FillInBlankQuestion["blanks"][number];
@@ -117,6 +117,75 @@ const declared = new Set(blanks.map((b) => b.blank.numeric.unit).filter((u): u i
 const uncovered = [...declared].filter((u) => !NUMERIC_UNIT_ALIASES.has(u) && !["unitless", "time"].includes(u));
 assert.deepEqual(uncovered, [], "declared units without a reviewed alias entry");
 
+// ---- Independent regression cases (hand-written, not derived from the alias table) ----
+// Review of 35d6ba51 (WORKASAURUS-PR216-REVIEW-2026-12-24): dietary Calories and age 岁.
+const scoreSlot = (key: string, input: string) => {
+  const entry = byId.get(key);
+  assert.ok(entry, `fixture ${key} missing`);
+  return scoreQuestion(entry.question as Question, { blanks: { [entry.blank.id]: input } }).earned >= 1;
+};
+const slotCases = (key: string, cases: [string, boolean][]) => {
+  for (const [input, expected] of cases) assert.equal(scoreSlot(key, input), expected, `${key} ${JSON.stringify(input)}`);
+};
+// Dietary Calories (nutrition-label Calorie = kcal): same number, either spelling.
+const dietary = (key: string, n: string, wrong: string) =>
+  slotCases(key, [
+    [n, true], [`${n} kcal`, true], [`${n}kcal`, true], [`${n} Kcal`, true], [`${n} kilocalories`, true],
+    [`${n} calories`, true], [`${n} Calories`, true], [`${n} cal`, true], [`${n} calorie`, true],
+    [`${n} 千卡`, true], [`${n}千卡`, true], [`${n} 大卡`, true], [`${n}大卡`, true], [`${n} 卡路里`, true],
+    // No conversion: a kJ figure, a small-calorie magnitude or another energy unit is wrong.
+    [`${n} kJ`, false], [`${n} 千焦`, false], [`${wrong} cal`, false], [`${n}000 cal`, false], [`${n} J`, false],
+    [`${n} g`, false], [`${n} 卡`, false], [`${n} kcalxyz`, false],
+  ]);
+dietary("gemini_b5_01:b1", "80", "334.7");
+dietary("gemini_b5_04:b1", "90", "376.6");
+dietary("gemini_c4_02:b1", "190", "795");
+dietary("gpt_canonical_fib_calorie_intake_122:b1", "450", "1883");
+// A calories/kcal blank outside the four reviewed items keeps its strict table.
+assert.ok(!NUMERIC_UNIT_ALIASES.get("calories")!.has("kcal"), "global calories must not alias kcal");
+assert.ok(!NUMERIC_UNIT_ALIASES.get("kcal")!.has("calories"), "global kcal must not alias calories");
+// Ages take 岁 on the five reviewed age blanks; durations and intervals do not.
+const age = (key: string, n: string) =>
+  slotCases(key, [[n, true], [`${n} years`, true], [`${n} 岁`, true], [`${n}岁`, true], [`${n} 周岁`, true], [`${n} 年`, true], [`${n} 月`, false]]);
+age("gpt_gap_2026_06_10_b_fib_mammography_screening_06:b1", "40");
+age("gpt_gap_2026_06_10_b_fib_lung_screening_07:b1", "50");
+age("gpt_gap_jun11_fib_colorectal_screening_01:b1", "45");
+age("gpt_gap_jun11_fib_cervical_screening_02:b1", "21");
+age("gpt_gap_jun11_fib_lung_cancer_screening_03:b2", "80");
+const duration = (key: string, n: string) =>
+  slotCases(key, [[n, true], [`${n} years`, true], [`${n} yr`, true], [`${n} 年`, true], [`${n}年`, true], [`${n} 岁`, false], [`${n}岁`, false], [`${n} 周岁`, false]]);
+duration("gpt_gap_2026_06_10_b_fib_mammography_screening_06:b2", "2");
+duration("gpt_gap_2026_06_10_b_fib_lung_screening_07:b3", "15");
+duration("gpt_gap_jun11_fib_colorectal_screening_01:b2", "10");
+duration("gpt_gap_jun11_fib_cervical_screening_02:b2", "3");
+// Author words still score through the exact-text path.
+slotCases("gpt_gap_2026_06_10_b_fib_mammography_screening_06:b2", [["every 2 years", true], ["biennial", true], ["two", true]]);
+slotCases("gpt_gap_2026_06_10_b_fib_mammography_screening_06:b1", [["age 40", true], ["40 years", true]]);
+// Points: 分 is points, never minutes.
+{
+  const pts = blanks.find((b) => b.blank.numeric.unit && normalizeUnit(b.blank.numeric.unit) === "points");
+  assert.ok(pts, "a points blank exists");
+  const n = String(pts.blank.numeric.value);
+  slotCases(`${pts.qid}:${pts.blank.id}`, [[`${n} 分`, true], [`${n} points`, true], [`${n} 分钟`, false], [`${n} min`, false]]);
+}
+// A "time" blank takes no declared-unit alias, but the author's own "1125 hours" still applies.
+{
+  const clock = blanks.find((b) => b.blank.numeric.unit === "time" && b.blank.numeric.value === 1125);
+  assert.ok(clock, "the 1125 clock-time blank exists");
+  slotCases(`${clock.qid}:${clock.blank.id}`, [
+    ["1125", true], ["11:25", true], ["11:25 AM", true], ["1125 hours", true], ["1125.0 hours", true], ["1125 Hours", true],
+    ["1125 hr", false], ["1125 h", false], ["1125 小时", false], ["1125 time", false], ["1125xyz", false], ["1126", false],
+  ]);
+}
+// Every reviewed slot names a real numeric blank with the expected declared unit.
+for (const slot of NUMERIC_SLOT_ALIASES.keys()) {
+  const entry = byId.get(slot);
+  assert.ok(entry, `slot ${slot} is not a numeric blank`);
+  assert.ok(["calories", "kcal", "years"].includes(normalizeUnit(entry.blank.numeric.unit ?? "")), `slot ${slot} unit`);
+}
+assert.equal(NUMERIC_SLOT_ALIASES.size, 9, "reviewed slot count changed; review it");
+
+
 // ---- Bank sweep ----
 const fmt = (n: number) => String(Number(n.toPrecision(12)));
 const grouped = (n: number) => {
@@ -158,6 +227,7 @@ for (const { qid, question, blank } of blanks) {
       add("declared-or-author" + edge, `${n} ${u.toUpperCase()}`);
     }
     for (const a of unitless ? [] : aliases) add((CJK.test(a) ? "alias-zh" : "alias-en") + edge, `${n} ${a}`);
+    for (const a of NUMERIC_SLOT_ALIASES.get(`${qid}:${blank.id}`) ?? []) add("alias-slot" + edge, `${n} ${a}`);
   }
   const v = fmt(value);
   const wrongUnit = unit && /kg|^l$/i.test(unit) ? "mL" : "kg";
@@ -174,7 +244,7 @@ for (const { qid, question, blank } of blanks) {
 }
 
 const flips = rows.filter((r) => r.old !== r.next);
-const baseKinds = ["author", "bare", "declared-or-author", "alias-en", "alias-zh"];
+const baseKinds = ["author", "bare", "declared-or-author", "alias-en", "alias-zh", "alias-slot"];
 const legitKinds = new Set([...baseKinds, ...baseKinds.map((k) => k + "-edge")]);
 const legitDrops = flips.filter((r) => legitKinds.has(r.kind) && !r.next);
 const junkGains = rows.filter((r) => r.kind.startsWith("junk") && r.next);

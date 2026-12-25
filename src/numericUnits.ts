@@ -7,6 +7,8 @@
 // - Aliases are spellings of the same unit. There is no unit conversion, and no
 //   alias crosses dimensions (e.g. "calories" is not aliased to "kcal", "units"
 //   has no bare "u", minutes and hours stay separate).
+// - A few exact blanks take reviewed extras (NUMERIC_SLOT_ALIASES below):
+//   dietary Calories on four food-energy items, and 岁 on five age blanks.
 // - Keys and aliases are compared after `normalizeUnit`: NFKC, lowercase, and
 //   all whitespace removed. So "mL/hr", "ml / hr" and "ML/HR" are one form.
 //
@@ -38,7 +40,8 @@ const ALIAS_GROUPS: Record<string, readonly string[]> = {
   "ml/min": ["ml/min", "ml/minute", "mlperminute", "毫升/分钟", "毫升/分", "毫升每分钟"],
   "ml/kg/hr": ["ml/kg/hr", "ml/kg/h", "ml/kg/hour", "毫升/千克/小时", "毫升/公斤/小时"],
   "l": ["l", "liter", "liters", "litre", "litres", "升"],
-  "years": ["years", "year", "yr", "yrs", "年", "岁"],
+  // 岁 is an age, not a duration, so it is added per blank below, never here.
+  "years": ["years", "year", "yr", "yrs", "年"],
   "days": ["days", "day", "d", "天", "日"],
   "hours": HOURS,
   "hr": HOURS,
@@ -99,19 +102,56 @@ export const NUMERIC_UNIT_ALIASES: ReadonlyMap<string, ReadonlySet<string>> = ne
   ]),
 );
 
+// Reviewed extras for exact blanks ("<question id>:<blank id>"), added to that
+// blank's declared-unit aliases. Mapped by hand, never inferred from text, and
+// never a conversion: each extra names the same quantity as the declared unit.
+//
+// Dietary Calories: on food-energy items "calories" means the nutrition-label
+// Calorie, which is the kilocalorie (FDA Nutrition Facts glossary; USDA
+// Nutritive Value of Foods). These four items count food energy, so both
+// spellings and the Chinese 千卡/大卡/卡路里 name the same number. The global
+// table keeps "calories" and "kcal" apart, and kJ is never accepted.
+const DIETARY_CALORIES = [
+  "kcal", "kilocalorie", "kilocalories", "calories", "calorie", "cal", "千卡", "大卡", "卡路里",
+];
+// Ages: 岁 is accepted only where the blank asks for an age (start/stop age).
+// Interval and duration blanks (every 2 years, 15 years since quitting) keep 年.
+const AGE_YEARS = ["岁", "周岁"];
+
+const SLOT_GROUPS: Record<string, readonly string[]> = {
+  "gemini_b5_01:b1": DIETARY_CALORIES,
+  "gemini_b5_04:b1": DIETARY_CALORIES,
+  "gemini_c4_02:b1": DIETARY_CALORIES,
+  "gpt_canonical_fib_calorie_intake_122:b1": DIETARY_CALORIES,
+  "gpt_gap_2026_06_10_b_fib_mammography_screening_06:b1": AGE_YEARS,
+  "gpt_gap_2026_06_10_b_fib_lung_screening_07:b1": AGE_YEARS,
+  "gpt_gap_jun11_fib_colorectal_screening_01:b1": AGE_YEARS,
+  "gpt_gap_jun11_fib_cervical_screening_02:b1": AGE_YEARS,
+  "gpt_gap_jun11_fib_lung_cancer_screening_03:b2": AGE_YEARS,
+};
+
+/** Reviewed per-blank extras, keyed "<question id>:<blank id>", values normalized. */
+export const NUMERIC_SLOT_ALIASES: ReadonlyMap<string, ReadonlySet<string>> = new Map(
+  Object.entries(SLOT_GROUPS).map(([slot, aliases]) => [slot, new Set(aliases.map(normalizeUnit))]),
+);
+
 /** Declared units that take no suffix at all. */
 const UNITLESS = new Set(["unitless", "time"].map(normalizeUnit));
 
 /**
  * Normalized unit suffixes allowed on one blank: its declared unit with the
- * reviewed aliases, plus any unit its own `acceptable` list writes beside a
- * number. A suffix must start with a letter, %, ° or a CJK character and hold
- * no digits, so "1/2", "11:25" and "-45" never become units.
+ * reviewed aliases, any reviewed extras for this exact blank (`slot` is
+ * "<question id>:<blank id>"), plus any unit its own `acceptable` list writes
+ * beside a number. Author units count even when the declared unit takes no
+ * suffix: a "time" blank whose author wrote "1125 hours" accepts "1125.0 hours".
+ * A suffix must start with a letter, %, ° or a CJK character and hold no
+ * digits, so "1/2", "11:25" and "-45" never become units.
  */
 export const allowedUnitSuffixes = (
   declaredUnit: string | undefined,
   acceptable: readonly string[] | undefined,
   numberPattern: RegExp,
+  slot?: string,
 ): Set<string> => {
   const allowed = new Set<string>();
   if (declaredUnit !== undefined) {
@@ -121,6 +161,7 @@ export const allowedUnitSuffixes = (
       for (const alias of NUMERIC_UNIT_ALIASES.get(key) ?? []) allowed.add(alias);
     }
   }
+  for (const extra of (slot && NUMERIC_SLOT_ALIASES.get(slot)) || []) allowed.add(extra);
   for (const entry of acceptable ?? []) {
     const match = numberPattern.exec(entry.normalize("NFKC").trim());
     if (!match) continue;

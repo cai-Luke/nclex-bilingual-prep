@@ -62,23 +62,32 @@ const NUMERIC_ANSWER = /^([+-]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?|[+-]?\.\d+)\
 type NumericBlank = FillInBlankQuestion["blanks"][number];
 
 /** The number a strict numeric answer states, or undefined if the answer is not one. */
-export const parseNumericAnswer = (blank: NumericBlank, submitted: string): number | undefined => {
+export const parseNumericAnswer = (
+  blank: NumericBlank,
+  submitted: string,
+  questionId?: string,
+): number | undefined => {
   const match = NUMERIC_ANSWER.exec(submitted.trim());
   if (!match) return undefined;
   const suffix = normalizeUnit(match[2]);
-  if (suffix && !allowedUnitSuffixes(blank.numeric?.unit, blank.acceptable, NUMERIC_ANSWER).has(suffix)) {
+  if (suffix && !allowedUnitSuffixes(
+      blank.numeric?.unit,
+      blank.acceptable,
+      NUMERIC_ANSWER,
+      questionId === undefined ? undefined : `${questionId}:${blank.id}`,
+    ).has(suffix)) {
     return undefined;
   }
   const value = Number(match[1].replace(/,/g, ""));
   return Number.isFinite(value) ? value : undefined;
 };
 
-const blankIsCorrect = (blank: NumericBlank, submitted: string) => {
+const blankIsCorrect = (questionId: string, blank: NumericBlank, submitted: string) => {
   // Author-listed answers are matched first, exactly as before.
   const textMatch =
     blank.acceptable?.some((acceptable) => normalizedText(acceptable) === normalizedText(submitted)) ?? false;
   if (textMatch || blank.numeric === undefined) return textMatch;
-  const numericValue = parseNumericAnswer(blank, submitted);
+  const numericValue = parseNumericAnswer(blank, submitted, questionId);
   return (
     numericValue !== undefined &&
     numericValue >= blank.numeric.value - blank.numeric.tolerance &&
@@ -88,7 +97,7 @@ const blankIsCorrect = (blank: NumericBlank, submitted: string) => {
 
 const scoreFillInBlank = (question: FillInBlankQuestion, answer: AnswerState): ItemScore => {
   const blanks = answer.blanks ?? {};
-  const earned = question.blanks.filter((blank) => blankIsCorrect(blank, blanks[blank.id] ?? "")).length;
+  const earned = question.blanks.filter((blank) => blankIsCorrect(question.id, blank, blanks[blank.id] ?? "")).length;
   return { earned, possible: question.blanks.length };
 };
 
