@@ -6692,3 +6692,31 @@ Patch: [gemini r2](scripts/patches/2026-12-25-fb01-s28-safety-r2-gemini.ts), 8 o
 **Patches:** [gemini](scripts/patches/2026-12-25-fb01-s28-teaching-gemini.ts) (7 ops) and [gpt](scripts/patches/2026-12-25-fb01-s28-teaching-gpt.ts) (9 ops), generated against `198e9366`.
 
 **Evidence:** `docs/evidence/MAINT-2026-12-25-FB01-S28-TEACHING/`. The history check is ALL PASS: response sets score identically (4, 4 and 255 exhaustive, plus FIB canonical/partial). 3 fingerprints change, so saved attempts are kept and classed "changed", and in-progress resumes go to recovery.
+
+## MAINT-2026-12-25-FB01-S28-PPE — s28 PPE family: Q5 doffing protocol, Q33 CDC Example 1 (2 records, 7 ops, keys unchanged); Q40 held
+
+**Source:** Astra 6.3 Pro independent adjudication of s28 (sha256 0081832d…cb26), section 4. Luke (2026-12-25 02:32Z) asked for this as a bounded draft, holding Q40 if it can't be repaired without a giveaway.
+
+**Base and producer:** #218 head `198e93660f3923b4b0f3a4cf2cbce8edfb36a1cc`. Producer is Claude. Astra's EN/ZH is used verbatim; the one Claude-written string is marked. A non-Claude exact-head review is required.
+
+- **Q5 `gpt_fresh_2026_06_22_sic_04`** (ordered_response; key A,B,C,D,E,F):
+  - The stem now states the unit protocol instead of an unseen "posted doffing sequence": gloves and gown removed separately, and hand hygiene right after the gown and before face protection.
+  - Option A text and the correct rationale are rewritten; the rationale notes that other approved protocols differ.
+  - Sources: CDC PPE sequence poster; PHAC Routine Practices, Appendix X.
+- **Q33 `trad_batchB_18`** (MC; key C):
+  - The stem now names CDC Example 1.
+  - The A feedback no longer contradicts key C.
+  - The correct rationale is rewritten.
+  - The strategy no longer gives the alphabetical G-G-G-M mnemonic as universal **(Claude text)**.
+- **Q40 `gpt_deepen_2026_06_22_sic_05`: HELD, unchanged.** Astra's candidate stem still supplies gloves → gown ("ungloved hands"), gown → face protection, and the hand-hygiene placement, and option F self-identifies as last. Only shield vs mask remains to reconstruct, and the result would duplicate the revised Q5. It needs an owner construct decision.
+
+**Unchanged:** all keys, all option IDs and their order. No grader, renderer or schema change.
+
+**Patches:** [gpt](scripts/patches/2026-12-25-fb01-s28-ppe-gpt.ts) (3 ops) and [gemini](scripts/patches/2026-12-25-fb01-s28-ppe-gemini.ts) (4 ops), generated against `198e9366`.
+
+**Evidence** is in `docs/evidence/MAINT-2026-12-25-FB01-S28-PPE/`. The history check is ALL PASS, exhaustive on both items: 720 and 4 response sets.
+
+### R2 (2026-12-25), on the Workasaurus return at `991b4359` (WORKASAURUS-PR222-REVIEW-2026-12-25.md, sha256 a82a8239…582c)
+Q33 was accepted, and the Q40 hold was confirmed. Q5 option A feedback now uses the reviewer's exact EN/ZH: "Avoid touching the contaminated outside of the gloves with bare skin. When removing the second glove, slide ungloved fingers under its cuff and peel it off inside out." The source is CDC Isolation Precautions Appendix A, PPE removal figure. No other field changed.
+
+Patch: [gpt r2](scripts/patches/2026-12-25-fb01-s28-ppe-r2-gpt.ts), 1 op, generated against `991b4359`. History check vs `198e9366` is ALL PASS: 720 + 4 exhaustive response sets.
