@@ -6720,3 +6720,47 @@ Patch: [gemini r2](scripts/patches/2026-12-25-fb01-s28-safety-r2-gemini.ts), 8 o
 Q33 was accepted, and the Q40 hold was confirmed. Q5 option A feedback now uses the reviewer's exact EN/ZH: "Avoid touching the contaminated outside of the gloves with bare skin. When removing the second glove, slide ungloved fingers under its cuff and peel it off inside out." The source is CDC Isolation Precautions Appendix A, PPE removal figure. No other field changed.
 
 Patch: [gpt r2](scripts/patches/2026-12-25-fb01-s28-ppe-r2-gpt.ts), 1 op, generated against `991b4359`. History check vs `198e9366` is ALL PASS: 720 + 4 exhaustive response sets.
+
+## MAINT-2026-12-25-FB01-S31-FEEDBACK — s31 linked-feedback and language group: Q1, Q25, Q31, Q20, Q49, Q59 (6 records, 19 ops, keys unchanged)
+
+**Source:** Astra 6.3 Pro independent adjudication of s31, ASTRA-PRO-S31-INDEPENDENT-ADJUDICATION-2026-12-25.md (52,263 B, sha256 336cffaf…8664). Decisions A1, A3, A4, A6, A7 and A8 are REPAIR. Luke authorized bounded, key-preserving drafts (2026-12-25 04:00Z). No merge.
+
+**Base and producer:** main `8c0fbdda083ca6538841fa3cf7ba3d4ed613bc52`. The producer is Claude. Astra's EN/ZH text is used verbatim, using its corrected stored IDs. Strings written by Claude are marked **(Claude text)**. This needs a non-Claude review of the exact head.
+
+- **Q1 `trad_batchD_02`** (SATA; key A, B, E):
+  - Stored option A uses Astra's mechanical minimum: "control range 25–35 seconds" / 对照范围.
+  - Astra's preferred clinical repair (a facility target of 60–80 seconds and a baseline hematocrit) needs additional owner scope, so it is **not applied**.
+- **Q25 `gemini_jun05_a_sata_bowel_elimination_20`** (SATA; key A, B, D, E):
+  - From Astra verbatim: stored C (still unkeyed) now reads "without consulting a healthcare professional"; C feedback allows an individualized stimulant-laxative plan; option A now reads "according to individual needs and any prescribed restrictions"; E feedback replaces the untranslated "and".
+  - The correct rationale drops the universal 2–3 L target and the "contraindicated" claim **(Claude text)**.
+  - Sources: AGA–ACG CIC guideline 2023; NIDDK.
+- **Q31 `trad_pa_01`** (SATA; key A, B, E):
+  - From Astra verbatim: D feedback and the matching rationale sentence now say clients are "clinically euvolemic". The strategy replaces the "everything diluted / everything concentrated" mnemonic.
+  - Source: European hyponatraemia CPG.
+- **Q20 `gemini_gap_hl_hipaa_03`** (highlight; key s2, s4, s5):
+  - From Astra verbatim: segments s2 and s5 (s5 now states the client's explicit objection), the correct rationale (internal (sN) codes removed), and s4 and s5 feedback.
+  - s2 feedback and strategy are aligned to reasonable safeguards and disclosure authority **(Claude text)**.
+  - The PHI glossary definition no longer states a blanket rule against disclosure without authorization **(Claude text)**.
+  - Sources: HHS incidental-disclosure and disposal guidance; 45 CFR 164.510(b).
+- **Q49 `gemini_hpm_ngn_2026_06_22_q7`** (ordering; key A–E): the strategy no longer calls the 5 As "alphabetical" (Astra verbatim). Source: AHRQ 5 As.
+- **Q59 `gen_psi_batch1_7`** (cloze; key 1.o1, 2.o1):
+  - Only the ZH text of distractor dropdown 1 o3 changes, to 快感缺失.
+  - The classification in dropdown 2 is **HELD** per Astra, pending an owner construct decision.
+
+**Unchanged:** all keys, all option, segment and dropdown IDs, and their order. No grader, renderer or schema change.
+
+**Patch:** [gemini](scripts/patches/2026-12-25-fb01-s31-feedback-gemini.ts), 19 ops.
+
+**Evidence:** `docs/evidence/MAINT-2026-12-25-FB01-S31-FEEDBACK/`. The history check is ALL PASS.
+
+**R2 (MAINT-2026-12-25-FB01-S31-FEEDBACK).** Workasaurus reviewed r1 `fa4fcde8fd5d55cde6f2d8612a1c68bb64d92d56` at its exact head, independently. Receipt: `WORKASAURUS-PR223-226-REVIEW-2026-12-25.md`, sha256 `f66e5692dff865db02b5a6ee4aea7e7bed23897838af1404b6dd490586039151`.
+
+- **Accepted:** Q31, Q49 and Q59 (translation only). Q1 is accepted as a terminology change only; the preferred therapeutic-target and Hct-baseline repair is still an explicit owner hold.
+- **Returned:** two fields. R2 applies the reviewer's exact EN/ZH to both:
+  - **Q25 `gemini_jun05_a_sata_bowel_elimination_20`, strategy.** The old line said to avoid any option suggesting daily stimulant dependence, which contradicted the individualized-treatment wording. It now says daily stimulant laxatives belong only in an individualized treatment plan and are not automatically recommended. Source: AGA–ACG CIC guideline.
+  - **Q20 `gemini_gap_hl_hipaa_03`, visible segment s4.** It now reads "a paper medication list containing a client's name", so the identifiable-information premise the feedback relies on is shown to the learner. Source: HHS disposal FAQ.
+- **Unchanged:** s4 keeps its ID, its selectable flag and its keyed status (key s2, s4, s5).
+- **Patch:** [gemini r2](scripts/patches/2026-12-25-fb01-s31-feedback-r2-gemini.ts), 2 ops, generated against r1.
+- **History check (`history-check-r2.txt`):** ALL PASS, 31/31 and 31/31 exhaustive.
+- **Captures:** `cap-r2-q25-*` and `cap-r2-q20-*`.
+- **Remaining:** this still needs Luke's clearance and a fresh integrated union before any merge.
