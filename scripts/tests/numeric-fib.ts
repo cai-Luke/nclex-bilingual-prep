@@ -1,0 +1,219 @@
+// Strict numeric fill-in parsing (owner policy 2026-12-24: "Strict + reviewed EN/ZH units").
+//
+// 1. Fixed cases: the junk the old parseFloat path credited is rejected; legitimate
+//    numbers, grouping, signs, declared units and reviewed EN/ZH aliases pass.
+// 2. Bank sweep over every numeric blank: author-listed answers and every in-tolerance
+//    number written bare, with the declared unit, with each reviewed alias and with
+//    each author-listed unit must still score; a broad junk set must not.
+//    Every flip against the old grader is classified, and only junk may flip.
+// Set NUMERIC_SWEEP_OUT=<dir> to write the sweep TSV and summary as evidence.
+import assert from "node:assert/strict";
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { getCorrectAnswer, parseNumericAnswer, scoreQuestion } from "../../src/grading";
+import { NUMERIC_UNIT_ALIASES, normalizeUnit } from "../../src/numericUnits";
+import type { FillInBlankQuestion, Question } from "../../src/types";
+
+type Blank = FillInBlankQuestion["blanks"][number];
+type NumericBlank = Blank & { numeric: NonNullable<Blank["numeric"]> };
+
+// The pre-policy grader, kept here only to measure flips.
+const oldBlankIsCorrect = (blank: Blank, submitted: string) => {
+  const norm = (v: string) => v.trim().toLowerCase();
+  const textMatch = blank.acceptable?.some((a) => norm(a) === norm(submitted)) ?? false;
+  const value = Number.parseFloat(submitted.replace(/,/g, ""));
+  const numericMatch =
+    blank.numeric !== undefined &&
+    Number.isFinite(value) &&
+    value >= blank.numeric.value - blank.numeric.tolerance &&
+    value <= blank.numeric.value + blank.numeric.tolerance;
+  return textMatch || numericMatch;
+};
+
+const banksDir = join(import.meta.dirname, "..", "..", "banks");
+const blanks: { qid: string; question: FillInBlankQuestion; blank: NumericBlank }[] = [];
+const collect = (node: unknown) => {
+  if (Array.isArray(node)) return node.forEach(collect);
+  if (!node || typeof node !== "object") return;
+  const q = node as Record<string, unknown>;
+  if (q.itemType === "fill_in_blank" && Array.isArray(q.blanks)) {
+    for (const blank of q.blanks as Blank[]) {
+      if (blank.numeric) blanks.push({ qid: String(q.id), question: q as unknown as FillInBlankQuestion, blank: blank as NumericBlank });
+    }
+  }
+  for (const value of Object.values(q)) if (value && typeof value === "object") collect(value);
+};
+for (const file of readdirSync(banksDir).filter((f) => f.endsWith(".json"))) {
+  collect(JSON.parse(readFileSync(join(banksDir, file), "utf8")).questions);
+}
+assert.equal(blanks.length, 210, "numeric blank count changed; review the sweep");
+
+const score = (question: FillInBlankQuestion, blank: Blank, value: string) =>
+  scoreQuestion({ ...question, blanks: [blank] } as Question, { blanks: { [blank.id]: value } }).earned === 1;
+
+const byId = new Map(blanks.map((b) => [`${b.qid}:${b.blank.id}`, b]));
+const fixed = (key: string, cases: [string, boolean][]) => {
+  const entry = byId.get(key);
+  assert.ok(entry, `fixture ${key} missing`);
+  for (const [input, expected] of cases) {
+    assert.equal(score(entry.question, entry.blank, input), expected, `${key} ${JSON.stringify(input)}`);
+  }
+};
+
+// gap_50_bcc_12: key 300 mL, tolerance 0 (spec §1 table).
+fixed("gap_50_bcc_12:b1", [
+  ["300", true], ["300.0", true], [" 300 ", true], ["+300", true],
+  ["300 mL", true], ["300ml", true], ["300毫升", true], ["300 ML", true], ["300 m L", true],
+  // No declared unit here: only the units the author wrote beside 300 apply, so the
+  // reviewed mL aliases do not (item-specific policy).
+  ["300 milliliters", false],
+  ["300xyz", false], ["300!!!", false], ["300abc mL", false],
+  ["300–400", false], ["300-400", false], ["300 300", false], ["300/2", false], ["300:15", false],
+  ["3,00", false], ["30,0", false], ["3,,00", false], ["300,5", false], [",300", false], ["300,", false],
+  ["300 kg", false], ["300 mL/hr", false], ["300 L", false],
+  ["3e2", false], [".3e3", false], ["0x12C", false], ["Infinity", false], ["300.", false],
+  ["", false], ["   ", false], ["mL", false], ["−300", false],
+  ["299.9", false], ["3000", false], ["３００", false],
+]);
+// gemini_jun05_a_fib_peds_calc_58: key 4.7 mL, tolerance 0.05.
+fixed("gemini_jun05_a_fib_peds_calc_58:b1", [
+  ["4.7", true], ["4.69", true], ["4.6875", true], ["4.65", true], ["4.75", true], [".47e1", false],
+  ["4.7 mL", true], ["4.7mL", true], ["4.7 ml", true], ["4.7 毫升", true], ["4.69 mL", true],
+  ["4.7xyz", false], ["4.7.1", false], ["4.7-5", false], ["4,7", false], ["4.751", false], ["4.7 mg", false],
+]);
+// gen_psi_batch2_05: lithium trough, 12 h, tolerance 0 (existing FB01 D cases stay as they were).
+fixed("gen_psi_batch2_05:b1", [
+  ["12", true], ["12.0", true], [" 12.00 ", true], ["12 h", true], ["12h", true], ["12 hours", true],
+  ["12 hr", true], ["12 小时", true], ["12个小时", true],
+  ["11", false], ["13", false], ["11.99", false], ["12.01", false], ["0.6", false], ["1.2", false],
+  ["", false], ["   ", false], ["12xyz", false], ["12-24", false], ["12 minutes", false], ["12 days", false],
+  ["12 mEq/L", false], ["12:00", false],
+]);
+{
+  const lithium = byId.get("gen_psi_batch2_05:b1")!;
+  assert.deepEqual(getCorrectAnswer(lithium.question as Question), { blanks: { b1: "12" } });
+}
+
+// parseNumericAnswer: grouping and sign grammar, independent of any unit.
+{
+  const bare = { id: "b", prompt: { en: "", zh: "" }, numeric: { value: 0, tolerance: 0 } } as Blank;
+  const parse = (v: string) => parseNumericAnswer(bare, v);
+  for (const [input, expected] of [
+    ["1,000", 1000], ["12,345.5", 12345.5], ["-1,180", -1180], ["+580", 580], [".5", 0.5], ["-.5", -0.5],
+    ["0", 0], ["007", 7],
+  ] as [string, number][]) assert.equal(parse(input), expected, `parse ${input}`);
+  for (const input of [
+    "1,00", "1,0000", "10,00,000", "1,,000", ",100", "100,", "1.000,5", "1 000", "1_000", "1e3", "0x10", "0b1",
+    "Infinity", "NaN", "", " ", "+", "-", ".", "1.", "1..2", "--1", "+-1", "１２", "1 mL",
+  ]) assert.equal(parse(input), undefined, `parse ${JSON.stringify(input)}`);
+}
+
+// Alias table: every alias belongs to the unit it is filed under (no conversion).
+for (const [unit, aliases] of NUMERIC_UNIT_ALIASES) {
+  assert.ok(aliases.has(unit), `alias set for ${unit} includes itself`);
+  for (const alias of aliases) assert.equal(alias, normalizeUnit(alias), `alias ${alias} is normalized`);
+}
+const declared = new Set(blanks.map((b) => b.blank.numeric.unit).filter((u): u is string => !!u).map(normalizeUnit));
+const uncovered = [...declared].filter((u) => !NUMERIC_UNIT_ALIASES.has(u) && !["unitless", "time"].includes(u));
+assert.deepEqual(uncovered, [], "declared units without a reviewed alias entry");
+
+// ---- Bank sweep ----
+const fmt = (n: number) => String(Number(n.toPrecision(12)));
+const grouped = (n: number) => {
+  const [int, frac] = fmt(Math.abs(n)).split(".");
+  const g = int.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  return `${n < 0 ? "-" : ""}${g}${frac ? "." + frac : ""}`;
+};
+const NUM_THEN_UNIT = /^([+-]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?|[+-]?\.\d+)\s*(.*)$/;
+const authorUnits = (blank: Blank) =>
+  (blank.acceptable ?? [])
+    .map((a) => NUM_THEN_UNIT.exec(a.trim())?.[2] ?? "")
+    .filter((s) => s && /^[\p{L}%°]/u.test(s.normalize("NFKC")) && !/\d/.test(s.normalize("NFKC")));
+const CJK = /[\u3400-\u9fff]/u;
+
+type Row = { qid: string; blank: string; unit: string; kind: string; input: string; old: boolean; next: boolean };
+const rows: Row[] = [];
+for (const { qid, question, blank } of blanks) {
+  const { value, tolerance, unit } = blank.numeric;
+  const add = (kind: string, input: string) =>
+    rows.push({
+      qid, blank: blank.id, unit: unit ?? "", kind, input,
+      old: oldBlankIsCorrect(blank, input), next: score(question, blank, input),
+    });
+  for (const a of blank.acceptable ?? []) add("author", a);
+  // Tolerance edges are probed separately: the float comparison (unchanged) can
+  // miss an exact edge such as 4.7 - 0.1, under the old grader and the new one alike.
+  const numbers = new Map([[fmt(value), ""]]);
+  if (Math.abs(value) >= 1000) numbers.set(grouped(value), "");
+  if (tolerance > 0) for (const n of [value - tolerance, value + tolerance]) numbers.set(fmt(n), "-edge");
+  const aliases = unit ? [...(NUMERIC_UNIT_ALIASES.get(normalizeUnit(unit)) ?? [normalizeUnit(unit)])] : [];
+  const unitless = unit !== undefined && ["unitless", "time"].includes(normalizeUnit(unit));
+  const units = new Set([...(unit && !unitless ? [unit] : []), ...authorUnits(blank)]);
+  for (const [n, edge] of numbers) {
+    add("bare" + edge, n);
+    if (value > 0) add("bare" + edge, `+${n}`);
+    for (const u of units) {
+      add("declared-or-author" + edge, `${n} ${u}`);
+      add("declared-or-author" + edge, `${n}${u}`);
+      add("declared-or-author" + edge, `${n} ${u.toUpperCase()}`);
+    }
+    for (const a of unitless ? [] : aliases) add((CJK.test(a) ? "alias-zh" : "alias-en") + edge, `${n} ${a}`);
+  }
+  const v = fmt(value);
+  const wrongUnit = unit && /kg|^l$/i.test(unit) ? "mL" : "kg";
+  for (const junk of [
+    `${v}xyz`, `${v}!!!`, `${v}-${v}9`, `${v}–${v}9`, `${v} ${v}`, `${v}/2`, `${v}:15`, `${v}e2`,
+    `${v} ${wrongUnit}`, `${v}abc ${unit ?? "mL"}`, `${v} per`, `${v}?`, `${v}..`, `${v}.5.5`,
+  ]) add("junk", junk);
+  if (Math.abs(value) >= 10) {
+    const digits = fmt(Math.abs(value)).replace(".", "");
+    add("junk-grouping", `${digits.slice(0, 1)},,${digits.slice(1)}`);
+    add("junk-grouping", `${digits.slice(0, -1)},${digits.slice(-1)}`);
+  }
+  for (const junk of ["", " ", "0x1F", "Infinity", "NaN", "e", "--" + v]) add("junk-format", junk);
+}
+
+const flips = rows.filter((r) => r.old !== r.next);
+const baseKinds = ["author", "bare", "declared-or-author", "alias-en", "alias-zh"];
+const legitKinds = new Set([...baseKinds, ...baseKinds.map((k) => k + "-edge")]);
+const legitDrops = flips.filter((r) => legitKinds.has(r.kind) && !r.next);
+const junkGains = rows.filter((r) => r.kind.startsWith("junk") && r.next);
+// Every legitimate form must score, except a tolerance edge the old grader also missed.
+const legitMisses = rows.filter((r) => legitKinds.has(r.kind) && !r.next && !(r.kind.endsWith("-edge") && !r.old));
+const edgeMissesBothGraders = rows.filter((r) => r.kind.endsWith("-edge") && !r.next && !r.old);
+const summary = {
+  numericBlanks: blanks.length,
+  probes: rows.length,
+  byKind: Object.fromEntries(
+    [...new Set(rows.map((r) => r.kind))].map((k) => {
+      const set = rows.filter((r) => r.kind === k);
+      return [k, { probes: set.length, oldCredited: set.filter((r) => r.old).length, newCredited: set.filter((r) => r.next).length }];
+    }),
+  ),
+  flips: flips.length,
+  flipsToReject: flips.filter((r) => !r.next).length,
+  flipsToCredit: flips.filter((r) => r.next).length,
+  legitDrops: legitDrops.length,
+  legitMisses: legitMisses.length,
+  edgeMissesBothGraders: edgeMissesBothGraders.map((r) => `${r.qid}:${r.blank} ${r.input}`),
+  junkCredited: junkGains.length,
+};
+
+if (process.env.NUMERIC_SWEEP_OUT) {
+  const out = process.env.NUMERIC_SWEEP_OUT;
+  mkdirSync(out, { recursive: true });
+  const tsv = (list: Row[]) =>
+    ["qid\tblank\tunit\tkind\tinput\told\tnew", ...list.map((r) => [r.qid, r.blank, r.unit, r.kind, JSON.stringify(r.input), r.old ? 1 : 0, r.next ? 1 : 0].join("\t"))].join("\n") + "\n";
+  writeFileSync(join(out, "numeric-sweep.tsv"), tsv(rows));
+  writeFileSync(join(out, "numeric-sweep-flips.tsv"), tsv(flips));
+  writeFileSync(join(out, "numeric-sweep-summary.json"), JSON.stringify(summary, null, 2) + "\n");
+}
+
+assert.deepEqual(legitMisses.map((r) => `${r.qid}:${r.blank} ${JSON.stringify(r.input)}`), [], "legitimate answers rejected");
+assert.deepEqual(junkGains.map((r) => `${r.qid}:${r.blank} ${JSON.stringify(r.input)}`), [], "junk credited");
+assert.ok(flips.every((r) => !r.next || legitKinds.has(r.kind)), "a flip to credit must be a legitimate form");
+
+console.log(
+  `numeric fill-in tests passed: ${blanks.length} numeric blanks, ${rows.length} probes, ` +
+    `${summary.flipsToReject} junk flips to 0, ${summary.flipsToCredit} legitimate flips to 1, 0 legitimate drops`,
+);

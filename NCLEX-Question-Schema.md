@@ -954,7 +954,7 @@ Same shape as `multiple_choice` but:
 ```
 - **No `options`.** No top-level `correct`.
 - `blanks`: usually length 1; array allows multiple.
-- Each blank needs **at least one** of `acceptable` (string match, trimmed + case-insensitive) or `numeric` (`value` ± `tolerance`, optional `unit`). If `numeric` present, the grader parses the entered number and accepts within tolerance.
+- Each blank needs **at least one** of `acceptable` (string match, trimmed + case-insensitive) or `numeric` (`value` ± `tolerance`, optional `unit`). If `numeric` present, an answer that matches no `acceptable` entry is parsed strictly and accepted within tolerance. The whole answer must be one number (optional sign; ASCII digits; commas only in complete 3-digit groups; optional decimal part) followed by nothing, or by a unit. The unit must be the declared `numeric.unit`, a reviewed EN/ZH alias of it in `src/numericUnits.ts`, or a unit the item's own `acceptable` list writes beside a number. Ranges, extra text, exponents, hex and malformed grouping score 0. There is no unit conversion. A blank with no declared unit takes only its author-listed units, so list ZH unit forms in `acceptable` (or declare the unit) when a unit is likely.
 
 ### 5. `matrix` — grid / matrix multiple-choice
 Rows are statements/findings; columns are categories. Each row gets a selection.
