@@ -62,8 +62,14 @@ jobs:
           npm run test:structured-measurements
           npm run test:structured-measurements-applicator
 
+      - name: Test strict numeric fill-in parsing
+        run: npm run test:numeric-fib
+
       - name: Test coverage targeting
         run: npm run test:coverage-report
+
+      - name: Test numeric blank unit labels (display only)
+        run: npm run test:numeric-unit-labels
 
       - name: Check census drift
         run: npm run census:check

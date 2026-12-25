@@ -4,6 +4,7 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
+    "test:bowtie-markers:browser": "node scripts/tests/bowtie-markers-browser.mjs",
     "clanker:triage": "tsx scripts/clanker-triage.ts",
     "test:clanker-mode": "tsx scripts/tests/clanker-mode.ts",
     "test:clanker-triage": "tsx scripts/tests/clanker-triage.ts",
@@ -29,6 +30,8 @@
     "test:session-start-guard": "tsx scripts/tests/session-start-guard.ts",
     "test:app-update": "tsx scripts/tests/app-update.ts",
     "test:grading": "tsx scripts/tests/grading.ts",
+    "test:numeric-fib": "tsx scripts/tests/numeric-fib.ts",
+    "test:numeric-legacy:browser": "tsx scripts/tests/numeric-legacy-browser.mjs",
     "test:read-aloud": "tsx scripts/tests/read-aloud.ts",
     "test:review-prompt": "tsx scripts/tests/review-prompt.ts",
     "test:storage-category-migration": "tsx scripts/tests/storage-category-migration.ts",
@@ -125,7 +128,9 @@
     "test:session-sampler": "tsx scripts/tests/session-sampler.ts",
     "test:db-v7": "node --import tsx scripts/tests/db-v7-cleanup.mjs",
     "test:db-v7:browser": "node --import tsx scripts/tests/db-v7-browser.mjs",
-    "test:mar-focus:browser": "node scripts/tests/mar-focus-browser.mjs"
+    "test:mar-focus:browser": "node scripts/tests/mar-focus-browser.mjs",
+    "test:numeric-unit-labels": "tsx scripts/tests/numeric-unit-labels.ts",
+    "test:numeric-unit-labels:browser": "node scripts/tests/numeric-unit-labels-browser.mjs"
   },
   "dependencies": {
     "@vitejs/plugin-react": "^5.1.1",
