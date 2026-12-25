@@ -6978,3 +6978,23 @@ Patch: [gpt r2](scripts/patches/2026-12-25-fb01-s28-ppe-r2-gpt.ts), 1 op, genera
 **Unchanged:** all keys, IDs and their order; acceptable-answer lists and tolerances; categories and topics. No grader, renderer or schema change.
 
 **Evidence:** `docs/evidence/MAINT-2026-12-25-FB01-S27-SAFETY/`. History check ALL PASS, exhaustive on every record.
+
+## MAINT-2026-12-25-FB01-S27-LANGUAGE — s27 language group: Q1, Q2, Q14, Q24, Q36, Q37, Q47, Q17 strategy, Q43 blank-2 feedback (9 records, 21 ops, keys unchanged)
+
+**Source:** Astra Pro independent s27 adjudication (`ASTRA-PRO-S27-INDEPENDENT-ADJUDICATION-2026-12-25.md`, sha256 `b90caeba…3e43`, 229,310 B), REPAIR cards. Luke (2026-12-25 12:02Z) asked for bounded draft PRs using the exact reviewed EN/ZH with stable keys, IDs and order; no merge, deploy or main push.
+
+**Base and producer:** main `1b6bef19c346fb70b35d770e7f41b85a3682b3b8`. Producer is Claude. Every changed string is Pro's exact EN/ZH from the named card; there is no Claude text. A non-Claude exact-head review is required.
+
+- **Q1 `gpt_canonical_cloze_acute_pancreatitis_056`**: ZH cloze frame now puts {{1}} before {{2}}; ZH of 1/o3 and 2/o1.
+- **Q2 `trad_batchD_15`**: ZH 意识不清 → 意识丧失 in stem, rationale, strategy and glossary termZh.
+- **Q14 `gpt_hl_moc_code_status_03`**: ZH of segment s4 (replaces 全码复苏). Cue policy untouched.
+- **Q24 `gpt_format9b_hydration_trial_review`**: ZH 依赖性 → 下垂性 in s2, rationale and s2 feedback.
+- **Q36 `gemini_b3_05`**: ZH of A feedback (no longer 适合青少年).
+- **Q37 `gemini_p5_01`**: ZH of option B (评估双下肢有无水肿).
+- **Q47 `gemini_b10_10`**: B feedback and strategy now say increased intracranial pressure (EN+ZH).
+- **Q17 `gpt_deepen_2026_06_22_bow_03`**: Strategy only (EN+ZH). Pro's stem and rationale (explicit standard ANC pathway / Duffy wording) are held per Luke. Prior Claude repair provenance retained.
+- **Q43 `gemini_sic_ngn_2026_06_21_q13`**: Blank-2 feedback only (EN+ZH), removing the ZH 一起 contradiction. Pro's stem, cloze and label changes are held (difficulty/construct).
+
+**Unchanged:** all keys, IDs and their order; acceptable-answer lists and tolerances; categories and topics. No grader, renderer or schema change.
+
+**Evidence:** `docs/evidence/MAINT-2026-12-25-FB01-S27-LANGUAGE/`. History check ALL PASS, exhaustive on every record.
