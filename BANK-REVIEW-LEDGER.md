@@ -6568,3 +6568,35 @@ Patch: [gpt](scripts/patches/2026-12-24-fb01-s24-inj01-bleb-gpt.ts) (3 ops), gen
 **Evidence** in `docs/evidence/MAINT-2026-12-24-FB01-S24-INJ01-BLEB/`: history check ALL PASS (exhaustive 4/4 response sets score identically; the fingerprint `8a0d7c2cd259d7b5` is unchanged because only rationale and glossary text changed). Pre- and post-submit captures with ZH shown confirm the new text and that no "bleb" or 皮丘 appears.
 
 **Not in this PR.** Siblings `_02` and `_05` (redesign held for Luke, D4), and the other s24 holds.
+
+## MAINT-2026-12-25-FB01-S31-FEEDBACK — s31 linked-feedback and language group: Q1, Q25, Q31, Q20, Q49, Q59 (6 records, 19 ops, keys unchanged)
+
+**Source:** Astra 6.3 Pro independent adjudication of s31, ASTRA-PRO-S31-INDEPENDENT-ADJUDICATION-2026-12-25.md (52,263 B, sha256 336cffaf…8664). Decisions A1, A3, A4, A6, A7 and A8 are REPAIR. Luke authorized bounded, key-preserving drafts (2026-12-25 04:00Z). No merge.
+
+**Base and producer:** main `8c0fbdda083ca6538841fa3cf7ba3d4ed613bc52`. The producer is Claude. Astra's EN/ZH text is used verbatim, using its corrected stored IDs. Strings written by Claude are marked **(Claude text)**. This needs a non-Claude review of the exact head.
+
+- **Q1 `trad_batchD_02`** (SATA; key A, B, E):
+  - Stored option A uses Astra's mechanical minimum: "control range 25–35 seconds" / 对照范围.
+  - Astra's preferred clinical repair (a facility target of 60–80 seconds and a baseline hematocrit) needs additional owner scope, so it is **not applied**.
+- **Q25 `gemini_jun05_a_sata_bowel_elimination_20`** (SATA; key A, B, D, E):
+  - From Astra verbatim: stored C (still unkeyed) now reads "without consulting a healthcare professional"; C feedback allows an individualized stimulant-laxative plan; option A now reads "according to individual needs and any prescribed restrictions"; E feedback replaces the untranslated "and".
+  - The correct rationale drops the universal 2–3 L target and the "contraindicated" claim **(Claude text)**.
+  - Sources: AGA–ACG CIC guideline 2023; NIDDK.
+- **Q31 `trad_pa_01`** (SATA; key A, B, E):
+  - From Astra verbatim: D feedback and the matching rationale sentence now say clients are "clinically euvolemic". The strategy replaces the "everything diluted / everything concentrated" mnemonic.
+  - Source: European hyponatraemia CPG.
+- **Q20 `gemini_gap_hl_hipaa_03`** (highlight; key s2, s4, s5):
+  - From Astra verbatim: segments s2 and s5 (s5 now states the client's explicit objection), the correct rationale (internal (sN) codes removed), and s4 and s5 feedback.
+  - s2 feedback and strategy are aligned to reasonable safeguards and disclosure authority **(Claude text)**.
+  - The PHI glossary definition no longer states a blanket rule against disclosure without authorization **(Claude text)**.
+  - Sources: HHS incidental-disclosure and disposal guidance; 45 CFR 164.510(b).
+- **Q49 `gemini_hpm_ngn_2026_06_22_q7`** (ordering; key A–E): the strategy no longer calls the 5 As "alphabetical" (Astra verbatim). Source: AHRQ 5 As.
+- **Q59 `gen_psi_batch1_7`** (cloze; key 1.o1, 2.o1):
+  - Only the ZH text of distractor dropdown 1 o3 changes, to 快感缺失.
+  - The classification in dropdown 2 is **HELD** per Astra, pending an owner construct decision.
+
+**Unchanged:** all keys, all option, segment and dropdown IDs, and their order. No grader, renderer or schema change.
+
+**Patch:** [gemini](scripts/patches/2026-12-25-fb01-s31-feedback-gemini.ts), 19 ops.
+
+**Evidence:** `docs/evidence/MAINT-2026-12-25-FB01-S31-FEEDBACK/`. The history check is ALL PASS.
