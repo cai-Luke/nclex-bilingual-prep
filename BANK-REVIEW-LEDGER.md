@@ -6639,3 +6639,25 @@ Q12 and Q27 were accepted. The return asked for narrow changes on Q52 and Q15. N
 
 Patch: [gemini r2](scripts/patches/2026-12-25-fb01-s28-safety-r2-gemini.ts), 8 ops, generated against `d4e4b170`. Re-running the history check against `198e9366` passes on all 4 items (31 + 300 + 16 + 4 exhaustive response sets).
 
+
+## MAINT-2026-12-25-FB01-S28-PRIVACY — s28 privacy group: Q30 directory opt-out, Q32 family disclosure (2 records, 12 ops, keys unchanged)
+
+**Source:** Astra 6.3 Pro's independent adjudication of s28 marked both items RETURN (ASTRA-PRO-S28-INDEPENDENT-ADJUDICATION-2026-12-25.md, sha256 0081832d…cb26). Luke relayed it at 2026-12-25 02:15Z, asking for bounded drafts with no merge. Base: #218 head `198e9366`. Producer: Claude, so a non-Claude exact-head review is required. Both items are among the seven process-provisional s28 units. This repair does not change their coverage status, and the sealed recheck packet still pins their `8c0fbdd` content.
+
+- **Q30 `gemini_hl_moc_hipaa_03`** (highlight; key s4):
+  - **s1** (unselectable) now states that the client opted out of the hospital directory and has not authorized media disclosure. Without that fact, confirming a location to a reporter asking by name could be a permitted directory disclosure (45 CFR 164.510(a); HHS media FAQ).
+  - **s5** is now a *verified* proxy who is *currently authorized* to make decisions.
+  - The **rationale** drops "only … those directly involved in care or authorized by the client" and lists permitted disclosures (45 CFR 164.502(g), 164.512(a)).
+  - The **s4 feedback** now names the client's location within the hospital despite the opt-out, which also settles the #218-held "facility location" wording.
+  - The **s5 feedback and strategy** are rewritten.
+- **Q32 `trad_batchB_07`** (MC; key D):
+  - The **stem** now establishes a capable client who expressly objected, and a spouse who is not the personal representative. The old "has not given permission" did not on its own bar disclosure under 45 CFR 164.510(b).
+  - **D** is now "I can't discuss those results with you. I can take a message for the client."
+  - The **rationale** and the **D and C feedback** are rewritten.
+  - The **strategy** drops "Privacy is absolute unless authorization is present".
+
+**Unchanged:** stored keys (s4; D), all segment and option IDs and their order.
+
+**Patch:** [gemini](scripts/patches/2026-12-25-fb01-s28-privacy-gemini.ts) (12 ops), generated against `198e9366`.
+
+**Evidence** is in `docs/evidence/MAINT-2026-12-25-FB01-S28-PRIVACY/`. The history check passes on both items: every exhaustive response set scores identically (15/15 and 4/4). Both fingerprints change.
