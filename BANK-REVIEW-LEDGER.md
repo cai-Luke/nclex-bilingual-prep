@@ -7010,3 +7010,15 @@ Patch: [gpt r2](scripts/patches/2026-12-25-fb01-s28-ppe-r2-gpt.ts), 1 op, genera
 **Unchanged:** all keys, IDs and their order; acceptable-answer lists and tolerances; categories and topics. No grader, renderer or schema change.
 
 **Evidence:** `docs/evidence/MAINT-2026-12-25-FB01-S27-Q21/`. History check ALL PASS, exhaustive on every record.
+
+## MAINT-2026-12-25-FB01-S30-Q3 — s30 Q3 surgical baseline count feedback
+
+**Source:** Clanker run `fb01-w25-claude-s30`, build `e4161aa1`, s30 Q3. Astra Pro independent adjudication, `ASTRA-PRO-S30-INDEPENDENT-ADJUDICATION-2026-12-25.md` (SHA-256 `1c52cc7a814369b7ec8b33ddf701dc279e2fd1905ae8be2faa7bfe9d7f477be9`), “Q3 — REPAIR · omitted surgical baseline count.” Luke authorized only the bounded safe repair draft and review on 2026-12-25.
+
+**Base and producer:** `e4161aa1f53e1b941f1b6d40e34176ca25047b7d`; non-Claude Codex-family producer (Workasaurus delegated implementation). Exact-head independent non-Claude substantive review remains required; no acceptance or merge authorization conferred.
+
+- **Q3 `claude_a_mc_surgical_timeout_50`:** one localized feedback object, `rationale.byChoice[refId=A]` (EN/ZH), changed to Astra's exact wording: when indicated, establish a baseline surgical count before the procedure and repeat as required, distinguishing counts from the time-out's patient/site/procedure confirmation.
+- **Patch:** [preconditioned one-op canonical patch](scripts/patches/2026-12-25-fb01-s30-q3-claude.ts), `MAINT-2026-12-25-FB01-S30-Q3`.
+- **Keys and grading:** stored key D (display C), option order C/B/D/A, IDs and all other fields unchanged. Actual scorer and grade comparisons across all 16 option subsets and three invalid/duplicate probes (19/19) unchanged.
+- **Saved attempts:** `questionFingerprint` before and after `fnv1a64-v1:4556e30c3cd4fc42`; rationale is excluded. No saved-attempt fingerprint change.
+- **Verification:** full-bank semantic comparison 13 bank files, 1,966 top-level IDs in identical order, one record/two localized leaves changed; patch engine validation 98 questions PASS; `npx tsc -b --pretty false` PASS; `npx tsx scripts/validate-bank.ts banks/claude-canonical.json` PASS (98 questions); `npm run audit` GATE PASSED (advisory warnings present); `test:schema-bank`, `test:grading`, `census:check` (no drift), `test:decisions-format` PASS. No live-browser or physical-device claim; remote Promotion Gate and independent review pending.
