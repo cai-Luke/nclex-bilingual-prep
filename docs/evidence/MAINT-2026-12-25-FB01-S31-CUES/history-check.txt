@@ -1,0 +1,52 @@
+--- gemini:gemini_ppt_ngn_2026_06_22_q2 (bowtie)
+PASS item type unchanged (bowtie)
+     fingerprint fnv1a64-v1:d846c7ab1e6e9a1d -> fnv1a64-v1:c299cd76271d3cb0 (changed)
+PASS canonical: same score on old and new record (5/5)
+PASS canonical: saved answer IDs still fit the new record
+PASS canonical: completed-set entry vs new record = changed
+PASS canonical: stored score kept 5/5
+PASS canonical: in-progress resume sees fingerprint mismatch -> recovery
+PASS partial: same score on old and new record (4/5)
+PASS partial: saved answer IDs still fit the new record
+PASS partial: completed-set entry vs new record = changed
+PASS partial: stored score kept 4/5
+PASS partial: in-progress resume sees fingerprint mismatch -> recovery
+PASS exhaustive: 300/300 response sets score identically on old and new record (1 full-credit set)
+PASS stored key unchanged ["cond_extravasation",["act_pump","act_verify_patency"],["param_site","param_ecg"]]
+PASS stored option/row/column ID order unchanged [["cond_extravasation","cond_fluid","cond_embolism"],["act_verify_patency","act_filter","act_pump","act_push"],["param_bowel","param_site","param_temp","param_ecg"]]
+PASS new record canonical answer = 5/5
+--- gpt:gpt_deepen_2026_06_23_bcc_08 (bowtie)
+PASS item type unchanged (bowtie)
+     fingerprint fnv1a64-v1:1e3a9f4646c55be0 -> fnv1a64-v1:fbaa2cc8099b7742 (changed)
+PASS canonical: same score on old and new record (5/5)
+PASS canonical: saved answer IDs still fit the new record
+PASS canonical: completed-set entry vs new record = changed
+PASS canonical: stored score kept 5/5
+PASS canonical: in-progress resume sees fingerprint mismatch -> recovery
+PASS partial: same score on old and new record (4/5)
+PASS partial: saved answer IDs still fit the new record
+PASS partial: completed-set entry vs new record = changed
+PASS partial: stored score kept 4/5
+PASS partial: in-progress resume sees fingerprint mismatch -> recovery
+PASS exhaustive: 600/600 response sets score identically on old and new record (1 full-credit set)
+PASS stored key unchanged ["bcc08_cond_osa",["bcc08_act_cpap","bcc08_act_position"],["bcc08_param_oxygen","bcc08_param_daytime"]]
+PASS stored option/row/column ID order unchanged [["bcc08_cond_narcolepsy","bcc08_cond_osa","bcc08_cond_central","bcc08_cond_insomnia"],["bcc08_act_cpap","bcc08_act_sedative","bcc08_act_flat","bcc08_act_alcohol","bcc08_act_position"],["bcc08_param_appetite","bcc08_param_daytime","bcc08_param_oxygen","bcc08_param_urine"]]
+PASS new record canonical answer = 5/5
+--- gpt:gpt_deepen_2026_06_22_bow_10 (dropdown_cloze)
+PASS item type unchanged (dropdown_cloze)
+     fingerprint fnv1a64-v1:e1b1c7c45e11e944 -> fnv1a64-v1:e1e70758d99814bb (changed)
+PASS canonical: same score on old and new record (2/2)
+PASS canonical: saved answer IDs still fit the new record
+PASS canonical: completed-set entry vs new record = changed
+PASS canonical: stored score kept 2/2
+PASS canonical: in-progress resume sees fingerprint mismatch -> recovery
+PASS partial: same score on old and new record (1/2)
+PASS partial: saved answer IDs still fit the new record
+PASS partial: completed-set entry vs new record = changed
+PASS partial: stored score kept 1/2
+PASS partial: in-progress resume sees fingerprint mismatch -> recovery
+PASS exhaustive: 9/9 response sets score identically on old and new record (1 full-credit set)
+PASS stored key unchanged [["action","a1"],["parameter","p1"]]
+PASS stored option/row/column ID order unchanged [["a1","a3","a2"],["p3","p2","p1"]]
+PASS new record canonical answer = 2/2
+ALL PASS

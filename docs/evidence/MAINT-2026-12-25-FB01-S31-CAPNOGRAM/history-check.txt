@@ -1,0 +1,18 @@
+--- gpt:cap_gpt_2026_07_02_t01_002 (select_all)
+PASS item type unchanged (select_all)
+     fingerprint fnv1a64-v1:fe0e4fc7d2f5275c -> fnv1a64-v1:825c05c4154e390c (changed)
+PASS canonical: same score on old and new record (3/3)
+PASS canonical: saved answer IDs still fit the new record
+PASS canonical: completed-set entry vs new record = changed
+PASS canonical: stored score kept 3/3
+PASS canonical: in-progress resume sees fingerprint mismatch -> recovery
+PASS partial: same score on old and new record (2/3)
+PASS partial: saved answer IDs still fit the new record
+PASS partial: completed-set entry vs new record = changed
+PASS partial: stored score kept 2/3
+PASS partial: in-progress resume sees fingerprint mismatch -> recovery
+PASS exhaustive: 31/31 response sets score identically on old and new record (1 full-credit set)
+PASS stored key unchanged ["A","B","E"]
+PASS stored option/row/column ID order unchanged ["C","E","B","D","A"]
+PASS new record canonical answer = 3/3
+ALL PASS
