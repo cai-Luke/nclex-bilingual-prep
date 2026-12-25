@@ -1,0 +1,125 @@
+{
+ "record": {
+  "id": "last",
+  "version": 1,
+  "sessionId": "numeric-legacy-completed",
+  "startedAt": "2026-12-25T00:13:46.354Z",
+  "completedAt": "2026-12-25T00:13:46.354Z",
+  "title": "Numeric legacy completed",
+  "endReason": "finished",
+  "languageMode": "always",
+  "requestedCount": 2,
+  "deliveredCount": 2,
+  "entries": [
+   {
+    "questionId": "gen_psi_batch2_05",
+    "fingerprint": "fnv1a64-v1:c2c6a3ada02db5fb",
+    "status": "submitted",
+    "attempt": {
+     "submissionId": "[\"numeric-legacy-completed\",\"gen_psi_batch2_05\"]",
+     "answer": {
+      "blanks": {
+       "b1": "12xyz"
+      }
+     },
+     "submittedAt": "2026-12-25T00:13:46.354Z",
+     "languageMode": "always",
+     "result": true,
+     "score": {
+      "earned": 1,
+      "possible": 1
+     }
+    }
+   },
+   {
+    "questionId": "gap_50_bcc_12",
+    "fingerprint": "fnv1a64-v1:46ce59923090c866",
+    "status": "submitted",
+    "attempt": {
+     "submissionId": "[\"numeric-legacy-completed\",\"gap_50_bcc_12\"]",
+     "answer": {
+      "blanks": {
+       "b1": "3,00"
+      }
+     },
+     "submittedAt": "2026-12-25T00:13:46.354Z",
+     "languageMode": "always",
+     "result": true,
+     "score": {
+      "earned": 1,
+      "possible": 1
+     }
+    }
+   }
+  ]
+ },
+ "active": {
+  "id": "numeric-legacy-active",
+  "mode": "study",
+  "questionIds": [
+   "gen_psi_batch2_05",
+   "gap_50_bcc_12"
+  ],
+  "poolIds": [
+   "gen_psi_batch2_05",
+   "gap_50_bcc_12"
+  ],
+  "index": 0,
+  "answers": {
+   "gen_psi_batch2_05": {
+    "blanks": {
+     "b1": "12xyz"
+    }
+   }
+  },
+  "results": {
+   "gen_psi_batch2_05": true
+  },
+  "scores": {
+   "gen_psi_batch2_05": {
+    "earned": 1,
+    "possible": 1
+   }
+  },
+  "attempts": {
+   "gen_psi_batch2_05": {
+    "submissionId": "[\"numeric-legacy-active\",\"gen_psi_batch2_05\"]",
+    "answer": {
+     "blanks": {
+      "b1": "12xyz"
+     }
+    },
+    "submittedAt": "2026-12-25T00:13:46.355Z",
+    "languageMode": "always",
+    "result": true,
+    "score": {
+     "earned": 1,
+     "possible": 1
+    }
+   }
+  },
+  "fingerprints": {
+   "gen_psi_batch2_05": "fnv1a64-v1:c2c6a3ada02db5fb",
+   "gap_50_bcc_12": "fnv1a64-v1:46ce59923090c866"
+  },
+  "languageMode": "always",
+  "title": "Numeric legacy in flight",
+  "startedAt": "2026-12-25T00:13:46.355Z",
+  "updatedAt": "2026-12-25T00:13:46.355Z",
+  "launchIntent": "ordinary"
+ },
+ "scores": {
+  "gen_psi_batch2_05": {
+   "earned": 1,
+   "possible": 1
+  },
+  "gap_50_bcc_12": {
+   "earned": 1,
+   "possible": 1
+  }
+ },
+ "results": {
+  "gen_psi_batch2_05": true,
+  "gap_50_bcc_12": true
+ }
+}
