@@ -6586,3 +6586,34 @@ Patches: [gemini](scripts/patches/2026-12-25-fb01-s28-routine-gemini.ts) (20 ops
 **Evidence** in `docs/evidence/MAINT-2026-12-25-FB01-S28-ROUTINE/`: history check ALL PASS on all 28 records (canonical and partial answers score the same on old and new records; exhaustive response sets score identically; keys and ID order unchanged). 11 fingerprints change because stem or option text changed, so saved attempts on those items are kept and classed "changed".
 
 **Not in this PR (held):** Q30 (HIPAA, in the clinical packet), Q33 (doffing family), Q51 and Q52 (clinical calls), Q11#3 (needs new reasoning), Q46 topic (no licensed RRP assessment topic; may need a category change), the matrix "Finding" column header (an App-level default, engineering lane), Q41 MAR legend and wrap (renderer), and all lane C and D items.
+
+## MAINT-2026-12-25-FB01-S28-TEACHING — s28 teaching and source group: Q37 ECT, Q35 OCD, Q53 mammography, Q58 ICI colitis (4 records, 16 ops, keys unchanged)
+
+**Source:** Astra 6.3 Pro independent adjudication of s28 (ASTRA-PRO-S28-INDEPENDENT-ADJUDICATION-2026-12-25.md, sha256 0081832d…cb26), items returned as RETURN. Luke (2026-12-25 02:32Z) asked for this group as a bounded draft if included usage remained; no merge.
+
+**Base and producer:** #218 head `198e93660f3923b4b0f3a4cf2cbce8edfb36a1cc`. Producer is Claude. Astra's EN/ZH is used verbatim wherever it supplied text (following the #219 review, which preferred the adjudicator's exact wording). Where Astra asked for alignment without text, the Claude-written text is marked **(Claude text)** below. A non-Claude review of the exact head is required.
+
+- **Q37 `gemini_d4_09`** (MC; key A, unchanged option text):
+  - **Correct rationale (Astra verbatim):** confusion right after ECT usually clears within minutes to hours. Memory difficulties may improve over weeks, but some gaps in memories of past events can persist. The "weeks to months for both" claim is removed.
+  - **C feedback (Astra verbatim).**
+  - **Sources:** WA Chief Psychiatrist ECT guidelines v2.4 (Feb 2026); RCPsych ECT page.
+- **Q35 `gen_psi_batch2_10`** (MC; key C):
+  - **Option C (Astra verbatim):** "Work with the client to protect injured skin and gradually reduce ritual washing as part of the treatment plan." This replaces "Allow… rituals but set limits".
+  - **Correct rationale and B feedback (Astra verbatim):** B now states that giving medication is a nursing intervention.
+  - **C feedback and strategy (Claude text):** aligned to the new C and the response-prevention approach.
+  - **Sources:** NICE CG31; NIMH OCD.
+- **Q53 `gpt_gap_2026_06_10_b_fib_mammography_screening_06`** (FIB; b1 40, b2 2, tolerances, units and acceptable lists unchanged):
+  - **Stem and b2 prompt (Astra verbatim):** now name USPSTF.
+  - **Both blank explanations:** prefixed "Under the USPSTF recommendation". The b2 explanation now says "women" to match the stem.
+  - **Topic:** already Adult Health & Wellness, so not moved.
+  - **Sources:** USPSTF 2024; ACS, contrasted.
+- **Q58 `gpt_format8c_ici_colitis_escalation`** (highlight; key s2–s6):
+  - **Encounter:** changed to an in-person follow-up, so the s8 guarding/rebound exam has a source.
+  - **Astra verbatim:** the stem's opening sentence, s0, and the s8 and s1 feedback. The rest of the stem (thresholds) is unchanged.
+  - **Sources:** ASCO 2021 irAE table; SITC; HHS telehealth exam guidance.
+
+**Unchanged:** all keys and all option, blank and segment IDs and their order. No grader, renderer or schema change.
+
+**Patches:** [gemini](scripts/patches/2026-12-25-fb01-s28-teaching-gemini.ts) (7 ops) and [gpt](scripts/patches/2026-12-25-fb01-s28-teaching-gpt.ts) (9 ops), generated against `198e9366`.
+
+**Evidence:** `docs/evidence/MAINT-2026-12-25-FB01-S28-TEACHING/`. The history check is ALL PASS: response sets score identically (4, 4 and 255 exhaustive, plus FIB canonical/partial). 3 fingerprints change, so saved attempts are kept and classed "changed", and in-progress resumes go to recovery.
