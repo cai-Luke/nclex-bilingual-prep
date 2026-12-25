@@ -6720,3 +6720,23 @@ Patch: [gemini r2](scripts/patches/2026-12-25-fb01-s28-safety-r2-gemini.ts), 8 o
 Q33 was accepted, and the Q40 hold was confirmed. Q5 option A feedback now uses the reviewer's exact EN/ZH: "Avoid touching the contaminated outside of the gloves with bare skin. When removing the second glove, slide ungloved fingers under its cuff and peel it off inside out." The source is CDC Isolation Precautions Appendix A, PPE removal figure. No other field changed.
 
 Patch: [gpt r2](scripts/patches/2026-12-25-fb01-s28-ppe-r2-gpt.ts), 1 op, generated against `991b4359`. History check vs `198e9366` is ALL PASS: 720 + 4 exhaustive response sets.
+
+## MAINT-2026-12-25-FB01-S27-SAFETY — s27 safety group: Q41 enoxaparin, Q6 rivaroxaban, Q9 living will, Q38 colonoscopy, Q34 burns, Q25 hopelessness, Q45 Parkland, Q49 magnesium, Q11 suction preoxygenation (9 records, 105 ops, keys unchanged)
+
+**Source:** Astra Pro independent s27 adjudication (`ASTRA-PRO-S27-INDEPENDENT-ADJUDICATION-2026-12-25.md`, sha256 `b90caeba…3e43`, 229,310 B), REPAIR cards. Luke (2026-12-25 12:02Z) asked for bounded draft PRs using the exact reviewed EN/ZH with stable keys, IDs and order; no merge, deploy or main push.
+
+**Base and producer:** main `1b6bef19c346fb70b35d770e7f41b85a3682b3b8`. Producer is Claude. Every changed string is Pro's exact EN/ZH from the named card; there is no Claude text. A non-Claude exact-head review is required.
+
+- **Q41 `gpt_pharm_easy_medium_2026_06_21_a_fib_enoxaparin_volume_02`**: Stem now uses the Lovenox 300 mg/3 mL multiple-dose vial (adult); rationale and b1 feedback. Key 0.3 mL, tolerance and acceptable list unchanged.
+- **Q6 `gemini_d2_doac_02`**: Options B and E are now bounded minor findings (single light nosebleed; one small fading bruise); A ZH 咖啡渣样; D feedback: melena usually suggests upper GI bleeding; rationale, all feedback, strategy. Key A, C, D unchanged.
+- **Q9 `gemini_jun05_a_mc_advance_directives_01`**: Stem states current incapacity, an applicable living will and an active matching DNAR order; option A, rationale, A/C/D feedback and strategy. Key A unchanged.
+- **Q38 `gemini_p3_03`**: Stem: average-risk adult, morning colonoscopy; all four options rewritten; B/C/D feedback (D now lists the post-colonoscopy red flags). Key A unchanged.
+- **Q34 `easy_burns_03`**: Strategy now teaches transmission and the hand-hygiene moments; A/B/C feedback scoped. Key C unchanged.
+- **Q25 `easy_mental_health_01`**: Rationale and strategy add direct suicide-risk assessment; A feedback. Key A unchanged.
+- **Q45 `gemini_p6_burn_02`**: Stem specifies the traditional Parkland calculation with fluids from the time of injury and none given yet; rationale and strategy. Key 600 mL/hr unchanged.
+- **Q49 `gemini_d1_10_cloze_mag_electrolyte_link`**: Removes "correct magnesium first": stem, cloze frame, D2 o1, D3 o1/o2 (EN+ZH) and o3 (ZH), rationale, all feedback, strategy. Same magnesium, mechanism and replacement keys; no option added, removed or reordered.
+- **Q11 `gemini_u5_fib_or_2026_06_09_or_trach_12`**: Adult; option A no longer requires 100% oxygen; stem, rationale, A feedback, strategy. Sequence key unchanged.
+
+**Unchanged:** all keys, IDs and their order; acceptable-answer lists and tolerances; categories and topics. No grader, renderer or schema change.
+
+**Evidence:** `docs/evidence/MAINT-2026-12-25-FB01-S27-SAFETY/`. History check ALL PASS, exhaustive on every record.
