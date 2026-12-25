@@ -2,8 +2,8 @@
 
 # NCLEX Bank Census
 
-Generated: 2026-12-25T01:42:22.913Z
-Input Git SHA: aedb02a23940b142b3024612ff1e536994212474
+Generated: 2026-12-25T07:48:19.756Z
+Input Git SHA: 1b6bef19c346fb70b35d770e7f41b85a3682b3b8
 
 ## Session-Unit Inventory and Delivery Capacity
 
@@ -48,10 +48,10 @@ Population basis: top-level delivery units. Category, topic, item-type, and diff
 
 - Management of Care: Prioritization & Delegation (82), Legal & Ethical Principles (71), Discharge Planning & Handoff (50), Confidentiality & HIPAA (32), Client Advocacy (31), Conflict Resolution (20), Caregiver Role Strain & Family Coping (4)
 - Safety and Infection Prevention and Control: Patient & Environment Safety (76), Transmission-Based Precautions (56), Standard Precautions & Hygiene (39), PPE & Sterile Technique (32), Disaster & Emergency Preparedness (24), Transfusion & Blood Products (7), Medication Safety & Admin (4), Skin & Wound Care (3)
-- Health Promotion and Maintenance: Adult Health & Wellness (50), Maternal-Newborn Care & Teaching (35), Pediatric & Adolescent Health (33), Chronic Disease Management & Lifestyle (28), Pediatric & Toddler Safety (20), Reproductive & Endocrine Health (20)
-- Psychosocial Integrity: Mental Health Disorders (66), Suicide & Crisis Intervention (32), Therapeutic Communication (32), Substance Use & Withdrawal (25), Electroconvulsive Therapy (ECT) (16), Caregiver Role Strain & Family Coping (12)
+- Health Promotion and Maintenance: Adult Health & Wellness (49), Maternal-Newborn Care & Teaching (36), Pediatric & Adolescent Health (33), Chronic Disease Management & Lifestyle (28), Pediatric & Toddler Safety (20), Reproductive & Endocrine Health (20)
+- Psychosocial Integrity: Mental Health Disorders (66), Therapeutic Communication (33), Suicide & Crisis Intervention (31), Substance Use & Withdrawal (25), Electroconvulsive Therapy (ECT) (16), Caregiver Role Strain & Family Coping (12)
 - Basic Care and Comfort: Nutritional & Fluid Support (58), Elimination & Comfort (35), Mobility & Immobility (33), Palliative & Supportive Care (25), Sleep & Rest (19), Skin & Wound Care (17)
-- Pharmacological and Parenteral Therapies: Medication Safety & Admin (94), Dosage Calculations (56), Anticoagulant Therapy (47), Cardiovascular & Endocrine Medications (42), Psychotropic Medications (27), Parenteral Nutrition (24), Burn Management (16), IV Fluid Calculations (11), Transfusion & Blood Products (7), Laboratory & Diagnostic Tests (1)
+- Pharmacological and Parenteral Therapies: Medication Safety & Admin (94), Dosage Calculations (56), Anticoagulant Therapy (47), Cardiovascular & Endocrine Medications (41), Psychotropic Medications (28), Parenteral Nutrition (24), Burn Management (16), IV Fluid Calculations (11), Transfusion & Blood Products (7), Laboratory & Diagnostic Tests (1)
 - Reduction of Risk Potential: Procedural Complications & Dialysis (61), Laboratory & Diagnostic Tests (51), Perioperative Care (43), Intrapartum Fetal Monitoring (18), ABG & Acid-Base Interpretation (17), Maternal-Newborn Care & Teaching (9), Burn Management (7), Oncology & Immunotherapy Complications (4), Skin & Wound Care (3), Transfusion & Blood Products (1)
 - Physiological Adaptation: Cardiovascular Disorders (97), Endocrine & Neurological Disorders (53), Renal & Gastrointestinal Disorders (47), Respiratory & Infectious Disorders (43), Electrolyte Imbalances (28), Sepsis & Septic Shock (21), Diabetic Ketoacidosis (DKA) (19), Oncology & Immunotherapy Complications (13), Burn Management (10), Maternal-Newborn Care & Teaching (8)
 
@@ -286,10 +286,10 @@ Population basis: standalone top-level questions plus embedded case-study questi
 
 - Management of Care: Prioritization & Delegation (107), Legal & Ethical Principles (86), Discharge Planning & Handoff (79), Confidentiality & HIPAA (37), Client Advocacy (36), Conflict Resolution (30), Caregiver Role Strain & Family Coping (6)
 - Safety and Infection Prevention and Control: Patient & Environment Safety (83), Transmission-Based Precautions (66), Standard Precautions & Hygiene (41), Disaster & Emergency Preparedness (34), PPE & Sterile Technique (33), Transfusion & Blood Products (19), Skin & Wound Care (7), Medication Safety & Admin (6)
-- Health Promotion and Maintenance: Adult Health & Wellness (81), Chronic Disease Management & Lifestyle (51), Maternal-Newborn Care & Teaching (37), Pediatric & Adolescent Health (36), Pediatric & Toddler Safety (27), Reproductive & Endocrine Health (20)
-- Psychosocial Integrity: Mental Health Disorders (78), Suicide & Crisis Intervention (58), Therapeutic Communication (45), Caregiver Role Strain & Family Coping (33), Substance Use & Withdrawal (30), Electroconvulsive Therapy (ECT) (16)
+- Health Promotion and Maintenance: Adult Health & Wellness (80), Chronic Disease Management & Lifestyle (51), Maternal-Newborn Care & Teaching (38), Pediatric & Adolescent Health (36), Pediatric & Toddler Safety (27), Reproductive & Endocrine Health (20)
+- Psychosocial Integrity: Mental Health Disorders (78), Suicide & Crisis Intervention (57), Therapeutic Communication (46), Caregiver Role Strain & Family Coping (33), Substance Use & Withdrawal (30), Electroconvulsive Therapy (ECT) (16)
 - Basic Care and Comfort: Nutritional & Fluid Support (67), Mobility & Immobility (46), Elimination & Comfort (44), Palliative & Supportive Care (30), Sleep & Rest (26), Skin & Wound Care (23)
-- Pharmacological and Parenteral Therapies: Medication Safety & Admin (120), Dosage Calculations (71), Anticoagulant Therapy (57), Cardiovascular & Endocrine Medications (54), Psychotropic Medications (39), Parenteral Nutrition (30), Burn Management (17), IV Fluid Calculations (12), Transfusion & Blood Products (8), Laboratory & Diagnostic Tests (2)
+- Pharmacological and Parenteral Therapies: Medication Safety & Admin (120), Dosage Calculations (71), Anticoagulant Therapy (57), Cardiovascular & Endocrine Medications (53), Psychotropic Medications (40), Parenteral Nutrition (30), Burn Management (17), IV Fluid Calculations (12), Transfusion & Blood Products (8), Laboratory & Diagnostic Tests (2)
 - Reduction of Risk Potential: Laboratory & Diagnostic Tests (82), Procedural Complications & Dialysis (64), Perioperative Care (54), Intrapartum Fetal Monitoring (22), ABG & Acid-Base Interpretation (21), Maternal-Newborn Care & Teaching (12), Burn Management (8), Oncology & Immunotherapy Complications (7), Skin & Wound Care (3), Transfusion & Blood Products (1)
 - Physiological Adaptation: Cardiovascular Disorders (113), Endocrine & Neurological Disorders (68), Renal & Gastrointestinal Disorders (63), Electrolyte Imbalances (50), Respiratory & Infectious Disorders (50), Sepsis & Septic Shock (29), Oncology & Immunotherapy Complications (28), Diabetic Ketoacidosis (DKA) (22), Maternal-Newborn Care & Teaching (13), Burn Management (12)
 
@@ -369,7 +369,7 @@ AVOID_TOPICS:
 - Legal & Ethical Principles (86)
 - Laboratory & Diagnostic Tests (84)
 - Patient & Environment Safety (83)
-- Adult Health & Wellness (81)
+- Adult Health & Wellness (80)
 - Discharge Planning & Handoff (79)
 
 ## Recursive Visual Artifact Inventory

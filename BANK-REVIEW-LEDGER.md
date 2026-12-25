@@ -6720,3 +6720,19 @@ Patch: [gemini r2](scripts/patches/2026-12-25-fb01-s28-safety-r2-gemini.ts), 8 o
 Q33 was accepted, and the Q40 hold was confirmed. Q5 option A feedback now uses the reviewer's exact EN/ZH: "Avoid touching the contaminated outside of the gloves with bare skin. When removing the second glove, slide ungloved fingers under its cuff and peel it off inside out." The source is CDC Isolation Precautions Appendix A, PPE removal figure. No other field changed.
 
 Patch: [gpt r2](scripts/patches/2026-12-25-fb01-s28-ppe-r2-gpt.ts), 1 op, generated against `991b4359`. History check vs `198e9366` is ALL PASS: 720 + 4 exhaustive response sets.
+
+## MAINT-2026-12-25-FB01-S26-TOPICS — s26 topic-only moves within the same category: Q11, Q58, Q60 (3 records, 3 ops)
+
+**Source:** Astra Pro independent s26 adjudication (sha256 ff25364d…f6f7), M15. Each move uses an existing topic label in the record's current category. Q35 (category change), Q49 (new topic) and Q27 stay held.
+
+**Base and producer:** main `1b6bef19c346fb70b35d770e7f41b85a3682b3b8`. Producer is Claude; the topic rulings are Pro's (non-Claude), which matters for Q60 because it is a Claude-authored item.
+
+- **Q11 `trad_ppt_12`** (lithium maintenance teaching; key D): Cardiovascular & Endocrine Medications → Psychotropic Medications (Pharmacological and Parenteral Therapies).
+- **Q58 `gpt_canonical_sata_preeclampsia_031`** (key A, B, D, E): Adult Health & Wellness → Maternal-Newborn Care & Teaching (Health Promotion and Maintenance).
+- **Q60 `claude_a_sata_cultural_eol_38`** (key A, C, D, F): Suicide & Crisis Intervention → Therapeutic Communication (Psychosocial Integrity).
+
+**Unchanged:** categories, all content, keys and IDs. Topic is excluded from question fingerprints, so saved history is unaffected. BANK-CENSUS.md and census.json are regenerated.
+
+**Patches:** [gemini](scripts/patches/2026-12-25-fb01-s26-topics-gemini.ts), [gpt](scripts/patches/2026-12-25-fb01-s26-topics-gpt.ts) and [claude](scripts/patches/2026-12-25-fb01-s26-topics-claude.ts), 1 op each, generated against `1b6bef19`.
+
+**Evidence:** `docs/evidence/MAINT-2026-12-25-FB01-S26-TOPICS/`. History check ALL PASS; all fingerprints unchanged.
