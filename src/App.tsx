@@ -153,6 +153,15 @@ type GptRescuePrompt = {
   prominent?: boolean;
 };
 
+// Per-choice feedback labels bowtie tokens S1.., A1.., P1.. by stored token
+// order, which is also the order the token pool displays. BowtieControl prints
+// the same label on each token so learners can match feedback to tokens.
+const BOWTIE_MARKER_PREFIX = { condition: "S", actions: "A", parameters: "P" } as const;
+
+function bowtieTokenMarker(zoneName: keyof typeof BOWTIE_MARKER_PREFIX, index: number): string {
+  return `${BOWTIE_MARKER_PREFIX[zoneName]}${index + 1}`;
+}
+
 function buildChoiceMarkerMap(question: Question): Map<string, string> {
   const markers = new Map<string, string>();
 
@@ -171,13 +180,9 @@ function buildChoiceMarkerMap(question: Question): Map<string, string> {
       });
       break;
     case "bowtie":
-      ([
-        ["condition", "S"],
-        ["actions", "A"],
-        ["parameters", "P"],
-      ] as const).forEach(([zoneName, prefix]) => {
+      (["condition", "actions", "parameters"] as const).forEach((zoneName) => {
         question.bowtie[zoneName].tokens.forEach((token, index) => {
-          markers.set(token.id, `${prefix}${index + 1}`);
+          markers.set(token.id, bowtieTokenMarker(zoneName, index));
         });
       });
       break;
@@ -3265,6 +3270,8 @@ function BowtieControl({
     { name: "parameters", label: "Parameters to monitor", targetCount: 2 },
   ] as const;
   const placements = answer.bowtie ?? {};
+  // Per-instance ids, so the chip can describe its cell's button or group.
+  const chipIdBase = useId();
 
   const updateZone = (
     zoneName: (typeof zoneConfig)[number]["name"],
@@ -3286,6 +3293,11 @@ function BowtieControl({
         const tokenById = new Map(zone.tokens.map((token) => [token.id, token]));
         const current = Array.from(new Set((placements[name] ?? []).filter((id) => tokenById.has(id)))).slice(0, targetCount);
         const correctIds = new Set(Array.isArray(zone.correct) ? zone.correct : [zone.correct]);
+        const markerById = new Map(zone.tokens.map((token, index) => [token.id, bowtieTokenMarker(name, index)]));
+        const chipId = (place: string, tokenId: string) => `${chipIdBase}-${name}-${place}-${tokenId}`;
+        const markerChip = (tokenId: string, id?: string) => (
+          <span className="bowtie-token-marker" id={id}>{markerById.get(tokenId)}</span>
+        );
         const prompt = zone.prompt ?? { en: label, zh: name === "actions" ? "应采取的措施" : name === "condition" ? "最可能的病情" : "应监测的指标" };
 
         const placeToken = (tokenId: string) => {
@@ -3321,6 +3333,7 @@ function BowtieControl({
                     key={`${name}-${slotIndex}`}
                     role={clearable ? undefined : "group"}
                     aria-label={clearable ? undefined : slotLabel}
+                    aria-describedby={!clearable && token ? chipId("slot", token.id) : undefined}
                   >
                     {clearable && (
                       <button
@@ -3328,10 +3341,12 @@ function BowtieControl({
                         type="button"
                         aria-pressed
                         aria-label={slotLabel}
+                        aria-describedby={token ? chipId("slot", token.id) : undefined}
                         onClick={() => clearSlot(slotIndex)}
                       />
                     )}
                     <span className="bowtie-slot-number">{slotIndex + 1}</span>
+                    {token && markerChip(token.id, chipId("slot", token.id))}
                     {token ? (
                       <BilingualText
                         pair={token}
@@ -3359,6 +3374,7 @@ function BowtieControl({
                       key={token.id}
                       role={placeable ? undefined : "group"}
                       aria-label={placeable ? undefined : `${token.en}${selected ? ", placed" : ""}`}
+                      aria-describedby={placeable ? undefined : chipId("pool", token.id)}
                     >
                       {placeable && (
                         <button
@@ -3366,9 +3382,11 @@ function BowtieControl({
                           type="button"
                           aria-pressed={false}
                           aria-label={token.en}
+                          aria-describedby={chipId("pool", token.id)}
                           onClick={() => placeToken(token.id)}
                         />
                       )}
+                      {markerChip(token.id, chipId("pool", token.id))}
                       <BilingualText
                         pair={token}
                         mode={languageMode}
@@ -3384,18 +3402,42 @@ function BowtieControl({
             {submitted && (
               <div className="bowtie-key">
                 <strong>Correct:</strong>
+                <div role="list" className="bowtie-key-list">
                 {zone.tokens
                   .filter((token) => correctIds.has(token.id))
                   .map((token) => (
-                    <BilingualText
-                      pair={token}
-                      mode={languageMode}
-                      glossary={question.glossary}
-                      onTerm={onTerm}
-                      className="bowtie-key-token"
-                      key={token.id}
-                    />
+                    <div role="listitem" className="bowtie-key-row" key={token.id}>
+                      {markerChip(token.id)}
+                      <BilingualText
+                        pair={token}
+                        mode={languageMode}
+                        glossary={question.glossary}
+                        onTerm={onTerm}
+                        className="bowtie-key-token"
+                      />
+                    </div>
                   ))}
+                </div>
+                {/* The token pool is gone after Submit; list the rest so every
+                    S/A/P label in the per-choice feedback has a visible token.
+                    An English UI label, like "Correct:". */}
+                <strong className="bowtie-key-other-heading">Other tokens:</strong>
+                <div role="list" className="bowtie-key-list">
+                {zone.tokens
+                  .filter((token) => !correctIds.has(token.id))
+                  .map((token) => (
+                    <div role="listitem" className="bowtie-key-row bowtie-key-other" key={token.id}>
+                      {markerChip(token.id)}
+                      <BilingualText
+                        pair={token}
+                        mode={languageMode}
+                        glossary={question.glossary}
+                        onTerm={onTerm}
+                        className="bowtie-key-token"
+                      />
+                    </div>
+                  ))}
+                </div>
               </div>
             )}
           </section>
