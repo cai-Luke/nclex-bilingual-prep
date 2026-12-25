@@ -1,0 +1,35 @@
+--- gemini:gemini_c9_02 (select_all)
+PASS item type unchanged (select_all)
+     fingerprint fnv1a64-v1:474321b061de572a -> fnv1a64-v1:cef8b9d88cf3570f (changed)
+PASS canonical: same score on old and new record (3/3)
+PASS canonical: saved answer IDs still fit the new record
+PASS canonical: completed-set entry vs new record = changed
+PASS canonical: stored score kept 3/3
+PASS canonical: in-progress resume sees fingerprint mismatch -> recovery
+PASS partial: same score on old and new record (2/3)
+PASS partial: saved answer IDs still fit the new record
+PASS partial: completed-set entry vs new record = changed
+PASS partial: stored score kept 2/3
+PASS partial: in-progress resume sees fingerprint mismatch -> recovery
+PASS exhaustive: 31/31 response sets score identically on old and new record (1 full-credit set)
+PASS stored key unchanged ["A","C","D"]
+PASS stored option/row/column ID order unchanged ["A","C","B","D","E"]
+PASS new record canonical answer = 3/3
+--- gemini:trad_ppt_22 (select_all)
+PASS item type unchanged (select_all)
+     fingerprint fnv1a64-v1:0041e39c97699e70 -> fnv1a64-v1:0c854ffff68e672d (changed)
+PASS canonical: same score on old and new record (3/3)
+PASS canonical: saved answer IDs still fit the new record
+PASS canonical: completed-set entry vs new record = changed
+PASS canonical: stored score kept 3/3
+PASS canonical: in-progress resume sees fingerprint mismatch -> recovery
+PASS partial: same score on old and new record (2/3)
+PASS partial: saved answer IDs still fit the new record
+PASS partial: completed-set entry vs new record = changed
+PASS partial: stored score kept 2/3
+PASS partial: in-progress resume sees fingerprint mismatch -> recovery
+PASS exhaustive: 31/31 response sets score identically on old and new record (1 full-credit set)
+PASS stored key unchanged ["A","B","D"]
+PASS stored option/row/column ID order unchanged ["C","D","E","B","A"]
+PASS new record canonical answer = 3/3
+ALL PASS

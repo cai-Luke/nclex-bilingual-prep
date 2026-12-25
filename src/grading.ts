@@ -1,4 +1,5 @@
 import { deterministicShuffle } from "../lib/shuffle";
+import { allowedUnitSuffixes, normalizeUnit } from "./numericUnits";
 import type {
   CaseStudyQuestion,
   FillInBlankQuestion,
@@ -52,21 +53,51 @@ const scorePlusMinus = (selected: string[], correct: string[]): ItemScore => {
   };
 };
 
-const blankIsCorrect = (blank: FillInBlankQuestion["blanks"][number], submitted: string) => {
+// A whole numeric answer: optional sign, ASCII digits with commas only in
+// complete 3-digit groups, optional decimal part, then an optional unit.
+// Nothing else may precede or follow, so "300xyz", "300-400", "3,,00",
+// "300,5", "1e3", "0x12C" and "" are not numbers.
+const NUMERIC_ANSWER = /^([+-]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?|[+-]?\.\d+)\s*(.*)$/;
+
+type NumericBlank = FillInBlankQuestion["blanks"][number];
+
+/** The number a strict numeric answer states, or undefined if the answer is not one. */
+export const parseNumericAnswer = (
+  blank: NumericBlank,
+  submitted: string,
+  questionId?: string,
+): number | undefined => {
+  const match = NUMERIC_ANSWER.exec(submitted.trim());
+  if (!match) return undefined;
+  const suffix = normalizeUnit(match[2]);
+  if (suffix && !allowedUnitSuffixes(
+      blank.numeric?.unit,
+      blank.acceptable,
+      NUMERIC_ANSWER,
+      questionId === undefined ? undefined : `${questionId}:${blank.id}`,
+    ).has(suffix)) {
+    return undefined;
+  }
+  const value = Number(match[1].replace(/,/g, ""));
+  return Number.isFinite(value) ? value : undefined;
+};
+
+const blankIsCorrect = (questionId: string, blank: NumericBlank, submitted: string) => {
+  // Author-listed answers are matched first, exactly as before.
   const textMatch =
     blank.acceptable?.some((acceptable) => normalizedText(acceptable) === normalizedText(submitted)) ?? false;
-  const numericValue = Number.parseFloat(submitted.replace(/,/g, ""));
-  const numericMatch =
-    blank.numeric !== undefined &&
-    Number.isFinite(numericValue) &&
+  if (textMatch || blank.numeric === undefined) return textMatch;
+  const numericValue = parseNumericAnswer(blank, submitted, questionId);
+  return (
+    numericValue !== undefined &&
     numericValue >= blank.numeric.value - blank.numeric.tolerance &&
-    numericValue <= blank.numeric.value + blank.numeric.tolerance;
-  return textMatch || numericMatch;
+    numericValue <= blank.numeric.value + blank.numeric.tolerance
+  );
 };
 
 const scoreFillInBlank = (question: FillInBlankQuestion, answer: AnswerState): ItemScore => {
   const blanks = answer.blanks ?? {};
-  const earned = question.blanks.filter((blank) => blankIsCorrect(blank, blanks[blank.id] ?? "")).length;
+  const earned = question.blanks.filter((blank) => blankIsCorrect(question.id, blank, blanks[blank.id] ?? "")).length;
   return { earned, possible: question.blanks.length };
 };
 
