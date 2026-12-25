@@ -6568,3 +6568,33 @@ Patch: [gpt](scripts/patches/2026-12-24-fb01-s24-inj01-bleb-gpt.ts) (3 ops), gen
 **Evidence** in `docs/evidence/MAINT-2026-12-24-FB01-S24-INJ01-BLEB/`: history check ALL PASS (exhaustive 4/4 response sets score identically; the fingerprint `8a0d7c2cd259d7b5` is unchanged because only rationale and glossary text changed). Pre- and post-submit captures with ZH shown confirm the new text and that no "bleb" or 皮丘 appears.
 
 **Not in this PR.** Siblings `_02` and `_05` (redesign held for Luke, D4), and the other s24 holds.
+
+## MAINT-2026-12-25-FB01-S31-TRIAGE — s31 ESI triage Q16 and lisinopril Q14 (2 records, 11 ops, keys unchanged)
+
+**Source:** Astra 6.3 Pro s31 adjudication (sha256 336cffaf…8664), decisions B1 + A2 (Q16) and B3 (Q14), both REPAIR with no rekey. Luke authorized bounded drafts at 2026-12-25 04:00Z. This entry does not authorize a merge.
+
+**Producer:** Claude, on base main `8c0fbdda083ca6538841fa3cf7ba3d4ed613bc52`. Astra's EN/ZH is used verbatim; **(Claude text)** marks Claude's own wording. Needs a non-Claude exact-head review.
+
+- **Q16 `gemini_c9_02`** (key A,C,D; option IDs and order unchanged)
+  - **Astra verbatim:**
+    - Stem: "triaged at ESI Level 1 or Level 2 based on the findings provided". This separates the two levels instead of conflating them as "immediate intervention".
+    - Option E is replaced. The hip fracture with 8/10 pain, for which ESI 2 is defensible, becomes ENA Table 5-2's ESI 3 example: unilateral leg pain after travel, normal vital signs, labs and ultrasound anticipated.
+    - E feedback.
+    - Option B is replaced. Postprandial epigastric pain, which can be an anginal equivalent, becomes a minor abrasion with controlled bleeding.
+    - Correct rationale: the 高敏锐度 mistranslation is removed, and the claim that every keyed client is ESI 2 is dropped.
+  - **(Claude text):**
+    - B feedback: ESI 4 or 5.
+    - D feedback: emphasizes work of breathing and rapid deterioration, and notes ESI 1 when immediate lifesaving intervention is needed.
+- **Q14 `trad_ppt_22`** (key A,B,D; option IDs and order unchanged)
+  - **Astra verbatim:**
+    - Stem: "characteristic adverse effects of lisinopril", replacing "report", which made E arguable.
+    - B feedback: stop and seek emergency care.
+    - E feedback: rapid weight gain warrants assessment but is not a direct lisinopril effect.
+    - Strategy: ACE inhibitors raise K⁺. This replaces the misleading symptom-vs-lab contrast.
+  - **Sources:** lisinopril PI; AHA heart-failure warning signs.
+
+**Unchanged:** all keys. No grader, renderer or schema change.
+
+**Patch:** [gemini](scripts/patches/2026-12-25-fb01-s31-triage-gemini.ts), 11 ops.
+
+**Evidence:** `docs/evidence/MAINT-2026-12-25-FB01-S31-TRIAGE/`. History check ALL PASS (31 + 31 exhaustive response sets).
