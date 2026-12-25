@@ -14,3 +14,8 @@ Base is #218 head `198e93660f3923b4b0f3a4cf2cbce8edfb36a1cc`. Review range `198e
 - Option F already says "after all PPE is removed".
 
 That leaves only shield vs mask for the learner to work out, so the item still doesn't make the learner reconstruct the sequence. It would also nearly duplicate the revised Q5. Redesign options are listed in the PR body.
+
+## R2 (Workasaurus return, sha a82a8239…)
+- Q5 `rationale.byChoice[refId=A]` now uses the reviewer's exact EN/ZH text (contaminated outside of the gloves; second glove peeled off from under the cuff). Nothing else changed.
+- `history-check.txt` was re-run against `198e9366`: ALL PASS. Exhaustive checks cover 720/720 and 4/4 response sets.
+- `cap-r2-submitted-gpt_fresh_2026_06_22_sic_04.png`: Q5 after a submit of the displayed order, with ZH revealed. It shows the new A feedback in EN and ZH. The submitted order is not keyed, so the screenshot is feedback evidence only, not score evidence.

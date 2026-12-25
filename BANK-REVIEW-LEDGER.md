@@ -6609,3 +6609,8 @@ Patches: [gemini](scripts/patches/2026-12-25-fb01-s28-routine-gemini.ts) (20 ops
 **Patches:** [gpt](scripts/patches/2026-12-25-fb01-s28-ppe-gpt.ts) (3 ops) and [gemini](scripts/patches/2026-12-25-fb01-s28-ppe-gemini.ts) (4 ops), generated against `198e9366`.
 
 **Evidence** is in `docs/evidence/MAINT-2026-12-25-FB01-S28-PPE/`. The history check is ALL PASS, exhaustive on both items: 720 and 4 response sets.
+
+### R2 (2026-12-25), on the Workasaurus return at `991b4359` (WORKASAURUS-PR222-REVIEW-2026-12-25.md, sha256 a82a8239…582c)
+Q33 was accepted, and the Q40 hold was confirmed. Q5 option A feedback now uses the reviewer's exact EN/ZH: "Avoid touching the contaminated outside of the gloves with bare skin. When removing the second glove, slide ungloved fingers under its cuff and peel it off inside out." The source is CDC Isolation Precautions Appendix A, PPE removal figure. No other field changed.
+
+Patch: [gpt r2](scripts/patches/2026-12-25-fb01-s28-ppe-r2-gpt.ts), 1 op, generated against `991b4359`. History check vs `198e9366` is ALL PASS: 720 + 4 exhaustive response sets.
