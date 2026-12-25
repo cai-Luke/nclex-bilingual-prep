@@ -6568,3 +6568,21 @@ Patch: [gpt](scripts/patches/2026-12-24-fb01-s24-inj01-bleb-gpt.ts) (3 ops), gen
 **Evidence** in `docs/evidence/MAINT-2026-12-24-FB01-S24-INJ01-BLEB/`: history check ALL PASS (exhaustive 4/4 response sets score identically; the fingerprint `8a0d7c2cd259d7b5` is unchanged because only rationale and glossary text changed). Pre- and post-submit captures with ZH shown confirm the new text and that no "bleb" or 皮丘 appears.
 
 **Not in this PR.** Siblings `_02` and `_05` (redesign held for Luke, D4), and the other s24 holds.
+
+## MAINT-2026-12-25-FB01-S28-ROUTINE — s28 key-safe wording, ZH and topic fixes (28 records, 48 ops, keys unchanged)
+
+Source: Clanker run `fb01-w22-claude-s28` (build `8c0fbdd`, credited 58/58), lane A of the s28 triage. Luke (2026-12-25 01:33Z) authorized drafting only clearly key-safe routine fixes, with no new clinical interpretations and no ambiguous construct or key changes, and no merge or deploy. Base: live `8c0fbdda083ca6538841fa3cf7ba3d4ed613bc52`. Producer: Claude, and the s28 finder was also Claude, so this PR needs an independent non-Claude exact-head review before Luke's merge clearance.
+
+**In this PR** (s28 sequence numbers):
+- **ZH wording (A1):** Q6 fluoride in local drinking water (EN gains "fluoride" too); Q12 离床报警器; Q15 机械软食 (stem and glossary); Q16 每日大量饮酒, 最提示, 癫痫发作, C feedback; Q18 常诱发; Q21 一次吃大餐 and risers under the bed legs; Q28 转院所需的全部病历资料; Q32 HIPAA glossary 健康保险流通与责任法案; Q34 当班负责护士 (role only); Q37 and Q54 认可 in place of 验证, Q54 患者 in place of 客户; Q47 进行该操作; Q50 口咽通气道.
+- **English wording (A2):** Q4 nausea feedback and strategy; Q11 q7_a3 and q7_p1 feedback; Q14 "correct abbreviation"; Q18 strategy; Q22 strategy; Q23 s6 feedback; Q39 stem "this tracing" (render-checked: the strip sits above the stem); Q48 names NICE NG31; Q57 option D word order (meaning and ZH unchanged); Q58 s8 "reassuring finding".
+- **Internal conflicts (A3):** Q3 a3 feedback now rebuts the option as written (documenting before calling delays escalation); Q7 strategy puts forceps under distance; Q9 removes the doubled "atrioventricular … AV"; Q44 stem "three clients" (render-checked: three are described).
+- **Topics (A4), licensed in the same category:** Q28 gemini_d5_02 → Discharge Planning & Handoff; Q49 lithium toxicity → Psychotropic Medications; Q53 mammography screening → Adult Health & Wellness.
+
+**Unchanged:** every key, option, row, column, token and segment ID and its stored order. No grader, renderer or schema change.
+
+Patches: [gemini](scripts/patches/2026-12-25-fb01-s28-routine-gemini.ts) (20 ops), [gpt](scripts/patches/2026-12-25-fb01-s28-routine-gpt.ts) (22 ops), [visual](scripts/patches/2026-12-25-fb01-s28-routine-visual.ts) (6 ops), generated against `8c0fbdd`.
+
+**Evidence** in `docs/evidence/MAINT-2026-12-25-FB01-S28-ROUTINE/`: history check ALL PASS on all 28 records (canonical and partial answers score the same on old and new records; exhaustive response sets score identically; keys and ID order unchanged). 11 fingerprints change because stem or option text changed, so saved attempts on those items are kept and classed "changed".
+
+**Not in this PR (held):** Q30 (HIPAA, in the clinical packet), Q33 (doffing family), Q51 and Q52 (clinical calls), Q11#3 (needs new reasoning), Q46 topic (no licensed RRP assessment topic; may need a category change), the matrix "Finding" column header (an App-level default, engineering lane), Q41 MAR legend and wrap (renderer), and all lane C and D items.
