@@ -6624,3 +6624,18 @@ Patches: [gemini](scripts/patches/2026-12-25-fb01-s28-routine-gemini.ts) (20 ops
 **Evidence** is in `docs/evidence/MAINT-2026-12-25-FB01-S28-SAFETY/`. The history check passed on all 4 items:
 - Exhaustive response sets score identically: 31, 300, 16 and 4.
 - All 4 fingerprints change, so saved attempts are kept, classed "changed", and in-progress resumes go to recovery.
+
+### R2 (2026-12-25), on the Workasaurus return at `d4e4b170` (WORKASAURUS-PR219-REVIEW-2026-12-25.md, sha256 e7983354…b3db)
+Q12 and Q27 were accepted. The return asked for narrow changes on Q52 and Q15. Nothing outside these three records changed.
+
+- **Q52, stem:** "Classify each of the following actions related to heat or cold therapy as Appropriate or Inappropriate." (请将以下与冷热敷疗法相关的各项措施分类为…)
+- **Q52, r1:** "…check the infusate and facility protocol before deciding **whether** a dry warm or cold pack is indicated" (…再判断是否需要使用…). The r1 key is still c1.
+- **Q15, option C:** Pro's exact "Apple juice prepared and checked to the prescribed honey-thick consistency."
+- **Q15, rationale:** states that thickened liquids do not eliminate aspiration risk.
+- **Q15, C feedback:** aligned to the new option C.
+- **Q15, B feedback:** "liquid and solid pieces" (no thin-liquid claim).
+- **Q12, strategy (optional consistency fix, taken):** "quick-release tie or fastener".
+- **Q27 evidence:** pre-submit and review captures were added.
+
+Patch: [gemini r2](scripts/patches/2026-12-25-fb01-s28-safety-r2-gemini.ts), 8 ops, generated against `d4e4b170`. Re-running the history check against `198e9366` passes on all 4 items (31 + 300 + 16 + 4 exhaustive response sets).
+
