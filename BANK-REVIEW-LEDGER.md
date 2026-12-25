@@ -7032,3 +7032,40 @@ Patch: [gpt r2](scripts/patches/2026-12-25-fb01-s28-ppe-r2-gpt.ts), 1 op, genera
 **Unchanged:** all keys, IDs and their order; acceptable-answer lists and tolerances; categories and topics. No grader, renderer or schema change.
 
 **Evidence:** `docs/evidence/MAINT-2026-12-25-FB01-S30-P0/`. Field delta vs base: exactly the planned records and leaves, text leaves only (`field-delta-check.txt`). History check ALL PASS, exhaustive on every record. Learner UI captures (`cap-*.png`): every changed non-glossary string found after keyed submit with 需要中文 opened.
+
+## MAINT-2026-12-25-FB01-S30-TEXT — s30 P1/safety and language: Q30, Q4, Q49, Q51, Q44 (lane B) and 15 language/mechanical records (lane C) (20 records, 104 leaf ops, keys unchanged)
+
+**Source:** Astra Pro independent S30 adjudication (`ASTRA-PRO-S30-INDEPENDENT-ADJUDICATION-2026-12-25.md`, sha256 `1c52cc7a814369b7ec8b33ddf701dc279e2fd1905ae8be2faa7bfe9d7f477be9`, 114,708 B), REPAIR field tables, as reconciled in `S30-FIELD-MANIFEST-e4161aa.json` (sha256 `964e8945…`; copy in the evidence folder). Clanker run `fb01-w25-claude-s30`, build e4161aa1. Luke (2026-12-25 15:20 ET) approved "Prepare and review safe repair PRs": lanes B+C exactly as proposed, draft only; no merge or deploy.
+
+**Base and producer:** main `e4161aa1f53e1b941f1b6d40e34176ca25047b7d`. Producer is Claude. Every changed string is Astra's exact EN/ZH; there is no Claude text. A non-Claude exact-head review is required.
+
+- **Q2 `trad_batchD_21`** (gemini, lane C): rationale.byChoice[A], testTakingStrategy. 4 leaves; fingerprint unchanged. Feedback A and strategy; prior Claude repair provenance kept.
+- **Q4 `gpt_balance6a_2026_07_16_mx_discharge_planning_handoff_09`** (gpt, lane B): stem. 2 leaves; fingerprint changed. Stem only.
+- **Q5 `gemini_backfill_hl_physadapt_12`** (gemini, lane C): highlight.segments[s2], rationale.correct, rationale.byChoice[s2], testTakingStrategy, glossary[obtunded].termZh (ZH), glossary[obtunded].defZh (ZH). 10 leaves; fingerprint changed. Segment s2, rationale, s2 feedback, strategy, obtunded glossary ZH; 93.8 °F (34.3 °C) and s3 feedback unchanged.
+- **Q6 `gemini_jun05_b_cloze_geriatric_16`** (gemini, lane C): rationale.byChoice[1]. 2 leaves; fingerprint unchanged.
+- **Q13 `gemini_ppt_ngn_2026_06_22_q7`** (gemini, lane C): stem, rationale.correct, rationale.byChoice[2]. 6 leaves; fingerprint changed.
+- **Q15 `ekg_b5_sata_08`** (visual, lane C): glossary[cardiac tamponade].defZh (ZH), rationale.byChoice[C]. 3 leaves; fingerprint unchanged. Glossary defZh and precision feedback C; topic on hold; no visual object.
+- **Q17 `gpt_format15_cardiac_tamponade_bowtie`** (gpt, lane C): rationale.correct, rationale.byChoice[tam_param_echo_drain], rationale.byChoice[tam_param_airway], testTakingStrategy. 8 leaves; fingerprint unchanged.
+- **Q23 `gpt_format15_pn_bag_filter_inspection_highlight`** (gpt, lane C): stem. 2 leaves; fingerprint changed. Stem only; marker scheme on U2 hold.
+- **Q27 `easy_anticoag_02`** (gemini, lane C): testTakingStrategy, rationale.correct. 4 leaves; fingerprint unchanged.
+- **Q30 `gpt_deepen_2026_06_22_sic_10`** (gpt, lane B): stem, rationale.correct. 4 leaves; fingerprint changed.
+- **Q31 `gap_50_ppt_02`** (gemini, lane C): rationale.byChoice[A], rationale.byChoice[B]. 4 leaves; fingerprint unchanged. Feedback A/B only; stem is a cue-policy item (excluded).
+- **Q32 `gemini_jun05_a_matrix_hip_precautions_50`** (gemini, lane C): matrix.columns[c1] (ZH), matrix.columns[c2] (ZH). 2 leaves; fingerprint changed. ZH column labels only (适宜/禁忌); stem/r4/rationale are owner item T3 (excluded).
+- **Q36 `gemini_hpm_ngn_2026_06_22_q2`** (gemini, lane C): highlight.segments[s3] (ZH), rationale.byChoice[s3], rationale.correct. 5 leaves; fingerprint changed. Segment s3 ZH only, s3 feedback, rationale.
+- **Q37 `gemini_c3_05`** (gemini, lane C): clozeStem, dropdowns[2].options[o1], rationale.correct, testTakingStrategy. 8 leaves; fingerprint changed.
+- **Q38 `gpt_format11a_acute_primary_angle_closure`** (gpt, lane C): rationale.byChoice[q2p4]. 2 leaves; fingerprint unchanged. Feedback q2p4 only; stem cue candidate excluded.
+- **Q44 `gemini_backfill_bt_legal_11`** (gemini, lane B): stem, bowtie.condition.prompt, bowtie.actions.tokens[a1] (ZH), rationale.correct, rationale.byChoice[c3], rationale.byChoice[a2], rationale.byChoice[a3], testTakingStrategy, glossary[battery].termZh (ZH), glossary[battery].defZh (ZH). 17 leaves; fingerprint changed. Condition prompt for this record only; a1 ZH only; no schema change.
+- **Q47 `gpt_canonical_matrix_wound_assessment_077`** (gpt, lane C): testTakingStrategy. 2 leaves; fingerprint unchanged.
+- **Q49 `gen_psi_batch1_2`** (gemini, lane B): rationale.byChoice[B], rationale.byChoice[D], rationale.byChoice[E]. 6 leaves; fingerprint unchanged. B plus related D/E feedback.
+- **Q51 `gemini_p7_06`** (gemini, lane B): dropdowns[1].options[o3], dropdowns[2].options[o1], rationale.correct, testTakingStrategy. 7 leaves; fingerprint changed. Text only; topic stays on hold.
+- **Q52 `gemini_backfill_dc_wellness_07`** (gemini, lane C): stem, clozeStem, rationale.correct. 6 leaves; fingerprint changed. Stem, cloze frame, rationale; D1/D2 feedback markers on U2 hold.
+
+**Patches:** [gemini](scripts/patches/2026-12-25-fb01-s30-text-gemini.ts) (81 ops), [gpt](scripts/patches/2026-12-25-fb01-s30-text-gpt.ts) (20 ops), [visual](scripts/patches/2026-12-25-fb01-s30-text-visual.ts) (3 ops), generated by `gen30.py` (evidence folder) from the field manifest.
+
+**Excluded (held):** owner items Q9, Q41, Q45 and Q32 stem/r4/rationale; cue-policy stems Q26, Q31, Q38; optional Q7 column; Q3 (non-Claude implementer); every topic, renderer and construct decision; and the HOLD records Q50, Q25, Q12, Q11, Q48, Q28, Q39, Q10, Q35. Q1/Q20 accepted as is.
+
+**Unchanged:** all keys, IDs and their order; acceptable-answer lists and tolerances; categories and topics. No grader, renderer or schema change.
+
+**Evidence:** `docs/evidence/MAINT-2026-12-25-FB01-S30-TEXT/`. Field delta vs base: exactly the planned records and leaves, text leaves only (`field-delta-check.txt`). History check ALL PASS, exhaustive on every record. Captures (`cap-*.png`): The 20 post-submit Preview Lab screenshots show 19 responses consistent with the key. Q31 used Keep this order (stored B,C,D,A, scored 0/1) and shows both revised bilingual feedback entries. The capture script attempts Chinese reveal and checks text samples of up to 28 characters per changed non-glossary leaf. Full wording and glossary values were checked in the bank JSON. The sticky bar obscures parts of some captures.
+
+**R2 (evidence wording only):** Astra Pro exact-head review of `f15d97641e24e208e4b5120bd88f314ece4f3d6b` (`ASTRA-PRO-S30-PR235-237-EXACT-HEAD-REVIEW-2026-12-25.md`, sha256 `c7c3f58e195b15745422253a9081d9a0236cefeb0eead88c81a56fd5908d3199`) accepted all 20 bank records and returned the capture description only. The evidence sentence above and the evidence README now use the reviewer's wording. No bank, patch or image change.
