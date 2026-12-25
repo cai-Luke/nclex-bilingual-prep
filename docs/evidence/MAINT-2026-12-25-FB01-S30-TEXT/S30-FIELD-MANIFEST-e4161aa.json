@@ -1,0 +1,2248 @@
+{
+ "source": {
+  "artifact": "ASTRA-PRO-S30-INDEPENDENT-ADJUDICATION-2026-12-25.md",
+  "sha256": "1c52cc7a814369b7ec8b33ddf701dc279e2fd1905ae8be2faa7bfe9d7f477be9",
+  "pin": "e4161aa1f53e1b941f1b6d40e34176ca25047b7d",
+  "records": "S30-RECORDS-e4161aa.json d20e02b0…"
+ },
+ "lanes": {
+  "A": "P0 clinical, key-preserving",
+  "B": "P1/safety text",
+  "C": "language/mechanical",
+  "N": "non-Claude implementer only (Q3)",
+  "O": "owner assumption/keyed-text gate",
+  "K": "cue-policy gate",
+  "OPT": "optional, excluded by default",
+  "H": "held (owner reference text only)"
+ },
+ "fields": [
+  {
+   "lane": "O",
+   "q": 9,
+   "id": "gemini_b9_02",
+   "bank": "gemini-canonical",
+   "verdict": "REPAIR",
+   "path": "stem",
+   "note": "",
+   "fp": true,
+   "cur": {
+    "en": "A client with type 2 diabetes mellitus is scheduled for a CT scan with IV contrast. The client takes metformin 500 mg twice daily. The nurse reviews the client's pre-procedure instructions.",
+    "zh": "一名患有2型糖尿病的患者预定进行增强CT扫描。该患者每日两次服用二甲双胍500毫克。护士正在审查患者的术前指令。"
+   },
+   "en": "An adult with type 2 diabetes takes metformin 500 mg twice daily and is scheduled for CT with IV iodinated contrast. The client's eGFR is stable at 52 mL/min/1.73 m², with no acute kidney injury. The imaging center follows the US prescribing information for metformin.",
+   "zh": "一名 2 型糖尿病成人患者每日两次服用二甲双胍，每次 500 mg，即将接受静脉注射碘对比剂的 CT 检查。患者的估算肾小球滤过率（eGFR）稳定在 52 mL/min/1.73 m²，无急性肾损伤。该影像中心按美国二甲双胍药品说明书处理用药。"
+  },
+  {
+   "lane": "O",
+   "q": 9,
+   "id": "gemini_b9_02",
+   "bank": "gemini-canonical",
+   "verdict": "REPAIR",
+   "path": "dropdowns[1].options[o1]",
+   "note": "",
+   "fp": true,
+   "cur": {
+    "id": "o1",
+    "en": "discontinue metformin 24-48 hours before the procedure",
+    "zh": "在检查前24-48小时停止服用二甲双胍"
+   },
+   "en": "hold metformin at or before the procedure",
+   "zh": "在检查时或检查前暂停服用二甲双胍"
+  },
+  {
+   "lane": "O",
+   "q": 9,
+   "id": "gemini_b9_02",
+   "bank": "gemini-canonical",
+   "verdict": "REPAIR",
+   "path": "dropdowns[2].options[o1]",
+   "note": "",
+   "fp": true,
+   "cur": {
+    "id": "o1",
+    "en": "contrast-induced lactic acidosis",
+    "zh": "造影剂诱发的乳酸性酸中毒"
+   },
+   "en": "lactic acidosis from drug accumulation",
+   "zh": "药物蓄积所致的乳酸性酸中毒"
+  },
+  {
+   "lane": "O",
+   "q": 9,
+   "id": "gemini_b9_02",
+   "bank": "gemini-canonical",
+   "verdict": "REPAIR",
+   "path": "rationale.correct",
+   "note": "",
+   "fp": false,
+   "cur": {
+    "en": "Metformin must be withheld before and for 48 hours after procedures involving iodine-based contrast media to prevent the development of lactic acidosis in case of contrast-induced renal failure.",
+    "zh": "在涉及碘造影剂的检查前及检查后48小时内必须停用二甲双胍，以防止在发生造影剂诱发的肾衰竭时出现乳酸性酸中毒。"
+   },
+   "en": "At this eGFR, the US label directs a temporary hold at or before the scan. If kidney function worsens, metformin can accumulate and increase the risk of lactic acidosis. Recheck eGFR 48 hours after the scan and restart only if kidney function is stable. ACR guidance allows continuation for IV iodinated contrast when there is no acute kidney injury and eGFR is at least 30 mL/min/1.73 m².",
+   "zh": "按美国药品说明书，患者目前的 eGFR 提示应在检查时或检查前暂停服用二甲双胍。若肾功能恶化，二甲双胍可能蓄积，增加乳酸性酸中毒风险。检查后 48 小时复查 eGFR，只有确认肾功能稳定后才可恢复用药。美国放射学会（ACR）指南允许无急性肾损伤且 eGFR ≥30 mL/min/1.73 m² 的患者在静脉使用碘对比剂时继续服用二甲双胍。"
+  },
+  {
+   "lane": "O",
+   "q": 9,
+   "id": "gemini_b9_02",
+   "bank": "gemini-canonical",
+   "verdict": "REPAIR",
+   "path": "testTakingStrategy",
+   "note": "",
+   "fp": false,
+   "cur": {
+    "en": "Remember the specific interaction between metformin and IV contrast media regarding renal function and acid-base balance.",
+    "zh": "记住二甲双胍与静脉造影剂在肾功能和酸碱平衡方面的特定相互作用。"
+   },
+   "en": "Check the contrast route, kidney function and instructions used by the imaging center. Distinguish when to hold a drug from when to reassess it for restart.",
+   "zh": "核对对比剂的给药途径、肾功能和影像中心采用的用药指引。区分暂停用药的时机与复查后决定是否恢复用药的时机。"
+  },
+  {
+   "lane": "A",
+   "q": 22,
+   "id": "gpt_hl_moc_chain_command_01",
+   "bank": "gpt-canonical",
+   "verdict": "REPAIR",
+   "path": "stem",
+   "note": "",
+   "fp": true,
+   "cur": {
+    "en": "Highlight the note entry that requires the charge nurse to use the chain of command.",
+    "zh": "标出需要护士长/带班护士启动指挥链处理的记录内容。"
+   },
+   "en": "Highlight the note entry that requires the charge nurse to use the chain of command.",
+   "zh": "标出需要带班护士按指挥链逐级上报的那条记录。"
+  },
+  {
+   "lane": "A",
+   "q": 22,
+   "id": "gpt_hl_moc_chain_command_01",
+   "bank": "gpt-canonical",
+   "verdict": "REPAIR",
+   "path": "rationale.correct",
+   "note": "",
+   "fp": false,
+   "cur": {
+    "en": "A post-thyroidectomy client with increasing neck tightness and swelling may be developing a hematoma that can rapidly obstruct the airway. If the provider does not respond appropriately to an urgent safety threat, the nurse must escalate through the chain of command.",
+    "zh": "甲状腺切除术后患者出现颈部越来越紧和肿胀，可能正在形成血肿并迅速阻塞气道。如果医嘱提供者没有对紧急安全威胁作出适当反应，护士必须通过指挥链升级处理。"
+   },
+   "en": "Increasing neck tightness and swelling after thyroidectomy may signal a hematoma that can obstruct the airway. Keep the head elevated, give oxygen and assess the airway while obtaining immediate senior surgical review. With review delayed here, summon anesthesia or the emergency airway team now per local protocol. Activate the local rapid response or airway emergency system immediately for rapidly expanding swelling or airway compromise. Escalate the unsafe delay through the chain of command in parallel.",
+   "zh": "甲状腺切除术后颈部紧绷感和肿胀加重，可能提示血肿形成并危及气道。抬高床头、给氧、评估气道，同时立即请上级外科医师到床旁评估。本例评估受阻，应立即按院内流程呼叫麻醉科医师或紧急气道处理团队。若肿胀迅速加重或气道受威胁，立即启动院内快速反应或气道急救系统。同时按指挥链上报延误评估的问题。"
+  },
+  {
+   "lane": "A",
+   "q": 22,
+   "id": "gpt_hl_moc_chain_command_01",
+   "bank": "gpt-canonical",
+   "verdict": "REPAIR",
+   "path": "rationale.byChoice[s3]",
+   "note": "",
+   "fp": false,
+   "cur": {
+    "refId": "s3",
+    "en": "Neck swelling is concerning, but the question asks which note entry requires chain-of-command escalation; the escalation trigger is the inadequate provider response.",
+    "zh": "颈部肿胀令人担忧，但题目询问哪条记录需要启动指挥链；触发升级的是医嘱提供者反应不足。"
+   },
+   "en": "The swelling warrants immediate assessment even with a dry dressing. The response to that concern determines whether the nurse must escalate an unsafe delay.",
+   "zh": "即使敷料干燥，颈部肿胀也须立即评估。接报者的回应决定护士是否还需就不安全的延误逐级上报。"
+  },
+  {
+   "lane": "A",
+   "q": 22,
+   "id": "gpt_hl_moc_chain_command_01",
+   "bank": "gpt-canonical",
+   "verdict": "REPAIR",
+   "path": "rationale.byChoice[s4]",
+   "note": "",
+   "fp": false,
+   "cur": {
+    "refId": "s4",
+    "en": "Delaying evaluation of a possible airway-compromising neck hematoma is unsafe; the nurse should notify the charge nurse/supervisor and continue escalation.",
+    "zh": "延迟评估可能危及气道的颈部血肿是不安全的；护士应通知带班护士/主管并继续升级处理。"
+   },
+   "en": "Waiting until morning is unsafe. The charge nurse should escalate to the next responsible clinician and supervisor while emergency help is being obtained.",
+   "zh": "等到早晨查房并不安全。带班护士应在呼叫紧急支援的同时，向上一级负责医师及护理主管报告。"
+  },
+  {
+   "lane": "A",
+   "q": 22,
+   "id": "gpt_hl_moc_chain_command_01",
+   "bank": "gpt-canonical",
+   "verdict": "REPAIR",
+   "path": "testTakingStrategy",
+   "note": "",
+   "fp": false,
+   "cur": {
+    "en": "When an urgent client-safety issue is not addressed after provider notification, the nurse does not simply wait; the nurse escalates through the chain of command.",
+    "zh": "当紧急患者安全问题在通知医嘱提供者后仍未得到处理时，护士不能只是等待；护士应通过指挥链升级。"
+   },
+   "en": "Obtain urgent clinical help while escalating an unresolved safety concern. Do not wait for repeat calls or management approval to activate the emergency response.",
+   "zh": "紧急寻求临床支援，同时逐级上报尚未解决的安全问题。启动紧急响应无需等待再次致电或主管批准。"
+  },
+  {
+   "lane": "A",
+   "q": 34,
+   "id": "ekg_b2_mc_08",
+   "bank": "visual-canonical",
+   "verdict": "REPAIR",
+   "path": "options[B]",
+   "note": "",
+   "fp": true,
+   "cur": {
+    "id": "B",
+    "en": "Beta-blocker or calcium channel blocker",
+    "zh": "β受体阻滞剂或钙通道阻滞剂"
+   },
+   "en": "Beta blocker or nondihydropyridine calcium channel blocker",
+   "zh": "β 受体阻滞剂或非二氢吡啶类钙通道阻滞剂"
+  },
+  {
+   "lane": "A",
+   "q": 34,
+   "id": "ekg_b2_mc_08",
+   "bank": "visual-canonical",
+   "verdict": "REPAIR",
+   "path": "rationale.correct",
+   "note": "",
+   "fp": false,
+   "cur": {
+    "en": "In atrial fibrillation with rapid ventricular response (ventricular rate > 100 bpm), the immediate medical goal is rate control to preserve diastolic filling time and cardiac output. First-line agents include calcium channel blockers (e.g., diltiazem) or beta-blockers (e.g., metoprolol, esmolol). Anticoagulation/antiplatelet therapy is crucial long-term, but acute control of a rapid ventricular rate is the immediate priority. Epinephrine and atropine would increase the heart rate and are contraindicated.",
+    "zh": "在伴有快速心室率的心房颤动（心室率 > 100次/分）中，眼前的治疗目标是控制心率以维持舒张充盈时间和心输出量。首选药物包括钙通道阻滞剂（如地尔硫䓬）或β受体阻滞剂（如美托洛尔、艾司洛尔）。长期抗凝/抗血小板治疗非常关键，但急性控制快速心室率是眼下的首要任务。肾上腺素和阿托品会增加心率，属于禁忌药物。"
+   },
+   "en": "In stable atrial fibrillation with a rapid ventricular response and no preexcitation, a beta blocker can slow conduction through the AV node. Diltiazem or verapamil is another first-line option if left ventricular ejection fraction is above 40%. Assess stroke risk and the need for anticoagulation separately.",
+   "zh": "对于血流动力学稳定、伴快速心室率且无预激的房颤患者，β 受体阻滞剂可减慢房室结传导。若左心室射血分数大于 40%，地尔硫䓬或维拉帕米也是一线选择。应另行评估卒中风险及抗凝治疗的必要性。"
+  },
+  {
+   "lane": "A",
+   "q": 34,
+   "id": "ekg_b2_mc_08",
+   "bank": "visual-canonical",
+   "verdict": "REPAIR",
+   "path": "rationale.byChoice[D]",
+   "note": "",
+   "fp": false,
+   "cur": {
+    "refId": "D",
+    "en": "Platelet inhibitors (like aspirin) or anticoagulants are important for stroke prevention, but they do not actively reduce the heart rate.",
+    "zh": "血小板抑制剂（如阿司匹林）或抗凝剂对于防脑卒中很重要，但它们不能主动减慢心率。"
+   },
+   "en": "Antiplatelet drugs do not slow the ventricular rate. For patients who need anticoagulation for AF, aspirin alone or with clopidogrel cannot substitute for it.",
+   "zh": "抗血小板药物不能减慢心室率。对因房颤需要抗凝的患者，单用阿司匹林或将其与氯吡格雷合用均不能替代抗凝治疗。"
+  },
+  {
+   "lane": "A",
+   "q": 34,
+   "id": "ekg_b2_mc_08",
+   "bank": "visual-canonical",
+   "verdict": "REPAIR",
+   "path": "rationale.byChoice[B]",
+   "note": "",
+   "fp": false,
+   "cur": {
+    "refId": "B",
+    "en": "Correct. Beta-blockers and non-dihydropyridine calcium channel blockers are the standard first-line drugs used for rate control in acute AFib.",
+    "zh": "正确。β受体阻滞剂和非二氢吡啶类钙通道阻滞剂是急性房颤率控制的标准一线药物。"
+   },
+   "en": "Select an AV nodal blocker appropriate for the patient's blood pressure and ventricular function. Avoid AV nodal blockers in preexcited AF.",
+   "zh": "应根据患者的血压及心室功能选择合适的房室结阻滞药。房颤伴预激时应避免使用房室结阻滞药。"
+  },
+  {
+   "lane": "A",
+   "q": 34,
+   "id": "ekg_b2_mc_08",
+   "bank": "visual-canonical",
+   "verdict": "REPAIR",
+   "path": "rationale.byChoice[A]",
+   "note": "",
+   "fp": false,
+   "cur": {
+    "refId": "A",
+    "en": "Epinephrine is a sympathetic stimulant that increases heart rate and contractility; it would dangerously accelerate the ventricular rate.",
+    "zh": "肾上腺素是交感神经兴奋剂，可增加心率和收缩力；这会危险地加速心室率。"
+   },
+   "en": "Epinephrine can increase heart rate and does not provide ventricular rate control here.",
+   "zh": "肾上腺素可加快心率，不能用于控制本例的心室率。"
+  },
+  {
+   "lane": "A",
+   "q": 34,
+   "id": "ekg_b2_mc_08",
+   "bank": "visual-canonical",
+   "verdict": "REPAIR",
+   "path": "rationale.byChoice[C]",
+   "note": "",
+   "fp": false,
+   "cur": {
+    "refId": "C",
+    "en": "Atropine is an anticholinergic used to speed up the heart in bradycardia. It is contraindicated in tachycardia.",
+    "zh": "阿托品是一种抗胆碱能药物，用于在心动过缓时加快心率。在心动过速中属禁忌。"
+   },
+   "en": "Atropine can raise heart rate in symptomatic bradycardia. It does not treat this rapid ventricular response.",
+   "zh": "阿托品可用于提高有症状的心动过缓患者的心率，不能治疗本例的快速心室反应。"
+  },
+  {
+   "lane": "A",
+   "q": 34,
+   "id": "ekg_b2_mc_08",
+   "bank": "visual-canonical",
+   "verdict": "REPAIR",
+   "path": "testTakingStrategy",
+   "note": "",
+   "fp": false,
+   "cur": {
+    "en": "Identify the patient's condition: AFib with rapid ventricular response (HR 145). Connect the clinical problem (tachycardia due to rapid conduction) to the pharmacological solution: blocking the AV node to slow conduction. Select metoprolol/diltiazem (beta/calcium blockers) which are AV node blocking agents.",
+    "zh": "确定患者状况：伴有快速心室率的房颤（心率145）。将临床问题（传导过快引起的心动过速）与药物治疗方案联系起来：阻断房室结以减慢传导。选择美托洛尔/地尔硫䓬（β/钙通道阻滞剂），这类药物是房室结阻滞剂。"
+   },
+   "en": "Identify the treatment goal, check stability and look for preexcitation before considering drugs that slow AV nodal conduction.",
+   "zh": "先明确治疗目标，评估血流动力学是否稳定及有无预激，再考虑使用减慢房室结传导的药物。"
+  },
+  {
+   "lane": "A",
+   "q": 18,
+   "id": "vit_08",
+   "bank": "vitals-canonical",
+   "verdict": "REPAIR",
+   "path": "options[A]",
+   "note": "",
+   "fp": true,
+   "cur": {
+    "id": "A",
+    "en": "The therapy is effective; both temperature and heart rate are normalizing.",
+    "zh": "治疗有效；体温和心率都在恢复正常。"
+   },
+   "en": "The fall in temperature is consistent with an antipyretic effect. Heart rate also decreases.",
+   "zh": "体温下降符合退热药起效的表现，心率也有所下降。"
+  },
+  {
+   "lane": "A",
+   "q": 18,
+   "id": "vit_08",
+   "bank": "vitals-canonical",
+   "verdict": "REPAIR",
+   "path": "options[B]",
+   "note": "(ZH only)",
+   "fp": true,
+   "cur": {
+    "id": "B",
+    "en": "The client has developed sepsis.",
+    "zh": "患者已发展为败血症。"
+   },
+   "en": "The client has developed sepsis.",
+   "zh": "患儿已发生脓毒症。"
+  },
+  {
+   "lane": "A",
+   "q": 18,
+   "id": "vit_08",
+   "bank": "vitals-canonical",
+   "verdict": "REPAIR",
+   "path": "rationale.correct",
+   "note": "",
+   "fp": false,
+   "cur": {
+    "en": "The trend shows the client's temperature decreasing toward the normal range following the administration of the antipyretic. Additionally, the heart rate (which was elevated due to the fever) is concurrently decreasing toward normal. This demonstrates a successful response to therapy.",
+    "zh": "趋势显示在服用退热药后，患者体温向正常范围下降。此外，由于发烧而升高的心率也同时向正常范围下降。这证明了对治疗的成功反应。"
+   },
+   "en": "Over 3 hours, temperature falls from 39.5 °C to 37.2 °C and heart rate falls from 145 to 100 beats/min. The temperature trend supports an antipyretic effect. These trends alone do not establish the cause of the fever or exclude serious illness.",
+   "zh": "3 小时内，体温从 39.5 °C 降至 37.2 °C，心率从 145 次/分降至 100 次/分。体温变化提示退热药起效。仅凭这些趋势无法确定发热原因，也不能排除严重疾病。"
+  },
+  {
+   "lane": "A",
+   "q": 18,
+   "id": "vit_08",
+   "bank": "vitals-canonical",
+   "verdict": "REPAIR",
+   "path": "rationale.byChoice[A]",
+   "note": "",
+   "fp": false,
+   "cur": {
+    "refId": "A",
+    "en": "Fever causes compensatory tachycardia. As the fever breaks, the heart rate naturally falls.",
+    "zh": "发烧引起代偿性心动过速。随着退烧，心率自然下降。"
+   },
+   "en": "Heart rate can fall as fever subsides. Interpret it in light of the child's age and clinical condition.",
+   "zh": "随着体温下降，心率可能下降。应结合患儿年龄和临床状况判断。"
+  },
+  {
+   "lane": "A",
+   "q": 18,
+   "id": "vit_08",
+   "bank": "vitals-canonical",
+   "verdict": "REPAIR",
+   "path": "rationale.byChoice[B]",
+   "note": "",
+   "fp": false,
+   "cur": {
+    "refId": "B",
+    "en": "Sepsis would present with worsening tachycardia, fever, and dropping blood pressure.",
+    "zh": "败血症会表现为心动过速恶化、发烧和血压下降。"
+   },
+   "en": "These readings alone neither diagnose nor exclude sepsis. Children with sepsis can have normal blood pressure.",
+   "zh": "仅凭这些读数既不能诊断也不能排除脓毒症。脓毒症患儿的血压可能正常。"
+  },
+  {
+   "lane": "A",
+   "q": 18,
+   "id": "vit_08",
+   "bank": "vitals-canonical",
+   "verdict": "REPAIR",
+   "path": "rationale.byChoice[D]",
+   "note": "",
+   "fp": false,
+   "cur": {
+    "refId": "D",
+    "en": "Normalizing vitals are not an adverse reaction.",
+    "zh": "生命体征恢复正常不是不良反应。"
+   },
+   "en": "The decreases shown here do not by themselves suggest a severe adverse drug reaction.",
+   "zh": "图中体温和心率下降本身并不提示严重药物不良反应。"
+  },
+  {
+   "lane": "A",
+   "q": 18,
+   "id": "vit_08",
+   "bank": "vitals-canonical",
+   "verdict": "REPAIR",
+   "path": "testTakingStrategy",
+   "note": "",
+   "fp": false,
+   "cur": {
+    "en": "Remember the physiological link: fever increases metabolic demand, which increases heart rate. Curing the fever cures the tachycardia.",
+    "zh": "记住生理联系：发烧增加代谢需求，从而增加心率。治愈发烧即可治愈心动过速。"
+   },
+   "en": "Compare the trend with the intended drug effect. Reassess promptly if tachycardia persists as the fever falls or the child appears unwell.",
+   "zh": "对照药物预期作用判断变化趋势。若体温下降后心动过速仍持续，或患儿一般状况不佳，应及时重新评估。"
+  },
+  {
+   "lane": "A",
+   "q": 18,
+   "id": "vit_08",
+   "bank": "vitals-canonical",
+   "verdict": "REPAIR",
+   "path": "glossary[antipyretic].defZh",
+   "note": "(ZH only)",
+   "fp": false,
+   "cur": "用于降低发烧体温 of 药物",
+   "en": "antipyretic",
+   "zh": "用于降低发热患者体温的药物。"
+  },
+  {
+   "lane": "OPT",
+   "q": 7,
+   "id": "gemini_b4_09",
+   "bank": "gemini-canonical",
+   "verdict": "REPAIR",
+   "path": "matrix.columns[c2]",
+   "note": "(precision, optional)",
+   "fp": true,
+   "cur": {
+    "id": "c2",
+    "en": "Flush with water for at least 20 minutes",
+    "zh": "用水冲洗至少20分钟"
+   },
+   "en": "Immediately flush with plenty of running water",
+   "zh": "立即用大量流动清水冲洗"
+  },
+  {
+   "lane": "A",
+   "q": 7,
+   "id": "gemini_b4_09",
+   "bank": "gemini-canonical",
+   "verdict": "REPAIR",
+   "path": "rationale.correct",
+   "note": "",
+   "fp": false,
+   "cur": {
+    "en": "Eye and skin splashes require immediate and prolonged water irrigation to neutralize/remove the chemical. Inhalation requires immediate removal from the source to fresh air.",
+    "zh": "眼部和皮肤溅入需要立即且长时间的水冲洗以中和/去除化学物质。吸入则需要立即脱离源头移至空气新鲜处。"
+   },
+   "en": "For these liquid splashes, start irrigation immediately to dilute and wash away the chemical. Do not try to neutralize it with another chemical. Follow the safety data sheet or poison center's instructions for irrigation duration and further care. Obtain urgent medical assessment for an eye exposure. After inhalation, move to fresh air immediately without exposing rescuers. Call emergency services for breathing problems.",
+   "zh": "本例液体溅入眼睛或溅到皮肤后，应立即冲洗以稀释并冲走化学物质。不要自行用另一种化学物质进行中和。冲洗时长和后续处理应遵循化学品安全技术说明书或中毒咨询中心的指导。眼部暴露需紧急就医。吸入有毒烟雾后，应在确保施救者安全的前提下立即移至空气新鲜处。若出现呼吸困难，立即呼叫急救。"
+  },
+  {
+   "lane": "A",
+   "q": 33,
+   "id": "trad_batchC_06",
+   "bank": "gemini-canonical",
+   "verdict": "REPAIR",
+   "path": "rationale.correct",
+   "note": "",
+   "fp": false,
+   "cur": {
+    "en": "Benzodiazepines like lorazepam or chlordiazepoxide are the first-line treatment for acute alcohol withdrawal symptoms, including tremors, anxiety, and hallucinations (delirium tremens), to prevent seizures.",
+    "zh": "苯二氮卓类药物（如劳拉西泮或氯氮䓬）是急性酒精戒断症状（包括震颤、焦虑和幻觉/谵妄）的一线治疗药物，旨在预防癫痫发作。"
+   },
+   "en": "Tremor, anxiety and visual hallucinations 12 hours after the last drink suggest alcohol withdrawal and require urgent assessment. Hallucinations can occur without delirium. Alcohol withdrawal delirium typically develops later and involves an acute disturbance of attention and awareness. Benzodiazepines such as lorazepam are first-line treatment in this situation and reduce seizure risk.",
+   "zh": "末次饮酒后 12 小时出现震颤、焦虑和幻视，提示酒精戒断，需立即评估。出现幻觉时可以没有谵妄。酒精戒断性谵妄（震颤性谵妄）通常出现较晚，伴有急性注意力障碍和对周围环境的感知障碍。本例的一线治疗药物为劳拉西泮等苯二氮卓类药物，可降低惊厥风险。"
+  },
+  {
+   "lane": "A",
+   "q": 33,
+   "id": "trad_batchC_06",
+   "bank": "gemini-canonical",
+   "verdict": "REPAIR",
+   "path": "testTakingStrategy",
+   "note": "",
+   "fp": false,
+   "cur": {
+    "en": "Focus on the acute symptoms. Alcohol withdrawal is a medical emergency that requires sedation (benzodiazepines).",
+    "zh": "关注急性症状。酒精戒断是一种医疗急症，需要镇静治疗（苯二氮卓类药物）。"
+   },
+   "en": "Assess withdrawal severity and the risk of complications. Check attention and awareness when hallucinations occur.",
+   "zh": "评估戒断症状的严重程度及发生并发症的风险。出现幻觉时，应评估患者的注意力及其对周围环境的感知。"
+  },
+  {
+   "lane": "A",
+   "q": 24,
+   "id": "gen_psi_batch2_09",
+   "bank": "gemini-canonical",
+   "verdict": "REPAIR",
+   "path": "options[D]",
+   "note": "",
+   "fp": true,
+   "cur": {
+    "id": "D",
+    "en": "Providing a translator if the client or family has limited English proficiency.",
+    "zh": "如果患者或家人的英语能力有限，则提供翻译。"
+   },
+   "en": "Offering a qualified medical interpreter if the client or a participating family member needs help communicating in English.",
+   "zh": "如患者或参与沟通的家属用英语交流有困难，主动提供合格的医疗口译员服务。"
+  },
+  {
+   "lane": "A",
+   "q": 24,
+   "id": "gen_psi_batch2_09",
+   "bank": "gemini-canonical",
+   "verdict": "REPAIR",
+   "path": "rationale.byChoice[D]",
+   "note": "",
+   "fp": false,
+   "cur": {
+    "refId": "D",
+    "en": "Ensuring clear communication is essential for ethical and sensitive care.",
+    "zh": "确保清晰的沟通对于伦理和敏感的护理至关重要。"
+   },
+   "en": "A qualified medical interpreter helps participants understand the discussion accurately and protects confidentiality. Translation is for written material.",
+   "zh": "合格的医疗口译员可帮助参与者准确理解谈话内容，并保护隐私。笔译用于书面材料。"
+  },
+  {
+   "lane": "O",
+   "q": 41,
+   "id": "gemini_jun05_a_mc_confidentiality_09",
+   "bank": "gemini-canonical",
+   "verdict": "REPAIR",
+   "path": "stem",
+   "note": "(ZH only)",
+   "fp": true,
+   "cur": {
+    "en": "A nurse receives a telephone call at the nursing station from an individual claiming to be the sibling of a newly admitted client. The caller asks for details about the client's current medical status and treatment plan. Which action should the nurse take first?",
+    "zh": "护士在护士站接到电话，来电者声称是新入院患者的兄弟。来电者询问有关患者当前医疗状况和治疗计划的详细信息。护士首先应采取哪项行动？"
+   },
+   "en": "A nurse receives a telephone call at the nursing station from an individual claiming to be the sibling of a newly admitted client. The caller asks for details about the client's current medical status and treatment plan. Which action should the nurse take first?",
+   "zh": "护士在护士站接到电话，来电者自称是新入院患者的兄弟姐妹，询问患者目前病情和治疗计划的详细信息。护士首先应采取哪项行动？"
+  },
+  {
+   "lane": "O",
+   "q": 41,
+   "id": "gemini_jun05_a_mc_confidentiality_09",
+   "bank": "gemini-canonical",
+   "verdict": "REPAIR",
+   "path": "options[B]",
+   "note": "(ZH only)",
+   "fp": true,
+   "cur": {
+    "id": "B",
+    "en": "Provide the requested information after confirming the caller's sibling relationship.",
+    "zh": "在确认来电者的兄弟关系后，提供所请求的信息。"
+   },
+   "en": "Provide the requested information after confirming the caller's sibling relationship.",
+   "zh": "确认来电者与患者是兄弟姐妹后，提供其所询问的信息。"
+  },
+  {
+   "lane": "O",
+   "q": 41,
+   "id": "gemini_jun05_a_mc_confidentiality_09",
+   "bank": "gemini-canonical",
+   "verdict": "REPAIR",
+   "path": "options[D]",
+   "note": "",
+   "fp": true,
+   "cur": {
+    "id": "D",
+    "en": "Inform the caller that no information can be shared without the client's consent.",
+    "zh": "告知来电者，未经患者同意，不得分享任何信息。"
+   },
+   "en": "Explain that you must first check what information you may share with the caller.",
+   "zh": "告知来电者，需先核实可以向其提供哪些信息。"
+  },
+  {
+   "lane": "O",
+   "q": 41,
+   "id": "gemini_jun05_a_mc_confidentiality_09",
+   "bank": "gemini-canonical",
+   "verdict": "REPAIR",
+   "path": "rationale.correct",
+   "note": "",
+   "fp": false,
+   "cur": {
+    "en": "Under HIPAA and professional nursing standards, a client's medical information is confidential. The nurse cannot confirm admission or share any health information with anyone, including family members, without the client's explicit consent or a verification code/password established by the facility and the client.",
+    "zh": "根据 HIPAA 和专业护理标准，患者的医疗信息是保密的。未经患者明确同意或出示医院和患者制定的验证码/密码，护士不能向任何人（包括家属）确认患者入院或分享任何健康信息。"
+   },
+   "en": "Check the client's preferences and follow facility privacy procedures before discussing details. HIPAA may permit sharing information directly relevant to a family member's involvement in care if the client agrees or has an opportunity to object and does not object. If the client is absent or cannot be consulted because of incapacity or an emergency, use professional judgment to decide whether sharing relevant information is in the client’s best interests. A facility directory may permit a location or general condition update for someone asking by name, subject to the client's restrictions. It does not authorize treatment details.",
+   "zh": "讨论具体病情前，应核实患者的意愿并遵循机构的隐私保护流程。若患者同意，或有机会反对但未反对，HIPAA 可允许向参与照护的家属提供与其照护职责直接相关的信息。若患者不在场，或因缺乏决策能力或紧急情况无法征询其意见，应运用专业判断，决定披露相关信息是否符合患者的最佳利益。对于指名询问患者的人，在遵守患者所设限制的前提下，可按医院名录规定告知患者所在位置或大致情况。名录规定不允许提供具体治疗信息。"
+  },
+  {
+   "lane": "O",
+   "q": 41,
+   "id": "gemini_jun05_a_mc_confidentiality_09",
+   "bank": "gemini-canonical",
+   "verdict": "REPAIR",
+   "path": "rationale.byChoice[A]",
+   "note": "",
+   "fp": false,
+   "cur": {
+    "refId": "A",
+    "en": "Referring the caller to the provider is incorrect, as the provider is also bound by confidentiality and cannot share information without consent.",
+    "zh": "将来电者转介给医生是不正确的，因为医生同样受保密义务约束，未经同意亦不能分享信息。"
+   },
+   "en": "A referral alone does not establish what the provider may disclose.",
+   "zh": "仅将来电者转介给医务人员，无法确定后者可以披露哪些信息。"
+  },
+  {
+   "lane": "O",
+   "q": 41,
+   "id": "gemini_jun05_a_mc_confidentiality_09",
+   "bank": "gemini-canonical",
+   "verdict": "REPAIR",
+   "path": "rationale.byChoice[B]",
+   "note": "",
+   "fp": false,
+   "cur": {
+    "refId": "B",
+    "en": "Confirming the sibling relationship is insufficient because the client has not consented to share information with them.",
+    "zh": "确认兄弟关系是不够的，因为患者尚未同意与他们分享信息。"
+   },
+   "en": "Being a sibling alone does not establish permission to receive the requested treatment details.",
+   "zh": "仅凭兄弟姐妹关系，不能确定来电者可以获知所询问的治疗细节。"
+  },
+  {
+   "lane": "O",
+   "q": 41,
+   "id": "gemini_jun05_a_mc_confidentiality_09",
+   "bank": "gemini-canonical",
+   "verdict": "REPAIR",
+   "path": "rationale.byChoice[C]",
+   "note": "",
+   "fp": false,
+   "cur": {
+    "refId": "C",
+    "en": "Transferring the call to the client's room indirectly confirms the client is admitted to the hospital, which is a breach of privacy.",
+    "zh": "将电话转接到患者的房间间接确认了患者已入院，这侵犯了隐私。"
+   },
+   "en": "A transfer could reveal the client's presence before the nurse has checked whether that is permitted.",
+   "zh": "未先核实能否告知患者在院，转接电话可能会透露这一信息。"
+  },
+  {
+   "lane": "O",
+   "q": 41,
+   "id": "gemini_jun05_a_mc_confidentiality_09",
+   "bank": "gemini-canonical",
+   "verdict": "REPAIR",
+   "path": "rationale.byChoice[D]",
+   "note": "",
+   "fp": false,
+   "cur": {
+    "refId": "D",
+    "en": "Stating that information cannot be shared without consent maintains confidentiality and complies with privacy regulations.",
+    "zh": "声明未经同意不得共享信息维护了机密性，并符合隐私法规。"
+   },
+   "en": "This response protects privacy while the nurse checks whether any disclosure is appropriate.",
+   "zh": "这样回应可在护士核实能否披露信息的同时保护患者隐私。"
+  },
+  {
+   "lane": "O",
+   "q": 41,
+   "id": "gemini_jun05_a_mc_confidentiality_09",
+   "bank": "gemini-canonical",
+   "verdict": "REPAIR",
+   "path": "testTakingStrategy",
+   "note": "",
+   "fp": false,
+   "cur": {
+    "en": "Always protect client confidentiality. Unless the client has explicitly authorized disclosure (e.g., using a disclosure code), do not share any details or confirm their hospital presence.",
+    "zh": "始终保护患者隐私。除非患者已明确授权披露（例如，使用披露代码），否则不要分享任何细节或确认其在院情况。"
+   },
+   "en": "Identify what the caller wants to know and what may be shared. Distinguish a directory inquiry from a request for treatment details.",
+   "zh": "先明确来电者想了解什么以及可以提供哪些信息。区分住院名录查询与询问具体治疗信息。"
+  },
+  {
+   "lane": "A",
+   "q": 14,
+   "id": "gemini_c5_03",
+   "bank": "gemini-canonical",
+   "verdict": "REPAIR",
+   "path": "stem",
+   "note": "",
+   "fp": true,
+   "cur": {
+    "en": "The nurse is providing education to a group of women about breast cancer screening. According to standard guidelines for average-risk women, at what age should annual mammography typically be offered or recommended?",
+    "zh": "护士正在向一群女性提供关于乳腺癌筛查的教育。根据针对一般风险女性的标准指南，通常应在什么年龄提供或建议进行每年一次的乳腺 X 线摄影（乳靶）？"
+   },
+   "en": "According to the American Cancer Society (ACS), at what age should women at average risk for breast cancer begin routine annual screening mammography?",
+   "zh": "根据美国癌症协会（ACS）的建议，乳腺癌风险处于一般水平的女性应从几岁开始常规每年接受一次乳腺 X 线摄影筛查？"
+  },
+  {
+   "lane": "A",
+   "q": 14,
+   "id": "gemini_c5_03",
+   "bank": "gemini-canonical",
+   "verdict": "REPAIR",
+   "path": "rationale.correct",
+   "note": "",
+   "fp": false,
+   "cur": {
+    "en": "Many guidelines, including those from the American Cancer Society, recommend that women with an average risk for breast cancer should start annual mammograms at age 45, with the option to start as early as age 40.",
+    "zh": "许多指南（包括美国癌症协会的指南）建议，乳腺癌一般风险的女性应在45岁开始每年进行一次乳腺 X 线摄影，并可选择早在40岁开始。"
+   },
+   "en": "The ACS recommends annual mammography from ages 45 through 54. Women ages 40 through 44 may choose to start annual screening earlier.",
+   "zh": "ACS 建议 45～54 岁的女性每年接受一次乳腺 X 线摄影筛查。40～44 岁的女性可选择提前开始每年筛查。"
+  },
+  {
+   "lane": "A",
+   "q": 14,
+   "id": "gemini_c5_03",
+   "bank": "gemini-canonical",
+   "verdict": "REPAIR",
+   "path": "rationale.byChoice[A]",
+   "note": "",
+   "fp": false,
+   "cur": {
+    "refId": "A",
+    "en": "Age 21 is more associated with the start of cervical cancer screening (Pap smears).",
+    "zh": "21岁更多地与开始宫颈癌筛查（宫颈抹片检查）相关。"
+   },
+   "en": "Age 21 is earlier than the ACS starting age for mammography in women at average risk.",
+   "zh": "对于一般风险女性，21 岁早于 ACS 建议开始乳腺 X 线摄影筛查的年龄。"
+  },
+  {
+   "lane": "A",
+   "q": 14,
+   "id": "gemini_c5_03",
+   "bank": "gemini-canonical",
+   "verdict": "REPAIR",
+   "path": "rationale.byChoice[B]",
+   "note": "",
+   "fp": false,
+   "cur": {
+    "refId": "B",
+    "en": "45 is the standard recommended age for annual screening for average-risk women.",
+    "zh": "45岁是一般风险女性进行年度筛查的标准建议年龄。"
+   },
+   "en": "The ACS recommends routine annual mammography beginning at age 45.",
+   "zh": "ACS 建议从 45 岁开始常规每年接受一次乳腺 X 线摄影筛查。"
+  },
+  {
+   "lane": "N",
+   "q": 3,
+   "id": "claude_a_mc_surgical_timeout_50",
+   "bank": "claude-canonical",
+   "verdict": "REPAIR",
+   "path": "rationale.byChoice[A]",
+   "note": "",
+   "fp": false,
+   "cur": {
+    "refId": "A",
+    "en": "Instrument counts are performed but are not the focus of the time-out; they occur at multiple points during and at the end of the procedure.",
+    "zh": "器械清点会进行，但不是暂停的关注点；它们在手术过程中和结束时的多个时间点进行。"
+   },
+   "en": "When surgical counts are indicated, establish a baseline before the procedure and repeat counts as required for the procedure and items used. Counting helps prevent retained items. The time-out focuses on confirming the patient, site and procedure.",
+   "zh": "需要清点手术物品时，应在手术开始前进行首次清点，建立基数，并根据手术和所用物品的要求再次清点。清点有助于防止物品遗留体内。手术暂停核查的重点是确认患者身份、手术部位和手术项目。"
+  },
+  {
+   "lane": "H",
+   "q": 50,
+   "id": "gpt_gap_jun12_or_transfusion_reaction_01",
+   "bank": "gpt-canonical",
+   "verdict": "HOLD",
+   "path": "options[C]",
+   "note": "",
+   "fp": true,
+   "cur": {
+    "id": "C",
+    "en": "Notify the prescribing provider and charge nurse of the suspected transfusion reaction.",
+    "zh": "通知开嘱医务人员和责任护士/护士长，说明疑似输血反应。"
+   },
+   "en": "Immediately notify the treating clinician, the charge nurse and the transfusion service of the suspected reaction.",
+   "zh": "立即将疑似输血反应报告给负责诊治的医师、带班护士和输血科。"
+  },
+  {
+   "lane": "H",
+   "q": 50,
+   "id": "gpt_gap_jun12_or_transfusion_reaction_01",
+   "bank": "gpt-canonical",
+   "verdict": "HOLD",
+   "path": "rationale.byChoice[C]",
+   "note": "",
+   "fp": false,
+   "cur": {
+    "refId": "C",
+    "en": "Provider and charge-nurse notification initiates urgent evaluation and unit-level response after the immediate safety actions are completed.",
+    "zh": "完成立即安全措施后通知医务人员和责任护士/护士长，可启动紧急评估和病区层面的处理。"
+   },
+   "en": "Urgent notification mobilizes clinical help and allows the transfusion service to coordinate the investigation while patient care continues.",
+   "zh": "立即报告可调动临床支援，并使输血科在患者接受持续救治的同时协调调查。"
+  },
+  {
+   "lane": "B",
+   "q": 30,
+   "id": "gpt_deepen_2026_06_22_sic_10",
+   "bank": "gpt-canonical",
+   "verdict": "REPAIR",
+   "path": "stem",
+   "note": "",
+   "fp": true,
+   "cur": {
+    "en": "The nurse observes a sterile urinary catheter insertion setup. Highlight the line that requires the nurse to stop and restart the sterile setup.",
+    "zh": "护士观察一次无菌导尿插管准备过程。请标出需要护士停止并重新建立无菌区的一行。"
+   },
+   "en": "The nurse observes preparation for sterile urinary catheter insertion. Highlight the line that shows a break in sterile technique.",
+   "zh": "护士观察无菌导尿术的准备过程。请标出违反无菌操作原则的一行。"
+  },
+  {
+   "lane": "B",
+   "q": 30,
+   "id": "gpt_deepen_2026_06_22_sic_10",
+   "bank": "gpt-canonical",
+   "verdict": "REPAIR",
+   "path": "rationale.correct",
+   "note": "",
+   "fp": false,
+   "cur": {
+    "en": "A sterile item that contacts the client's blanket is contaminated. The nurse should stop and obtain replacement sterile supplies rather than continue with the contaminated item.",
+    "zh": "无菌物品接触患者被子后即被污染。护士应停止操作并更换无菌物品，而不是继续使用被污染物品。"
+   },
+   "en": "The forceps are contaminated after touching the blanket. Pause and replace them with sterile forceps. Re-establish the sterile field if it has been contaminated or its sterility is uncertain.",
+   "zh": "镊子接触患者的被子后已被污染。应暂停操作，更换无菌镊。若无菌区受到污染或无法确认其无菌状态，应重新建立无菌区。"
+  },
+  {
+   "lane": "B",
+   "q": 4,
+   "id": "gpt_balance6a_2026_07_16_mx_discharge_planning_handoff_09",
+   "bank": "gpt-canonical",
+   "verdict": "REPAIR",
+   "path": "stem",
+   "note": "",
+   "fp": true,
+   "cur": {
+    "en": "A client will begin home enteral feeding with a pump. Classify each transition element as ready for discharge or unresolved.",
+    "zh": "一名患者将开始使用泵进行居家肠内营养。请将每项过渡要素分类为“已准备好出院”或“尚未解决”。"
+   },
+   "en": "Clients are preparing to start pump-assisted enteral feeding at home. Each row describes a separate situation. Classify only the discharge preparation described in that row as ready or unresolved.",
+   "zh": "患者准备在家中使用营养泵进行肠内营养。每行描述一个独立情境。请只判断该行所述的出院准备事项是“已准备好”还是“尚未解决”。"
+  },
+  {
+   "lane": "B",
+   "q": 49,
+   "id": "gen_psi_batch1_2",
+   "bank": "gemini-canonical",
+   "verdict": "REPAIR",
+   "path": "rationale.byChoice[B]",
+   "note": "",
+   "fp": false,
+   "cur": {
+    "refId": "B",
+    "en": "This is an example of sublimation or reaction formation, not displacement.",
+    "zh": "这是升华或反应形成的例子，不是转移。"
+   },
+   "en": "Becoming a counselor does not show the client directing feelings about the abuse toward a less threatening target. The career choice alone does not identify a defense mechanism.",
+   "zh": "成为咨询师并未表明患者把与受虐经历有关的情绪转向威胁较小的对象。仅凭职业选择无法判断其使用了哪种防御机制。"
+  },
+  {
+   "lane": "B",
+   "q": 49,
+   "id": "gen_psi_batch1_2",
+   "bank": "gemini-canonical",
+   "verdict": "REPAIR",
+   "path": "rationale.byChoice[D]",
+   "note": "(related, optional)",
+   "fp": false,
+   "cur": {
+    "refId": "D",
+    "en": "This is an example of rationalization.",
+    "zh": "这是合理化的例子。"
+   },
+   "en": "Blaming the teacher could be an attempt to justify the result. No transfer of feelings from one target to another is described.",
+   "zh": "归咎于老师可能是在为考试结果找理由。情境中没有描述把情绪从一个对象转向另一个对象的行为。"
+  },
+  {
+   "lane": "B",
+   "q": 49,
+   "id": "gen_psi_batch1_2",
+   "bank": "gemini-canonical",
+   "verdict": "REPAIR",
+   "path": "rationale.byChoice[E]",
+   "note": "(related, optional)",
+   "fp": false,
+   "cur": {
+    "refId": "E",
+    "en": "This is an example of sublimation (channeling negative energy into a socially acceptable activity).",
+    "zh": "这是升华的例子（将负能量转化为社会可接受的活动）。"
+   },
+   "en": "Running may help the teenager cope with distress. The example does not show the teenager taking those feelings out on another target.",
+   "zh": "跑步可能有助于青少年缓解烦恼。情境中没有显示其把这些情绪发泄到其他对象身上。"
+  },
+  {
+   "lane": "B",
+   "q": 51,
+   "id": "gemini_p7_06",
+   "bank": "gemini-canonical",
+   "verdict": "REPAIR",
+   "path": "dropdowns[1].options[o3]",
+   "note": "",
+   "fp": true,
+   "cur": {
+    "id": "o3",
+    "en": "Hypoglycemic Unawareness",
+    "zh": "无症状性低血糖"
+   },
+   "en": "Hypoglycemic Unawareness",
+   "zh": "低血糖感知受损"
+  },
+  {
+   "lane": "B",
+   "q": 51,
+   "id": "gemini_p7_06",
+   "bank": "gemini-canonical",
+   "verdict": "REPAIR",
+   "path": "dropdowns[2].options[o1]",
+   "note": "",
+   "fp": true,
+   "cur": {
+    "id": "o1",
+    "en": "vigorous fluid resuscitation",
+    "zh": "积极的液体复苏"
+   },
+   "en": "starting IV isotonic crystalloid replacement",
+   "zh": "开始静脉输注等渗晶体液补充血容量"
+  },
+  {
+   "lane": "B",
+   "q": 51,
+   "id": "gemini_p7_06",
+   "bank": "gemini-canonical",
+   "verdict": "REPAIR",
+   "path": "rationale.correct",
+   "note": "",
+   "fp": false,
+   "cur": {
+    "en": "HHS is characterized by high blood glucose (>600 mg/dL), dehydration, and lack of ketosis, typically seen in type 2 diabetes. Priority is fluid replacement to correct dehydration and hyperosmolality.",
+    "zh": "HHS 的特征是高血糖 (>600 mg/dL)、脱水且无酮症，通常见于 2 型糖尿病。首要任务是补液以纠正脱水和高渗透压。"
+   },
+   "en": "Severe hyperglycemia and dehydration with negative urine ketones suggest HHS. Diagnosis requires plasma glucose ≥600 mg/dL (33.3 mmol/L), hyperosmolality, no significant ketonemia and no metabolic acidosis. Check serum osmolality, blood beta-hydroxybutyrate, pH and bicarbonate. Start IV isotonic crystalloid as ordered and adjust the rate to the client's response, cardiac and kidney function, and changes in osmolality.",
+   "zh": "严重高血糖、脱水和尿酮体阴性提示高渗性高血糖状态（HHS）。确诊须同时满足血浆葡萄糖 ≥600 mg/dL（33.3 mmol/L）、血清渗透压升高、无显著酮血症且无代谢性酸中毒。应检查血清渗透压、血β-羟丁酸、pH 和碳酸氢根。遵医嘱开始静脉输注等渗晶体液，并根据患者反应、心肾功能及渗透压变化调整输液速度。"
+  },
+  {
+   "lane": "B",
+   "q": 51,
+   "id": "gemini_p7_06",
+   "bank": "gemini-canonical",
+   "verdict": "REPAIR",
+   "path": "testTakingStrategy",
+   "note": "",
+   "fp": false,
+   "cur": {
+    "en": "Contrast DKA (ketones present, lower glucose) with HHS (no ketones, extremely high glucose). Both require fluids, but HHS needs more volume.",
+    "zh": "对比 DKA（有酮体，血糖较低）和 HHS（无酮体，血糖极高）。两者都需要补液，但 HHS 需要更大的容量。"
+   },
+   "en": "Compare osmolality, ketones and acid–base status. A negative urine ketone test alone cannot rule out early DKA. Both conditions require individualized fluid replacement.",
+   "zh": "比较渗透压、酮体水平和酸碱状态。仅凭尿酮体阴性不能排除早期糖尿病酮症酸中毒。两种情况均需个体化补液。"
+  },
+  {
+   "lane": "H",
+   "q": 11,
+   "id": "gemini_c9_07",
+   "bank": "gemini-canonical",
+   "verdict": "HOLD",
+   "path": "stem",
+   "note": "",
+   "fp": true,
+   "cur": {
+    "en": "A nurse is triaging children at a school after a carbon monoxide leak. Which child should be seen first?",
+    "zh": "一处发生一氧化碳泄漏后，护士正在学校对儿童进行分诊。应该先看哪位儿童？"
+   },
+   "en": "After a carbon monoxide leak at a school, the children have been moved to safety. Emergency responders are providing oxygen. Which child needs the nurse’s immediate attention first?",
+   "zh": "学校发生一氧化碳泄漏后，儿童已转移至安全地点，急救人员正在为他们供氧。护士应最先评估哪名儿童？"
+  },
+  {
+   "lane": "H",
+   "q": 11,
+   "id": "gemini_c9_07",
+   "bank": "gemini-canonical",
+   "verdict": "HOLD",
+   "path": "options[A]",
+   "note": "",
+   "fp": true,
+   "cur": {
+    "id": "A",
+    "en": "A child with bright cherry-red lips and mucous membranes.",
+    "zh": "一位嘴唇和粘膜呈鲜艳樱桃红色的儿童。"
+   },
+   "en": "A child who is becoming difficult to arouse and has shallow respirations.",
+   "zh": "一名越来越难以唤醒且呼吸浅表的儿童。"
+  },
+  {
+   "lane": "H",
+   "q": 11,
+   "id": "gemini_c9_07",
+   "bank": "gemini-canonical",
+   "verdict": "HOLD",
+   "path": "options[C]",
+   "note": "",
+   "fp": true,
+   "cur": {
+    "id": "C",
+    "en": "A child who has a pulse oximetry reading of 98% on room air.",
+    "zh": "一位在室内空气下脉搏血氧仪读数为 98% 的儿童。"
+   },
+   "en": "An alert child breathing comfortably whose conventional pulse oximeter read 98% on room air before oxygen was started.",
+   "zh": "一名意识清醒、呼吸平稳的儿童，吸氧前在室内空气下用普通脉搏血氧仪测得的血氧饱和度为 98%。"
+  },
+  {
+   "lane": "H",
+   "q": 11,
+   "id": "gemini_c9_07",
+   "bank": "gemini-canonical",
+   "verdict": "HOLD",
+   "path": "rationale.correct",
+   "note": "",
+   "fp": false,
+   "cur": {
+    "en": "Cherry-red lips and mucous membranes indicate high levels of carboxyhemoglobin, reflecting severe carbon monoxide poisoning which is a life-threatening emergency.",
+    "zh": "樱桃红色的嘴唇和粘膜表示碳氧血红蛋白水平很高，反映了严重的一氧化碳中毒，这是一种危及生命的急症。"
+   },
+   "en": "Decreasing responsiveness and shallow breathing threaten airway protection and ventilation. Obtain immediate emergency airway support. All exposed children need prompt evaluation. A conventional pulse oximeter can give a falsely reassuring reading in CO poisoning.",
+   "zh": "意识反应减弱和呼吸浅表提示气道保护能力及通气可能受损。应立即呼叫紧急气道支援。所有暴露儿童均需尽快评估。一氧化碳中毒时，普通脉搏血氧仪的读数可能使人误以为氧合正常。"
+  },
+  {
+   "lane": "H",
+   "q": 11,
+   "id": "gemini_c9_07",
+   "bank": "gemini-canonical",
+   "verdict": "HOLD",
+   "path": "rationale.byChoice[A]",
+   "note": "",
+   "fp": false,
+   "cur": {
+    "refId": "A",
+    "en": "Cherry-red color is a classic sign of severe toxicity.",
+    "zh": "樱桃红色是严重毒性的典型征象。"
+   },
+   "en": "Reduced responsiveness and shallow breathing require immediate intervention.",
+   "zh": "反应减弱且呼吸浅表，需要立即干预。"
+  },
+  {
+   "lane": "H",
+   "q": 11,
+   "id": "gemini_c9_07",
+   "bank": "gemini-canonical",
+   "verdict": "HOLD",
+   "path": "rationale.byChoice[B]",
+   "note": "",
+   "fp": false,
+   "cur": {
+    "refId": "B",
+    "en": "Headache and fatigue are early, non-specific symptoms of mild exposure.",
+    "zh": "头痛和疲劳是轻度暴露的早期非特异性症状。"
+   },
+   "en": "Headache and fatigue require prompt assessment. They do not by themselves show a failing airway or inadequate breathing.",
+   "zh": "头痛和疲乏需要尽快评估。仅凭这些症状不能判断气道保护能力或通气已受损。"
+  },
+  {
+   "lane": "H",
+   "q": 11,
+   "id": "gemini_c9_07",
+   "bank": "gemini-canonical",
+   "verdict": "HOLD",
+   "path": "rationale.byChoice[D]",
+   "note": "",
+   "fp": false,
+   "cur": {
+    "refId": "D",
+    "en": "Loud crying indicates that the airway is patent and the child has respiratory effort.",
+    "zh": "大声哭泣表示气道通畅且孩子有呼吸努力。"
+   },
+   "en": "Crying shows airflow at that moment. Nausea and possible CO poisoning still require prompt assessment.",
+   "zh": "哭声说明当时有气流通过气道。恶心及可能的一氧化碳中毒仍需尽快评估。"
+  },
+  {
+   "lane": "H",
+   "q": 11,
+   "id": "gemini_c9_07",
+   "bank": "gemini-canonical",
+   "verdict": "HOLD",
+   "path": "testTakingStrategy",
+   "note": "",
+   "fp": false,
+   "cur": {
+    "en": "Know the classic signs of toxic exposures and understand the limitations of diagnostic tools like pulse oximetry in those contexts.",
+    "zh": "了解毒性暴露的典型征象，并理解脉搏血氧仪等诊断工具在这些背景下的局限性。"
+   },
+   "en": "Compare responsiveness and breathing first. Do not use skin color or a normal conventional pulse oximeter reading to grade CO poisoning.",
+   "zh": "先比较意识反应和呼吸情况。不要根据肤色或普通脉搏血氧仪的正常读数判断一氧化碳中毒的严重程度。"
+  },
+  {
+   "lane": "B",
+   "q": 44,
+   "id": "gemini_backfill_bt_legal_11",
+   "bank": "gemini-canonical",
+   "verdict": "REPAIR",
+   "path": "stem",
+   "note": "",
+   "fp": true,
+   "cur": {
+    "en": "A 45-year-old male client is admitted with active gastrointestinal bleeding. The client is alert, oriented, and competent, and he explicitly refuses a blood transfusion due to his religious beliefs. His family members are extremely angry and demand that the nurse administer the blood when the client falls asleep. Complete the diagram by selecting the most likely clinical condition, the two priority nursing actions, and the two clinical parameters to monitor.",
+    "zh": "一名 45 岁男性患者因活动性消化道出血入院。患者意识清醒、定向力正常、具有行为能力，并且由于宗教信仰，他明确拒绝输血。他的家属非常生气，并要求护士在患者睡着时给其输血。通过选择最可能的临床情况、两项优先护理措施和两个要监测的临床参数来完成图示。"
+   },
+   "en": "A 45-year-old man with active gastrointestinal bleeding has decision-making capacity and refuses a blood transfusion for religious reasons after discussing the risks. His family demands that the nurse give blood when he falls asleep. Select the ethical principle that governs this decision, two priority nursing actions and two aspects of care to monitor.",
+   "zh": "一名 45 岁男性患者有活动性消化道出血，具备医疗决策能力。了解风险后，他因宗教信仰拒绝输血。家属要求护士在他睡着时给他输血。请选择适用于本次决定的伦理原则、两项优先护理措施及两项需要监测的内容。"
+  },
+  {
+   "lane": "B",
+   "q": 44,
+   "id": "gemini_backfill_bt_legal_11",
+   "bank": "gemini-canonical",
+   "verdict": "REPAIR",
+   "path": "bowtie.condition.prompt",
+   "note": "",
+   "fp": true,
+   "cur": {
+    "en": "Most likely condition",
+    "zh": "最可能的疾病"
+   },
+   "en": "Governing ethical principle",
+   "zh": "适用的伦理原则"
+  },
+  {
+   "lane": "B",
+   "q": 44,
+   "id": "gemini_backfill_bt_legal_11",
+   "bank": "gemini-canonical",
+   "verdict": "REPAIR",
+   "path": "bowtie.actions.tokens[a1]",
+   "note": "(ZH only)",
+   "fp": true,
+   "cur": {
+    "id": "a1",
+    "en": "Respect the client's decision and withhold the blood transfusion",
+    "zh": "尊重患者的决定并扣留输血"
+   },
+   "en": "Respect the client's decision and withhold the blood transfusion",
+   "zh": "尊重患者的决定，不予输血"
+  },
+  {
+   "lane": "B",
+   "q": 44,
+   "id": "gemini_backfill_bt_legal_11",
+   "bank": "gemini-canonical",
+   "verdict": "REPAIR",
+   "path": "rationale.correct",
+   "note": "",
+   "fp": false,
+   "cur": {
+    "en": "An alert, oriented, and competent adult has the legal right to refuse any medical treatment, including life-saving therapies (blood transfusions), under the ethical principle of Autonomy. Implied consent does not apply because the client is competent and has explicitly expressed refusal. The family cannot provide substituted consent because the client currently possesses decisional capacity. The priority nursing actions are to respect the competent client's choice and withhold the transfusion, and document the refusal process, including the risk education (e.g., potential death) and provider notification. Giving blood against the client's competent refusal constitutes battery and is illegal. Family members have no legal authority to override a competent client's decision. Key parameters to monitor are the client's ongoing decisional capacity and freedom from family coercion, and physiological signs of hypoxia/bleeding to manage the patient's condition supportively. Family satisfaction and financial liability do not override the client's legal rights.",
+    "zh": "根据自主权的伦理原则，意识清醒、定向力正常且具有行为能力的成年人有权拒绝任何医疗处理，包括挽救生命的疗法（输血）。默示同意不适用，因为患者具有行为能力且已明确表示拒绝。家属不能提供替代同意书，因为患者目前具备决策能力。优先的护理措施是尊重具有行为能力的患者的选择并扣留输血，记录拒绝过程，包括风险教育（例如潜在的死亡）和医生通知。违背患者意愿给予输血构成殴打蓄意伤害且属于违法行为。家属无权推翻具有行为能力的患者的决定。要监测的关键参数包括患者持续的决策能力和免受家庭胁迫，以及缺氧/出血的生理征象以支持性地管理患者的病情。家属满意度和财务责任不能逾越患者的法律权利。"
+   },
+   "en": "Autonomy means a patient with decision-making capacity can refuse a transfusion even when bleeding is life-threatening. Respect the informed refusal, notify the treating team promptly and document the discussion and decision. Continue urgent care consistent with the patient’s wishes. Monitor bleeding, perfusion, capacity and freedom from pressure. Neither family insistence nor sleep overrides the refusal.",
+   "zh": "根据自主权原则，具备医疗决策能力的患者即使面临危及生命的出血，也有权拒绝输血。应尊重患者的知情决定，不予输血，立即通知治疗团队并记录沟通过程和决定。继续提供符合患者意愿的紧急救治。监测出血和灌注情况，评估决策能力及决定是否出于自愿。家属坚持要求输血或患者入睡都不能推翻其拒绝决定。"
+  },
+  {
+   "lane": "B",
+   "q": 44,
+   "id": "gemini_backfill_bt_legal_11",
+   "bank": "gemini-canonical",
+   "verdict": "REPAIR",
+   "path": "rationale.byChoice[c3]",
+   "note": "",
+   "fp": false,
+   "cur": {
+    "refId": "c3",
+    "en": "Substituted decision-making by a surrogate or family only becomes active if the client has been declared legally or clinically incompetent.",
+    "zh": "仅当患者被宣布法律上或临床上失去决策能力时，代理人或家属的替代决策才生效。"
+   },
+   "en": "This patient can decide. Family members cannot override his informed refusal.",
+   "zh": "患者具备决策能力，家属无权推翻其知情拒绝。"
+  },
+  {
+   "lane": "B",
+   "q": 44,
+   "id": "gemini_backfill_bt_legal_11",
+   "bank": "gemini-canonical",
+   "verdict": "REPAIR",
+   "path": "rationale.byChoice[a2]",
+   "note": "",
+   "fp": false,
+   "cur": {
+    "refId": "a2",
+    "en": "Properly documenting the refusal process, risk education, and the signed refusal release form is a legal necessity.",
+    "zh": "妥善记录拒绝过程、风险教育和签署的拒绝声明表是一项法律必要性。"
+   },
+   "en": "Document the risks, alternatives, patient’s decision and team notification. Follow local requirements for forms.",
+   "zh": "记录风险、替代方案、患者的决定和通知团队的情况。按当地要求办理相关表单。"
+  },
+  {
+   "lane": "B",
+   "q": 44,
+   "id": "gemini_backfill_bt_legal_11",
+   "bank": "gemini-canonical",
+   "verdict": "REPAIR",
+   "path": "rationale.byChoice[a3]",
+   "note": "",
+   "fp": false,
+   "cur": {
+    "refId": "a3",
+    "en": "Administering a blood transfusion covertly or against the client's written refusal is battery, a civil and criminal offense.",
+    "zh": "暗中或违背患者书面拒绝给予输血构成殴打蓄意伤害，属于民事和刑事违法行为。"
+   },
+   "en": "Giving blood secretly while the patient sleeps violates his explicit refusal.",
+   "zh": "患者入睡后暗中输血，违背了他明确表达的拒绝意愿。"
+  },
+  {
+   "lane": "B",
+   "q": 44,
+   "id": "gemini_backfill_bt_legal_11",
+   "bank": "gemini-canonical",
+   "verdict": "REPAIR",
+   "path": "testTakingStrategy",
+   "note": "",
+   "fp": false,
+   "cur": {
+    "en": "Understand patient rights and ethics. A competent client's right of autonomy is superior to family demands and physician wishes. Identify withholding transfusion and documenting risks/refusal as correct actions. Choose monitoring parameters that evaluate cognitive capacity and bleeding symptoms. Reject family override or covert administration.",
+    "zh": "理解患者权利和伦理。有能力患者的自主权高于家属的要求和医生的意愿。确定扣留输血并记录风险/拒绝是正确的措施。选择评估认知能力和出血症状的监测参数。拒绝家属推翻决定或暗中给药。"
+   },
+   "en": "Identify who can make this decision and what the patient has chosen. Continue appropriate care while respecting the refusal.",
+   "zh": "明确谁有权作出本次决定及患者本人的选择。尊重患者拒绝输血的决定，同时继续提供适当照护。"
+  },
+  {
+   "lane": "B",
+   "q": 44,
+   "id": "gemini_backfill_bt_legal_11",
+   "bank": "gemini-canonical",
+   "verdict": "REPAIR",
+   "path": "glossary[battery].termZh",
+   "note": "(ZH only)",
+   "fp": false,
+   "cur": "殴打/蓄意伤害",
+   "en": "battery",
+   "zh": "未经同意的侵害性身体接触"
+  },
+  {
+   "lane": "B",
+   "q": 44,
+   "id": "gemini_backfill_bt_legal_11",
+   "bank": "gemini-canonical",
+   "verdict": "REPAIR",
+   "path": "glossary[battery].defZh",
+   "note": "(ZH only)",
+   "fp": false,
+   "cur": "法律术语，指未经患者同意而对患者身体进行的蓄意和非法接触（如在患者拒绝时给其输液/输血）。",
+   "en": "battery",
+   "zh": "侵权法概念，指故意在未经同意、又无其他合法依据的情况下，对他人实施有害或冒犯性的身体接触。"
+  },
+  {
+   "lane": "O",
+   "q": 45,
+   "id": "gemini_gap_hl_legal_ethics_05",
+   "bank": "gemini-canonical",
+   "verdict": "REPAIR",
+   "path": "highlight.segments[s3]",
+   "note": "",
+   "fp": true,
+   "cur": {
+    "id": "s3",
+    "en": "Places bed rails up (2 side rails) for a client who is identified as a high fall risk.",
+    "zh": "为被确定为跌倒高危的患者拉起双侧床栏（2个侧栏）。",
+    "selectable": true
+   },
+   "en": "Uses two upper side rails to assist repositioning after assessing the client. The client can still leave the bed freely.",
+   "zh": "评估患者后，升起床头两侧的床栏以协助变换体位。患者仍可自由下床。"
+  },
+  {
+   "lane": "O",
+   "q": 45,
+   "id": "gemini_gap_hl_legal_ethics_05",
+   "bank": "gemini-canonical",
+   "verdict": "REPAIR",
+   "path": "highlight.segments[s5]",
+   "note": "",
+   "fp": true,
+   "cur": {
+    "id": "s5",
+    "en": "Withholds a dose of digoxin because the client's apical pulse is 52 bpm, and documents the rationale.",
+    "zh": "由于患者心尖率为 52次/分而暂停给予一剂地高辛，并记录了理由。",
+    "selectable": true
+   },
+   "en": "Withholds digoxin under the prescribed hold parameters when the apical pulse is 52 beats/min, notifies the prescriber and documents the findings and action.",
+   "zh": "患者心尖脉率为 52 次/分，符合医嘱规定的暂停给药条件。护士暂缓给予地高辛，通知开方医师并记录评估结果及处置。"
+  },
+  {
+   "lane": "O",
+   "q": 45,
+   "id": "gemini_gap_hl_legal_ethics_05",
+   "bank": "gemini-canonical",
+   "verdict": "REPAIR",
+   "path": "rationale.correct",
+   "note": "",
+   "fp": false,
+   "cur": {
+    "en": "Hiding medication in applesauce without consent or a prescription (s2) is battery and chemical restraint, which violates patient rights. Threatening a client with restraints to control their behavior (s4) is assault (causing apprehension of harmful contact). Failing to document a client's fall (s6) is negligence and falsification of medical records, which compromises safety. Placing two bed rails up for safety (s3) is a standard fall prevention measure and is not a restraint (four rails would be). Withholding digoxin based on parameters and documenting it (s5) is correct nursing practice.",
+    "zh": "在没有同意或处方的情况下将药物藏在苹果酱中 (s2) 是殴打（蓄意伤害）和化学约束，这侵犯了患者的权利。威胁患者使用约束以控制其行为 (s4) 是威胁（引起对有害接触的恐惧）。未能记录患者的跌倒 (s6) 是疏忽和伪造医疗记录，这危害了安全。拉起两个床栏进行安全防护 (s3) 是标准的跌倒预防措施，不属于约束（四个栏才属于）。根据参数暂停使用地高辛并予以记录 (s5) 是正确的护理操作。"
+   },
+   "en": "Giving an unordered sedative despite refusal violates the client’s rights. Threatening restraint to silence a call light is coercive. A fall requires assessment and clinical documentation even without obvious injury. The rails here assist repositioning and allow exit. The digoxin dose is held under the prescribed parameters.",
+   "zh": "患者已拒绝用药，仍暗中给予未经医嘱开立的镇静药，侵犯了患者的权利。以约束威胁患者停止按呼叫铃属于胁迫。跌倒后即使没有明显损伤，也须评估并在病历中记录。本例床栏用于协助变换体位，患者可自由下床。地高辛按医嘱规定的条件暂缓给予。"
+  },
+  {
+   "lane": "O",
+   "q": 45,
+   "id": "gemini_gap_hl_legal_ethics_05",
+   "bank": "gemini-canonical",
+   "verdict": "REPAIR",
+   "path": "rationale.byChoice[s2]",
+   "note": "",
+   "fp": false,
+   "cur": {
+    "refId": "s2",
+    "en": "Giving a drug covertly without prescription or consent constitutes chemical restraint and battery.",
+    "zh": "在无处方或同意的情况下隐蔽给药构成了化学约束和蓄意伤害。"
+   },
+   "en": "Hiding the sedative bypasses refusal and the medication order process.",
+   "zh": "把镇静药藏在食物中，既违背患者的拒绝意愿，也违反给药医嘱要求。"
+  },
+  {
+   "lane": "O",
+   "q": 45,
+   "id": "gemini_gap_hl_legal_ethics_05",
+   "bank": "gemini-canonical",
+   "verdict": "REPAIR",
+   "path": "rationale.byChoice[s3]",
+   "note": "",
+   "fp": false,
+   "cur": {
+    "refId": "s3",
+    "en": "Using 2 side rails is a standard safety measure, not a restraint, as it leaves an open exit for the client.",
+    "zh": "拉起2个侧栏是一项标准安全措施，并非约束，因为它为患者留出了开放的出口。"
+   },
+   "en": "Assess what the rails do for this client. Here they assist movement without blocking exit.",
+   "zh": "应评估床栏对这名患者的实际作用。本例床栏协助患者活动，未阻碍其下床。"
+  },
+  {
+   "lane": "O",
+   "q": 45,
+   "id": "gemini_gap_hl_legal_ethics_05",
+   "bank": "gemini-canonical",
+   "verdict": "REPAIR",
+   "path": "rationale.byChoice[s4]",
+   "note": "",
+   "fp": false,
+   "cur": {
+    "refId": "s4",
+    "en": "Threatening physical restraint constitutes assault, causing psychological intimidation.",
+    "zh": "威胁进行躯体约束构成了人身威胁，会造成心理恐吓。"
+   },
+   "en": "Restraints must never be used to intimidate a client into stopping requests for help.",
+   "zh": "绝不能以约束恐吓患者，使其停止求助。"
+  },
+  {
+   "lane": "O",
+   "q": 45,
+   "id": "gemini_gap_hl_legal_ethics_05",
+   "bank": "gemini-canonical",
+   "verdict": "REPAIR",
+   "path": "rationale.byChoice[s5]",
+   "note": "",
+   "fp": false,
+   "cur": {
+    "refId": "s5",
+    "en": "Holding a medication based on clinical parameters (pulse <60 for digoxin) and documenting the action is correct.",
+    "zh": "根据临床参数暂停给药（地高辛心率 <60）并记录该行动是正确的。"
+   },
+   "en": "The nurse follows the prescribed hold parameters, communicates the finding and documents the action.",
+   "zh": "护士遵照医嘱规定的暂停给药条件处理，报告评估结果并记录处置。"
+  },
+  {
+   "lane": "O",
+   "q": 45,
+   "id": "gemini_gap_hl_legal_ethics_05",
+   "bank": "gemini-canonical",
+   "verdict": "REPAIR",
+   "path": "rationale.byChoice[s6]",
+   "note": "",
+   "fp": false,
+   "cur": {
+    "refId": "s6",
+    "en": "All client falls must be documented in the medical record and incident report to ensure proper medical surveillance, even if no injury is apparent.",
+    "zh": "所有患者跌倒都必须记录在病历和事件报告中，以确保进行适当的医学监测，即使没有明显的伤害。"
+   },
+   "en": "Assess the client and document the fall, findings and care in the clinical record. Complete the separate safety report according to facility policy.",
+   "zh": "评估患者，在病历中记录跌倒经过、评估结果及护理措施。按机构规定另行填写安全事件报告。"
+  },
+  {
+   "lane": "O",
+   "q": 45,
+   "id": "gemini_gap_hl_legal_ethics_05",
+   "bank": "gemini-canonical",
+   "verdict": "REPAIR",
+   "path": "testTakingStrategy",
+   "note": "",
+   "fp": false,
+   "cur": {
+    "en": "Understand definitions of legal torts: Assault is a threat of contact; Battery is unauthorized physical contact (like covert drugging); Negligence is failure to perform duty (like undocumented falls). Select these tort violations.",
+    "zh": "理解法律侵权行为的定义：威胁 (Assault) 是对接触的威胁；伤害 (Battery) 是未经授权的身体接触（如隐蔽给药）；疏忽 (Negligence) 是未能履行职责（如未记录跌倒）。选择这些侵权行为。"
+   },
+   "en": "Check consent, orders, the actual effect of any restriction and the duty to document care.",
+   "zh": "核实患者意愿和医嘱，判断限制措施的实际作用，并检查是否履行护理记录义务。"
+  },
+  {
+   "lane": "O",
+   "q": 45,
+   "id": "gemini_gap_hl_legal_ethics_05",
+   "bank": "gemini-canonical",
+   "verdict": "REPAIR",
+   "path": "glossary[battery].termZh",
+   "note": "(ZH only)",
+   "fp": false,
+   "cur": "殴打（蓄意伤害）",
+   "en": "battery",
+   "zh": "未经同意的侵害性身体接触"
+  },
+  {
+   "lane": "K",
+   "q": 26,
+   "id": "gemini_jun05_b_fib_fluid_03",
+   "bank": "gemini-canonical",
+   "verdict": "REPAIR",
+   "path": "stem",
+   "note": "",
+   "fp": true,
+   "cur": {
+    "en": "During an 8-hour shift, a client with acute kidney injury has the following intake and output: IV normal saline at 75 mL/hr for 8 hours, 200 mL of oral water with medications, and 150 mL of urine output. Calculate the client's fluid balance in mL (express as a positive number).",
+    "zh": "在8小时的班次内，一名急性肾损伤患者的入量和出量如下：静脉滴注生理盐水 75 mL/小时共8小时，随药口服水 200 mL，尿量 150 mL。计算患者的液体平衡量（以毫升为单位，用正数表示）。"
+   },
+   "en": "During an 8-hour shift, a client with acute kidney injury receives IV normal saline at 75 mL/hr for 8 hours and drinks 200 mL of water with medications. Urine output is 150 mL. What is the client’s net fluid balance in mL for this shift?",
+   "zh": "一名急性肾损伤患者在 8 小时班次内以 75 mL/hr 静脉滴注生理盐水共 8 小时，服药时饮水 200 mL，尿量为 150 mL。该班次内患者的液体净平衡量是多少 mL？"
+  },
+  {
+   "lane": "H",
+   "q": 28,
+   "id": "gpt_fmtgap_2026_07_14_bt_ect_recovery_03",
+   "bank": "gpt-canonical",
+   "verdict": "HOLD",
+   "path": "bowtie.actions.tokens[a_food_now]",
+   "note": "(owner candidate only)",
+   "fp": true,
+   "cur": {
+    "id": "a_food_now",
+    "en": "Offer food before confirming recovery of protective reflexes",
+    "zh": "在确认保护性反射恢复前提供食物"
+   },
+   "en": "Offer the client a snack now",
+   "zh": "现在给患者提供点心"
+  },
+  {
+   "lane": "K",
+   "q": 31,
+   "id": "gap_50_ppt_02",
+   "bank": "gemini-canonical",
+   "verdict": "REPAIR",
+   "path": "stem",
+   "note": "",
+   "fp": true,
+   "cur": {
+    "en": "A nurse retrieves and prepares a client's oral medication in the medication room, then takes it to the client's bedside to administer it. Place the nurse's actions in order.",
+    "zh": "护士在药物准备室取出并准备一名患者的口服药物，然后将药物带到患者床边给药。请按顺序排列护士的行动。"
+   },
+   "en": "The unit uses a three-check process for oral medications prepared in the medication room and given at the bedside. Place the listed nursing actions in order.",
+   "zh": "本病区对在配药室准备、在床旁给予的口服药实行三次核对。请将所列护理操作按顺序排列。"
+  },
+  {
+   "lane": "C",
+   "q": 31,
+   "id": "gap_50_ppt_02",
+   "bank": "gemini-canonical",
+   "verdict": "REPAIR",
+   "path": "rationale.byChoice[A]",
+   "note": "",
+   "fp": false,
+   "cur": {
+    "refId": "A",
+    "en": "The first check occurs during retrieval from the automated dispensing cabinet.",
+    "zh": "第一次核对发生在从自动配药柜中取出药物时。"
+   },
+   "en": "Compare the label with the MAR when selecting the medication from storage.",
+   "zh": "从存放处取药时，将药品标签与给药记录单核对。"
+  },
+  {
+   "lane": "C",
+   "q": 31,
+   "id": "gap_50_ppt_02",
+   "bank": "gemini-canonical",
+   "verdict": "REPAIR",
+   "path": "rationale.byChoice[B]",
+   "note": "",
+   "fp": false,
+   "cur": {
+    "refId": "B",
+    "en": "The second check occurs during measurement/pouring of the drug.",
+    "zh": "第二次核对发生在测量/倾倒药物的过程中。"
+   },
+   "en": "Check the label against the MAR again while preparing the dose.",
+   "zh": "准备所需剂量时，再次将药品标签与给药记录单核对。"
+  },
+  {
+   "lane": "C",
+   "q": 38,
+   "id": "gpt_format11a_acute_primary_angle_closure",
+   "bank": "gpt-canonical",
+   "verdict": "REPAIR",
+   "path": "rationale.byChoice[q2p4]",
+   "note": "",
+   "fp": false,
+   "cur": {
+    "refId": "q2p4",
+    "en": "A chronic eyeglass prescription does not track acute pressure reduction or systemic response.",
+    "zh": "慢性眼镜处方不能追踪急性眼压下降或全身反应。"
+   },
+   "en": "Eyeglass prescription strength does not show whether eye pressure is falling or how the client is tolerating treatment.",
+   "zh": "眼镜度数不能反映眼压是否正在下降，也不能反映患者对治疗的耐受情况。"
+  },
+  {
+   "lane": "K",
+   "q": 38,
+   "id": "gpt_format11a_acute_primary_angle_closure",
+   "bank": "gpt-canonical",
+   "verdict": "REPAIR",
+   "path": "stem",
+   "note": "(owner cue candidate only)",
+   "fp": true,
+   "cur": {
+    "en": "A client develops abrupt severe right-eye pain, blurred vision with colored halos, frontal headache, nausea, and vomiting. The right cornea is hazy, the pupil is fixed in a mid-dilated position, and the anterior chamber appears shallow. Visual acuity is markedly reduced and intraocular pressure is 54 mm Hg in the right eye and 16 mm Hg in the left. The emergency ophthalmology plan authorizes immediate pressure-lowering treatment and urgent definitive evaluation. Complete the bow-tie.",
+    "zh": "一名患者突然出现右眼剧痛、视物模糊伴彩色光晕、额部头痛、恶心和呕吐。右侧角膜混浊，瞳孔固定于中度散大位，前房看起来较浅。右眼视力明显下降，眼压为 54 mm Hg；左眼眼压为 16 mm Hg。眼科急诊方案已授权立即降低眼压治疗并进行紧急确定性评估。请完成蝴蝶结题。"
+   },
+   "en": "A client develops abrupt severe right-eye pain, blurred vision with colored halos, frontal headache, nausea, and vomiting. The right cornea is hazy, the pupil is fixed in a mid-dilated position, and the anterior chamber appears shallow. Visual acuity is markedly reduced and intraocular pressure is 54 mm Hg in the right eye and 16 mm Hg in the left. An emergency medication order is in place. Complete the bow-tie.",
+   "zh": "一名患者突然出现右眼剧痛、视物模糊伴彩色光晕、额部头痛、恶心和呕吐。右侧角膜混浊，瞳孔固定于中度散大位，前房看起来较浅。右眼视力明显下降，眼压为 54 mm Hg，左眼眼压为 16 mm Hg。已开立急诊用药医嘱。请完成蝴蝶结题。"
+  },
+  {
+   "lane": "H",
+   "q": 39,
+   "id": "gpt_fmtgap_2026_07_14_fib_suicide_direct_13",
+   "bank": "gpt-canonical",
+   "verdict": "HOLD",
+   "path": "glossary[suicide].defZh",
+   "note": "(ZH only, independent of hold)",
+   "fp": false,
+   "cur": "故意结束自己生命的行为或意图。",
+   "en": "suicide",
+   "zh": "因有意结束自己生命而实施自我伤害行为并导致死亡。"
+  },
+  {
+   "lane": "C",
+   "q": 2,
+   "id": "trad_batchD_21",
+   "bank": "gemini-canonical",
+   "verdict": "REPAIR",
+   "path": "rationale.byChoice[A]",
+   "note": "",
+   "fp": false,
+   "cur": {
+    "refId": "A",
+    "en": "Canned soups are notoriously high in sodium as a preservative.",
+    "zh": "众所周知，罐装汤中作为防腐剂的钠含量很高。"
+   },
+   "en": "Many canned soups are high in sodium. Compare the sodium per serving on the labels.",
+   "zh": "许多罐装汤的钠含量较高。应比较食品标签上标明的每份钠含量。"
+  },
+  {
+   "lane": "C",
+   "q": 2,
+   "id": "trad_batchD_21",
+   "bank": "gemini-canonical",
+   "verdict": "REPAIR",
+   "path": "testTakingStrategy",
+   "note": "",
+   "fp": false,
+   "cur": {
+    "en": "Remember: Fresh is best for low sodium. Avoid anything in a can, smoked, or cured.",
+    "zh": "记住：低钠饮食中新鲜的最好。避免任何罐装、熏制或腌制的食品。"
+   },
+   "en": "Consider added salt and compare sodium per serving. Fresh fish prepared without added salt and lower-sodium canned foods can both fit a low-sodium diet.",
+   "zh": "注意添加的盐，并比较每份食物的钠含量。不加盐烹制的新鲜鱼类和低钠罐装食品都可纳入低钠饮食。"
+  },
+  {
+   "lane": "C",
+   "q": 5,
+   "id": "gemini_backfill_hl_physadapt_12",
+   "bank": "gemini-canonical",
+   "verdict": "REPAIR",
+   "path": "highlight.segments[s2]",
+   "note": "",
+   "fp": true,
+   "cur": {
+    "id": "s2",
+    "en": "The client is obtunded, responding only to painful stimuli.",
+    "zh": "患者处于嗜睡/昏迷状态，仅对疼痛刺激有反应。",
+    "selectable": true
+   },
+   "en": "The client responds only to painful stimuli.",
+   "zh": "患者仅对疼痛刺激有反应。"
+  },
+  {
+   "lane": "C",
+   "q": 5,
+   "id": "gemini_backfill_hl_physadapt_12",
+   "bank": "gemini-canonical",
+   "verdict": "REPAIR",
+   "path": "rationale.correct",
+   "note": "",
+   "fp": false,
+   "cur": {
+    "en": "The client is exhibiting clinical cues indicating myxedema coma, a life-threatening crisis of severe hypothyroidism. Key signs of this emergency include: 1) Altered mental status (s2: obtundation), indicating severe neurological slowdown. 2) Profound hypothermia (s3: 93.8 °F (34.3 °C)), indicating failed thermoregulation. 3) Cardiovascular collapse (s4: hypotension and bradycardia), indicating severe myocardial depression. 4) Respiratory failure (s5: bradypnea and hypoxia), which requires immediate supportive mechanical ventilation. Generalized non-pitting edema (s6: myxedema) is a classic finding of chronic hypothyroidism, but is not a life-threatening crisis indicator itself. The thyroidectomy scar (s7) is an expected chronic post-surgical finding that confirms the history but is not a clinical manifestation of acute crisis.",
+    "zh": "该患者表现出指示粘液性水肿昏迷的临床征象，这是一种由严重甲状腺功能减退症引起的危及生命的危机。此项紧急情况的关键征象包括：1) 精神状态改变（s2：嗜睡/昏迷），表明严重的神经系统减缓。2) 严重低温（s3：93.8 °F (34.3 °C)），表明温控功能失效。3) 心血管崩溃（s4：低血压和心动过缓），表明心肌受抑制严重。4) 呼吸衰竭（s5：呼吸过缓和缺氧），这需要立即进行辅助性机械通气。全身非凹陷性水肿（s6：粘液性水肿）是慢性甲状腺功能减退症的经典表现，但其本身并不是危及生命的危象指标。甲状腺切除术瘢痕（s7）是预期的慢性术后发现，可证实病史，但不是急性危象的临床表现。"
+   },
+   "en": "This pattern suggests myxedema coma. Responding only to pain, hypothermia, hypotension with marked bradycardia, and shallow breathing with severe hypoxemia indicate acute decompensation. Protect the airway and support ventilation and circulation immediately. Nonpitting edema of the face and hands and the old neck scar do not by themselves show acute deterioration.",
+   "zh": "这些表现提示黏液性水肿昏迷。仅对疼痛刺激有反应、低体温、低血压伴明显心动过缓，以及呼吸浅表伴严重低氧血症，均提示急性失代偿。应立即保护气道并支持通气和循环。面部和双手的非凹陷性水肿及颈部旧瘢痕本身不能说明病情急剧恶化。"
+  },
+  {
+   "lane": "C",
+   "q": 5,
+   "id": "gemini_backfill_hl_physadapt_12",
+   "bank": "gemini-canonical",
+   "verdict": "REPAIR",
+   "path": "rationale.byChoice[s2]",
+   "note": "",
+   "fp": false,
+   "cur": {
+    "refId": "s2",
+    "en": "Obtunded mental status is a critical indicator of central nervous system depressant effects in myxedema coma, requiring airway protection.",
+    "zh": "嗜睡/昏迷状态是粘液性水肿昏迷中中枢神经系统受抑制的关键指标，需要进行气道保护。"
+   },
+   "en": "Responding only to pain indicates severely impaired consciousness and raises concern about airway protection.",
+   "zh": "仅对疼痛刺激有反应，提示意识严重受损，须警惕气道保护能力不足。"
+  },
+  {
+   "lane": "C",
+   "q": 5,
+   "id": "gemini_backfill_hl_physadapt_12",
+   "bank": "gemini-canonical",
+   "verdict": "REPAIR",
+   "path": "testTakingStrategy",
+   "note": "",
+   "fp": false,
+   "cur": {
+    "en": "Differentiate between chronic baseline features of severe hypothyroidism (like non-pitting edema and a surgical scar) and acute, life-threatening symptoms of myxedema coma requiring emergency stabilization (obtunded mental status, profound hypothermia, cardiovascular collapse, and respiratory failure/hypoventilation).",
+    "zh": "区分严重甲状腺功能减退症的慢性基线特征（如非凹陷性水肿和手术瘢痕）与需要紧急稳定治疗的粘液性水肿昏迷急性、危及生命的症状（嗜睡/昏迷状态、严重低温、心血管崩溃和呼吸衰竭/呼吸过缓）。"
+   },
+   "en": "Distinguish changes in consciousness, temperature, breathing and circulation that require emergency support from longstanding physical findings.",
+   "zh": "区分需要紧急支持的意识、体温、呼吸和循环异常与长期存在的体征。"
+  },
+  {
+   "lane": "C",
+   "q": 5,
+   "id": "gemini_backfill_hl_physadapt_12",
+   "bank": "gemini-canonical",
+   "verdict": "REPAIR",
+   "path": "glossary[obtunded].termZh",
+   "note": "(ZH only)",
+   "fp": false,
+   "cur": "嗜睡/钝感",
+   "en": "obtunded",
+   "zh": "意识迟钝"
+  },
+  {
+   "lane": "C",
+   "q": 5,
+   "id": "gemini_backfill_hl_physadapt_12",
+   "bank": "gemini-canonical",
+   "verdict": "REPAIR",
+   "path": "glossary[obtunded].defZh",
+   "note": "(ZH only)",
+   "fp": false,
+   "cur": "一种意识水平下降的状态，患者对周围环境的感知和反应明显降低，通常仅对疼痛等强刺激有反应。",
+   "en": "obtunded",
+   "zh": "意识清晰度下降，对外界刺激的反应迟缓。评估时应具体记录患者对何种刺激有何反应。"
+  },
+  {
+   "lane": "C",
+   "q": 6,
+   "id": "gemini_jun05_b_cloze_geriatric_16",
+   "bank": "gemini-canonical",
+   "verdict": "REPAIR",
+   "path": "rationale.byChoice[1]",
+   "note": "",
+   "fp": false,
+   "cur": {
+    "refId": "1",
+    "en": "Loose rugs slide easily underfoot, making them a top cause of falls at home.",
+    "zh": "松散的地毯极易在脚下滑动，是家庭跌倒的首要原因。"
+   },
+   "en": "Loose rugs can slip underfoot or cause someone to trip, increasing the risk of falls at home.",
+   "zh": "未固定的小地毯容易滑动或绊倒人，增加居家跌倒风险。"
+  },
+  {
+   "lane": "H",
+   "q": 10,
+   "id": "gpt_visual_smoke_2026_06_12_fib_medlabel_heparin_rate_07",
+   "bank": "gpt-canonical",
+   "verdict": "HOLD",
+   "path": "blanks[b1].prompt",
+   "note": "(owner alternative only)",
+   "fp": true,
+   "cur": {
+    "en": "mL/hr",
+    "zh": "mL/hr"
+   },
+   "en": "Infusion pump rate",
+   "zh": "输液泵速度"
+  },
+  {
+   "lane": "C",
+   "q": 13,
+   "id": "gemini_ppt_ngn_2026_06_22_q7",
+   "bank": "gemini-canonical",
+   "verdict": "REPAIR",
+   "path": "stem",
+   "note": "",
+   "fp": true,
+   "cur": {
+    "en": "A client with persistent asthma is prescribed fluticasone propionate by metered-dose inhaler daily. The nurse is teaching the client about self-administration and side effect prevention.",
+    "zh": "一名持续性哮喘患者开具了每日使用定量吸入器吸入丙酸氟替卡松的医嘱。护士正在指导患者自我给药以及预防副作用。"
+   },
+   "en": "A client with persistent asthma is prescribed regular use of a fluticasone propionate metered-dose inhaler. The nurse is teaching the client how to use it and reduce side effects.",
+   "zh": "一名持续性哮喘患者需遵医嘱定期使用丙酸氟替卡松定量吸入器。护士正在指导患者如何使用吸入器并减少不良反应。"
+  },
+  {
+   "lane": "C",
+   "q": 13,
+   "id": "gemini_ppt_ngn_2026_06_22_q7",
+   "bank": "gemini-canonical",
+   "verdict": "REPAIR",
+   "path": "rationale.correct",
+   "note": "",
+   "fp": false,
+   "cur": {
+    "en": "Fluticasone is an inhaled corticosteroid. Local deposition of the steroid in the oral cavity can suppress local immunity, leading to the overgrowth of Candida albicans (oral thrush). Rinsing the mouth thoroughly with water and spitting it out after each use removes residual medication from the oral mucosa, preventing thrush. Swallowing the water or remaining particles increases systemic absorption and side effects. Eating/drinking restrictions are not required.",
+    "zh": "氟替卡松是一种吸入性皮质类固醇。类固醇在口腔内的局部沉积会抑制局部免疫，导致白色念珠菌过度生长（鹅口疮）。每次使用后用水彻底漱口并吐出，可以清除口腔粘膜上残留的药物，从而预防鹅口疮。吞下水或残留颗粒会增加全身吸收和副作用。不需要限制进食/饮水。"
+   },
+   "en": "Fluticasone is an inhaled corticosteroid. Medicine left in the mouth and throat can increase the risk of thrush. After each use, rinse with water and spit it out to reduce that risk. A two-hour restriction on food or drink is unnecessary.",
+   "zh": "氟替卡松是一种吸入性糖皮质激素。残留在口咽部的药物可增加鹅口疮风险。每次吸入后用清水漱口并吐出漱口水，可降低这一风险。无需禁食禁饮两小时。"
+  },
+  {
+   "lane": "C",
+   "q": 13,
+   "id": "gemini_ppt_ngn_2026_06_22_q7",
+   "bank": "gemini-canonical",
+   "verdict": "REPAIR",
+   "path": "rationale.byChoice[2]",
+   "note": "",
+   "fp": false,
+   "cur": {
+    "refId": "2",
+    "en": "Rinsing and spitting removes active steroid residue from the mouth, preventing fungal growth and reducing systemic absorption.",
+    "zh": "漱口并吐出可清除口腔内活性类固醇残留，防止真菌生长并减少全身吸收。"
+   },
+   "en": "Rinse and spit to remove residual medication from the mouth and help reduce the risk of thrush.",
+   "zh": "漱口并吐出漱口水可清除口腔内残留的药物，有助于降低鹅口疮风险。"
+  },
+  {
+   "lane": "C",
+   "q": 15,
+   "id": "ekg_b5_sata_08",
+   "bank": "visual-canonical",
+   "verdict": "REPAIR",
+   "path": "glossary[cardiac tamponade].defZh",
+   "note": "(ZH only)",
+   "fp": false,
+   "cur": "大量心包积液使心包腔内压力急剧升高，压迫心脏限制其舒张和充盈的危重状态",
+   "en": "cardiac tamponade",
+   "zh": "心包内压力升高使心脏舒张期充盈受限、心排血量下降的危重状态。积液迅速增加时，即使积液量不大也可能发生。"
+  },
+  {
+   "lane": "C",
+   "q": 15,
+   "id": "ekg_b5_sata_08",
+   "bank": "visual-canonical",
+   "verdict": "REPAIR",
+   "path": "rationale.byChoice[C]",
+   "note": "(precision, optional)",
+   "fp": false,
+   "cur": {
+    "refId": "C",
+    "en": "Correct. Hypotension with narrow pulse pressure is part of Beck's Triad, caused by severely decreased stroke volume and cardiac output.",
+    "zh": "正确。低血压伴脉压变窄是贝克三联征的一部分，由心搏出量和心输出量严重减少引起。"
+   },
+   "en": "Hypotension is part of Beck’s triad. As stroke volume falls, pulse pressure may narrow.",
+   "zh": "低血压是贝克三联征之一。每搏量下降时，脉压可能变窄。"
+  },
+  {
+   "lane": "C",
+   "q": 17,
+   "id": "gpt_format15_cardiac_tamponade_bowtie",
+   "bank": "gpt-canonical",
+   "verdict": "REPAIR",
+   "path": "rationale.correct",
+   "note": "",
+   "fp": false,
+   "cur": {
+    "en": "Rapid pericardial-fluid accumulation with hypotension, tachycardia, elevated jugular venous pressure, and right-sided diastolic collapse indicates hemodynamically unstable cardiac tamponade. The definitive response is immediate image-guided drainage by a qualified team. Prescribed cautious temporary IV fluid can help stabilize the client while urgent drainage is readied; routine diuresis and positive-pressure ventilation can worsen filling. Blood pressure, heart rate, pulsus/perfusion form one response domain, while chamber-collapse resolution, residual effusion, and drain output form a separate procedural/imaging domain.",
+    "zh": "心包液体迅速积聚并伴低血压、心动过速、颈静脉压升高和右心舒张期塌陷，提示血流动力学不稳定的心脏压塞。明确处理是由合格团队立即进行影像引导下引流。在准备紧急引流期间，可按医嘱谨慎给予暂时性静脉补液以帮助稳定患者；常规利尿和正压通气可能进一步影响心脏充盈。血压、心率、奇脉/灌注构成一个反应领域；心腔塌陷是否缓解、残余积液和引流量构成独立的操作/影像反应领域。"
+   },
+   "en": "Rapidly accumulating pericardial fluid, hypotension, tachycardia, elevated jugular venous pressure and right-sided chamber collapse suggest unstable cardiac tamponade. Arrange immediate image-guided drainage by the experienced team. Cautious IV fluid as prescribed may support filling while drainage is prepared. Diuretics and positive-pressure ventilation can worsen filling. Follow blood pressure, heart rate, pulsus paradoxus and perfusion to see whether circulation improves. Repeat echocardiography and drain output help assess whether drainage is relieving the compression.",
+   "zh": "心包积液迅速增多，伴低血压、心动过速、颈静脉压升高及右心腔塌陷，提示血流动力学不稳定的心脏压塞。应立即安排有经验的团队在影像引导下引流。准备引流期间，遵医嘱谨慎静脉补液可暂时支持心脏充盈。利尿剂和正压通气可能进一步妨碍心脏充盈。观察血压、心率、奇脉及灌注情况，判断循环是否改善。结合复查超声心动图的结果和引流量，评估心脏受压是否缓解。"
+  },
+  {
+   "lane": "C",
+   "q": 17,
+   "id": "gpt_format15_cardiac_tamponade_bowtie",
+   "bank": "gpt-canonical",
+   "verdict": "REPAIR",
+   "path": "rationale.byChoice[tam_param_echo_drain]",
+   "note": "",
+   "fp": false,
+   "cur": {
+    "refId": "tam_param_echo_drain",
+    "en": "Correct: repeat echocardiographic collapse/effusion findings and pericardial drain output track the separate drainage-response domain.",
+    "zh": "正确：复查超声心动图的心腔塌陷/积液以及心包引流量，可追踪独立的引流反应领域。"
+   },
+   "en": "Compare drain output with repeat echocardiography to assess remaining fluid and whether the chambers still collapse.",
+   "zh": "结合引流量和复查超声心动图结果，评估残余积液及心腔是否仍有塌陷。"
+  },
+  {
+   "lane": "C",
+   "q": 17,
+   "id": "gpt_format15_cardiac_tamponade_bowtie",
+   "bank": "gpt-canonical",
+   "verdict": "REPAIR",
+   "path": "rationale.byChoice[tam_param_airway]",
+   "note": "",
+   "fp": false,
+   "cur": {
+    "refId": "tam_param_airway",
+    "en": "Incorrect: tracheal position and unilateral breath sounds target a tension-pneumothorax branch.",
+    "zh": "错误：气管位置和单侧呼吸音针对张力性气胸分支。"
+   },
+   "en": "Tracheal deviation and unequal breath sounds would raise concern for tension pneumothorax. They do not show whether pericardial drainage is working.",
+   "zh": "气管偏移和两侧呼吸音不对称会提示张力性气胸，不能反映心包引流是否有效。"
+  },
+  {
+   "lane": "C",
+   "q": 17,
+   "id": "gpt_format15_cardiac_tamponade_bowtie",
+   "bank": "gpt-canonical",
+   "verdict": "REPAIR",
+   "path": "testTakingStrategy",
+   "note": "",
+   "fp": false,
+   "cur": {
+    "en": "Pair the obstructive-shock findings with the urgent definitive action, then distinguish temporary preload support from the two response-monitoring domains.",
+    "zh": "把梗阻性休克表现与紧急明确处理联系起来，再区分暂时性前负荷支持和两个反应监测领域。"
+   },
+   "en": "Identify what is limiting filling, what will relieve it and how to tell whether circulation improves after treatment.",
+   "zh": "判断什么因素限制了心脏充盈、如何解除这种限制，以及治疗后怎样判断循环是否改善。"
+  },
+  {
+   "lane": "H",
+   "q": 20,
+   "id": "gpt_2026_09_12_0609_t2_06",
+   "bank": "gpt-canonical",
+   "verdict": "ACCEPT",
+   "path": "highlight.segments[s5]",
+   "note": "(optional EN only)",
+   "fp": true,
+   "cur": {
+    "id": "s5",
+    "en": "When asked about an earlier symptom, the client describes feeling worried while still knowing the date and location.",
+    "zh": "被问及先前症状时，患者描述当时感到担忧，但仍知道日期和所处地点。",
+    "selectable": true
+   },
+   "en": "When asked about an earlier symptom, the client says, “I was worried then, but I knew the date and where I was.”",
+   "zh": "被问及先前症状时，患者描述当时感到担忧，但仍知道日期和所处地点。"
+  },
+  {
+   "lane": "C",
+   "q": 23,
+   "id": "gpt_format15_pn_bag_filter_inspection_highlight",
+   "bank": "gpt-canonical",
+   "verdict": "REPAIR",
+   "path": "stem",
+   "note": "",
+   "fp": true,
+   "cur": {
+    "en": "Before connecting parenteral nutrition (PN), the nurse reviews six labeled bag or setup inspection findings. Highlight the 4 findings that require withholding the PN connection until the finding is corrected or clarified.",
+    "zh": "在连接肠外营养（PN）之前，护士查看 6 项带标签的 PN 袋或输注装置检查发现。请标出其中 4 项；发现这些情况时，应暂缓连接 PN，直至相应问题得到纠正或核实。"
+   },
+   "en": "Before connecting parenteral nutrition (PN), the nurse inspects the bag, label and tubing. Review findings A through F. Highlight the 4 findings that require the nurse to delay connection until the problem is corrected or clarified.",
+   "zh": "连接肠外营养（PN）输液前，护士检查输液袋、标签和管路。请阅读 A 至 F 六项检查结果，标出需先纠正或核实问题再连接输液的 4 项。"
+  },
+  {
+   "lane": "C",
+   "q": 27,
+   "id": "easy_anticoag_02",
+   "bank": "gemini-canonical",
+   "verdict": "REPAIR",
+   "path": "testTakingStrategy",
+   "note": "",
+   "fp": false,
+   "cur": {
+    "en": "Remember the mnemonic: Heparin = PTT (10 letters each, H-E-P-A-R-I-N + P-T-T); Coumadin (Warfarin) = PT (8 letters each, C-O-U-M-A-D-I-N + P-T).",
+    "zh": "记住：Heparin（肝素）使用PTT监测；Warfarin/Coumadin（华法林）使用PT/INR监测。"
+   },
+   "en": "For the letter count only, HEPARIN + PTT = 7 + 3 = 10 and COUMADIN + PT = 8 + 2 = 10. For clinical monitoring, pair IV unfractionated heparin with aPTT and warfarin (Coumadin) with PT/INR.",
+   "zh": "仅按英文字母数记忆，两组各有 10 个字母。HEPARIN + PTT = 7 + 3 = 10，COUMADIN + PT = 8 + 2 = 10。临床监测时，静脉输注普通肝素对应 aPTT，华法林（Coumadin）对应 PT/INR。"
+  },
+  {
+   "lane": "C",
+   "q": 27,
+   "id": "easy_anticoag_02",
+   "bank": "gemini-canonical",
+   "verdict": "REPAIR",
+   "path": "rationale.correct",
+   "note": "",
+   "fp": false,
+   "cur": {
+    "en": "The activated partial thromboplastin time (aPTT) is the specific lab test used to monitor and adjust IV heparin doses.",
+    "zh": "活化部分凝血活酶时间（aPTT）是用于监测和调整静脉输注肝素剂量的特定实验室检查。"
+   },
+   "en": "Among these choices, aPTT is used to monitor continuous IV unfractionated heparin and guide dose adjustment. Some protocols use a heparin-calibrated anti-Xa assay.",
+   "zh": "在这些选项中，可用 aPTT 监测持续静脉输注普通肝素的效果并指导调量。有些方案采用经肝素校准的抗 Xa 活性检测。"
+  },
+  {
+   "lane": "O",
+   "q": 32,
+   "id": "gemini_jun05_a_matrix_hip_precautions_50",
+   "bank": "gemini-canonical",
+   "verdict": "REPAIR",
+   "path": "stem",
+   "note": "",
+   "fp": true,
+   "cur": {
+    "en": "The nurse is caring for a client who is postoperative day 1 following a total hip arthroplasty using a posterior approach. For each nursing intervention, specify whether the action is indicated (appropriate) or contraindicated (harmful) for this client's care.",
+    "zh": "护士正在护理一名全髋关节置换术（后侧入路）术后第1天的患者。对于以下每项护理措施，请选择该操作对该患者的护理是属于“适应证”（合适）还是“禁忌证”（有害）。"
+   },
+   "en": "On day 1 after posterior total hip arthroplasty, a client is following prescribed posterior hip precautions and has no swallowing restrictions. Classify each action as indicated or contraindicated under these precautions.",
+   "zh": "患者行后侧入路全髋关节置换术后第 1 天，医嘱要求遵循常规后侧入路髋关节防脱位注意事项，患者无吞咽方面的限制。请将各项护理措施归为“适宜”或“禁忌”。"
+  },
+  {
+   "lane": "C",
+   "q": 32,
+   "id": "gemini_jun05_a_matrix_hip_precautions_50",
+   "bank": "gemini-canonical",
+   "verdict": "REPAIR",
+   "path": "matrix.columns[c1]",
+   "note": "(ZH only)",
+   "fp": true,
+   "cur": {
+    "id": "c1",
+    "en": "Indicated",
+    "zh": "适应证"
+   },
+   "en": "Indicated",
+   "zh": "适宜"
+  },
+  {
+   "lane": "C",
+   "q": 32,
+   "id": "gemini_jun05_a_matrix_hip_precautions_50",
+   "bank": "gemini-canonical",
+   "verdict": "REPAIR",
+   "path": "matrix.columns[c2]",
+   "note": "(ZH only)",
+   "fp": true,
+   "cur": {
+    "id": "c2",
+    "en": "Contraindicated",
+    "zh": "禁忌证"
+   },
+   "en": "Contraindicated",
+   "zh": "禁忌"
+  },
+  {
+   "lane": "O",
+   "q": 32,
+   "id": "gemini_jun05_a_matrix_hip_precautions_50",
+   "bank": "gemini-canonical",
+   "verdict": "REPAIR",
+   "path": "matrix.rows[r4]",
+   "note": "(clinical scope)",
+   "fp": true,
+   "cur": {
+    "id": "r4",
+    "en": "Keep the head of the bed elevated at 45 to 60 degrees during meals.",
+    "zh": "进餐时将床头抬高 45 至 60 度。"
+   },
+   "en": "Raise the head of the bed to 45 to 60 degrees for meals, supporting the trunk with the hips flexed to 60 degrees.",
+   "zh": "进餐时将床头抬高 45 至 60 度，支撑躯干，保持屈髋 60 度。"
+  },
+  {
+   "lane": "O",
+   "q": 32,
+   "id": "gemini_jun05_a_matrix_hip_precautions_50",
+   "bank": "gemini-canonical",
+   "verdict": "REPAIR",
+   "path": "rationale.correct",
+   "note": "",
+   "fp": false,
+   "cur": {
+    "en": "To prevent dislocation after a posterior-approach total hip arthroplasty, the client must avoid hip flexion >90 degrees, adduction (crossing midline), and internal rotation. Placing an abduction wedge and using a raised toilet seat prevent adduction and flexion. Elevating the head of bed to 45-60 degrees is safe because it is <90 degrees. Bending forward to tie shoes and crossing legs violate these precautions and are contraindicated.",
+    "zh": "为了预防全髋关节置换术（后侧入路）术后的关节脱位，患者必须避免髋关节屈曲超过90度、内收（交叉过中线）和内旋。放置外展楔和使用加高座便器可防止内收和过度屈曲。将床头抬高45-60度是安全的，因为小于90度。向前倾身系鞋带和交叉双腿违反了这些预防措施，属于禁忌证。"
+   },
+   "en": "Under these precautions, avoid hip flexion beyond 90 degrees, crossing the legs and internal rotation. A wedge supports alignment and a raised seat limits flexion. Check the actual hip position during meals. Leaning down to tie shoes risks excess flexion.",
+   "zh": "按本例要求，避免屈髋超过 90 度、交叉双腿和髋关节内旋。外展楔有助于保持对位，加高座便器有助于减少屈髋。进餐时要检查髋关节的实际体位。俯身系鞋带可能导致屈髋过度。"
+  },
+  {
+   "lane": "O",
+   "q": 32,
+   "id": "gemini_jun05_a_matrix_hip_precautions_50",
+   "bank": "gemini-canonical",
+   "verdict": "REPAIR",
+   "path": "rationale.byChoice[r2]",
+   "note": "",
+   "fp": false,
+   "cur": {
+    "refId": "r2",
+    "en": "Bending forward at the waist creates hip flexion greater than 90 degrees, which is a high-risk position for dislocation.",
+    "zh": "腰部向前弯曲会导致髋关节屈曲度大于90度，这是极易发生脱位的高危体位。"
+   },
+   "en": "Leaning down to tie shoes can flex the hip beyond the prescribed 90-degree limit.",
+   "zh": "俯身系鞋带可能使屈髋角度超过规定的 90 度上限。"
+  },
+  {
+   "lane": "O",
+   "q": 32,
+   "id": "gemini_jun05_a_matrix_hip_precautions_50",
+   "bank": "gemini-canonical",
+   "verdict": "REPAIR",
+   "path": "rationale.byChoice[r4]",
+   "note": "",
+   "fp": false,
+   "cur": {
+    "refId": "r4",
+    "en": "Keeping the HOB at 45 to 60 degrees is comfortable and safe, staying well under the 90-degree flexion limit.",
+    "zh": "将床头抬高45至60度既舒适又安全，远低于90度屈曲的限制。"
+   },
+   "en": "The stated 60 degrees of hip flexion is within this client’s limit. Bed angle alone does not measure hip flexion. Check meal positioning separately.",
+   "zh": "本例屈髋 60 度未超出规定范围。仅凭床头角度无法判断屈髋角度。还需另行确认进餐体位是否合适。"
+  },
+  {
+   "lane": "O",
+   "q": 32,
+   "id": "gemini_jun05_a_matrix_hip_precautions_50",
+   "bank": "gemini-canonical",
+   "verdict": "REPAIR",
+   "path": "rationale.byChoice[r5]",
+   "note": "",
+   "fp": false,
+   "cur": {
+    "refId": "r5",
+    "en": "A raised toilet seat prevents the hips from flexing beyond 90 degrees during transfer and toileting.",
+    "zh": "加高座便器可防止在转移和如厕过程中髋关节屈曲超过90度。"
+   },
+   "en": "A raised toilet seat reduces the hip flexion needed to sit and stand.",
+   "zh": "加高座便器可减少坐下和起身时所需的屈髋幅度。"
+  },
+  {
+   "lane": "O",
+   "q": 32,
+   "id": "gemini_jun05_a_matrix_hip_precautions_50",
+   "bank": "gemini-canonical",
+   "verdict": "REPAIR",
+   "path": "testTakingStrategy",
+   "note": "",
+   "fp": false,
+   "cur": {
+    "en": "Visualize the angles and movements. Any action that bends the hip past a right angle (90 degrees) or brings the legs together/crossed is contraindicated.",
+    "zh": "想象角度和运动。任何弯曲髋关节超过直角（90度）或使双腿靠拢/交叉的动作都是禁忌证。"
+   },
+   "en": "Compare the actual hip position with the prescribed limits on flexion, adduction and internal rotation.",
+   "zh": "将髋关节的实际体位与医嘱规定的屈曲、内收和内旋限制进行比较。"
+  },
+  {
+   "lane": "C",
+   "q": 36,
+   "id": "gemini_hpm_ngn_2026_06_22_q2",
+   "bank": "gemini-canonical",
+   "verdict": "REPAIR",
+   "path": "highlight.segments[s3]",
+   "note": "(ZH only)",
+   "fp": true,
+   "cur": {
+    "id": "s3",
+    "en": "The infant pulls to a standing position but cannot walk independently.",
+    "zh": "婴儿能够扶着站立，但无法独立行走。",
+    "selectable": true
+   },
+   "en": "The infant pulls to a standing position but cannot walk independently.",
+   "zh": "婴儿能拉着固定物体站起来，但还不会独立行走。"
+  },
+  {
+   "lane": "C",
+   "q": 36,
+   "id": "gemini_hpm_ngn_2026_06_22_q2",
+   "bank": "gemini-canonical",
+   "verdict": "REPAIR",
+   "path": "rationale.byChoice[s3]",
+   "note": "",
+   "fp": false,
+   "cur": {
+    "refId": "s3",
+    "en": "Pulling to a stand is expected by 10-12 months. Independent walking is not a developmental deficit at 12 months as it typically develops between 12 and 18 months.",
+    "zh": "10-12 个月大时应能扶着站立。12 个月大时不会独立行走并不是发育缺陷，因为这通常在 12 至 18 个月之间发育成熟。"
+   },
+   "en": "Pulling to stand is expected by 12 months. Not yet walking independently at this age is not by itself a sign of delay.",
+   "zh": "到 12 个月时，婴儿通常能拉着固定物体站起来。此时还不会独立行走，单凭这一点不能判断发育迟缓。"
+  },
+  {
+   "lane": "C",
+   "q": 36,
+   "id": "gemini_hpm_ngn_2026_06_22_q2",
+   "bank": "gemini-canonical",
+   "verdict": "REPAIR",
+   "path": "rationale.correct",
+   "note": "",
+   "fp": false,
+   "cur": {
+    "en": "By 12 months of age, infants should babble and use simple gestures like waving goodbye or pointing. A lack of babbling or simple gestures at 12 months requires further evaluation for developmental or hearing delays. Additionally, a lack of eye contact and lack of interest in interactive social games (like peek-a-boo) are warning signs for social-emotional or autism spectrum disorders. Sitting unsupported and crawling are normal motor milestones achieved before or by 12 months. Pulling to a standing position is expected at 12 months; independent walking is not universally expected until 15-18 months. Holding a cup with two hands is an appropriate fine motor finding at this age.",
+    "zh": "到 12 个月大时，婴儿应会咿呀学语，并能使用简单的手势，如挥手再见或用手指点。在 12 个月时缺乏咿呀学语或简单手势需要对发育或听力迟缓进行进一步评估。此外，缺乏眼神接触和对互动性社交游戏（如躲猫猫）不感兴趣是社交情感或自闭症谱系障碍的警示信号。独立坐起和爬行是 12 个月前或 12 个月时达到的正常运动里程碑。12 个月时扶着站立是预期表现；直到 15-18 个月才普遍预期能够独立行走。用双手端杯子是该年龄段适当的精细运动表现。"
+   },
+   "en": "At 12 months, absent babbling and gestures such as waving warrant developmental and hearing assessment. Lack of eye contact and interest in peek-a-boo also merits evaluation. Sitting, crawling, pulling to stand and trying to drink from a cup are appropriate here. Independent walking is not required at 12 months.",
+   "zh": "12 个月时仍不会咿呀学语，也不会做挥手等手势，需要评估发育和听力。缺乏眼神接触且对躲猫猫不感兴趣也需要评估。本例中独坐、爬行、拉着固定物体站起来和尝试用杯子喝水均属适龄表现。12 个月时尚不要求能独立行走。"
+  },
+  {
+   "lane": "C",
+   "q": 37,
+   "id": "gemini_c3_05",
+   "bank": "gemini-canonical",
+   "verdict": "REPAIR",
+   "path": "clozeStem",
+   "note": "",
+   "fp": true,
+   "cur": {
+    "en": "Before releasing information, the nurse must first {{1}} and then {{2}}.",
+    "zh": "在泄露信息之前，护士必须首先 {{1}}，然后 {{2}}。"
+   },
+   "en": "Before disclosing the results on the basis of this claimed proxy role, the nurse must {{1}} and {{2}}.",
+   "zh": "在依据对方自称的医疗保健代理人身份披露检查结果前，护士必须{{1}}，并{{2}}。"
+  },
+  {
+   "lane": "C",
+   "q": 37,
+   "id": "gemini_c3_05",
+   "bank": "gemini-canonical",
+   "verdict": "REPAIR",
+   "path": "dropdowns[2].options[o1]",
+   "note": "",
+   "fp": true,
+   "cur": {
+    "id": "o1",
+    "en": "confirm the legal status of the proxy document",
+    "zh": "确认代理文件的法律地位"
+   },
+   "en": "confirm that the proxy’s authority is in effect and covers this request",
+   "zh": "确认代理权限已生效且涵盖本次请求"
+  },
+  {
+   "lane": "C",
+   "q": 37,
+   "id": "gemini_c3_05",
+   "bank": "gemini-canonical",
+   "verdict": "REPAIR",
+   "path": "rationale.correct",
+   "note": "",
+   "fp": false,
+   "cur": {
+    "en": "HIPAA requires verification of identity and authority before disclosing PHI. A health care proxy only has authority if the document is legally valid and the client lacks capacity.",
+    "zh": "HIPAA 要求在披露 PHI 之前核实身份和权限。只有在文件具有法律效力且患者丧失行为能力的情况下，医疗保健代理人才具有权限。"
+   },
+   "en": "When identity and authority are unknown, verify both before disclosing results to a personal representative. Check applicable law and any required documentation, including conditions for activation and the scope of authority. Unconsciousness alone does not establish this person’s authority.",
+   "zh": "向个人代表披露检查结果前，如其身份和权限尚不明确，须核实两者。应依据适用法律和所需文件，核对代理权限的生效条件和范围。患者昏迷本身不能证明此人有代理权。"
+  },
+  {
+   "lane": "C",
+   "q": 37,
+   "id": "gemini_c3_05",
+   "bank": "gemini-canonical",
+   "verdict": "REPAIR",
+   "path": "testTakingStrategy",
+   "note": "",
+   "fp": false,
+   "cur": {
+    "en": "In HIPAA-related questions, always prioritize verification of identity and the legal right to information.",
+    "zh": "在与 HIPAA 相关的题目中，始终优先考虑核实身份和获得信息的法律权利。"
+   },
+   "en": "For a claimed proxy, check who the person is and what authority is currently in effect.",
+   "zh": "对自称代理人的人员，应核实其身份和当前有效的代理权限。"
+  },
+  {
+   "lane": "C",
+   "q": 47,
+   "id": "gpt_canonical_matrix_wound_assessment_077",
+   "bank": "gpt-canonical",
+   "verdict": "REPAIR",
+   "path": "testTakingStrategy",
+   "note": "",
+   "fp": false,
+   "cur": {
+    "en": "In wound questions, trend matters: worsening pain, heat, swelling, and purulent odor are not normal.",
+    "zh": "伤口题看趋势：疼痛、发热、肿胀加重和脓性恶臭不是正常表现。"
+   },
+   "en": "Look for worsening pain, local warmth and swelling around the incision or foul-smelling purulent drainage. These findings require follow-up.",
+   "zh": "注意切口周围疼痛、局部温热和肿胀是否加重，以及有无恶臭的脓性渗液。这些表现需要进一步评估。"
+  },
+  {
+   "lane": "C",
+   "q": 52,
+   "id": "gemini_backfill_dc_wellness_07",
+   "bank": "gemini-canonical",
+   "verdict": "REPAIR",
+   "path": "stem",
+   "note": "",
+   "fp": true,
+   "cur": {
+    "en": "The nurse at a family wellness clinic is discussing preventive health screening with a 50-year-old client who has an average risk of colorectal cancer. Complete the clinical recommendations using the dropdown choices.",
+    "zh": "家庭健康诊所的护士正在与一名结直肠癌风险平均的 50 岁患者讨论预防性健康筛查。使用下拉选项完成临床建议。"
+   },
+   "en": "A nurse is teaching adults at average risk about colorectal cancer screening. Complete the U.S. Preventive Services Task Force recommendations using the dropdown choices.",
+   "zh": "护士正在向结直肠癌风险一般的成人讲解筛查。请使用下拉选项补全美国预防服务工作组的建议。"
+  },
+  {
+   "lane": "C",
+   "q": 52,
+   "id": "gemini_backfill_dc_wellness_07",
+   "bank": "gemini-canonical",
+   "verdict": "REPAIR",
+   "path": "clozeStem",
+   "note": "",
+   "fp": true,
+   "cur": {
+    "en": "The nurse should advise the client that routine screening with a screening colonoscopy should begin at age {{1}} and be repeated every {{2}} years if findings remain normal.",
+    "zh": "护士应建议患者，如果检查结果保持正常，使用筛查性结肠镜检查进行的常规筛查应从 {{1}} 岁开始，并且每 {{2}} 年重复一次。"
+   },
+   "en": "Routine colorectal cancer screening begins at age {{1}}. If colonoscopy is chosen and the result is normal, the usual interval between screening colonoscopies is {{2}} years.",
+   "zh": "常规结直肠癌筛查从 {{1}} 岁开始。若选择结肠镜筛查且结果正常，通常每 {{2}} 年进行一次筛查性结肠镜检查。"
+  },
+  {
+   "lane": "C",
+   "q": 52,
+   "id": "gemini_backfill_dc_wellness_07",
+   "bank": "gemini-canonical",
+   "verdict": "REPAIR",
+   "path": "rationale.correct",
+   "note": "",
+   "fp": false,
+   "cur": {
+    "en": "According to the updated U.S. Preventive Services Task Force (USPSTF) guidelines, routine screening for colorectal cancer in average-risk individuals should begin at age 45. This guideline was revised from age 50 in 2021 to address the rising incidence of early-onset colorectal cancer. For screening colonoscopy, if the initial results are normal and there are no high-risk factors (such as personal/family history of colorectal cancer or polyps), the recommended screening interval is every 10 years. Starting at age 40 is not recommended for average-risk individuals. Waiting until age 50 is outdated and misses the window for early detection. A 5-year interval is used for other modalities (e.g., flexible sigmoidoscopy or CT colonography) or for high-risk surveillance, but not for normal screening colonoscopy. A 15-year interval is too long to safely detect adenomas.",
+    "zh": "根据美国预防服务工作组 (USPSTF) 最新指南，对平均风险个体的常规结直肠癌筛查应从 45 岁开始。该指南于 2021 年从 50 岁进行了修订，以应对早发性结直肠癌发病率上升的问题。对于筛查性结肠镜检查，如果初始结果正常且无高危因素（例如结直肠癌或息肉的个人/家族史），推荐的筛查间隔为每 10 年一次。对于平均风险个体，不推荐从 40 岁开始。等到 50 岁已过时，会遗漏早期发现的窗口。5年间隔用于其他方式（例如乙状结肠镜检查或 CT 结肠造影）或高风险监测，但不适用于正常的筛查性结肠镜检查。15年间隔时间过长，无法安全地发现腺瘤。"
+   },
+   "en": "The USPSTF recommends screening adults at average risk from ages 45 through 75. Colonoscopy every 10 years after a normal, high-quality examination is one option if risk remains average. Screening at ages 76 to 85 is individualized.",
+   "zh": "美国预防服务工作组建议风险一般的成人在 45 至 75 岁期间接受筛查。若高质量结肠镜检查结果正常且风险仍为一般水平，可选择每 10 年做一次结肠镜检查。76 至 85 岁是否筛查需个体化决定。"
+  }
+ ]
+}
