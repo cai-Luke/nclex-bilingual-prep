@@ -30,10 +30,24 @@ for (const unit of units) {
 for (const key of [...Object.keys(ZH_UNIT_LABELS), ...SYMBOL_UNITS, ...HELD_UNITS]) {
   assert.ok(units.has(key), `label entry ${JSON.stringify(key)} is not a declared unit`);
 }
-for (const [slot, zh] of Object.entries(ZH_UNIT_LABELS_BY_SLOT)) {
-  assert.ok(slots.has(slot), `slot ${slot} is not a numeric blank`);
-  assert.equal(slots.get(slot), "years", `slot ${slot} is a years blank`);
-  assert.equal(zh, "岁");
+// Reviewed exact-blank labels: the slot, its declared unit and its wording, all fixed.
+const reviewedSlots: Record<string, [string, string]> = {
+  "gpt_gap_2026_06_10_b_fib_mammography_screening_06:b1": ["years", "岁"],
+  "gpt_gap_2026_06_10_b_fib_lung_screening_07:b1": ["years", "岁"],
+  "gpt_gap_jun11_fib_colorectal_screening_01:b1": ["years", "岁"],
+  "gpt_gap_jun11_fib_cervical_screening_02:b1": ["years", "岁"],
+  "gpt_gap_jun11_fib_lung_cancer_screening_03:b2": ["years", "岁"],
+  "dev_pca_lockout_max_demands_01:b1": ["doses", "次"],
+  "burn_fib_tbsa_anterior_mix_01:b1": ["%TBSA", "%体表面积"],
+};
+assert.deepEqual(ZH_UNIT_LABELS_BY_SLOT, Object.fromEntries(Object.entries(reviewedSlots).map(([k, [, zh]]) => [k, zh])));
+for (const [slot, [unit, zh]] of Object.entries(reviewedSlots)) {
+  assert.equal(slots.get(slot), unit, `slot ${slot} is a ${unit} blank`);
+  assert.equal(numericUnitLabel(unit, slot).zh, zh, `slot ${slot} label`);
+}
+// Held units get no Chinese anywhere else.
+for (const [slot, unit] of slots) {
+  if (HELD_UNITS.has(unit) && !(slot in reviewedSlots)) assert.equal(numericUnitLabel(unit, slot).zh, undefined, `${slot}: held`);
 }
 for (const [slot, unit] of slots) {
   const label = numericUnitLabel(unit, slot);

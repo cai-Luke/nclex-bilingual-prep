@@ -40,14 +40,21 @@ const ZH: Record<string, string> = {
   unitless: "无单位",
 };
 
-// Age blanks: the Chinese prompt says 岁 ("从 ___ 岁开始"), so the label matches it.
-// Interval and duration blanks keep 年. Keyed "<question id>:<blank id>".
+// Exact blanks, keyed "<question id>:<blank id>". Display wording only; these
+// make no grading or global claim about the unit.
+// - Age blanks: the Chinese prompt says 岁 ("从 ___ 岁开始"), so the label matches
+//   it. Interval and duration blanks keep 年.
+// - doses on dev_pca_lockout_max_demands_01: the prompt counts delivered demand
+//   doses (需求剂量次数), so 次. Other doses blanks stay held.
+// - %TBSA on burn_fib_tbsa_anterior_mix_01: the prompt's own wording, %体表面积.
 const ZH_BY_SLOT: Record<string, string> = {
   "gpt_gap_2026_06_10_b_fib_mammography_screening_06:b1": "岁",
   "gpt_gap_2026_06_10_b_fib_lung_screening_07:b1": "岁",
   "gpt_gap_jun11_fib_colorectal_screening_01:b1": "岁",
   "gpt_gap_jun11_fib_cervical_screening_02:b1": "岁",
   "gpt_gap_jun11_fib_lung_cancer_screening_03:b2": "岁",
+  "dev_pca_lockout_max_demands_01:b1": "次",
+  "burn_fib_tbsa_anterior_mix_01:b1": "%体表面积",
 };
 
 /** Declared units shown in English only because they read the same in Chinese. */
@@ -57,7 +64,7 @@ export const SYMBOL_UNITS: ReadonlySet<string> = new Set([
   "mm Hg", "mmHg", "ms", "breaths/min/L", "MVU", "CCI", "OI", "ABI",
 ]);
 
-/** Declared units whose Chinese label waits for a reviewer (English only meanwhile). */
+/** Declared units with no general Chinese label; a reviewed exact blank may still have one above. */
 export const HELD_UNITS: ReadonlySet<string> = new Set(["doses", "%TBSA"]);
 
 export const ZH_UNIT_LABELS: Readonly<Record<string, string>> = ZH;
