@@ -6568,3 +6568,26 @@ Patch: [gpt](scripts/patches/2026-12-24-fb01-s24-inj01-bleb-gpt.ts) (3 ops), gen
 **Evidence** in `docs/evidence/MAINT-2026-12-24-FB01-S24-INJ01-BLEB/`: history check ALL PASS (exhaustive 4/4 response sets score identically; the fingerprint `8a0d7c2cd259d7b5` is unchanged because only rationale and glossary text changed). Pre- and post-submit captures with ZH shown confirm the new text and that no "bleb" or 皮丘 appears.
 
 **Not in this PR.** Siblings `_02` and `_05` (redesign held for Luke, D4), and the other s24 holds.
+
+## MAINT-2026-12-25-FB01-S31-BOWTIE — s31 emergency bowties: Q52 adrenal crisis, Q45 postpartum severe hypertension (2 records, 14 ops, keys unchanged)
+
+**Source:** Astra 6.3 Pro s31 adjudication (sha256 336cffaf…8664), decisions C5 and C4 (REPAIR). Luke authorized bounded drafts on 2026-12-25 04:00Z and gave Q52's concurrent symptomatic hypoglycemia as the priority. No merge.
+
+**Base and producer:** main `8c0fbdda083ca6538841fa3cf7ba3d4ed613bc52`. Claude produced this; Astra's EN/ZH is used verbatim, and **(Claude text)** marks the rest. A non-Claude review of the exact head is required.
+
+- **Q52 `gpt_deepen_2026_06_23_bow_08`** (key `q08_c_addisonian`, `q08_a_fluids` + `q08_a_hydrocortisone`, `q08_p_bp_glucose` + `q08_p_na_k`):
+  - **Stem:** the "item protocol" answer rule is replaced. The team is now already giving IV dextrose for the hypoglycemia and evaluating the hyperkalemia, and the learner picks two *additional* actions. All observations and labs are unchanged.
+  - **Astra verbatim:** the correct rationale (adrenal crisis; concurrent hypoglycemia and hyperkalemia treatment), the `q08_p_bp_glucose` token (orthostatic symptoms replaced by mental status), and the insulin-infusion feedback (insulin with glucose under protocol vs indiscriminate infusion).
+  - **(Claude text):** the condition, fluid, BP/glucose parameter and T3/T4 feedback no longer refer to "the stem's rule/protocol".
+  - **Sources:** Endocrine Society PAI guideline Table 3; UK Kidney Association hyperkalaemia guideline.
+- **Q45 `gpt_format10a_postpartum_preeclampsia_severe_features`** (key q4c1, q4a1 + q4a2, q4p1 + q4p2):
+  - **Astra verbatim:** the stem task sentence no longer names the "maternal severe-hypertension pathway"; tokens q4a1 (obstetric emergency response + rapid-acting antihypertensive) and q4a2 (seizure precautions + magnesium sulfate) drop the "pathway" echo; the correct rationale gains the hypoxemia/respiratory-support sentence.
+  - **(Claude text):** q4a1 and q4a2 feedback aligned.
+  - **No clinical numbers changed.**
+  - **Sources:** AIM postpartum severe hypertension guide 2026; ACOG CO 767.
+
+**Unchanged:** all keys, token IDs and order. No grader, renderer or schema change.
+
+**Patch:** [gpt](scripts/patches/2026-12-25-fb01-s31-bowtie-gpt.ts), 14 ops.
+
+**Evidence** is in `docs/evidence/MAINT-2026-12-25-FB01-S31-BOWTIE/`. The history check passes on all 900 + 500 exhaustive response sets.
