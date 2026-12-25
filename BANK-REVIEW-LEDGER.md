@@ -6600,3 +6600,15 @@ Patch: [gpt](scripts/patches/2026-12-24-fb01-s24-inj01-bleb-gpt.ts) (3 ops), gen
 **Patch:** [gemini](scripts/patches/2026-12-25-fb01-s31-feedback-gemini.ts), 19 ops.
 
 **Evidence:** `docs/evidence/MAINT-2026-12-25-FB01-S31-FEEDBACK/`. The history check is ALL PASS.
+
+**R2 (MAINT-2026-12-25-FB01-S31-FEEDBACK).** Workasaurus reviewed r1 `fa4fcde8fd5d55cde6f2d8612a1c68bb64d92d56` at its exact head, independently. Receipt: `WORKASAURUS-PR223-226-REVIEW-2026-12-25.md`, sha256 `f66e5692dff865db02b5a6ee4aea7e7bed23897838af1404b6dd490586039151`.
+
+- **Accepted:** Q31, Q49 and Q59 (translation only). Q1 is accepted as a terminology change only; the preferred therapeutic-target and Hct-baseline repair is still an explicit owner hold.
+- **Returned:** two fields. R2 applies the reviewer's exact EN/ZH to both:
+  - **Q25 `gemini_jun05_a_sata_bowel_elimination_20`, strategy.** The old line said to avoid any option suggesting daily stimulant dependence, which contradicted the individualized-treatment wording. It now says daily stimulant laxatives belong only in an individualized treatment plan and are not automatically recommended. Source: AGA–ACG CIC guideline.
+  - **Q20 `gemini_gap_hl_hipaa_03`, visible segment s4.** It now reads "a paper medication list containing a client's name", so the identifiable-information premise the feedback relies on is shown to the learner. Source: HHS disposal FAQ.
+- **Unchanged:** s4 keeps its ID, its selectable flag and its keyed status (key s2, s4, s5).
+- **Patch:** [gemini r2](scripts/patches/2026-12-25-fb01-s31-feedback-r2-gemini.ts), 2 ops, generated against r1.
+- **History check (`history-check-r2.txt`):** ALL PASS, 31/31 and 31/31 exhaustive.
+- **Captures:** `cap-r2-q25-*` and `cap-r2-q20-*`.
+- **Remaining:** this still needs Luke's clearance and a fresh integrated union before any merge.

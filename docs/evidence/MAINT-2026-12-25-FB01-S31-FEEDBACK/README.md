@@ -16,3 +16,9 @@
     - "alphabetically"
     - 情感淡漠
 - The captures do not show scores. The history check is the scoring evidence.
+
+## R2
+
+- `history-check-r2.txt`: ALL PASS. Q25 and Q20 each score identically on 31/31 exhaustive sets (r1 vs r2).
+- `cap-r2-q25-*`: shows the reviewer's Q25 strategy in EN and ZH. The old "long-term or daily dependence" line is absent.
+- `cap-r2-q20-*`: shows s4 reading "containing a client's name" / 含有患者姓名, with the keyed selection submitted.
