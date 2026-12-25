@@ -6586,3 +6586,41 @@ Patches: [gemini](scripts/patches/2026-12-25-fb01-s28-routine-gemini.ts) (20 ops
 **Evidence** in `docs/evidence/MAINT-2026-12-25-FB01-S28-ROUTINE/`: history check ALL PASS on all 28 records (canonical and partial answers score the same on old and new records; exhaustive response sets score identically; keys and ID order unchanged). 11 fingerprints change because stem or option text changed, so saved attempts on those items are kept and classed "changed".
 
 **Not in this PR (held):** Q30 (HIPAA, in the clinical packet), Q33 (doffing family), Q51 and Q52 (clinical calls), Q11#3 (needs new reasoning), Q46 topic (no licensed RRP assessment topic; may need a category change), the matrix "Finding" column header (an App-level default, engineering lane), Q41 MAR legend and wrap (renderer), and all lane C and D items.
+
+## MAINT-2026-12-25-FB01-S28-SAFETY — s28 safety group: Q12 restraints, Q27 lithium, Q52 thermal therapy, Q15 dysphagia (4 records, 24 ops, keys unchanged)
+
+**Source:** the Astra 6.3 Pro independent adjudication of s28, which returned these four items as RETURN. The full report is ASTRA-PRO-S28-INDEPENDENT-ADJUDICATION-2026-12-25.md (Drive root, sha256 0081832d…cb26). Luke relayed it at 2026-12-25 02:15Z and asked for bounded drafts only, with no merge, and with the #218 changes kept where items overlap.
+
+**Base and producer:** the base is #218 head `198e93660f3923b4b0f3a4cf2cbce8edfb36a1cc`, so the #218 Q12 and Q15 text is the starting point. The producer is Claude. The Astra wording was used as candidate text, not copied wholesale; differences are noted below. A non-Claude review of the exact head is required.
+
+- **Q12 `gemini_sic_ngn_2026_06_21_q7`** (highlight; key s2, s3, s6):
+  - **Stem:** now states the hospital policy of reassessment at least every 2 hours. I used Astra's alternative here, so that s6 ("every 4 hours") stays a real distractor rather than an obvious one.
+  - **s2:** now reads "without determining whether less restrictive measures could keep the client safe". It no longer implies that every alternative must be tried.
+  - **s5:** now an order obtained *before* application, from the provider responsible for the client's care. It is still a correct action.
+  - **Rationale:** now teaches the CMS timing (order before application; in an emergency, during or immediately after; the 1-hour rule is the face-to-face evaluation).
+  - **s3 and s4 feedback:** the bed-frame and quick-release statements are made less absolute.
+  - **Strategy:** rewritten to match.
+  - **Sources:** 42 CFR 482.13(e) and CMS SOM Appendix A, A-0164, A-0168 and A-0175.
+- **Q27 `gpt_deepen_2026_06_22_bow_04`** (bowtie; key c1 / a1, a2 / p1, p2):
+  - **a4:** now reads "Restrict fluid intake to lower the serum lithium level", which makes the wrong purpose explicit.
+  - **a2:** now "Immediately notify…".
+  - **a4 feedback and correct rationale:** rewritten. The lithium PI (§§5, 10) and NHS SPS were cited by the adjudicator.
+  - **Not done:** the weak vancomycin and Snellen distractors are left for the construction lane.
+- **Q52 `gap_50_bcc_08`** (matrix; key r1 c1, r2 c2, r3 c2, r4 c1):
+  - **r1:** now "after stopping the infusion and assessing… checking the infusate and facility protocol before choosing a dry warm or cold pack", which is Appropriate. The unsupported warm *moist* compress and the 外渗 mistranslation are both removed.
+  - **Rationale and strategy:** no longer state universal heat rules or rupture causality.
+  - **Glossary:** 静脉输液渗出, with the duplicated 周围 removed. The rationale's 涂 becomes 敷.
+  - **Sources:** INS 2024 Standard 44, and WS/T 433—2023 §§3.7–3.8 for 渗出 vs 外渗.
+- **Q15 `gemini_d3_08`** (MC; key C):
+  - **Option C:** now "Apple juice thickened to a honey-thick consistency". I chose this over Astra's "prepared and checked to the prescribed…", which echoes the stem.
+  - **Rationale and C feedback:** now say that adding thickener alone doesn't guarantee thickness.
+  - **B feedback:** the "two swallowing mechanisms" claim is removed.
+  - **Sources:** ASHA Adult Dysphagia; NHS thickened-fluids instructions.
+
+**Unchanged:** every stored key, every option, segment, row, column and token ID, and their order. No grader, renderer or schema change.
+
+**Patches:** [gemini](scripts/patches/2026-12-25-fb01-s28-safety-gemini.ts) (20 ops) and [gpt](scripts/patches/2026-12-25-fb01-s28-safety-gpt.ts) (4 ops), generated against `198e9366`.
+
+**Evidence** is in `docs/evidence/MAINT-2026-12-25-FB01-S28-SAFETY/`. The history check passed on all 4 items:
+- Exhaustive response sets score identically: 31, 300, 16 and 4.
+- All 4 fingerprints change, so saved attempts are kept, classed "changed", and in-progress resumes go to recovery.
