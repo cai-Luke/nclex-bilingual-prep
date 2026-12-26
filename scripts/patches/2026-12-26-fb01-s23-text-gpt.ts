@@ -1,0 +1,118 @@
+// MAINT-2026-12-26-FB01-S23-TEXT · s23 bounded text lane L1 (Q5, Q50, Q12, Q45, Q16) (gpt-canonical)
+// Preconditions from d3dbdb523dd982d030d1a980b02fea461fafb24a
+import { runPatch, setValue } from "../patch-raw";
+
+runPatch([
+  setValue({
+    id: "gpt_balance6a_2026_07_16_hl_confidentiality_hipaa_06",
+    path: ["stem", "en"],
+    before: "A client asks the covered laboratory provider to restrict disclosure of one laboratory service to the client’s health plan. Highlight the facts and actions that support a mandatory restriction under the HIPAA paid-in-full health-plan provision.",
+    after: "A client asks a HIPAA-covered laboratory to restrict disclosure of information about one service to the client’s health plan. The laboratory has not disclosed information about this service to the plan. Highlight the facts that require the laboratory to agree and the actions that carry out the restriction.",
+    note: "s23 Q5, Astra Pro S23 independent adjudication (Project-Shrimp-S23-Independent-Adjudication-d3dbdb5.md, sha a763a255…) K2: exact EN/ZH; key, IDs, order and scoring unchanged.",
+  }),
+  setValue({
+    id: "gpt_balance6a_2026_07_16_hl_confidentiality_hipaa_06",
+    path: ["stem", "zh"],
+    before: "一名患者要求受HIPAA约束的检验服务提供者限制向其健康计划披露某项检验服务。请标出支持HIPAA“已全额自费支付”健康计划强制限制的事实和行动。",
+    after: "患者要求一家受 HIPAA 约束的检验机构限制向其健康计划披露某项检验服务的信息。该机构尚未向健康计划披露这项服务的信息。请标出使机构必须同意该请求的事实，以及落实该限制的措施。",
+    note: "s23 Q5, Astra Pro S23 independent adjudication (Project-Shrimp-S23-Independent-Adjudication-d3dbdb5.md, sha a763a255…) K2: exact EN/ZH; key, IDs, order and scoring unchanged.",
+  }),
+  setValue({
+    id: "gpt_balance6a_2026_07_16_hl_confidentiality_hipaa_06",
+    path: ["highlight", "segments", {"id": "q06_payment"}, "en"],
+    before: "The planned disclosure to the health plan would be for payment or healthcare operations.",
+    after: "The proposed disclosure to the health plan concerns only this service, is for payment or health care operations, and is not required by law.",
+    note: "s23 Q5, Astra Pro S23 independent adjudication (Project-Shrimp-S23-Independent-Adjudication-d3dbdb5.md, sha a763a255…) K2: exact EN/ZH; key, IDs, order and scoring unchanged.",
+  }),
+  setValue({
+    id: "gpt_balance6a_2026_07_16_hl_confidentiality_hipaa_06",
+    path: ["highlight", "segments", {"id": "q06_payment"}, "zh"],
+    before: "计划向健康计划披露信息的目的为支付或医疗运营。",
+    after: "拟向健康计划披露的信息仅涉及该项服务，披露目的为支付或医疗运营，且法律并未要求披露。",
+    note: "s23 Q5, Astra Pro S23 independent adjudication (Project-Shrimp-S23-Independent-Adjudication-d3dbdb5.md, sha a763a255…) K2: exact EN/ZH; key, IDs, order and scoring unchanged.",
+  }),
+  setValue({
+    id: "gpt_balance6a_2026_07_16_hl_confidentiality_hipaa_06",
+    path: ["highlight", "segments", {"id": "q06_late"}, "en"],
+    before: "The client first makes the request after the plan has already paid the claim.",
+    after: "The client asks whether this request can undo a disclosure made last month about a different test.",
+    note: "s23 Q5, Astra Pro S23 independent adjudication (Project-Shrimp-S23-Independent-Adjudication-d3dbdb5.md, sha a763a255…) K2: exact EN/ZH; key, IDs, order and scoring unchanged.",
+  }),
+  setValue({
+    id: "gpt_balance6a_2026_07_16_hl_confidentiality_hipaa_06",
+    path: ["highlight", "segments", {"id": "q06_late"}, "zh"],
+    before: "患者在健康计划已经支付理赔后才首次提出请求。",
+    after: "患者询问本次请求能否撤回上个月针对另一项检验已作出的披露。",
+    note: "s23 Q5, Astra Pro S23 independent adjudication (Project-Shrimp-S23-Independent-Adjudication-d3dbdb5.md, sha a763a255…) K2: exact EN/ZH; key, IDs, order and scoring unchanged.",
+  }),
+  setValue({
+    id: "gpt_balance6a_2026_07_16_hl_confidentiality_hipaa_06",
+    path: ["rationale", "correct", "en"],
+    before: "The mandatory restriction applies to disclosure to a health plan for payment or healthcare operations when the protected information concerns a specific service paid in full out of pocket. The provider must capture the restriction and avoid billing the plan for that service. It does not create a duty to conceal information needed for another provider’s treatment.",
+    after: "The laboratory must agree because the client requested the restriction and paid in full, the information concerns only that service, and the proposed disclosure to the plan is for payment or health care operations and is not required by law. Document the restriction and prevent billing the plan for that service. This rule does not require concealing the result from a treating clinician.",
+    note: "s23 Q5, Astra Pro S23 independent adjudication (Project-Shrimp-S23-Independent-Adjudication-d3dbdb5.md, sha a763a255…) K2: exact EN/ZH; key, IDs, order and scoring unchanged.",
+  }),
+  setValue({
+    id: "gpt_balance6a_2026_07_16_hl_confidentiality_hipaa_06",
+    path: ["rationale", "correct", "zh"],
+    before: "当受保护信息涉及患者已自费全额支付的具体服务，且拟向健康计划披露的目的为支付或医疗运营时，强制限制适用。提供者必须记录该限制，并避免向健康计划计费。该规定并不要求向因治疗需要信息的其他提供者隐瞒。",
+    after: "患者已提出限制请求并全额自费付款，信息仅涉及该项服务，拟向健康计划披露的目的是支付或医疗运营，且法律并未要求披露，因此检验机构必须同意。应记录该限制并防止向健康计划申报该项费用。本规定不要求向参与治疗的临床医生隐瞒结果。",
+    note: "s23 Q5, Astra Pro S23 independent adjudication (Project-Shrimp-S23-Independent-Adjudication-d3dbdb5.md, sha a763a255…) K2: exact EN/ZH; key, IDs, order and scoring unchanged.",
+  }),
+  setValue({
+    id: "gpt_balance6a_2026_07_16_hl_confidentiality_hipaa_06",
+    path: ["rationale", "byChoice", {"refId": "q06_paid"}, "en"],
+    before: "Full out-of-pocket payment for the specific service is a required element.",
+    after: "The client paid the laboratory in full. Full payment on the client’s behalf by someone other than the health plan also qualifies.",
+    note: "s23 Q5, Astra Pro S23 independent adjudication (Project-Shrimp-S23-Independent-Adjudication-d3dbdb5.md, sha a763a255…) K2: exact EN/ZH; key, IDs, order and scoring unchanged.",
+  }),
+  setValue({
+    id: "gpt_balance6a_2026_07_16_hl_confidentiality_hipaa_06",
+    path: ["rationale", "byChoice", {"refId": "q06_paid"}, "zh"],
+    before: "针对具体服务全额自费支付是必要条件。",
+    after: "患者已向检验机构全额付款。由健康计划以外的其他人代患者全额支付也符合付款条件。",
+    note: "s23 Q5, Astra Pro S23 independent adjudication (Project-Shrimp-S23-Independent-Adjudication-d3dbdb5.md, sha a763a255…) K2: exact EN/ZH; key, IDs, order and scoring unchanged.",
+  }),
+  setValue({
+    id: "gpt_balance6a_2026_07_16_hl_confidentiality_hipaa_06",
+    path: ["rationale", "byChoice", {"refId": "q06_payment"}, "en"],
+    before: "The mandatory rule is limited to health-plan disclosures for payment or healthcare operations.",
+    after: "The information concerns only the fully paid service. The proposed disclosure to the plan is for payment or health care operations, and no law requires it.",
+    note: "s23 Q5, Astra Pro S23 independent adjudication (Project-Shrimp-S23-Independent-Adjudication-d3dbdb5.md, sha a763a255…) K2: exact EN/ZH; key, IDs, order and scoring unchanged.",
+  }),
+  setValue({
+    id: "gpt_balance6a_2026_07_16_hl_confidentiality_hipaa_06",
+    path: ["rationale", "byChoice", {"refId": "q06_payment"}, "zh"],
+    before: "强制规则限于为支付或医疗运营而向健康计划进行的披露。",
+    after: "信息仅涉及已全额付款的服务。拟向健康计划披露的目的是支付或医疗运营，且没有法律要求这样做。",
+    note: "s23 Q5, Astra Pro S23 independent adjudication (Project-Shrimp-S23-Independent-Adjudication-d3dbdb5.md, sha a763a255…) K2: exact EN/ZH; key, IDs, order and scoring unchanged.",
+  }),
+  setValue({
+    id: "gpt_balance6a_2026_07_16_hl_confidentiality_hipaa_06",
+    path: ["rationale", "byChoice", {"refId": "q06_late"}, "en"],
+    before: "A request made only after the plan has paid does not establish the pre-disclosure facts in this scenario.",
+    after: "This request cannot undo a previous disclosure about a different test. It addresses future disclosures about the specified service.",
+    note: "s23 Q5, Astra Pro S23 independent adjudication (Project-Shrimp-S23-Independent-Adjudication-d3dbdb5.md, sha a763a255…) K2: exact EN/ZH; key, IDs, order and scoring unchanged.",
+  }),
+  setValue({
+    id: "gpt_balance6a_2026_07_16_hl_confidentiality_hipaa_06",
+    path: ["rationale", "byChoice", {"refId": "q06_late"}, "zh"],
+    before: "在健康计划已经付款后才提出请求，不符合本情境中的披露前条件。",
+    after: "本次请求无法撤回此前就另一项检验已作出的披露。它针对今后有关指定服务的披露。",
+    note: "s23 Q5, Astra Pro S23 independent adjudication (Project-Shrimp-S23-Independent-Adjudication-d3dbdb5.md, sha a763a255…) K2: exact EN/ZH; key, IDs, order and scoring unchanged.",
+  }),
+  setValue({
+    id: "gpt_balance6a_2026_07_16_hl_confidentiality_hipaa_06",
+    path: ["testTakingStrategy", "en"],
+    before: "Look for all three linked elements: a specific service, full out-of-pocket payment, and disclosure to a health plan for payment or operations.",
+    after: "Check the request, who paid in full, which service the information concerns, the recipient and purpose, and whether the law requires disclosure. Then identify how staff will apply the restriction.",
+    note: "s23 Q5, Astra Pro S23 independent adjudication (Project-Shrimp-S23-Independent-Adjudication-d3dbdb5.md, sha a763a255…) K2: exact EN/ZH; key, IDs, order and scoring unchanged.",
+  }),
+  setValue({
+    id: "gpt_balance6a_2026_07_16_hl_confidentiality_hipaa_06",
+    path: ["testTakingStrategy", "zh"],
+    before: "寻找三个相互关联的条件：具体服务、全额自费支付，以及为支付或运营目的向健康计划披露。",
+    after: "先核对患者的请求、全额付款人、信息是否仅涉及指定服务、披露对象和目的，以及法律是否要求披露。再找出工作人员落实限制的措施。",
+    note: "s23 Q5, Astra Pro S23 independent adjudication (Project-Shrimp-S23-Independent-Adjudication-d3dbdb5.md, sha a763a255…) K2: exact EN/ZH; key, IDs, order and scoring unchanged.",
+  }),
+]);

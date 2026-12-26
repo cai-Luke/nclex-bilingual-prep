@@ -1,0 +1,707 @@
+{
+ "pin": "d3dbdb523dd982d030d1a980b02fea461fafb24a",
+ "source": "Project-Shrimp-S23-Independent-Adjudication-d3dbdb5.md sha256 a763a2551bca0052301b6ff2a6ebf22abe8046f8d3eb6ab5b03d9cf0da50d561",
+ "fields": [
+  {
+   "lane": "L",
+   "Q": 5,
+   "id": "gpt_balance6a_2026_07_16_hl_confidentiality_hipaa_06",
+   "bank": "gpt-canonical.json",
+   "path": "stem.en",
+   "jsonPath": [
+    "stem",
+    "en"
+   ],
+   "before": "A client asks the covered laboratory provider to restrict disclosure of one laboratory service to the client’s health plan. Highlight the facts and actions that support a mandatory restriction under the HIPAA paid-in-full health-plan provision.",
+   "after": "A client asks a HIPAA-covered laboratory to restrict disclosure of information about one service to the client’s health plan. The laboratory has not disclosed information about this service to the plan. Highlight the facts that require the laboratory to agree and the actions that carry out the restriction.",
+   "source": "Astra S23 K2"
+  },
+  {
+   "lane": "L",
+   "Q": 5,
+   "id": "gpt_balance6a_2026_07_16_hl_confidentiality_hipaa_06",
+   "bank": "gpt-canonical.json",
+   "path": "stem.zh",
+   "jsonPath": [
+    "stem",
+    "zh"
+   ],
+   "before": "一名患者要求受HIPAA约束的检验服务提供者限制向其健康计划披露某项检验服务。请标出支持HIPAA“已全额自费支付”健康计划强制限制的事实和行动。",
+   "after": "患者要求一家受 HIPAA 约束的检验机构限制向其健康计划披露某项检验服务的信息。该机构尚未向健康计划披露这项服务的信息。请标出使机构必须同意该请求的事实，以及落实该限制的措施。",
+   "source": "Astra S23 K2"
+  },
+  {
+   "lane": "L",
+   "Q": 5,
+   "id": "gpt_balance6a_2026_07_16_hl_confidentiality_hipaa_06",
+   "bank": "gpt-canonical.json",
+   "path": "highlight.segments[q06_payment].en",
+   "jsonPath": [
+    "highlight",
+    "segments",
+    {
+     "id": "q06_payment"
+    },
+    "en"
+   ],
+   "before": "The planned disclosure to the health plan would be for payment or healthcare operations.",
+   "after": "The proposed disclosure to the health plan concerns only this service, is for payment or health care operations, and is not required by law.",
+   "source": "Astra S23 K2"
+  },
+  {
+   "lane": "L",
+   "Q": 5,
+   "id": "gpt_balance6a_2026_07_16_hl_confidentiality_hipaa_06",
+   "bank": "gpt-canonical.json",
+   "path": "highlight.segments[q06_payment].zh",
+   "jsonPath": [
+    "highlight",
+    "segments",
+    {
+     "id": "q06_payment"
+    },
+    "zh"
+   ],
+   "before": "计划向健康计划披露信息的目的为支付或医疗运营。",
+   "after": "拟向健康计划披露的信息仅涉及该项服务，披露目的为支付或医疗运营，且法律并未要求披露。",
+   "source": "Astra S23 K2"
+  },
+  {
+   "lane": "L",
+   "Q": 5,
+   "id": "gpt_balance6a_2026_07_16_hl_confidentiality_hipaa_06",
+   "bank": "gpt-canonical.json",
+   "path": "highlight.segments[q06_late].en",
+   "jsonPath": [
+    "highlight",
+    "segments",
+    {
+     "id": "q06_late"
+    },
+    "en"
+   ],
+   "before": "The client first makes the request after the plan has already paid the claim.",
+   "after": "The client asks whether this request can undo a disclosure made last month about a different test.",
+   "source": "Astra S23 K2"
+  },
+  {
+   "lane": "L",
+   "Q": 5,
+   "id": "gpt_balance6a_2026_07_16_hl_confidentiality_hipaa_06",
+   "bank": "gpt-canonical.json",
+   "path": "highlight.segments[q06_late].zh",
+   "jsonPath": [
+    "highlight",
+    "segments",
+    {
+     "id": "q06_late"
+    },
+    "zh"
+   ],
+   "before": "患者在健康计划已经支付理赔后才首次提出请求。",
+   "after": "患者询问本次请求能否撤回上个月针对另一项检验已作出的披露。",
+   "source": "Astra S23 K2"
+  },
+  {
+   "lane": "L",
+   "Q": 5,
+   "id": "gpt_balance6a_2026_07_16_hl_confidentiality_hipaa_06",
+   "bank": "gpt-canonical.json",
+   "path": "rationale.correct.en",
+   "jsonPath": [
+    "rationale",
+    "correct",
+    "en"
+   ],
+   "before": "The mandatory restriction applies to disclosure to a health plan for payment or healthcare operations when the protected information concerns a specific service paid in full out of pocket. The provider must capture the restriction and avoid billing the plan for that service. It does not create a duty to conceal information needed for another provider’s treatment.",
+   "after": "The laboratory must agree because the client requested the restriction and paid in full, the information concerns only that service, and the proposed disclosure to the plan is for payment or health care operations and is not required by law. Document the restriction and prevent billing the plan for that service. This rule does not require concealing the result from a treating clinician.",
+   "source": "Astra S23 K2"
+  },
+  {
+   "lane": "L",
+   "Q": 5,
+   "id": "gpt_balance6a_2026_07_16_hl_confidentiality_hipaa_06",
+   "bank": "gpt-canonical.json",
+   "path": "rationale.correct.zh",
+   "jsonPath": [
+    "rationale",
+    "correct",
+    "zh"
+   ],
+   "before": "当受保护信息涉及患者已自费全额支付的具体服务，且拟向健康计划披露的目的为支付或医疗运营时，强制限制适用。提供者必须记录该限制，并避免向健康计划计费。该规定并不要求向因治疗需要信息的其他提供者隐瞒。",
+   "after": "患者已提出限制请求并全额自费付款，信息仅涉及该项服务，拟向健康计划披露的目的是支付或医疗运营，且法律并未要求披露，因此检验机构必须同意。应记录该限制并防止向健康计划申报该项费用。本规定不要求向参与治疗的临床医生隐瞒结果。",
+   "source": "Astra S23 K2"
+  },
+  {
+   "lane": "L",
+   "Q": 5,
+   "id": "gpt_balance6a_2026_07_16_hl_confidentiality_hipaa_06",
+   "bank": "gpt-canonical.json",
+   "path": "rationale.byChoice[q06_paid].en",
+   "jsonPath": [
+    "rationale",
+    "byChoice",
+    {
+     "refId": "q06_paid"
+    },
+    "en"
+   ],
+   "before": "Full out-of-pocket payment for the specific service is a required element.",
+   "after": "The client paid the laboratory in full. Full payment on the client’s behalf by someone other than the health plan also qualifies.",
+   "source": "Astra S23 K2"
+  },
+  {
+   "lane": "L",
+   "Q": 5,
+   "id": "gpt_balance6a_2026_07_16_hl_confidentiality_hipaa_06",
+   "bank": "gpt-canonical.json",
+   "path": "rationale.byChoice[q06_paid].zh",
+   "jsonPath": [
+    "rationale",
+    "byChoice",
+    {
+     "refId": "q06_paid"
+    },
+    "zh"
+   ],
+   "before": "针对具体服务全额自费支付是必要条件。",
+   "after": "患者已向检验机构全额付款。由健康计划以外的其他人代患者全额支付也符合付款条件。",
+   "source": "Astra S23 K2"
+  },
+  {
+   "lane": "L",
+   "Q": 5,
+   "id": "gpt_balance6a_2026_07_16_hl_confidentiality_hipaa_06",
+   "bank": "gpt-canonical.json",
+   "path": "rationale.byChoice[q06_payment].en",
+   "jsonPath": [
+    "rationale",
+    "byChoice",
+    {
+     "refId": "q06_payment"
+    },
+    "en"
+   ],
+   "before": "The mandatory rule is limited to health-plan disclosures for payment or healthcare operations.",
+   "after": "The information concerns only the fully paid service. The proposed disclosure to the plan is for payment or health care operations, and no law requires it.",
+   "source": "Astra S23 K2"
+  },
+  {
+   "lane": "L",
+   "Q": 5,
+   "id": "gpt_balance6a_2026_07_16_hl_confidentiality_hipaa_06",
+   "bank": "gpt-canonical.json",
+   "path": "rationale.byChoice[q06_payment].zh",
+   "jsonPath": [
+    "rationale",
+    "byChoice",
+    {
+     "refId": "q06_payment"
+    },
+    "zh"
+   ],
+   "before": "强制规则限于为支付或医疗运营而向健康计划进行的披露。",
+   "after": "信息仅涉及已全额付款的服务。拟向健康计划披露的目的是支付或医疗运营，且没有法律要求这样做。",
+   "source": "Astra S23 K2"
+  },
+  {
+   "lane": "L",
+   "Q": 5,
+   "id": "gpt_balance6a_2026_07_16_hl_confidentiality_hipaa_06",
+   "bank": "gpt-canonical.json",
+   "path": "rationale.byChoice[q06_late].en",
+   "jsonPath": [
+    "rationale",
+    "byChoice",
+    {
+     "refId": "q06_late"
+    },
+    "en"
+   ],
+   "before": "A request made only after the plan has paid does not establish the pre-disclosure facts in this scenario.",
+   "after": "This request cannot undo a previous disclosure about a different test. It addresses future disclosures about the specified service.",
+   "source": "Astra S23 K2"
+  },
+  {
+   "lane": "L",
+   "Q": 5,
+   "id": "gpt_balance6a_2026_07_16_hl_confidentiality_hipaa_06",
+   "bank": "gpt-canonical.json",
+   "path": "rationale.byChoice[q06_late].zh",
+   "jsonPath": [
+    "rationale",
+    "byChoice",
+    {
+     "refId": "q06_late"
+    },
+    "zh"
+   ],
+   "before": "在健康计划已经付款后才提出请求，不符合本情境中的披露前条件。",
+   "after": "本次请求无法撤回此前就另一项检验已作出的披露。它针对今后有关指定服务的披露。",
+   "source": "Astra S23 K2"
+  },
+  {
+   "lane": "L",
+   "Q": 5,
+   "id": "gpt_balance6a_2026_07_16_hl_confidentiality_hipaa_06",
+   "bank": "gpt-canonical.json",
+   "path": "testTakingStrategy.en",
+   "jsonPath": [
+    "testTakingStrategy",
+    "en"
+   ],
+   "before": "Look for all three linked elements: a specific service, full out-of-pocket payment, and disclosure to a health plan for payment or operations.",
+   "after": "Check the request, who paid in full, which service the information concerns, the recipient and purpose, and whether the law requires disclosure. Then identify how staff will apply the restriction.",
+   "source": "Astra S23 K2"
+  },
+  {
+   "lane": "L",
+   "Q": 5,
+   "id": "gpt_balance6a_2026_07_16_hl_confidentiality_hipaa_06",
+   "bank": "gpt-canonical.json",
+   "path": "testTakingStrategy.zh",
+   "jsonPath": [
+    "testTakingStrategy",
+    "zh"
+   ],
+   "before": "寻找三个相互关联的条件：具体服务、全额自费支付，以及为支付或运营目的向健康计划披露。",
+   "after": "先核对患者的请求、全额付款人、信息是否仅涉及指定服务、披露对象和目的，以及法律是否要求披露。再找出工作人员落实限制的措施。",
+   "source": "Astra S23 K2"
+  },
+  {
+   "lane": "L",
+   "Q": 50,
+   "id": "gemini_b2_02",
+   "bank": "gemini-canonical.json",
+   "path": "stem.zh",
+   "jsonPath": [
+    "stem",
+    "zh"
+   ],
+   "before": "护士准备让一名新开具利辛普利处方的患者出院。护士在宣教中应包括哪些陈述？请选择所有适用项。",
+   "after": "护士准备让一名新开具赖诺普利处方的患者出院。护士在宣教中应包括哪些陈述？请选择所有适用项。",
+   "source": "Astra S23 K3"
+  },
+  {
+   "lane": "L",
+   "Q": 50,
+   "id": "gemini_b2_02",
+   "bank": "gemini-canonical.json",
+   "path": "rationale.byChoice[E].en",
+   "jsonPath": [
+    "rationale",
+    "byChoice",
+    {
+     "refId": "E"
+    },
+    "en"
+   ],
+   "before": "A metallic taste is more commonly associated with metronidazole or clarithromycin, not lisinopril.",
+   "after": "Lisinopril can alter taste. A metallic taste is one form of taste disturbance. Its disappearance over time cannot be guaranteed. Tell your healthcare provider if it persists or affects eating.",
+   "source": "Astra S23 K3"
+  },
+  {
+   "lane": "L",
+   "Q": 50,
+   "id": "gemini_b2_02",
+   "bank": "gemini-canonical.json",
+   "path": "rationale.byChoice[E].zh",
+   "jsonPath": [
+    "rationale",
+    "byChoice",
+    {
+     "refId": "E"
+    },
+    "zh"
+   ],
+   "before": "金属味更常与甲硝唑或克拉霉素有关，而非利辛普利。",
+   "after": "赖诺普利可能引起味觉改变。口中有金属味是味觉异常的一种表现。不能保证这种症状会随时间推移而消失。若症状持续或影响进食，请告知医护人员。",
+   "source": "Astra S23 K3"
+  },
+  {
+   "lane": "L",
+   "Q": 12,
+   "id": "ekg_b5_mc_02",
+   "bank": "visual-canonical.json",
+   "path": "rationale.correct.en",
+   "jsonPath": [
+    "rationale",
+    "correct",
+    "en"
+   ],
+   "before": "The client is exhibiting classic signs of digoxin toxicity (nausea, anorexia, visual disturbances like yellow-green halos, and bradycardia). Digoxin slows conduction through the AV node, causing bradycardia or heart blocks. The nurse's priority action is to withhold the medication (hold digoxin) and notify the healthcare provider to check digoxin and electrolyte levels. Administering more digoxin is contraindicated. Cardioversion is not indicated for stable bradycardia.",
+   "after": "Nausea, loss of appetite, yellow-green halos and bradycardia suggest digoxin toxicity. Withhold the dose, assess perfusion, continue cardiac monitoring and promptly notify the provider. Check the digoxin concentration, electrolytes and renal function. Escalate immediately if perfusion is impaired.",
+   "source": "Astra S23 Observation 2"
+  },
+  {
+   "lane": "L",
+   "Q": 12,
+   "id": "ekg_b5_mc_02",
+   "bank": "visual-canonical.json",
+   "path": "rationale.correct.zh",
+   "jsonPath": [
+    "rationale",
+    "correct",
+    "zh"
+   ],
+   "before": "该患者表现出地高辛中毒的经典体征（恶心、食欲不振、黄绿色光晕等视觉障碍以及心动过缓）。地高辛会减慢通过房室结的传导，引起心动过缓或房室传导阻滞。护士的首要措施是暂停给药（停用地高辛）并通知医生，以检查地高辛浓度和电解质水平。继续给予地高辛是禁忌的。电复律不适用于稳定的心动过缓。",
+   "after": "恶心、食欲减退、黄绿色光晕和心动过缓提示可能发生地高辛中毒。应暂停本次给药，评估灌注，持续心电监护并立即通知医生。检查地高辛血药浓度、电解质和肾功能。若灌注受损，应立即启动紧急处置。",
+   "source": "Astra S23 Observation 2"
+  },
+  {
+   "lane": "L",
+   "Q": 12,
+   "id": "ekg_b5_mc_02",
+   "bank": "visual-canonical.json",
+   "path": "rationale.byChoice[A].en",
+   "jsonPath": [
+    "rationale",
+    "byChoice",
+    {
+     "refId": "A"
+    },
+    "en"
+   ],
+   "before": "Cardioversion is contraindicated for digoxin-induced arrhythmias because it can precipitate ventricular fibrillation.",
+   "after": "Cardioversion does not treat sinus bradycardia. When digoxin toxicity is suspected, delay elective cardioversion because of the risk of ventricular arrhythmias.",
+   "source": "Astra S23 Observation 2"
+  },
+  {
+   "lane": "L",
+   "Q": 12,
+   "id": "ekg_b5_mc_02",
+   "bank": "visual-canonical.json",
+   "path": "rationale.byChoice[A].zh",
+   "jsonPath": [
+    "rationale",
+    "byChoice",
+    {
+     "refId": "A"
+    },
+    "zh"
+   ],
+   "before": "地高辛引起的心律失常禁用电复律，因为它可能会诱发心室颤动。",
+   "after": "电复律不能治疗窦性心动过缓。怀疑地高辛中毒时，应推迟择期电复律，因为有发生室性心律失常的风险。",
+   "source": "Astra S23 Observation 2"
+  },
+  {
+   "lane": "L",
+   "Q": 12,
+   "id": "ekg_b5_mc_02",
+   "bank": "visual-canonical.json",
+   "path": "rationale.byChoice[B].en",
+   "jsonPath": [
+    "rationale",
+    "byChoice",
+    {
+     "refId": "B"
+    },
+    "en"
+   ],
+   "before": "While hypokalemia increases digoxin toxicity risk, dietary potassium changes are too slow. The immediate action is withholding the drug; potassium level must be checked via lab draw.",
+   "after": "Check the potassium level before deciding whether replacement is needed. Dietary changes do not address the immediate risk.",
+   "source": "Astra S23 Observation 2"
+  },
+  {
+   "lane": "L",
+   "Q": 12,
+   "id": "ekg_b5_mc_02",
+   "bank": "visual-canonical.json",
+   "path": "rationale.byChoice[B].zh",
+   "jsonPath": [
+    "rationale",
+    "byChoice",
+    {
+     "refId": "B"
+    },
+    "zh"
+   ],
+   "before": "虽然低钾血症会增加地高辛中毒风险，但饮食补钾速度太慢。眼前的措施是停药；且必须通过抽血化验检查钾水平。",
+   "after": "应先检查血钾，再判断是否需要补钾。调整饮食无法处理眼前的风险。",
+   "source": "Astra S23 Observation 2"
+  },
+  {
+   "lane": "L",
+   "Q": 12,
+   "id": "ekg_b5_mc_02",
+   "bank": "visual-canonical.json",
+   "path": "rationale.byChoice[D].en",
+   "jsonPath": [
+    "rationale",
+    "byChoice",
+    {
+     "refId": "D"
+    },
+    "en"
+   ],
+   "before": "Correct. Holding the medication and notifying the provider is the standard initial nursing action for suspected drug toxicity.",
+   "after": "Withholding the next digoxin dose prevents further exposure while the team urgently evaluates suspected toxicity.",
+   "source": "Astra S23 Observation 2"
+  },
+  {
+   "lane": "L",
+   "Q": 12,
+   "id": "ekg_b5_mc_02",
+   "bank": "visual-canonical.json",
+   "path": "rationale.byChoice[D].zh",
+   "jsonPath": [
+    "rationale",
+    "byChoice",
+    {
+     "refId": "D"
+    },
+    "zh"
+   ],
+   "before": "正确。暂停给药并通知医生是怀疑药物中毒时的标准初始护理措施。",
+   "after": "暂停下一次地高辛给药，可在团队紧急评估疑似中毒时避免继续用药。",
+   "source": "Astra S23 Observation 2"
+  },
+  {
+   "lane": "L",
+   "Q": 12,
+   "id": "ekg_b5_mc_02",
+   "bank": "visual-canonical.json",
+   "path": "testTakingStrategy.en",
+   "jsonPath": [
+    "testTakingStrategy",
+    "en"
+   ],
+   "before": "Identify the symptoms: nausea, anorexia, yellow-green halos, bradycardia. Connect these directly to digoxin toxicity (digoxin has a narrow therapeutic index: 0.5-2.0 ng/mL). The safety-first action for suspected toxicity is to hold the drug and contact the provider. Eliminate therapeutic or active feeding options.",
+   "after": "Link the gastrointestinal and visual symptoms with the slow pulse. Suspect digoxin toxicity and act promptly even before the concentration is available.",
+   "source": "Astra S23 Observation 2"
+  },
+  {
+   "lane": "L",
+   "Q": 12,
+   "id": "ekg_b5_mc_02",
+   "bank": "visual-canonical.json",
+   "path": "testTakingStrategy.zh",
+   "jsonPath": [
+    "testTakingStrategy",
+    "zh"
+   ],
+   "before": "确定症状：恶心、食欲减退、黄绿色光晕、心动过缓。将这些直接与地高辛中毒联系起来（地高辛治疗窗窄：0.5-2.0 ng/mL）。怀疑中毒时的安全首选措施是停药并联系医生。排除给药或主动喂食的选项。",
+   "after": "将胃肠道症状和视觉异常与脉搏缓慢联系起来。怀疑地高辛中毒时，即使血药浓度结果尚未出来，也应及时采取措施。",
+   "source": "Astra S23 Observation 2"
+  },
+  {
+   "lane": "L",
+   "Q": 12,
+   "id": "ekg_b5_mc_02",
+   "bank": "visual-canonical.json",
+   "path": "glossary[termEn=Digoxin toxicity].defZh",
+   "jsonPath": [
+    "glossary",
+    {
+     "termEn": "Digoxin toxicity"
+    },
+    "defZh"
+   ],
+   "before": "因体内地高辛蓄积，血药浓度过高引起的以胃肠道、神经系统及心律失常为主的毒性反应",
+   "after": "地高辛引起的毒性反应，可表现为胃肠道症状、视觉异常或心律失常。即使血药浓度未超出常用参考范围，也可能发生。",
+   "source": "Astra S23 Observation 2"
+  },
+  {
+   "lane": "L",
+   "Q": 45,
+   "id": "gemini_c7_04",
+   "bank": "gemini-canonical.json",
+   "path": "rationale.correct.en",
+   "jsonPath": [
+    "rationale",
+    "correct",
+    "en"
+   ],
+   "before": "Moderate to severe toxicity (typically level > 1.5-2.0 mEq/L) involves coarse tremors, neurological deficits like ataxia, confusion, and severe mental status changes. Fine tremors and mild GI upset are early side effects or signs of mild toxicity.",
+   "after": "Coarse tremor, ataxia with muscle hyperirritability, confusion with sedation and stupor suggest significant lithium toxicity. Fine tremor or nausea with occasional vomiting alone does not establish moderate or severe toxicity. New or worsening symptoms still require prompt assessment. If toxicity is suspected, withhold lithium, seek urgent clinical advice and check serum lithium, electrolytes and renal function. Stupor requires emergency care.",
+   "source": "Astra S23 Observation 5"
+  },
+  {
+   "lane": "L",
+   "Q": 45,
+   "id": "gemini_c7_04",
+   "bank": "gemini-canonical.json",
+   "path": "rationale.correct.zh",
+   "jsonPath": [
+    "rationale",
+    "correct",
+    "zh"
+   ],
+   "before": "中度至重度中毒（通常浓度 > 1.5-2.0 mEq/L）涉及粗大震颤、共济失调等神经功能缺损、神志不清和严重的意识状态改变。细微手抖和轻微胃肠不适是早期副作用或轻度中毒迹象。",
+   "after": "粗大震颤、共济失调伴肌肉兴奋性增高、意识混乱伴嗜睡以及昏睡均提示可能存在明显锂中毒。仅凭细微手抖或恶心伴偶尔呕吐，无法判定为中度或重度中毒。出现新症状或症状加重仍需及时评估。怀疑中毒时，应暂停给予锂剂，立即寻求专业医疗指导并检查血锂、电解质和肾功能。出现昏睡需紧急救治。",
+   "source": "Astra S23 Observation 5"
+  },
+  {
+   "lane": "L",
+   "Q": 45,
+   "id": "gemini_c7_04",
+   "bank": "gemini-canonical.json",
+   "path": "rationale.byChoice[B].en",
+   "jsonPath": [
+    "rationale",
+    "byChoice",
+    {
+     "refId": "B"
+    },
+    "en"
+   ],
+   "before": "Ataxia and muscular hyperirritability indicate severe neurological impairment from lithium.",
+   "after": "Ataxia with muscle hyperirritability suggests neurologic toxicity and can occur at moderate severity.",
+   "source": "Astra S23 Observation 5"
+  },
+  {
+   "lane": "L",
+   "Q": 45,
+   "id": "gemini_c7_04",
+   "bank": "gemini-canonical.json",
+   "path": "rationale.byChoice[B].zh",
+   "jsonPath": [
+    "rationale",
+    "byChoice",
+    {
+     "refId": "B"
+    },
+    "zh"
+   ],
+   "before": "共济失调和肌肉过度兴奋表明锂引起了严重的神经系统受损。",
+   "after": "共济失调伴肌肉兴奋性增高提示神经系统毒性，中度中毒时即可出现。",
+   "source": "Astra S23 Observation 5"
+  },
+  {
+   "lane": "L",
+   "Q": 45,
+   "id": "gemini_c7_04",
+   "bank": "gemini-canonical.json",
+   "path": "rationale.byChoice[C].en",
+   "jsonPath": [
+    "rationale",
+    "byChoice",
+    {
+     "refId": "C"
+    },
+    "en"
+   ],
+   "before": "Fine hand tremors are common expected side effects.",
+   "after": "A fine hand tremor can occur during treatment or early toxicity. Assess a new or worsening tremor promptly.",
+   "source": "Astra S23 Observation 5"
+  },
+  {
+   "lane": "L",
+   "Q": 45,
+   "id": "gemini_c7_04",
+   "bank": "gemini-canonical.json",
+   "path": "rationale.byChoice[C].zh",
+   "jsonPath": [
+    "rationale",
+    "byChoice",
+    {
+     "refId": "C"
+    },
+    "zh"
+   ],
+   "before": "细微手抖是常见的预期副作用。",
+   "after": "治疗期间或中毒早期均可能出现细微手抖。若手抖新发或加重，应及时评估。",
+   "source": "Astra S23 Observation 5"
+  },
+  {
+   "lane": "L",
+   "Q": 45,
+   "id": "gemini_c7_04",
+   "bank": "gemini-canonical.json",
+   "path": "rationale.byChoice[D].en",
+   "jsonPath": [
+    "rationale",
+    "byChoice",
+    {
+     "refId": "D"
+    },
+    "en"
+   ],
+   "before": "Mild nausea is common; persistent vomiting is more indicative of advancing toxicity, but 'occasional' is often early.",
+   "after": "Nausea and occasional vomiting may signal toxicity. Assess promptly, even though these symptoms alone do not establish moderate or severe toxicity.",
+   "source": "Astra S23 Observation 5"
+  },
+  {
+   "lane": "L",
+   "Q": 45,
+   "id": "gemini_c7_04",
+   "bank": "gemini-canonical.json",
+   "path": "rationale.byChoice[D].zh",
+   "jsonPath": [
+    "rationale",
+    "byChoice",
+    {
+     "refId": "D"
+    },
+    "zh"
+   ],
+   "before": "轻度恶心很常见；持续性呕吐更能说明中毒加深，但“偶尔”通常出现在早期。",
+   "after": "恶心和偶尔呕吐可能提示中毒。虽然仅凭这些症状无法判定为中度或重度中毒，仍应及时评估。",
+   "source": "Astra S23 Observation 5"
+  },
+  {
+   "lane": "L",
+   "Q": 16,
+   "id": "gemini_d5_09",
+   "bank": "gemini-canonical.json",
+   "path": "testTakingStrategy.en",
+   "jsonPath": [
+    "testTakingStrategy",
+    "en"
+   ],
+   "before": "Memorize the acronym ISBARR. It is a standard tool used in NCLEX and clinical practice to improve safety during hand-offs.",
+   "after": "Use ISBAR for this handoff. Identify yourself and the client, state the current situation, give relevant background, share your assessment and recommend next steps.",
+   "source": "Astra S23 Observation 4"
+  },
+  {
+   "lane": "L",
+   "Q": 16,
+   "id": "gemini_d5_09",
+   "bank": "gemini-canonical.json",
+   "path": "testTakingStrategy.zh",
+   "jsonPath": [
+    "testTakingStrategy",
+    "zh"
+   ],
+   "before": "记住缩写 ISBARR。它是 NCLEX 和临床实践中用于提高交接班安全性的标准工具。",
+   "after": "本次交班采用 ISBAR。先说明自己和患者的身份，再说明现状、提供相关背景、报告评估结果并提出下一步建议。",
+   "source": "Astra S23 Observation 4"
+  },
+  {
+   "lane": "S",
+   "Q": 3,
+   "id": "gemini_backfill_hl_psych_03",
+   "bank": "gemini-canonical.json",
+   "path": "highlight.segments[s4].zh",
+   "jsonPath": [
+    "highlight",
+    "segments",
+    {
+     "id": "s4"
+    },
+    "zh"
+   ],
+   "before": "“我昨天把外祖母的结婚戒指送给了我妹妹，好让他收下。”",
+   "after": "“我昨天把外祖母的结婚戒指送给了我妹妹，好让她收下。”",
+   "source": "Astra S23 N1"
+  },
+  {
+   "lane": "S",
+   "Q": 41,
+   "id": "gemini_b1_10",
+   "bank": "gemini-canonical.json",
+   "path": "rationale.byChoice[D].en",
+   "jsonPath": [
+    "rationale",
+    "byChoice",
+    {
+     "refId": "D"
+    },
+    "en"
+   ],
+   "before": "Correct. Mobility Type II is unstable and requires pacing.",
+   "after": "Correct. Mobitz Type II is unstable and requires pacing.",
+   "source": "Astra S23 N2 (ACCEPT spelling only)"
+  }
+ ]
+}
