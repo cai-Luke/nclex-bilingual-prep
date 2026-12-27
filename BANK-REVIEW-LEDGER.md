@@ -7131,3 +7131,5 @@ Patch: [gpt r2](scripts/patches/2026-12-25-fb01-s28-ppe-r2-gpt.ts), 1 op, genera
 - gemini_d5_02 (s28 Q28): ordered_response -> select_all readiness check, key A,B,C,D,E.
 
 **Patches:** [gemini](scripts/patches/2026-12-27-fb01-held-order-s28-gemini.ts), [gpt](scripts/patches/2026-12-27-fb01-held-order-s28-gpt.ts). **Evidence:** `docs/evidence/MAINT-2026-12-27-FB01-HELD-ORDER-S28/` (3 records, intended type/key conversions, designed recovery on resume, census regenerated, local gate GATE_RC=0).
+
+**r2 (2026-12-27, Astra Pro RETURN at `f0792a4`).** Reviewer's exact EN/ZH: Q45 byChoice D (coughing not a late sign); Q34 activation context before the question sentence and terminal punctuation on distractors G/H. Q28 accepted unchanged. Keys unchanged. Patch [gpt r2](scripts/patches/2026-12-27-fb01-held-order-s28-r2-gpt.ts). Conversion-aware history ALL PASS.

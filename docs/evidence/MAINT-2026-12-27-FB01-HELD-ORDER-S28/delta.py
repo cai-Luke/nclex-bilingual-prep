@@ -23,3 +23,8 @@ c=collections.Counter(g['id'] for g in got)
 print('records changed',len(c)); [print(' ',k,v) for k,v in c.items()]
 print('leaves',len(got)); print('ID order unchanged in every bank:',order)
 print('key / answer-ID / type leaves changed:',{k:sorted(v) for k,v in keys.items()} or 'none')
+# r2: arrays whose length changed are compared whole (one leaf); list them so resized rows/columns/options are visible.
+rs={}
+for g in got:
+  if isinstance(g['before'],list) and isinstance(g['after'],list) and len(g['before'])!=len(g['after']): rs.setdefault(g['id'],[]).append(f"{'.'.join(map(str,g['path']))} {len(g['before'])}->{len(g['after'])}")
+print('resized arrays (compared whole):',rs or 'none')

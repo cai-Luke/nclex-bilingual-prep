@@ -19,3 +19,11 @@ Batch 4b of the held-item owner dispositions: **#14 ordering family** (Luke 2026
 - `field-delta-check.txt` / `field-delta.json`: exactly these 3 records; ID order unchanged; type and key change only on these three (intended conversions).
 - `history-check.txt`: same-type and same-score checks FAIL by design (ordered_response → multiple_choice / select_all); fingerprints change, and both canonical and partial in-progress resumes open the designed recovery screen (6 PASS).
 - Census regenerated. Local full gate GATE_RC=0. Learner-UI captures not included in this draft.
+
+## r2 (Astra Pro RETURN at f0792a4)
+- **Q45 gpt_canonical_or_enteral_feeding_046**: byChoice D replaced with Astra's exact EN/ZH (a misplaced tube may cause coughing during insertion or none at all; no "late sign" claim).
+- **Q34 gpt_fresh_2026_06_22_moc_08**: Astra's activation context inserted before the question sentence (expected to exceed current capacity; policy designates the charge nurse to initiate the response), EN/ZH exact. Distractors G and H now end with "." / "。" like the four keyed options, so punctuation no longer separates key from distractors.
+- **Q28 gemini_d5_02**: accepted; the optional F wording was not applied.
+- Keys unchanged (Q45 A, Q34 A,B,C,D, Q28 A,B,C,D,E). Patch `2026-12-27-fb01-held-order-s28-r2-gpt.ts` (4 ops), generator `gen5r2.py`.
+- `history-check.txt` (r2 conversion-aware checker): ALL PASS. All three records run as owner-approved conversions: stored scores kept, completed entries classed "changed", resumes recover, new keys score full. r1 reported 19 FAILs from unchanged-key assertions; they were not scoring defects. No browser recovery observation was run. Legacy pre-fingerprint drafts remain a known limitation.
+- Gates: every Promotion Gate workflow step run locally plus tsc, strict validate-bank on all 13 banks and 8 extra suites.
