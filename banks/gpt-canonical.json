@@ -107057,8 +107057,8 @@
       "difficulty": "medium",
       "ngnSkill": "evaluate_outcomes",
       "stem": {
-        "en": "A client received moderate sedation for a closed reduction. The nurse is evaluating ventilation before transferring the client from the procedure room. Oxygen saturation is 98% on 2 L/min nasal cannula, the client responds to voice, and the capnogram is shown. For each finding, decide whether it supports readiness for continued routine recovery monitoring.",
-        "zh": "一名患者在中度镇静下接受了闭合复位。转出操作室前，护士评估其通气情况。患者经鼻导管以 2 L/min 吸氧，血氧饱和度为 98%，对呼唤有反应。呼气末二氧化碳波形图如下。请逐项判断下列表现或说法能否支持患者继续接受常规恢复期监测。"
+        "en": "A client received moderate sedation for a closed reduction. The nurse is evaluating ventilation before transferring the client from the procedure room. Oxygen saturation is 98% on 2 L/min nasal cannula, the client responds to voice, and the capnogram is shown. Review the displayed capnogram and the clinical assessment. For each statement, decide whether it is supported by the available findings.",
+        "zh": "一名患者在中度镇静下接受了闭合复位。转出操作室前，护士评估其通气情况。患者经鼻导管以 2 L/min 吸氧，血氧饱和度为 98%，对呼唤有反应。呼气末二氧化碳波形图如下。请查看所示呼气末二氧化碳波形图和临床评估资料，判断以下各项陈述是否得到现有资料的支持。"
       },
       "visual": {
         "kind": "capnography",
@@ -107075,35 +107075,35 @@
         "rows": [
           {
             "id": "r1",
-            "en": "Rectangular waveform with return to baseline",
-            "zh": "波形呈矩形，并回到基线"
+            "en": "The waveform returns to baseline between breaths.",
+            "zh": "每次呼吸之间，波形均回到基线。"
           },
           {
             "id": "r2",
-            "en": "EtCO2 in the expected adult range",
-            "zh": "呼气末二氧化碳（EtCO2）在成人预期范围内"
+            "en": "The displayed end-tidal carbon dioxide value is within the expected adult range.",
+            "zh": "图示呼气末二氧化碳值处于成人预期范围内。"
           },
           {
             "id": "r3",
-            "en": "Oxygen saturation alone confirms adequate ventilation",
-            "zh": "仅凭血氧饱和度即可确认通气充分"
+            "en": "The oxygen saturation alone establishes adequate ventilation.",
+            "zh": "仅凭血氧饱和度即可确认通气充分。"
           },
           {
             "id": "r4",
-            "en": "Persistent shark-fin morphology is present",
-            "zh": "波形持续呈鲨鱼鳍样"
+            "en": "The tracing shows a persistent expiratory pattern suggestive of airflow obstruction.",
+            "zh": "图中持续出现提示呼气气流受阻的波形。"
           }
         ],
         "columns": [
           {
             "id": "does_not_support",
-            "en": "Does not support routine monitoring",
-            "zh": "不支持常规监测"
+            "en": "Not supported by the findings",
+            "zh": "现有资料不支持"
           },
           {
             "id": "supports",
-            "en": "Supports routine monitoring",
-            "zh": "支持常规监测"
+            "en": "Supported by the findings",
+            "zh": "现有资料支持"
           }
         ],
         "selectionMode": "single_per_row"
@@ -107136,29 +107136,29 @@
       ],
       "rationale": {
         "correct": {
-          "en": "The visual shows a normal rectangular waveform that returns to baseline with EtCO2 38 mmHg and respiratory rate 16/min, supporting adequate ventilation in this context. Oxygen saturation alone is not enough because supplemental oxygen can mask hypoventilation.",
-          "zh": "图中为正常的矩形波形，能回到基线，EtCO2 为 38 mmHg，呼吸频率为 16 次/分。结合本例，这些表现支持患者通气充分。单凭血氧饱和度还不够，因为吸氧可能掩盖通气不足。"
+          "en": "The displayed capnogram has a rectangular waveform that returns to baseline and an EtCO₂ of 38 mmHg. These findings support adequate ventilation in this context. Supplemental oxygen can maintain a normal oxygen saturation despite hypoventilation, so oxygen saturation alone is insufficient.",
+          "zh": "图中呼气末二氧化碳波形呈矩形并回到基线，EtCO₂ 为 38 mmHg。结合本例，这些表现支持患者通气充分。即使通气不足，补充氧气也可能使血氧饱和度维持正常，因此不能仅凭血氧饱和度判断通气是否充分。"
         },
         "byChoice": [
           {
             "refId": "r1",
-            "en": "Supports. A crisp rectangular waveform returning to baseline is consistent with effective ventilation.",
-            "zh": "支持。轮廓清晰的矩形波形能回到基线，符合有效通气的表现。"
+            "en": "Supported. The waveform is rectangular and returns to baseline between breaths.",
+            "zh": "支持。波形呈矩形，每次呼吸之间均回到基线。"
           },
           {
             "refId": "r2",
-            "en": "Supports. EtCO2 of 38 mmHg is within the commonly expected adult range when paired with a normal morphology.",
-            "zh": "支持。EtCO2 为 38 mmHg，处于成人常见的预期范围，且波形形态正常。"
+            "en": "Supported. The displayed EtCO₂ of 38 mmHg is within the commonly expected adult range.",
+            "zh": "支持。图示 EtCO₂ 为 38 mmHg，处于成人常见的预期范围内。"
           },
           {
             "refId": "r3",
-            "en": "Does not support. Oxygen saturation can remain normal on supplemental oxygen despite hypoventilation, so capnography is still needed.",
+            "en": "Not supported. Oxygen saturation can remain normal on supplemental oxygen despite hypoventilation, so capnography is still needed.",
             "zh": "不支持。吸氧时，即使通气不足，血氧饱和度也可能保持正常，因此仍需监测呼气末二氧化碳波形。"
           },
           {
             "refId": "r4",
-            "en": "Does not support. The displayed capnogram is not shark-fin; persistent shark-fin morphology would suggest obstruction and would not support routine recovery only.",
-            "zh": "不支持。图中未见鲨鱼鳍样波形。若持续出现这种形态，则提示气道阻塞，不宜仅进行常规恢复期监测。"
+            "en": "Not supported. The displayed waveform has a square upstroke and flat plateau, not the sloped shark-fin shape that suggests airflow obstruction.",
+            "zh": "不支持。图示波形上升支陡直、平台平坦，并非提示气流受阻的斜坡状鲨鱼鳍样波形。"
           }
         ]
       },
@@ -107184,7 +107184,7 @@
         }
       ],
       "meta": {
-        "visual_justification": "The learner must confirm normal rectangular morphology with baseline return, not rely on oxygen saturation alone.",
+        "visual_justification": "Rows r1, r2 and r4 describe waveform features (baseline return, the EtCO₂ value, presence of an obstructive shape) that can be judged only from the displayed capnogram.",
         "source": "American Society of Anesthesiologists, Standards for Basic Anesthetic Monitoring; ASA monitoring standards include continual evaluation of ventilation and exhaled CO2 during moderate or deep sedation when appropriate.",
         "tier": "strictest",
         "skill_signature": "cap:normal/sedation-transfer-ventilation-not-oxygenation-alone",

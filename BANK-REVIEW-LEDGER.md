@@ -7216,3 +7216,16 @@ Patch: [gpt r2](scripts/patches/2026-12-25-fb01-s28-ppe-r2-gpt.ts), 1 op, genera
 **Patches:** [gemini](scripts/patches/2026-12-27-fb01-held-order-rest-gemini.ts), [gpt](scripts/patches/2026-12-27-fb01-held-order-rest-gpt.ts). **Evidence:** `docs/evidence/MAINT-2026-12-27-FB01-HELD-ORDER-REST/` (5 records, 67 leaves, intended type/key conversions, designed recovery on resume, census regenerated, local gate GATE_RC=0).
 
 **r2 (2026-12-27, Astra Pro RETURN at `5c7b557`).** Q8 distractors G/H (reviewer's exact text; punctuation cue removed), Q25 aspirin distractor ID C→E so legacy drafts enter recovery (24/24 now recover) plus the reviewer's optional rationale, Q40 both-hands hygiene teaching (rationale, A/D feedback, strategy). Q50 and Q18 accepted and untouched. The r1 claim that Q25 option A kept its text is corrected (meaning kept; EN/ZH wording changed). [gpt r2 patch](scripts/patches/2026-12-27-fb01-held-order-rest-r2-gpt.ts). Conversion-aware history ALL PASS.
+
+## MAINT-2026-12-27-FB01-KEPT-VISUALS: visual-necessity repairs that keep the exhibit (held item #17)
+
+**Date:** 2026-12-27. **Base:** `604054b50c32ad17529adc5f7d6183faaca1160a`. **Producer:** Claude; Astra Pro S26 C9/R6/M3 wording exact where cited, other text new (flagged in the evidence README). **Authority:** Luke's held-item disposition #17, 2026-12-27 (keep the picture and make the text depend on it; overrides reviewer strip-removal options). Draft only: needs a non-Claude exact-head review and Luke's merge clearance.
+
+- io_matrix_bowel_prep_deficit_08, cap_gpt_2026_07_02_t03_005, ekg_b2_mc_04 (s26 Q10/Q14/Q39): Astra C9 redesigns; keys unchanged.
+- rhy_afib_001 (s24 D1): ECG summary removed from stem; keys unchanged.
+- ekg_b2_matrix_10 (s24 D2): strip-reading present/not-present matrix; re-keyed (5 rows, column c3 removed).
+- ekg_b2_mc_02, ekg_b4_mc_04 (s32 Q45/Q46), ekg_b4_matrix_10, rhy_sinus_brady_001 (W10 D): rhythm names removed from stems/captions/rows; keys unchanged.
+
+**Patches:** [io](scripts/patches/2026-12-27-fb01-kept-visuals-io.ts), [gpt](scripts/patches/2026-12-27-fb01-kept-visuals-gpt.ts), [visual](scripts/patches/2026-12-27-fb01-kept-visuals-visual.ts). **Evidence:** `docs/evidence/MAINT-2026-12-27-FB01-KEPT-VISUALS/`.
+
+**r2 (2026-12-27, Astra Pro RETURN at `de4f9cf`, R1–R6; exact reviewer EN/ZH, patch [visual r2](scripts/patches/2026-12-27-fb01-kept-visuals-r2-visual.ts), 17 ops).** Accepted unchanged: io bowel prep, capnography t03_005, ekg_b2_mc_04. R1 ekg_b4_mc_04 (S32 Q46): arrest set-up stem, rationale, feedback A/B/D, strategy; key C kept. R2 ekg_b2_mc_02 (S32 Q45): rhythm–drug option pairs, stem without the 85/min, rationale, all feedback, strategy; stored IDs, order and key B kept. R3 rhy_afib_001: rate stated as 11 QRS/6 s ≈ 110/min. R4 ekg_b2_matrix_10: 25 mm/s caption, r5 feedback and strategy (300 ÷ large boxes); 5-point re-key kept. R5 ekg_b4_matrix_10: PEA row, r4 feedback, glossary defZh. R6 rhy_sinus_brady_001: distractor C, rationale, feedback A/C, strategy; key A kept. All nine images unchanged; no other key change. History evidence rerun with the conversion-aware checker (ALL PASS, flutter reported as an intended change); field delta 161 leaves on the same 9 records.
