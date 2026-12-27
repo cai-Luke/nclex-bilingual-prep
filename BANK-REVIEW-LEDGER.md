@@ -7122,6 +7122,101 @@ Patch: [gpt r2](scripts/patches/2026-12-25-fb01-s28-ppe-r2-gpt.ts), 1 op, genera
 
 **Evidence:** `docs/evidence/MAINT-2026-12-26-FB01-S23-TEXT/`. Field delta vs base: exactly the 40 manifest lane-L leaves on 5 records, text only. History check ALL PASS, exhaustive on every record; 2 fingerprints change (Q5, Q50), each to Astra's predicted value. Captures (`cap-*.png`): Five post-submit Preview Lab captures show four responses consistent with the key. Q16 used Keep this order (stored A,C,E,B,D, scored 0/1) and shows the revised ISBAR strategy in both languages. The capture script attempts Chinese reveal and checks samples of up to 28 characters from each changed non-glossary leaf. The producer reports 39/39 samples found. Full wording and glossary values were verified in the bank JSON. The sticky bar obscures portions of some captures. Full gate GATE_RC=0; audit output identical to base.
 
+## MAINT-2026-12-27-FB01-HELD-SAFETY: held-item owner dispositions, batch 1 (safety, Astra wording)
+
+**Date:** 2026-12-27. **Base:** `604054b50c32ad17529adc5f7d6183faaca1160a`. **Producer:** Claude (transcription; none of the 12 records is Claude-authored). **Authority:** Luke's one-by-one held-item dispositions, 2026-12-26 22:50Z–2026-12-27 01:24Z (project chat; summarized in project memory `held-items-walkthrough.md`). Draft only: needs a non-Claude exact-head review and Luke's merge clearance.
+
+- gen_hpm_batch2_3 (s27 Q15): PCV20, Astra S27 Option A; key ID D kept, keyed text changes.
+- gemini_c7_08 (s27 Q42): r4 plain steamed white rice, Astra S27.
+- gemini_b9_02, gemini_jun05_a_mc_confidentiality_09, gemini_jun05_a_matrix_hip_precautions_50, gemini_gap_hl_legal_ethics_05 (s30 Q9/Q41/Q32/Q45): S30 field manifest lane O.
+- gemini_c3_02 (s25 Q38): Astra S25 K2 package; key B,D,F, max 3.
+- gpt_gap_jun12_fib_thoracentesis_assessment_01 (s25 Q47): Astra S25 K3 option (a); blank b2 removed, max 2 → 1.
+- gemini_b5_10 (s27 Q48): Astra S27 proposed values.
+- gemini_d7_06 (s26 Q27): Astra S26 R4 redesign; key C.
+- gemini_jun05_a_sata_ocd_interventions_43 (s26 Q18): Astra S26 R5 set plus one new rationale sentence (flagged).
+- gap_50_ppt_08 (s32 Q41): new wording stating 24 hours after the dose (flagged); key unchanged.
+
+**Patches:** [gemini](scripts/patches/2026-12-27-fb01-held-safety-gemini.ts), [gpt](scripts/patches/2026-12-27-fb01-held-safety-gpt.ts). **Evidence:** `docs/evidence/MAINT-2026-12-27-FB01-HELD-SAFETY/` (delta: 12 records, ID order unchanged, only key/acceptable change is the thoracentesis blank removal; history check exhaustive and identical except the intended thoracentesis maximum change; all 12 fingerprints change; local gate GATE_RC=0).
+
+**r2 (2026-12-27, Astra Pro RETURN at `813c23e`; exact reviewer EN/ZH, patch [gemini r2](scripts/patches/2026-12-27-fb01-held-safety-r2-gemini.ts), 2 ops).** gap_50_ppt_08 (S32 Q41) stem (fingerprint 55c614441bd7dba5 as predicted; Q41 stays uncredited) and gemini_d7_06 (S26 Q27) rationale.correct. Delta 169 differences on the same 12 records; conversion-aware history ALL PASS; browser old→new check on one origin and profile: the completed set keeps thoracentesis at 1 of 2, the in-flight set opens recovery, a fresh attempt shows one blank scored out of 1 (10/10 PASS, `browser-recovery/`).
+
+## MAINT-2026-12-27-FB01-HELD-FACTS: held-item owner dispositions, batch 2 (added facts and cue rule)
+
+**Date:** 2026-12-27. **Base:** `604054b50c32ad17529adc5f7d6183faaca1160a`. **Producer:** Claude (transcription plus flagged new wording; none of the 6 records is Claude-authored). **Authority:** Luke's held-item dispositions #13 (add facts) and #16 (cue rule, first batch), 2026-12-27 (project chat; summarized in project memory `held-items-walkthrough.md`). Draft only: needs a non-Claude exact-head review and Luke's merge clearance. Keys unchanged.
+
+- gpt_deepen_2026_06_22_esc_06 (s27 Q3), gemini_sic_ngn_2026_06_21_q13 (s27 Q43), gpt_deepen_2026_06_22_bow_03 (s27 Q17): Astra S27 proposed complete field values.
+- gpt_deepen_2026_06_23_bcc_01 (s26 Q25): Astra S26 C1 stem and phrase replacements; restrict-fluids feedback is new wording (flagged).
+- gpt_deepen_2026_06_23_bow_01 (s26 Q51): Astra S26 M5 stem sentences and NIV feedback.
+- trad_batchD_02 (s31 Q1): Astra S31 A1 target sentence and option E; option A aPTT 130 s is a placeholder for the reviewer to set; rationale.correct first/last sentences and byChoice A/E are new wording (flagged).
+
+**Patches:** [gemini](scripts/patches/2026-12-27-fb01-held-facts-gemini.ts), [gpt](scripts/patches/2026-12-27-fb01-held-facts-gpt.ts). **Evidence:** `docs/evidence/MAINT-2026-12-27-FB01-HELD-FACTS/` (6 records, 58 leaves, ID order unchanged, no key changes; exhaustive history ALL PASS; 6 fingerprints change; local gate GATE_RC=0).
+
+**r2 (2026-12-27, Astra Pro RETURN at `def19e7`).** Reviewer's exact EN/ZH: heparin final question and byChoice E (aPTT 130 s kept); COPD stem sentence three and rationale.correct. Other four records accepted unchanged; keys unchanged. Patches [gemini r2](scripts/patches/2026-12-27-fb01-held-facts-r2-gemini.ts), [gpt r2](scripts/patches/2026-12-27-fb01-held-facts-r2-gpt.ts). History ALL PASS (891/891 complete response sets identical); README's generator description corrected.
+
+## MAINT-2026-12-27-FB01-HELD-REDESIGN: held-item owner dispositions, batch 3 (redesigns, new wording)
+
+**Date:** 2026-12-27. **Base:** `604054b50c32ad17529adc5f7d6183faaca1160a`. **Producer:** Claude; learner-facing text is NEW Claude wording except the gap_50_bcc_12 stem and option A (Workasaurus S21 A12/B4) and the gap_50_mc_13 route-neutral ZH clause (GPT Pro W9 A4). **Authority:** Luke's held-item dispositions #8, #15 A and #18, 2026-12-27 (project chat; summarized in project memory `held-items-walkthrough.md`). Draft only: needs a non-Claude exact-head clinical and bilingual review and Luke's merge clearance.
+
+- gen_sic_batch1_07 (s26 Q23): redesigned around compromised circulation in a wrist restraint; option IDs and key A kept.
+- gen_psi_batch1_7 (s31 Q59): mutism added; dropdown 2 o1 "positive" -> "psychomotor"; keys kept; rationale notes the older label.
+- gap_50_bcc_12: fill_in_blank -> multiple_choice protocol application, key A.
+- gap_50_mc_13: fill_in_blank -> multiple_choice wrong-dose response, key A (assess first).
+
+**Patch:** [gemini](scripts/patches/2026-12-27-fb01-held-redesign-gemini.ts). **Evidence:** `docs/evidence/MAINT-2026-12-27-FB01-HELD-REDESIGN/` (4 records, 58 leaves; two intended type/key conversions; history check exhaustive PASS on the two key-preserving records, designed recovery on all four; census regenerated; producer-local gate GATE_RC=0, which omitted several workflow steps; GitHub CI failed at 56007ff on test:numeric-fib and passed at the CI-fix head 19ac54e).
+
+**r2 (2026-12-27, Astra Pro RETURN `PR242_RETURN_56007ff3`; exact reviewer EN/ZH, patch [gemini r2](scripts/patches/2026-12-27-fb01-held-redesign-r2-gemini.ts), 11 ops).** R1 restraint (stem, option A, rationale.correct, strategy; byChoice A ZH 有助于保障解除约束时的安全), R2 catatonia (stem, clozeStem, rationale.correct, glossary defZh), R3 bladder scan (stem, option A, rationale.correct, byChoice A/B). Keys, orders and maxima unchanged; wrong dose accepted as is. Legacy numeric browser fixture regenerated with c9c00cb code on unchanged gap_50_sic_11 ("5,00") in place of the converted gap_50_bcc_12. Evidence: conversion-aware history ALL PASS; learner captures pre/post for all four; observed recovery for an old in-flight set. Producer-local checks: every workflow step plus extras; GitHub CI is recorded on the PR.
+
+## MAINT-2026-12-27-FB01-HELD-ORDER-EMERG: held-item owner dispositions, batch 4a (ordering family, emergencies)
+
+**Date:** 2026-12-27. **Base:** `604054b50c32ad17529adc5f7d6183faaca1160a`. **Producer:** Claude; stems and correct options are Astra Pro's exact EN/ZH (S31 B2, S28 Q51); distractors, feedback, rationales and strategies are new Claude wording. **Authority:** Luke's held-item disposition #14, 2026-12-27 (project chat; summarized in project memory `held-items-walkthrough.md`). Draft only: needs a non-Claude exact-head review and Luke's merge clearance.
+
+- gemini_jun05_a_or_chest_tube_disconnection_13 (s31 Q11): ordered_response -> multiple_choice (temporary water seal), key A.
+- gpt_canonical_or_cord_prolapse_078 (s28 Q51): ordered_response -> multiple_choice (manual decompression), key A.
+
+**Patches:** [gemini](scripts/patches/2026-12-27-fb01-held-order-emerg-gemini.ts), [gpt](scripts/patches/2026-12-27-fb01-held-order-emerg-gpt.ts). **Evidence:** `docs/evidence/MAINT-2026-12-27-FB01-HELD-ORDER-EMERG/` (2 records, 56 leaves, intended type/key conversions, designed recovery on resume, census regenerated, local gate GATE_RC=0).
+
+**r2 (2026-12-27, Astra Pro RETURN at `3a3d436`).** Chest-tube rationale.correct replaced with the reviewer's exact EN/ZH (functional immersion limits instead of "about 2 cm"; fingerprint unchanged), patch [gemini r2](scripts/patches/2026-12-27-fb01-held-order-emerg-r2-gemini.ts). Cord prolapse accepted unchanged. History evidence rerun with the conversion-aware checker: ALL PASS.
+
+## MAINT-2026-12-27-FB01-HELD-ORDER-S28: held-item owner dispositions, batch 4b (ordering family, s28)
+
+**Date:** 2026-12-27. **Base:** `604054b50c32ad17529adc5f7d6183faaca1160a`. **Producer:** Claude; stems or question sentences are Astra Pro S28 exact EN/ZH (Q45 with one flagged added clause); options, feedback, rationales and strategies are new Claude wording except Q34 options A-D (original text). **Authority:** Luke's held-item disposition #14, 2026-12-27 (project chat; summarized in project memory `held-items-walkthrough.md`). Draft only: needs a non-Claude exact-head review and Luke's merge clearance.
+
+- gpt_canonical_or_enteral_feeding_046 (s28 Q45): ordered_response -> multiple_choice, key A.
+- gpt_fresh_2026_06_22_moc_08 (s28 Q34): ordered_response -> select_all, key A,B,C,D.
+- gemini_d5_02 (s28 Q28): ordered_response -> select_all readiness check, key A,B,C,D,E.
+
+**Patches:** [gemini](scripts/patches/2026-12-27-fb01-held-order-s28-gemini.ts), [gpt](scripts/patches/2026-12-27-fb01-held-order-s28-gpt.ts). **Evidence:** `docs/evidence/MAINT-2026-12-27-FB01-HELD-ORDER-S28/` (3 records, intended type/key conversions, designed recovery on resume, census regenerated, local gate GATE_RC=0).
+
+**r2 (2026-12-27, Astra Pro RETURN at `f0792a4`).** Reviewer's exact EN/ZH: Q45 byChoice D (coughing not a late sign); Q34 activation context before the question sentence and terminal punctuation on distractors G/H. Q28 accepted unchanged. Keys unchanged. Patch [gpt r2](scripts/patches/2026-12-27-fb01-held-order-s28-r2-gpt.ts). Conversion-aware history ALL PASS.
+
+## MAINT-2026-12-27-FB01-HELD-ORDER-S27: held-item owner dispositions, batch 4c (ordering family, s27)
+
+**Date:** 2026-12-27. **Base:** `604054b50c32ad17529adc5f7d6183faaca1160a`. **Producer:** Claude; Astra Pro S27 owner design fragments used exactly (Q20/Q32/Q8 stems, Q27 options A/B and feedback D, Q18 rationale.correct); other text is new Claude wording. **Authority:** Luke's held-item disposition #14, 2026-12-27 (project chat; summarized in project memory `held-items-walkthrough.md`). Draft only: needs a non-Claude exact-head review and Luke's merge clearance.
+
+- gpt_fresh_2026_06_22_moc_10 (s27 Q20): ordered_response -> multiple_choice, key A.
+- gpt_gap_2026_06_10_b_or_dementia_caregiver_strain_02 (s27 Q32): ordered_response -> multiple_choice, key A.
+- gemini_jun05_b_or_seizure_29 (s27 Q27): ordered_response -> select_all, key A,B,C,D.
+- gpt_format7b_ambulatory_withdrawal_transfer (s27 Q8): ordered_response -> select_all, key = the four original action IDs.
+- gemini_d5_05 (s27 Q18): ordered_response -> multiple_choice, key A.
+
+**Patches:** [gemini](scripts/patches/2026-12-27-fb01-held-order-s27-gemini.ts), [gpt](scripts/patches/2026-12-27-fb01-held-order-s27-gpt.ts). **Evidence:** `docs/evidence/MAINT-2026-12-27-FB01-HELD-ORDER-S27/` (5 records, 67 leaves, intended type/key conversions, designed recovery on resume, census regenerated, local gate GATE_RC=0).
+
+**r2 (2026-12-27, Astra Pro RETURN at `e8231f2`).** Reviewer's exact EN/ZH on all five: Q18 keyed option A (harm assessment + prompt reporting), Q32 rationale and A feedback, Q20 C/D feedback, Q27 distractors E/F (punctuation cue removed), Q8 options (punctuation, hand-over wording). Keys, orders and maxima unchanged; fingerprints match the reviewer's predictions. Patches [gemini r2](scripts/patches/2026-12-27-fb01-held-order-s27-r2-gemini.ts), [gpt r2](scripts/patches/2026-12-27-fb01-held-order-s27-r2-gpt.ts). Conversion-aware history ALL PASS.
+
+## MAINT-2026-12-27-FB01-HELD-ORDER-REST: held-item owner dispositions, batch 4d (ordering family, last five)
+
+**Date:** 2026-12-27. **Base:** `604054b50c32ad17529adc5f7d6183faaca1160a`. **Producer:** Claude; exact reviewer text where noted in the evidence README (Astra S26 M6, Astra S28 Q40 stem and rationale); other text is new Claude wording. **Authority:** Luke's held-item disposition #14, 2026-12-27 (project chat; summarized in project memory `held-items-walkthrough.md`). Draft only: needs a non-Claude exact-head review and Luke's merge clearance.
+
+- gpt_gap_2026_06_10_or_pressure_injury_prevention_04 (s26 Q8): ordered_response -> select_all, key A,B,C,E.
+- gpt_gap_jun12_or_transfusion_reaction_01 (s30 Q50): ordered_response -> multiple_choice, key A.
+- gpt_canonical_or_suspected_stroke_072 (s30 Q25): ordered_response -> multiple_choice, key A.
+- gen_bcc_batch1_9 (s25 Q18): ordered_response -> select_all readiness check, key A,B,C,E.
+- gpt_deepen_2026_06_22_sic_05 (s28 Q40): ordered_response -> multiple_choice, key A.
+
+**Patches:** [gemini](scripts/patches/2026-12-27-fb01-held-order-rest-gemini.ts), [gpt](scripts/patches/2026-12-27-fb01-held-order-rest-gpt.ts). **Evidence:** `docs/evidence/MAINT-2026-12-27-FB01-HELD-ORDER-REST/` (5 records, 67 leaves, intended type/key conversions, designed recovery on resume, census regenerated, local gate GATE_RC=0).
+
+**r2 (2026-12-27, Astra Pro RETURN at `5c7b557`).** Q8 distractors G/H (reviewer's exact text; punctuation cue removed), Q25 aspirin distractor ID C→E so legacy drafts enter recovery (24/24 now recover) plus the reviewer's optional rationale, Q40 both-hands hygiene teaching (rationale, A/D feedback, strategy). Q50 and Q18 accepted and untouched. The r1 claim that Q25 option A kept its text is corrected (meaning kept; EN/ZH wording changed). [gpt r2 patch](scripts/patches/2026-12-27-fb01-held-order-rest-r2-gpt.ts). Conversion-aware history ALL PASS.
+
 ## MAINT-2026-12-27-FB01-KEPT-VISUALS: visual-necessity repairs that keep the exhibit (held item #17)
 
 **Date:** 2026-12-27. **Base:** `604054b50c32ad17529adc5f7d6183faaca1160a`. **Producer:** Claude; Astra Pro S26 C9/R6/M3 wording exact where cited, other text new (flagged in the evidence README). **Authority:** Luke's held-item disposition #17, 2026-12-27 (keep the picture and make the text depend on it; overrides reviewer strip-removal options). Draft only: needs a non-Claude exact-head review and Luke's merge clearance.
