@@ -275,6 +275,8 @@ console.log("\n=== FB01 U1 r2: allocator guarantees (per cell, per header, exact
 const BODY = 12;
 const HEADER = 11;
 const PAD = 16;
+// Independent of the allocator: pieces between whitespace and hyphens (r4: "9:00-10:00" -> 9:00, 10:00).
+const clockPieces = (text: string) => text.trim().split(/\s+/).flatMap(word => word.split("-")).filter(Boolean);
 const frUnitOf = (spec: MarSpec) => marCanvasWidth(spec.timeGrid.length) / (5.5 + spec.timeGrid.length);
 const defaultLayout = (spec: MarSpec) => {
   const frUnit = marCanvasWidth(spec.timeGrid.length) / (5.5 + spec.timeGrid.length);
@@ -288,8 +290,8 @@ const defaultLayout = (spec: MarSpec) => {
     times: spec.timeGrid.map(t => wrapText(t, w(1), HEADER).length),
     routes: spec.medications.map(med => wrapText(med.route, w(1), BODY).length),
     timeWhole: spec.timeGrid.map(t => {
-      const whole = new Set(wrapText(t, w(1), HEADER).flatMap(line => line.trim().split(/\s+/)));
-      return t.split(/\s+/).filter(word => word && whole.has(word));
+      const whole = new Set(wrapText(t, w(1), HEADER).flatMap(clockPieces));
+      return clockPieces(t).filter(piece => whole.has(piece));
     }),
   };
 };
@@ -314,7 +316,7 @@ const checkGuarantees = (label: string, spec: MarSpec) => {
     const got = model.input.columnHeaderLines?.[index + 4]?.length ?? 1;
     assert(got <= before.times[index], `${label}: time label '${time}' gains lines (${before.times[index]} -> ${got})`);
     // r3: words whole on one default line stay whole (e.g. "10:00" never becomes "10:0" / "0 AM").
-    const shown = new Set((model.input.columnHeaderLines?.[index + 4] ?? [time]).flatMap(line => line.trim().split(/\s+/)));
+    const shown = new Set((model.input.columnHeaderLines?.[index + 4] ?? [time]).flatMap(clockPieces));
     for (const word of before.timeWhole[index]) assert(shown.has(word), `${label}: time label '${time}' splits '${word}'`);
   });
   // r3: a route that fits one line at the default still does; if any route overflows at the default, the column keeps 1.00.
@@ -390,6 +392,17 @@ const linesOf = (model: ReturnType<typeof buildMarTableModel>, rowIndex: number,
   assert(validateMar(e).length === 0, "fixture E validates");
   const eModel = checkGuarantees("fixture E", e);
   assert(linesOf(eModel, 0, "med").map(line => line.trim()).join("|") === "IV methylprednisolone|injection", `fixture E: two lines with the drug name whole (${linesOf(eModel, 0, "med").join("|")})`);
+  // r4: hyphenated clock ranges keep each clock whole (R3 split them as 9:00-1 / 0:00 and 09:0 / 0-10: / 00).
+  for (const [label, range] of [["G", "9:00-10:00"], ["G2", "09:00-10:00"]] as const) {
+    const g = marFixture([range, "11:00-12:00", "13:00-14:00", "15:00-16:00"], [methyl, heparin2]);
+    assert(validateMar(g).length === 0, `fixture ${label} validates`);
+    const gModel = checkGuarantees(`fixture ${label}`, g);
+    const head = (gModel.input.columnHeaderLines?.[4] ?? [range]).map(line => line.trim());
+    const pieces = new Set(head.flatMap(clockPieces));
+    assert(pieces.has(range.split("-")[0]) && pieces.has("10:00"), `fixture ${label}: '${range}' keeps both clocks whole (${head.join("|")})`);
+    assert(linesOf(gModel, 0, "med").join("|") === "methylprednisolone", `fixture ${label}: methylprednisolone intact (${linesOf(gModel, 0, "med").join("|")})`);
+    pass(`r4 control ${label}: '${range}' -> ${head.join(" / ")}; fractions ${frOf(gModel).slice(0, 5).join("/")}`);
+  }
   pass(`r3 controls: D keeps defaults (${frOf(dModel).slice(0, 5).join("/")}), D2 ${frOf(d2Model).slice(0, 5).join("/")}, F ${frOf(fModel).slice(0, 5).join("/")}, E ${frOf(eModel).slice(0, 5).join("/")}`);
 }
 // Sweep: synthetic MARs from clinical-length words; the guarantees hold for every one.
@@ -397,13 +410,14 @@ const linesOf = (model: ReturnType<typeof buildMarTableModel>, rowIndex: number,
   const names = ["methylprednisolone", "Heparin Infusion", "piperacillin-tazobactam", "0.9% sodium chloride flush", "Parenteral Nutrition", "acetaminophen", "Regular Insulin", "vancomycin", "ASA", "IV methylprednisolone injection"];
   const doses = ["40 mg", "Continuous", "4.5 g", "10 mL", "1,000 units/hr", "6 units", "160 mg/800 mg"];
   const freqs = ["q12h", "continuous", "per protocol", "q8h PRN anxiety", "once", "BID", "PRN protocol"];
-  const grids = [["0830", "1230", "2030"], ["6 AM", "8 AM", "10 AM", "12 PM"], ["0800", "1000", "1200", "1400"], ["0600", "1000", "1200", "1400", "1800"], ["10:00 PM", "2 AM"], ["6:00 AM", "8:00 AM", "10:00 AM", "12:00 PM"]];
-  const secondRoutes = ["PO", "ophthalmic", "subcutaneous"];
+  const grids = [["0830", "1230", "2030"], ["6 AM", "8 AM", "10 AM", "12 PM"], ["0800", "1000", "1200", "1400"], ["0600", "1000", "1200", "1400", "1800"], ["10:00 PM", "2 AM"], ["6:00 AM", "8:00 AM", "10:00 AM", "12:00 PM"], ["9:00-10:00", "11:00-12:00", "13:00-14:00", "15:00-16:00"], ["09:00-10:00", "11:00-12:00"]];
+  const secondRoutes = ["PO", "ophthalmic", "SubQ"];
   let count = 0;
   for (const grid of grids) {
     for (let a = 0; a < names.length; a += 1) {
       for (let b = 0; b < doses.length; b += 1) {
         const spec = marFixture(grid, [[names[a], doses[b], "IV", freqs[(a + b) % freqs.length]], [names[(a + 3) % names.length], doses[(b + 2) % doses.length], secondRoutes[(a + b) % secondRoutes.length], freqs[(a + 2 * b + 1) % freqs.length]]]);
+        assert(validateMar(spec).length === 0, `sweep ${count}: synthetic MAR validates (${validateMar(spec).join("; ")})`);
         checkGuarantees(`sweep ${count}`, spec);
         count += 1;
       }

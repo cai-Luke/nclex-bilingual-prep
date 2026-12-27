@@ -39,3 +39,12 @@ Only the allocator, `scripts/tests/mar.ts` and this evidence change. No shared t
    At 8f2b735 these produce exactly the reviewer's "Actual R2" fractions, and the new assertions fail there.
 5. **Tests.** `checkGuarantees` now also asserts that a route fitting one line at the default still fits, that the route column stays ≥ 1.00 when any route overflows at the default, and that time-label words whole at the default stay whole. The sweep adds `IV methylprednisolone injection`, the `6:00 AM … 12:00 PM` grid and second-row routes PO / ophthalmic / subcutaneous (420 synthetic MARs).
 6. **Parity.** No promoted render changes: `npm run test-visuals` passes on the r2 baseline (192 snapshots), so there is no rebaseline and no new PNGs.
+
+## r4 (independent RETURN on 5643f2f)
+
+Only the clock-fragment guard, `scripts/tests/mar.ts` and this evidence change; the r2 and r3 fixes are kept.
+
+- **Clock fragments across hyphens.** The time-label guard now splits at whitespace and at hyphens (the same pieces wrapText breaks at), so a clock that was whole on one default line stays whole: `9:00-10:00` stays `9:00-` / `10:00` and `09:00-10:00` stays `09:00` / `-` / `10:00` (5643f2f split them as `9:00-1` / `0:00` and `09:0` / `0-10:` / `00`).
+- **Controls G and G2** (methylprednisolone + Heparin Infusion 500 units/h, four hyphenated slots): both allocate 2.22 / 1.14 / 0.84 / 1.38 / 0.98, the reviewer's feasible values. The new assertions fail at 5643f2f.
+- **Sweep:** adds both hyphenated grids (560 synthetic MARs). The second-row route is now `SubQ` instead of the unsupported `subcutaneous`, and every sweep MAR must pass `validateMar`.
+- **Parity:** unchanged (192 snapshots pass on the r2 baseline); no rebaseline and no new PNGs.
