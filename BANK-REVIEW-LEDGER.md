@@ -7130,4 +7130,6 @@ Patch: [gpt r2](scripts/patches/2026-12-25-fb01-s28-ppe-r2-gpt.ts), 1 op, genera
 - **A3 gpt_pharm_easy_medium_2026_06_21_a_highlight_warfarin_rec_07: rekey s2,s3,s4 → s3,s4, max 3 → 2** (both reviewers); s2 stays selectable.
 - Held: B6 gemini_d8_08 (owner choice). Not applied: B9 optional stem colour.
 
-**Patches:** [gemini](scripts/patches/2026-12-27-fb01-w10-consensus-gemini.ts) (29 ops), [gpt](scripts/patches/2026-12-27-fb01-w10-consensus-gpt.ts) (6 ops). **Evidence:** `docs/evidence/MAINT-2026-12-27-FB01-W10-CONSENSUS/` (13 records, 136 leaves; history ALL PASS; A3 32-subset probe; 13/13 Preview Lab captures). No retroactive credit (A5, C skips stay uncredited).
+**Patches:** [gemini](scripts/patches/2026-12-27-fb01-w10-consensus-gemini.ts) (29 ops), [gpt](scripts/patches/2026-12-27-fb01-w10-consensus-gpt.ts) (6 ops). **Evidence:** `docs/evidence/MAINT-2026-12-27-FB01-W10-CONSENSUS/` (13 records, 138 leaves; history ALL PASS; A3 32-subset probe; 13/13 Preview Lab captures). No retroactive credit (A5, C skips stay uncredited).
+
+**r2:** Astra Pro RETURN on `db289eb` (12 ACCEPT, 1 RETURN; `ASTRA-PRO-PR260-RETURN-db289eb.md`). A3 `highlight.segments[4]` (s5/H4) EN/ZH replaced with the reviewer's exact text (a single clinic-advised 650 mg acetaminophen dose last night). s2 stays selectable, key s3,s4, max 2; B6 held. Evidence regenerated.

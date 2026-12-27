@@ -32,8 +32,11 @@ edit(G,I,'A2',[(['stem'],T('The nurse is preparing to administer routine intrave
 # A3 (owner-approved rekey via #19 consensus: s2,s3,s4 -> s3,s4, max 3 -> 2)
 I='gpt_pharm_easy_medium_2026_06_21_a_highlight_warfarin_rec_07'
 hl=copy.deepcopy(load(P)[I]['highlight']); assert hl['correct']==['s2','s3','s4']; hl['correct']=['s3','s4']
+s5=hl['segments'][4]; assert s5['id']=='s5' and s5['selectable'] is True
+s5['en']='The client took a single 650 mg dose of acetaminophen at bedtime last night as advised by the anticoagulation clinic.'
+s5['zh']='患者按抗凝门诊的建议，昨晚睡前仅服用了一次对乙酰氨基酚 650 mg。'
 edit(P,I,'A3',[(['stem'],T("Highlight the medication-reconciliation findings that require clarification with the provider or pharmacist because they increase bleeding risk when used with the client's prescribed warfarin.",'标出用药核对记录中因与患者已处方的华法林合用而增加出血风险、需要向医疗服务提供者或药剂师核实的用药情况。'),'W A3 stem exact.'),
- (['highlight'],hl,'W A3 key s2,s3,s4 -> s3,s4 (max 3 -> 2); s2 stays selectable; segment IDs and order unchanged. Both reviewers recommend this rekey.'),
+ (['highlight'],hl,'W A3 key s2,s3,s4 -> s3,s4 (max 3 -> 2); s2 stays selectable; segment IDs and order unchanged. Both reviewers recommend this rekey. r2: segments[4] (s5/H4) EN/ZH exact per Astra Pro RETURN on db289eb (single isolated acetaminophen dose, clinic-advised).'),
  (['rationale'],rat(P,I,T('The prescribed chronic warfarin establishes the anticoagulant context. The new trimethoprim-sulfamethoxazole prescription may increase the anticoagulant effect, and concurrent naproxen increases bleeding risk. Clarify these two interactions and the monitoring plan before use; do not independently stop warfarin. A single 650 mg bedtime acetaminophen dose and a written medication list are not the targeted interaction findings.','长期处方华法林是抗凝用药背景。新开的甲氧苄啶-磺胺甲噁唑可能增强抗凝作用，合用萘普生也会增加出血风险。使用前应核实这两项相互作用及监测方案，不要自行停用华法林。单次睡前服用650 mg对乙酰氨基酚和保留书面用药清单并非本题所问的相互作用问题。'),
   [('s2','The established prescribed warfarin regimen provides the context for identifying interactions. No change, dosing error, or abnormal monitoring result is stated that would independently require clarification.','已建立的华法林处方方案为识别药物相互作用提供背景。题干未提示剂量变更、给药错误或监测异常，因此无需因该条记录本身另行核实。')]),'W A3 rationale.correct and byChoice s2 exact.')])
 # A4
