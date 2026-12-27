@@ -1,0 +1,1931 @@
+[
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_jun05_a_mc_confidentiality_09",
+  "path": [
+   "options",
+   1,
+   "en"
+  ],
+  "before": "Inform the caller that no information can be shared without the client's consent.",
+  "after": "Explain that you must first check what information you may share with the caller."
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_jun05_a_mc_confidentiality_09",
+  "path": [
+   "options",
+   1,
+   "zh"
+  ],
+  "before": "告知来电者，未经患者同意，不得分享任何信息。",
+  "after": "告知来电者，需先核实可以向其提供哪些信息。"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_jun05_a_mc_confidentiality_09",
+  "path": [
+   "options",
+   2,
+   "zh"
+  ],
+  "before": "在确认来电者的兄弟关系后，提供所请求的信息。",
+  "after": "确认来电者与患者是兄弟姐妹后，提供其所询问的信息。"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_jun05_a_mc_confidentiality_09",
+  "path": [
+   "rationale",
+   "byChoice",
+   0,
+   "en"
+  ],
+  "before": "Confirming the sibling relationship is insufficient because the client has not consented to share information with them.",
+  "after": "Being a sibling alone does not establish permission to receive the requested treatment details."
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_jun05_a_mc_confidentiality_09",
+  "path": [
+   "rationale",
+   "byChoice",
+   0,
+   "zh"
+  ],
+  "before": "确认兄弟关系是不够的，因为患者尚未同意与他们分享信息。",
+  "after": "仅凭兄弟姐妹关系，不能确定来电者可以获知所询问的治疗细节。"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_jun05_a_mc_confidentiality_09",
+  "path": [
+   "rationale",
+   "byChoice",
+   1,
+   "en"
+  ],
+  "before": "Stating that information cannot be shared without consent maintains confidentiality and complies with privacy regulations.",
+  "after": "This response protects privacy while the nurse checks whether any disclosure is appropriate."
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_jun05_a_mc_confidentiality_09",
+  "path": [
+   "rationale",
+   "byChoice",
+   1,
+   "zh"
+  ],
+  "before": "声明未经同意不得共享信息维护了机密性，并符合隐私法规。",
+  "after": "这样回应可在护士核实能否披露信息的同时保护患者隐私。"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_jun05_a_mc_confidentiality_09",
+  "path": [
+   "rationale",
+   "byChoice",
+   2,
+   "en"
+  ],
+  "before": "Transferring the call to the client's room indirectly confirms the client is admitted to the hospital, which is a breach of privacy.",
+  "after": "A transfer could reveal the client's presence before the nurse has checked whether that is permitted."
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_jun05_a_mc_confidentiality_09",
+  "path": [
+   "rationale",
+   "byChoice",
+   2,
+   "zh"
+  ],
+  "before": "将电话转接到患者的房间间接确认了患者已入院，这侵犯了隐私。",
+  "after": "未先核实能否告知患者在院，转接电话可能会透露这一信息。"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_jun05_a_mc_confidentiality_09",
+  "path": [
+   "rationale",
+   "byChoice",
+   3,
+   "en"
+  ],
+  "before": "Referring the caller to the provider is incorrect, as the provider is also bound by confidentiality and cannot share information without consent.",
+  "after": "A referral alone does not establish what the provider may disclose."
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_jun05_a_mc_confidentiality_09",
+  "path": [
+   "rationale",
+   "byChoice",
+   3,
+   "zh"
+  ],
+  "before": "将来电者转介给医生是不正确的，因为医生同样受保密义务约束，未经同意亦不能分享信息。",
+  "after": "仅将来电者转介给医务人员，无法确定后者可以披露哪些信息。"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_jun05_a_mc_confidentiality_09",
+  "path": [
+   "rationale",
+   "correct",
+   "en"
+  ],
+  "before": "Under HIPAA and professional nursing standards, a client's medical information is confidential. The nurse cannot confirm admission or share any health information with anyone, including family members, without the client's explicit consent or a verification code/password established by the facility and the client.",
+  "after": "Check the client's preferences and follow facility privacy procedures before discussing details. HIPAA may permit sharing information directly relevant to a family member's involvement in care if the client agrees or has an opportunity to object and does not object. If the client is absent or cannot be consulted because of incapacity or an emergency, use professional judgment to decide whether sharing relevant information is in the client’s best interests. A facility directory may permit a location or general condition update for someone asking by name, subject to the client's restrictions. It does not authorize treatment details."
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_jun05_a_mc_confidentiality_09",
+  "path": [
+   "rationale",
+   "correct",
+   "zh"
+  ],
+  "before": "根据 HIPAA 和专业护理标准，患者的医疗信息是保密的。未经患者明确同意或出示医院和患者制定的验证码/密码，护士不能向任何人（包括家属）确认患者入院或分享任何健康信息。",
+  "after": "讨论具体病情前，应核实患者的意愿并遵循机构的隐私保护流程。若患者同意，或有机会反对但未反对，HIPAA 可允许向参与照护的家属提供与其照护职责直接相关的信息。若患者不在场，或因缺乏决策能力或紧急情况无法征询其意见，应运用专业判断，决定披露相关信息是否符合患者的最佳利益。对于指名询问患者的人，在遵守患者所设限制的前提下，可按医院名录规定告知患者所在位置或大致情况。名录规定不允许提供具体治疗信息。"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_jun05_a_mc_confidentiality_09",
+  "path": [
+   "stem",
+   "zh"
+  ],
+  "before": "护士在护士站接到电话，来电者声称是新入院患者的兄弟。来电者询问有关患者当前医疗状况和治疗计划的详细信息。护士首先应采取哪项行动？",
+  "after": "护士在护士站接到电话，来电者自称是新入院患者的兄弟姐妹，询问患者目前病情和治疗计划的详细信息。护士首先应采取哪项行动？"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_jun05_a_mc_confidentiality_09",
+  "path": [
+   "testTakingStrategy",
+   "en"
+  ],
+  "before": "Always protect client confidentiality. Unless the client has explicitly authorized disclosure (e.g., using a disclosure code), do not share any details or confirm their hospital presence.",
+  "after": "Identify what the caller wants to know and what may be shared. Distinguish a directory inquiry from a request for treatment details."
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_jun05_a_mc_confidentiality_09",
+  "path": [
+   "testTakingStrategy",
+   "zh"
+  ],
+  "before": "始终保护患者隐私。除非患者已明确授权披露（例如，使用披露代码），否则不要分享任何细节或确认其在院情况。",
+  "after": "先明确来电者想了解什么以及可以提供哪些信息。区分住院名录查询与询问具体治疗信息。"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_jun05_a_sata_ocd_interventions_43",
+  "path": [
+   "options",
+   1,
+   "en"
+  ],
+  "before": "Allow the client sufficient time for the ritual early in the treatment.",
+  "after": "Initially assess the ritual's duration and its effect on daily activities, and agree on a treatment plan with the client."
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_jun05_a_sata_ocd_interventions_43",
+  "path": [
+   "options",
+   1,
+   "zh"
+  ],
+  "before": "在治疗初期，为患者的仪式保留足够的时间。",
+  "after": "治疗初期，评估仪式行为的持续时间及其对日常活动的影响，并与患者共同商定治疗计划。"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_jun05_a_sata_ocd_interventions_43",
+  "path": [
+   "options",
+   3,
+   "zh"
+  ],
+  "before": "在入院时立即强行阻止患者进行洗手仪式。",
+  "after": "患者一入院就阻止其进行洗手仪式。"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_jun05_a_sata_ocd_interventions_43",
+  "path": [
+   "options",
+   4,
+   "en"
+  ],
+  "before": "Gradually limit the time allowed for the ritualistic behavior in collaboration with the client.",
+  "after": "Collaborate with the client and treatment team to gradually reduce ritual time as part of the treatment plan."
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_jun05_a_sata_ocd_interventions_43",
+  "path": [
+   "options",
+   4,
+   "zh"
+  ],
+  "before": "与患者合作，逐步限制允许进行仪式性行为的时间。",
+  "after": "按照治疗计划，与患者和治疗团队合作，逐步缩短仪式行为的时间。"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_jun05_a_sata_ocd_interventions_43",
+  "path": [
+   "rationale",
+   "byChoice",
+   0,
+   "en"
+  ],
+  "before": "Abruptly stopping rituals will cause overwhelming anxiety and may damage the therapeutic relationship.",
+  "after": "An abrupt, unilateral prohibition can increase distress and undermine collaboration."
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_jun05_a_sata_ocd_interventions_43",
+  "path": [
+   "rationale",
+   "byChoice",
+   0,
+   "zh"
+  ],
+  "before": "突然停止仪式会导致极度焦虑，并可能破坏治疗关系。",
+  "after": "突然单方面禁止仪式行为可能加重患者的痛苦，并影响治疗合作。"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_jun05_a_sata_ocd_interventions_43",
+  "path": [
+   "rationale",
+   "byChoice",
+   1,
+   "en"
+  ],
+  "before": "Allowing the ritual early in treatment maintains safety and prevents panic, providing a baseline for therapy.",
+  "after": "Baseline assessment and collaborative planning help establish individualized treatment goals."
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_jun05_a_sata_ocd_interventions_43",
+  "path": [
+   "rationale",
+   "byChoice",
+   1,
+   "zh"
+  ],
+  "before": "在治疗初期允许仪式进行可维持安全并防止恐慌，为治疗提供基础。",
+  "after": "基线评估和共同制定计划有助于确立个体化治疗目标。"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_jun05_a_sata_ocd_interventions_43",
+  "path": [
+   "rationale",
+   "byChoice",
+   3,
+   "en"
+  ],
+  "before": "Gradually contracting with the client to limit ritual time helps build confidence and adaptive control.",
+  "after": "Agreed reductions can support treatment goals. ERP also requires planned exposure and response prevention."
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_jun05_a_sata_ocd_interventions_43",
+  "path": [
+   "rationale",
+   "byChoice",
+   3,
+   "zh"
+  ],
+  "before": "逐步与患者达成协议以限制仪式时间有助于建立信心和适应性控制。",
+  "after": "双方商定的逐步减少措施有助于实现治疗目标。ERP 还包括有计划的暴露和反应预防。"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_jun05_a_sata_ocd_interventions_43",
+  "path": [
+   "rationale",
+   "byChoice",
+   4,
+   "en"
+  ],
+  "before": "Teaching alternative relaxation methods provides the client with healthier tools to manage anxiety without rituals.",
+  "after": "Coping skills may support distress tolerance without becoming substitute rituals."
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_jun05_a_sata_ocd_interventions_43",
+  "path": [
+   "rationale",
+   "byChoice",
+   4,
+   "zh"
+  ],
+  "before": "教授替代性放松方法可为患者提供更健康的工具来管理焦虑，而无需依赖仪式。",
+  "after": "应对技巧可帮助患者耐受痛苦，同时应避免其演变为新的仪式行为。"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_jun05_a_sata_ocd_interventions_43",
+  "path": [
+   "rationale",
+   "correct",
+   "en"
+  ],
+  "before": "Initially, preventing rituals causes severe panic and escalation of anxiety, so the nurse should allow time for the ritual early in treatment. The goal is to gradually limit the time while teaching coping skills and identifying triggers. Gradually reducing the time is a key component of systematic desensitization.",
+  "after": "Identify triggers and assess how compulsions interfere with daily life. Work collaboratively on gradual changes and coping strategies. Exposure and response prevention (ERP) involves planned exposure to triggers while helping the client resist compulsions. Abruptly imposing an unplanned prohibition can increase distress. Not forcing an early stop is different from encouraging the ritual: early in treatment the nurse tolerates it while assessment and the agreed plan are established, without reinforcing it."
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_jun05_a_sata_ocd_interventions_43",
+  "path": [
+   "rationale",
+   "correct",
+   "zh"
+  ],
+  "before": "最初强行阻止仪式会引起严重的恐慌和焦虑加剧，因此护士在治疗初期应允许仪式时间。目标是逐步限制时间，同时教授应对技巧并识别诱因。逐步减少时间是系统脱敏疗法的关键组成部分。",
+  "after": "应识别诱因，评估强迫行为对日常生活的影响，并与患者合作，逐步调整行为和学习应对方法。暴露与反应预防（ERP）是指有计划地接触诱发强迫症状的情境，同时帮助患者抵制实施强迫行为的冲动。未经计划就突然禁止仪式行为可能加重患者的痛苦。治疗初期不强制中止仪式行为并不等于鼓励这种行为：在完成评估和共同制定计划的过程中，护士容许其进行，但不予强化。"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_jun05_a_sata_ocd_interventions_43",
+  "path": [
+   "stem",
+   "zh"
+  ],
+  "before": "护士正在护理一名患有强迫症（OCD）的患者，该患者习惯在每餐前洗手 15 分钟。护士应在患者的护理计划中纳入哪些干预措施？选择所有适用项。",
+  "after": "护士正在护理一名强迫症（OCD）患者。该患者有每餐前持续洗手 15 分钟的强迫性仪式行为。护士应将哪些干预措施纳入护理计划？请选择所有适用项。"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_jun05_a_sata_ocd_interventions_43",
+  "path": [
+   "testTakingStrategy",
+   "en"
+  ],
+  "before": "Avoid extreme, sudden clinical actions. Preventing a ritual immediately is too abrupt and harmful. Choose options that reflect gradual limits, collaboration, and teaching replacement coping mechanisms.",
+  "after": "Favor collaborative assessment and planned treatment. Distinguish supportive care from reinforcing compulsions."
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_jun05_a_sata_ocd_interventions_43",
+  "path": [
+   "testTakingStrategy",
+   "zh"
+  ],
+  "before": "避免极端的、突然的临床行动。立即强行阻止仪式太突然且有害。选择反映逐步限制、合作和教授替代应对机制的选项。",
+  "after": "优先选择共同评估和有计划的治疗措施，并区分支持性护理与强化强迫行为。"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_jun05_a_matrix_hip_precautions_50",
+  "path": [
+   "matrix",
+   "rows",
+   3,
+   "en"
+  ],
+  "before": "Keep the head of the bed elevated at 45 to 60 degrees during meals.",
+  "after": "Raise the head of the bed to 45 to 60 degrees for meals, supporting the trunk with the hips flexed to 60 degrees."
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_jun05_a_matrix_hip_precautions_50",
+  "path": [
+   "matrix",
+   "rows",
+   3,
+   "zh"
+  ],
+  "before": "进餐时将床头抬高 45 至 60 度。",
+  "after": "进餐时将床头抬高 45 至 60 度，支撑躯干，保持屈髋 60 度。"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_jun05_a_matrix_hip_precautions_50",
+  "path": [
+   "rationale",
+   "byChoice",
+   1,
+   "en"
+  ],
+  "before": "Bending forward at the waist creates hip flexion greater than 90 degrees, which is a high-risk position for dislocation.",
+  "after": "Leaning down to tie shoes can flex the hip beyond the prescribed 90-degree limit."
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_jun05_a_matrix_hip_precautions_50",
+  "path": [
+   "rationale",
+   "byChoice",
+   1,
+   "zh"
+  ],
+  "before": "腰部向前弯曲会导致髋关节屈曲度大于90度，这是极易发生脱位的高危体位。",
+  "after": "俯身系鞋带可能使屈髋角度超过规定的 90 度上限。"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_jun05_a_matrix_hip_precautions_50",
+  "path": [
+   "rationale",
+   "byChoice",
+   3,
+   "en"
+  ],
+  "before": "Keeping the HOB at 45 to 60 degrees is comfortable and safe, staying well under the 90-degree flexion limit.",
+  "after": "The stated 60 degrees of hip flexion is within this client’s limit. Bed angle alone does not measure hip flexion. Check meal positioning separately."
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_jun05_a_matrix_hip_precautions_50",
+  "path": [
+   "rationale",
+   "byChoice",
+   3,
+   "zh"
+  ],
+  "before": "将床头抬高45至60度既舒适又安全，远低于90度屈曲的限制。",
+  "after": "本例屈髋 60 度未超出规定范围。仅凭床头角度无法判断屈髋角度。还需另行确认进餐体位是否合适。"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_jun05_a_matrix_hip_precautions_50",
+  "path": [
+   "rationale",
+   "byChoice",
+   4,
+   "en"
+  ],
+  "before": "A raised toilet seat prevents the hips from flexing beyond 90 degrees during transfer and toileting.",
+  "after": "A raised toilet seat reduces the hip flexion needed to sit and stand."
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_jun05_a_matrix_hip_precautions_50",
+  "path": [
+   "rationale",
+   "byChoice",
+   4,
+   "zh"
+  ],
+  "before": "加高座便器可防止在转移和如厕过程中髋关节屈曲超过90度。",
+  "after": "加高座便器可减少坐下和起身时所需的屈髋幅度。"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_jun05_a_matrix_hip_precautions_50",
+  "path": [
+   "rationale",
+   "correct",
+   "en"
+  ],
+  "before": "To prevent dislocation after a posterior-approach total hip arthroplasty, the client must avoid hip flexion >90 degrees, adduction (crossing midline), and internal rotation. Placing an abduction wedge and using a raised toilet seat prevent adduction and flexion. Elevating the head of bed to 45-60 degrees is safe because it is <90 degrees. Bending forward to tie shoes and crossing legs violate these precautions and are contraindicated.",
+  "after": "Under these precautions, avoid hip flexion beyond 90 degrees, crossing the legs and internal rotation. A wedge supports alignment and a raised seat limits flexion. Check the actual hip position during meals. Leaning down to tie shoes risks excess flexion."
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_jun05_a_matrix_hip_precautions_50",
+  "path": [
+   "rationale",
+   "correct",
+   "zh"
+  ],
+  "before": "为了预防全髋关节置换术（后侧入路）术后的关节脱位，患者必须避免髋关节屈曲超过90度、内收（交叉过中线）和内旋。放置外展楔和使用加高座便器可防止内收和过度屈曲。将床头抬高45-60度是安全的，因为小于90度。向前倾身系鞋带和交叉双腿违反了这些预防措施，属于禁忌证。",
+  "after": "按本例要求，避免屈髋超过 90 度、交叉双腿和髋关节内旋。外展楔有助于保持对位，加高座便器有助于减少屈髋。进餐时要检查髋关节的实际体位。俯身系鞋带可能导致屈髋过度。"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_jun05_a_matrix_hip_precautions_50",
+  "path": [
+   "stem",
+   "en"
+  ],
+  "before": "The nurse is caring for a client who is postoperative day 1 following a total hip arthroplasty using a posterior approach. For each nursing intervention, specify whether the action is indicated (appropriate) or contraindicated (harmful) for this client's care.",
+  "after": "On day 1 after posterior total hip arthroplasty, a client is following prescribed posterior hip precautions and has no swallowing restrictions. Classify each action as indicated or contraindicated under these precautions."
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_jun05_a_matrix_hip_precautions_50",
+  "path": [
+   "stem",
+   "zh"
+  ],
+  "before": "护士正在护理一名全髋关节置换术（后侧入路）术后第1天的患者。对于以下每项护理措施，请选择该操作对该患者的护理是属于“适应证”（合适）还是“禁忌证”（有害）。",
+  "after": "患者行后侧入路全髋关节置换术后第 1 天，医嘱要求遵循常规后侧入路髋关节防脱位注意事项，患者无吞咽方面的限制。请将各项护理措施归为“适宜”或“禁忌”。"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_jun05_a_matrix_hip_precautions_50",
+  "path": [
+   "testTakingStrategy",
+   "en"
+  ],
+  "before": "Visualize the angles and movements. Any action that bends the hip past a right angle (90 degrees) or brings the legs together/crossed is contraindicated.",
+  "after": "Compare the actual hip position with the prescribed limits on flexion, adduction and internal rotation."
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_jun05_a_matrix_hip_precautions_50",
+  "path": [
+   "testTakingStrategy",
+   "zh"
+  ],
+  "before": "想象角度和运动。任何弯曲髋关节超过直角（90度）或使双腿靠拢/交叉的动作都是禁忌证。",
+  "after": "将髋关节的实际体位与医嘱规定的屈曲、内收和内旋限制进行比较。"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_b5_10",
+  "path": [
+   "options",
+   0,
+   "en"
+  ],
+  "before": "Return the aspirate and reassess the client's tolerance to the feeding.",
+  "after": "Reassess feeding tolerance and aspiration risk and manage the aspirate according to unit protocol."
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_b5_10",
+  "path": [
+   "options",
+   0,
+   "zh"
+  ],
+  "before": "返回抽吸物并重新评估患者对喂养的耐受性。",
+  "after": "重新评估喂养耐受性及误吸风险，并按科室规程处理抽出的胃内容物。"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_b5_10",
+  "path": [
+   "rationale",
+   "byChoice",
+   0,
+   "en"
+  ],
+  "before": "Feeding is typically only held if GRV exceeds 500 mL or if the client is symptomatic.",
+  "after": "In adult ICUs that check GRV, guidelines advise against stopping feeding solely for a GRV below 500 mL without other signs of intolerance."
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_b5_10",
+  "path": [
+   "rationale",
+   "byChoice",
+   0,
+   "zh"
+  ],
+  "before": "通常只有在 GRV 超过 500 毫升或患者出现症状时才暂停喂养。",
+  "after": "对于监测胃残留量的成人重症监护病房，指南建议在无其他不耐受表现时，不要仅因胃残留量低于 500 mL 就停喂。"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_b5_10",
+  "path": [
+   "rationale",
+   "byChoice",
+   1,
+   "en"
+  ],
+  "before": "Discarding residuals can cause electrolyte and fluid imbalances.",
+  "after": "Routine disposal is not justified by this reading. Follow the local protocol for discarding or returning aspirate."
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_b5_10",
+  "path": [
+   "rationale",
+   "byChoice",
+   1,
+   "zh"
+  ],
+  "before": "丢弃残留物会导致电解质和液体失衡。",
+  "after": "不能仅凭该读数就常规弃去胃内容物。应按本机构规程决定弃去还是回输。"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_b5_10",
+  "path": [
+   "rationale",
+   "byChoice",
+   2,
+   "en"
+  ],
+  "before": "Assessment of tolerance is more important than the absolute GRV number.",
+  "after": "Use the full assessment to guide feeding decisions and follow the unit’s procedure for the aspirate."
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_b5_10",
+  "path": [
+   "rationale",
+   "byChoice",
+   2,
+   "zh"
+  ],
+  "before": "对耐受性的评估比绝对 GRV 数值更重要。",
+  "after": "应结合整体评估决定如何喂养，并按科室规程处理抽出的胃内容物。"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_b5_10",
+  "path": [
+   "rationale",
+   "byChoice",
+   3,
+   "en"
+  ],
+  "before": "Increasing the rate when residuals are high would increase the risk of aspiration and intolerance.",
+  "after": "Increasing the rate without reassessing tolerance could increase risk."
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_b5_10",
+  "path": [
+   "rationale",
+   "byChoice",
+   3,
+   "zh"
+  ],
+  "before": "在残留量较高时增加速度会增加误吸和不耐受的风险。",
+  "after": "未重新评估耐受性就加快喂养速度可能增加风险。"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_b5_10",
+  "path": [
+   "rationale",
+   "correct",
+   "en"
+  ],
+  "before": "Current guidelines suggest that a single GRV measurement of 200–500 mL should not automatically lead to stopping the feeding. The nurse should return the aspirate and assess for signs of intolerance (e.g., distention, nausea).",
+  "after": "This isolated 300 mL result without other signs of intolerance does not by itself justify stopping feeding. Reassess tolerance and aspiration risk. Follow unit policy for handling the aspirate and escalate concerning findings."
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_b5_10",
+  "path": [
+   "rationale",
+   "correct",
+   "zh"
+  ],
+  "before": "目前的指南建议，200-500 毫升的单次 GRV 测量不应自动导致停止喂养。护士应返回抽吸物并评估不耐受症状（如膨胀、恶心）。",
+  "after": "本次胃残留量为 300 mL，且没有其他不耐受表现，不能仅据此停喂。应重新评估喂养耐受性和误吸风险，按科室规程处理抽出的胃内容物，并及时报告异常情况。"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_b5_10",
+  "path": [
+   "stem",
+   "en"
+  ],
+  "before": "The nurse is checking the gastric residual volume (GRV) of a client receiving continuous enteral nutrition. The GRV is 300 mL. What is the priority nursing action?",
+  "after": "An adult in intensive care is receiving continuous gastric tube feeding. The unit monitors gastric residual volume (GRV). A single check shows 300 mL. The client has no vomiting, abdominal distention or other signs of feeding intolerance. What should the nurse do next?"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_b5_10",
+  "path": [
+   "stem",
+   "zh"
+  ],
+  "before": "护士正在检查一名接受持续肠内营养患者的胃残留量 (GRV)。GRV 为 300 毫升。首要护理措施是什么？",
+  "after": "一名重症监护病房的成人患者正经胃管持续接受肠内营养。科室监测胃残留量（GRV），本次测得 300 mL。患者无呕吐、腹胀或其他喂养不耐受表现。护士下一步应如何处理？"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_b5_10",
+  "path": [
+   "testTakingStrategy",
+   "en"
+  ],
+  "before": "Be aware of updated guidelines; high GRV alone (without symptoms) is no longer the sole indicator for stopping feeds.",
+  "after": "Interpret a residual volume in context. Check symptoms, aspiration risk and the applicable feeding protocol."
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_b5_10",
+  "path": [
+   "testTakingStrategy",
+   "zh"
+  ],
+  "before": "了解更新后的指南；单纯的高 GRV（无症状）不再是停止喂养的唯一指标。",
+  "after": "结合症状、误吸风险和适用的喂养规程判断胃残留量的意义。"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_b9_02",
+  "path": [
+   "dropdowns",
+   0,
+   "options",
+   1,
+   "en"
+  ],
+  "before": "discontinue metformin 24-48 hours before the procedure",
+  "after": "hold metformin at or before the procedure"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_b9_02",
+  "path": [
+   "dropdowns",
+   0,
+   "options",
+   1,
+   "zh"
+  ],
+  "before": "在检查前24-48小时停止服用二甲双胍",
+  "after": "在检查时或检查前暂停服用二甲双胍"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_b9_02",
+  "path": [
+   "dropdowns",
+   1,
+   "options",
+   0,
+   "en"
+  ],
+  "before": "contrast-induced lactic acidosis",
+  "after": "lactic acidosis from drug accumulation"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_b9_02",
+  "path": [
+   "dropdowns",
+   1,
+   "options",
+   0,
+   "zh"
+  ],
+  "before": "造影剂诱发的乳酸性酸中毒",
+  "after": "药物蓄积所致的乳酸性酸中毒"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_b9_02",
+  "path": [
+   "rationale",
+   "correct",
+   "en"
+  ],
+  "before": "Metformin must be withheld before and for 48 hours after procedures involving iodine-based contrast media to prevent the development of lactic acidosis in case of contrast-induced renal failure.",
+  "after": "At this eGFR, the US label directs a temporary hold at or before the scan. If kidney function worsens, metformin can accumulate and increase the risk of lactic acidosis. Recheck eGFR 48 hours after the scan and restart only if kidney function is stable. ACR guidance allows continuation for IV iodinated contrast when there is no acute kidney injury and eGFR is at least 30 mL/min/1.73 m²."
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_b9_02",
+  "path": [
+   "rationale",
+   "correct",
+   "zh"
+  ],
+  "before": "在涉及碘造影剂的检查前及检查后48小时内必须停用二甲双胍，以防止在发生造影剂诱发的肾衰竭时出现乳酸性酸中毒。",
+  "after": "按美国药品说明书，患者目前的 eGFR 提示应在检查时或检查前暂停服用二甲双胍。若肾功能恶化，二甲双胍可能蓄积，增加乳酸性酸中毒风险。检查后 48 小时复查 eGFR，只有确认肾功能稳定后才可恢复用药。美国放射学会（ACR）指南允许无急性肾损伤且 eGFR ≥30 mL/min/1.73 m² 的患者在静脉使用碘对比剂时继续服用二甲双胍。"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_b9_02",
+  "path": [
+   "stem",
+   "en"
+  ],
+  "before": "A client with type 2 diabetes mellitus is scheduled for a CT scan with IV contrast. The client takes metformin 500 mg twice daily. The nurse reviews the client's pre-procedure instructions.",
+  "after": "An adult with type 2 diabetes takes metformin 500 mg twice daily and is scheduled for CT with IV iodinated contrast. The client's eGFR is stable at 52 mL/min/1.73 m², with no acute kidney injury. The imaging center follows the US prescribing information for metformin."
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_b9_02",
+  "path": [
+   "stem",
+   "zh"
+  ],
+  "before": "一名患有2型糖尿病的患者预定进行增强CT扫描。该患者每日两次服用二甲双胍500毫克。护士正在审查患者的术前指令。",
+  "after": "一名 2 型糖尿病成人患者每日两次服用二甲双胍，每次 500 mg，即将接受静脉注射碘对比剂的 CT 检查。患者的估算肾小球滤过率（eGFR）稳定在 52 mL/min/1.73 m²，无急性肾损伤。该影像中心按美国二甲双胍药品说明书处理用药。"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_b9_02",
+  "path": [
+   "testTakingStrategy",
+   "en"
+  ],
+  "before": "Remember the specific interaction between metformin and IV contrast media regarding renal function and acid-base balance.",
+  "after": "Check the contrast route, kidney function and instructions used by the imaging center. Distinguish when to hold a drug from when to reassess it for restart."
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_b9_02",
+  "path": [
+   "testTakingStrategy",
+   "zh"
+  ],
+  "before": "记住二甲双胍与静脉造影剂在肾功能和酸碱平衡方面的特定相互作用。",
+  "after": "核对对比剂的给药途径、肾功能和影像中心采用的用药指引。区分暂停用药的时机与复查后决定是否恢复用药的时机。"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_c3_02",
+  "path": [
+   "glossary",
+   0,
+   "defZh"
+  ],
+  "before": "一套美国联邦标准，旨在保护患者的医疗记录和其他个人健康信息。",
+  "after": "美国联邦法律，其相关规则规定如何保护个人健康信息的隐私以及电子受保护健康信息的安全。"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_c3_02",
+  "path": [
+   "glossary",
+   0,
+   "termZh"
+  ],
+  "before": "健康保险隐私及责任法案",
+  "after": "健康保险可携性与责任法案"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_c3_02",
+  "path": [
+   "options",
+   0,
+   "en"
+  ],
+  "before": "Leaving a printed laboratory report face down on the nurse's station desk",
+  "after": "Keeping a printed lab report face down beside the nurse while charting at a staff-only desk"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_c3_02",
+  "path": [
+   "options",
+   0,
+   "zh"
+  ],
+  "before": "将打印的化验报告正面朝下放在护士站桌子上",
+  "after": "在仅限工作人员使用的桌前书写护理记录时，将纸质检验报告正面朝下放在自己身旁"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_c3_02",
+  "path": [
+   "options",
+   1,
+   "en"
+  ],
+  "before": "Reviewing the electronic health record of a client assigned to another nurse to 'learn' about an interesting case",
+  "after": "Opening the chart of a patient on another unit solely out of curiosity about an unusual diagnosis"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_c3_02",
+  "path": [
+   "options",
+   1,
+   "zh"
+  ],
+  "before": "查看分配给另一名护士的患者的电子健康档案，以“学习”一个有趣的案例",
+  "after": "仅因对某种罕见诊断感到好奇而查阅另一病区患者的病历"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_c3_02",
+  "path": [
+   "options",
+   2,
+   "en"
+  ],
+  "before": "Discussing a client's condition with a family member who has the client's code word",
+  "after": "With the patient’s agreement, reviewing dressing changes with the family member who will provide wound care"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_c3_02",
+  "path": [
+   "options",
+   2,
+   "zh"
+  ],
+  "before": "与持有患者密码的家属讨论患者的病情",
+  "after": "经患者同意，与将为患者护理伤口的家属一起复习换药方法"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_c3_02",
+  "path": [
+   "options",
+   3,
+   "en"
+  ],
+  "before": "Posting a general update about a busy shift on a personal social media page without names",
+  "after": "Posting only “Busy shift today. Grateful for my team.” on a personal social media page"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_c3_02",
+  "path": [
+   "options",
+   3,
+   "zh"
+  ],
+  "before": "在个人社交媒体页面上发布关于班次繁忙的概括性更新，未提及姓名",
+  "after": "在个人社交媒体上只发布“今天工作很忙，感谢我的团队。”"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_c3_02",
+  "path": [
+   "options",
+   4,
+   "en"
+  ],
+  "before": "Giving a change-of-shift report at the client's bedside with the roommate present",
+  "after": "During routine handoff, continuing to call out the patient’s diagnoses across the room after the roommate says every word is audible"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_c3_02",
+  "path": [
+   "options",
+   4,
+   "zh"
+  ],
+  "before": "在有室友在场的情况下，在患者床边进行交接班报告",
+  "after": "常规交班时，同病房的另一名患者已表示听得一清二楚，护士仍隔着病房大声说出患者的诊断"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_c3_02",
+  "path": [
+   "options",
+   5,
+   "en"
+  ],
+  "before": "Sharing a computer password with a colleague who needs to document an emergency intervention",
+  "after": "Giving a colleague the nurse’s individual login password for the electronic health record to document emergency care under the nurse’s account"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_c3_02",
+  "path": [
+   "options",
+   5,
+   "zh"
+  ],
+  "before": "与需要记录紧急干预措施的同事分享电脑密码",
+  "after": "把自己的电子病历登录密码告诉同事，让同事用该账号记录急救处理情况"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_c3_02",
+  "path": [
+   "rationale",
+   "byChoice",
+   0,
+   "en"
+  ],
+  "before": "Incorrect. This is acceptable if the client has authorized the family member.",
+  "after": "The patient agreed, and the instructions concern the wound care this person will provide."
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_c3_02",
+  "path": [
+   "rationale",
+   "byChoice",
+   0,
+   "zh"
+  ],
+  "before": "错误。如果患者授权了该家属，这是可以接受的。",
+  "after": "患者已同意，指导内容与该家属将提供的伤口护理直接相关。"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_c3_02",
+  "path": [
+   "rationale",
+   "byChoice",
+   1,
+   "en"
+  ],
+  "before": "Correct. Accessing records for curiosity or learning without being assigned to the client is a violation.",
+  "after": "Curiosity does not justify chart access. Authorized coverage or supervised training may justify access within the person’s role."
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_c3_02",
+  "path": [
+   "rationale",
+   "byChoice",
+   1,
+   "zh"
+  ],
+  "before": "正确。出于好奇或学习目的访问未分配给自己的患者记录属于违规行为。",
+  "after": "不能仅凭好奇心查阅病历。经授权代班或参加有督导的培训时，可在职责范围内查阅相关病历。"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_c3_02",
+  "path": [
+   "rationale",
+   "byChoice",
+   2,
+   "en"
+  ],
+  "before": "Incorrect. Placing a report face down is a standard practice to maintain privacy, provided it is not left unattended in a public area.",
+  "after": "The nurse stays with the report in a restricted area. Turning it face down alone might be inadequate in a public area."
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_c3_02",
+  "path": [
+   "rationale",
+   "byChoice",
+   2,
+   "zh"
+  ],
+  "before": "错误。将报告正面朝下放置是维护隐私的标准做法，前提是其不处于公共区域且无人看管。",
+  "after": "护士在限制进入的区域内看管报告。在公共区域，仅将报告正面朝下可能不足以保护隐私。"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_c3_02",
+  "path": [
+   "rationale",
+   "byChoice",
+   3,
+   "en"
+  ],
+  "before": "Correct. Bedside reports should be conducted in a way that minimizes disclosure to others (e.g., closing curtains, speaking quietly).",
+  "after": "The nurse knows the roommate can hear and continues a loud routine report. Lower the voice or move the sensitive discussion. Incidental overhearing can be permissible when reasonable precautions are taken."
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_c3_02",
+  "path": [
+   "rationale",
+   "byChoice",
+   3,
+   "zh"
+  ],
+  "before": "正确。床边报告的进行方式应尽量减少向他人的泄露（例如，拉上窗帘，小声说话）。",
+  "after": "护士明知同病房的另一名患者能听见，仍大声交班。应降低音量或换个地方讨论敏感内容。采取合理保护措施后，旁人偶然听到部分内容可能属于允许的情形。"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_c3_02",
+  "path": [
+   "rationale",
+   "byChoice",
+   4,
+   "en"
+  ],
+  "before": "Incorrect. While unprofessional, a general update with no identifying info is not necessarily a HIPAA violation.",
+  "after": "This post contains no patient information. Even without a name, other details could identify a patient in a different post."
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_c3_02",
+  "path": [
+   "rationale",
+   "byChoice",
+   4,
+   "zh"
+  ],
+  "before": "错误。虽然不专业，但没有任何识别信息的概括性更新不一定违反 HIPAA。",
+  "after": "这条帖子不含患者信息。其他帖子即使没有姓名，也可能通过其他细节识别患者。"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_c3_02",
+  "path": [
+   "rationale",
+   "byChoice",
+   5,
+   "en"
+  ],
+  "before": "Correct. Password sharing is a security violation that compromises the integrity of protected health information.",
+  "after": "Charting under another person’s account defeats reliable user tracking. Use individual credentials or the hospital’s emergency access procedure."
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_c3_02",
+  "path": [
+   "rationale",
+   "byChoice",
+   5,
+   "zh"
+  ],
+  "before": "正确。密码共享是破坏受保护健康信息完整性的安全违规行为。",
+  "after": "使用他人的账号记录病情会使系统无法可靠追踪实际操作人。应使用本人账号或按医院规定的紧急访问流程操作。"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_c3_02",
+  "path": [
+   "rationale",
+   "correct",
+   "en"
+  ],
+  "before": "Accessing records without a professional 'need to know', failing to maintain privacy during reports (incidental disclosures should be minimized), and sharing passwords are all violations. Discussing with authorized family members is permitted. General updates on social media are risky but if truly de-identified and non-specific, they might not be HIPAA violations (though often against hospital policy). Bedside reports must protect privacy; if a roommate can overhear, it's a risk.",
+  "after": "Access records for permitted work, protect information from avoidable exposure and use individual credentials. Bedside handoff can be appropriate with reasonable safeguards. With the patient’s agreement, family members can receive information relevant to their care role. A post about workload alone contains no patient information."
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_c3_02",
+  "path": [
+   "rationale",
+   "correct",
+   "zh"
+  ],
+  "before": "在没有专业“知情必要”的情况下访问记录、在报告期间未能保护隐私（应尽量减少偶然泄露）以及分享密码均属于违规行为。允许与获得授权的家属讨论。社交媒体上的概括性更新存在风险，但如果确实去除了身份信息且非特异性，可能不属于 HIPAA 违规（尽管通常违反医院政策）。床边报告必须保护隐私；如果室友能听到，则存在风险。",
+  "after": "仅在获准的工作范围内查阅病历，避免不必要的信息泄露，并使用本人账号。采取合理保护措施后，可以在床旁交班。经患者同意，可向家属提供与其照护职责相关的信息。只谈工作繁忙的帖子不含患者信息。"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_c3_02",
+  "path": [
+   "stem",
+   "en"
+  ],
+  "before": "Which actions by a nurse constitute a violation of the Health Insurance Portability and Accountability Act (HIPAA)? Select all that apply.",
+  "after": "At a hospital covered by the Health Insurance Portability and Accountability Act (HIPAA), which nursing actions conflict with HIPAA privacy or security requirements? Select all that apply."
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_c3_02",
+  "path": [
+   "stem",
+   "zh"
+  ],
+  "before": "护士的哪些行为构成了违反《健康保险隐私及责任法案》(HIPAA)？请选择所有适用项。",
+  "after": "在受美国《健康保险可携性与责任法案》（HIPAA）约束的医院中，护士的哪些行为不符合 HIPAA 的隐私或安全要求？请选择所有适用项。"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_c3_02",
+  "path": [
+   "testTakingStrategy",
+   "en"
+  ],
+  "before": "Focus on the 'need to know' principle. If the action isn't directly related to the care of your assigned patient or violates security protocols, it's likely a violation.",
+  "after": "Check the purpose of access, who can hear or see the information and whose identity the system records."
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_c3_02",
+  "path": [
+   "testTakingStrategy",
+   "zh"
+  ],
+  "before": "关注“知情必要”原则。如果行为与分配给你的患者的护理不直接相关，或违反了安全协议，则很可能是违规行为。",
+  "after": "判断查阅信息的目的、谁能听到或看到相关信息，以及系统记录的是谁的身份。"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_c7_08",
+  "path": [
+   "matrix",
+   "rows",
+   3,
+   "en"
+  ],
+  "before": "Commercial canned soup (yeast-free)",
+  "after": "Plain steamed white rice"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_c7_08",
+  "path": [
+   "matrix",
+   "rows",
+   3,
+   "zh"
+  ],
+  "before": "市售罐装汤（不含酵母）",
+  "after": "原味白米饭"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_c7_08",
+  "path": [
+   "rationale",
+   "correct",
+   "en"
+  ],
+  "before": "Fresh meats and fish are safe. Smoked, cured, or fermented foods (like smoked salmon) and overripe produce (like overripe avocados) contain high levels of tyramine and must be avoided. Yeast-free commercial products are generally safe.",
+  "after": "With isocarboxazid, avoid foods that may contain high levels of tyramine because they can precipitate a hypertensive crisis. Fresh, properly stored and cooked salmon and plain rice are suitable choices. Avoid smoked salmon and overripe avocados under these dietary precautions."
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_c7_08",
+  "path": [
+   "rationale",
+   "correct",
+   "zh"
+  ],
+  "before": "新鲜肉类和鱼类是安全的。熏制、腌制或发酵食品（如烟熏三文鱼）和过熟的农产品（如过熟的鳄梨）含有高水平的酪胺，必须避免。不含酵母的市售产品通常是安全的。",
+  "after": "服用异卡波肼时，应避免可能含有大量酪胺的食物，以免诱发高血压危象。妥善保存并烹熟的新鲜三文鱼和原味白米饭可以食用。按此用药的饮食注意事项，应避免烟熏三文鱼和过熟的牛油果。"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_c7_08",
+  "path": [
+   "testTakingStrategy",
+   "en"
+  ],
+  "before": "Distinguish between 'fresh' (safe) and 'aged/smoked/fermented' (unsafe).",
+  "after": "Check the ingredients, freshness and preparation method against the medication’s food restrictions. A yeast-free label alone cannot establish safety."
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_c7_08",
+  "path": [
+   "testTakingStrategy",
+   "zh"
+  ],
+  "before": "区分“新鲜”（安全）和“陈年/熏制/发酵”（不安全）。",
+  "after": "根据药物的饮食禁忌，核对食材、新鲜程度和加工方式。仅凭“不含酵母”不能判断食物是否安全。"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_d7_06",
+  "path": [
+   "options",
+   2,
+   "en"
+  ],
+  "before": "Initiate a low-microbial (neutropenic) diet",
+  "after": "Provide food-safety teaching on safe food preparation, thorough cooking and avoidance of high-risk foods."
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_d7_06",
+  "path": [
+   "options",
+   2,
+   "zh"
+  ],
+  "before": "开始低微生物（中性粒细胞减少症）饮食",
+  "after": "指导患者安全处理食物、彻底煮熟食物，并避免摄入高风险食品。"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_d7_06",
+  "path": [
+   "options",
+   3,
+   "en"
+  ],
+  "before": "Administer filgrastim subcutaneously daily",
+  "after": "Continue the prescribed daily filgrastim regimen."
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_d7_06",
+  "path": [
+   "options",
+   3,
+   "zh"
+  ],
+  "before": "每日皮下注射非格司亭",
+  "after": "继续按医嘱每日给予非格司亭。"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_d7_06",
+  "path": [
+   "rationale",
+   "byChoice",
+   1,
+   "en"
+  ],
+  "before": "Catheterization is a major source of hospital-acquired infections and should be avoided unless absolutely necessary.",
+  "after": "An indwelling urinary catheter creates avoidable infection risk because this client has no stated indication for catheterization."
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_d7_06",
+  "path": [
+   "rationale",
+   "byChoice",
+   1,
+   "zh"
+  ],
+  "before": "导尿是医院感染的主要来源，除非绝对必要，否则应避免。",
+  "after": "该患者没有明确的留置导尿指征，留置导尿管会增加本可避免的感染风险。"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_d7_06",
+  "path": [
+   "rationale",
+   "byChoice",
+   3,
+   "en"
+  ],
+  "before": "A neutropenic diet reduces the risk of foodborne pathogens.",
+  "after": "Safe food handling reduces exposure to foodborne pathogens. Additional dietary restrictions depend on the patient's treatment and clinical protocol."
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_d7_06",
+  "path": [
+   "rationale",
+   "byChoice",
+   3,
+   "zh"
+  ],
+  "before": "中性粒细胞减少症饮食可降低食源性病原体的风险。",
+  "after": "安全处理食物有助于减少接触食源性病原体的机会。是否需要额外的饮食限制取决于患者的治疗情况和相应临床流程。"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_d7_06",
+  "path": [
+   "stem",
+   "en"
+  ],
+  "before": "A client with an absolute neutrophil count (ANC) of 350/mm³ is admitted. Which healthcare provider's order should the nurse clarify?",
+  "after": "A clinically stable adult with chemotherapy-induced neutropenia has an absolute neutrophil count of 350/mm³. The client voids independently, has no urinary retention and does not require critical-care fluid monitoring. A prescribed course of filgrastim is underway. Which new order should the nurse clarify?"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_d7_06",
+  "path": [
+   "stem",
+   "zh"
+  ],
+  "before": "一名绝对嗜中性粒细胞计数 (ANC) 为 350/mm³ 的病人入院。护士应该核实医生的哪项医嘱？",
+  "after": "一名化疗后出现中性粒细胞减少的成年患者病情稳定，中性粒细胞绝对计数为 350/mm³。患者能够自行排尿，无尿潴留，也不需要重症监护级别的液体出入量监测，目前正按医嘱接受非格司亭治疗。护士应核实哪项新增医嘱？"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gen_hpm_batch2_3",
+  "path": [
+   "options",
+   0,
+   "en"
+  ],
+  "before": "Pneumococcal polysaccharide vaccine (PPSV23)",
+  "after": "20-valent pneumococcal conjugate vaccine (PCV20)"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gen_hpm_batch2_3",
+  "path": [
+   "options",
+   0,
+   "zh"
+  ],
+  "before": "肺炎球菌多糖疫苗 (PPSV23)",
+  "after": "20 价肺炎球菌结合疫苗（PCV20）"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gen_hpm_batch2_3",
+  "path": [
+   "rationale",
+   "byChoice",
+   0,
+   "en"
+  ],
+  "before": "HPV vaccine is typically recommended for individuals up to age 26, though some adults up to 45 may receive it.",
+  "after": "HPV catch-up vaccination is recommended through age 26. Some adults aged 27–45 may benefit after shared decision-making."
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gen_hpm_batch2_3",
+  "path": [
+   "rationale",
+   "byChoice",
+   0,
+   "zh"
+  ],
+  "before": "通常建议 26 岁以下的人接种 HPV 疫苗，尽管一些 45 岁以下的成年人也可以接种。",
+  "after": "HPV 疫苗补种建议适用于 26 岁及以下人群。部分 27 至 45 岁的成人可与医务人员共同决定是否接种。"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gen_hpm_batch2_3",
+  "path": [
+   "rationale",
+   "byChoice",
+   2,
+   "en"
+  ],
+  "before": "PPSV23 is a standard recommendation for the 65+ population.",
+  "after": "PCV20 completes the recommended pneumococcal series for this adult."
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gen_hpm_batch2_3",
+  "path": [
+   "rationale",
+   "byChoice",
+   2,
+   "zh"
+  ],
+  "before": "PPSV23 是对 65 岁以上人群的标准建议。",
+  "after": "这名成人接种 PCV20 后即完成推荐的肺炎球菌疫苗接种程序。"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gen_hpm_batch2_3",
+  "path": [
+   "rationale",
+   "byChoice",
+   3,
+   "en"
+  ],
+  "before": "Meningococcal vaccine is typically recommended for adolescents and young adults in high-risk settings.",
+  "after": "Age 65 alone is not an indication for meningococcal vaccination. No specific risk is given here."
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gen_hpm_batch2_3",
+  "path": [
+   "rationale",
+   "byChoice",
+   3,
+   "zh"
+  ],
+  "before": "通常建议青少年和高风险环境中的年轻成年人接种脑膜炎球菌疫苗。",
+  "after": "仅年满 65 岁并非接种脑膜炎球菌疫苗的指征。本例未提示相关特殊风险。"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gen_hpm_batch2_3",
+  "path": [
+   "rationale",
+   "correct",
+   "en"
+  ],
+  "before": "PPSV23 is recommended for all adults 65 years of age or older to prevent pneumococcal disease.",
+  "after": "For an adult aged 50 or older with unknown pneumococcal vaccination history, PCV20 is one recommended option. PCV21 is another. If PCV15 is used, PPSV23 generally follows one year later. No PPSV23 is needed after PCV20 or PCV21."
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gen_hpm_batch2_3",
+  "path": [
+   "rationale",
+   "correct",
+   "zh"
+  ],
+  "before": "建议所有 65 岁及以上的成年人接种 PPSV23，以预防肺炎球菌疾病。",
+  "after": "肺炎球菌疫苗接种史不详的 50 岁及以上成人可接种 PCV20，也可接种 PCV21。若选用 PCV15，通常在 1 年后接种 PPSV23。接种 PCV20 或 PCV21 后无需再接种 PPSV23。"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gen_hpm_batch2_3",
+  "path": [
+   "stem",
+   "en"
+  ],
+  "before": "A nurse at a community health clinic is advising a 65-year-old client about recommended immunizations. Which of the following vaccines should the nurse recommend?",
+  "after": "A healthy 65-year-old adult in a US community clinic has no available immunization records and cannot recall any previous vaccinations. No additional exposure or travel risks are identified. Which listed vaccine should the nurse recommend now?"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gen_hpm_batch2_3",
+  "path": [
+   "stem",
+   "zh"
+  ],
+  "before": "社区健康诊所的护士正在向一位 65 岁的客户建议推荐的免疫接种。护士应建议以下哪种疫苗？",
+  "after": "美国一家社区诊所接诊了一名健康的 65 岁成人。此人没有可供查阅的接种记录，也不记得以往的接种情况，未发现额外的暴露或旅行风险。护士现在应推荐下列哪种疫苗？"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gen_hpm_batch2_3",
+  "path": [
+   "testTakingStrategy",
+   "en"
+  ],
+  "before": "Recall the specific vaccine schedule for the geriatric population, especially those turning 65.",
+  "after": "Use age, risk factors and the vaccination record to decide which dose is due."
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gen_hpm_batch2_3",
+  "path": [
+   "testTakingStrategy",
+   "zh"
+  ],
+  "before": "回想老年人群的特定疫苗接种计划，尤其是年满 65 岁的人群。",
+  "after": "结合年龄、危险因素和接种记录，判断目前应接种哪种疫苗。"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gap_50_ppt_08",
+  "path": [
+   "clozeStem",
+   "en"
+  ],
+  "before": "The nurse should expect that {{1}} of the drug remains in the client's body, which corresponds to {{2}}.",
+  "after": "At 24 hours after the dose, the nurse should expect that {{1}} of the drug remains in the client's body, which corresponds to {{2}}."
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gap_50_ppt_08",
+  "path": [
+   "clozeStem",
+   "zh"
+  ],
+  "before": "护士应预期患者体内残留该药物的 {{1}}，这对应于 {{2}}。",
+  "after": "服药 24 小时后，护士应预期患者体内残留该药物的 {{1}}，这对应于 {{2}}。"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gap_50_ppt_08",
+  "path": [
+   "stem",
+   "en"
+  ],
+  "before": "A client is prescribed a drug with a half-life of 6 hours. The client takes a single dose of 400 mg.",
+  "after": "A client is prescribed a drug with a half-life of 6 hours. The client takes a single dose of 400 mg. Assume first-order elimination and consider the amount remaining 24 hours after the dose."
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gap_50_ppt_08",
+  "path": [
+   "stem",
+   "zh"
+  ],
+  "before": "患者被开具了半衰期为 6 小时的药物。患者服用单次剂量 400 毫克。",
+  "after": "患者被开具了半衰期为 6 小时的药物。患者服用单次剂量 400 毫克。假设药物按一级动力学消除，请考虑服药 24 小时后体内的剩余量。"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_gap_hl_legal_ethics_05",
+  "path": [
+   "glossary",
+   1,
+   "termZh"
+  ],
+  "before": "殴打（蓄意伤害）",
+  "after": "未经同意的侵害性身体接触"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_gap_hl_legal_ethics_05",
+  "path": [
+   "highlight",
+   "segments",
+   2,
+   "en"
+  ],
+  "before": "Places bed rails up (2 side rails) for a client who is identified as a high fall risk.",
+  "after": "Uses two upper side rails to assist repositioning after assessing the client. The client can still leave the bed freely."
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_gap_hl_legal_ethics_05",
+  "path": [
+   "highlight",
+   "segments",
+   2,
+   "zh"
+  ],
+  "before": "为被确定为跌倒高危的患者拉起双侧床栏（2个侧栏）。",
+  "after": "评估患者后，升起床头两侧的床栏以协助变换体位。患者仍可自由下床。"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_gap_hl_legal_ethics_05",
+  "path": [
+   "highlight",
+   "segments",
+   4,
+   "en"
+  ],
+  "before": "Withholds a dose of digoxin because the client's apical pulse is 52 bpm, and documents the rationale.",
+  "after": "Withholds digoxin under the prescribed hold parameters when the apical pulse is 52 beats/min, notifies the prescriber and documents the findings and action."
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_gap_hl_legal_ethics_05",
+  "path": [
+   "highlight",
+   "segments",
+   4,
+   "zh"
+  ],
+  "before": "由于患者心尖率为 52次/分而暂停给予一剂地高辛，并记录了理由。",
+  "after": "患者心尖脉率为 52 次/分，符合医嘱规定的暂停给药条件。护士暂缓给予地高辛，通知开方医师并记录评估结果及处置。"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_gap_hl_legal_ethics_05",
+  "path": [
+   "rationale",
+   "byChoice",
+   0,
+   "en"
+  ],
+  "before": "Giving a drug covertly without prescription or consent constitutes chemical restraint and battery.",
+  "after": "Hiding the sedative bypasses refusal and the medication order process."
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_gap_hl_legal_ethics_05",
+  "path": [
+   "rationale",
+   "byChoice",
+   0,
+   "zh"
+  ],
+  "before": "在无处方或同意的情况下隐蔽给药构成了化学约束和蓄意伤害。",
+  "after": "把镇静药藏在食物中，既违背患者的拒绝意愿，也违反给药医嘱要求。"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_gap_hl_legal_ethics_05",
+  "path": [
+   "rationale",
+   "byChoice",
+   1,
+   "en"
+  ],
+  "before": "Using 2 side rails is a standard safety measure, not a restraint, as it leaves an open exit for the client.",
+  "after": "Assess what the rails do for this client. Here they assist movement without blocking exit."
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_gap_hl_legal_ethics_05",
+  "path": [
+   "rationale",
+   "byChoice",
+   1,
+   "zh"
+  ],
+  "before": "拉起2个侧栏是一项标准安全措施，并非约束，因为它为患者留出了开放的出口。",
+  "after": "应评估床栏对这名患者的实际作用。本例床栏协助患者活动，未阻碍其下床。"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_gap_hl_legal_ethics_05",
+  "path": [
+   "rationale",
+   "byChoice",
+   2,
+   "en"
+  ],
+  "before": "Threatening physical restraint constitutes assault, causing psychological intimidation.",
+  "after": "Restraints must never be used to intimidate a client into stopping requests for help."
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_gap_hl_legal_ethics_05",
+  "path": [
+   "rationale",
+   "byChoice",
+   2,
+   "zh"
+  ],
+  "before": "威胁进行躯体约束构成了人身威胁，会造成心理恐吓。",
+  "after": "绝不能以约束恐吓患者，使其停止求助。"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_gap_hl_legal_ethics_05",
+  "path": [
+   "rationale",
+   "byChoice",
+   3,
+   "en"
+  ],
+  "before": "Holding a medication based on clinical parameters (pulse <60 for digoxin) and documenting the action is correct.",
+  "after": "The nurse follows the prescribed hold parameters, communicates the finding and documents the action."
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_gap_hl_legal_ethics_05",
+  "path": [
+   "rationale",
+   "byChoice",
+   3,
+   "zh"
+  ],
+  "before": "根据临床参数暂停给药（地高辛心率 <60）并记录该行动是正确的。",
+  "after": "护士遵照医嘱规定的暂停给药条件处理，报告评估结果并记录处置。"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_gap_hl_legal_ethics_05",
+  "path": [
+   "rationale",
+   "byChoice",
+   4,
+   "en"
+  ],
+  "before": "All client falls must be documented in the medical record and incident report to ensure proper medical surveillance, even if no injury is apparent.",
+  "after": "Assess the client and document the fall, findings and care in the clinical record. Complete the separate safety report according to facility policy."
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_gap_hl_legal_ethics_05",
+  "path": [
+   "rationale",
+   "byChoice",
+   4,
+   "zh"
+  ],
+  "before": "所有患者跌倒都必须记录在病历和事件报告中，以确保进行适当的医学监测，即使没有明显的伤害。",
+  "after": "评估患者，在病历中记录跌倒经过、评估结果及护理措施。按机构规定另行填写安全事件报告。"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_gap_hl_legal_ethics_05",
+  "path": [
+   "rationale",
+   "correct",
+   "en"
+  ],
+  "before": "Hiding medication in applesauce without consent or a prescription (s2) is battery and chemical restraint, which violates patient rights. Threatening a client with restraints to control their behavior (s4) is assault (causing apprehension of harmful contact). Failing to document a client's fall (s6) is negligence and falsification of medical records, which compromises safety. Placing two bed rails up for safety (s3) is a standard fall prevention measure and is not a restraint (four rails would be). Withholding digoxin based on parameters and documenting it (s5) is correct nursing practice.",
+  "after": "Giving an unordered sedative despite refusal violates the client’s rights. Threatening restraint to silence a call light is coercive. A fall requires assessment and clinical documentation even without obvious injury. The rails here assist repositioning and allow exit. The digoxin dose is held under the prescribed parameters."
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_gap_hl_legal_ethics_05",
+  "path": [
+   "rationale",
+   "correct",
+   "zh"
+  ],
+  "before": "在没有同意或处方的情况下将药物藏在苹果酱中 (s2) 是殴打（蓄意伤害）和化学约束，这侵犯了患者的权利。威胁患者使用约束以控制其行为 (s4) 是威胁（引起对有害接触的恐惧）。未能记录患者的跌倒 (s6) 是疏忽和伪造医疗记录，这危害了安全。拉起两个床栏进行安全防护 (s3) 是标准的跌倒预防措施，不属于约束（四个栏才属于）。根据参数暂停使用地高辛并予以记录 (s5) 是正确的护理操作。",
+  "after": "患者已拒绝用药，仍暗中给予未经医嘱开立的镇静药，侵犯了患者的权利。以约束威胁患者停止按呼叫铃属于胁迫。跌倒后即使没有明显损伤，也须评估并在病历中记录。本例床栏用于协助变换体位，患者可自由下床。地高辛按医嘱规定的条件暂缓给予。"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_gap_hl_legal_ethics_05",
+  "path": [
+   "testTakingStrategy",
+   "en"
+  ],
+  "before": "Understand definitions of legal torts: Assault is a threat of contact; Battery is unauthorized physical contact (like covert drugging); Negligence is failure to perform duty (like undocumented falls). Select these tort violations.",
+  "after": "Check consent, orders, the actual effect of any restriction and the duty to document care."
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_gap_hl_legal_ethics_05",
+  "path": [
+   "testTakingStrategy",
+   "zh"
+  ],
+  "before": "理解法律侵权行为的定义：威胁 (Assault) 是对接触的威胁；伤害 (Battery) 是未经授权的身体接触（如隐蔽给药）；疏忽 (Negligence) 是未能履行职责（如未记录跌倒）。选择这些侵权行为。",
+  "after": "核实患者意愿和医嘱，判断限制措施的实际作用，并检查是否履行护理记录义务。"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_gap_jun12_fib_thoracentesis_assessment_01",
+  "path": [
+   "blanks"
+  ],
+  "before": [
+   {
+    "id": "b1",
+    "prompt": {
+     "en": "Primary early complication",
+     "zh": "主要早期并发症"
+    },
+    "acceptable": [
+     "pneumothorax",
+     "气胸"
+    ]
+   },
+   {
+    "id": "b2",
+    "prompt": {
+     "en": "Chest radiograph timing",
+     "zh": "胸片时间"
+    },
+    "acceptable": [
+     "as ordered or per facility protocol, commonly within 1-4 hours when required",
+     "as ordered or per facility protocol, commonly within 1–4 hours when required",
+     "as ordered, commonly within 1-4 hours when required",
+     "per facility protocol, commonly within 1-4 hours when required",
+     "within 1-4 hours when ordered",
+     "1-4 hours when required",
+     "1–4 hours when required"
+    ]
+   }
+  ],
+  "after": [
+   {
+    "id": "b1",
+    "prompt": {
+     "en": "Enter the medical term only, without a side or subtype.",
+     "zh": "请只填写并发症的医学名称，无需注明侧别或亚型。"
+    },
+    "acceptable": [
+     "pneumothorax",
+     "气胸"
+    ]
+   }
+  ]
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_gap_jun12_fib_thoracentesis_assessment_01",
+  "path": [
+   "rationale",
+   "byChoice"
+  ],
+  "before": [
+   {
+    "refId": "b1",
+    "en": "Pneumothorax can cause decreased breath sounds and oxygen desaturation on the affected side after pleural-space needle entry.",
+    "zh": "胸膜腔穿刺后气胸可能导致患侧呼吸音减弱和血氧下降。"
+   },
+   {
+    "refId": "b2",
+    "en": "The timing is protocol- and indication-dependent; commonly used windows when required are within 1–4 hours, not an absolute universal rule.",
+    "zh": "胸片时间取决于流程和适应证；需要时常见时间窗为 1–4 小时内，并非绝对普遍规则。"
+   }
+  ],
+  "after": [
+   {
+    "refId": "b1",
+    "en": "New unilateral reduction in breath sounds and hyperresonance suggest pleural air. Oxygen saturation may fall.",
+    "zh": "新出现的单侧呼吸音明显减弱和叩诊过清音提示胸膜腔积气，血氧饱和度可能下降。"
+   }
+  ]
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_gap_jun12_fib_thoracentesis_assessment_01",
+  "path": [
+   "rationale",
+   "correct",
+   "en"
+  ],
+  "before": "Pneumothorax is a key early complication after thoracentesis and is assessed by respiratory status, breath sounds, and oxygenation. A chest radiograph is obtained as ordered or per facility protocol, commonly within 1–4 hours when required, rather than being assumed mandatory after every uncomplicated thoracentesis.",
+  "after": "Pneumothorax is air in the pleural space. Assess breathing and summon urgent help for acute deterioration. A routine chest radiograph is unnecessary after a straightforward aspiration in an asymptomatic patient. Consider imaging for persistent symptoms, a complicated procedure or repeated attempts."
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_gap_jun12_fib_thoracentesis_assessment_01",
+  "path": [
+   "rationale",
+   "correct",
+   "zh"
+  ],
+  "before": "气胸是胸腔穿刺后重要的早期并发症，应通过呼吸状况、呼吸音和氧合情况评估。胸片应按医嘱或机构流程获取，需要时通常在 1–4 小时内完成，而不是所有无并发症穿刺后都必然需要。",
+  "after": "气胸是指胸膜腔内积气。患者病情急剧恶化时，应立即评估呼吸并呼叫紧急支援。若穿刺顺利且患者无症状，通常无需常规拍摄胸片。若症状持续、操作过程复杂或需多次尝试穿刺，应考虑影像学检查。"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_gap_jun12_fib_thoracentesis_assessment_01",
+  "path": [
+   "stem",
+   "en"
+  ],
+  "before": "After assisting with a thoracentesis for pleural effusion, the nurse auscultates breath sounds on the affected side and monitors oxygen saturation to detect the primary early complication of _____. When required, a post-procedure chest radiograph should be obtained _____.",
+  "after": "After thoracentesis for a pleural effusion, a client develops sudden shortness of breath and a drop in oxygen saturation. Breath sounds are markedly diminished on the procedure side, and percussion there is hyperresonant. Which complication should the nurse suspect first?"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_gap_jun12_fib_thoracentesis_assessment_01",
+  "path": [
+   "stem",
+   "zh"
+  ],
+  "before": "协助胸腔穿刺抽液后，护士在患侧听诊呼吸音并监测血氧饱和度，以早期发现主要并发症 _____。如需术后胸片，应 _____ 获取。",
+  "after": "患者因胸腔积液接受胸腔穿刺抽液后，突然出现呼吸困难，血氧饱和度下降。穿刺侧呼吸音明显减弱，叩诊呈过清音。护士应首先怀疑哪种并发症？"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_gap_jun12_fib_thoracentesis_assessment_01",
+  "path": [
+   "testTakingStrategy",
+   "en"
+  ],
+  "before": "After procedures involving the pleural space, prioritize respiratory cues and avoid making protocol-dependent imaging sound universal.",
+  "after": "Compare respiratory findings before and after the procedure. Escalate a sudden change immediately."
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_gap_jun12_fib_thoracentesis_assessment_01",
+  "path": [
+   "testTakingStrategy",
+   "zh"
+  ],
+  "before": "胸膜腔相关操作后优先关注呼吸线索；对于依赖流程的影像检查，不要把它表述为普遍强制。",
+  "after": "对比操作前后的呼吸评估结果。若突然出现异常，应立即报告并寻求支援。"
+ }
+]
