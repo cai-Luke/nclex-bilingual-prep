@@ -1,0 +1,448 @@
+[
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_b7_10",
+  "path": [
+   "options",
+   0,
+   "en"
+  ],
+  "before": "Cancel the scheduled surgery and continue to monitor.",
+  "after": "Document the pain relief and continue routine preoperative monitoring."
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_b7_10",
+  "path": [
+   "options",
+   0,
+   "zh"
+  ],
+  "before": "取消预定的手术并继续监测。",
+  "after": "记录疼痛已缓解，并继续常规术前监测。"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_b7_10",
+  "path": [
+   "options",
+   3,
+   "en"
+  ],
+  "before": "Notify the healthcare provider immediately of suspected perforation.",
+  "after": "Notify the healthcare provider immediately of the change in the client's condition."
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_b7_10",
+  "path": [
+   "options",
+   3,
+   "zh"
+  ],
+  "before": "立即通知医疗服务提供者疑似穿孔。",
+  "after": "立即将患者的病情变化通知医疗服务提供者。"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_b7_10",
+  "path": [
+   "rationale",
+   "byChoice",
+   0,
+   "en"
+  ],
+  "before": "The surgery is now more urgent, not less.",
+  "after": "Pain relief here is not improvement: with a rigid, guarded abdomen it suggests perforation and peritonitis, so routine monitoring delays emergency care."
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_b7_10",
+  "path": [
+   "rationale",
+   "byChoice",
+   0,
+   "zh"
+  ],
+  "before": "手术现在变得更加紧急，而不是更不紧急。",
+  "after": "此时疼痛缓解并非好转：伴腹部僵硬和肌卫，提示穿孔和腹膜炎，继续常规监测会延误急救。"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_b7_10",
+  "path": [
+   "rationale",
+   "byChoice",
+   2,
+   "en"
+  ],
+  "before": "Correct. This is a critical change in status indicating an emergency.",
+  "after": "Correct. Sudden pain relief with a rigid, board-like abdomen suggests perforation with peritonitis, an emergency the provider must know about now."
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_b7_10",
+  "path": [
+   "rationale",
+   "byChoice",
+   2,
+   "zh"
+  ],
+  "before": "正确。这是状态的危急变化，表明存在紧急情况。",
+  "after": "正确。疼痛突然缓解伴腹部僵硬呈板状，提示穿孔合并腹膜炎，属于紧急情况，必须立即通知医疗服务提供者。"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_b7_10",
+  "path": [
+   "rationale",
+   "byChoice",
+   3,
+   "en"
+  ],
+  "before": "Ambulation and heat are contraindicated in suspected appendicitis/rupture as they can increase the risk of perforation or spread of infection.",
+  "after": "Ambulating to pass gas treats this as a minor problem and delays care for a suspected perforation."
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_b7_10",
+  "path": [
+   "rationale",
+   "byChoice",
+   3,
+   "zh"
+  ],
+  "before": "疑似阑尾炎/穿孔时禁忌走动和热敷，因为它们会增加穿孔或感染扩散的风险。",
+  "after": "让患者走动以排气是把病情当作小问题处理，会延误对疑似穿孔的救治。"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_b7_10",
+  "path": [
+   "rationale",
+   "correct",
+   "en"
+  ],
+  "before": "Sudden relief of pain in appendicitis often indicates rupture (perforation). The subsequent rigid, board-like abdomen indicates peritonitis, a surgical emergency.",
+  "after": "Sudden relief of pain in appendicitis can mean the appendix has perforated, relieving the pressure. A rigid, board-like abdomen with guarding then indicates peritonitis, a surgical emergency, so the provider is notified immediately."
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_b7_10",
+  "path": [
+   "rationale",
+   "correct",
+   "zh"
+  ],
+  "before": "阑尾炎疼痛突然缓解通常表示破裂（穿孔）。随后出现的僵硬、板状腹部表明腹膜炎，这是一种外科急症。",
+  "after": "阑尾炎患者疼痛突然缓解，可能意味着阑尾已穿孔、压力解除。随后出现腹部僵硬、呈板状并有肌卫，提示腹膜炎，属于外科急症，因此应立即通知医疗服务提供者。"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_b7_10",
+  "path": [
+   "testTakingStrategy",
+   "en"
+  ],
+  "before": "Recognize the 'silent killer' sign: sudden relief of pain in a known inflammatory condition. This almost always indicates rupture.",
+  "after": "Sudden pain relief in a known inflammatory abdominal condition, together with a rigid abdomen, is a warning sign of rupture, not improvement."
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_b7_10",
+  "path": [
+   "testTakingStrategy",
+   "zh"
+  ],
+  "before": "识别“无声杀手”迹象：已知炎症情况下疼痛突然缓解。这几乎总是表示破裂。",
+  "after": "已知腹部炎症性疾病的患者疼痛突然缓解，同时腹部僵硬，是破裂的警示信号，而不是好转。"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_u6_matrix_cloze_2026_06_09_cloze_theophylline_toxicity_16",
+  "path": [
+   "dropdowns",
+   0,
+   "options",
+   0,
+   "en"
+  ],
+  "before": "iron-deficiency anemia",
+  "after": "anxiety related to the new illness"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_u6_matrix_cloze_2026_06_09_cloze_theophylline_toxicity_16",
+  "path": [
+   "dropdowns",
+   0,
+   "options",
+   0,
+   "zh"
+  ],
+  "before": "缺铁性贫血",
+  "after": "与新发疾病相关的焦虑"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_u6_matrix_cloze_2026_06_09_cloze_theophylline_toxicity_16",
+  "path": [
+   "dropdowns",
+   0,
+   "options",
+   1,
+   "en"
+  ],
+  "before": "opioid withdrawal",
+  "after": "an allergic reaction to the new antibiotic"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_u6_matrix_cloze_2026_06_09_cloze_theophylline_toxicity_16",
+  "path": [
+   "dropdowns",
+   0,
+   "options",
+   1,
+   "zh"
+  ],
+  "before": "阿片类戒断",
+  "after": "对新抗生素的过敏反应"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_u6_matrix_cloze_2026_06_09_cloze_theophylline_toxicity_16",
+  "path": [
+   "dropdowns",
+   1,
+   "options",
+   0,
+   "en"
+  ],
+  "before": "hemoglobin A1c",
+  "after": "chest x-ray"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_u6_matrix_cloze_2026_06_09_cloze_theophylline_toxicity_16",
+  "path": [
+   "dropdowns",
+   1,
+   "options",
+   0,
+   "zh"
+  ],
+  "before": "糖化血红蛋白",
+  "after": "胸部X线检查"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_u6_matrix_cloze_2026_06_09_cloze_theophylline_toxicity_16",
+  "path": [
+   "dropdowns",
+   1,
+   "options",
+   1,
+   "en"
+  ],
+  "before": "serum amylase level",
+  "after": "sputum culture"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_u6_matrix_cloze_2026_06_09_cloze_theophylline_toxicity_16",
+  "path": [
+   "dropdowns",
+   1,
+   "options",
+   1,
+   "zh"
+  ],
+  "before": "血清淀粉酶",
+  "after": "痰培养"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_u6_matrix_cloze_2026_06_09_cloze_theophylline_toxicity_16",
+  "path": [
+   "dropdowns",
+   2,
+   "options",
+   1,
+   "en"
+  ],
+  "before": "urinary retention only",
+  "after": "hearing loss and kidney injury"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_u6_matrix_cloze_2026_06_09_cloze_theophylline_toxicity_16",
+  "path": [
+   "dropdowns",
+   2,
+   "options",
+   1,
+   "zh"
+  ],
+  "before": "仅尿潴留",
+  "after": "听力丧失和肾损伤"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_u6_matrix_cloze_2026_06_09_cloze_theophylline_toxicity_16",
+  "path": [
+   "dropdowns",
+   2,
+   "options",
+   2,
+   "en"
+  ],
+  "before": "painless jaundice",
+  "after": "constipation and drowsiness"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_u6_matrix_cloze_2026_06_09_cloze_theophylline_toxicity_16",
+  "path": [
+   "dropdowns",
+   2,
+   "options",
+   2,
+   "zh"
+  ],
+  "before": "无痛性黄疸",
+  "after": "便秘和嗜睡"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_u6_matrix_cloze_2026_06_09_cloze_theophylline_toxicity_16",
+  "path": [
+   "rationale",
+   "byChoice",
+   0,
+   "en"
+  ],
+  "before": "The symptom cluster after a medication change is consistent with theophylline toxicity rather than an unrelated chronic condition.",
+  "after": "The symptom cluster after starting an interacting antibiotic fits theophylline toxicity; an allergic reaction would bring rash, hives or airway symptoms, and anxiety does not explain the timing."
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_u6_matrix_cloze_2026_06_09_cloze_theophylline_toxicity_16",
+  "path": [
+   "rationale",
+   "byChoice",
+   0,
+   "zh"
+  ],
+  "before": "用药改变后出现这一组症状，符合茶碱中毒，而不是无关的慢性问题。",
+  "after": "开始服用可相互作用的抗生素后出现这一组症状，符合茶碱中毒；过敏反应应表现为皮疹、荨麻疹或气道症状，焦虑也不能解释发病时间。"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_u6_matrix_cloze_2026_06_09_cloze_theophylline_toxicity_16",
+  "path": [
+   "rationale",
+   "byChoice",
+   1,
+   "en"
+  ],
+  "before": "A serum theophylline concentration confirms whether the drug level is elevated and guides dose adjustment.",
+  "after": "A serum theophylline concentration confirms whether the drug level is elevated; a chest x-ray or sputum culture does not measure the drug."
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_u6_matrix_cloze_2026_06_09_cloze_theophylline_toxicity_16",
+  "path": [
+   "rationale",
+   "byChoice",
+   1,
+   "zh"
+  ],
+  "before": "血清茶碱浓度可确认药物水平是否升高，并指导剂量调整。",
+  "after": "血清茶碱浓度可确认药物水平是否升高；胸部X线和痰培养无法测定药物浓度。"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_u6_matrix_cloze_2026_06_09_cloze_theophylline_toxicity_16",
+  "path": [
+   "rationale",
+   "byChoice",
+   2,
+   "en"
+  ],
+  "before": "Theophylline toxicity can stimulate the heart and central nervous system, so dysrhythmias and seizures are priority complications.",
+  "after": "Theophylline toxicity stimulates the heart and central nervous system, so dysrhythmias and seizures are the priority; hearing loss with kidney injury fits aminoglycosides, and drowsiness with constipation fits opioids."
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_u6_matrix_cloze_2026_06_09_cloze_theophylline_toxicity_16",
+  "path": [
+   "rationale",
+   "byChoice",
+   2,
+   "zh"
+  ],
+  "before": "茶碱中毒可刺激心脏和中枢神经系统，因此心律失常和癫痫发作是优先关注的并发症。",
+  "after": "茶碱中毒会兴奋心脏和中枢神经系统，因此应优先监测心律失常和癫痫发作；听力丧失伴肾损伤见于氨基糖苷类药物，嗜睡伴便秘见于阿片类药物。"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_format15_transfusion_anaphylaxis_cues_highlight",
+  "path": [
+   "stem",
+   "en"
+  ],
+  "before": "A reaction begins minutes after a plasma-containing blood component is started. Highlight the 3 respiratory or cardiovascular findings that distinguish an anaphylactic transfusion reaction from an isolated mild allergic reaction.",
+  "after": "A reaction begins minutes after a plasma-containing blood component is started. Highlight the 3 findings that distinguish an anaphylactic transfusion reaction from an isolated mild allergic reaction."
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_format15_transfusion_anaphylaxis_cues_highlight",
+  "path": [
+   "stem",
+   "zh"
+  ],
+  "before": "开始输注含血浆的血液成分数分钟后出现反应。请标出 3 项呼吸或心血管发现：这些发现可将输血相关严重过敏反应与单纯轻度过敏反应区分开。",
+  "after": "开始输注含血浆的血液成分数分钟后出现反应。请标出 3 项可将输血相关严重过敏反应与单纯轻度过敏反应区分开的发现。"
+ },
+ {
+  "bank": "hard-cases-canonical.json",
+  "id": "gpt_case_gbs_respiratory_compromise_01_bowtie",
+  "path": [
+   "stem",
+   "en"
+  ],
+  "before": "A 32-year-old client with confirmed Guillain-Barre syndrome after recent Campylobacter enteritis has progressive quadriparesis, labile blood pressure, tachycardia, ineffective cough, unilateral absent gag reflex, FVC 1.6 L (19 mL/kg), and MIP -26 cmH2O. He speaks only a few words at a time and is diaphoretic while receiving IVIG in the ICU. Complete the bow-tie by selecting the most likely condition, two priority actions, and two parameters to monitor.",
+  "after": "A 32-year-old client developed symmetric weakness that began in the legs and ascended over 5 days, with absent deep tendon reflexes, starting 2 weeks after Campylobacter enteritis. The client now has progressive quadriparesis, labile blood pressure, tachycardia, ineffective cough, unilateral absent gag reflex, FVC 1.6 L (19 mL/kg), and MIP -26 cmH2O. He speaks only a few words at a time and is diaphoretic while receiving IVIG in the ICU. Complete the bow-tie by selecting the most likely condition, two priority actions, and two parameters to monitor."
+ },
+ {
+  "bank": "hard-cases-canonical.json",
+  "id": "gpt_case_gbs_respiratory_compromise_01_bowtie",
+  "path": [
+   "stem",
+   "zh"
+  ],
+  "before": "一名32岁患者近期空肠弯曲杆菌肠炎后确诊格林-巴利综合征，出现进行性四肢轻瘫、血压波动、心动过速、咳嗽无效、单侧咽反射消失、FVC 1.6 L（19 mL/kg）和MIP -26 cmH2O。他在ICU接受IVIG时一次只能说几个词并出汗。请完成弓形题，选择最可能的状况、两个优先行动和两个需要监测的参数。",
+  "after": "一名32岁患者在空肠弯曲杆菌肠炎2周后出现从双下肢开始、5天内逐渐上升的对称性无力，深腱反射消失。患者现出现进行性四肢轻瘫、血压波动、心动过速、咳嗽无效、单侧咽反射消失、FVC 1.6 L（19 mL/kg）和MIP -26 cmH2O。他在ICU接受IVIG时一次只能说几个词并出汗。请完成弓形题，选择最可能的状况、两个优先行动和两个需要监测的参数。"
+ },
+ {
+  "bank": "hard-cases-canonical.json",
+  "id": "gpt_stroke_2026_06_16_case_acute_ischemic_stroke_warfarin_01_bowtie",
+  "path": [
+   "stem",
+   "en"
+  ],
+  "before": "Complete the bow-tie for this Stage 4 situation: after successful left MCA thrombectomy, the client initially improved, then became somnolent and stopped speaking. The left pupil is now 5 mm and sluggishly reactive to light. The right pupil remains 3 mm and briskly reactive. Emergent CT shows a 3 cm left frontoparietal intraparenchymal hemorrhage with edema and 4 mm left-to-right midline shift. The client is intubated, warfarin reversal has been ordered, and nicardipine is being titrated to the provider’s stat systolic BP target.",
+  "after": "Complete the bow-tie for this Stage 4 situation: after successful left MCA thrombectomy, the client initially improved, then became somnolent and stopped speaking. The left pupil is now 5 mm and sluggishly reactive to light. The right pupil remains 3 mm and briskly reactive. Emergent CT shows a 3 cm left frontoparietal intraparenchymal hemorrhage with edema and 4 mm left-to-right midline shift. The client is intubated, and emergency medication orders are in place."
+ },
+ {
+  "bank": "hard-cases-canonical.json",
+  "id": "gpt_stroke_2026_06_16_case_acute_ischemic_stroke_warfarin_01_bowtie",
+  "path": [
+   "stem",
+   "zh"
+  ],
+  "before": "请根据第 4 阶段的情况完成蝴蝶结图。左侧大脑中动脉取栓成功后，患者起初好转，随后出现嗜睡、不再说话。左侧瞳孔现为 5 mm，对光反应迟钝；右侧瞳孔仍为 3 mm，对光反应灵敏。急诊 CT 显示左侧额顶叶有 3 cm 的脑实质内出血，伴水肿，中线自左向右移位 4 mm。患者已行气管插管。医师已下达逆转华法林抗凝作用的医嘱，目前正在调节尼卡地平输注速度，以达到紧急医嘱规定的收缩压目标。",
+  "after": "请根据第 4 阶段的情况完成蝴蝶结图。左侧大脑中动脉取栓成功后，患者起初好转，随后出现嗜睡、不再说话。左侧瞳孔现为 5 mm，对光反应迟钝；右侧瞳孔仍为 3 mm，对光反应灵敏。急诊 CT 显示左侧额顶叶有 3 cm 的脑实质内出血，伴水肿，中线自左向右移位 4 mm。患者已行气管插管，紧急用药医嘱已开立。"
+ }
+]

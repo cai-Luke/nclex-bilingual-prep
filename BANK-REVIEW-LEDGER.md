@@ -7121,3 +7121,11 @@ Patch: [gpt r2](scripts/patches/2026-12-25-fb01-s28-ppe-r2-gpt.ts), 1 op, genera
 **Unchanged:** all keys, IDs and their order; acceptable-answer lists; point totals; categories and topics. No grader, renderer or schema change.
 
 **Evidence:** `docs/evidence/MAINT-2026-12-26-FB01-S23-TEXT/`. Field delta vs base: exactly the 40 manifest lane-L leaves on 5 records, text only. History check ALL PASS, exhaustive on every record; 2 fingerprints change (Q5, Q50), each to Astra's predicted value. Captures (`cap-*.png`): Five post-submit Preview Lab captures show four responses consistent with the key. Q16 used Keep this order (stored A,C,E,B,D, scored 0/1) and shows the revised ISBAR strategy in both languages. The capture script attempts Chinese reveal and checks samples of up to 28 characters from each changed non-glossary leaf. The producer reports 39/39 samples found. Full wording and glossary values were verified in the bank JSON. The sticky bar obscures portions of some captures. Full gate GATE_RC=0; audit output identical to base.
+
+## MAINT-2026-12-27-FB01-CUE-REST: cue-rule repairs without reviewer wording (held queue A5, A6, B1)
+
+**Date:** 2026-12-27. **Base:** `604054b50c32ad17529adc5f7d6183faaca1160a`. **Producer:** Claude; all text new. **Authority:** Luke's held-item disposition #16 (cue rule), 2026-12-27, which names queue A5/A6/B1 and asks for a non-Claude check one item at a time. Draft only: needs a non-Claude exact-head review per record and Luke's merge clearance. Keys unchanged.
+
+- gemini_b7_10 (s29 Q39), gpt_u6_matrix_cloze_2026_06_09_cloze_theophylline_toxicity_16 (s29 Q17), gpt_format15_transfusion_anaphylaxis_cues_highlight (s29 Q25), gpt_stroke_2026_06_16_case_acute_ischemic_stroke_warfarin_01_bowtie (s21 Q52), gpt_case_gbs_respiratory_compromise_01_bowtie (s22 Q23).
+
+**Patches:** [gemini](scripts/patches/2026-12-27-fb01-cue-rest-gemini.ts), [gpt](scripts/patches/2026-12-27-fb01-cue-rest-gpt.ts), [hard-cases](scripts/patches/2026-12-27-fb01-cue-rest-hard-cases.ts). **Evidence:** `docs/evidence/MAINT-2026-12-27-FB01-CUE-REST/`.
