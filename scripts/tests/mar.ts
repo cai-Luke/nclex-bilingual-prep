@@ -380,7 +380,7 @@ const legendPairs = (svg: string) => {
 for (const record of marRecords) {
   const spec = record.ref.visual as MarSpec;
   const shown = new Set(spec.medications.flatMap(med => med.administrations.filter(admin => spec.timeGrid.includes(admin.time)).map(admin => admin.status)));
-  const expected = LEGEND_ORDER.filter(([status]) => shown.has(status)).map(([, glyph, label]) => `${glyph} ${label}`);
+  const expected = LEGEND_ORDER.filter(([status]) => shown.has(status as never)).map(([, glyph, label]) => `${glyph} ${label}`);
   assert(JSON.stringify(legendPairs(renderMarSvg(spec))) === JSON.stringify(expected), `${record.parityId} legend pairs ${JSON.stringify(legendPairs(renderMarSvg(spec)))}`);
 }
 {
