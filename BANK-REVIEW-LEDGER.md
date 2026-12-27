@@ -7139,3 +7139,16 @@ Patch: [gpt r2](scripts/patches/2026-12-25-fb01-s28-ppe-r2-gpt.ts), 1 op, genera
 **Patches:** [gemini](scripts/patches/2026-12-27-fb01-held-safety-gemini.ts), [gpt](scripts/patches/2026-12-27-fb01-held-safety-gpt.ts). **Evidence:** `docs/evidence/MAINT-2026-12-27-FB01-HELD-SAFETY/` (delta: 12 records, ID order unchanged, only key/acceptable change is the thoracentesis blank removal; history check exhaustive and identical except the intended thoracentesis maximum change; all 12 fingerprints change; local gate GATE_RC=0).
 
 **r2 (2026-12-27, Astra Pro RETURN at `813c23e`; exact reviewer EN/ZH, patch [gemini r2](scripts/patches/2026-12-27-fb01-held-safety-r2-gemini.ts), 2 ops).** gap_50_ppt_08 (S32 Q41) stem (fingerprint 55c614441bd7dba5 as predicted; Q41 stays uncredited) and gemini_d7_06 (S26 Q27) rationale.correct. Delta 169 differences on the same 12 records; conversion-aware history ALL PASS; browser old→new check on one origin and profile: the completed set keeps thoracentesis at 1 of 2, the in-flight set opens recovery, a fresh attempt shows one blank scored out of 1 (10/10 PASS, `browser-recovery/`).
+
+## MAINT-2026-12-27-FB01-HELD-FACTS: held-item owner dispositions, batch 2 (added facts and cue rule)
+
+**Date:** 2026-12-27. **Base:** `604054b50c32ad17529adc5f7d6183faaca1160a`. **Producer:** Claude (transcription plus flagged new wording; none of the 6 records is Claude-authored). **Authority:** Luke's held-item dispositions #13 (add facts) and #16 (cue rule, first batch), 2026-12-27 (project chat; summarized in project memory `held-items-walkthrough.md`). Draft only: needs a non-Claude exact-head review and Luke's merge clearance. Keys unchanged.
+
+- gpt_deepen_2026_06_22_esc_06 (s27 Q3), gemini_sic_ngn_2026_06_21_q13 (s27 Q43), gpt_deepen_2026_06_22_bow_03 (s27 Q17): Astra S27 proposed complete field values.
+- gpt_deepen_2026_06_23_bcc_01 (s26 Q25): Astra S26 C1 stem and phrase replacements; restrict-fluids feedback is new wording (flagged).
+- gpt_deepen_2026_06_23_bow_01 (s26 Q51): Astra S26 M5 stem sentences and NIV feedback.
+- trad_batchD_02 (s31 Q1): Astra S31 A1 target sentence and option E; option A aPTT 130 s is a placeholder for the reviewer to set; rationale.correct first/last sentences and byChoice A/E are new wording (flagged).
+
+**Patches:** [gemini](scripts/patches/2026-12-27-fb01-held-facts-gemini.ts), [gpt](scripts/patches/2026-12-27-fb01-held-facts-gpt.ts). **Evidence:** `docs/evidence/MAINT-2026-12-27-FB01-HELD-FACTS/` (6 records, 58 leaves, ID order unchanged, no key changes; exhaustive history ALL PASS; 6 fingerprints change; local gate GATE_RC=0).
+
+**r2 (2026-12-27, Astra Pro RETURN at `def19e7`).** Reviewer's exact EN/ZH: heparin final question and byChoice E (aPTT 130 s kept); COPD stem sentence three and rationale.correct. Other four records accepted unchanged; keys unchanged. Patches [gemini r2](scripts/patches/2026-12-27-fb01-held-facts-r2-gemini.ts), [gpt r2](scripts/patches/2026-12-27-fb01-held-facts-r2-gpt.ts). History ALL PASS (891/891 complete response sets identical); README's generator description corrected.

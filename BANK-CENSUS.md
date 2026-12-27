@@ -2,8 +2,8 @@
 
 # NCLEX Bank Census
 
-Generated: 2026-12-25T07:48:19.756Z
-Input Git SHA: 1b6bef19c346fb70b35d770e7f41b85a3682b3b8
+Generated: 2026-12-27T14:19:32.545Z
+Input Git SHA: 11457ab2d069d81deca6efefd66685cb0fdbd9a2
 
 ## Session-Unit Inventory and Delivery Capacity
 
