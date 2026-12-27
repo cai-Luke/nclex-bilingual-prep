@@ -7176,3 +7176,15 @@ Patch: [gpt r2](scripts/patches/2026-12-25-fb01-s28-ppe-r2-gpt.ts), 1 op, genera
 **Patches:** [gemini](scripts/patches/2026-12-27-fb01-held-order-emerg-gemini.ts), [gpt](scripts/patches/2026-12-27-fb01-held-order-emerg-gpt.ts). **Evidence:** `docs/evidence/MAINT-2026-12-27-FB01-HELD-ORDER-EMERG/` (2 records, 56 leaves, intended type/key conversions, designed recovery on resume, census regenerated, local gate GATE_RC=0).
 
 **r2 (2026-12-27, Astra Pro RETURN at `3a3d436`).** Chest-tube rationale.correct replaced with the reviewer's exact EN/ZH (functional immersion limits instead of "about 2 cm"; fingerprint unchanged), patch [gemini r2](scripts/patches/2026-12-27-fb01-held-order-emerg-r2-gemini.ts). Cord prolapse accepted unchanged. History evidence rerun with the conversion-aware checker: ALL PASS.
+
+## MAINT-2026-12-27-FB01-HELD-ORDER-S28: held-item owner dispositions, batch 4b (ordering family, s28)
+
+**Date:** 2026-12-27. **Base:** `604054b50c32ad17529adc5f7d6183faaca1160a`. **Producer:** Claude; stems or question sentences are Astra Pro S28 exact EN/ZH (Q45 with one flagged added clause); options, feedback, rationales and strategies are new Claude wording except Q34 options A-D (original text). **Authority:** Luke's held-item disposition #14, 2026-12-27 (project chat; summarized in project memory `held-items-walkthrough.md`). Draft only: needs a non-Claude exact-head review and Luke's merge clearance.
+
+- gpt_canonical_or_enteral_feeding_046 (s28 Q45): ordered_response -> multiple_choice, key A.
+- gpt_fresh_2026_06_22_moc_08 (s28 Q34): ordered_response -> select_all, key A,B,C,D.
+- gemini_d5_02 (s28 Q28): ordered_response -> select_all readiness check, key A,B,C,D,E.
+
+**Patches:** [gemini](scripts/patches/2026-12-27-fb01-held-order-s28-gemini.ts), [gpt](scripts/patches/2026-12-27-fb01-held-order-s28-gpt.ts). **Evidence:** `docs/evidence/MAINT-2026-12-27-FB01-HELD-ORDER-S28/` (3 records, intended type/key conversions, designed recovery on resume, census regenerated, local gate GATE_RC=0).
+
+**r2 (2026-12-27, Astra Pro RETURN at `f0792a4`).** Reviewer's exact EN/ZH: Q45 byChoice D (coughing not a late sign); Q34 activation context before the question sentence and terminal punctuation on distractors G/H. Q28 accepted unchanged. Keys unchanged. Patch [gpt r2](scripts/patches/2026-12-27-fb01-held-order-s28-r2-gpt.ts). Conversion-aware history ALL PASS.
