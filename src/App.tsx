@@ -1,4 +1,4 @@
-import { numericUnitLabel } from "./numericUnitLabels";
+import { blankAccessibleName, numericUnitLabel, promptRepeatsUnit } from "./numericUnitLabels";
 import { captureAttempt, questionFingerprint, makeCompletedSet, entryCompatibility, answerFitsQuestion } from "./completedMemory";
 import { commitSubmission, completeSession, loadCompletedSet, subscribePersistence, type PersistenceStatus } from "./storage";
 import type { CompletedSet, LaunchIntent, SessionReturnView, SubmittedAttempt } from "./types";
@@ -3720,21 +3720,26 @@ function FillInBlankControl({
         const value = blanks[blank.id] ?? "";
         const isCorrect = !historicalAttempt && gradeQuestion({ ...question, blanks: [blank] }, { blanks: { [blank.id]: value } });
         const statusClass = submitted && !historicalAttempt ? (isCorrect ? "correct" : "incorrect") : "";
+        const showUnit = Boolean(blank.numeric?.unit) && !promptRepeatsUnit(blank.prompt.en, blank.numeric!.unit!);
         return (
-          <label className={`blank-row ${statusClass}`} key={blank.id}>
+          // A div, not a <label>: in On tap mode the prompt's 需要中文 reveal button would
+          // otherwise be the label's first labelable descendant and take the input's
+          // association. The input is named explicitly instead (FB01 U7 r2).
+          <div className={`blank-row ${statusClass}`} key={blank.id}>
             <BilingualText pair={blank.prompt} mode={languageMode} />
             <div className="blank-input-row">
               <input
+                aria-label={blankAccessibleName(blank, languageMode, showUnit ? numericUnitLabel(blank.numeric!.unit!, `${question.id}:${blank.id}`) : undefined)}
                 value={value}
                 disabled={submitted}
                 inputMode={blank.numeric ? "decimal" : "text"}
                 onChange={(event) => onAnswer({ ...answer, blanks: { ...blanks, [blank.id]: event.target.value } })}
               />
-              {blank.numeric?.unit && (
+              {showUnit && (
                 <span className="blank-unit">
                   <BilingualText
                     key={`${question.id}:${blank.id}`}
-                    pair={numericUnitLabel(blank.numeric.unit, `${question.id}:${blank.id}`)}
+                    pair={numericUnitLabel(blank.numeric!.unit!, `${question.id}:${blank.id}`)}
                     mode={languageMode}
                     className="blank-unit-text"
                     revealOnEnglishClick={false}
@@ -3742,7 +3747,7 @@ function FillInBlankControl({
                 </span>
               )}
             </div>
-          </label>
+          </div>
         );
       })}
     </div>

@@ -348,7 +348,7 @@
       "id": "sata_fall_risk_interventions_005",
       "itemType": "select_all",
       "category": "Safety and Infection Prevention and Control",
-      "topic": "Standard Precautions & Hygiene",
+      "topic": "Patient & Environment Safety",
       "difficulty": "easy",
       "ngnSkill": "generate_solutions",
       "stem": {
@@ -4125,74 +4125,71 @@
     },
     {
       "id": "gpt_canonical_or_enteral_feeding_046",
-      "itemType": "ordered_response",
+      "itemType": "multiple_choice",
       "category": "Basic Care and Comfort",
       "topic": "Nutritional & Fluid Support",
       "difficulty": "medium",
       "ngnSkill": "take_action",
       "stem": {
-        "en": "The nurse is preparing to start an intermittent feeding through a newly placed nasogastric tube. Place the actions in the correct order.",
-        "zh": "护士准备通过新置入的鼻胃管开始间歇性喂养。请按正确顺序排列护理措施。"
+        "en": "The nurse has verified the prescribed formula and feeding amount and elevated the head of the bed. A newly inserted nasogastric tube, placed blindly at the bedside in an adult client, has not yet had its initial placement confirmed. What should the nurse do before beginning the first feeding?",
+        "zh": "护士已核对医嘱规定的营养配方及喂养量，并抬高床头。为成年患者在床旁盲插的新鼻胃管尚未完成首次位置确认。开始第一次喂养前，护士应采取什么措施？"
       },
       "options": [
         {
           "id": "C",
-          "en": "Confirm the prescribed formula and feeding amount.",
-          "zh": "确认医嘱配方和喂养量。"
-        },
-        {
-          "id": "B",
-          "en": "Elevate the head of bed at least 30 degrees.",
-          "zh": "将床头抬高至少 30 度。"
-        },
-        {
-          "id": "D",
-          "en": "Begin the feeding at the prescribed rate.",
-          "zh": "按医嘱速度开始喂养。"
+          "en": "Inject 30 mL of air through the tube and listen over the stomach for a rush of air",
+          "zh": "经管注入 30 mL 空气，并在胃部听诊是否有气过水声"
         },
         {
           "id": "A",
-          "en": "Verify tube placement according to facility policy.",
-          "zh": "按机构政策确认管道位置。"
+          "en": "Obtain x-ray confirmation of the tube's position, per facility policy, before using it",
+          "zh": "按机构政策，先通过 X 线确认管道位置，再开始使用"
+        },
+        {
+          "id": "D",
+          "en": "Start the feeding slowly and stop it if the client begins to cough",
+          "zh": "缓慢开始喂养，若患者开始咳嗽则停止"
+        },
+        {
+          "id": "B",
+          "en": "Confirm that the client can speak clearly and has no respiratory distress, then begin the feeding",
+          "zh": "确认患者能清楚说话且无呼吸窘迫后，开始喂养"
         }
       ],
       "correct": [
-        "A",
-        "B",
-        "C",
-        "D"
+        "A"
       ],
       "rationale": {
         "correct": {
-          "en": "Placement must be verified before using a newly placed tube. Head elevation reduces aspiration risk, and the nurse confirms the order before starting the feeding.",
-          "zh": "使用新置入管道前必须确认位置。抬高床头可降低误吸风险，开始喂养前护士需确认医嘱。"
+          "en": "A blindly inserted feeding tube can end up in the airway without obvious signs, so its initial position is confirmed by x-ray before the first use, as facility policy directs. Listening for injected air and watching for coughing or distress are not reliable ways to rule out misplacement. Raising the head of the bed and checking the formula are done, but they do not replace placement confirmation.",
+          "zh": "盲插的喂养管可能误入气道而无明显征象，因此首次使用前应按机构政策通过 X 线确认其位置。听诊注入的空气、观察咳嗽或呼吸窘迫，都不能可靠排除置管错位。抬高床头和核对配方已完成，但不能替代位置确认。"
         },
         "byChoice": [
           {
             "refId": "A",
-            "en": "Tube placement verification is the first safety step.",
-            "zh": "确认管道位置是首要安全步骤。"
+            "en": "X-ray is the reliable way to confirm the initial position of a blindly inserted tube before it is used.",
+            "zh": "X 线是首次使用前确认盲插管道位置的可靠方法。"
           },
           {
             "refId": "B",
-            "en": "Head elevation helps prevent aspiration.",
-            "zh": "抬高床头有助于预防误吸。"
+            "en": "A tube can sit in the airway while the client still speaks and breathes comfortably, so this does not confirm placement.",
+            "zh": "管道误入气道时，患者仍可能说话、呼吸平稳，因此这不能确认位置。"
           },
           {
             "refId": "C",
-            "en": "The correct formula and amount must be checked before administration.",
-            "zh": "给入前必须核对正确配方和剂量。"
+            "en": "The sound of injected air can be heard even when the tube is in the lung or esophagus; this method is not reliable.",
+            "zh": "即使管道位于肺部或食管内，也可能听到注气声；该方法不可靠。"
           },
           {
             "refId": "D",
-            "en": "Feeding starts after the safety checks are complete.",
-            "zh": "安全检查完成后才能开始喂养。"
+            "en": "Starting the feeding before confirming placement risks delivering formula into the lungs. A misplaced tube may cause coughing during insertion or no coughing at all.",
+            "zh": "未确认管道位置就开始喂养，可能使营养液进入肺内。管道误入气道时，患者可能在置管过程中就出现咳嗽，也可能完全不咳嗽。"
           }
         ]
       },
       "testTakingStrategy": {
-        "en": "Before putting anything into a tube, verify placement and reduce aspiration risk.",
-        "zh": "向管道内注入任何物质前，先确认位置并降低误吸风险。"
+        "en": "Before anything goes into a newly placed feeding tube, its position must be confirmed by a reliable method. Bedside signs that \"seem fine\" are not confirmation.",
+        "zh": "新置入的喂养管在注入任何物质前，必须用可靠方法确认位置。床旁“看起来正常”的征象不能作为确认依据。"
       },
       "glossary": [
         {
@@ -5020,8 +5017,8 @@
     {
       "id": "gpt_canonical_fib_oxygen_tank_duration_055",
       "itemType": "fill_in_blank",
-      "category": "Basic Care and Comfort",
-      "topic": "Palliative & Supportive Care",
+      "category": "Physiological Adaptation",
+      "topic": "Respiratory & Infectious Disorders",
       "difficulty": "hard",
       "ngnSkill": "take_action",
       "stem": {
@@ -6639,74 +6636,71 @@
     },
     {
       "id": "gpt_canonical_or_suspected_stroke_072",
-      "itemType": "ordered_response",
+      "itemType": "multiple_choice",
       "category": "Reduction of Risk Potential",
       "topic": "Laboratory & Diagnostic Tests",
       "difficulty": "hard",
       "ngnSkill": "take_action",
       "stem": {
-        "en": "A client suddenly develops facial droop and right arm weakness. Place the nurse's actions in the correct order.",
-        "zh": "一位患者突然出现面瘫和右臂无力。请按正确顺序排列护士行动。"
+        "en": "A client suddenly develops facial droop and right arm weakness. Which action should the nurse take first?",
+        "zh": "一位患者突然出现面瘫和右臂无力。护士应首先采取哪项措施？"
       },
       "options": [
         {
+          "id": "B",
+          "en": "Check the blood glucose and wait for the result before calling for help",
+          "zh": "先检查血糖，等结果出来后再呼叫支援"
+        },
+        {
           "id": "D",
-          "en": "Prepare the client for urgent brain imaging as ordered.",
-          "zh": "按医嘱准备患者进行紧急脑部影像检查。"
+          "en": "Have the client lie flat and recheck the neurologic signs in 30 minutes",
+          "zh": "让患者平卧，30 分钟后复查神经系统体征"
         },
         {
           "id": "A",
-          "en": "Activate the stroke response or notify the rapid response team.",
-          "zh": "启动卒中响应或通知快速反应团队。"
+          "en": "Activate the stroke response or notify the rapid response team",
+          "zh": "启动卒中急救响应或通知快速反应团队"
         },
         {
-          "id": "B",
-          "en": "Determine the time the client was last known well.",
-          "zh": "确定患者最后一次被确认正常的时间。"
-        },
-        {
-          "id": "C",
-          "en": "Check blood glucose.",
-          "zh": "检查血糖。"
+          "id": "E",
+          "en": "Give the client aspirin by mouth",
+          "zh": "让患者口服阿司匹林"
         }
       ],
       "correct": [
-        "A",
-        "B",
-        "C",
-        "D"
+        "A"
       ],
       "rationale": {
         "correct": {
-          "en": "Suspected stroke requires rapid activation, last-known-well time, glucose check to rule out mimic, and urgent imaging to guide treatment.",
-          "zh": "疑似卒中需要快速启动响应、确认最后正常时间、检查血糖以排除类似表现，并进行紧急影像检查指导治疗。"
+          "en": "Sudden facial droop and arm weakness suggest acute stroke. Activate the stroke response immediately and assess and support airway, breathing and circulation as needed. The team can determine when the client was last known well, check blood glucose and prepare for emergency brain imaging in parallel. Give nothing by mouth until swallowing is confirmed safe. Do not give aspirin before imaging excludes intracranial bleeding.",
+          "zh": "突发面部下垂和手臂无力提示急性卒中。应立即启动卒中急救响应，同时评估气道、呼吸和循环，并按需提供支持。团队可同时确定患者最后一次被确认正常的时间、检查血糖并准备紧急脑部影像检查。确认吞咽安全前，禁止经口进食、饮水或给药。影像检查排除颅内出血前，不得给予阿司匹林。"
         },
         "byChoice": [
           {
             "refId": "A",
-            "en": "Early activation speeds time-sensitive stroke care.",
-            "zh": "早期启动可加快时间敏感的卒中护理。"
+            "en": "Activating the stroke response brings the team and imaging pathway into motion immediately.",
+            "zh": "启动卒中急救响应可立即调动团队和影像检查流程。"
           },
           {
             "refId": "B",
-            "en": "Last-known-well time determines treatment eligibility windows.",
-            "zh": "最后正常时间决定治疗时间窗资格。"
+            "en": "Glucose is checked promptly, but waiting for the result before calling for help delays stroke care.",
+            "zh": "应尽快检查血糖，但等结果出来再呼叫支援会延误卒中救治。"
           },
           {
-            "refId": "C",
-            "en": "Hypoglycemia can mimic stroke symptoms.",
-            "zh": "低血糖可模拟卒中症状。"
+            "refId": "E",
+            "en": "Aspirin is not given before imaging excludes bleeding, and nothing is given by mouth before a swallow screen.",
+            "zh": "影像检查排除出血前不给阿司匹林，吞咽筛查前也不经口给药。"
           },
           {
             "refId": "D",
-            "en": "Imaging helps differentiate ischemic and hemorrhagic stroke.",
-            "zh": "影像有助于区分缺血性和出血性卒中。"
+            "en": "Waiting 30 minutes loses time that determines treatment options.",
+            "zh": "等待 30 分钟会耽误决定治疗方案的关键时间。"
           }
         ]
       },
       "testTakingStrategy": {
-        "en": "Stroke questions are time questions: activate help, establish last-known-well, check glucose, and prepare for imaging.",
-        "zh": "卒中题就是时间题：启动帮助、确定最后正常时间、查血糖、准备影像。"
+        "en": "With sudden stroke signs, choose the action that starts the time-critical team response; other urgent tasks run alongside it.",
+        "zh": "出现突发卒中征象时，应选择能启动时间关键型团队响应的措施；其他紧急任务同时进行。"
       },
       "glossary": [
         {
@@ -7210,74 +7204,71 @@
     },
     {
       "id": "gpt_canonical_or_cord_prolapse_078",
-      "itemType": "ordered_response",
+      "itemType": "multiple_choice",
       "category": "Reduction of Risk Potential",
       "topic": "Maternal-Newborn Care & Teaching",
       "difficulty": "hard",
       "ngnSkill": "take_action",
       "stem": {
-        "en": "After rupture of membranes, the fetal heart rate drops suddenly and the nurse sees the umbilical cord at the vaginal opening. Place the actions in order.",
-        "zh": "胎膜破裂后，胎心率突然下降，护士在阴道口看到脐带。请按顺序排列护理措施。"
+        "en": "After rupture of membranes, the fetal heart rate suddenly falls and the umbilical cord is visible at the vaginal opening. Another nurse is activating the obstetric emergency response, and the team is preparing for urgent birth. What should the bedside nurse do immediately to relieve cord compression manually?",
+        "zh": "胎膜破裂后，胎心率突然下降，阴道口可见脐带。另一名护士正在启动产科急救响应，团队正准备紧急分娩。床旁护士应立即采取哪项手法缓解脐带受压？"
       },
       "options": [
         {
-          "id": "D",
-          "en": "Prepare for emergency birth while maintaining pressure off the cord.",
-          "zh": "在持续减轻脐带受压的同时准备紧急分娩。"
-        },
-        {
           "id": "B",
-          "en": "Use a sterile gloved hand to lift the presenting part off the cord.",
-          "zh": "用戴无菌手套的手将先露部从脐带上托起。"
+          "en": "Gently push the cord back into the vagina above the presenting part",
+          "zh": "将脐带轻轻推回阴道内、先露部上方"
         },
         {
-          "id": "C",
-          "en": "Position the client knee-chest or Trendelenburg.",
-          "zh": "让患者采取膝胸位或头低脚高位。"
+          "id": "D",
+          "en": "Help the client sit upright in high Fowler's position",
+          "zh": "协助患者取高坐卧位（端坐）"
         },
         {
           "id": "A",
-          "en": "Call for help and notify the provider.",
-          "zh": "呼叫帮助并通知医疗提供者。"
+          "en": "Use a gloved hand to elevate the presenting part and maintain decompression while the team prepares for birth",
+          "zh": "用戴手套的手托起胎儿先露部，在团队准备分娩期间持续减轻脐带受压"
+        },
+        {
+          "id": "C",
+          "en": "Leave the bedside to call the provider directly",
+          "zh": "离开床旁，直接打电话通知医生"
         }
       ],
       "correct": [
-        "A",
-        "B",
-        "C",
-        "D"
+        "A"
       ],
       "rationale": {
         "correct": {
-          "en": "Cord prolapse threatens fetal oxygenation. The nurse calls for help, relieves pressure on the cord, positions to reduce compression, and prepares for emergency birth.",
-          "zh": "脐带脱垂威胁胎儿氧合。护士应呼叫帮助、解除脐带受压、摆位减少压迫，并准备紧急分娩。"
+          "en": "Umbilical cord prolapse threatens fetal oxygenation. Calling for help, relieving compression, positioning and preparing for birth happen at the same time, not in sequence. With help already being summoned, the bedside nurse's job is manual decompression: a gloved hand lifts the presenting part off the cord and stays in place until birth. Handle the cord as little as possible, because handling can cause it to spasm. Knee-chest or a head-down left lateral position helps reduce compression.",
+          "zh": "脐带脱垂威胁胎儿氧合。呼叫帮助、减轻压迫、调整体位和准备分娩应同时进行，而非依次进行。既然已有人呼叫支援，床旁护士的任务是手法减压：用戴手套的手将先露部从脐带上托起，并持续保持直至分娩。应尽量少触碰脐带，因为触碰可引起脐血管痉挛。膝胸位或头低左侧卧位有助于减轻压迫。"
         },
         "byChoice": [
           {
             "refId": "A",
-            "en": "Immediate help is needed for an obstetric emergency.",
-            "zh": "产科急症需要立即呼叫帮助。"
+            "en": "Elevating the presenting part relieves pressure on the cord directly and is maintained until birth.",
+            "zh": "托起先露部可直接解除脐带受压，并持续至分娩。"
           },
           {
             "refId": "B",
-            "en": "Lifting the presenting part relieves cord compression.",
-            "zh": "托起先露部可解除脐带受压。"
+            "en": "Pushing the cord back is not the nurse's action; handling the cord can cause vasospasm and delays relieving compression.",
+            "zh": "将脐带推回不是护士应采取的措施；触碰脐带可引起血管痉挛，并延误解除压迫。"
           },
           {
             "refId": "C",
-            "en": "Knee-chest or Trendelenburg uses gravity to reduce compression.",
-            "zh": "膝胸位或头低脚高位利用重力减少压迫。"
+            "en": "Help is already being activated; leaving the bedside abandons decompression when the fetus needs it.",
+            "zh": "已有人在启动急救响应；离开床旁会中断胎儿急需的减压。"
           },
           {
             "refId": "D",
-            "en": "Emergency birth is usually needed while pressure relief is maintained.",
-            "zh": "通常需要紧急分娩，同时维持解除压迫。"
+            "en": "Sitting upright lets gravity push the presenting part down onto the cord, increasing compression.",
+            "zh": "端坐会使先露部在重力作用下压向脐带，加重受压。"
           }
         ]
       },
       "testTakingStrategy": {
-        "en": "For cord prolapse, think fetal oxygenation: call, relieve pressure, position, prepare for emergency birth.",
-        "zh": "脐带脱垂题想到胎儿氧合：呼叫、解除压迫、摆位、准备紧急分娩。"
+        "en": "In cord prolapse the actions are simultaneous. When help is already on the way, choose the action that relieves pressure on the cord now.",
+        "zh": "脐带脱垂时各项措施同时进行。若已有人呼叫支援，应选择能立即解除脐带受压的措施。"
       },
       "glossary": [
         {
@@ -9323,8 +9314,8 @@
       "difficulty": "easy",
       "ngnSkill": "recognize_cues",
       "stem": {
-        "en": "A pregnant client is 28 weeks' gestation. Beginning in midpregnancy, fundal height in centimeters usually approximates gestational age in weeks. About how many centimeters would the nurse expect?",
-        "zh": "一位孕妇孕 28 周。妊娠中期以后，宫底高度（厘米）通常约等于孕周。护士预期约为多少厘米？"
+        "en": "At a routine visit, a client with an uncomplicated singleton pregnancy is 28 weeks pregnant. What approximate fundal height in centimeters would the nurse expect?",
+        "zh": "一名孕 28 周、无并发症的单胎妊娠孕妇接受常规产检。护士预计其宫底高度约为多少厘米？"
       },
       "blanks": [
         {
@@ -13489,13 +13480,13 @@
           "options": [
             {
               "id": "o3",
-              "en": "iron-deficiency anemia",
-              "zh": "缺铁性贫血"
+              "en": "anxiety related to the new illness",
+              "zh": "与新发疾病相关的焦虑"
             },
             {
               "id": "o2",
-              "en": "opioid withdrawal",
-              "zh": "阿片类戒断"
+              "en": "an allergic reaction to the new antibiotic",
+              "zh": "对新抗生素的过敏反应"
             },
             {
               "id": "o1",
@@ -13510,13 +13501,13 @@
           "options": [
             {
               "id": "o2",
-              "en": "hemoglobin A1c",
-              "zh": "糖化血红蛋白"
+              "en": "chest x-ray",
+              "zh": "胸部X线检查"
             },
             {
               "id": "o3",
-              "en": "serum amylase level",
-              "zh": "血清淀粉酶"
+              "en": "sputum culture",
+              "zh": "痰培养"
             },
             {
               "id": "o1",
@@ -13536,13 +13527,13 @@
             },
             {
               "id": "o2",
-              "en": "urinary retention only",
-              "zh": "仅尿潴留"
+              "en": "hearing loss and kidney injury",
+              "zh": "听力丧失和肾损伤"
             },
             {
               "id": "o3",
-              "en": "painless jaundice",
-              "zh": "无痛性黄疸"
+              "en": "constipation and drowsiness",
+              "zh": "便秘和嗜睡"
             }
           ],
           "correct": "o1"
@@ -13556,18 +13547,18 @@
         "byChoice": [
           {
             "refId": "1",
-            "en": "The symptom cluster after a medication change is consistent with theophylline toxicity rather than an unrelated chronic condition.",
-            "zh": "用药改变后出现这一组症状，符合茶碱中毒，而不是无关的慢性问题。"
+            "en": "In a client taking theophylline, nausea, insomnia, palpitations and tremor warrant prompt assessment for toxicity. Some antibiotics raise theophylline levels. The antibiotic here is unspecified. Anxiety can cause similar symptoms. No hives, swelling, breathing difficulty or hypotension are reported to suggest allergy, but anaphylaxis can occur without a rash.",
+            "zh": "服用茶碱的患者出现恶心、失眠、心悸和震颤时，应立即评估是否发生茶碱中毒。某些抗生素可升高血清茶碱浓度，本例未说明使用的是哪种抗生素。焦虑也可引起类似症状。题干未提及提示过敏的荨麻疹、肿胀、呼吸困难或低血压，但即使没有皮疹也可能发生严重过敏反应。"
           },
           {
             "refId": "2",
-            "en": "A serum theophylline concentration confirms whether the drug level is elevated and guides dose adjustment.",
-            "zh": "血清茶碱浓度可确认药物水平是否升高，并指导剂量调整。"
+            "en": "A serum theophylline concentration confirms whether the drug level is elevated; a chest x-ray or sputum culture does not measure the drug.",
+            "zh": "血清茶碱浓度可确认药物水平是否升高；胸部X线和痰培养无法测定药物浓度。"
           },
           {
             "refId": "3",
-            "en": "Theophylline toxicity can stimulate the heart and central nervous system, so dysrhythmias and seizures are priority complications.",
-            "zh": "茶碱中毒可刺激心脏和中枢神经系统，因此心律失常和癫痫发作是优先关注的并发症。"
+            "en": "Theophylline toxicity stimulates the heart and central nervous system, so dysrhythmias and seizures are the priority; hearing loss with kidney injury fits aminoglycosides, and drowsiness with constipation fits opioids.",
+            "zh": "茶碱中毒会兴奋心脏和中枢神经系统，因此应优先监测心律失常和癫痫发作；听力丧失伴肾损伤见于氨基糖苷类药物，嗜睡伴便秘见于阿片类药物。"
           }
         ]
       },
@@ -13602,7 +13593,7 @@
       "id": "gpt_u6_matrix_cloze_2026_06_09_cloze_myasthenic_crisis_17",
       "itemType": "dropdown_cloze",
       "category": "Physiological Adaptation",
-      "topic": "Renal & Gastrointestinal Disorders",
+      "topic": "Endocrine & Neurological Disorders",
       "difficulty": "hard",
       "ngnSkill": "prioritize_hypotheses",
       "stem": {
@@ -17392,20 +17383,25 @@
     },
     {
       "id": "gpt_gap_2026_06_10_or_pressure_injury_prevention_04",
-      "itemType": "ordered_response",
+      "itemType": "select_all",
       "category": "Safety and Infection Prevention and Control",
       "topic": "Skin & Wound Care",
       "difficulty": "medium",
       "ngnSkill": "generate_solutions",
       "stem": {
-        "en": "A client with limited sensation and decreased mobility is admitted to a rehabilitation unit with intact skin. Arrange the nursing actions to prevent a pressure injury.",
-        "zh": "一名感觉减退且活动能力下降的患者入住康复病区，目前皮肤完整。请排列护士预防压力性损伤的行动顺序。"
+        "en": "A client with limited sensation and decreased mobility is admitted to a rehabilitation unit with intact skin. Which actions should the nurse include to prevent a pressure injury? Select all that apply.",
+        "zh": "一名感觉减退且活动能力下降的患者入住康复病区，目前皮肤完整。护士应采取哪些措施预防压力性损伤？选择所有适用项。"
       },
       "options": [
         {
           "id": "C",
           "en": "Create an individualized turning, mobility, nutrition, and moisture-management plan with the care team.",
           "zh": "与照护团队制定个体化翻身、活动、营养和湿度管理计划。"
+        },
+        {
+          "id": "G",
+          "en": "Wait for the care team to meet and agree on a turning plan before relieving pressure on the heels and sacrum.",
+          "zh": "等照护团队开会确定翻身计划后，再开始为足跟和骶尾部减压。"
         },
         {
           "id": "A",
@@ -17418,9 +17414,9 @@
           "zh": "每班评估皮肤状况和计划执行情况；若出现发红或潮湿，及时修订计划。"
         },
         {
-          "id": "D",
-          "en": "Teach the client and caregiver to inspect skin daily and report nonblanchable redness.",
-          "zh": "教导患者和照护者每天检查皮肤，并报告不可压白的发红。"
+          "id": "H",
+          "en": "Gently massage reddened skin over bony prominences during repositioning to improve local circulation.",
+          "zh": "每次翻身时轻柔按摩骨突处发红的皮肤，以促进局部血液循环。"
         },
         {
           "id": "B",
@@ -17432,29 +17428,18 @@
         "A",
         "B",
         "C",
-        "D",
         "E"
       ],
       "rationale": {
         "correct": {
-          "en": "Prevention starts with risk and skin assessment. Immediate pressure relief follows, then an individualized interdisciplinary plan, teaching for continued prevention, and ongoing evaluation with plan revision.",
-          "zh": "预防应从风险和皮肤评估开始。随后立即减压，制定个体化跨专业计划，进行持续预防教育，并持续评价和修订计划。"
+          "en": "Pressure-injury prevention combines assessment, immediate pressure relief, an individualized plan and ongoing reassessment. These overlap: pressure relief starts right away while the team builds the plan, and the plan is revised as the skin is reassessed. Waiting for a meeting delays offloading, and massaging reddened skin over bony prominences can damage tissue.",
+          "zh": "预防压力性损伤包括评估、立即减压、个体化计划和持续复评，这些措施相互交叉：团队制定计划的同时就应开始减压，并根据皮肤复评结果修订计划。等待会议会延误减压，按摩骨突处发红的皮肤可能损伤组织。"
         },
         "byChoice": [
           {
-            "refId": "D",
-            "en": "Client and caregiver teaching supports prevention after discharge and between staff checks.",
-            "zh": "患者和照护者教育可支持出院后及工作人员检查之间的预防。"
-          },
-          {
-            "refId": "C",
-            "en": "A prevention plan should address mobility, pressure, moisture, and nutrition rather than one factor alone.",
-            "zh": "预防计划应同时处理活动、压力、潮湿和营养，而不是只关注单一因素。"
-          },
-          {
             "refId": "A",
             "en": "Baseline skin and risk assessment determines which prevention measures are needed.",
-            "zh": "基础皮肤和风险评估决定需要哪些预防措施。"
+            "zh": "基线皮肤状况评估和压力性损伤风险评估有助于确定所需的预防措施。"
           },
           {
             "refId": "B",
@@ -17462,15 +17447,30 @@
             "zh": "应及时减轻高风险骨突部位的压力。"
           },
           {
+            "refId": "C",
+            "en": "A prevention plan should address mobility, pressure, moisture, and nutrition rather than one factor alone.",
+            "zh": "预防计划应同时处理活动、压力、潮湿和营养，而不是只关注单一因素。"
+          },
+          {
             "refId": "E",
             "en": "Ongoing evaluation identifies early breakdown and whether the prevention plan needs revision.",
             "zh": "持续评价可发现早期皮肤破损，并判断是否需要修订预防计划。"
+          },
+          {
+            "refId": "G",
+            "en": "Pressure relief should not wait for a meeting; it starts as soon as risk is identified.",
+            "zh": "减压不应等待会议，一旦识别风险就应开始。"
+          },
+          {
+            "refId": "H",
+            "en": "Massaging reddened skin over bony prominences can damage tissue and is not recommended.",
+            "zh": "按摩骨突处发红的皮肤可能损伤组织，不推荐这样做。"
           }
         ]
       },
       "testTakingStrategy": {
-        "en": "For prevention questions, start with risk assessment, then implement targeted measures and evaluate the response.",
-        "zh": "预防类题目先做风险评估，再实施针对性措施，最后评价效果。"
+        "en": "Choose actions that assess risk, relieve pressure now and keep the plan under review; reject anything that delays offloading or harms fragile skin.",
+        "zh": "选择能评估风险、立即减压并持续复评计划的措施；排除延误减压或损伤脆弱皮肤的做法。"
       },
       "glossary": [
         {
@@ -17775,15 +17775,15 @@
       "difficulty": "medium",
       "ngnSkill": "generate_solutions",
       "stem": {
-        "en": "A client with a chronic illness says, \"I want to be healthier.\" The nurse and client revise the goal to: \"I will walk for 10 minutes after breakfast on Monday, Wednesday, and Friday for the next 2 weeks.\" This is an example of a _____ goal.",
-        "zh": "一名慢性病患者说：“我想更健康。”护士和患者把目标改为：“接下来2周，我将在周一、周三和周五早餐后步行10分钟。”这是一个_____目标的例子。"
+        "en": "A client with a chronic illness says, \"I want to be healthier.\" The nurse and client revise the goal to: \"I will walk for 10 minutes after breakfast on Monday, Wednesday, and Friday for the next 2 weeks.\" Which five-letter English acronym describes the goal-setting framework illustrated by this revised goal? Enter the acronym.",
+        "zh": "一名慢性病患者说：“我想更健康。”护士和患者把目标改为：“接下来2周，我将在周一、周三和周五早餐后步行10分钟。”这个修订后的目标体现了哪一种目标设定框架？请填写由五个英文字母组成的英文缩写。"
       },
       "blanks": [
         {
           "id": "b1",
           "prompt": {
-            "en": "goal type",
-            "zh": "目标类型"
+            "en": "Goal-setting acronym",
+            "zh": "目标设定框架的英文缩写"
           },
           "acceptable": [
             "SMART",
@@ -21880,85 +21880,71 @@
     },
     {
       "id": "gpt_gap_2026_06_10_b_or_dementia_caregiver_strain_02",
-      "itemType": "ordered_response",
+      "itemType": "multiple_choice",
       "category": "Psychosocial Integrity",
       "topic": "Suicide & Crisis Intervention",
       "difficulty": "medium",
       "ngnSkill": "prioritize_hypotheses",
       "stem": {
-        "en": "A spouse caring for a client with dementia says, \"I have not slept more than 3 hours a night, and yesterday I yelled because I could not take it anymore.\" The client is clean and uninjured. Place the nurse's responses in the best order.",
-        "zh": "一名照护失智症患者的配偶说：\"我每晚睡不到3小时，昨天我忍不住大吼，因为真的撑不下去了。\"患者清洁且没有受伤。请将护士的回应按最佳顺序排列。"
+        "en": "A spouse caring for a client with dementia says, “I sleep at most 3 hours a night. Yesterday I yelled because I felt I was losing control.” The client has no visible injury. Which risk should the nurse assess immediately?",
+        "zh": "一名照护失智症患者的配偶说：“我每晚最多睡 3 小时。昨天我感觉自己快要失控了，就大吼起来。”患者未见明显外伤。护士应立即评估哪项风险？"
       },
       "options": [
         {
           "id": "B",
-          "en": "Acknowledge the caregiver's exhaustion without judgment.",
-          "zh": "不带评判地肯定照护者的疲惫感。"
-        },
-        {
-          "id": "E",
-          "en": "Create a written crisis plan with contacts to use if the caregiver feels unsafe or unable to continue care.",
-          "zh": "制定书面的危机计划，列出照护者感到不安全或无法继续照护时可联系的对象。"
+          "en": "Whether the spouse's sleep schedule could be rearranged",
+          "zh": "配偶的睡眠时间能否重新安排"
         },
         {
           "id": "D",
-          "en": "Collaborate with the case manager or social worker to arrange respite and dementia-care resources.",
-          "zh": "与个案管理师或社工合作，安排喘息服务和失智照护资源。"
+          "en": "Whether the family can afford respite services",
+          "zh": "家庭能否负担喘息照护服务的费用"
         },
         {
           "id": "A",
-          "en": "Assess immediate safety, including whether the caregiver fears harming self or the client.",
-          "zh": "评估当前安全，包括照护者是否担心会伤害自己或患者。"
+          "en": "Whether the spouse has thoughts of harming themself or the client",
+          "zh": "配偶是否有伤害自己或患者的想法"
         },
         {
           "id": "C",
-          "en": "Ask what support the family currently has and what tasks feel most overwhelming.",
-          "zh": "询问家庭目前有哪些支持，以及哪些照护任务最让人难以承受。"
+          "en": "The client's risk of wandering at night",
+          "zh": "患者夜间走失的风险"
         }
       ],
       "correct": [
-        "A",
-        "B",
-        "C",
-        "D",
-        "E"
+        "A"
       ],
       "rationale": {
         "correct": {
-          "en": "Safety is assessed first because caregiver exhaustion can escalate to harm. The nurse then validates feelings, gathers more data about supports and burdens, activates resources, and leaves the family with a concrete crisis plan.",
-          "zh": "由于照护者过度疲惫可能升级为伤害风险，首先评估安全。随后护士应接纳其感受，进一步了解支持和负担，启动资源，并为家庭留下具体危机计划。"
+          "en": "Severe caregiver strain and a sense of losing control can signal danger even without visible injury. Ask directly and without judgment about thoughts of harming self or the client. Assess both people’s safety using the response and other findings. Act immediately if either is in danger, then arrange support such as respite care, community resources and a crisis plan.",
+          "zh": "照护者压力过大并感到快要失控，即使患者没有明显外伤，也可能存在危险。应直接且不带评判地询问配偶是否有伤害自己或患者的想法。结合回答及其他评估结果判断双方的安全状况。若任何一方有危险，应立即采取保护措施，随后安排喘息照护、社区资源和危机计划等支持。"
         },
         "byChoice": [
           {
-            "refId": "E",
-            "en": "A written crisis plan reinforces safety and tells the caregiver exactly what to do if the situation worsens.",
-            "zh": "书面危机计划可强化安全，并明确告诉照护者情况恶化时该怎么做。"
-          },
-          {
             "refId": "A",
-            "en": "Immediate safety assessment is the priority when the caregiver describes loss of control, even if no injury is present.",
-            "zh": "当照护者描述失控时，即使目前没有伤害，也应优先评估即时安全。"
-          },
-          {
-            "refId": "C",
-            "en": "Assessing current support and the most stressful tasks helps match interventions to the family's actual needs.",
-            "zh": "评估现有支持和压力最大的任务，有助于将干预与家庭实际需求相匹配。"
-          },
-          {
-            "refId": "D",
-            "en": "Respite and dementia resources are appropriate after the nurse understands the caregiver's needs and risks.",
-            "zh": "在护士了解照护者需求和风险后，安排喘息服务和失智资源是合适的。"
+            "en": "Asking directly helps assess immediate risk to both people. A denial alone does not establish safety.",
+            "zh": "直接询问有助于评估双方当前面临的风险。仅凭配偶否认有伤害想法，不能认定双方安全。"
           },
           {
             "refId": "B",
-            "en": "Validation reduces shame and supports therapeutic communication after urgent safety concerns are addressed.",
-            "zh": "在处理紧急安全问题后，肯定其感受可减少羞耻感，并建立治疗性沟通。"
+            "en": "Sleep matters for the support plan, but it is not the immediate risk to assess.",
+            "zh": "睡眠对支持计划很重要，但不是需要立即评估的风险。"
+          },
+          {
+            "refId": "C",
+            "en": "Wandering is a dementia safety concern, but the statement points to risk from the caregiver's loss of control.",
+            "zh": "走失是失智症的安全问题，但配偶的话提示的是其失控带来的风险。"
+          },
+          {
+            "refId": "D",
+            "en": "Cost of respite care is part of planning after safety has been assessed.",
+            "zh": "喘息照护的费用属于评估安全之后的计划内容。"
           }
         ]
       },
       "testTakingStrategy": {
-        "en": "When emotional distress includes possible loss of control, assess safety before offering reassurance or routine referrals.",
-        "zh": "当情绪困扰伴随可能失控时，应先评估安全，再提供安慰或常规转介。"
+        "en": "When a caregiver describes losing control, assess for danger to the caregiver and the person receiving care before planning support.",
+        "zh": "当照护者描述自己快要失控时，在计划支持之前，应先评估照护者和被照护者是否面临危险。"
       },
       "glossary": [
         {
@@ -21982,7 +21968,7 @@
       "id": "gpt_gap_2026_06_10_b_or_wheelchair_transfer_03",
       "itemType": "ordered_response",
       "category": "Basic Care and Comfort",
-      "topic": "Sleep & Rest",
+      "topic": "Mobility & Immobility",
       "difficulty": "medium",
       "ngnSkill": "take_action",
       "stem": {
@@ -22374,8 +22360,8 @@
       "difficulty": "hard",
       "ngnSkill": "recognize_cues",
       "stem": {
-        "en": "The nurse is reviewing lung cancer screening eligibility with an adult who smoked for many years. Complete the eligibility teaching statement for routine low-dose CT screening.",
-        "zh": "护士正在与一名多年吸烟史成人复习肺癌筛查资格。请完成关于常规低剂量CT筛查资格的宣教语句。"
+        "en": "The nurse is reviewing lung cancer screening eligibility with an adult who smoked for many years. Complete the eligibility teaching statement for routine low-dose CT screening under the 2021 U.S. Preventive Services Task Force (USPSTF) recommendation.",
+        "zh": "护士正在与一名多年吸烟史成人复习肺癌筛查资格。请根据美国预防服务工作组（USPSTF）2021 年建议，完成关于常规低剂量 CT 筛查资格的宣教语句。"
       },
       "blanks": [
         {
@@ -22432,8 +22418,8 @@
       ],
       "rationale": {
         "correct": {
-          "en": "Routine annual low-dose CT screening is recommended for adults ages 50 to 80 who have a 20 pack-year smoking history and currently smoke or quit within the past 15 years. Screening decisions should also consider health status and ability to undergo curative treatment.",
-          "zh": "常规每年低剂量CT筛查建议用于50至80岁、有20包年吸烟史且目前仍吸烟或过去15年内戒烟的成人。筛查决定还应考虑健康状况和是否能接受根治性治疗。"
+          "en": "The 2021 USPSTF recommendation is annual low-dose CT screening for adults ages 50 to 80 who have a 20 pack-year smoking history and currently smoke or quit within the past 15 years. Screening decisions should also consider health status and ability to undergo curative treatment. Other guidelines differ: the American Cancer Society (2023) no longer uses a years-since-quitting limit.",
+          "zh": "美国预防服务工作组（USPSTF）2021 年建议：50 至 80 岁、吸烟史达 20 包年且目前仍吸烟或在过去 15 年内戒烟的成人，每年进行低剂量 CT 筛查。筛查决定还应考虑健康状况和是否能接受根治性治疗。其他指南的标准不同：美国癌症协会（2023 年）已不再设定戒烟年限。"
         },
         "byChoice": [
           {
@@ -22448,8 +22434,8 @@
           },
           {
             "refId": "b3",
-            "en": "Former smokers remain eligible if they quit within the past 15 years.",
-            "zh": "既往吸烟者如果在过去15年内戒烟，仍可能符合筛查条件。"
+            "en": "Under the USPSTF criteria, former smokers remain eligible if they quit within the past 15 years.",
+            "zh": "按 USPSTF 标准，既往吸烟者如在过去 15 年内戒烟，仍符合筛查条件。"
           }
         ]
       },
@@ -39197,96 +39183,71 @@
     },
     {
       "id": "gpt_gap_jun12_or_transfusion_reaction_01",
-      "itemType": "ordered_response",
+      "itemType": "multiple_choice",
       "category": "Reduction of Risk Potential",
       "topic": "Procedural Complications & Dialysis",
       "difficulty": "hard",
       "ngnSkill": "take_action",
       "stem": {
-        "en": "A client develops fever, chills, and flank pain 15 minutes after a packed red blood cell transfusion is started. Place the nursing actions in the correct order.",
-        "zh": "一名患者开始输注浓缩红细胞 15 分钟后出现发热、寒战和腰背部疼痛。请将护理措施按正确顺序排列。"
+        "en": "A client develops fever, chills, and flank pain 15 minutes after a packed red blood cell transfusion is started. Which action should the nurse take first?",
+        "zh": "一名患者开始输注浓缩红细胞 15 分钟后出现发热、寒战和腰背部疼痛。护士应首先采取哪项措施？"
       },
       "options": [
         {
+          "id": "C",
+          "en": "Notify the blood bank and wait for its instructions before changing the transfusion",
+          "zh": "通知血库，并在更改输血之前等待其指示"
+        },
+        {
           "id": "A",
-          "en": "Stop the transfusion immediately and disconnect the blood tubing at the IV hub.",
-          "zh": "立即停止输血，并在静脉接口处断开输血管路。"
-        },
-        {
-          "id": "E",
-          "en": "Obtain blood specimens and a urine sample as required by facility transfusion-reaction protocol.",
-          "zh": "按机构输血反应流程采集血标本和尿标本。"
-        },
-        {
-          "id": "B",
-          "en": "Maintain IV access and begin infusing 0.9% sodium chloride through new tubing.",
-          "zh": "保持静脉通路，并通过新的输液管路输入 0.9% 氯化钠。"
+          "en": "Stop the transfusion immediately",
+          "zh": "立即停止输血"
         },
         {
           "id": "D",
-          "en": "Return the blood bag and original tubing to the blood bank with a completed transfusion reaction report.",
-          "zh": "将血袋和原输血管路连同已填写的输血反应报告送回血库。"
+          "en": "Give the prescribed acetaminophen and continue the transfusion",
+          "zh": "给予医嘱规定的对乙酰氨基酚，并继续输血"
         },
         {
-          "id": "F",
-          "en": "Document the reaction, interventions, notifications, specimens obtained, and the client's response.",
-          "zh": "记录输血反应、已采取的干预、通知对象、已采集的标本以及患者反应。"
-        },
-        {
-          "id": "C",
-          "en": "Notify the prescribing provider and charge nurse of the suspected transfusion reaction.",
-          "zh": "通知开嘱医务人员和责任护士/护士长，说明疑似输血反应。"
+          "id": "B",
+          "en": "Slow the transfusion and recheck vital signs in 15 minutes",
+          "zh": "减慢输血速度，15 分钟后复测生命体征"
         }
       ],
       "correct": [
-        "A",
-        "B",
-        "C",
-        "D",
-        "E",
-        "F"
+        "A"
       ],
       "rationale": {
         "correct": {
-          "en": "The first priority is to stop exposure to the suspected blood product while preserving venous access with normal saline through new tubing. The nurse then escalates care, returns the implicated product and tubing for investigation, obtains required specimens, and documents the clinical course.",
-          "zh": "首要任务是停止继续接触疑似导致反应的血制品，同时用新的管路输入生理盐水以保留静脉通路。随后通知相关人员、将相关血制品和管路送回血库调查、采集所需标本，并记录全过程。"
+          "en": "Fever, chills and flank pain during a red cell transfusion can signal a serious reaction such as hemolysis or bacterial contamination, so the transfusion is stopped immediately to limit exposure. The nurse then gets urgent help, assesses airway, breathing, circulation and vital signs, keeps IV access open with new tubing without flushing the remaining blood into the client, rechecks the client and unit identification, and immediately notifies the treating clinician, the charge nurse and the transfusion service. The bag and tubing are kept for the investigation, and specimens and documentation follow the facility protocol without delaying care.",
+          "zh": "输注红细胞期间出现发热、寒战和腰背部疼痛，可能提示溶血或细菌污染等严重反应，因此应立即停止输血以减少暴露。随后护士应呼叫紧急支援，评估气道、呼吸、循环和生命体征，用新的管路保持静脉通路，且不要把残留血液冲入患者体内；重新核对患者和血袋信息，并立即将疑似输血反应报告给负责诊治的医师、带班护士和输血科。保留血袋和管路以供调查，标本采集和记录按机构流程进行，不得延误救治。"
         },
         "byChoice": [
           {
+            "refId": "A",
+            "en": "Stopping the transfusion first limits how much of the implicated blood the client receives.",
+            "zh": "首先停止输血，可减少患者接受的可疑血液量。"
+          },
+          {
             "refId": "B",
-            "en": "Normal saline through new tubing keeps access available for emergency medications or fluids without flushing residual blood product into the client.",
-            "zh": "使用新管路输入生理盐水可维持静脉通路，便于急救用药或补液，同时避免把原管路中的血制品继续冲入体内。"
-          },
-          {
-            "refId": "E",
-            "en": "Blood and urine specimens help evaluate hemolysis and renal involvement associated with an acute transfusion reaction.",
-            "zh": "血液和尿液标本可帮助评估急性输血反应相关的溶血和肾脏受累。"
-          },
-          {
-            "refId": "D",
-            "en": "The blood bank needs the original blood bag and tubing to investigate clerical error, hemolysis, contamination, or incompatibility.",
-            "zh": "血库需要原血袋和输血管路来调查身份核对错误、溶血、污染或配血不合等问题。"
+            "en": "Slowing the rate still gives more of a product that may be causing a serious reaction.",
+            "zh": "减慢速度仍会继续输入可能引起严重反应的血制品。"
           },
           {
             "refId": "C",
-            "en": "Provider and charge-nurse notification initiates urgent evaluation and unit-level response after the immediate safety actions are completed.",
-            "zh": "完成立即安全措施后通知医务人员和责任护士/护士长，可启动紧急评估和病区层面的处理。"
+            "en": "The transfusion service must be notified, but the transfusion is stopped first; waiting delays protection.",
+            "zh": "必须通知输血科，但应先停止输血；等待会延误保护措施。"
           },
           {
-            "refId": "A",
-            "en": "Stopping and disconnecting the transfusion prevents additional incompatible or contaminated blood from entering the client.",
-            "zh": "停止并断开输血可避免更多不相容或受污染的血液进入患者体内。"
-          },
-          {
-            "refId": "F",
-            "en": "Documentation comes after clinical actions and captures objective findings, interventions, notifications, and the client's response.",
-            "zh": "记录应在临床处理后进行，内容包括客观表现、干预、通知情况和患者反应。"
+            "refId": "D",
+            "en": "Treating the fever while continuing the transfusion masks a possible serious reaction and continues exposure.",
+            "zh": "继续输血同时处理发热，会掩盖可能的严重反应并继续暴露。"
           }
         ]
       },
       "testTakingStrategy": {
-        "en": "For a suspected transfusion reaction, first stop the source, then maintain access with normal saline, then notify, collect/return materials, and document.",
-        "zh": "遇到疑似输血反应，先停止来源，再用生理盐水维持通路，然后通知、收集/送回血制品相关材料，最后记录。"
+        "en": "When a transfusion reaction is suspected, stop the transfusion before anything else; assessment, notification and investigation follow at once.",
+        "zh": "怀疑输血反应时，首先停止输血；评估、报告和调查随即进行。"
       },
       "glossary": [
         {
@@ -39711,59 +39672,38 @@
       "difficulty": "medium",
       "ngnSkill": "recognize_cues",
       "stem": {
-        "en": "After assisting with a thoracentesis for pleural effusion, the nurse auscultates breath sounds on the affected side and monitors oxygen saturation to detect the primary early complication of _____. When required, a post-procedure chest radiograph should be obtained _____.",
-        "zh": "协助胸腔穿刺抽液后，护士在患侧听诊呼吸音并监测血氧饱和度，以早期发现主要并发症 _____。如需术后胸片，应 _____ 获取。"
+        "en": "After thoracentesis for a pleural effusion, a client develops sudden shortness of breath and a drop in oxygen saturation. Breath sounds are markedly diminished on the procedure side, and percussion there is hyperresonant. Which complication should the nurse suspect first?",
+        "zh": "患者因胸腔积液接受胸腔穿刺抽液后，突然出现呼吸困难，血氧饱和度下降。穿刺侧呼吸音明显减弱，叩诊呈过清音。护士应首先怀疑哪种并发症？"
       },
       "blanks": [
         {
           "id": "b1",
           "prompt": {
-            "en": "Primary early complication",
-            "zh": "主要早期并发症"
+            "en": "Enter the medical term only, without a side or subtype.",
+            "zh": "请只填写并发症的医学名称，无需注明侧别或亚型。"
           },
           "acceptable": [
             "pneumothorax",
             "气胸"
           ]
-        },
-        {
-          "id": "b2",
-          "prompt": {
-            "en": "Chest radiograph timing",
-            "zh": "胸片时间"
-          },
-          "acceptable": [
-            "as ordered or per facility protocol, commonly within 1-4 hours when required",
-            "as ordered or per facility protocol, commonly within 1–4 hours when required",
-            "as ordered, commonly within 1-4 hours when required",
-            "per facility protocol, commonly within 1-4 hours when required",
-            "within 1-4 hours when ordered",
-            "1-4 hours when required",
-            "1–4 hours when required"
-          ]
         }
       ],
       "rationale": {
         "correct": {
-          "en": "Pneumothorax is a key early complication after thoracentesis and is assessed by respiratory status, breath sounds, and oxygenation. A chest radiograph is obtained as ordered or per facility protocol, commonly within 1–4 hours when required, rather than being assumed mandatory after every uncomplicated thoracentesis.",
-          "zh": "气胸是胸腔穿刺后重要的早期并发症，应通过呼吸状况、呼吸音和氧合情况评估。胸片应按医嘱或机构流程获取，需要时通常在 1–4 小时内完成，而不是所有无并发症穿刺后都必然需要。"
+          "en": "Pneumothorax is air in the pleural space. Assess breathing and summon urgent help for acute deterioration. A routine chest radiograph is unnecessary after a straightforward aspiration in an asymptomatic patient. Consider imaging for persistent symptoms, a complicated procedure or repeated attempts.",
+          "zh": "气胸是指胸膜腔内积气。患者病情急剧恶化时，应立即评估呼吸并呼叫紧急支援。若穿刺顺利且患者无症状，通常无需常规拍摄胸片。若症状持续、操作过程复杂或需多次尝试穿刺，应考虑影像学检查。"
         },
         "byChoice": [
           {
             "refId": "b1",
-            "en": "Pneumothorax can cause decreased breath sounds and oxygen desaturation on the affected side after pleural-space needle entry.",
-            "zh": "胸膜腔穿刺后气胸可能导致患侧呼吸音减弱和血氧下降。"
-          },
-          {
-            "refId": "b2",
-            "en": "The timing is protocol- and indication-dependent; commonly used windows when required are within 1–4 hours, not an absolute universal rule.",
-            "zh": "胸片时间取决于流程和适应证；需要时常见时间窗为 1–4 小时内，并非绝对普遍规则。"
+            "en": "New unilateral reduction in breath sounds and hyperresonance suggest pleural air. Oxygen saturation may fall.",
+            "zh": "新出现的单侧呼吸音明显减弱和叩诊过清音提示胸膜腔积气，血氧饱和度可能下降。"
           }
         ]
       },
       "testTakingStrategy": {
-        "en": "After procedures involving the pleural space, prioritize respiratory cues and avoid making protocol-dependent imaging sound universal.",
-        "zh": "胸膜腔相关操作后优先关注呼吸线索；对于依赖流程的影像检查，不要把它表述为普遍强制。"
+        "en": "Compare respiratory findings before and after the procedure. Escalate a sudden change immediately.",
+        "zh": "对比操作前后的呼吸评估结果。若突然出现异常，应立即报告并寻求支援。"
       },
       "glossary": [
         {
@@ -44141,7 +44081,7 @@
       "id": "gpt_gap_2026_06_12_nonmcq_balanced_matrix_opioid_sedation_05",
       "itemType": "matrix",
       "category": "Pharmacological and Parenteral Therapies",
-      "topic": "Dosage Calculations",
+      "topic": "Medication Safety & Admin",
       "difficulty": "medium",
       "ngnSkill": "evaluate_outcomes",
       "stem": {
@@ -85169,14 +85109,14 @@
     },
     {
       "id": "gpt_fresh_2026_06_22_moc_08",
-      "itemType": "ordered_response",
+      "itemType": "select_all",
       "category": "Safety and Infection Prevention and Control",
       "topic": "Disaster & Emergency Preparedness",
       "difficulty": "medium",
       "ngnSkill": "take_action",
       "stem": {
-        "en": "The emergency department is notified that a bus crash will bring multiple clients within 15 minutes. The charge nurse is coordinating the initial unit response. Place the actions in order.",
-        "zh": "急诊科接到通知，15 分钟内会有多名公交车事故伤者到达。当班负责护士正在协调科室初始应对。请按顺序排列行动。"
+        "en": "The emergency department is notified that a bus crash will bring multiple clients within 15 minutes. Their number and injury severity are expected to exceed the department’s current capacity. Hospital policy designates the charge nurse to initiate the emergency response. Which actions should the emergency department charge nurse coordinate while preparing for the incoming casualties? Select all that apply.",
+        "zh": "急诊科接到通知，15 分钟内会有多名公交车事故伤者到达。根据预计的伤员人数和伤情严重程度，救治需求将超出急诊科目前的接诊能力。按本院规定，由当班负责护士启动应急响应。在准备接收即将到达的伤员时，急诊科当班负责护士应协调哪些措施？选择所有适用项。"
       },
       "options": [
         {
@@ -85185,9 +85125,9 @@
           "zh": "分派团队成员负责分诊、治疗区域、记录和家属沟通角色。"
         },
         {
-          "id": "F",
-          "en": "Continue situation updates through the incident-command communication channel.",
-          "zh": "通过事件指挥沟通渠道持续更新现场情况。"
+          "id": "G",
+          "en": "Hold all discharges until every incoming casualty has been triaged.",
+          "zh": "在所有到达伤员完成分诊之前，暂停一切出院。"
         },
         {
           "id": "B",
@@ -85195,9 +85135,9 @@
           "zh": "确认当前可用床位、人员、物资和关键设备。"
         },
         {
-          "id": "E",
-          "en": "Receive arriving clients through the disaster triage process.",
-          "zh": "通过灾难分诊流程接收陆续到达的伤者。"
+          "id": "H",
+          "en": "Send arriving clients straight to open beds without disaster triage to save time.",
+          "zh": "为节省时间，让到达的伤者不经灾难分诊直接进入空床。"
         },
         {
           "id": "C",
@@ -85214,51 +85154,49 @@
         "A",
         "B",
         "C",
-        "D",
-        "E",
-        "F"
+        "D"
       ],
       "rationale": {
         "correct": {
-          "en": "The initial disaster response uses the facility plan and incident-command structure, rapidly determines capacity, creates space, assigns roles, triages incoming clients, and keeps communication centralized.",
-          "zh": "初始灾难应对应按照机构预案和事件指挥结构进行，迅速确认容量、腾出空间、分配角色、对到达伤者进行分诊，并保持集中沟通。"
+          "en": "In the minutes before a mass-casualty surge, the charge nurse works within the facility disaster plan and incident command: activating the plan, finding available beds, staff and equipment, moving stable clients who meet criteria to free space, and assigning roles. These happen in parallel, not in a fixed order. Holding discharges and skipping triage work against surge capacity and safety.",
+          "zh": "在大批伤员到达前的几分钟内，当班负责护士应在机构灾难预案和事件指挥体系内工作：启动预案，确认可用床位、人员和设备，将符合条件的稳定患者转出以腾出空间，并分派角色。这些措施并行开展，没有固定顺序。暂停出院或跳过分诊，会削弱扩容能力并危及安全。"
         },
         "byChoice": [
           {
-            "refId": "C",
-            "en": "Moving stable clients who meet criteria creates capacity before multiple injured clients arrive.",
-            "zh": "在多名伤者到达前转移符合条件的稳定患者，可腾出接收能力。"
-          },
-          {
-            "refId": "F",
-            "en": "Ongoing updates through the incident-command channel keep the response coordinated as conditions change.",
-            "zh": "随着情况变化，通过事件指挥渠道持续更新信息，可保持应对协调。"
+            "refId": "A",
+            "en": "Activating the plan and joining incident command starts the coordinated response.",
+            "zh": "启动预案并加入事件指挥体系，是协调应对的开始。"
           },
           {
             "refId": "B",
-            "en": "Knowing available capacity and resources guides safe placement and staffing decisions.",
-            "zh": "了解可用容量和资源有助于安全安排床位和人员。"
+            "en": "Knowing available beds, staff, supplies and equipment shows how much surge the unit can absorb.",
+            "zh": "了解可用床位、人员、物资和设备，可判断科室能承受多大的扩容。"
           },
           {
-            "refId": "A",
-            "en": "Activating the disaster plan aligns the unit response with the facility incident-command system.",
-            "zh": "启动灾难预案可使科室应对与机构事件指挥系统保持一致。"
+            "refId": "C",
+            "en": "Moving stable clients who meet criteria frees space and staff for the casualties.",
+            "zh": "将符合条件的稳定患者转出，可为伤员腾出空间和人手。"
           },
           {
             "refId": "D",
-            "en": "Defined roles reduce duplication and confusion during a surge response.",
-            "zh": "明确角色可减少激增应对中的重复工作和混乱。"
+            "en": "Clear role assignments let the team work in parallel when clients arrive.",
+            "zh": "明确分工可让团队在伤者到达时并行工作。"
           },
           {
-            "refId": "E",
-            "en": "Disaster triage is used as arriving clients enter the emergency department response flow.",
-            "zh": "伤者进入急诊应对流程时，应使用灾难分诊。"
+            "refId": "G",
+            "en": "Holding discharges keeps beds full when the unit needs to make room.",
+            "zh": "暂停出院会使床位继续被占用，而科室此时需要腾出空间。"
+          },
+          {
+            "refId": "H",
+            "en": "Disaster triage sorts clients by need; skipping it risks missing the most critical clients.",
+            "zh": "灾难分诊按需要对伤者分类；跳过分诊可能遗漏最危重的患者。"
           }
         ]
       },
       "testTakingStrategy": {
-        "en": "For disaster-response sequences, look for activation of the plan, resource assessment, role assignment, triage, and centralized communication.",
-        "zh": "灾难应对排序题中，寻找启动预案、评估资源、分配角色、分诊以及集中沟通。"
+        "en": "In a mass-casualty alert, choose actions that create capacity and coordination within the disaster plan; reject actions that bypass triage or block capacity.",
+        "zh": "在大批伤员预警中，应选择能在灾难预案框架内增加容量和加强协调的措施；排除绕过分诊或占用容量的措施。"
       },
       "glossary": [
         {
@@ -85377,85 +85315,71 @@
     },
     {
       "id": "gpt_fresh_2026_06_22_moc_10",
-      "itemType": "ordered_response",
+      "itemType": "multiple_choice",
       "category": "Management of Care",
       "topic": "Discharge Planning & Handoff",
       "difficulty": "medium",
       "ngnSkill": "take_action",
       "stem": {
-        "en": "A client is being discharged after a new ostomy creation. The home-health agency can see the client tomorrow, but the client states, 'I watched the video, but I have not practiced changing the pouch.' Place the nurse's discharge workflow actions in order.",
-        "zh": "一名患者造口术后准备出院。居家护理机构明天可以上门，但患者说：“我看过视频，但还没有练习更换造口袋。”请按顺序排列护士的出院流程行动。"
+        "en": "After hands-on teaching, a client preparing for discharge cannot safely empty or change a new ostomy pouch. No trained helper is available today. The first home-health visit is tomorrow. Which action should the nurse take now to address the discharge barrier?",
+        "zh": "一名准备出院的新造口患者经实际操作指导后，仍不能安全地排空或更换造口袋。今天没有受过培训的人员可以协助，居家护理人员明天才能首次上门。护士现在应采取哪项措施来处理这一出院障碍？"
       },
       "options": [
         {
+          "id": "C",
+          "en": "Give the client the written instructions and video link to review at home tonight",
+          "zh": "给患者书面指导和视频链接，让其今晚在家复习"
+        },
+        {
           "id": "A",
-          "en": "Assess the client's current understanding and readiness to perform ostomy care.",
-          "zh": "评估患者当前对造口护理的理解和操作准备程度。"
-        },
-        {
-          "id": "B",
-          "en": "Provide hands-on teaching and have the client demonstrate pouch emptying and changing.",
-          "zh": "提供动手教学，并让患者示范清空和更换造口袋。"
-        },
-        {
-          "id": "E",
-          "en": "Document the teaching, return demonstration, remaining barriers, and follow-up plan.",
-          "zh": "记录教学内容、回示操作、仍存在的障碍和跟进计划。"
+          "en": "Notify the provider and case manager so the team can review whether discharge today is safe and what support is needed",
+          "zh": "通知医生和个案管理人员，以便团队评估今天出院是否安全以及需要哪些支持"
         },
         {
           "id": "D",
-          "en": "Notify the provider and case manager if the client cannot safely demonstrate required care.",
-          "zh": "如果患者无法安全示范必要护理，通知医师和个案管理人员。"
+          "en": "Ask the client to practice alone after discharge and call if the pouch leaks",
+          "zh": "让患者出院后自行练习，造口袋渗漏时再打电话"
         },
         {
-          "id": "C",
-          "en": "Clarify the home-health visit date, supply plan, and contact number in the discharge instructions.",
-          "zh": "在出院指导中明确居家护理上门日期、用品计划和联系电话。"
+          "id": "B",
+          "en": "Continue the discharge as planned, because the home-health nurse will teach pouch care tomorrow",
+          "zh": "按原计划出院，因为居家护理人员明天会教造口袋护理"
         }
       ],
       "correct": [
-        "A",
-        "B",
-        "C",
-        "D",
-        "E"
+        "A"
       ],
       "rationale": {
         "correct": {
-          "en": "A safe discharge workflow assesses the learning gap, provides hands-on teaching with return demonstration, confirms follow-up and supplies, notifies the care team if the client cannot perform required care, and documents the plan.",
-          "zh": "安全出院流程应评估学习缺口，进行动手教学并要求回示，确认随访和用品安排；若患者无法完成必要护理，则通知照护团队，并记录计划。"
+          "en": "The client could not give a safe return demonstration, and no trained helper is available before tomorrow's home-health visit. That is a discharge barrier the nurse cannot solve alone: the provider and case manager need to know now so the team can decide whether discharge today is safe and arrange support (for example, more teaching, a trained helper or an earlier home visit). The nurse documents the teaching, the return demonstration and the plan.",
+          "zh": "患者未能完成安全的回示，且在明天居家护理上门前没有受过培训的人员协助。这是护士无法单独解决的出院障碍：需要立即告知医生和个案管理人员，以便团队判断今天出院是否安全，并安排支持（如增加教学、安排受过培训的协助者或提前上门）。护士应记录教学内容、回示情况和计划。"
         },
         "byChoice": [
           {
-            "refId": "E",
-            "en": "Documentation records the education provided, the client's demonstrated ability, unresolved barriers, and follow-up arrangements.",
-            "zh": "记录应说明已提供的教育、患者示范能力、未解决障碍和跟进安排。"
-          },
-          {
             "refId": "A",
-            "en": "Assessment identifies what the client understands and what must be taught before discharge.",
-            "zh": "评估可明确患者已理解的内容以及出院前必须教学的内容。"
+            "en": "The team needs to know about the unsafe skill now, while discharge arrangements can still change.",
+            "zh": "团队需要立即了解这一不安全的技能问题，此时出院安排仍可调整。"
           },
           {
             "refId": "B",
-            "en": "Hands-on teaching with return demonstration verifies whether the client can perform essential ostomy care.",
-            "zh": "动手教学和回示可确认患者是否能完成基本造口护理。"
-          },
-          {
-            "refId": "D",
-            "en": "If the client cannot safely perform required care, the provider and case manager need to address the discharge barrier.",
-            "zh": "如果患者无法安全完成必要护理，医师和个案管理人员需要处理出院障碍。"
+            "en": "Going ahead leaves the client without safe pouch care until tomorrow; the gap needs team review first.",
+            "zh": "按原计划出院会使患者在明天之前无法安全护理造口袋；应先由团队评估这一缺口。"
           },
           {
             "refId": "C",
-            "en": "Confirming the home-health visit, supplies, and contact information supports continuity after discharge.",
-            "zh": "确认居家护理上门、用品和联系方式，有助于出院后的照护连续性。"
+            "en": "Written instructions and a video can reinforce teaching, but they do not ensure safe pouch care tonight when the client cannot perform the skill and no trained helper is available.",
+            "zh": "书面指导和视频可以巩固所学内容，但患者仍不能安全地护理造口袋，今晚又没有受过培训的人员协助，仅靠这些资料无法确保当晚的护理安全。"
+          },
+          {
+            "refId": "D",
+            "en": "Practicing alone risks leakage and skin injury. A leaking pouch needs prompt replacement, so arrange help before discharge.",
+            "zh": "独自练习可能导致渗漏和皮肤损伤。造口袋发生渗漏时需及时更换，因此应在出院前安排好协助。"
           }
         ]
       },
       "testTakingStrategy": {
-        "en": "For discharge teaching sequences, assess the need, teach and verify skill performance, confirm resources, escalate barriers, and document the final plan.",
-        "zh": "出院教学排序题中，应评估需求，教学并确认技能表现，确认资源，上报障碍，并记录最终计划。"
+        "en": "When a client cannot safely perform a required self-care skill before discharge, choose the action that brings the team in to change the plan, not one that hopes the gap will close at home.",
+        "zh": "当患者出院前无法安全完成必需的自我护理技能时，应选择让团队参与调整计划的措施，而不是寄希望于回家后再解决。"
       },
       "glossary": [
         {
@@ -89149,13 +89073,13 @@
       "difficulty": "medium",
       "ngnSkill": "recognize_cues",
       "stem": {
-        "en": "A client who takes clozapine calls the clinic and reports a sore throat, fever, and extreme fatigue. The morning laboratory report shows an absolute neutrophil count of 680/mm3.",
-        "zh": "一名服用氯氮平的患者打电话到门诊，报告咽痛、发热和极度疲乏。当天上午实验室报告显示绝对中性粒细胞计数为 680/mm3。"
+        "en": "A client taking clozapine calls the clinic about fever, a sore throat and extreme fatigue. The client follows the standard ANC monitoring schedule and has no documented Duffy-null associated neutrophil count. A repeat laboratory test confirms an absolute neutrophil count (ANC) of 680/mm³.",
+        "zh": "一名服用氯氮平的患者致电门诊，报告发热、咽痛及极度疲乏。患者按常规方案监测中性粒细胞绝对计数（ANC），无已记录的 Duffy 血型抗原缺失相关中性粒细胞计数偏低。复查确认 ANC 为 680/mm³。"
       },
       "rationale": {
         "correct": {
-          "en": "Clozapine can cause neutropenia. An ANC of 680/mm3 is moderate neutropenia (500–999/mm3), and with fever and sore throat it places the client at high risk for infection. The nurse should hold the medication as prescribed or per protocol and notify the prescriber immediately, while monitoring temperature and neutrophil count.",
-          "zh": "氯氮平可导致中性粒细胞减少。ANC 680/mm3 属于中度中性粒细胞减少（500–999/mm3），合并发热和咽痛时，患者感染风险很高。护士应按医嘱或流程暂停用药并立即通知处方者，同时监测体温和中性粒细胞计数。"
+          "en": "Under standard monitoring, an ANC of 680/mm³ is moderate neutropenia. Fever and sore throat require urgent evaluation for infection. Hold clozapine as ordered or per protocol and notify the prescriber immediately. Follow temperature, symptoms and ANC.",
+          "zh": "按常规监测方案，ANC 为 680/mm³ 属于中度中性粒细胞减少。发热和咽痛需立即评估有无感染。应按医嘱或流程暂停氯氮平并立即通知处方医师，持续监测体温、症状及 ANC。"
         },
         "byChoice": [
           {
@@ -91541,13 +91465,13 @@
       "difficulty": "medium",
       "ngnSkill": "take_action",
       "stem": {
-        "en": "A competent adult client has a scanned advance directive and current provider order stating 'DNR/DNI; comfort-focused treatment; no intubation.' The client is awake and says, 'I do not want a breathing tube.' The spouse says, 'Do everything, including intubation.' The client's respiratory distress is worsening, but the client can still answer questions. Facility policy states that a competent client's current expressed wishes and valid directive guide care, and disagreements are escalated to the charge nurse, provider, and ethics consult if needed. Complete the bowtie.",
-        "zh": "一名有决策能力的成年患者有已扫描的预立医疗指示及当前医嘱，内容为“DNR/DNI；以舒适为重点；不插管”。患者清醒并说：“我不要呼吸管。”配偶说：“什么都要做，包括插管。”患者呼吸窘迫加重，但仍能回答问题。机构政策规定，有决策能力患者当前表达的意愿和有效指示指导照护；若有分歧，应升级至责任护士、医师，必要时伦理咨询。请完成弓形题。"
+        "en": "An adult with decision-making capacity has an advance directive and current medical orders for comfort-focused treatment, no CPR and no intubation. Respiratory distress is worsening. The client remains able to answer questions and says, “I do not want a breathing tube.” The spouse says, “Do everything, including intubation.” Complete the bowtie.",
+        "zh": "一名具备医疗决策能力的成人患者有预立医疗指示和现行医嘱，均明确以舒适照护为主、不施行心肺复苏、不进行气管插管。患者呼吸窘迫加重，仍能回答问题，表示：“我不想插管。”配偶说：“什么措施都要用，包括插管。”请完成弓形题。"
       },
       "rationale": {
         "correct": {
-          "en": "The situation is a surrogate-family request that conflicts with the competent client's expressed wishes and valid directive. The nurse should advocate for the client's stated preferences, notify the provider and charge nurse, and monitor respiratory distress and comfort while the conflict is addressed.",
-          "zh": "该情况是代理/家属要求与有决策能力患者的表达意愿及有效指示相冲突。护士应维护患者已表达的偏好，通知医师和责任护士，并在处理冲突期间监测呼吸窘迫和舒适程度。"
+          "en": "The spouse’s request conflicts with the capable client’s current refusal and documented plan. Respect the refusal, provide prompt relief of distress within the agreed plan, and urgently involve the treating clinician and charge nurse. Seek ethics support if needed without delaying symptom relief.",
+          "zh": "配偶的要求与具备决策能力的患者当前拒绝插管的意愿及书面照护计划相冲突。应尊重患者的决定，按既定方案及时缓解呼吸窘迫，并立即请主管医师和当班带班护士参与处理。必要时寻求伦理咨询，不得延误症状缓解。"
         },
         "byChoice": [
           {
@@ -91567,13 +91491,13 @@
           },
           {
             "refId": "a21",
-            "en": "Advocating for the competent client's stated wishes is consistent with the policy.",
-            "zh": "维护有决策能力患者表达的意愿符合题干政策。"
+            "en": "The client’s current refusal of intubation is clear and consistent with the documented DNI order.",
+            "zh": "患者目前明确拒绝插管，与已记录的不插管医嘱一致。"
           },
           {
             "refId": "a22",
-            "en": "Notifying the provider and charge nurse begins the stated escalation pathway.",
-            "zh": "通知医师和责任护士可启动题干给出的升级路径。"
+            "en": "Worsening distress requires prompt clinical review. The charge nurse can help coordinate care and obtain ethics support if necessary.",
+            "zh": "呼吸窘迫加重需要立即进行临床评估。当班带班护士可协助协调照护，必要时安排伦理咨询。"
           },
           {
             "refId": "a23",
@@ -91582,13 +91506,13 @@
           },
           {
             "refId": "a24",
-            "en": "Ignoring the spouse without explanation can worsen conflict and misses the escalation pathway.",
-            "zh": "不解释就忽视配偶可能加重冲突，也没有遵循升级路径。"
+            "en": "Leaving would interrupt care. Listen to the spouse’s concerns while protecting the client’s choices.",
+            "zh": "离开会中断照护。应在维护患者选择的同时倾听配偶的顾虑。"
           },
           {
             "refId": "p21",
-            "en": "Respiratory distress and ability to speak help assess current capacity and urgency.",
-            "zh": "呼吸窘迫和能否说话有助于评估当前决策能力和紧急程度。"
+            "en": "Changes in breathing and ability to respond can signal deterioration. Speech alone does not establish decision-making capacity.",
+            "zh": "呼吸及应答能力的变化可能提示病情恶化。仅凭能否说话不能判断医疗决策能力。"
           },
           {
             "refId": "p22",
@@ -91645,8 +91569,8 @@
           "tokens": [
             {
               "id": "a22",
-              "en": "Notify the provider and charge nurse; request ethics support if conflict persists",
-              "zh": "通知医师和责任护士；冲突持续时请求伦理支持"
+              "en": "Notify the treating clinician and charge nurse immediately and seek ethics support if the conflict persists",
+              "zh": "立即通知主管医师和当班带班护士，如分歧持续则寻求伦理咨询"
             },
             {
               "id": "a24",
@@ -93468,96 +93392,71 @@
     },
     {
       "id": "gpt_deepen_2026_06_22_sic_05",
-      "itemType": "ordered_response",
+      "itemType": "multiple_choice",
       "category": "Safety and Infection Prevention and Control",
       "topic": "PPE & Sterile Technique",
       "difficulty": "medium",
       "ngnSkill": "take_action",
       "stem": {
-        "en": "The nurse wore gloves, gown, face shield, and mask for a procedure with expected body fluid splashing. The facility doffing sequence is gloves, gown, hand hygiene, face shield, mask, hand hygiene. Place the nurse's actions in the correct order.",
-        "zh": "护士在一项可能有体液飞溅的操作中穿戴了手套、隔离衣、面屏和口罩。机构规定的脱卸顺序为：手套、隔离衣、手卫生、面屏、口罩、手卫生。请按正确顺序排列护士的操作。"
+        "en": "After a splash-risk procedure, a nurse follows a unit protocol that requires removing the gown with ungloved hands while face protection remains in place. The nurse notices contamination on one hand immediately after removing the gown. What should the nurse do next?",
+        "zh": "完成有液体飞溅风险的操作后，护士按照科室流程，在已脱去手套且仍佩戴面部防护用品的情况下脱去隔离衣。刚脱去隔离衣，护士发现一只手受到污染。护士接下来应怎么做？"
       },
       "options": [
         {
-          "id": "B",
-          "en": "Remove gloves using glove-to-glove and skin-to-skin technique.",
-          "zh": "用“手套接触手套、皮肤接触皮肤”的方法脱手套。"
-        },
-        {
-          "id": "C",
-          "en": "Perform hand hygiene.",
-          "zh": "进行手卫生。"
-        },
-        {
           "id": "D",
-          "en": "Remove the face shield by handling the strap.",
-          "zh": "抓住固定带取下面屏。"
-        },
-        {
-          "id": "F",
-          "en": "Perform hand hygiene again after all PPE is removed.",
-          "zh": "所有个人防护用品脱下后再次进行手卫生。"
+          "en": "Put on a new pair of gloves, then remove the face shield",
+          "zh": "先戴上新手套，再取下面屏"
         },
         {
           "id": "A",
-          "en": "Remove the gown without touching the outside surface.",
-          "zh": "脱下隔离衣，避免接触外表面。"
+          "en": "Perform hand hygiene before touching the face shield or mask",
+          "zh": "先进行手卫生，再接触面屏或口罩"
         },
         {
-          "id": "E",
-          "en": "Remove the mask by handling the ties or ear loops.",
-          "zh": "抓住系带或耳挂取下口罩。"
+          "id": "C",
+          "en": "Remove the mask by its ties, then clean the hands once all PPE is off",
+          "zh": "通过系带取下口罩，待全部防护用品脱除后再清洁双手"
+        },
+        {
+          "id": "B",
+          "en": "Remove the face shield by its strap, then clean the hands",
+          "zh": "抓住固定带取下面屏，然后清洁双手"
         }
       ],
       "correct": [
-        "B",
-        "A",
-        "C",
-        "D",
-        "E",
-        "F"
+        "A"
       ],
       "rationale": {
         "correct": {
-          "en": "The stem provides the facility sequence. The nurse removes the most contaminated items in the stated order, performs hand hygiene after removing gown and gloves, removes face protection by clean straps or ties, and ends with hand hygiene.",
-          "zh": "题干给出了机构规定的顺序。护士按规定先脱污染较重的物品，脱手套和隔离衣后进行手卫生，通过清洁的固定带或系带取下面部防护用品，最后再次进行手卫生。"
+          "en": "Perform hand hygiene on both hands immediately, before touching face protection. Use soap and water if the hands are visibly soiled. Remove the face shield by its strap and the mask by its ties or ear loops, then perform hand hygiene again.",
+          "zh": "应立即对双手进行手卫生，再接触面部防护用品。若手上有可见污物，应使用肥皂和流动水洗手。抓住固定带取下面屏，通过系带或耳挂取下口罩，最后再次进行手卫生。"
         },
         "byChoice": [
           {
-            "refId": "F",
-            "en": "Hand hygiene is repeated after all PPE is off.",
-            "zh": "所有个人防护用品脱下后需再次进行手卫生。"
-          },
-          {
-            "refId": "C",
-            "en": "Hand hygiene is required after removing gloves and gown.",
-            "zh": "脱下手套和隔离衣后需要进行手卫生。"
-          },
-          {
-            "refId": "E",
-            "en": "The mask is removed by ties or ear loops, not by touching the front.",
-            "zh": "口罩应通过系带或耳挂取下，而不是接触正面。"
+            "refId": "A",
+            "en": "Cleaning both hands immediately reduces the risk of transferring contamination to the face shield, mask or face.",
+            "zh": "立即清洁双手可降低将污染物带到面屏、口罩或面部的风险。"
           },
           {
             "refId": "B",
-            "en": "Gloves are removed using a technique that avoids touching contaminated outer surfaces.",
-            "zh": "脱手套时应避免接触被污染的外表面。"
+            "en": "Touching the face shield with a contaminated hand can spread contamination toward the face.",
+            "zh": "用受污染的手接触面屏，可能将污染带向面部。"
+          },
+          {
+            "refId": "C",
+            "en": "Handling the mask with a contaminated hand risks contaminating the face before hand hygiene.",
+            "zh": "用受污染的手处理口罩，在手卫生之前就可能污染面部。"
           },
           {
             "refId": "D",
-            "en": "The face shield is removed by the strap to avoid touching the front.",
-            "zh": "取下面屏时应抓固定带，避免接触正面。"
-          },
-          {
-            "refId": "A",
-            "en": "The gown is removed after gloves in the stated facility sequence.",
-            "zh": "根据机构规定，隔离衣在手套之后脱下。"
+            "en": "New gloves do not remove contamination. Perform hand hygiene on both hands immediately.",
+            "zh": "戴上新手套不能去除污染物。应立即对双手进行手卫生。"
           }
         ]
       },
       "testTakingStrategy": {
-        "en": "When the stem provides a local sequence, follow it exactly and use contamination principles to confirm each step.",
-        "zh": "当题干提供本机构流程时，要严格按该流程排序，并用污染控制原则核对每一步。"
+        "en": "If either hand becomes contaminated during PPE removal, perform hand hygiene immediately before continuing.",
+        "zh": "脱卸个人防护用品时，只要有一只手受到污染，就应立即对双手进行手卫生，再继续脱卸。"
       },
       "glossary": []
     },
@@ -98518,8 +98417,8 @@
       "difficulty": "hard",
       "ngnSkill": "prioritize_hypotheses",
       "stem": {
-        "en": "A client with severe malnutrition is started on tube feeding at 60 mL/hr. The facility protocol states that new weakness, paresthesias, edema, or tachycardia with a new drop in phosphorus, potassium, or magnesium after calories are restarted should be treated as possible refeeding syndrome: slow or hold calories and replace electrolytes as prescribed. Twelve hours after feeding starts, the client reports leg weakness and tingling. Heart rate is 118/min, respirations are 24/min, phosphorus is 1.1 mg/dL, potassium is 3.0 mEq/L, magnesium is 1.3 mg/dL, and capillary glucose is 148 mg/dL. Complete the bowtie.",
-        "zh": "一名严重营养不良的患者开始经管饲喂，速度为 60 mL/小时。机构流程规定：重新给予热量后，如果出现新的无力、感觉异常、水肿或心动过速，并伴有磷、钾或镁下降，应按疑似再喂养综合征处理：减慢或暂停热量输入，并按医嘱补充电解质。喂养开始 12 小时后，患者诉双腿无力和麻刺感。心率 118 次/分，呼吸 24 次/分，磷 1.1 mg/dL，钾 3.0 mEq/L，镁 1.3 mg/dL，指尖血糖 148 mg/dL。请完成蝴蝶题。"
+        "en": "A severely malnourished adult begins tube feeding at 60 mL/hr under the hospital's enteral nutrition protocol. Before feeding, phosphorus, potassium and magnesium were within the laboratory's reference intervals. Twelve hours later, the client reports leg weakness and tingling. Heart rate is 118/min, respirations are 24/min, phosphorus is 1.1 mg/dL, potassium is 3.0 mEq/L, magnesium is 1.3 mg/dL and capillary glucose is 148 mg/dL. Complete the bowtie.",
+        "zh": "一名严重营养不良的成年患者按医院肠内营养流程开始管饲，速度为 60 mL/小时。喂养前，血磷、血钾和血镁均在实验室参考区间内。12 小时后，患者诉双腿无力并有麻刺感。心率 118 次/分，呼吸 24 次/分，血磷 1.1 mg/dL，血钾 3.0 mEq/L，血镁 1.3 mg/dL，指尖血糖 148 mg/dL。请完成蝴蝶题。"
       },
       "bowtie": {
         "condition": {
@@ -98623,8 +98522,8 @@
       },
       "rationale": {
         "correct": {
-          "en": "The electrolyte pattern after calories are restarted, plus neuromuscular symptoms and tachycardia, fits refeeding syndrome. The safest nursing response is to slow or hold calorie delivery according to the stated protocol, notify the provider, replace electrolytes as prescribed, and trend cardiopulmonary and neuromuscular status.",
-          "zh": "重新给予热量后出现低磷、低钾、低镁，并伴神经肌肉症状和心动过速，符合再喂养综合征。最安全的护理处理是按题干流程减慢或暂停热量输入、通知医务人员、按医嘱补充电解质，并连续评估心肺和神经肌肉状态。"
+          "en": "The electrolyte pattern after calories are restarted, plus neuromuscular symptoms and tachycardia, fits refeeding syndrome. The safest nursing response is to slow or hold calorie delivery according to the enteral nutrition protocol, notify the provider, replace electrolytes as prescribed, and trend cardiopulmonary and neuromuscular status.",
+          "zh": "重新给予热量后出现低磷、低钾、低镁，并伴神经肌肉症状和心动过速，符合再喂养综合征。最安全的护理处理是按肠内营养流程减慢或暂停热量输入、通知医务人员、按医嘱补充电解质，并连续评估心肺和神经肌肉状态。"
         },
         "byChoice": [
           {
@@ -98649,8 +98548,8 @@
           },
           {
             "refId": "bcc01_act_slow_calories",
-            "en": "Slowing or holding calories follows the stated protocol and reduces ongoing electrolyte shift.",
-            "zh": "减慢或暂停热量输入符合题干流程，可减少持续的电解质转移。"
+            "en": "Slowing or holding calories follows the enteral nutrition protocol and reduces ongoing electrolyte shift.",
+            "zh": "减慢或暂停热量输入符合肠内营养流程，可减少持续的电解质转移。"
           },
           {
             "refId": "bcc01_act_replace_electrolytes",
@@ -98669,8 +98568,8 @@
           },
           {
             "refId": "bcc01_act_restrict_fluids",
-            "en": "Fluid restriction alone misses the electrolyte emergency described in the protocol.",
-            "zh": "单纯限液会漏掉题干流程所描述的电解质急症。"
+            "en": "Fluid restriction alone misses the electrolyte emergency shown by the laboratory values.",
+            "zh": "单纯限液会漏掉实验室结果所显示的电解质急症。"
           },
           {
             "refId": "bcc01_param_electrolytes",
@@ -100160,8 +100059,8 @@
       "difficulty": "hard",
       "ngnSkill": "prioritize_hypotheses",
       "stem": {
-        "en": "A client with a COPD exacerbation becomes increasingly drowsy. The item protocol says pH < 7.30 with a rising PaCO₂ and worsening mental status requires urgent respiratory escalation. ABG: pH 7.28, PaCO₂ 62 mm Hg, HCO₃⁻ 29 mEq/L, PaO₂ 58 mm Hg on 2 L/min nasal cannula. Complete the bowtie.",
-        "zh": "一名 COPD 急性加重患者逐渐嗜睡。本题流程规定：pH < 7.30、PaCO₂ 持续上升且意识状态恶化时，需紧急升级呼吸支持。动脉血气：pH 7.28，PaCO₂ 62 mm Hg，HCO₃⁻ 29 mEq/L，鼻导管 2 L/min 时 PaO₂ 58 mm Hg。请完成蝴蝶结题。"
+        "en": "A client with a COPD exacerbation becomes increasingly drowsy. Compared with the previous blood gas, PaCO₂ has risen. The unit classifies a pH below 7.30 together with rising PaCO₂ and worsening mental status as high risk. ABG: pH 7.28, PaCO₂ 62 mm Hg, HCO₃⁻ 29 mEq/L, PaO₂ 58 mm Hg on 2 L/min nasal cannula. Complete the bowtie.",
+        "zh": "一名 COPD 急性加重患者逐渐嗜睡。与上一次血气分析相比，PaCO₂ 已升高。科室流程将 pH 低于 7.30、PaCO₂ 较前升高且意识状态恶化的情况列为高危。动脉血气：pH 7.28，PaCO₂ 62 mm Hg，HCO₃⁻ 29 mEq/L，鼻导管 2 L/min 时 PaO₂ 58 mm Hg。请完成蝴蝶结题。"
       },
       "bowtie": {
         "condition": {
@@ -100270,8 +100169,8 @@
       },
       "rationale": {
         "correct": {
-          "en": "The ABG shows acidemia with elevated PaCO₂, indicating acute respiratory acidosis in the setting of ventilatory failure. Drowsiness and the stated pH/PaCO₂ rule make airway and ventilation escalation urgent; ABG and neuro-respiratory trends show whether ventilation is improving.",
-          "zh": "血气显示酸血症并伴 PaCO₂ 升高，符合通气衰竭导致的急性呼吸性酸中毒。嗜睡以及题干给出的 pH/PaCO₂ 规则提示必须紧急处理气道和通气；复查血气和神经呼吸状态可判断通气是否改善。"
+          "en": "Low pH with elevated PaCO₂ indicates respiratory acidosis. Rising PaCO₂ and increasing drowsiness suggest acute deterioration, possibly superimposed on chronic CO₂ retention. Assess the airway and breathing immediately and escalate for ventilatory support. Reassess alertness, respiratory effort and serial blood gases to judge the response.",
+          "zh": "pH 降低且 PaCO₂ 升高表明存在呼吸性酸中毒。PaCO₂ 较前升高并伴嗜睡加重，提示病情急性恶化，可能发生在慢性二氧化碳潴留的基础上。应立即评估气道和呼吸，并紧急联系医疗团队升级通气支持。复评意识状态、呼吸费力程度和血气变化，以判断治疗效果。"
         },
         "byChoice": [
           {
@@ -100301,8 +100200,8 @@
           },
           {
             "refId": "q01_a_escalate_vent",
-            "en": "The stated protocol requires escalation when low pH, rising PaCO₂, and mental status change occur together.",
-            "zh": "题干流程规定低 pH、PaCO₂ 升高和意识改变同时出现时需升级处理。"
+            "en": "Escalate immediately for airway and ventilation assessment. Prepare for noninvasive ventilation if appropriate under the protocol, without delaying invasive airway support if needed.",
+            "zh": "立即升级处理，评估气道和通气情况。若符合流程规定的适用条件，应准备无创通气；如需建立人工气道并进行有创通气，不得因此延误。"
           },
           {
             "refId": "q01_a_paper_bag",
@@ -107158,8 +107057,8 @@
       "difficulty": "medium",
       "ngnSkill": "evaluate_outcomes",
       "stem": {
-        "en": "A client received moderate sedation for a closed reduction. The nurse is evaluating ventilation before transferring the client from the procedure room. Oxygen saturation is 98% on 2 L/min nasal cannula, the client responds to voice, and the capnogram is shown. For each finding, decide whether it supports readiness for continued routine recovery monitoring.",
-        "zh": "一名患者在中度镇静下接受了闭合复位。转出操作室前，护士评估其通气情况。患者经鼻导管以 2 L/min 吸氧，血氧饱和度为 98%，对呼唤有反应。呼气末二氧化碳波形图如下。请逐项判断下列表现或说法能否支持患者继续接受常规恢复期监测。"
+        "en": "A client received moderate sedation for a closed reduction. The nurse is evaluating ventilation before transferring the client from the procedure room. Oxygen saturation is 98% on 2 L/min nasal cannula, the client responds to voice, and the capnogram is shown. Review the displayed capnogram and the clinical assessment. For each statement, decide whether it is supported by the available findings.",
+        "zh": "一名患者在中度镇静下接受了闭合复位。转出操作室前，护士评估其通气情况。患者经鼻导管以 2 L/min 吸氧，血氧饱和度为 98%，对呼唤有反应。呼气末二氧化碳波形图如下。请查看所示呼气末二氧化碳波形图和临床评估资料，判断以下各项陈述是否得到现有资料的支持。"
       },
       "visual": {
         "kind": "capnography",
@@ -107176,35 +107075,35 @@
         "rows": [
           {
             "id": "r1",
-            "en": "Rectangular waveform with return to baseline",
-            "zh": "波形呈矩形，并回到基线"
+            "en": "The waveform returns to baseline between breaths.",
+            "zh": "每次呼吸之间，波形均回到基线。"
           },
           {
             "id": "r2",
-            "en": "EtCO2 in the expected adult range",
-            "zh": "呼气末二氧化碳（EtCO2）在成人预期范围内"
+            "en": "The displayed end-tidal carbon dioxide value is within the expected adult range.",
+            "zh": "图示呼气末二氧化碳值处于成人预期范围内。"
           },
           {
             "id": "r3",
-            "en": "Oxygen saturation alone confirms adequate ventilation",
-            "zh": "仅凭血氧饱和度即可确认通气充分"
+            "en": "The oxygen saturation alone establishes adequate ventilation.",
+            "zh": "仅凭血氧饱和度即可确认通气充分。"
           },
           {
             "id": "r4",
-            "en": "Persistent shark-fin morphology is present",
-            "zh": "波形持续呈鲨鱼鳍样"
+            "en": "The tracing shows a persistent expiratory pattern suggestive of airflow obstruction.",
+            "zh": "图中持续出现提示呼气气流受阻的波形。"
           }
         ],
         "columns": [
           {
             "id": "does_not_support",
-            "en": "Does not support routine monitoring",
-            "zh": "不支持常规监测"
+            "en": "Not supported by the findings",
+            "zh": "现有资料不支持"
           },
           {
             "id": "supports",
-            "en": "Supports routine monitoring",
-            "zh": "支持常规监测"
+            "en": "Supported by the findings",
+            "zh": "现有资料支持"
           }
         ],
         "selectionMode": "single_per_row"
@@ -107237,29 +107136,29 @@
       ],
       "rationale": {
         "correct": {
-          "en": "The visual shows a normal rectangular waveform that returns to baseline with EtCO2 38 mmHg and respiratory rate 16/min, supporting adequate ventilation in this context. Oxygen saturation alone is not enough because supplemental oxygen can mask hypoventilation.",
-          "zh": "图中为正常的矩形波形，能回到基线，EtCO2 为 38 mmHg，呼吸频率为 16 次/分。结合本例，这些表现支持患者通气充分。单凭血氧饱和度还不够，因为吸氧可能掩盖通气不足。"
+          "en": "The displayed capnogram has a rectangular waveform that returns to baseline and an EtCO₂ of 38 mmHg. These findings support adequate ventilation in this context. Supplemental oxygen can maintain a normal oxygen saturation despite hypoventilation, so oxygen saturation alone is insufficient.",
+          "zh": "图中呼气末二氧化碳波形呈矩形并回到基线，EtCO₂ 为 38 mmHg。结合本例，这些表现支持患者通气充分。即使通气不足，补充氧气也可能使血氧饱和度维持正常，因此不能仅凭血氧饱和度判断通气是否充分。"
         },
         "byChoice": [
           {
             "refId": "r1",
-            "en": "Supports. A crisp rectangular waveform returning to baseline is consistent with effective ventilation.",
-            "zh": "支持。轮廓清晰的矩形波形能回到基线，符合有效通气的表现。"
+            "en": "Supported. The waveform is rectangular and returns to baseline between breaths.",
+            "zh": "支持。波形呈矩形，每次呼吸之间均回到基线。"
           },
           {
             "refId": "r2",
-            "en": "Supports. EtCO2 of 38 mmHg is within the commonly expected adult range when paired with a normal morphology.",
-            "zh": "支持。EtCO2 为 38 mmHg，处于成人常见的预期范围，且波形形态正常。"
+            "en": "Supported. The displayed EtCO₂ of 38 mmHg is within the commonly expected adult range.",
+            "zh": "支持。图示 EtCO₂ 为 38 mmHg，处于成人常见的预期范围内。"
           },
           {
             "refId": "r3",
-            "en": "Does not support. Oxygen saturation can remain normal on supplemental oxygen despite hypoventilation, so capnography is still needed.",
+            "en": "Not supported. Oxygen saturation can remain normal on supplemental oxygen despite hypoventilation, so capnography is still needed.",
             "zh": "不支持。吸氧时，即使通气不足，血氧饱和度也可能保持正常，因此仍需监测呼气末二氧化碳波形。"
           },
           {
             "refId": "r4",
-            "en": "Does not support. The displayed capnogram is not shark-fin; persistent shark-fin morphology would suggest obstruction and would not support routine recovery only.",
-            "zh": "不支持。图中未见鲨鱼鳍样波形。若持续出现这种形态，则提示气道阻塞，不宜仅进行常规恢复期监测。"
+            "en": "Not supported. The displayed waveform has a square upstroke and flat plateau, not the sloped shark-fin shape that suggests airflow obstruction.",
+            "zh": "不支持。图示波形上升支陡直、平台平坦，并非提示气流受阻的斜坡状鲨鱼鳍样波形。"
           }
         ]
       },
@@ -107285,7 +107184,7 @@
         }
       ],
       "meta": {
-        "visual_justification": "The learner must confirm normal rectangular morphology with baseline return, not rely on oxygen saturation alone.",
+        "visual_justification": "Rows r1, r2 and r4 describe waveform features (baseline return, the EtCO₂ value, presence of an obstructive shape) that can be judged only from the displayed capnogram.",
         "source": "American Society of Anesthesiologists, Standards for Basic Anesthetic Monitoring; ASA monitoring standards include continual evaluation of ventilation and exhaled CO2 during moderate or deep sedation when appropriate.",
         "tier": "strictest",
         "skill_signature": "cap:normal/sedation-transfer-ventilation-not-oxygenation-alone",
@@ -110661,12 +110560,12 @@
       "difficulty": "hard",
       "ngnSkill": "analyze_cues",
       "stem": {
-        "en": "An adult client weighing 70 kg has partial-thickness and full-thickness burns over 30% total body surface area. The burns occurred at 1400, and the client arrives at 1500. The provider's order says: use the traditional Parkland formula, 4 mL lactated Ringer's x kg body weight x percent TBSA burned; give half of the calculated volume during the first 8 hours from the time of burn injury and the rest over the next 16 hours.",
-        "zh": "一名体重70 kg的成人患者有占体表总面积30%的浅二度及深度烧伤。烧伤发生于1400，患者1500到达。医嘱写明：使用传统Parkland公式，乳酸林格液4 mL x 体重kg x 烧伤TBSA百分比；从烧伤发生时间起前8小时给予计算总量的一半，其余在接下来的16小时给予。"
+        "en": "A 70 kg adult has partial-thickness and full-thickness burns involving a total of 30% of the total body surface area (TBSA). The burns occurred at 1400 and the client arrives at 1500. The order specifies the traditional Parkland formula for the first 24 hours, using 4 mL of lactated Ringer’s solution per kg per percent TBSA burned.",
+        "zh": "一名体重 70 kg 的成人患者，部分厚度烧伤（Ⅱ度）及全层烧伤（Ⅲ度）的面积合计占体表总面积（TBSA）的 30%。患者于 1400 烧伤，1500 到院。医嘱要求按传统 Parkland 公式计算首 24 小时乳酸林格液的用量，即每千克体重、每 1% 烧伤面积给予 4 mL。"
       },
       "clozeStem": {
-        "en": "The nurse should plan for a total first-24-hour fluid volume of {{1}} and recognize that the first-half timing begins at {{2}}.",
-        "zh": "护士应计划首24小时总补液量为 {{1}}，并认识到前一半液体的计时从 {{2}} 开始。"
+        "en": "The estimated volume for the first 24 hours is {{1}}. The 8-hour window for giving the first half starts at {{2}}.",
+        "zh": "首 24 小时的估算补液总量为{{1}}。输入前一半液体的 8 小时时段起点为{{2}}。"
       },
       "dropdowns": [
         {
@@ -110725,14 +110624,14 @@
           },
           {
             "refId": "2",
-            "en": "The second dropdown asks when the first-half clock starts; the stem states it starts at burn injury.",
-            "zh": "第二个下拉空询问前一半液体的计时起点；题干说明从烧伤发生时开始。"
+            "en": "The first 8-hour window begins at the time of injury, 1400. An hour has already elapsed at arrival.",
+            "zh": "最初 8 小时的时间窗从受伤时的 1400 开始。到院时已经过去 1 小时。"
           }
         ]
       },
       "testTakingStrategy": {
-        "en": "For burn calculations, read the formula and timing rule in the stem before calculating.",
-        "zh": "做烧伤计算题时，先阅读题干中的公式和计时规则，再进行计算。"
+        "en": "Keep the total 24-hour estimate separate from the first half of the volume. Use the injury time to determine how much of the first interval remains.",
+        "zh": "区分首 24 小时估算总量和前一半液体量。根据受伤时间判断第一个补液时段还剩多久。"
       },
       "glossary": [
         {
@@ -116547,20 +116446,20 @@
           },
           {
             "id": "s2",
-            "en": "“Thank you for telling me; I want to understand what happened.",
-            "zh": "“谢谢你告诉我；我想了解当时发生了什么。",
+            "en": "“Thank you for telling me. I want to understand what happened.”",
+            "zh": "“谢谢你告诉我。我想了解当时发生了什么。”",
             "selectable": true
           },
           {
             "id": "s3",
-            "en": "I hear that my interruptions kept your assessment from reaching the team.",
-            "zh": "我听到的是，我的打断使你的评估没有传达给团队。",
+            "en": "“I hear that my interruptions kept your assessment from reaching the team.”",
+            "zh": "“我明白了，我打断了你，导致团队没听到你的评估结果。”",
             "selectable": true
           },
           {
             "id": "s4",
-            "en": "At the next debrief, I will pause and ask whether you have finished before I respond.”",
-            "zh": "下次复盘时，我会先停下来确认你已经说完，再作回应。”",
+            "en": "“At the next debrief, I will pause and ask whether you have finished before I respond.”",
+            "zh": "“下次复盘时，我会先停下来确认你已经说完，再作回应。”",
             "selectable": true
           },
           {
@@ -120169,15 +120068,15 @@
       "difficulty": "medium",
       "ngnSkill": "analyze_cues",
       "stem": {
-        "en": "During second-stage labor, the external monitor displays a “fetal” rate of 92/min. Highlight the cues and actions that support suspected maternal-heart-rate artifact and verification of signal identity before diagnosing fetal bradycardia.",
-        "zh": "在第二产程中，外部监护仪显示“胎心率”为 92 次/分。请标出支持怀疑母体心率伪差的线索，以及在诊断胎儿心动过缓前用于核实信号身份的行动。"
+        "en": "During the second stage of labor, a nurse reviews the external monitor. Highlight the observations that together raise concern about the source of the displayed heart rate and the actions that help verify it.",
+        "zh": "第二产程中，护士正在查看外部监护仪。请标出结合起来提示需要核实所示心率来源的观察结果，以及有助于核实来源的措施。"
       },
       "highlight": {
         "segments": [
           {
             "id": "q18_s1",
-            "en": "The external “fetal” rate is 92/min.",
-            "zh": "外部监护仪显示的“胎心率”为 92 次/分。",
+            "en": "The external monitor displays a rate of 92/min.",
+            "zh": "外部监护仪显示心率为 92 次/分。",
             "selectable": true
           },
           {
@@ -120240,8 +120139,8 @@
         "byChoice": [
           {
             "refId": "q18_s1",
-            "en": "A rate of 92/min is low for a fetal baseline and therefore requires verification, but it is not diagnostic until signal identity is confirmed.",
-            "zh": "92 次/分对胎儿基线偏低，因此需要核实，但在确认信号身份前不能据此诊断。"
+            "en": "The displayed 92/min is the value to compare with the simultaneous maternal pulse. This reading alone cannot identify whose heartbeat is recorded.",
+            "zh": "应将监护仪显示的 92 次/分与同时测得的母体脉搏比较。仅凭这一读数不能确定记录的是谁的心率。"
           },
           {
             "refId": "q18_s2",
@@ -120281,8 +120180,8 @@
         ]
       },
       "testTakingStrategy": {
-        "en": "When fetal and maternal rates match, verify whose heart rate is being recorded before interpreting the fetal category or escalating delivery.",
-        "zh": "当胎心率与母体心率相同时，应先确认记录的是谁的心率，再解释胎儿监护类别或升级分娩处理。"
+        "en": "Verify the signal promptly while assessing fetal well-being. Obtain urgent obstetric or senior midwifery review if the rates cannot be distinguished or a fetal heartbeat cannot be detected.",
+        "zh": "应在评估胎儿状况的同时迅速核实信号来源。若仍无法区分两种心率或未能探及胎心，应立即请产科医师或资深助产士评估。"
       },
       "glossary": [
         {
@@ -123820,46 +123719,56 @@
     },
     {
       "id": "gpt_format7b_ambulatory_withdrawal_transfer",
-      "itemType": "ordered_response",
+      "itemType": "select_all",
       "category": "Psychosocial Integrity",
       "topic": "Substance Use & Withdrawal",
       "difficulty": "hard",
       "ngnSkill": "take_action",
       "stem": {
-        "en": "An adult is receiving ambulatory alcohol-withdrawal management with daily check-ins. The written pathway requires transfer to a higher level of care for persistent vomiting, new confusion or hallucinations, seizure, worsening medical illness, oversedation, return to alcohol use, or syncope/unstable vital signs. At today’s visit, the client is newly confused, has persistent vomiting, and has a blood pressure of 84/50 mm Hg.\n\nThe clinic transfer protocol directs the following operational sequence. Place all actions in the correct order.",
-        "zh": "一名成人正在接受门诊酒精戒断管理，并每日复诊。书面流程规定，若出现持续呕吐、新发意识混乱或幻觉、癫痫、合并疾病恶化、过度镇静、再次饮酒，或晕厥/生命体征不稳定，应转至更高级别照护。今天复诊时，患者新出现意识混乱、持续呕吐，血压为 84/50 mm Hg。\n\n门诊转运流程规定以下操作顺序。请将所有措施按正确顺序排列。"
+        "en": "An adult receiving outpatient alcohol-withdrawal care has daily visits. The clinic requires transfer for persistent vomiting, new confusion or hallucinations, a seizure, worsening illness, excessive sedation, resumed drinking, fainting or unstable vital signs. Today the client is newly confused, continues to vomit and has a blood pressure of 84/50 mm Hg. Which actions should the nurse take while arranging emergency transfer? Select all that apply.",
+        "zh": "一名成人接受门诊酒精戒断治疗，每日复诊。门诊规定，如出现持续呕吐、新发意识混乱或幻觉、抽搐发作、病情恶化、过度镇静、再次饮酒、晕厥或生命体征不稳定，应转至更高级别的医疗机构。今天患者新出现意识混乱、持续呕吐，血压为 84/50 mm Hg。护士在安排紧急转运时应采取哪些措施？选择所有适用项。"
       },
       "rationale": {
         "correct": {
-          "en": "The nurse first repeats a focused assessment to verify the transfer criteria and immediate risks. Because explicit criteria are met, urgent transfer is activated. The client then receives continuous observation and supportive stabilization while transport occurs, followed by a structured handoff of withdrawal history, serial findings, and treatments already given.",
-          "zh": "护士先进行重点复评，以确认转诊标准和当前风险。由于患者已达到明确的转诊标准，应立即启动紧急转运。在等待及转运过程中持续观察并给予支持性稳定措施，最后向接收团队完整交接戒断史、连续评估结果以及已给予的治疗。"
+          "en": "New confusion, persistent vomiting and a blood pressure of 84/50 mm Hg already meet the clinic's transfer criteria, so emergency transfer is activated now. Activating transfer, reassessing, supporting the client and preparing the handoff happen together; none has to wait for another. Waiting to recheck delays care for an unstable client, and private transport leaves the client without monitoring or support.",
+          "zh": "新发意识混乱、持续呕吐和 84/50 mm Hg 的血压已达到门诊转诊标准，因此应立即启动紧急转运。启动转运、复评、支持患者和准备交接同时进行，互不等待。等待复测会延误对不稳定患者的处理，私家车转运则使患者失去监测和支持。"
         },
         "byChoice": [
           {
+            "refId": "urgent_transfer",
+            "en": "The transfer criteria are already met, so emergency transfer is activated now.",
+            "zh": "已达到转诊标准，因此应立即启动紧急转运。"
+          },
+          {
             "refId": "repeat_assessment",
-            "en": "This confirms the supplied transfer triggers and identifies immediate stabilization needs.",
-            "zh": "此步骤确认题干所列转诊触发条件，并识别立即稳定处理的需要。"
+            "en": "Ongoing reassessment tracks an unstable client and informs the receiving team, without delaying transfer.",
+            "zh": "持续复评可追踪不稳定患者的变化并为接收团队提供信息，同时不会延误转运。"
           },
           {
             "refId": "support_during_transfer",
-            "en": "Supportive stabilization and continuous observation reduce risk while definitive higher-level care is being reached.",
-            "zh": "在到达更高级别治疗前，支持性稳定措施和持续观察可降低风险。"
-          },
-          {
-            "refId": "urgent_transfer",
-            "en": "New confusion, persistent vomiting, and unstable blood pressure make the ambulatory setting unsafe.",
-            "zh": "新发意识混乱、持续呕吐和血压不稳定说明门诊环境已不安全。"
+            "en": "Direct observation and supportive measures keep the client safe until care is handed over.",
+            "zh": "直接观察和支持性措施可在交接前确保患者安全。"
           },
           {
             "refId": "structured_handoff",
-            "en": "The receiving team needs the withdrawal course and treatment already given to continue care safely.",
-            "zh": "接收团队需要了解戒断进程和已给予的治疗，才能安全继续照护。"
+            "en": "A structured handoff gives the receiving team the history, findings and treatments it needs.",
+            "zh": "结构化交接可向接收团队提供所需的病史、评估结果和已给予的治疗。"
+          },
+          {
+            "refId": "recheck_before_deciding",
+            "en": "The criteria are already met; waiting an hour delays care for a client who is unstable now.",
+            "zh": "标准已经达到；等待 1 小时会延误对当前不稳定患者的处理。"
+          },
+          {
+            "refId": "private_vehicle",
+            "en": "A confused, hypotensive client needs monitored emergency transport, not a private car.",
+            "zh": "意识混乱且低血压的患者需要有监护的紧急转运，而不是私家车。"
           }
         ]
       },
       "testTakingStrategy": {
-        "en": "Do not continue an unsafe ambulatory plan. Once the supplied transfer criteria are confirmed, move from reassessment to urgent transfer, support during transfer, and handoff.",
-        "zh": "不要继续不安全的门诊方案。确认题干给出的转诊标准后，依次进行复评、紧急转运、转运期间支持和交接。"
+        "en": "When stated transfer criteria are met, choose actions that move the client to a higher level of care now and keep them safe on the way; reject actions that delay or remove monitoring.",
+        "zh": "当达到规定的转诊标准时，应选择能立即将患者转至更高级别照护并确保途中安全的措施；排除延误转运或失去监测的做法。"
       },
       "glossary": [
         {
@@ -123892,29 +123801,39 @@
       },
       "options": [
         {
-          "id": "support_during_transfer",
-          "en": "Maintain direct observation and provide airway, positioning, fall-protection, and other supportive stabilization measures while emergency transport is arranged and underway.",
-          "zh": "在安排及进行紧急转运期间持续直接观察，并给予气道、体位、跌倒防护及其他支持性稳定措施。"
-        },
-        {
           "id": "structured_handoff",
           "en": "Give the receiving team a structured handoff of the alcohol-use and withdrawal history, serial findings, medications and times already given, and the client’s response.",
           "zh": "向接收团队结构化交接饮酒及戒断史、连续评估结果、已给予药物及时间，以及患者反应。"
         },
         {
-          "id": "repeat_assessment",
-          "en": "Immediately repeat the focused withdrawal assessment and vital signs to confirm the criteria and identify threats requiring stabilization during transfer.",
-          "zh": "立即重复重点戒断评估和生命体征，确认转诊标准，并识别转运期间需要稳定处理的威胁。"
+          "id": "recheck_before_deciding",
+          "en": "Recheck the blood pressure in 1 hour before deciding whether transfer is needed.",
+          "zh": "1 小时后复测血压，再决定是否需要转运。"
         },
         {
           "id": "urgent_transfer",
           "en": "Activate emergency transfer to the designated higher level of care and notify the receiving service that the pathway’s transfer criteria have been met.",
           "zh": "启动紧急转运至指定的更高级别照护，并通知接收机构患者已达到流程规定的转诊标准。"
+        },
+        {
+          "id": "repeat_assessment",
+          "en": "Keep reassessing vital signs and mental status while transport is arranged.",
+          "zh": "在安排转运期间持续复评生命体征和意识状态。"
+        },
+        {
+          "id": "private_vehicle",
+          "en": "Let a family member drive the client to the emergency department to save time.",
+          "zh": "为节省时间，让家属开车送患者去急诊科。"
+        },
+        {
+          "id": "support_during_transfer",
+          "en": "Observe the client directly, support the airway, position the client safely and prevent falls until the transport team takes over.",
+          "zh": "持续直接观察患者，保持气道通畅，协助患者采取安全体位并预防跌倒，直至转运团队接手。"
         }
       ],
       "correct": [
-        "repeat_assessment",
         "urgent_transfer",
+        "repeat_assessment",
         "support_during_transfer",
         "structured_handoff"
       ]
@@ -131805,12 +131724,12 @@
       "id": "gpt_format11a_acute_primary_angle_closure",
       "itemType": "bowtie",
       "category": "Physiological Adaptation",
-      "topic": "Endocrine & Neurological Disorders",
+      "topic": "Eye & Sensory Disorders",
       "difficulty": "hard",
       "ngnSkill": "take_action",
       "stem": {
-        "en": "A client develops abrupt severe right-eye pain, blurred vision with colored halos, frontal headache, nausea, and vomiting. The right cornea is hazy, the pupil is fixed in a mid-dilated position, and the anterior chamber appears shallow. Visual acuity is markedly reduced and intraocular pressure is 54 mm Hg in the right eye and 16 mm Hg in the left. The emergency ophthalmology plan authorizes immediate pressure-lowering treatment and urgent definitive evaluation. Complete the bow-tie.",
-        "zh": "一名患者突然出现右眼剧痛、视物模糊伴彩色光晕、额部头痛、恶心和呕吐。右侧角膜混浊，瞳孔固定于中度散大位，前房看起来较浅。右眼视力明显下降，眼压为 54 mm Hg；左眼眼压为 16 mm Hg。眼科急诊方案已授权立即降低眼压治疗并进行紧急确定性评估。请完成蝴蝶结题。"
+        "en": "A client develops abrupt severe right-eye pain, blurred vision with colored halos, frontal headache, nausea, and vomiting. The right cornea is hazy, the pupil is fixed in a mid-dilated position, and the anterior chamber appears shallow. Visual acuity is markedly reduced and intraocular pressure is 54 mm Hg in the right eye and 16 mm Hg in the left. An emergency medication order is in place. Complete the bow-tie.",
+        "zh": "一名患者突然出现右眼剧痛、视物模糊伴彩色光晕、额部头痛、恶心和呕吐。右侧角膜混浊，瞳孔固定于中度散大位，前房看起来较浅。右眼视力明显下降，眼压为 54 mm Hg，左眼眼压为 16 mm Hg。已开立急诊用药医嘱。请完成蝴蝶结题。"
       },
       "rationale": {
         "correct": {
@@ -132903,7 +132822,7 @@
       "id": "gpt_format11b_retinal_detachment_emergency_cues",
       "itemType": "highlight",
       "category": "Physiological Adaptation",
-      "topic": "Endocrine & Neurological Disorders",
+      "topic": "Eye & Sensory Disorders",
       "difficulty": "medium",
       "ngnSkill": "recognize_cues",
       "stem": {
@@ -133855,13 +133774,13 @@
       "difficulty": "medium",
       "ngnSkill": "analyze_cues",
       "stem": {
-        "en": "Interpret three bounded laboratory records. Record A: hemoglobin 9.4 g/dL, MCV 70 fL, ferritin 7 ng/mL, TIBC 472 µg/dL, transferrin saturation 5%, and CRP normal. Record B: hemoglobin 11.2 g/dL, MCV 65 fL, RBC count 6.1 million/mm³, ferritin 92 ng/mL, CRP normal, and HbA2 5.3%. Record C asks for the next diagnostic step to confirm the pattern in Record B; do not treat the screening pattern as a final genetic diagnosis.",
-        "zh": "解释三项限定实验室记录。记录 A：血红蛋白 9.4 g/dL，MCV 70 fL，铁蛋白 7 ng/mL，TIBC 472 µg/dL，转铁蛋白饱和度 5%，CRP 正常。记录 B：血红蛋白 11.2 g/dL，MCV 65 fL，红细胞计数 610 万/mm³，铁蛋白 92 ng/mL，CRP 正常，HbA2 5.3%。记录 C 要求为记录 B 选择下一步确认路径；不要把筛查模式当作最终遗传诊断。"
+        "en": "Review two laboratory records. Record A shows hemoglobin 9.4 g/dL, MCV 70 fL, ferritin 7 ng/mL, TIBC 472 µg/dL, transferrin saturation 5% and normal CRP. Record B shows hemoglobin 11.2 g/dL, MCV 65 fL, RBC count 6.1 million/mm³, ferritin 92 ng/mL, normal CRP and HbA2 5.3%.",
+        "zh": "请查看两份检验记录。记录 A 显示血红蛋白 9.4 g/dL，MCV 70 fL，铁蛋白 7 ng/mL，TIBC 472 µg/dL，转铁蛋白饱和度 5%，CRP 正常。记录 B 显示血红蛋白 11.2 g/dL，MCV 65 fL，红细胞计数 610 万/mm³，铁蛋白 92 ng/mL，CRP 正常，HbA2 5.3%。"
       },
       "rationale": {
         "correct": {
-          "en": "Record A has depleted iron stores, high binding capacity, and very low transferrin saturation without an inflammatory confounder, supporting iron-deficiency anemia. Record B has marked microcytosis with a relatively high RBC count, preserved ferritin, and elevated HbA2, supporting a beta-thalassemia-trait screening pattern rather than iron deficiency or anemia of chronic inflammation. When definitive confirmation is needed, the next step is a hemoglobinopathy evaluation with confirmatory molecular testing and genetic counseling as appropriate, not empiric iron or a final genetic label from the screen alone.",
-          "zh": "记录 A 显示铁储备耗竭、结合能力升高及转铁蛋白饱和度极低，且无炎症干扰，支持缺铁性贫血。记录 B 显示明显小细胞性改变、红细胞计数相对较高、铁蛋白保留及 HbA2 升高，支持 β 地中海贫血携带者筛查模式，而不是缺铁或慢性炎症性贫血。需要确定性确认时，下一路径是血红蛋白病评估，并按需要进行确认性分子检测和遗传咨询，而不是经验性补铁或仅凭筛查直接作最终遗传诊断。"
+          "en": "Record A shows depleted iron stores, high TIBC and low transferrin saturation, supporting iron-deficiency anemia. Marked microcytosis, a relatively high RBC count, preserved ferritin and elevated HbA2 in Record B suggest beta-thalassemia trait. If a definitive diagnosis is needed, review the hemoglobin studies and arrange targeted molecular testing and genetic counseling as appropriate. These findings alone do not establish a specific genotype or an indication for iron therapy in Record B.",
+          "zh": "记录 A 显示铁储备耗竭、总铁结合力升高、转铁蛋白饱和度降低，支持缺铁性贫血。记录 B 显示红细胞体积明显偏小、红细胞计数相对较高、铁蛋白未降低且 HbA2 升高，提示 β 地中海贫血携带状态。如需明确诊断，应复核血红蛋白相关检查结果，并视具体情况安排针对性分子检测和遗传咨询。仅凭记录 B 的结果无法确定具体基因型，也没有充分依据给予铁剂。"
         },
         "byChoice": [
           {
@@ -133876,14 +133795,14 @@
           },
           {
             "refId": "3",
-            "en": "For Record C, confirmatory hemoglobinopathy evaluation and molecular testing are the appropriate next steps when needed; empiric iron ignores preserved stores, and no further evaluation would overstate a screening result.",
-            "zh": "记录 C 中，需要时应进入确认性血红蛋白病和分子检测路径；经验性补铁忽视铁储备正常，而不再评估会夸大筛查结果。"
+            "en": "For Record B, a hemoglobinopathy evaluation can guide targeted genetic confirmation and counseling when needed. Iron deficiency is not established. Observation alone cannot supply the requested definitive diagnosis.",
+            "zh": "对于记录 B，应评估血红蛋白病，必要时据此安排针对性的遗传学确证和遗传咨询。现有结果不支持缺铁，仅观察也无法满足明确诊断的要求。"
           }
         ]
       },
       "testTakingStrategy": {
-        "en": "Separate iron-store interpretation from hemoglobinopathy pattern recognition. Ferritin must be read with inflammation, while RBC count and HbA2 point toward hemoglobinopathy evaluation.",
-        "zh": "把铁储备解释与血红蛋白病模式识别分开。铁蛋白必须结合炎症判断，而红细胞计数和 HbA2 指向另一条路径。"
+        "en": "Interpret ferritin with inflammatory markers and iron studies. Use the RBC count and HbA2 to decide whether hemoglobinopathy evaluation is appropriate.",
+        "zh": "结合炎症指标及铁代谢检查结果解读铁蛋白，并根据红细胞计数和 HbA2 判断是否需要评估血红蛋白病。"
       },
       "glossary": [
         {
@@ -133906,8 +133825,8 @@
         "source": "ARUP Consult, Iron Deficiency Anemia, “Ferritin/Iron and Iron Binding Capacity” and HbA2/RBC-count differential sections, plus the linked IDA-versus-ACD algorithm: https://arupconsult.com/content/iron-deficiency-anemia"
       },
       "clozeStem": {
-        "en": "Record A is most consistent with {{1}}. Record B supports a screening pattern of {{2}}. When definitive confirmation of Record B is required, the next diagnostic step is {{3}}.",
-        "zh": "记录 A 最符合{{1}}。记录 B 支持{{2}}的筛查模式。记录 B 需要确定性确认时，下一路径是{{3}}。"
+        "en": "Record A is most consistent with {{1}}. Record B most strongly suggests {{2}}. If a definitive diagnosis is needed for Record B, the next step is {{3}}.",
+        "zh": "记录 A 最符合{{1}}。记录 B 的检查结果最支持{{2}}。若需进一步明确记录 B 的诊断，下一步应{{3}}。"
       },
       "dropdowns": [
         {
@@ -133957,18 +133876,18 @@
           "options": [
             {
               "id": "o2",
-              "en": "empiric iron replacement without further evaluation",
-              "zh": "不再评估，直接经验性补铁"
+              "en": "an empiric trial of iron without evaluating the hemoglobin pattern",
+              "zh": "直接试用铁剂，不评估血红蛋白组成"
             },
             {
               "id": "o1",
-              "en": "confirmatory hemoglobinopathy evaluation with molecular testing and genetic counseling as appropriate",
-              "zh": "按需要进行确认性血红蛋白病评估、分子检测和遗传咨询"
+              "en": "hemoglobinopathy evaluation with molecular testing and genetic counseling as appropriate",
+              "zh": "进行血红蛋白病评估，并视需要安排分子检测和遗传咨询"
             },
             {
               "id": "o3",
-              "en": "no further testing because the screening pattern is already a final genetic diagnosis",
-              "zh": "无需进一步检测，因为筛查模式已是最终遗传诊断"
+              "en": "routine observation without additional diagnostic testing",
+              "zh": "仅作常规观察，不再进行其他诊断性检查"
             }
           ],
           "correct": "o1"
@@ -141158,19 +141077,19 @@
       "difficulty": "easy",
       "ngnSkill": "recognize_cues",
       "stem": {
-        "en": "An acutely ill adolescent is being evaluated for invasive meningococcal disease. Highlight the 3 current findings that specifically support the bloodstream-infection/sepsis-plus-rash pattern rather than isolated meningitis, a benign viral exanthem, or historical normal findings.",
-        "zh": "一名急性起病的青少年正在接受侵袭性脑膜炎球菌病评估。请标出 3 项当前发现：这些发现特异性支持血流感染所致的脓毒症合并皮疹模式，而不是单纯脑膜炎、良性病毒性皮疹或既往正常结果。"
+        "en": "An acutely ill adolescent is being evaluated for invasive meningococcal disease. Highlight the 3 findings that, taken together, most strongly suggest meningococcemia with shock.",
+        "zh": "一名急性起病的青少年正在接受侵袭性脑膜炎球菌病评估。请标出结合起来最提示脑膜炎球菌血症伴休克的 3 项发现。"
       },
       "rationale": {
         "correct": {
-          "en": "Abrupt fever/systemic illness, hypotension with poor perfusion, and a rapidly spreading nonblanching petechial-purpuric rash form the meningococcemia evidence set. Neck stiffness alone points toward meningitis rather than proving bloodstream sepsis, a blanching maculopapular eruption fits a benign exanthem, and historical stable perfusion does not describe the current deterioration.",
-          "zh": "突发高热和全身不适、低血压伴灌注不良，以及迅速扩展且按压不褪色的瘀点-紫癜性皮疹，共同构成脑膜炎球菌血症的证据组合。单独的颈项强直更提示脑膜炎，不能证明血流感染性脓毒症；按压褪色的斑丘疹更符合良性病毒性皮疹；既往灌注稳定不能说明当前病情恶化。"
+          "en": "Abrupt high fever with marked lethargy, hypotension with poor perfusion and a rapidly spreading nonblanching rash together suggest meningococcemia with shock. Meningitis may coexist. The resolving rash and last month’s measurements do not account for the current deterioration.",
+          "zh": "突发高热伴明显嗜睡、低血压伴灌注不良，以及迅速扩展且按压不褪色的皮疹，三者结合提示脑膜炎球菌血症伴休克。患者也可能同时发生脑膜炎。正在消退的皮疹及上月的测量结果无法解释当前病情恶化。"
         },
         "byChoice": [
           {
             "refId": "mcg_fever",
-            "en": "Correct: abrupt high fever with new systemic illness supports an invasive bloodstream infection.",
-            "zh": "正确：突发高热伴新发全身不适支持侵袭性血流感染。"
+            "en": "Abrupt high fever with marked lethargy supports severe systemic illness when considered with the shock and rash findings.",
+            "zh": "结合休克和皮疹表现，突发高热伴明显嗜睡提示严重的全身性疾病。"
           },
           {
             "refId": "mcg_perfusion",
@@ -141189,8 +141108,8 @@
           },
           {
             "refId": "mcg_blanching",
-            "en": "Incorrect: a fading blanching maculopapular rash is outside the nonblanching petechial-purpuric selection rule.",
-            "zh": "错误：正在消退且按压褪色的斑丘疹不属于按压不褪色的瘀点-紫癜性选择规则。"
+            "en": "The older, fading rash is less supportive than the new spreading purpura. A blanching rash alone cannot exclude meningococcal disease.",
+            "zh": "较早出现、正在消退的皮疹不如新发且扩展的紫癜有提示意义。不能仅因皮疹按压褪色就排除脑膜炎球菌病。"
           },
           {
             "refId": "mcg_historical",
@@ -141200,8 +141119,8 @@
         ]
       },
       "testTakingStrategy": {
-        "en": "Choose one systemic-illness cue, one shock/perfusion cue, and the nonblanching hemorrhagic rash; leave isolated meningitis, benign-rash, and historical normal findings unselected.",
-        "zh": "选择一项全身感染线索、一项休克/灌注线索和按压不褪色的出血性皮疹；不要选择单纯脑膜炎、良性皮疹或既往正常发现。"
+        "en": "Compare timing, perfusion and rash evolution. Interpret the findings together and recognize that meningitis and bloodstream infection can coexist.",
+        "zh": "结合发病时间、灌注情况和皮疹演变判断病情。脑膜炎和血流感染可以同时发生。"
       },
       "glossary": [
         {
@@ -141286,8 +141205,8 @@
       "difficulty": "easy",
       "ngnSkill": "recognize_cues",
       "stem": {
-        "en": "A reaction begins minutes after a plasma-containing blood component is started. Highlight the 3 respiratory or cardiovascular findings that distinguish an anaphylactic transfusion reaction from an isolated mild allergic reaction.",
-        "zh": "开始输注含血浆的血液成分数分钟后出现反应。请标出 3 项呼吸或心血管发现：这些发现可将输血相关严重过敏反应与单纯轻度过敏反应区分开。"
+        "en": "A reaction begins minutes after a plasma-containing blood component is started. Highlight the 3 findings that distinguish an anaphylactic transfusion reaction from an isolated mild allergic reaction.",
+        "zh": "开始输注含血浆的血液成分数分钟后出现反应。请标出 3 项可将输血相关严重过敏反应与单纯轻度过敏反应区分开的发现。"
       },
       "rationale": {
         "correct": {
