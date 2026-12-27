@@ -22,3 +22,14 @@ Batch 4d of the held-item owner dispositions: **#14 ordering family**, last five
 - `field-delta-check.txt` / `field-delta.json`: exactly these 5 records, 67 leaves; ID order unchanged; type/key changes only on these five (intended conversions).
 - `history-check.txt`: same-type and same-score checks FAIL by design; fingerprints change and both canonical and partial in-progress resumes open the designed recovery screen (10 PASS).
 - Census regenerated. Local full gate GATE_RC=0. Learner-UI captures not included in this draft.
+
+## r2 (Astra Pro RETURN at 5c7b557)
+Q50 transfusion and Q18 wheelchair transfer were accepted at 5c7b557 and are untouched. Patch `2026-12-27-fb01-held-order-rest-r2-gpt.ts` (5 ops; generator `gen7r2.py`), reviewer's exact EN/ZH:
+- **Q8 gpt_gap_2026_06_10_or_pressure_injury_prevention_04**: distractors G and H replaced (both now full sentences with terminal punctuation, so punctuation and length no longer mark the key). Key A,B,C,E, display order and max 4 unchanged; G/H feedback still fits.
+- **Q25 gpt_canonical_or_suspected_stroke_072**: aspirin distractor ID `C` → `E` in options and byChoice (positions, text and key A unchanged; storage order B,D,A,E). Also the reviewer's optional `rationale.correct` (explicit ABC support and swallow clearance), applied because the record was already returned.
+- **Q40 gpt_deepen_2026_06_22_sic_05**: rationale.correct, byChoice A and D, and testTakingStrategy now say both hands, immediately, and soap and water if visibly soiled. Teaching only; fingerprint unchanged from r1 (16bdd390fcf9d40c).
+- **Evidence correction**: r1 said option A of Q25 kept the original text. It kept the meaning only: EN final period dropped and ZH 启动卒中响应 became 启动卒中急救响应 without the final 。. The note in the r1 patch and `gen7.py` now says so.
+- `legacy-draft-probe.txt` (new, production `answerFitsQuestion`): every legacy full ordering of all five records. At r1, all 24 Q25 orders hydrated without recovery (the reviewer's reproduction). At r2, 0 of 24 do; the other four records were already 0.
+- `history-check.txt` (r2 conversion-aware checker, all five run as owner-approved conversions): ALL PASS (15 intended changes). Fingerprints: Q8 and Q25 changed again from r1, Q40 unchanged, all five still differ from base.
+- `field-delta-check.txt`: 5 records, 69 leaves (Q25 +2 for the ID change).
+- Gates: every Promotion Gate workflow step run locally plus tsc, strict validate-bank on all banks and 8 extra suites.

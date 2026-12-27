@@ -106,7 +106,7 @@ runPatch([
     path: ["options"],
     before: [{"id": "D", "en": "Prepare the client for urgent brain imaging as ordered.", "zh": "按医嘱准备患者进行紧急脑部影像检查。"}, {"id": "A", "en": "Activate the stroke response or notify the rapid response team.", "zh": "启动卒中响应或通知快速反应团队。"}, {"id": "B", "en": "Determine the time the client was last known well.", "zh": "确定患者最后一次被确认正常的时间。"}, {"id": "C", "en": "Check blood glucose.", "zh": "检查血糖。"}],
     after: [{"id": "B", "en": "Check the blood glucose and wait for the result before calling for help", "zh": "先检查血糖，等结果出来后再呼叫支援"}, {"id": "D", "en": "Have the client lie flat and recheck the neurologic signs in 30 minutes", "zh": "让患者平卧，30 分钟后复查神经系统体征"}, {"id": "A", "en": "Activate the stroke response or notify the rapid response team", "zh": "启动卒中急救响应或通知快速反应团队"}, {"id": "C", "en": "Give the client aspirin by mouth", "zh": "让患者口服阿司匹林"}],
-    note: "Held-item #14 (ordering family), approved by Luke 2026-12-27; Astra Pro S30 Q25 owner decision (\"test urgent stroke activation\"; last-known-well, glucose and imaging in parallel): option A text kept from the original A; B, C, D new distractors. Other text is NEW WORDING by Claude; needs non-Claude review.",
+    note: "Held-item #14 (ordering family), approved by Luke 2026-12-27; Astra Pro S30 Q25 owner decision (\"test urgent stroke activation\"; last-known-well, glucose and imaging in parallel): option A kept in meaning from the original A (EN final period dropped; ZH 卒中响应 → 卒中急救响应, no final 。); B, C, D new distractors. Other text is NEW WORDING by Claude; needs non-Claude review.",
   }),
   setValue({
     id: "gpt_canonical_or_suspected_stroke_072",

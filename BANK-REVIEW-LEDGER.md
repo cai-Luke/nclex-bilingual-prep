@@ -7133,3 +7133,5 @@ Patch: [gpt r2](scripts/patches/2026-12-25-fb01-s28-ppe-r2-gpt.ts), 1 op, genera
 - gpt_deepen_2026_06_22_sic_05 (s28 Q40): ordered_response -> multiple_choice, key A.
 
 **Patches:** [gemini](scripts/patches/2026-12-27-fb01-held-order-rest-gemini.ts), [gpt](scripts/patches/2026-12-27-fb01-held-order-rest-gpt.ts). **Evidence:** `docs/evidence/MAINT-2026-12-27-FB01-HELD-ORDER-REST/` (5 records, 67 leaves, intended type/key conversions, designed recovery on resume, census regenerated, local gate GATE_RC=0).
+
+**r2 (2026-12-27, Astra Pro RETURN at `5c7b557`).** Q8 distractors G/H (reviewer's exact text; punctuation cue removed), Q25 aspirin distractor ID C→E so legacy drafts enter recovery (24/24 now recover) plus the reviewer's optional rationale, Q40 both-hands hygiene teaching (rationale, A/D feedback, strategy). Q50 and Q18 accepted and untouched. The r1 claim that Q25 option A kept its text is corrected (meaning kept; EN/ZH wording changed). [gpt r2 patch](scripts/patches/2026-12-27-fb01-held-order-rest-r2-gpt.ts). Conversion-aware history ALL PASS.

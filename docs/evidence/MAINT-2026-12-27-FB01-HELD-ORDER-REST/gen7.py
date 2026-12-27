@@ -48,7 +48,7 @@ put('gpt',I,'stem',T('A client suddenly develops facial droop and right arm weak
 put('gpt',I,'options',[O('B','Check the blood glucose and wait for the result before calling for help','先检查血糖，等结果出来后再呼叫支援'),
  O('D','Have the client lie flat and recheck the neurologic signs in 30 minutes','让患者平卧，30 分钟后复查神经系统体征'),
  O('A','Activate the stroke response or notify the rapid response team','启动卒中急救响应或通知快速反应团队'),
- O('C','Give the client aspirin by mouth','让患者口服阿司匹林')],na+'option A text kept from the original A; B, C, D new distractors.'+NN)
+ O('C','Give the client aspirin by mouth','让患者口服阿司匹林')],na+'option A kept in meaning from the original A (EN final period dropped; ZH 卒中响应 → 卒中急救响应, no final 。); B, C, D new distractors.'+NN)
 put('gpt',I,'correct',['A'],na+'key A.')
 put('gpt',I,'rationale',{'correct':T('Sudden facial droop and arm weakness suggest an acute stroke, and treatment depends on time. The nurse activates the stroke response at once. The team then establishes when the client was last known well, checks blood glucose and prepares for emergent brain imaging, in parallel rather than one after another. Nothing is given by mouth until swallowing is screened, and aspirin is not given before imaging rules out bleeding.',
  '突然出现面瘫和手臂无力提示急性卒中，治疗具有时间依赖性。护士应立即启动卒中急救响应。随后团队同时（而非依次）确定患者最后被确认正常的时间、检查血糖并准备紧急脑部影像检查。在完成吞咽筛查前不经口给予任何东西；影像检查排除出血前不给阿司匹林。'),
