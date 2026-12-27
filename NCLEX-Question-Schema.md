@@ -287,6 +287,12 @@ Validation rules:
 
 The `caption` must never reveal the answer. For example, do not caption a strip `"Atrial fibrillation"` on an item asking the learner to identify atrial fibrillation.
 
+**Developer preview only.** The comparison view passes optional `lead` (I, II or III) and
+`stOffsetMv` (finite, −0.2 to +0.2 mV at the J point) separately from the bank visual.
+An explicit offset, including zero, requires unpaced `sinus`, QRS ≤ 0.10 s, PR ≥ 0.12 s,
+QT ≥ QRS + 0.20 s and R–R ≥ PR + QT + 0.04 s. These limits keep the waves separate.
+Omit the offset for the existing trace. Neither preview option is a bank field.
+
 ### Kind: `capnography`
 
 ```json

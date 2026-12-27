@@ -91,6 +91,7 @@ import { buildQuestionRescuePromptText } from "./reviewPrompt";
 import { StructuredMeasurementsStimulus } from "./StructuredMeasurementsStimulus";
 import { ExamCalculator } from "./ExamCalculatorPanel";
 import { VisualStimulus } from "./visuals";
+import { PictureSamples } from "./visuals/prototypes/PictureSamples";
 import { mulberry32 } from "./visuals/primitives/prng";
 import { STANDALONE_SPLIT_VISUAL_KINDS, getVisibleCaseStages, usesStandaloneVisualSplit } from "./examLayout";
 import { useAppUpdate } from "./appUpdate";
@@ -925,7 +926,7 @@ export default function App() {
           />
         )}
 
-        {view === "previewLab" && (
+        {view === "previewLab" && devStartup.enabled && (
           <PreviewLab
             records={bundled.records}
             settings={settings}
@@ -1929,6 +1930,7 @@ function PreviewLab({
   const [bucketId, setBucketId] = useState(previewBuckets[0].id);
   const [selectedIdsByBucket, setSelectedIdsByBucket] = useState<Record<string, string>>({});
   const [browseMode, setBrowseMode] = useState<"buckets" | "newest">("buckets");
+  const [showPictures, setShowPictures] = useState(false);
   const [mode, setMode] = useState<PreviewMode>("live");
   const [answers, setAnswers] = useState<Record<string, AnswerState>>({});
   const [submittedIds, setSubmittedIds] = useState<Set<string>>(() => new Set());
@@ -2045,6 +2047,10 @@ function PreviewLab({
     });
   };
 
+  if (showPictures) {
+    return <PictureSamples languageMode={settings.languageMode} onBack={() => setShowPictures(false)} />;
+  }
+
   return (
     <section className="preview-lab-page">
       <div className="section-heading">
@@ -2059,7 +2065,12 @@ function PreviewLab({
         </button>
       </div>
       <div className="preview-lab-body">
-        <div className="preview-note">Preview only - answers are not saved.</div>
+        <div className="preview-note">
+          Preview only - answers are not saved.
+          <button type="button" onClick={() => setShowPictures(true)}>
+            <Image aria-hidden="true" /> Picture samples
+          </button>
+        </div>
         <div className="segmented preview-browse-toggle" role="group" aria-label="Preview browse mode">
           <button
             className={browseMode === "buckets" ? "active" : ""}

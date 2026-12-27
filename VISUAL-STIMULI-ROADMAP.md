@@ -46,21 +46,20 @@ decoratively, that is a reason **against** building it, not a neutral — genera
 available tool as an invitation and will apply it to questions that don't need it. On an
 already-polished product, a decorative-capable renderer is a net negative.
 
+## Unregistered prototypes
+
+Under Luke’s 2026-12-27 decision (`DECISIONS.md` P6), a chest drainage unit can show motion that
+the learner must observe, and an equipment drawing can show a setup the learner must trace.
+The wet-suction water-seal drain and the IV piggyback setup are developer previews only.
+Registration awaits visual and independent clinical review and real, reviewed questions that
+need the pictures. Device settings screens remain covered by `device_screen`.
+
 ## Rejected visual classes (do not build; standing rejections)
 
 - **Pressure-injury staging.** Tissue-depth/appearance judgment; a synthetic wound can't carry it.
   Text scenarios or curated licensed photos via a separate acquisition/review pipeline.
 - **Fundal assessment.** The only renderable cue (displacement) is conveyed fine in text; tone — the
   actual diagnostic cue — can't be rendered, so the kind is decorative under the gating rule.
-- **Pictorial device/equipment drawings** — oxygen delivery devices, trach setups, IV tubing setups,
-  enteral feeding setups. These are appearance/component recognition; the testable content is a fact
-  about the *named* device the stem already states. Device *settings screens* are different and are
-  covered by `device_screen`.
-- **Chest-tube collection systems (borderline, never committed).** Fluid level, chamber
-  identification, and suction-column height are static and load-bearing, but the highest-yield cues
-  — tidaling, continuous-vs-intermittent bubbling, air leak — are motion/temporal and cannot be
-  carried honestly by a static SVG. Not ruled out permanently, but not built: any future attempt must
-  scope hard to the static cues and explicitly forbid keying answers to tidaling or air leak.
 - All original non-goals stand: no AI-generated medical photos, radiology, dermatology, wound
   photos, stock scenarios, or anything needing licensing (`AGENTS.md`).
 
