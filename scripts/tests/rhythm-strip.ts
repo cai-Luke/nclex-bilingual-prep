@@ -178,5 +178,30 @@ assert(
 );
 assert(selfCheckRhythmStrip(baseSpec, questionWithMeta({})).length === 0, "non-pacer rhythm strips must no-op in selfCheck");
 
+// PVC timing: each PVC is premature (coupling 60% of R-R), wide, and followed by
+// a full compensatory pause; the underlying sinus beats stay narrow.
+for (const [rateBpm, ectopicCount] of [[75, 1], [70, 2], [64, 2]] as const) {
+  const pvcSpec: RhythmStripVisual = { kind: "rhythm_strip", rhythm: "pvc", rateBpm, durationSec: 6, seed: 1, ectopicCount };
+  const normalized = { ...pvcSpec, durationSec: 6, seed: 1, calibrationPulse: true } as Parameters<typeof rhythmRenderer.buildIntrinsicBeats>[0];
+  const beats = rhythmRenderer.buildIntrinsicBeats(normalized, rhythmRenderer.buildRenderContext(normalized).rng);
+  const rrSec = 60 / rateBpm;
+  const pvcs = beats.filter((beat) => beat.wide);
+  assert(pvcs.length === ectopicCount, `pvc ${rateBpm} bpm must render ${ectopicCount} PVCs`);
+  beats.filter((beat) => !beat.wide).forEach((beat) => assert(beat.qrsSec === 0.08, "underlying sinus beats in a PVC strip must stay narrow"));
+  pvcs.forEach((pvc) => {
+    const index = beats.indexOf(pvc);
+    assert(pvc.qrsSec >= 0.12, "PVC QRS must be wide");
+    assert(Math.abs(pvc.rSec - beats[index - 1].rSec - rrSec * 0.6) < 1e-9, "PVC must fire at 60% of the sinus R-R");
+    assert(Math.abs(beats[index + 1].rSec - beats[index - 1].rSec - 2 * rrSec) < 1e-9, "PVC must be followed by a full compensatory pause");
+  });
+  assert(selfCheckRhythmStrip(pvcSpec, questionWithMeta({})).length === 0, "valid PVC strip must pass selfCheck");
+}
+assert(
+  selfCheckRhythmStrip({ kind: "rhythm_strip", rhythm: "pvc", rateBpm: 70, durationSec: 6, ectopicCount: 3 }, questionWithMeta({})).some(
+    (error) => error.code === "self_check_pvc_count_mismatch",
+  ),
+  "PVC selfCheck must reject a count the strip cannot show as isolated PVCs",
+);
+
 runMobitzWaveformTests(rhythmRenderer);
 console.log("rhythm-strip tests passed");
