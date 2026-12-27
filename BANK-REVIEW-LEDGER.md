@@ -7121,3 +7121,14 @@ Patch: [gpt r2](scripts/patches/2026-12-25-fb01-s28-ppe-r2-gpt.ts), 1 op, genera
 **Unchanged:** all keys, IDs and their order; acceptable-answer lists; point totals; categories and topics. No grader, renderer or schema change.
 
 **Evidence:** `docs/evidence/MAINT-2026-12-26-FB01-S23-TEXT/`. Field delta vs base: exactly the 40 manifest lane-L leaves on 5 records, text only. History check ALL PASS, exhaustive on every record; 2 fingerprints change (Q5, Q50), each to Astra's predicted value. Captures (`cap-*.png`): Five post-submit Preview Lab captures show four responses consistent with the key. Q16 used Keep this order (stored A,C,E,B,D, scored 0/1) and shows the revised ISBAR strategy in both languages. The capture script attempts Chinese reveal and checks samples of up to 28 characters from each changed non-glossary leaf. The producer reports 39/39 samples found. Full wording and glossary values were verified in the bank JSON. The sticky bar obscures portions of some captures. Full gate GATE_RC=0; audit output identical to base.
+
+## MAINT-2026-12-27-FB01-HELD-FACTS: held-item owner dispositions, batch 2 (added facts and cue rule)
+
+**Date:** 2026-12-27. **Base:** `604054b50c32ad17529adc5f7d6183faaca1160a`. **Producer:** Claude (transcription plus flagged new wording; none of the 6 records is Claude-authored). **Authority:** Luke's held-item dispositions #13 (add facts) and #16 (cue rule, first batch), 2026-12-27 (project chat; summarized in project memory `held-items-walkthrough.md`). Draft only: needs a non-Claude exact-head review and Luke's merge clearance. Keys unchanged.
+
+- gpt_deepen_2026_06_22_esc_06 (s27 Q3), gemini_sic_ngn_2026_06_21_q13 (s27 Q43), gpt_deepen_2026_06_22_bow_03 (s27 Q17): Astra S27 proposed complete field values.
+- gpt_deepen_2026_06_23_bcc_01 (s26 Q25): Astra S26 C1 stem and phrase replacements; restrict-fluids feedback is new wording (flagged).
+- gpt_deepen_2026_06_23_bow_01 (s26 Q51): Astra S26 M5 stem sentences and NIV feedback.
+- trad_batchD_02 (s31 Q1): Astra S31 A1 target sentence and option E; option A aPTT 130 s is a placeholder for the reviewer to set; rationale.correct first/last sentences and byChoice A/E are new wording (flagged).
+
+**Patches:** [gemini](scripts/patches/2026-12-27-fb01-held-facts-gemini.ts), [gpt](scripts/patches/2026-12-27-fb01-held-facts-gpt.ts). **Evidence:** `docs/evidence/MAINT-2026-12-27-FB01-HELD-FACTS/` (6 records, 58 leaves, ID order unchanged, no key changes; exhaustive history ALL PASS; 6 fingerprints change; local gate GATE_RC=0).
