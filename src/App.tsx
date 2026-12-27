@@ -3510,7 +3510,9 @@ function HighlightControl({
             : "";
         const marker = submitted && segment.selectable ? markerById.get(segment.id) : undefined;
         // One marker per segment: the EN copy carries the id; the ZH copy is a hidden visual duplicate.
-        const chipId = marker ? `${chipIdBase}-h-${segment.id}` : undefined;
+        // Built from the useId() prefix and the marker (H2, R3), never from bank ids:
+        // imported ids may contain spaces, which would split aria-describedby (FB01 U2 r2).
+        const chipId = marker ? `${chipIdBase}-${marker}` : undefined;
         return (
           <span className="highlight-segment-wrap" key={`${locale}-${segment.id}`}>
             {index > 0 && " "}
@@ -3826,7 +3828,9 @@ function MatrixControl({
             const rowUnanswered = markUnanswered && !isMatrixRowAnswered(answer, row.id);
             const marker = submitted ? markerById.get(row.id) : undefined;
             // Hidden from the row header's name; the row's cell buttons are described by it.
-            const chipId = marker ? `${chipIdBase}-r-${row.id}` : undefined;
+            // Built from the useId() prefix and the marker (H2, R3), never from bank ids:
+            // imported ids may contain spaces, which would split aria-describedby (FB01 U2 r2).
+            const chipId = marker ? `${chipIdBase}-${marker}` : undefined;
             return (
             <tr key={row.id} className={rowUnanswered ? "matrix-row-unanswered" : undefined}>
               <th scope="row">
