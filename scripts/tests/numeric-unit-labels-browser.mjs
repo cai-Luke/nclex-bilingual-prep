@@ -10,7 +10,7 @@
 //   NUMERIC_LABELS_BASE=http://127.0.0.1:4173 node scripts/tests/numeric-unit-labels-browser.mjs
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
-import { numericUnitLabel } from "../../src/numericUnitLabels.ts";
+import { numericUnitLabel, promptRepeatsUnit } from "../../src/numericUnitLabels.ts";
 const playwright = await import(process.env.PLAYWRIGHT_MODULE || "playwright");
 const { chromium, devices } = playwright.devices ? playwright : playwright.default;
 
@@ -61,7 +61,8 @@ try {
         await select.selectOption(q.id);
         const canvas = page.locator(".preview-canvas");
         await canvas.locator(".blank-row").first().waitFor();
-        const withUnit = q.blanks.filter((b) => b.numeric?.unit !== undefined);
+        // FB01 U7: a prompt that only repeats its unit shows the unit once, so no label beside the input.
+        const withUnit = q.blanks.filter((b) => b.numeric?.unit !== undefined && !promptRepeatsUnit(b.prompt.en, b.numeric.unit));
         const got = await labels(canvas);
         assert.equal(got.length, withUnit.length, `${ctx}: one label per unit blank`);
         withUnit.forEach((b, i) => {

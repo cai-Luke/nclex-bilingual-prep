@@ -4,17 +4,21 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import {
-  HELD_UNITS, SYMBOL_UNITS, ZH_UNIT_LABELS, ZH_UNIT_LABELS_BY_SLOT, numericUnitLabel,
+  HELD_UNITS, SYMBOL_UNITS, ZH_UNIT_LABELS, ZH_UNIT_LABELS_BY_SLOT, numericUnitLabel, promptRepeatsUnit,
 } from "../../src/numericUnitLabels";
 
 const banksDir = join(import.meta.dirname, "..", "..", "banks");
 const slots = new Map<string, string>();
+const repeated: string[] = [];
 const walk = (node: unknown) => {
   if (Array.isArray(node)) return node.forEach(walk);
   if (!node || typeof node !== "object") return;
   const q = node as Record<string, any>;
   if (q.itemType === "fill_in_blank" && Array.isArray(q.blanks)) {
-    for (const b of q.blanks) if (b.numeric?.unit !== undefined) slots.set(`${q.id}:${b.id}`, b.numeric.unit);
+    for (const b of q.blanks) if (b.numeric?.unit !== undefined) {
+      slots.set(`${q.id}:${b.id}`, b.numeric.unit);
+      if (promptRepeatsUnit(b.prompt.en, b.numeric.unit)) repeated.push(`${q.id}:${b.id}`);
+    }
   }
   for (const v of Object.values(q)) if (v && typeof v === "object") walk(v);
 };
@@ -60,3 +64,14 @@ assert.equal(numericUnitLabel("years", "gpt_gap_2026_06_10_b_fib_mammography_scr
 assert.equal(numericUnitLabel("years", "gpt_gap_2026_06_10_b_fib_mammography_screening_06:b2").zh, "年");
 const shown = [...slots].filter(([s, u]) => numericUnitLabel(u, s).zh !== undefined).length;
 console.log(`numeric unit labels: ${units.size} declared units classified, ${slots.size} blanks, ${shown} with a Chinese label`);
+
+// FB01 U7: a prompt that only repeats its unit shows the unit once (the beside-input label is dropped).
+assert.equal(promptRepeatsUnit("mL/hr", "mL/hr"), true);
+assert.equal(promptRepeatsUnit("tablet(s)", "tablets"), true);
+assert.equal(promptRepeatsUnit("Pack-years", "pack-years"), true);
+assert.equal(promptRepeatsUnit("%TBSA", "%TBSA"), true);
+assert.equal(promptRepeatsUnit("Enter mL/hr.", "mL/hr"), false);
+assert.equal(promptRepeatsUnit("mL per dose", "mL"), false);
+assert.equal(promptRepeatsUnit("Total intake (mL)", "mL"), false);
+assert.equal(promptRepeatsUnit("", "mL"), false);
+console.log(`prompt repeats unit: ${repeated.length} numeric blanks show the unit once`);

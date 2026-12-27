@@ -75,3 +75,17 @@ export const numericUnitLabel = (unit: string, slot: string): { en: string; zh?:
   const zh = ZH_BY_SLOT[slot] ?? ZH[unit];
   return zh === undefined ? { en: unit } : { en: unit, zh };
 };
+
+const unitKey = (text: string): string =>
+  text.toLowerCase().replace(/\(s\)/g, "").replace(/[^a-z0-9%/]/g, "").replace(/s$/, "");
+
+/**
+ * True when a blank's English prompt only repeats its declared unit (for example
+ * prompt "mL/hr" with unit "mL/hr", or "tablet(s)" with "tablets"). The unit is
+ * then shown once, as the prompt, instead of again beside the input (FB01 U7).
+ * Display only; grading never reads it.
+ */
+export const promptRepeatsUnit = (promptEn: string, unit: string): boolean => {
+  const key = unitKey(promptEn);
+  return key.length > 0 && key === unitKey(unit);
+};
