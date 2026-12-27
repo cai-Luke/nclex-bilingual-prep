@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import "../../src/visuals/kinds";
 import { loadPromotedVisualRecords } from "../promoted-visual-parity";
 import {
+  MAR_LEGEND_HEIGHT,
   buildMarTableModel,
   marCanvasWidth,
   renderMarSvg,
@@ -203,7 +204,8 @@ assert(!forcingSvg.includes("<clipPath"), "contained cells must not emit global 
 const root = rootDimensions(forcingSvg);
 assert(root.width === forcingModel.width && root.viewWidth === forcingModel.width, "root width/viewBox must equal the table model width");
 assert(root.height === forcingModel.height && root.viewHeight === forcingModel.height, "root height/viewBox must equal measureDocTable");
-assert(forcingModel.height === measureDocTable(forcingModel.input), "MAR model and shared measurement must agree exactly");
+assert(forcingModel.tableHeight === measureDocTable(forcingModel.input), "MAR table height and shared measurement must agree exactly");
+assert(forcingModel.height === forcingModel.tableHeight + (forcingModel.legendStatuses.length > 0 ? MAR_LEGEND_HEIGHT : 0), "MAR height must be the table plus the legend band");
 pass("exact flag fill, multiline medication bold, per-cell bounds, and root geometry verified");
 
 console.log("\n=== Width and promoted source-model preservation ===");
@@ -237,6 +239,36 @@ for (const record of marRecords) {
   });
 }
 pass("five/six-slot widths and all 11 promoted source/line/status models verified");
+
+console.log("\n=== FB01 U1: status legend and word-boundary wrap ===");
+const pieces = (text: string) => text.split(/\s+/).flatMap(word => word.split(/((?<=-)|(?=-))/)).filter(Boolean);
+for (const record of marRecords) {
+  const spec = record.ref.visual as MarSpec;
+  const model = buildMarTableModel(spec);
+  const svg = renderMarSvg(spec);
+  const fracTotal = model.input.columns.reduce((sum, col) => sum + (col.widthFr ?? 1), 0);
+  assert(Math.abs(fracTotal - (5.5 + spec.timeGrid.length)) < 1e-9, `${record.parityId} column fractions must keep their total`);
+  model.input.rows.forEach(row => {
+    for (const key of ["med", "dose", "freq"]) {
+      const cell = cellObject(row.cells[key]);
+      const whole = new Set(pieces(cell.text));
+      for (const line of cell.displayLines ?? [cell.text]) {
+        for (const piece of pieces(line)) assert(whole.has(piece), `${record.parityId} ${key} line '${line}' breaks inside a word`);
+      }
+    }
+  });
+  const shown = new Set(spec.medications.flatMap(med => med.administrations.map(admin => admin.status)));
+  assert(JSON.stringify([...model.legendStatuses].sort()) === JSON.stringify([...shown].sort()), `${record.parityId} legend must list exactly the statuses shown`);
+  const legend = svg.match(/<text\b[^>]*data-role="mar-legend"[^>]*>(.*?)<\/text>/)?.[1] ?? "";
+  for (const status of shown) assert(legend.includes(`>${statusGlyphs[status]}</tspan>`), `${record.parityId} legend must show the ${status} glyph`);
+}
+const noAdminSpec: MarSpec = { kind: "mar", timeGrid: ["0800"], medications: [{ name: "ASA", dose: "81 mg", route: "PO", frequency: "daily", administrations: [] }] };
+const noAdminModel = buildMarTableModel(noAdminSpec);
+assert(noAdminModel.legendStatuses.length === 0 && noAdminModel.height === noAdminModel.tableHeight, "a MAR with no statuses must not add a legend band");
+assert(!renderMarSvg(noAdminSpec).includes("mar-legend"), "a MAR with no statuses must not render a legend");
+const fitsSpec: MarSpec = { kind: "mar", timeGrid: ["0800", "1200", "1600", "2000"], medications: [{ name: "metoprolol", dose: "25 mg", route: "PO", frequency: "BID", administrations: [] }] };
+assert(buildMarTableModel(fitsSpec).input.columns.map(col => col.widthFr).join(",") === "2,1.5,1,1,1,1,1,1", "MARs whose words fit must keep the default fractions");
+pass("legend lists exactly the shown statuses; no promoted MAR breaks inside a word; default fractions kept when words fit");
 
 console.log("\n=== Shared primitive and CSS non-regression ===");
 const legacyInput = {

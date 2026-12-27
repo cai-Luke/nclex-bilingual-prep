@@ -361,10 +361,136 @@ const STATUS_GLYPHS: Record<string, string> = {
 const statusNeedsFlag = (status: string): boolean =>
   status === "held" || status === "missed" || status === "late";
 
+const STATUS_LEGEND_ORDER = ["given", "held", "due", "missed", "late", "not_given"] as const;
+const STATUS_LEGEND_LABELS: Record<string, string> = {
+  given: "Given",
+  held: "Held",
+  due: "Due",
+  missed: "Missed",
+  late: "Late",
+  not_given: "Not given",
+};
+/** FB01 U1: legend band below the table, listing only the glyphs shown. */
+export const MAR_LEGEND_HEIGHT = 26;
+
+const FR_STEP = 0.01;
+const MAR_MAX_GROW = 0.5;
+const cleanFr = (value: number): number => Number(value.toFixed(2));
+const ceilFr = (value: number): number => cleanFr(Math.ceil(value / FR_STEP - 1e-9) * FR_STEP);
+const roundFr = (value: number): number => cleanFr(Math.round(value / FR_STEP) * FR_STEP);
+
+/** Widest whitespace/hyphen piece, using the same pieces wrapText breaks at. */
+const longestPieceWidth = (texts: string[], fontSize: number): number => {
+  let widest = 0;
+  for (const text of texts) {
+    for (const word of text.split(/\s+/)) {
+      for (const piece of word.split(/((?<=-)|(?=-))/)) {
+        if (piece.length > 0) widest = Math.max(widest, estimateWidth(piece, fontSize));
+      }
+    }
+  }
+  return widest;
+};
+
+export interface MarColumnFractions {
+  med: number;
+  dose: number;
+  rte: number;
+  freq: number;
+  slot: number;
+}
+
+export const resolveMarColumnFractions = (
+  timeGrid: string[],
+  medications: MarSpec["medications"],
+  frUnit: number,
+  pad: number,
+): MarColumnFractions => {
+  const base: MarColumnFractions = { med: 2, dose: 1.5, rte: 1, freq: 1, slot: 1 };
+  const meds = Array.isArray(medications) ? medications : [];
+  const need = (texts: string[], fontSize = MAR_BODY_FONT_SIZE) =>
+    ceilFr((longestPieceWidth(texts, fontSize) + pad) / frUnit);
+  const want = {
+    med: need(meds.map(m => m.name)),
+    dose: need(meds.map(m => m.dose)),
+    freq: need(meds.map(m => m.frequency)),
+  };
+  const gaps = (Object.keys(want) as Array<keyof typeof want>).map(key => want[key] - base[key]);
+  const deficit = gaps.reduce((sum, gap) => sum + Math.max(0, gap), 0);
+  if (deficit <= 0) return base;
+  // A column grows by at most MAR_MAX_GROW; longer tokens (synthetic stress
+  // strings, not clinical words) keep the default layout and hard-break.
+  if (gaps.some(gap => gap > MAR_MAX_GROW)) return base;
+
+  // Floors for donors: a donor never wraps a cell onto more lines than it does
+  // at the default width, and every header, route and glyph stays on one line.
+  const lineCount = (texts: string[], frac: number) =>
+    texts.reduce((max, text) => Math.max(max, wrapText(text, frUnit * frac - pad, MAR_BODY_FONT_SIZE).length), 1);
+  const donorFloor = (baseFr: number, texts: string[], wantFr: number, header: string): number => {
+    const lines = lineCount(texts, baseFr);
+    let floorFr = Math.min(baseFr, Math.max(wantFr, need([header], MAR_HEADER_FONT_SIZE)));
+    while (floorFr < baseFr && lineCount(texts, floorFr) > lines) floorFr = cleanFr(floorFr + FR_STEP);
+    return floorFr;
+  };
+  const glyphs = Object.values(STATUS_GLYPHS);
+  const slotFloor = Math.min(base.slot, Math.max(
+    need(timeGrid, MAR_HEADER_FONT_SIZE),
+    need(glyphs),
+  ));
+  const rteFloor = Math.min(base.rte, Math.max(
+    need(["Route"], MAR_HEADER_FONT_SIZE),
+    need(meds.map(m => m.route)),
+  ));
+  const floor: MarColumnFractions = {
+    med: donorFloor(base.med, meds.map(m => m.name), want.med, "Medication"),
+    dose: donorFloor(base.dose, meds.map(m => m.dose), want.dose, "Dose"),
+    rte: rteFloor,
+    freq: donorFloor(base.freq, meds.map(m => m.frequency), want.freq, "Freq"),
+    slot: slotFloor,
+  };
+  const n = timeGrid.length;
+  const spare = {
+    med: base.med - floor.med,
+    dose: base.dose - floor.dose,
+    rte: base.rte - floor.rte,
+    freq: base.freq - floor.freq,
+    slots: (base.slot - floor.slot) * n,
+  };
+  const totalSpare = spare.med + spare.dose + spare.rte + spare.freq + spare.slots;
+  // All or nothing: if the spare room cannot fit every word, keep the default
+  // fractions and let wrapText hard-break as before (synthetic overlong tokens).
+  if (totalSpare < deficit) return base;
+  const moved = deficit;
+  const share = moved / totalSpare;
+  const grant = (key: keyof typeof want) => {
+    const gap = Math.max(0, want[key] - base[key]);
+    return gap * (moved / deficit);
+  };
+  const result: MarColumnFractions = {
+    med: base.med - spare.med * share + grant("med"),
+    dose: base.dose - spare.dose * share + grant("dose"),
+    rte: roundFr(base.rte - spare.rte * share),
+    freq: base.freq - spare.freq * share + grant("freq"),
+    slot: roundFr(base.slot - (spare.slots * share) / Math.max(1, n)),
+  };
+  result.med = roundFr(result.med);
+  result.dose = roundFr(result.dose);
+  result.freq = roundFr(result.freq);
+  // Keep the fraction total exact so the canvas width never moves.
+  const total = base.med + base.dose + base.rte + base.freq + base.slot * n;
+  const drift = total - (result.med + result.dose + result.rte + result.freq + result.slot * n);
+  result.med = roundFr(result.med + drift);
+  return result;
+};
+
 export interface MarTableModel {
   input: DocTableInput;
   width: number;
   height: number;
+  /** Statuses present, in legend order (FB01 U1). */
+  legendStatuses: string[];
+  /** Table height alone; `height` adds the legend band when shown. */
+  tableHeight: number;
 }
 
 export const buildMarTableModel = (spec: MarSpec): MarTableModel => {
@@ -378,20 +504,22 @@ export const buildMarTableModel = (spec: MarSpec): MarTableModel => {
   const totalFr = 5.5 + timeGrid.length;
   const frUnit = canvasWidth / totalFr;
 
-  // Compute column pixel widths for wrapping estimates
-  const medColW = frUnit * 2;
-  const doseColW = frUnit * 1.5;
-  const freqColW = frUnit * 1;
-
   // §4.2 safety factor baked into wrapText default; use inner width (minus 16px padding)
   const CELL_INNER_PAD = 16; // 8 each side
-  const medWrapW = medColW - CELL_INNER_PAD;
-  const doseWrapW = doseColW - CELL_INNER_PAD;
-  const freqWrapW = freqColW - CELL_INNER_PAD;
+
+  // FB01 U1: word-boundary wrap. Column fractions start at the §4.1 defaults;
+  // only when a single word (whitespace/hyphen piece) cannot fit its column is
+  // width moved to it from columns with room to spare. Canvas width and total
+  // fractions are unchanged, so MARs whose words already fit render as before.
+  const fr = resolveMarColumnFractions(timeGrid, medications, frUnit, CELL_INNER_PAD);
+
+  // Compute column pixel widths for wrapping estimates
+  const medWrapW = frUnit * fr.med - CELL_INNER_PAD;
+  const doseWrapW = frUnit * fr.dose - CELL_INNER_PAD;
+  const freqWrapW = frUnit * fr.freq - CELL_INNER_PAD;
 
   // Time-label header wrapping: labels may be non-standard strings
-  const timeSlotW = frUnit * 1;
-  const timeWrapW = timeSlotW - CELL_INNER_PAD;
+  const timeWrapW = frUnit * fr.slot - CELL_INNER_PAD;
   const timeHeaderLinesPerCol = timeGrid.map(t =>
     wrapText(t, timeWrapW, MAR_HEADER_FONT_SIZE),
   );
@@ -404,11 +532,11 @@ export const buildMarTableModel = (spec: MarSpec): MarTableModel => {
 
   // Build columns list
   const columns: DocTableInput["columns"] = [
-    { key: "med", label: "Medication", widthFr: 2, align: "left" },
-    { key: "dose", label: "Dose", widthFr: 1.5, align: "left" },
-    { key: "rte", label: "Route", widthFr: 1, align: "center" },
-    { key: "freq", label: "Freq", widthFr: 1, align: "center" },
-    ...timeGrid.map(t => ({ key: `t_${t}`, label: t, widthFr: 1, align: "center" as const })),
+    { key: "med", label: "Medication", widthFr: fr.med, align: "left" },
+    { key: "dose", label: "Dose", widthFr: fr.dose, align: "left" },
+    { key: "rte", label: "Route", widthFr: fr.rte, align: "center" },
+    { key: "freq", label: "Freq", widthFr: fr.freq, align: "center" },
+    ...timeGrid.map(t => ({ key: `t_${t}`, label: t, widthFr: fr.slot, align: "center" as const })),
   ];
 
   // Column header lines: static labels for non-time columns, wrapped for time slots
@@ -472,11 +600,36 @@ export const buildMarTableModel = (spec: MarSpec): MarTableModel => {
     columnHeaderLines,
   };
 
+  const present = new Set<string>();
+  for (const med of medications) {
+    if (!Array.isArray(med.administrations)) continue;
+    for (const adm of med.administrations) {
+      if (typeof adm.status === "string" && timeGrid.includes(adm.time)) present.add(adm.status);
+    }
+  }
+  const legendStatuses = STATUS_LEGEND_ORDER.filter(status => present.has(status));
+  const tableHeight = measureDocTable(tableInput);
+
   return {
     input: tableInput,
     width: canvasWidth,
-    height: measureDocTable(tableInput),
+    height: tableHeight + (legendStatuses.length > 0 ? MAR_LEGEND_HEIGHT : 0),
+    legendStatuses,
+    tableHeight,
   };
+};
+
+const renderMarLegend = (model: MarTableModel): string => {
+  if (model.legendStatuses.length === 0) return "";
+  const y = model.tableHeight + MAR_LEGEND_HEIGHT * 0.65;
+  // SVG collapses runs of spaces, so entries are separated with dx.
+  const parts = model.legendStatuses.map((status, index) => {
+    const glyph = STATUS_GLYPHS[status] ?? status;
+    const weight = statusNeedsFlag(status) ? "700" : "600";
+    const dx = index === 0 ? "" : ' dx="18"';
+    return `<tspan${dx} font-weight="${weight}" fill="#1e293b">${escapeXml(glyph)}</tspan><tspan dx="4">${escapeXml(STATUS_LEGEND_LABELS[status] ?? status)}</tspan>`;
+  });
+  return `<text x="8" y="${fmt(y)}" font-family="sans-serif" font-size="11" fill="#475569" text-anchor="start" data-role="mar-legend">${parts.join("")}</text>`;
 };
 
 export const renderMarSvg = (spec: MarSpec): string => {
@@ -487,7 +640,9 @@ export const renderMarSvg = (spec: MarSpec): string => {
     ? escapeXml(spec.caption.en)
     : "Medication Administration Record";
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${fmt(model.width)}" height="${fmt(model.height)}" viewBox="0 0 ${fmt(model.width)} ${fmt(model.height)}" role="img" aria-label="${ariaLabel}" data-kind="mar">\n${tableG}\n</svg>`;
+  const legend = renderMarLegend(model);
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${fmt(model.width)}" height="${fmt(model.height)}" viewBox="0 0 ${fmt(model.width)} ${fmt(model.height)}" role="img" aria-label="${ariaLabel}" data-kind="mar">\n${tableG}${legend ? `\n${legend}` : ""}\n</svg>`;
 };
 
 // ---------- fixtures ----------
