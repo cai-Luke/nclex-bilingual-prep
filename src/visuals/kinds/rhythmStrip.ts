@@ -36,6 +36,8 @@ export type RhythmStripVisual = {
   prSec?: number;
   qrsSec?: number;
   qtSec?: number;
+  /** pvc only: number of isolated premature ventricular complexes (integer 1-3, default 1). */
+  ectopicCount?: number;
   pacer?: {
     mode: "ventricular";
     setRateBpm: number;
@@ -104,7 +106,7 @@ const normalizeSpec = (spec: RhythmStripVisual): NormalizedRhythmStripVisual => 
 
 const rhythmDefaults = (rhythm: RhythmClass) => {
   if (rhythm === "avb_1") return { prSec: 0.24, qrsSec: 0.08, qtSec: 0.36 };
-  if (rhythm === "vtach" || rhythm === "pvc") return { prSec: 0.16, qrsSec: 0.16, qtSec: 0.42 };
+  if (rhythm === "vtach") return { prSec: 0.16, qrsSec: 0.16, qtSec: 0.42 };
   if (rhythm === "avb_3") return { prSec: 0.16, qrsSec: 0.12, qtSec: 0.42 };
   return { prSec: 0.16, qrsSec: 0.08, qtSec: 0.36 };
 };
@@ -140,6 +142,67 @@ export const buildRenderContext = (spec: NormalizedRhythmStripVisual): { rng: Rn
   const rng = mulberry32(spec.seed);
   const rngValues = [rng(), rng(), rng(), rng()];
   return { rng, rngValues };
+};
+
+const PVC_COUPLING = 0.6;
+const PVC_QRS_SEC = 0.16;
+
+// The sinus beat after the last PVC must end at least this far before the
+// strip end. Slot times accumulate R-R in floating point (100 bpm: 3.1500000000000004
+// against a 3.15 limit), so the comparison carries a tiny tolerance (FB01 #247 r3, R1).
+export const PVC_END_MARGIN_SEC = 0.2;
+export const PVC_SLOT_EPSILON_SEC = 1e-9;
+
+/**
+ * Sinus-slot indexes replaced by PVCs. A slot is eligible when it has a sinus
+ * beat before it and one after it inside the strip (so the premature timing
+ * and the compensatory pause are both visible). PVCs are spread evenly across
+ * the eligible slots and never adjacent (isolated, not couplets).
+ *
+ * The even-spread greedy pick is kept whenever it succeeds (promoted strips
+ * render unchanged). When it comes up short but a non-adjacent placement
+ * exists (e.g. 75 bpm, 6 s, 3 PVCs), a feasibility-aware fallback picks the
+ * non-adjacent set closest to the even-spread targets (FB01 #247 r2, R1).
+ */
+export const pvcSlotIndexes = (slots: readonly number[], rrSec: number, durationSec: number, count: number): number[] => {
+  const eligible = slots
+    .map((slotSec, index) => ({ slotSec, index }))
+    .filter(({ index, slotSec }) => index >= 1 && slotSec + rrSec <= durationSec - PVC_END_MARGIN_SEC + PVC_SLOT_EPSILON_SEC)
+    .map(({ index }) => index);
+  const targets: number[] = [];
+  const picked: number[] = [];
+  for (let k = 1; k <= count; k += 1) {
+    const target = Math.round((k * (eligible.length + 1)) / (count + 1)) - 1;
+    targets.push(eligible[target] ?? eligible[eligible.length - 1] ?? 0);
+    const candidates = [...eligible].sort((a, b) => Math.abs(a - eligible[target]) - Math.abs(b - eligible[target]) || a - b);
+    const choice = candidates.find((index) => picked.every((other) => Math.abs(other - index) >= 2));
+    if (choice !== undefined) picked.push(choice);
+  }
+  if (picked.length === count) return picked.sort((a, b) => a - b);
+
+  // Fallback: exhaustive search over non-adjacent ascending sets, scored by
+  // distance from the even-spread targets (ties -> earliest set).
+  let best: number[] | null = null;
+  let bestCost = Number.POSITIVE_INFINITY;
+  const walk = (start: number, chosen: number[]) => {
+    if (chosen.length === count) {
+      const cost = chosen.reduce((sum, index, k) => sum + Math.abs(index - targets[k]), 0);
+      if (cost < bestCost) {
+        bestCost = cost;
+        best = [...chosen];
+      }
+      return;
+    }
+    for (let i = start; i < eligible.length; i += 1) {
+      const index = eligible[i];
+      if (chosen.length > 0 && index - chosen[chosen.length - 1] < 2) continue;
+      chosen.push(index);
+      walk(i + 1, chosen);
+      chosen.pop();
+    }
+  };
+  walk(0, []);
+  return best ?? picked.sort((a, b) => a - b);
 };
 
 export const buildIntrinsicBeats = (spec: NormalizedRhythmStripVisual, rng: Rng): RhythmStripBeat[] => {
@@ -219,11 +282,21 @@ export const buildIntrinsicBeats = (spec: NormalizedRhythmStripVisual, rng: Rng)
   }
 
   if (spec.rhythm === "pvc") {
-    const ectopicSec = spec.durationSec / 2;
-    buildRegularRPeaks(spec.rateBpm, spec.durationSec, 0.75).forEach((rSec) => {
-      if (Math.abs(rSec - ectopicSec) > 0.55) pushSinusBeat(rSec);
+    // Underlying sinus beats keep a narrow QRS (spec.qrsSec applies to them).
+    // Each PVC replaces one sinus slot: it fires early, at PVC_COUPLING of the
+    // sinus R-R interval after the preceding sinus beat, and the next sinus
+    // beat stays on schedule, so a full compensatory pause follows.
+    const rrSec = 60 / spec.rateBpm;
+    const slots = buildRegularRPeaks(spec.rateBpm, spec.durationSec, 0.75);
+    const ectopicSlots = pvcSlotIndexes(slots, rrSec, spec.durationSec, spec.ectopicCount ?? 1);
+    slots.forEach((slotSec, index) => {
+      if (!ectopicSlots.includes(index)) {
+        pushSinusBeat(slotSec);
+        return;
+      }
+      const rSec = slots[index - 1] + rrSec * PVC_COUPLING;
+      beats.push({ rSec, tSec: rSec + 0.34, rAmpMv: 1.35, qrsSec: PVC_QRS_SEC, wide: true });
     });
-    beats.push({ rSec: ectopicSec, tSec: ectopicSec + 0.34, rAmpMv: 1.35, qrsSec: spec.qrsSec ?? 0.16, wide: true });
     return beats.sort((left, right) => left.rSec - right.rSec);
   }
 
@@ -326,6 +399,20 @@ const pacerSpikeMv = (timeSec: number, spec: NormalizedRhythmStripVisual) => {
   );
 };
 
+/** Unclamped trace voltage at one instant: the exact sum the renderer draws. */
+export const traceMvAt = (
+  timeSec: number,
+  spec: NormalizedRhythmStripVisual,
+  rngValues: readonly number[],
+  beats: readonly RhythmStripBeat[],
+) => {
+  let mv = rhythmBaselineMv(timeSec, spec, rngValues) + atrialPWaveMv(timeSec, spec) + pacerSpikeMv(timeSec, spec);
+  beats.forEach((beat) => {
+    mv += beatMvAt(timeSec, beat);
+  });
+  return mv;
+};
+
 const renderCalibrationPulse = (x: number, baselineY: number) => {
   const topY = baselineY - mvToPx(1);
   const width = secondsToPx(0.2);
@@ -348,10 +435,7 @@ export const renderRhythmStripSvg = (input: RhythmStripVisual): string => {
   const points: string[] = [];
 
   for (let timeSec = 0; timeSec <= spec.durationSec + sampleStepSec / 2; timeSec += sampleStepSec) {
-    let mv = rhythmBaselineMv(timeSec, spec, rngValues) + atrialPWaveMv(timeSec, spec) + pacerSpikeMv(timeSec, spec);
-    beats.forEach((beat) => {
-      mv += beatMvAt(timeSec, beat);
-    });
+    const mv = traceMvAt(timeSec, spec, rngValues, beats);
     const x = leftPadding + secondsToPx(timeSec);
     const y = baselineY - mvToPx(clamp(mv, -1.4, 1.7));
     points.push(`${fmt(x)},${fmt(y)}`);
@@ -429,6 +513,10 @@ const validateRhythmStrip = (spec: RhythmStripVisual): VisualError[] => {
   bounded(value.prSec, "prSec", 0.06, 0.4, "pr_out_of_range", errs);
   bounded(value.qrsSec, "qrsSec", 0.04, 0.24, "qrs_out_of_range", errs);
   bounded(value.qtSec, "qtSec", 0.16, 0.7, "qt_out_of_range", errs);
+  bounded(value.ectopicCount, "ectopicCount", 1, 3, "ectopic_count_out_of_range", errs, { integer: true });
+  if (value.ectopicCount !== undefined && rhythm !== "pvc") {
+    errs.push({ path: "ectopicCount", code: "ectopic_count_requires_pvc", message: "is only valid when rhythm is pvc" });
+  }
 
   if (value.pacer !== undefined) {
     if (!isRecord(value.pacer)) {
@@ -490,6 +578,19 @@ const validateRhythmStrip = (spec: RhythmStripVisual): VisualError[] => {
     }
   }
 
+  if (rhythm === "pvc") {
+    if (value.pacer !== undefined) {
+      errs.push({ path: "pacer", code: "pvc_pacer_unsupported", message: "PVC strips cannot carry a pacer; intrinsic PVCs and paced complexes are not modeled together" });
+    }
+    if (typeof value.qrsSec === "number" && value.qrsSec > PVC_SINUS_QRS_MAX_SEC) {
+      errs.push({ path: "qrsSec", code: "pvc_sinus_qrs_not_narrow", message: `sets the underlying sinus QRS and must be at most ${PVC_SINUS_QRS_MAX_SEC} s on a PVC strip` });
+    }
+    if (typeof value.rateBpm === "number" && value.rateBpm > PVC_MAX_RATE_BPM) {
+      errs.push({ path: "rateBpm", code: "pvc_rate_unsupported", message: `must be at most ${PVC_MAX_RATE_BPM} bpm on a PVC strip (above it the PVC T wave overlaps the next sinus beat)` });
+    }
+    if (errs.length === 0) errs.push(...pvcIntrinsicErrors(spec));
+  }
+
   if (value.calibrationPulse !== undefined && typeof value.calibrationPulse !== "boolean") {
     errs.push({ path: "calibrationPulse", code: "calibration_not_boolean", message: "must be a boolean" });
   }
@@ -504,8 +605,77 @@ const validateRhythmStrip = (spec: RhythmStripVisual): VisualError[] => {
   return errs;
 };
 
+/** Largest sinus QRS the PVC kind accepts: its underlying complexes must stay narrow. */
+export const PVC_SINUS_QRS_MAX_SEC = 0.1;
+/**
+ * Highest sinus rate the PVC model supports. Above it the fixed PVC T wave
+ * collides with the next sinus P/QRS (the sampled checks below fail from
+ * 124 bpm; a few higher rates pass only by coincidental overlap), so the
+ * ceiling is explicit.
+ */
+export const PVC_MAX_RATE_BPM = 120;
+/** Waveform floors that keep the documented PVC morphology visible on the drawn trace. */
+export const PVC_DISCORDANT_T_MAX_MV = -0.1;
+export const PVC_NEXT_P_MIN_MV = 0.08;
+export const PVC_PRECEDING_T_MIN_MV = 0.15;
+
+/**
+ * Intrinsic PVC checks shared by every carrier (question, rationale visual,
+ * case or stage exhibit) through the kind validator (FB01 #247 r2, R2/R3).
+ * Count: the strip must fit the requested isolated PVCs. Timing: each PVC is
+ * premature with a full compensatory pause. Morphology, sampled from the
+ * drawn trace itself: the PVC's T wave is visibly negative (discordant), the
+ * next sinus P wave is still visible, and the preceding sinus T wave is not
+ * swallowed by the PVC.
+ */
+export const pvcIntrinsicErrors = (spec: RhythmStripVisual): VisualError[] => {
+  const normalized = normalizeSpec(spec);
+  const { rng, rngValues } = buildRenderContext(normalized);
+  const beats = buildIntrinsicBeats(normalized, rng);
+  const rrSec = 60 / normalized.rateBpm;
+  const pvcs = beats.filter((beat) => beat.wide);
+  const errors: VisualError[] = [];
+  const push = (path: string, code: string, message: string) => {
+    if (!errors.some((error) => error.code === code)) errors.push({ path, code, message });
+  };
+  if (pvcs.length !== (normalized.ectopicCount ?? 1)) {
+    push("ectopicCount", "self_check_pvc_count_mismatch", `renders ${pvcs.length} PVCs; the strip is too short for the requested count`);
+  }
+  pvcs.forEach((pvc) => {
+    const index = beats.indexOf(pvc);
+    const before = beats[index - 1];
+    const after = beats[index + 1];
+    if (!before || before.wide || pvc.rSec - before.rSec > rrSec * 0.8) {
+      push("rhythm", "self_check_pvc_not_premature", "each PVC must follow a sinus beat early (coupling under 80% of R-R)");
+    }
+    if (!before || !after || after.wide || Math.abs(after.rSec - before.rSec - 2 * rrSec) > 0.01) {
+      push("rhythm", "self_check_pvc_no_compensatory_pause", "each PVC must be followed by a sinus beat after a full compensatory pause");
+    }
+    if (pvc.tSec !== undefined && traceMvAt(pvc.tSec, normalized, rngValues, beats) > PVC_DISCORDANT_T_MAX_MV) {
+      push("rateBpm", "pvc_discordant_t_lost", "the PVC T wave is not visibly opposite the QRS at this rate");
+    }
+    if (after?.pSec !== undefined && traceMvAt(after.pSec, normalized, rngValues, beats) < PVC_NEXT_P_MIN_MV) {
+      push("rateBpm", "pvc_next_p_obscured", "the sinus P wave after the PVC is hidden by the PVC T wave at this rate");
+    }
+    // The preceding sinus T must both peak before the PVC QRS begins (FB01 #247 r3,
+    // R2: at long QT its modeled center can fall on or after the PVC R, where the
+    // trace amplitude is the PVC's own upstroke) and stay visibly upright.
+    if (
+      before?.tSec !== undefined &&
+      !before.wide &&
+      (before.tSec >= pvc.rSec - pvc.qrsSec / 2 || traceMvAt(before.tSec, normalized, rngValues, beats) < PVC_PRECEDING_T_MIN_MV)
+    ) {
+      push("rateBpm", "pvc_on_preceding_t", "the PVC lands on the preceding sinus T wave at this rate");
+    }
+  });
+  return errors;
+};
+
 export const selfCheckRhythmStrip = (spec: RhythmStripVisual, question: unknown): VisualError[] => {
   const value = spec as unknown as Record<string, unknown>;
+  // Intrinsic PVC count/timing/morphology is enforced by validateRhythmStrip
+  // for every carrier; PVC strips cannot carry a pacer.
+  if (value.rhythm === "pvc") return [];
   if (value.pacer === undefined) return [];
   if (!isRecord(value.pacer)) return [];
 
@@ -629,6 +799,7 @@ const fixtures: VisualKindModule<RhythmStripVisual>["fixtures"] = {
     { kind: "rhythm_strip", rhythm: "vfib", rateBpm: 0, seed: 5 },
     { kind: "rhythm_strip", rhythm: "asystole", rateBpm: 0 },
     { kind: "rhythm_strip", rhythm: "aflutter", rateBpm: 75, atrialRateBpm: 300, conductionRatio: 4, caption: { en: "On admission", zh: "入院时" } },
+    { kind: "rhythm_strip", rhythm: "pvc", rateBpm: 70, durationSec: 6, seed: 7, qrsSec: 0.08, ectopicCount: 2 },
     {
       kind: "rhythm_strip",
       rhythm: "asystole",
@@ -659,6 +830,8 @@ const fixtures: VisualKindModule<RhythmStripVisual>["fixtures"] = {
     { spec: { kind: "rhythm_strip", rhythm: "sinus", rateBpm: 75, seed: 1.5 }, expectCode: "seed_out_of_range_not_integer" },
     { spec: { kind: "rhythm_strip", rhythm: "aflutter", rateBpm: 75, conductionRatio: 0 }, expectCode: "conduction_ratio_out_of_range" },
     { spec: { kind: "rhythm_strip", rhythm: "sinus", rateBpm: 75, prSec: 9 }, expectCode: "pr_out_of_range" },
+    { spec: { kind: "rhythm_strip", rhythm: "pvc", rateBpm: 75, ectopicCount: 4 }, expectCode: "ectopic_count_out_of_range" },
+    { spec: { kind: "rhythm_strip", rhythm: "sinus", rateBpm: 75, ectopicCount: 1 }, expectCode: "ectopic_count_requires_pvc" },
     { spec: { kind: "rhythm_strip", rhythm: "sinus", rateBpm: 75, calibrationPulse: "yes" }, expectCode: "calibration_not_boolean" },
     { spec: { kind: "rhythm_strip", rhythm: "sinus", rateBpm: 75, caption: { en: "" } }, expectCode: "caption_en_required" },
     { spec: { kind: "rhythm_strip", rhythm: "sinus", rateBpm: 75, caption: { en: "ok", zh: "" } }, expectCode: "caption_zh_empty" },

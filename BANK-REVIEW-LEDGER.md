@@ -7277,3 +7277,20 @@ Patch: [gpt r2](scripts/patches/2026-12-25-fb01-s28-ppe-r2-gpt.ts), 1 op, genera
 **Patches:** `scripts/patches/2026-12-27-fb01-topic-moves-*.ts`. **Evidence:** `docs/evidence/MAINT-2026-12-27-FB01-TOPIC-MOVES/`.
 
 **r2 (2026-12-27, Astra Pro RETURN at `a4dfecd`).** Scope is now **46 records, 60 metadata leaves**. Arthritis move deferred pending an owner taxonomy decision (base kept; hard-cases patch removed). cultural_eol_38 keeps base values. gemini_c2_02 → Psychosocial Integrity / Therapeutic Communication. Oxygen-cylinder duration → Physiological Adaptation / Respiratory & Infectious Disorders. Patches regenerated from base, census and vocabulary export regenerated. The r1 history "all PASS" claim is withdrawn: r2 history reaches all 46 records, ALL PASS, and reports the inherited `gemini_b7_04` grader exception (identical at base and head; separate fix).
+
+## MAINT-2026-12-27-FB01-PVC-STRIP: PVC strip redraw (s26 Q40) and rhythm_strip PVC timing fix
+
+**Date:** 2026-12-27. **Base:** `604054b50c32ad17529adc5f7d6183faaca1160a`. **Producer:** Claude (new wording flagged in the evidence README). **Authority:** Luke's held-item disposition #9, 2026-12-27 (new strip, U6 renderer fix, PVC name out of stem and caption, key stays potassium; also corrects the refeeding case strip). Draft only: needs a non-Claude review (renderer, visual certification, item wording) and Luke's merge clearance.
+
+- `rhythm_strip` renderer: PVCs now premature (60% R-R) with a full compensatory pause and narrow underlying sinus QRS; optional `ectopicCount` (pvc only, 1-3).
+- ekg_b4_mc_02: ectopicCount 2, neutral caption, stem/rationale/strategy rewritten so the strip must be read; key D (potassium) unchanged.
+- opus26_case_refeeding_syndrome_01 q3: visual ectopicCount 2 (spec only).
+- Parity: renderer-cause rebaseline (3 pvc strips) and content-cause rebaseline (2), receipts under `audit/visual-parity-rebaseline-2026-12-27T01-54-*`.
+
+**Patches:** [visual](scripts/patches/2026-12-27-fb01-pvc-strip-visual.ts), [claude](scripts/patches/2026-12-27-fb01-pvc-strip-claude.ts). **Evidence:** `docs/evidence/MAINT-2026-12-27-FB01-PVC-STRIP/`.
+
+**r2 (2026-12-27, Astra Pro RETURN `PR247_RETURN_0c105f5a` at `0c105f5`, R1–R4).** Renderer and evidence only; no bank change, the three accepted strips and all keys and text are unchanged, and promoted parity is unchanged (192 snapshots match the r1 rebaseline).
+- R1: `pvcSlotIndexes` keeps the even-spread pick when it succeeds and falls back to the nearest feasible non-adjacent placement when it comes up short (75 bpm/6 s/3 now renders PVCs at 1.23, 2.83, 4.43 s; 70/6/3 is still rejected). An exhaustive test over rates 20–120, durations 3–12 s and counts 1–3 finds no false rejection or false accept.
+- R2: PVC strips are capped at 120 bpm (`pvc_rate_unsupported`), the underlying sinus `qrsSec` must be ≤ 0.10 s (`pvc_sinus_qrs_not_narrow`), and the validator samples the drawn trace: PVC T visibly negative, next sinus P visible, preceding sinus T upright. Waveform regressions read the SVG polyline itself (R, discordant T, no P before the PVC, next P, preceding T).
+- R3: the PVC count/timing/morphology checks moved from `selfCheck` into the kind validator, so question visuals, rationale visuals and case and stage exhibits all enforce them; a PVC strip can no longer carry a pacer (`pvc_pacer_unsupported`). Tests cover every carrier through `validateVisual` and `validateBankObject`.
+- R4: the history checker now uses production `getCorrectAnswer`, recurses into case parts (key, option order, per-part exhaustive scoring) and runs to completion: ALL PASS (44), including the refeeding case.
