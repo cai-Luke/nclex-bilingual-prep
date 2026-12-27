@@ -540,6 +540,14 @@ export const buildLabTrendPresentationModel = (spec: LabTrendSpec): LabTrendPres
 const colorForLabStyleRole = (role: LabTrendLegendEntry["colorRole"]): string =>
   role === "green" ? "#047857" : "#2563eb";
 
+export const NORMALIZED_NOTE = "Lines show % change from each first value; measured values are in the table.";
+
+export const normalizedLegendLabel = (label: string): string => `${label} (% change)`;
+
+/** Accessible name of a normalized-chart legend button: the visible legend text first, then the measured unit. */
+export const normalizedLegendAccessibleName = (entry: Pick<LabTrendLegendEntry, "label" | "unit">): string =>
+  `${normalizedLegendLabel(entry.label)} — emphasize trend / 突出显示百分比变化趋势 — measured values / 实测值 ${formatLabTrendLabelWithUnit(entry.label, entry.unit)}`;
+
 export const renderNormalizedLabTrendSvg = (model: NormalizedLabTrendPresentationModel): string => {
   const layout = LAB_TREND_PRESENTATION_LAYOUT;
   const plotWidth = layout.plotRight - layout.plotLeft;
@@ -597,10 +605,15 @@ export const renderNormalizedLabTrendSvg = (model: NormalizedLabTrendPresentatio
       entry.dashed
         ? `<rect x="${fmt(x + 7)}" y="${fmt(y - 3)}" width="6" height="6" transform="rotate(45 ${fmt(x + 10)} ${fmt(y)})" fill="#ffffff" stroke="${color}" stroke-width="1.5"/>`
         : `<circle cx="${fmt(x + 10)}" cy="${fmt(y)}" r="3" fill="#ffffff" stroke="${color}" stroke-width="1.5"/>`,
-      `<text x="${fmt(x + 28)}" y="${fmt(y + 4)}" font-family="sans-serif" font-size="12" fill="#334155" text-anchor="start">${escapeXml(formatLabTrendLabelWithUnit(entry.label, entry.unit))}</text>`,
+      `<text x="${fmt(x + 28)}" y="${fmt(y + 4)}" font-family="sans-serif" font-size="12" fill="#334155" text-anchor="start">${escapeXml(normalizedLegendLabel(entry.label))}</text>`,
       `</g>`,
     ].join("\n"));
   });
+
+  // FB01 U9: the y-axis is percent change, so the legend must not carry the
+  // analyte's absolute unit (mg/dL, mEq/L ...). Units stay in the readout,
+  // the table and the legend buttons' accessible names.
+  elements.push(`<text x="${fmt(layout.legendLeft)}" y="${fmt(layout.legendTop + 38)}" font-family="sans-serif" font-size="11" fill="#64748b" text-anchor="start" data-role="normalized-note">${escapeXml(NORMALIZED_NOTE)}</text>`);
 
   model.timepoints.forEach((timepoint, index) => {
     const x = pointXs[index];
