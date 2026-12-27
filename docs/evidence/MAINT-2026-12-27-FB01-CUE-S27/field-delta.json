@@ -1,0 +1,560 @@
+[
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_canonical_fib_fundal_height_100",
+  "path": [
+   "stem",
+   "en"
+  ],
+  "before": "A pregnant client is 28 weeks' gestation. Beginning in midpregnancy, fundal height in centimeters usually approximates gestational age in weeks. About how many centimeters would the nurse expect?",
+  "after": "At a routine visit, a client with an uncomplicated singleton pregnancy is 28 weeks pregnant. What approximate fundal height in centimeters would the nurse expect?"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_canonical_fib_fundal_height_100",
+  "path": [
+   "stem",
+   "zh"
+  ],
+  "before": "一位孕妇孕 28 周。妊娠中期以后，宫底高度（厘米）通常约等于孕周。护士预期约为多少厘米？",
+  "after": "一名孕 28 周、无并发症的单胎妊娠孕妇接受常规产检。护士预计其宫底高度约为多少厘米？"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_2026_07_03_1344_t1_05",
+  "path": [
+   "clozeStem",
+   "en"
+  ],
+  "before": "The nurse should plan for a total first-24-hour fluid volume of {{1}} and recognize that the first-half timing begins at {{2}}.",
+  "after": "The estimated volume for the first 24 hours is {{1}}. The 8-hour window for giving the first half starts at {{2}}."
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_2026_07_03_1344_t1_05",
+  "path": [
+   "clozeStem",
+   "zh"
+  ],
+  "before": "护士应计划首24小时总补液量为 {{1}}，并认识到前一半液体的计时从 {{2}} 开始。",
+  "after": "首 24 小时的估算补液总量为{{1}}。输入前一半液体的 8 小时时段起点为{{2}}。"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_2026_07_03_1344_t1_05",
+  "path": [
+   "rationale",
+   "byChoice",
+   1,
+   "en"
+  ],
+  "before": "The second dropdown asks when the first-half clock starts; the stem states it starts at burn injury.",
+  "after": "The first 8-hour window begins at the time of injury, 1400. An hour has already elapsed at arrival."
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_2026_07_03_1344_t1_05",
+  "path": [
+   "rationale",
+   "byChoice",
+   1,
+   "zh"
+  ],
+  "before": "第二个下拉空询问前一半液体的计时起点；题干说明从烧伤发生时开始。",
+  "after": "最初 8 小时的时间窗从受伤时的 1400 开始。到院时已经过去 1 小时。"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_2026_07_03_1344_t1_05",
+  "path": [
+   "stem",
+   "en"
+  ],
+  "before": "An adult client weighing 70 kg has partial-thickness and full-thickness burns over 30% total body surface area. The burns occurred at 1400, and the client arrives at 1500. The provider's order says: use the traditional Parkland formula, 4 mL lactated Ringer's x kg body weight x percent TBSA burned; give half of the calculated volume during the first 8 hours from the time of burn injury and the rest over the next 16 hours.",
+  "after": "A 70 kg adult has partial-thickness and full-thickness burns involving a total of 30% of the total body surface area (TBSA). The burns occurred at 1400 and the client arrives at 1500. The order specifies the traditional Parkland formula for the first 24 hours, using 4 mL of lactated Ringer’s solution per kg per percent TBSA burned."
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_2026_07_03_1344_t1_05",
+  "path": [
+   "stem",
+   "zh"
+  ],
+  "before": "一名体重70 kg的成人患者有占体表总面积30%的浅二度及深度烧伤。烧伤发生于1400，患者1500到达。医嘱写明：使用传统Parkland公式，乳酸林格液4 mL x 体重kg x 烧伤TBSA百分比；从烧伤发生时间起前8小时给予计算总量的一半，其余在接下来的16小时给予。",
+  "after": "一名体重 70 kg 的成人患者，部分厚度烧伤（Ⅱ度）及全层烧伤（Ⅲ度）的面积合计占体表总面积（TBSA）的 30%。患者于 1400 烧伤，1500 到院。医嘱要求按传统 Parkland 公式计算首 24 小时乳酸林格液的用量，即每千克体重、每 1% 烧伤面积给予 4 mL。"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_2026_07_03_1344_t1_05",
+  "path": [
+   "testTakingStrategy",
+   "en"
+  ],
+  "before": "For burn calculations, read the formula and timing rule in the stem before calculating.",
+  "after": "Keep the total 24-hour estimate separate from the first half of the volume. Use the injury time to determine how much of the first interval remains."
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_2026_07_03_1344_t1_05",
+  "path": [
+   "testTakingStrategy",
+   "zh"
+  ],
+  "before": "做烧伤计算题时，先阅读题干中的公式和计时规则，再进行计算。",
+  "after": "区分首 24 小时估算总量和前一半液体量。根据受伤时间判断第一个补液时段还剩多久。"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_balance3_2026_07_16_hl_conflict_resolution_07",
+  "path": [
+   "highlight",
+   "segments",
+   1,
+   "en"
+  ],
+  "before": "“Thank you for telling me; I want to understand what happened.",
+  "after": "“Thank you for telling me. I want to understand what happened.”"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_balance3_2026_07_16_hl_conflict_resolution_07",
+  "path": [
+   "highlight",
+   "segments",
+   1,
+   "zh"
+  ],
+  "before": "“谢谢你告诉我；我想了解当时发生了什么。",
+  "after": "“谢谢你告诉我。我想了解当时发生了什么。”"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_balance3_2026_07_16_hl_conflict_resolution_07",
+  "path": [
+   "highlight",
+   "segments",
+   2,
+   "en"
+  ],
+  "before": "I hear that my interruptions kept your assessment from reaching the team.",
+  "after": "“I hear that my interruptions kept your assessment from reaching the team.”"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_balance3_2026_07_16_hl_conflict_resolution_07",
+  "path": [
+   "highlight",
+   "segments",
+   2,
+   "zh"
+  ],
+  "before": "我听到的是，我的打断使你的评估没有传达给团队。",
+  "after": "“我明白了，我打断了你，导致团队没听到你的评估结果。”"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_balance3_2026_07_16_hl_conflict_resolution_07",
+  "path": [
+   "highlight",
+   "segments",
+   3,
+   "en"
+  ],
+  "before": "At the next debrief, I will pause and ask whether you have finished before I respond.”",
+  "after": "“At the next debrief, I will pause and ask whether you have finished before I respond.”"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_balance3_2026_07_16_hl_conflict_resolution_07",
+  "path": [
+   "highlight",
+   "segments",
+   3,
+   "zh"
+  ],
+  "before": "下次复盘时，我会先停下来确认你已经说完，再作回应。”",
+  "after": "“下次复盘时，我会先停下来确认你已经说完，再作回应。”"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_balance5_2026_07_16_hl_intrapartum_fetal_monitoring_18",
+  "path": [
+   "highlight",
+   "segments",
+   0,
+   "en"
+  ],
+  "before": "The external “fetal” rate is 92/min.",
+  "after": "The external monitor displays a rate of 92/min."
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_balance5_2026_07_16_hl_intrapartum_fetal_monitoring_18",
+  "path": [
+   "highlight",
+   "segments",
+   0,
+   "zh"
+  ],
+  "before": "外部监护仪显示的“胎心率”为 92 次/分。",
+  "after": "外部监护仪显示心率为 92 次/分。"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_balance5_2026_07_16_hl_intrapartum_fetal_monitoring_18",
+  "path": [
+   "rationale",
+   "byChoice",
+   0,
+   "en"
+  ],
+  "before": "A rate of 92/min is low for a fetal baseline and therefore requires verification, but it is not diagnostic until signal identity is confirmed.",
+  "after": "The displayed 92/min is the value to compare with the simultaneous maternal pulse. This reading alone cannot identify whose heartbeat is recorded."
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_balance5_2026_07_16_hl_intrapartum_fetal_monitoring_18",
+  "path": [
+   "rationale",
+   "byChoice",
+   0,
+   "zh"
+  ],
+  "before": "92 次/分对胎儿基线偏低，因此需要核实，但在确认信号身份前不能据此诊断。",
+  "after": "应将监护仪显示的 92 次/分与同时测得的母体脉搏比较。仅凭这一读数不能确定记录的是谁的心率。"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_balance5_2026_07_16_hl_intrapartum_fetal_monitoring_18",
+  "path": [
+   "stem",
+   "en"
+  ],
+  "before": "During second-stage labor, the external monitor displays a “fetal” rate of 92/min. Highlight the cues and actions that support suspected maternal-heart-rate artifact and verification of signal identity before diagnosing fetal bradycardia.",
+  "after": "During the second stage of labor, a nurse reviews the external monitor. Highlight the observations that together raise concern about the source of the displayed heart rate and the actions that help verify it."
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_balance5_2026_07_16_hl_intrapartum_fetal_monitoring_18",
+  "path": [
+   "stem",
+   "zh"
+  ],
+  "before": "在第二产程中，外部监护仪显示“胎心率”为 92 次/分。请标出支持怀疑母体心率伪差的线索，以及在诊断胎儿心动过缓前用于核实信号身份的行动。",
+  "after": "第二产程中，护士正在查看外部监护仪。请标出结合起来提示需要核实所示心率来源的观察结果，以及有助于核实来源的措施。"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_balance5_2026_07_16_hl_intrapartum_fetal_monitoring_18",
+  "path": [
+   "testTakingStrategy",
+   "en"
+  ],
+  "before": "When fetal and maternal rates match, verify whose heart rate is being recorded before interpreting the fetal category or escalating delivery.",
+  "after": "Verify the signal promptly while assessing fetal well-being. Obtain urgent obstetric or senior midwifery review if the rates cannot be distinguished or a fetal heartbeat cannot be detected."
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_balance5_2026_07_16_hl_intrapartum_fetal_monitoring_18",
+  "path": [
+   "testTakingStrategy",
+   "zh"
+  ],
+  "before": "当胎心率与母体心率相同时，应先确认记录的是谁的心率，再解释胎儿监护类别或升级分娩处理。",
+  "after": "应在评估胎儿状况的同时迅速核实信号来源。若仍无法区分两种心率或未能探及胎心，应立即请产科医师或资深助产士评估。"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_format11c_microcytic_anemia_localization",
+  "path": [
+   "clozeStem",
+   "en"
+  ],
+  "before": "Record A is most consistent with {{1}}. Record B supports a screening pattern of {{2}}. When definitive confirmation of Record B is required, the next diagnostic step is {{3}}.",
+  "after": "Record A is most consistent with {{1}}. Record B most strongly suggests {{2}}. If a definitive diagnosis is needed for Record B, the next step is {{3}}."
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_format11c_microcytic_anemia_localization",
+  "path": [
+   "clozeStem",
+   "zh"
+  ],
+  "before": "记录 A 最符合{{1}}。记录 B 支持{{2}}的筛查模式。记录 B 需要确定性确认时，下一路径是{{3}}。",
+  "after": "记录 A 最符合{{1}}。记录 B 的检查结果最支持{{2}}。若需进一步明确记录 B 的诊断，下一步应{{3}}。"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_format11c_microcytic_anemia_localization",
+  "path": [
+   "dropdowns",
+   2,
+   "options",
+   0,
+   "en"
+  ],
+  "before": "empiric iron replacement without further evaluation",
+  "after": "an empiric trial of iron without evaluating the hemoglobin pattern"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_format11c_microcytic_anemia_localization",
+  "path": [
+   "dropdowns",
+   2,
+   "options",
+   0,
+   "zh"
+  ],
+  "before": "不再评估，直接经验性补铁",
+  "after": "直接试用铁剂，不评估血红蛋白组成"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_format11c_microcytic_anemia_localization",
+  "path": [
+   "dropdowns",
+   2,
+   "options",
+   1,
+   "en"
+  ],
+  "before": "confirmatory hemoglobinopathy evaluation with molecular testing and genetic counseling as appropriate",
+  "after": "hemoglobinopathy evaluation with molecular testing and genetic counseling as appropriate"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_format11c_microcytic_anemia_localization",
+  "path": [
+   "dropdowns",
+   2,
+   "options",
+   1,
+   "zh"
+  ],
+  "before": "按需要进行确认性血红蛋白病评估、分子检测和遗传咨询",
+  "after": "进行血红蛋白病评估，并视需要安排分子检测和遗传咨询"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_format11c_microcytic_anemia_localization",
+  "path": [
+   "dropdowns",
+   2,
+   "options",
+   2,
+   "en"
+  ],
+  "before": "no further testing because the screening pattern is already a final genetic diagnosis",
+  "after": "routine observation without additional diagnostic testing"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_format11c_microcytic_anemia_localization",
+  "path": [
+   "dropdowns",
+   2,
+   "options",
+   2,
+   "zh"
+  ],
+  "before": "无需进一步检测，因为筛查模式已是最终遗传诊断",
+  "after": "仅作常规观察，不再进行其他诊断性检查"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_format11c_microcytic_anemia_localization",
+  "path": [
+   "rationale",
+   "byChoice",
+   2,
+   "en"
+  ],
+  "before": "For Record C, confirmatory hemoglobinopathy evaluation and molecular testing are the appropriate next steps when needed; empiric iron ignores preserved stores, and no further evaluation would overstate a screening result.",
+  "after": "For Record B, a hemoglobinopathy evaluation can guide targeted genetic confirmation and counseling when needed. Iron deficiency is not established. Observation alone cannot supply the requested definitive diagnosis."
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_format11c_microcytic_anemia_localization",
+  "path": [
+   "rationale",
+   "byChoice",
+   2,
+   "zh"
+  ],
+  "before": "记录 C 中，需要时应进入确认性血红蛋白病和分子检测路径；经验性补铁忽视铁储备正常，而不再评估会夸大筛查结果。",
+  "after": "对于记录 B，应评估血红蛋白病，必要时据此安排针对性的遗传学确证和遗传咨询。现有结果不支持缺铁，仅观察也无法满足明确诊断的要求。"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_format11c_microcytic_anemia_localization",
+  "path": [
+   "rationale",
+   "correct",
+   "en"
+  ],
+  "before": "Record A has depleted iron stores, high binding capacity, and very low transferrin saturation without an inflammatory confounder, supporting iron-deficiency anemia. Record B has marked microcytosis with a relatively high RBC count, preserved ferritin, and elevated HbA2, supporting a beta-thalassemia-trait screening pattern rather than iron deficiency or anemia of chronic inflammation. When definitive confirmation is needed, the next step is a hemoglobinopathy evaluation with confirmatory molecular testing and genetic counseling as appropriate, not empiric iron or a final genetic label from the screen alone.",
+  "after": "Record A shows depleted iron stores, high TIBC and low transferrin saturation, supporting iron-deficiency anemia. Marked microcytosis, a relatively high RBC count, preserved ferritin and elevated HbA2 in Record B suggest beta-thalassemia trait. If a definitive diagnosis is needed, review the hemoglobin studies and arrange targeted molecular testing and genetic counseling as appropriate. These findings alone do not establish a specific genotype or an indication for iron therapy in Record B."
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_format11c_microcytic_anemia_localization",
+  "path": [
+   "rationale",
+   "correct",
+   "zh"
+  ],
+  "before": "记录 A 显示铁储备耗竭、结合能力升高及转铁蛋白饱和度极低，且无炎症干扰，支持缺铁性贫血。记录 B 显示明显小细胞性改变、红细胞计数相对较高、铁蛋白保留及 HbA2 升高，支持 β 地中海贫血携带者筛查模式，而不是缺铁或慢性炎症性贫血。需要确定性确认时，下一路径是血红蛋白病评估，并按需要进行确认性分子检测和遗传咨询，而不是经验性补铁或仅凭筛查直接作最终遗传诊断。",
+  "after": "记录 A 显示铁储备耗竭、总铁结合力升高、转铁蛋白饱和度降低，支持缺铁性贫血。记录 B 显示红细胞体积明显偏小、红细胞计数相对较高、铁蛋白未降低且 HbA2 升高，提示 β 地中海贫血携带状态。如需明确诊断，应复核血红蛋白相关检查结果，并视具体情况安排针对性分子检测和遗传咨询。仅凭记录 B 的结果无法确定具体基因型，也没有充分依据给予铁剂。"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_format11c_microcytic_anemia_localization",
+  "path": [
+   "stem",
+   "en"
+  ],
+  "before": "Interpret three bounded laboratory records. Record A: hemoglobin 9.4 g/dL, MCV 70 fL, ferritin 7 ng/mL, TIBC 472 µg/dL, transferrin saturation 5%, and CRP normal. Record B: hemoglobin 11.2 g/dL, MCV 65 fL, RBC count 6.1 million/mm³, ferritin 92 ng/mL, CRP normal, and HbA2 5.3%. Record C asks for the next diagnostic step to confirm the pattern in Record B; do not treat the screening pattern as a final genetic diagnosis.",
+  "after": "Review two laboratory records. Record A shows hemoglobin 9.4 g/dL, MCV 70 fL, ferritin 7 ng/mL, TIBC 472 µg/dL, transferrin saturation 5% and normal CRP. Record B shows hemoglobin 11.2 g/dL, MCV 65 fL, RBC count 6.1 million/mm³, ferritin 92 ng/mL, normal CRP and HbA2 5.3%."
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_format11c_microcytic_anemia_localization",
+  "path": [
+   "stem",
+   "zh"
+  ],
+  "before": "解释三项限定实验室记录。记录 A：血红蛋白 9.4 g/dL，MCV 70 fL，铁蛋白 7 ng/mL，TIBC 472 µg/dL，转铁蛋白饱和度 5%，CRP 正常。记录 B：血红蛋白 11.2 g/dL，MCV 65 fL，红细胞计数 610 万/mm³，铁蛋白 92 ng/mL，CRP 正常，HbA2 5.3%。记录 C 要求为记录 B 选择下一步确认路径；不要把筛查模式当作最终遗传诊断。",
+  "after": "请查看两份检验记录。记录 A 显示血红蛋白 9.4 g/dL，MCV 70 fL，铁蛋白 7 ng/mL，TIBC 472 µg/dL，转铁蛋白饱和度 5%，CRP 正常。记录 B 显示血红蛋白 11.2 g/dL，MCV 65 fL，红细胞计数 610 万/mm³，铁蛋白 92 ng/mL，CRP 正常，HbA2 5.3%。"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_format11c_microcytic_anemia_localization",
+  "path": [
+   "testTakingStrategy",
+   "en"
+  ],
+  "before": "Separate iron-store interpretation from hemoglobinopathy pattern recognition. Ferritin must be read with inflammation, while RBC count and HbA2 point toward hemoglobinopathy evaluation.",
+  "after": "Interpret ferritin with inflammatory markers and iron studies. Use the RBC count and HbA2 to decide whether hemoglobinopathy evaluation is appropriate."
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_format11c_microcytic_anemia_localization",
+  "path": [
+   "testTakingStrategy",
+   "zh"
+  ],
+  "before": "把铁储备解释与血红蛋白病模式识别分开。铁蛋白必须结合炎症判断，而红细胞计数和 HbA2 指向另一条路径。",
+  "after": "结合炎症指标及铁代谢检查结果解读铁蛋白，并根据红细胞计数和 HbA2 判断是否需要评估血红蛋白病。"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_format15_meningococcemia_cues_highlight",
+  "path": [
+   "rationale",
+   "byChoice",
+   0,
+   "en"
+  ],
+  "before": "Correct: abrupt high fever with new systemic illness supports an invasive bloodstream infection.",
+  "after": "Abrupt high fever with marked lethargy supports severe systemic illness when considered with the shock and rash findings."
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_format15_meningococcemia_cues_highlight",
+  "path": [
+   "rationale",
+   "byChoice",
+   0,
+   "zh"
+  ],
+  "before": "正确：突发高热伴新发全身不适支持侵袭性血流感染。",
+  "after": "结合休克和皮疹表现，突发高热伴明显嗜睡提示严重的全身性疾病。"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_format15_meningococcemia_cues_highlight",
+  "path": [
+   "rationale",
+   "byChoice",
+   4,
+   "en"
+  ],
+  "before": "Incorrect: a fading blanching maculopapular rash is outside the nonblanching petechial-purpuric selection rule.",
+  "after": "The older, fading rash is less supportive than the new spreading purpura. A blanching rash alone cannot exclude meningococcal disease."
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_format15_meningococcemia_cues_highlight",
+  "path": [
+   "rationale",
+   "byChoice",
+   4,
+   "zh"
+  ],
+  "before": "错误：正在消退且按压褪色的斑丘疹不属于按压不褪色的瘀点-紫癜性选择规则。",
+  "after": "较早出现、正在消退的皮疹不如新发且扩展的紫癜有提示意义。不能仅因皮疹按压褪色就排除脑膜炎球菌病。"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_format15_meningococcemia_cues_highlight",
+  "path": [
+   "rationale",
+   "correct",
+   "en"
+  ],
+  "before": "Abrupt fever/systemic illness, hypotension with poor perfusion, and a rapidly spreading nonblanching petechial-purpuric rash form the meningococcemia evidence set. Neck stiffness alone points toward meningitis rather than proving bloodstream sepsis, a blanching maculopapular eruption fits a benign exanthem, and historical stable perfusion does not describe the current deterioration.",
+  "after": "Abrupt high fever with marked lethargy, hypotension with poor perfusion and a rapidly spreading nonblanching rash together suggest meningococcemia with shock. Meningitis may coexist. The resolving rash and last month’s measurements do not account for the current deterioration."
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_format15_meningococcemia_cues_highlight",
+  "path": [
+   "rationale",
+   "correct",
+   "zh"
+  ],
+  "before": "突发高热和全身不适、低血压伴灌注不良，以及迅速扩展且按压不褪色的瘀点-紫癜性皮疹，共同构成脑膜炎球菌血症的证据组合。单独的颈项强直更提示脑膜炎，不能证明血流感染性脓毒症；按压褪色的斑丘疹更符合良性病毒性皮疹；既往灌注稳定不能说明当前病情恶化。",
+  "after": "突发高热伴明显嗜睡、低血压伴灌注不良，以及迅速扩展且按压不褪色的皮疹，三者结合提示脑膜炎球菌血症伴休克。患者也可能同时发生脑膜炎。正在消退的皮疹及上月的测量结果无法解释当前病情恶化。"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_format15_meningococcemia_cues_highlight",
+  "path": [
+   "stem",
+   "en"
+  ],
+  "before": "An acutely ill adolescent is being evaluated for invasive meningococcal disease. Highlight the 3 current findings that specifically support the bloodstream-infection/sepsis-plus-rash pattern rather than isolated meningitis, a benign viral exanthem, or historical normal findings.",
+  "after": "An acutely ill adolescent is being evaluated for invasive meningococcal disease. Highlight the 3 findings that, taken together, most strongly suggest meningococcemia with shock."
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_format15_meningococcemia_cues_highlight",
+  "path": [
+   "stem",
+   "zh"
+  ],
+  "before": "一名急性起病的青少年正在接受侵袭性脑膜炎球菌病评估。请标出 3 项当前发现：这些发现特异性支持血流感染所致的脓毒症合并皮疹模式，而不是单纯脑膜炎、良性病毒性皮疹或既往正常结果。",
+  "after": "一名急性起病的青少年正在接受侵袭性脑膜炎球菌病评估。请标出结合起来最提示脑膜炎球菌血症伴休克的 3 项发现。"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_format15_meningococcemia_cues_highlight",
+  "path": [
+   "testTakingStrategy",
+   "en"
+  ],
+  "before": "Choose one systemic-illness cue, one shock/perfusion cue, and the nonblanching hemorrhagic rash; leave isolated meningitis, benign-rash, and historical normal findings unselected.",
+  "after": "Compare timing, perfusion and rash evolution. Interpret the findings together and recognize that meningitis and bloodstream infection can coexist."
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_format15_meningococcemia_cues_highlight",
+  "path": [
+   "testTakingStrategy",
+   "zh"
+  ],
+  "before": "选择一项全身感染线索、一项休克/灌注线索和按压不褪色的出血性皮疹；不要选择单纯脑膜炎、良性皮疹或既往正常发现。",
+  "after": "结合发病时间、灌注情况和皮疹演变判断病情。脑膜炎和血流感染可以同时发生。"
+ }
+]
