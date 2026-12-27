@@ -7256,3 +7256,13 @@ Patch: [gpt r2](scripts/patches/2026-12-25-fb01-s28-ppe-r2-gpt.ts), 1 op, genera
 **Patches:** [gemini](scripts/patches/2026-12-27-fb01-cue-rest-gemini.ts), [gpt](scripts/patches/2026-12-27-fb01-cue-rest-gpt.ts), [hard-cases](scripts/patches/2026-12-27-fb01-cue-rest-hard-cases.ts). **Evidence:** `docs/evidence/MAINT-2026-12-27-FB01-CUE-REST/`.
 
 **r2 (2026-12-27, Astra Pro RETURN at `b943262`).** Reviewer's exact EN/ZH: Q17 D1 feedback (no unsafe allergy exclusion), Q52 stem facts (timing, alertness, hypertension, actual nicardipine order) with drug-name echo removed from A2/P1, Q23 GBS name removed from the steroid distractor and the three condition explanations rewritten, plus the recommended feedback clarifications. Q39 and Q25 accepted and untouched. Patches [gpt r2](scripts/patches/2026-12-27-fb01-cue-rest-r2-gpt.ts), [hard-cases r2](scripts/patches/2026-12-27-fb01-cue-rest-r2-hard-cases.ts). History ALL PASS.
+
+## MAINT-2026-12-27-FB01-SMALL-REWRITES: Astra-worded small rewrites (s26 Q31 heat/cold, s26 Q53 SMART)
+
+**Date:** 2026-12-27. **Base:** `604054b50c32ad17529adc5f7d6183faaca1160a`. **Producer:** Claude, transcribing Astra Pro's S26 adjudication (R8.4, M10, C7) exactly. **Authority:** Luke's #20 housekeeping approval, 2026-12-27 (docket v4 items 11 and 14). Draft only: needs a non-Claude exact-head review and Luke's merge clearance. Keys and acceptable lists unchanged.
+
+- gen_bcc_batch2_5 (stem instruction, rows r2/r4, strategy); gpt_gap_2026_06_10_fib_smart_goal_09 (stem question, blank prompt).
+
+**Patches:** [gemini](scripts/patches/2026-12-27-fb01-small-rewrites-gemini.ts), [gpt](scripts/patches/2026-12-27-fb01-small-rewrites-gpt.ts). **Evidence:** `docs/evidence/MAINT-2026-12-27-FB01-SMALL-REWRITES/`.
+
+**r2 (2026-12-27, Astra Pro RETURN at `b15e307`).** Q31 stem EN/ZH replaced with the reviewer's exact text (common objective: short-term symptom relief); fingerprint 1c7dce8ab7512075 as the reviewer predicted. Q53 accepted and untouched. [gemini r2 patch](scripts/patches/2026-12-27-fb01-small-rewrites-r2-gemini.ts). History ALL PASS.
