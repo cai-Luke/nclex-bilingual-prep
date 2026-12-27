@@ -66,7 +66,7 @@ assert(hash(svgA) === "02e09fc20a0d7e03435553534041a50c20d6937a90bfee1fbbf9673d1
 // corner covers width / 72 SVG units there. Both band labels must sit at least
 // that far from the side edges, for promoted lengths and long valid strips.
 for (const durationSec of [10, 15, 20, 30, 40, 45, 60]) {
-  const svg = renderCapnographySvg({ kind: "capnography", pattern: "rosc", etco2: 45, respiratoryRate: 10, durationSec, rosc: { atSec: durationSec / 2, lowEtco2: 15, highEtco2: 45 } } as CapnographySpec);
+  const svg = renderCapnographySvg({ kind: "capnography", pattern: "rosc", etco2: 45, respiratoryRate: 10, durationSec, rosc: { stepAtSec: durationSec / 2, lowEtco2: 15, highEtco2: 45 } } as CapnographySpec);
   const width = Number(svg.match(/viewBox="0 0 ([\d.]+) /)![1]);
   const corner = width / 72;
   const unitX = Number(svg.match(/<text x="([\d.]+)"[^>]*text-anchor="start">mmHg<\/text>/)![1]);
