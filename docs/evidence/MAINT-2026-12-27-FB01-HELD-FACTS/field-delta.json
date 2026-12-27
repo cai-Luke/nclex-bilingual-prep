@@ -77,7 +77,7 @@
    "en"
   ],
   "before": "A hematocrit of 32% is below the normal range (approx 37-52%) and could signal bleeding.",
-  "after": "An unexpected fall to 32% from a previously normal baseline is below the normal range (approx 37–52%) and could signal bleeding."
+  "after": "An unexpected fall in hematocrit to 32% from a previously normal baseline may indicate occult bleeding and warrants prompt assessment."
  },
  {
   "bank": "gemini-canonical.json",
@@ -89,7 +89,7 @@
    "zh"
   ],
   "before": "红细胞压积 32% 低于正常范围（约 37-52%），可能预示出血。",
-  "after": "红细胞压积从既往正常水平意外下降至 32%，低于正常范围（约 37-52%），可能预示出血。"
+  "after": "红细胞压积从既往正常水平意外降至 32%，可能提示隐匿性出血，需立即评估。"
  },
  {
   "bank": "gemini-canonical.json",
@@ -121,7 +121,7 @@
    "en"
   ],
   "before": "A nurse is reviewing the laboratory results of a client receiving heparin via continuous IV infusion for a pulmonary embolism. Which of the following results should the nurse report to the provider? Select all that apply.",
-  "after": "A nurse is reviewing the laboratory results of a client receiving heparin via continuous IV infusion for a pulmonary embolism. The facility's therapeutic aPTT target for this infusion is 60–80 seconds. Which of the following results should the nurse report to the provider? Select all that apply."
+  "after": "A nurse is reviewing the laboratory results of a client receiving heparin via continuous IV infusion for a pulmonary embolism. The facility's therapeutic aPTT target for this infusion is 60–80 seconds. Which results should the nurse highlight in an urgent update to the provider about the safety of this infusion? Select all that apply."
  },
  {
   "bank": "gemini-canonical.json",
@@ -131,7 +131,7 @@
    "zh"
   ],
   "before": "护士正在查看一名因肺栓塞接受肝素持续静脉输注患者的实验室检查结果。护士应向医生汇报以下哪些结果？（多项选择）",
-  "after": "护士正在查看一名因肺栓塞接受肝素持续静脉输注患者的实验室检查结果。本机构规定此次肝素输注的治疗目标aPTT为60–80秒。护士应向医生汇报以下哪些结果？（多项选择）"
+  "after": "护士正在查看一名因肺栓塞接受肝素持续静脉输注患者的实验室检查结果。本机构规定此次肝素输注的治疗目标aPTT为60–80秒。护士就此次输注的安全性向医生作紧急汇报时，应重点报告以下哪些结果？（多项选择）"
  },
  {
   "bank": "gemini-canonical.json",
@@ -647,11 +647,33 @@
   "bank": "gpt-canonical.json",
   "id": "gpt_deepen_2026_06_23_bow_01",
   "path": [
+   "rationale",
+   "correct",
+   "en"
+  ],
+  "before": "The ABG shows acidemia with elevated PaCO₂, indicating acute respiratory acidosis in the setting of ventilatory failure. Drowsiness and the stated pH/PaCO₂ rule make airway and ventilation escalation urgent; ABG and neuro-respiratory trends show whether ventilation is improving.",
+  "after": "Low pH with elevated PaCO₂ indicates respiratory acidosis. Rising PaCO₂ and increasing drowsiness suggest acute deterioration, possibly superimposed on chronic CO₂ retention. Assess the airway and breathing immediately and escalate for ventilatory support. Reassess alertness, respiratory effort and serial blood gases to judge the response."
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_deepen_2026_06_23_bow_01",
+  "path": [
+   "rationale",
+   "correct",
+   "zh"
+  ],
+  "before": "血气显示酸血症并伴 PaCO₂ 升高，符合通气衰竭导致的急性呼吸性酸中毒。嗜睡以及题干给出的 pH/PaCO₂ 规则提示必须紧急处理气道和通气；复查血气和神经呼吸状态可判断通气是否改善。",
+  "after": "pH 降低且 PaCO₂ 升高表明存在呼吸性酸中毒。PaCO₂ 较前升高并伴嗜睡加重，提示病情急性恶化，可能发生在慢性二氧化碳潴留的基础上。应立即评估气道和呼吸，并紧急联系医疗团队升级通气支持。复评意识状态、呼吸费力程度和血气变化，以判断治疗效果。"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_deepen_2026_06_23_bow_01",
+  "path": [
    "stem",
    "en"
   ],
   "before": "A client with a COPD exacerbation becomes increasingly drowsy. The item protocol says pH < 7.30 with a rising PaCO₂ and worsening mental status requires urgent respiratory escalation. ABG: pH 7.28, PaCO₂ 62 mm Hg, HCO₃⁻ 29 mEq/L, PaO₂ 58 mm Hg on 2 L/min nasal cannula. Complete the bowtie.",
-  "after": "A client with a COPD exacerbation becomes increasingly drowsy. Compared with the previous blood gas, PaCO₂ has risen. The unit protocol requires urgent respiratory escalation when pH is below 7.30, PaCO₂ is rising and mental status is worsening. ABG: pH 7.28, PaCO₂ 62 mm Hg, HCO₃⁻ 29 mEq/L, PaO₂ 58 mm Hg on 2 L/min nasal cannula. Complete the bowtie."
+  "after": "A client with a COPD exacerbation becomes increasingly drowsy. Compared with the previous blood gas, PaCO₂ has risen. The unit classifies a pH below 7.30 together with rising PaCO₂ and worsening mental status as high risk. ABG: pH 7.28, PaCO₂ 62 mm Hg, HCO₃⁻ 29 mEq/L, PaO₂ 58 mm Hg on 2 L/min nasal cannula. Complete the bowtie."
  },
  {
   "bank": "gpt-canonical.json",
@@ -661,6 +683,6 @@
    "zh"
   ],
   "before": "一名 COPD 急性加重患者逐渐嗜睡。本题流程规定：pH < 7.30、PaCO₂ 持续上升且意识状态恶化时，需紧急升级呼吸支持。动脉血气：pH 7.28，PaCO₂ 62 mm Hg，HCO₃⁻ 29 mEq/L，鼻导管 2 L/min 时 PaO₂ 58 mm Hg。请完成蝴蝶结题。",
-  "after": "一名 COPD 急性加重患者逐渐嗜睡。与上一次血气分析相比，PaCO₂ 已升高。科室流程规定，当 pH 低于 7.30、PaCO₂ 持续上升且意识状态恶化时，需紧急升级呼吸支持。动脉血气：pH 7.28，PaCO₂ 62 mm Hg，HCO₃⁻ 29 mEq/L，鼻导管 2 L/min 时 PaO₂ 58 mm Hg。请完成蝴蝶结题。"
+  "after": "一名 COPD 急性加重患者逐渐嗜睡。与上一次血气分析相比，PaCO₂ 已升高。科室流程将 pH 低于 7.30、PaCO₂ 较前升高且意识状态恶化的情况列为高危。动脉血气：pH 7.28，PaCO₂ 62 mm Hg，HCO₃⁻ 29 mEq/L，鼻导管 2 L/min 时 PaO₂ 58 mm Hg。请完成蝴蝶结题。"
  }
 ]

@@ -7132,3 +7132,5 @@ Patch: [gpt r2](scripts/patches/2026-12-25-fb01-s28-ppe-r2-gpt.ts), 1 op, genera
 - trad_batchD_02 (s31 Q1): Astra S31 A1 target sentence and option E; option A aPTT 130 s is a placeholder for the reviewer to set; rationale.correct first/last sentences and byChoice A/E are new wording (flagged).
 
 **Patches:** [gemini](scripts/patches/2026-12-27-fb01-held-facts-gemini.ts), [gpt](scripts/patches/2026-12-27-fb01-held-facts-gpt.ts). **Evidence:** `docs/evidence/MAINT-2026-12-27-FB01-HELD-FACTS/` (6 records, 58 leaves, ID order unchanged, no key changes; exhaustive history ALL PASS; 6 fingerprints change; local gate GATE_RC=0).
+
+**r2 (2026-12-27, Astra Pro RETURN at `def19e7`).** Reviewer's exact EN/ZH: heparin final question and byChoice E (aPTT 130 s kept); COPD stem sentence three and rationale.correct. Other four records accepted unchanged; keys unchanged. Patches [gemini r2](scripts/patches/2026-12-27-fb01-held-facts-r2-gemini.ts), [gpt r2](scripts/patches/2026-12-27-fb01-held-facts-r2-gpt.ts). History ALL PASS (891/891 complete response sets identical); README's generator description corrected.

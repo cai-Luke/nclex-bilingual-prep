@@ -21,5 +21,13 @@ Batch 2 of the held-item owner dispositions Luke approved on 2026-12-26/27: **#1
 ## Evidence
 - `field-delta-check.txt` / `field-delta.json`: exactly these 6 records, 58 leaves; ID order unchanged; no key, answer-ID or item-type leaf changed.
 - `history-check.txt`: exhaustive old-vs-new scoring identical on all 6 (ALL PASS); all 6 fingerprints change, so in-progress sets holding them open the designed recovery screen.
-- `gen2.py` (+ `ap.py`): every Astra value is read from the named report at generation time; the flagged new wording is literal in the script with a NEW WORDING note in each patch op.
+- `gen2.py` (+ `ap.py`): most Astra values are read from the named report at generation time, but the S31 wording and some S26 substitutions are embedded in the script as literals (they match the reports; corrected at r2 after review). The flagged new wording is literal with a NEW WORDING note in each patch op. The generator imports a producer-local helper; the committed TypeScript patches are the reproducible route.
 - Local full gate GATE_RC=0.
+
+## r2 (Astra Pro RETURN at def19e7)
+- **S31 Q1 heparin trad_batchD_02**: aPTT stays 130 s (target 60–80 s). Final question replaced with Astra's exact EN/ZH (results to highlight in an urgent update about the safety of this infusion), and byChoice E replaced (unexpected fall to 32% from a normal baseline; no blanket 37–52% interval). Key A,B,E, max 3 unchanged.
+- **S26 Q51 COPD gpt_deepen_2026_06_23_bow_01**: stem sentence three replaced with Astra's exact EN/ZH (the unit classifies the combination as high risk; no longer names the escalation action), and rationale.correct replaced (acute-on-chronic uncertainty; assess, escalate for ventilatory support, reassess). All five keyed tokens and the NIV feedback unchanged.
+- Refeeding, clozapine, DNI and cane: accepted unchanged.
+- Patches `2026-12-27-fb01-held-facts-r2-{gemini,gpt}.ts` (3 + 3 ops), generator `gen2r2.py`. The gen2.py description above is corrected (it embeds some reviewer text as literals).
+- `history-check.txt` (r2 checker): ALL PASS; exhaustive old-vs-new scoring now counts complete responses only (bowtie: exactly the keyed number of actions and parameters): 891/891 identical, matching Astra's independent count. r1 enumerated 2,135 sets including 1,244 incomplete bowtie combinations.
+- Gates: every Promotion Gate workflow step run locally plus tsc, strict validate-bank on all 13 banks and 8 extra suites.
