@@ -7121,3 +7121,12 @@ Patch: [gpt r2](scripts/patches/2026-12-25-fb01-s28-ppe-r2-gpt.ts), 1 op, genera
 **Unchanged:** all keys, IDs and their order; acceptable-answer lists; point totals; categories and topics. No grader, renderer or schema change.
 
 **Evidence:** `docs/evidence/MAINT-2026-12-26-FB01-S23-TEXT/`. Field delta vs base: exactly the 40 manifest lane-L leaves on 5 records, text only. History check ALL PASS, exhaustive on every record; 2 fingerprints change (Q5, Q50), each to Astra's predicted value. Captures (`cap-*.png`): Five post-submit Preview Lab captures show four responses consistent with the key. Q16 used Keep this order (stored A,C,E,B,D, scored 0/1) and shows the revised ISBAR strategy in both languages. The capture script attempts Chinese reveal and checks samples of up to 28 characters from each changed non-glossary leaf. The producer reports 39/39 samples found. Full wording and glossary values were verified in the bank JSON. The sticky bar obscures portions of some captures. Full gate GATE_RC=0; audit output identical to base.
+
+## MAINT-2026-12-27-FB01-CUE-STEMS: cue-rule stems (s30 Q26/Q31/Q38) and lung screening USPSTF
+
+**Date:** 2026-12-27. **Base:** `604054b50c32ad17529adc5f7d6183faaca1160a`. **Producer:** Claude; s30 stems are Astra Pro lane K exact EN/ZH (S30-FIELD-MANIFEST-e4161aa.json); lung-screening text is new. **Authority:** Luke's held-item disposition #16 (cue rule), 2026-12-27, and his W10 A6 ruling, 2026-12-19. Draft only: needs a non-Claude exact-head review and Luke's merge clearance. Keys unchanged.
+
+- gemini_jun05_b_fib_fluid_03, gap_50_ppt_02, gpt_format11a_acute_primary_angle_closure: stem only.
+- gpt_gap_2026_06_10_b_fib_lung_screening_07: stem, rationale.correct, b3 feedback name USPSTF 2021.
+
+**Patches:** [gemini](scripts/patches/2026-12-27-fb01-cue-stems-gemini.ts), [gpt](scripts/patches/2026-12-27-fb01-cue-stems-gpt.ts). **Evidence:** `docs/evidence/MAINT-2026-12-27-FB01-CUE-STEMS/`.

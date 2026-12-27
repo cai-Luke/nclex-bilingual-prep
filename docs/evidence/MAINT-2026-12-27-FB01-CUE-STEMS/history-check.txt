@@ -1,0 +1,71 @@
+--- gemini:gemini_jun05_b_fib_fluid_03 (fill_in_blank)
+PASS item type unchanged (fill_in_blank)
+     fingerprint fnv1a64-v1:7ba54cbc79704eb1 -> fnv1a64-v1:50692a9824d2e614 (changed)
+PASS canonical: same score on old and new record (1/1)
+PASS canonical: saved answer IDs still fit the new record
+PASS canonical: completed-set entry vs new record = changed
+PASS canonical: stored score kept 1/1
+PASS canonical: in-progress resume sees fingerprint mismatch -> recovery
+PASS partial: same score on old and new record (0/1)
+PASS partial: saved answer IDs still fit the new record
+PASS partial: completed-set entry vs new record = changed
+PASS partial: stored score kept 0/1
+PASS partial: in-progress resume sees fingerprint mismatch -> recovery
+     probes(new): {"b1":"650"}=1 | {"b1":"650 mL"}=1 | {"b1":""}=0 | {"b1":"abc"}=0 | {"b1":"0"}=0 | {"b1":"650.0"}=1 | {"b1":"650.00"}=1 | {"b1":"650.01"}=0 | {"b1":"649.99"}=0 | {"b1":"650 hours"}=0 | {"b1":"650x"}=0 | {"b1":"651"}=0 | {"b1":"649"}=0
+PASS exhaustive: 13/13 response sets score identically on old and new record (4 full-credit set)
+PASS stored key unchanged undefined
+PASS stored option/row/column ID order unchanged [null,null]
+PASS new record canonical answer = 1/1
+--- gemini:gap_50_ppt_02 (ordered_response)
+PASS item type unchanged (ordered_response)
+     fingerprint fnv1a64-v1:a6870bfd131f6a44 -> fnv1a64-v1:4433255239a1f4e3 (changed)
+PASS canonical: same score on old and new record (1/1)
+PASS canonical: saved answer IDs still fit the new record
+PASS canonical: completed-set entry vs new record = changed
+PASS canonical: stored score kept 1/1
+PASS canonical: in-progress resume sees fingerprint mismatch -> recovery
+PASS partial: same score on old and new record (0/1)
+PASS partial: saved answer IDs still fit the new record
+PASS partial: completed-set entry vs new record = changed
+PASS partial: stored score kept 0/1
+PASS partial: in-progress resume sees fingerprint mismatch -> recovery
+PASS exhaustive: 24/24 response sets score identically on old and new record (1 full-credit set)
+PASS stored key unchanged ["A","B","C","D"]
+PASS stored option/row/column ID order unchanged ["C","A","B","D"]
+PASS new record canonical answer = 1/1
+--- gpt:gpt_format11a_acute_primary_angle_closure (bowtie)
+PASS item type unchanged (bowtie)
+     fingerprint fnv1a64-v1:b290ecad33ad8ce9 -> fnv1a64-v1:9f81dd54722e527e (changed)
+PASS canonical: same score on old and new record (5/5)
+PASS canonical: saved answer IDs still fit the new record
+PASS canonical: completed-set entry vs new record = changed
+PASS canonical: stored score kept 5/5
+PASS canonical: in-progress resume sees fingerprint mismatch -> recovery
+PASS partial: same score on old and new record (4/5)
+PASS partial: saved answer IDs still fit the new record
+PASS partial: completed-set entry vs new record = changed
+PASS partial: stored score kept 4/5
+PASS partial: in-progress resume sees fingerprint mismatch -> recovery
+PASS exhaustive: 400/400 response sets score identically on old and new record (1 full-credit set)
+PASS stored key unchanged ["q2c1",["q2a1","q2a2"],["q2p1","q2p2"]]
+PASS stored option/row/column ID order unchanged [["q2c4","q2c1","q2c3","q2c2"],["q2a2","q2a4","q2a3","q2a1"],["q2p2","q2p4","q2p3","q2p1"]]
+PASS new record canonical answer = 5/5
+--- gpt:gpt_gap_2026_06_10_b_fib_lung_screening_07 (fill_in_blank)
+PASS item type unchanged (fill_in_blank)
+     fingerprint fnv1a64-v1:8035bd4950db85f8 -> fnv1a64-v1:1ab582e690a62918 (changed)
+PASS canonical: same score on old and new record (3/3)
+PASS canonical: saved answer IDs still fit the new record
+PASS canonical: completed-set entry vs new record = changed
+PASS canonical: stored score kept 3/3
+PASS canonical: in-progress resume sees fingerprint mismatch -> recovery
+PASS partial: same score on old and new record (2/3)
+PASS partial: saved answer IDs still fit the new record
+PASS partial: completed-set entry vs new record = changed
+PASS partial: stored score kept 2/3
+PASS partial: in-progress resume sees fingerprint mismatch -> recovery
+     probes(new): {"b1":"50","b2":"20","b3":"15"}=3 | {"b1":"age 50","b2":"20","b3":"15"}=3 | {"b1":"50 years","b2":"20","b3":"15"}=3 | {"b1":"","b2":"20","b3":"15"}=2 | {"b1":"abc","b2":"20","b3":"15"}=2 | {"b1":"0","b2":"20","b3":"15"}=2 | {"b1":"50.0","b2":"20","b3":"15"}=3 | {"b1":"50.00","b2":"20","b3":"15"}=3 | {"b1":"50.01","b2":"20","b3":"15"}=2 | {"b1":"49.99","b2":"20","b3":"15"}=2 | {"b1":"50 hours","b2":"20","b3":"15"}=2 | {"b1":"50x","b2":"20","b3":"15"}=2 | {"b1":"51","b2":"20","b3":"15"}=2 | {"b1":"49","b2":"20","b3":"15"}=2 | {"b1":"50","b2":"20","b3":"15"}=3 | {"b1":"50","b2":"20 pack-years","b3":"15"}=3 | {"b1":"50","b2":"twenty","b3":"15"}=3 | {"b1":"50","b2":"","b3":"15"}=2 | {"b1":"50","b2":"abc","b3":"15"}=2 | {"b1":"50","b2":"0","b3":"15"}=2 | {"b1":"50","b2":"20.0","b3":"15"}=3 | {"b1":"50","b2":"20.00","b3":"15"}=3 | {"b1":"50","b2":"20.01","b3":"15"}=2 | {"b1":"50","b2":"19.99","b3":"15"}=2 | {"b1":"50","b2":"20 hours","b3":"15"}=2 | {"b1":"50","b2":"20x","b3":"15"}=2 | {"b1":"50","b2":"21","b3":"15"}=2 | {"b1":"50","b2":"19","b3":"15"}=2 | {"b1":"50","b2":"20","b3":"15"}=3 | {"b1":"50","b2":"20","b3":"15 years"}=3 | {"b1":"50","b2":"20","b3":"fifteen"}=3 | {"b1":"50","b2":"20","b3":""}=2 | {"b1":"50","b2":"20","b3":"abc"}=2 | {"b1":"50","b2":"20","b3":"0"}=2 | {"b1":"50","b2":"20","b3":"15.0"}=3 | {"b1":"50","b2":"20","b3":"15.00"}=3 | {"b1":"50","b2":"20","b3":"15.01"}=2 | {"b1":"50","b2":"20","b3":"14.99"}=2 | {"b1":"50","b2":"20","b3":"15 hours"}=2 | {"b1":"50","b2":"20","b3":"15x"}=2 | {"b1":"50","b2":"20","b3":"16"}=2 | {"b1":"50","b2":"20","b3":"14"}=2
+PASS exhaustive: 42/42 response sets score identically on old and new record (15 full-credit set)
+PASS stored key unchanged undefined
+PASS stored option/row/column ID order unchanged [null,null]
+PASS new record canonical answer = 3/3
+ALL PASS
