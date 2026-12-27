@@ -7121,3 +7121,14 @@ Patch: [gpt r2](scripts/patches/2026-12-25-fb01-s28-ppe-r2-gpt.ts), 1 op, genera
 **Unchanged:** all keys, IDs and their order; acceptable-answer lists; point totals; categories and topics. No grader, renderer or schema change.
 
 **Evidence:** `docs/evidence/MAINT-2026-12-26-FB01-S23-TEXT/`. Field delta vs base: exactly the 40 manifest lane-L leaves on 5 records, text only. History check ALL PASS, exhaustive on every record; 2 fingerprints change (Q5, Q50), each to Astra's predicted value. Captures (`cap-*.png`): Five post-submit Preview Lab captures show four responses consistent with the key. Q16 used Keep this order (stored A,C,E,B,D, scored 0/1) and shows the revised ISBAR strategy in both languages. The capture script attempts Chinese reveal and checks samples of up to 28 characters from each changed non-glossary leaf. The producer reports 39/39 samples found. Full wording and glossary values were verified in the bank JSON. The sticky bar obscures portions of some captures. Full gate GATE_RC=0; audit output identical to base.
+
+## MAINT-2026-12-27-FB01-HELD-REDESIGN: held-item owner dispositions, batch 3 (redesigns, new wording)
+
+**Date:** 2026-12-27. **Base:** `604054b50c32ad17529adc5f7d6183faaca1160a`. **Producer:** Claude; learner-facing text is NEW Claude wording except the gap_50_bcc_12 stem and option A (Workasaurus S21 A12/B4) and the gap_50_mc_13 route-neutral ZH clause (GPT Pro W9 A4). **Authority:** Luke's held-item dispositions #8, #15 A and #18, 2026-12-27 (project chat; summarized in project memory `held-items-walkthrough.md`). Draft only: needs a non-Claude exact-head clinical and bilingual review and Luke's merge clearance.
+
+- gen_sic_batch1_07 (s26 Q23): redesigned around compromised circulation in a wrist restraint; option IDs and key A kept.
+- gen_psi_batch1_7 (s31 Q59): mutism added; dropdown 2 o1 "positive" -> "psychomotor"; keys kept; rationale notes the older label.
+- gap_50_bcc_12: fill_in_blank -> multiple_choice protocol application, key A.
+- gap_50_mc_13: fill_in_blank -> multiple_choice wrong-dose response, key A (assess first).
+
+**Patch:** [gemini](scripts/patches/2026-12-27-fb01-held-redesign-gemini.ts). **Evidence:** `docs/evidence/MAINT-2026-12-27-FB01-HELD-REDESIGN/` (4 records, 58 leaves; two intended type/key conversions; history check exhaustive PASS on the two key-preserving records, designed recovery on all four; census regenerated; local gate GATE_RC=0).
