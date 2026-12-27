@@ -2,8 +2,8 @@
 
 # NCLEX Bank Census
 
-Generated: 2026-12-27T04:06:11.848Z
-Input Git SHA: 50601e4cfb5f8a60f07294c82cde8712e7ff28ac
+Generated: 2026-12-27T14:50:06.103Z
+Input Git SHA: f6e97f4ccea4d62ea238748bc31335ee01aeedd4
 
 ## Session-Unit Inventory and Delivery Capacity
 
@@ -59,13 +59,13 @@ Population basis: top-level delivery units. Category, topic, item-type, and diff
 
 - case_study: 145
 - bowtie: 164
-- ordered_response: 180
+- ordered_response: 165
+- fill_in_blank: 195
 - highlight: 195
-- fill_in_blank: 197
 - dropdown_cloze: 199
 - matrix: 200
-- select_all: 227
-- multiple_choice: 459
+- select_all: 233
+- multiple_choice: 470
 
 `case_study` is a delivery container here, not a scored item type.
 
@@ -297,12 +297,12 @@ Population basis: standalone top-level questions plus embedded case-study questi
 
 - bowtie: 164
 - highlight: 217
-- fill_in_blank: 223
-- ordered_response: 233
+- ordered_response: 218
+- fill_in_blank: 221
 - dropdown_cloze: 290
 - matrix: 344
-- select_all: 386
-- multiple_choice: 695
+- select_all: 392
+- multiple_choice: 706
 
 ### Scored-Leaf Difficulty Distribution
 
@@ -333,13 +333,14 @@ Over-served categories:
 Under-served scored item types:
 - bowtie: 164
 - highlight: 217
-- fill_in_blank: 223
-- ordered_response: 233
+- ordered_response: 218
+- fill_in_blank: 221
 - dropdown_cloze: 290
 
 ### Prompt Parameters
 
 PRIORITIZE_TOPICS:
+- Legal & Ethical Principles — add: fill_in_blank
 - Palliative & Supportive Care — add: fill_in_blank
 - Intrapartum Fetal Monitoring — add: ordered_response
 - Electroconvulsive Therapy (ECT) — add: ordered_response
@@ -347,8 +348,8 @@ PRIORITIZE_TOPICS:
 - Management of Care (380 vs target 459)
 - bowtie (164 vs target 319.0)
 - highlight (217 vs target 319.0)
-- fill_in_blank (223 vs target 319.0)
-- ordered_response (233 vs target 319.0)
+- ordered_response (218 vs target 319.0)
+- fill_in_blank (221 vs target 319.0)
 - dropdown_cloze (290 vs target 319.0)
 - Anticonvulsant & Neurological Medications
 - Eye & Sensory Disorders
@@ -368,7 +369,6 @@ AVOID_TOPICS:
 - Cardiovascular Disorders (115)
 - Prioritization & Delegation (105)
 - Patient & Environment Safety (84)
-- Legal & Ethical Principles (84)
 - Discharge Planning & Handoff (82)
 - Laboratory & Diagnostic Tests (81)
 - Adult Health & Wellness (79)
