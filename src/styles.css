@@ -1079,6 +1079,8 @@ h4 {
   font-size: calc(1.3rem * var(--font-scale));
   font-weight: 800;
   line-height: 1.35;
+  /* FB01 U8: keep authored line breaks (21 stems set an equation or list on its own line). */
+  white-space: pre-line;
 }
 
 .stem-row {

@@ -1,0 +1,18 @@
+import { chromium } from '/opt/node22/lib/node_modules/playwright/index.mjs';
+const [url, qid, mode, out] = process.argv.slice(2);
+const b = await chromium.launch({ args: ['--allow-file-access-from-files'] });
+const p = await (await b.newContext({ viewport:{width:1100,height:1000}, deviceScaleFactor:1 })).newPage();
+p.on('pageerror', e => console.log('PAGEERROR', e.message));
+await p.goto(url);
+await p.getByRole('button', { name: mode, exact: true }).click();
+await p.getByRole('button', { name: 'Settings' }).click();
+await p.getByRole('button', { name: 'Open Preview Lab' }).click();
+await p.getByRole('button', { name: 'Newest' }).click();
+await p.locator('.preview-controls label:has-text("Question") select').selectOption(qid);
+await p.waitForTimeout(400);
+const card = p.locator('.preview-canvas .question-card');
+const stem = card.locator('.stem').first();
+const h = await stem.evaluate(e => ({ws: getComputedStyle(e).whiteSpace, h: e.getBoundingClientRect().height, text: e.innerText.slice(0,300)}));
+console.log(JSON.stringify(h));
+await card.screenshot({ path: out });
+await b.close();
