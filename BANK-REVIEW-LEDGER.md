@@ -7121,3 +7121,14 @@ Patch: [gpt r2](scripts/patches/2026-12-25-fb01-s28-ppe-r2-gpt.ts), 1 op, genera
 **Unchanged:** all keys, IDs and their order; acceptable-answer lists; point totals; categories and topics. No grader, renderer or schema change.
 
 **Evidence:** `docs/evidence/MAINT-2026-12-26-FB01-S23-TEXT/`. Field delta vs base: exactly the 40 manifest lane-L leaves on 5 records, text only. History check ALL PASS, exhaustive on every record; 2 fingerprints change (Q5, Q50), each to Astra's predicted value. Captures (`cap-*.png`): Five post-submit Preview Lab captures show four responses consistent with the key. Q16 used Keep this order (stored A,C,E,B,D, scored 0/1) and shows the revised ISBAR strategy in both languages. The capture script attempts Chinese reveal and checks samples of up to 28 characters from each changed non-glossary leaf. The producer reports 39/39 samples found. Full wording and glossary values were verified in the bank JSON. The sticky bar obscures portions of some captures. Full gate GATE_RC=0; audit output identical to base.
+
+## MAINT-2026-12-27-FB01-KEPT-VISUALS: visual-necessity repairs that keep the exhibit (held item #17)
+
+**Date:** 2026-12-27. **Base:** `604054b50c32ad17529adc5f7d6183faaca1160a`. **Producer:** Claude; Astra Pro S26 C9/R6/M3 wording exact where cited, other text new (flagged in the evidence README). **Authority:** Luke's held-item disposition #17, 2026-12-27 (keep the picture and make the text depend on it; overrides reviewer strip-removal options). Draft only: needs a non-Claude exact-head review and Luke's merge clearance.
+
+- io_matrix_bowel_prep_deficit_08, cap_gpt_2026_07_02_t03_005, ekg_b2_mc_04 (s26 Q10/Q14/Q39): Astra C9 redesigns; keys unchanged.
+- rhy_afib_001 (s24 D1): ECG summary removed from stem; keys unchanged.
+- ekg_b2_matrix_10 (s24 D2): strip-reading present/not-present matrix; re-keyed (5 rows, column c3 removed).
+- ekg_b2_mc_02, ekg_b4_mc_04 (s32 Q45/Q46), ekg_b4_matrix_10, rhy_sinus_brady_001 (W10 D): rhythm names removed from stems/captions/rows; keys unchanged.
+
+**Patches:** [io](scripts/patches/2026-12-27-fb01-kept-visuals-io.ts), [gpt](scripts/patches/2026-12-27-fb01-kept-visuals-gpt.ts), [visual](scripts/patches/2026-12-27-fb01-kept-visuals-visual.ts). **Evidence:** `docs/evidence/MAINT-2026-12-27-FB01-KEPT-VISUALS/`.

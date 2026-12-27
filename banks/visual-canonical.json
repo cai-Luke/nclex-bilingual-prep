@@ -31,8 +31,8 @@
         }
       },
       "stem": {
-        "en": "A nurse reviews the cardiac monitor for a client on a medical unit. The strip shows a regular rhythm with an upright P wave before every QRS complex, a constant PR interval of 0.16 s, a narrow QRS, and a ventricular rate of about 44/min. Which rhythm does the nurse document?",
-        "zh": "护士查看内科病房一名患者的心电监护。心律条显示节律规则，每个QRS波群前均有直立P波，PR间期恒定为0.16秒，QRS波群窄，心室率约44次/分。护士应记录为何种心律？"
+        "en": "A nurse reviews the cardiac monitor for a client on a medical unit. The strip is shown. Which rhythm does the nurse document?",
+        "zh": "护士查看内科病房一名患者的心电监护，心律条如图所示。护士应记录为何种心律？"
       },
       "options": [
         {
@@ -251,8 +251,8 @@
         }
       },
       "stem": {
-        "en": "A client is admitted with the rhythm shown (no organized P waves, an irregularly irregular ventricular response at about 134/min, narrow QRS). For each assessment finding, indicate whether it is an anticipated finding for this rhythm or one that requires immediate provider notification.",
-        "zh": "一名患者入院时呈现如图所示的心律（无规整P波、心室反应绝对不规则、心率约134次/分、QRS窄）。请针对每一项评估结果，判断它属于该心律的预期表现，还是需要立即通知医生的表现。"
+        "en": "A client is admitted with the rhythm shown on the strip. For each assessment finding, indicate whether it is an anticipated finding for this rhythm or one that requires immediate provider notification or emergency escalation.",
+        "zh": "一名患者入院时呈现心律条所示的心律。请针对每一项评估结果，判断它属于该心律的预期表现，还是需要立即通知医生或紧急升级处理的表现。"
       },
       "matrix": {
         "rows": [
@@ -285,8 +285,8 @@
         "columns": [
           {
             "id": "c2",
-            "en": "Requires immediate provider notification",
-            "zh": "需立即通知医生"
+            "en": "Requires immediate provider notification or emergency escalation",
+            "zh": "需立即通知医生或紧急升级处理"
           },
           {
             "id": "c1",
@@ -330,8 +330,8 @@
       ],
       "rationale": {
         "correct": {
-          "en": "Atrial fibrillation produces a chaotic atrial baseline with no organized P waves and an irregularly irregular ventricular response, so an irregularly irregular pulse, a pulse deficit (not every ventricular contraction perfuses to the radial artery), and palpitations are all anticipated. Findings that signal a complication demand urgent notification: focal neurologic deficits suggest an embolic stroke (a fibrillating atrium can throw a clot), and hypotension with lightheadedness and diaphoresis indicates hemodynamic instability from the rapid ventricular rate.",
-          "zh": "心房颤动产生杂乱的心房基线、无规整P波、心室反应绝对不规则，因此脉搏绝对不规则、脉搏短绌（并非每次心室收缩都能灌注到桡动脉）和心悸都属于预期表现。提示并发症的表现需要紧急通知：局灶性神经功能缺损提示栓塞性卒中（颤动的心房可形成血栓脱落），而低血压伴头晕、出汗提示快速心室率导致的血流动力学不稳定。"
+          "en": "The strip shows no organized P waves, a fibrillatory baseline and an irregularly irregular narrow-complex ventricular response at about 134/min: atrial fibrillation with a rapid ventricular response. An irregularly irregular pulse, a pulse deficit (not every ventricular contraction perfuses to the radial artery) and palpitations are all anticipated. Findings that signal a complication demand urgent escalation: new focal neurologic deficits mean a suspected acute stroke (atrial fibrillation raises the risk of clot-related stroke), and hypotension with lightheadedness and diaphoresis indicates hemodynamic instability.",
+          "zh": "心律条显示无规整P波、基线呈颤动波、窄QRS心室反应绝对不规则、心率约134次/分，即心房颤动伴快速心室反应。脉搏绝对不规则、脉搏短绌（并非每次心室收缩都能灌注到桡动脉）和心悸都属于预期表现。提示并发症的表现需要紧急升级处理：新发局灶性神经功能缺损提示疑似急性卒中（心房颤动会增加血栓相关卒中的风险），而低血压伴头晕、出汗提示血流动力学不稳定。"
         },
         "byChoice": [
           {
@@ -341,8 +341,8 @@
           },
           {
             "refId": "r2",
-            "en": "Requires immediate notification. New unilateral weakness, facial droop, and slurred speech are signs of an acute embolic stroke, a major thromboembolic complication of atrial fibrillation, and are time-critical.",
-            "zh": "需立即通知。新发单侧肢体无力、面部下垂和言语含糊是急性栓塞性卒中的体征，是心房颤动的重大血栓栓塞并发症，具有时间紧迫性。"
+            "en": "Requires immediate escalation. New unilateral weakness, facial droop and slurred speech indicate a suspected acute stroke, a major complication associated with atrial fibrillation, and are time-critical.",
+            "zh": "需立即升级处理。新发单侧肢体无力、面部下垂和言语含糊提示疑似急性卒中，这是与心房颤动相关的重大并发症，具有时间紧迫性。"
           },
           {
             "refId": "r3",
@@ -351,8 +351,8 @@
           },
           {
             "refId": "r4",
-            "en": "Requires immediate notification. Hypotension with lightheadedness and diaphoresis signals hemodynamic instability from the rapid ventricular response and needs prompt intervention.",
-            "zh": "需立即通知。低血压伴头晕和出汗提示快速心室率引起的血流动力学不稳定，需要及时干预。"
+            "en": "Requires immediate escalation. Hypotension with lightheadedness and diaphoresis signals hemodynamic instability and needs prompt evaluation of whether the rapid rhythm is the cause.",
+            "zh": "需立即升级处理。低血压伴头晕和出汗提示血流动力学不稳定，需要及时评估快速心律是否为其原因。"
           },
           {
             "refId": "r5",
@@ -362,8 +362,8 @@
         ]
       },
       "testTakingStrategy": {
-        "en": "Separate the defining features of the rhythm itself (irregular pulse, pulse deficit, palpitations) from signs of its complications (stroke, hemodynamic instability). Expected rhythm features are documented; complication signs get the provider called.",
-        "zh": "把心律本身的特征（脉搏不规则、脉搏短绌、心悸）与其并发症的体征（卒中、血流动力学不稳定）区分开来。心律的预期特征只需记录，而并发症体征则需通知医生。"
+        "en": "Identify the rhythm from the strip first. Then separate the defining features of the rhythm itself (irregular pulse, pulse deficit, palpitations) from signs of its complications (stroke, hemodynamic instability). Expected rhythm features are documented; complication signs are escalated.",
+        "zh": "先从心律条判断心律。然后把心律本身的特征（脉搏不规则、脉搏短绌、心悸）与其并发症的体征（卒中、血流动力学不稳定）区分开来。心律的预期特征予以记录，并发症体征则需升级处理。"
       },
       "glossary": [
         {
@@ -1454,8 +1454,8 @@
       "topic": "Anticoagulant Therapy",
       "difficulty": "medium",
       "stem": {
-        "en": "A client, who has a history of hypertension and diabetes mellitus type 2, is diagnosed with chronic atrial fibrillation. The ECG shows the following rhythm. The client's heart rate is controlled at 85 beats per minute. Which medication should the nurse anticipate the provider prescribing as a priority long-term therapy to reduce the risk of a major systemic complication of this rhythm?",
-        "zh": "一名有高血压和2型糖尿病病史的患者被诊断为慢性心房颤动。心电图显示以下心律。患者的心率控制在每分钟85次。护士预期医生会开具哪种药物作为优先的长期治疗，以降低该心律引起的主要全身性并发症风险？"
+        "en": "A client with a history of hypertension and type 2 diabetes mellitus has had the rhythm shown on the ECG for several months. The client's heart rate is controlled at 85 beats per minute. Which medication should the nurse anticipate the provider prescribing as a priority long-term therapy to reduce the risk of a major systemic complication of this rhythm?",
+        "zh": "一名有高血压和2型糖尿病病史的患者，心电图所示的心律已持续数月。患者的心率控制在每分钟85次。护士预期医生会开具哪种药物作为优先的长期治疗，以降低该心律引起的主要全身性并发症风险？"
       },
       "visual": {
         "kind": "rhythm_strip",
@@ -1465,8 +1465,8 @@
         "seed": 202,
         "calibrationPulse": true,
         "caption": {
-          "en": "Telemetry recording showing controlled atrial fibrillation",
-          "zh": "遥测记录显示受控的心房颤动"
+          "en": "Telemetry recording",
+          "zh": "遥测记录"
         }
       },
       "options": [
@@ -1496,8 +1496,8 @@
       ],
       "rationale": {
         "correct": {
-          "en": "In atrial fibrillation, the lack of coordinated atrial contraction causes blood to pool in the atria, especially in the left atrial appendage, leading to thrombus formation. Embolization of this thrombus can cause an ischemic stroke. Therefore, long-term anticoagulation (e.g., apixaban, warfarin) is a high-priority therapy. Since the heart rate is already well controlled (85 bpm), rate control medications (metoprolol) or rhythm control (amiodarone) are not the primary long-term preventative priority over stroke prevention.",
-          "zh": "在心房颤动中，心房协调收缩的丧失导致血液在心房内淤滞，尤其是在左心耳处，从而导致血栓形成。该血栓的脱落栓塞可引起缺血性脑卒中。因此，长期的抗凝治疗（如阿哌沙班、华法林）是高优先级的治疗方案。由于心率已得到良好控制（85次/分），控制心率药物（美托洛尔）或心律控制药物（胺碘酮）不是预防脑卒中这一主要长期并发症的首要任务。"
+          "en": "The strip shows an irregularly irregular narrow-complex rhythm with no organized P waves: atrial fibrillation. In atrial fibrillation, the lack of coordinated atrial contraction causes blood to pool in the atria, especially in the left atrial appendage, leading to thrombus formation. Embolization of this thrombus can cause an ischemic stroke. Therefore, long-term anticoagulation (e.g., apixaban, warfarin) is a high-priority therapy. Since the heart rate is already well controlled (85 bpm), rate control medications (metoprolol) or rhythm control (amiodarone) are not the primary long-term preventative priority over stroke prevention.",
+          "zh": "心律条显示窄QRS波节律绝对不规则、无规整P波，即心房颤动。在心房颤动中，心房协调收缩的丧失导致血液在心房内淤滞，尤其是在左心耳处，从而导致血栓形成。该血栓的脱落栓塞可引起缺血性脑卒中。因此，长期的抗凝治疗（如阿哌沙班、华法林）是高优先级的治疗方案。由于心率已得到良好控制（85次/分），控制心率药物（美托洛尔）或心律控制药物（胺碘酮）不是预防脑卒中这一主要长期并发症的首要任务。"
         },
         "byChoice": [
           {
@@ -1523,8 +1523,8 @@
         ]
       },
       "testTakingStrategy": {
-        "en": "Recognize the major systemic risk of chronic atrial fibrillation: ischemic stroke due to blood pooling. When the stem states the heart rate is already controlled, focus on preventing thrombus formation. Select the anticoagulant.",
-        "zh": "认识慢性心房颤动的主要全身性风险：血液淤滞引起的缺血性脑卒中。当题干指出心率已得到控制时，应重点防范血栓形成。选择抗凝剂。"
+        "en": "Identify the rhythm first: an irregularly irregular rhythm with no organized P waves is atrial fibrillation, whose major systemic risk is ischemic stroke from atrial clots. When the rate is already controlled, focus on preventing thrombus formation and select the anticoagulant.",
+        "zh": "先判断心律：节律绝对不规则、无规整P波即为心房颤动，其主要全身性风险是心房血栓导致的缺血性脑卒中。心率已得到控制时，应重点防范血栓形成，选择抗凝药。"
       },
       "glossary": [
         {
@@ -1638,8 +1638,8 @@
       "topic": "Cardiovascular Disorders",
       "difficulty": "medium",
       "stem": {
-        "en": "A client is experiencing supraventricular tachycardia (SVT) with a heart rate of 195 beats per minute. The client is alert and hemodynamically stable with a blood pressure of 112/74 mmHg. Which action should the nurse implement first?",
-        "zh": "一名患者发生室上性心动过速（SVT），心率为每分钟195次。患者意识清醒，血流动力学稳定，血压为112/74 mmHg。护士首先应执行哪项措施？"
+        "en": "An adult develops abrupt palpitations. The cardiac monitor tracing is shown. The client is alert, has a pulse and is hemodynamically stable, with BP 112/74 mm Hg. Initial assessment and monitoring are complete. Which action should the nurse attempt first while preparing for further treatment if needed?",
+        "zh": "一名成年患者突然出现心悸，心电监护波形如图所示。患者意识清醒，有脉搏，血流动力学稳定，血压为 112/74 mm Hg。初步评估和监测已完成。如有需要将进一步治疗，护士首先应尝试哪项措施？"
       },
       "visual": {
         "kind": "rhythm_strip",
@@ -1649,15 +1649,15 @@
         "seed": 204,
         "calibrationPulse": true,
         "caption": {
-          "en": "SVT at 195 bpm on cardiac monitor",
-          "zh": "监护仪上心率为195次/分的SVT"
+          "en": "Cardiac monitor tracing",
+          "zh": "心电监护波形"
         }
       },
       "options": [
         {
           "id": "B",
-          "en": "Instruct the client to cough forcefully or bear down",
-          "zh": "指示患者用力咳嗽或屏气向下用力"
+          "en": "Coach the client to perform a Valsalva maneuver.",
+          "zh": "指导患者进行瓦尔萨尔瓦动作（Valsalva 动作）。"
         },
         {
           "id": "C",
@@ -1680,45 +1680,45 @@
       ],
       "rationale": {
         "correct": {
-          "en": "In a hemodynamically stable client experiencing SVT, non-pharmacological vagal maneuvers (such as bearing down like having a bowel movement—Valsalva maneuver, coughing forcefully, or ice water stimulation) are the first-line treatment. These actions stimulate the vagus nerve, which releases acetylcholine to slow conduction through the AV node, potentially terminating the arrhythmia. If stable vagal maneuvers fail, adenosine is administered.",
-          "zh": "在血流动力学稳定的SVT患者中，非药物性迷走神经反射（如排便样用力——瓦萨瓦动作、用力咳嗽或冰水刺激）是首选治疗方法。这些操作可刺激迷走神经，释放乙酰胆碱以减慢通过房室结的传导，有可能终止心律失常。如果稳定的迷走神经反射失败，则给予腺苷。"
+          "en": "The tracing shows a regular narrow-complex tachycardia at about 195/min with no visible P waves, consistent with SVT. In a hemodynamically stable client, non-pharmacological vagal maneuvers (such as the Valsalva maneuver, bearing down as if having a bowel movement) are first-line. These maneuvers stimulate the vagus nerve, which slows conduction through the AV node and may terminate the arrhythmia. If vagal maneuvers fail in a stable client, adenosine may be given as indicated.",
+          "zh": "心电波形显示规则的窄QRS波心动过速，频率约为每分钟195次，未见P波，符合室上性心动过速（SVT）。对于血流动力学稳定的患者，非药物性迷走神经刺激动作（如瓦尔萨尔瓦动作，即像排便一样向下用力）是首选治疗方法。这些动作可刺激迷走神经，减慢房室结传导，有可能终止心律失常。若血流动力学稳定的患者经迷走神经刺激动作处理后仍未恢复，可根据指征给予腺苷。"
         },
         "byChoice": [
           {
             "refId": "B",
-            "en": "Correct. Standard vagal maneuvers (bearing down/Valsalva, coughing) are the first-line, least invasive intervention for stable SVT.",
-            "zh": "正确。标准的迷走神经动作（向下用力/瓦氏动作、咳嗽）是稳定型SVT的首选、微创干预措施。"
+            "en": "Correct. A coached Valsalva maneuver is the first-line, least invasive intervention for stable SVT.",
+            "zh": "正确。指导患者进行瓦尔萨尔瓦动作是稳定型SVT的首选、侵入性最小的干预措施。"
           },
           {
             "refId": "A",
             "en": "Metoprolol (beta-blocker) can be used to control rate/rhythm but is considered a second-line therapy after vagal maneuvers and adenosine have failed.",
-            "zh": "美托洛尔（β受体阻滞剂）可用于控制频率/心律，但它被认为是在迷走神经反射和腺苷失败后的二线治疗方法。"
+            "zh": "美托洛尔（β受体阻滞剂）可用于控制频率/心律，但它被认为是在迷走神经刺激动作和腺苷失败后的二线治疗方法。"
           },
           {
             "refId": "D",
-            "en": "Adenosine 6 mg IV push is the first-line pharmacological agent for SVT, but it is implemented *after* non-pharmacological vagal maneuvers fail.",
-            "zh": "快速静脉注射腺苷 6 mg是SVT的首选药物，但在非药物性迷走神经动作失败*之后*执行。"
+            "en": "Adenosine 6 mg IV push is the first-line drug for SVT, but it is given after vagal maneuvers fail.",
+            "zh": "快速静脉注射腺苷 6 mg 是SVT的首选药物，但应在迷走神经刺激动作无效后使用。"
           },
           {
             "refId": "C",
-            "en": "Synchronized cardioversion is reserved for hemodynamically unstable SVT (e.g., severe hypotension, acute heart failure, altered mental status). This client is stable (BP 112/74).",
-            "zh": "同步电复律保留给血流动力学不稳定的SVT（如严重低血压、急性心力衰竭、意识改变）。该患者目前稳定（血压 112/74）。"
+            "en": "Immediate synchronized cardioversion is indicated for instability attributable to the tachycardia. It may also be needed if appropriate initial treatment fails or is contraindicated.",
+            "zh": "若心动过速导致血流动力学不稳定，应立即进行同步电复律。适当的初始治疗无效或存在禁忌证时，也可能需要同步电复律。"
           }
         ]
       },
       "testTakingStrategy": {
-        "en": "Prioritize least invasive to most invasive. Since the client is hemodynamically stable, start with non-pharmacological interventions (vagal maneuvers like coughing/bearing down) before moving to drugs (adenosine, beta-blockers) or electricity (cardioversion).",
-        "zh": "优先选择侵入性最小的方法。由于患者血流动力学稳定，在转向药物（腺苷、β受体阻滞剂）或电学方法（电复律）之前，先从非药物干预措施（如咳嗽/向下用力的迷走神经动作）开始。"
+        "en": "Read the strip first: a regular, narrow, very fast rhythm without visible P waves points to SVT. In a stable client, start with the least invasive treatment, a vagal maneuver, before drugs (adenosine, beta-blockers) or electricity (cardioversion).",
+        "zh": "先读心电波形：规则、窄QRS、频率很快且看不到P波，提示SVT。患者稳定时，应先从侵入性最小的迷走神经刺激动作开始，再考虑药物（腺苷、β受体阻滞剂）或电复律。"
       },
       "glossary": [
         {
           "termEn": "vagal maneuvers",
-          "termZh": "迷走神经反射动作",
+          "termZh": "迷走神经刺激动作",
           "defZh": "通过刺激迷走神经兴奋来终止某些快速型心律失常的物理方法"
         },
         {
           "termEn": "Valsalva maneuver",
-          "termZh": "瓦萨瓦动作",
+          "termZh": "瓦尔萨尔瓦动作",
           "defZh": "深吸气后，紧闭声门，用力作呼气动作以增加胸内压的操作"
         }
       ]
@@ -2226,8 +2226,8 @@
       "topic": "Cardiovascular Disorders",
       "difficulty": "medium",
       "stem": {
-        "en": "The nurse is analyzing telemetry strips for three different clients. Match each rhythm's visual characteristics to the correct clinical arrhythmia classification.",
-        "zh": "护士正在分析三位不同患者的心电监护图。将每种心律的视觉特征与正确的临床心律失常分类相匹配。"
+        "en": "The nurse reviews a client's telemetry strip. For each feature, indicate whether it is present or not present on the displayed strip.",
+        "zh": "护士查看一名患者的遥测心律条。请判断以下每项特征在所示心律条上是否存在。"
       },
       "visual": {
         "kind": "rhythm_strip",
@@ -2239,43 +2239,48 @@
         "atrialRateBpm": 300,
         "conductionRatio": 3,
         "caption": {
-          "en": "Monitor display for baseline assessment",
-          "zh": "用于基线评估的监护仪显示"
+          "en": "Telemetry strip",
+          "zh": "遥测心律条"
         }
       },
       "matrix": {
         "rows": [
           {
             "id": "r1",
-            "en": "Chaotic wavy baseline, irregular QRS rhythm, absence of P waves",
-            "zh": "混乱波浪状基线，不规则QRS心律，无P波"
+            "en": "Regular sawtooth atrial waves between the QRS complexes",
+            "zh": "QRS波群之间有规整的锯齿状心房波"
           },
           {
             "id": "r2",
-            "en": "Regular sawtooth baseline waves (F waves), regular narrow QRS complexes",
-            "zh": "规整的锯齿状基线波（F波），规整的窄QRS波群"
+            "en": "A chaotic baseline with an irregularly irregular QRS rhythm",
+            "zh": "基线杂乱，QRS节律绝对不规则"
           },
           {
             "id": "r3",
-            "en": "Rapid, highly regular rate (180 bpm), narrow QRS complexes, P waves buried in T waves",
-            "zh": "快速、高度规整的心率（180次/分），窄QRS波群，P波埋在T波中"
+            "en": "A regular ventricular (QRS) rhythm",
+            "zh": "心室（QRS）节律规则"
+          },
+          {
+            "id": "r4",
+            "en": "More atrial waves than QRS complexes",
+            "zh": "心房波多于QRS波群"
+          },
+          {
+            "id": "r5",
+            "en": "A ventricular rate above 150/min",
+            "zh": "心室率高于150次/分"
           }
         ],
         "columns": [
           {
-            "id": "c3",
-            "en": "Supraventricular Tachycardia (SVT)",
-            "zh": "室上性心动过速"
+            "id": "c2",
+            "en": "Not present on this strip",
+            "zh": "此心律条上不存在"
           },
           {
             "id": "c1",
-            "en": "Atrial Fibrillation",
-            "zh": "心房颤动"
-          },
-          {
-            "id": "c2",
-            "en": "Atrial Flutter",
-            "zh": "心房扑动"
+            "en": "Present on this strip",
+            "zh": "此心律条上存在"
           }
         ],
         "selectionMode": "single_per_row"
@@ -2296,36 +2301,58 @@
         {
           "rowId": "r3",
           "columnIds": [
-            "c3"
+            "c1"
+          ]
+        },
+        {
+          "rowId": "r4",
+          "columnIds": [
+            "c1"
+          ]
+        },
+        {
+          "rowId": "r5",
+          "columnIds": [
+            "c2"
           ]
         }
       ],
       "rationale": {
         "correct": {
-          "en": "Row 1 describes the classic irregular features of atrial fibrillation. Row 2 outlines the sawtooth appearance of atrial flutter. Row 3 details the rapid, regular narrow-complex tachycardia features of SVT.",
-          "zh": "第1行描述了心房颤动的经典不规则特征。第2行概述了心房扑动的锯齿状表现。第3行详细描述了SVT的快速、整齐的窄波心动过速特征。"
+          "en": "The strip shows regular sawtooth flutter waves at about 300/min with a regular narrow QRS about every third flutter wave, a ventricular rate of about 100/min: atrial flutter with 3:1 conduction. There is no chaotic baseline or irregularly irregular rhythm (atrial fibrillation), and the ventricular rate is not above 150/min.",
+          "zh": "心律条显示规整的锯齿状扑动波，频率约300次/分，大约每3个扑动波出现一个规则的窄QRS波群，心室率约100次/分，即心房扑动伴3:1传导。未见杂乱基线或绝对不规则节律（心房颤动），心室率也未超过150次/分。"
         },
         "byChoice": [
           {
             "refId": "r1",
-            "en": "A chaotic wavy baseline and irregular QRS complexes are key diagnostic features of atrial fibrillation.",
-            "zh": "混乱波浪状基线和不规则QRS波群是心房颤动的关键诊断特征。"
+            "en": "Present. Regular sawtooth (flutter) waves fill the baseline between QRS complexes.",
+            "zh": "存在。QRS波群之间的基线布满规整的锯齿状（扑动）波。"
           },
           {
             "refId": "r2",
-            "en": "The regular sawtooth baseline (flutter waves) represents atrial flutter.",
-            "zh": "规则的锯齿状基线（扑动波）代表心房扑动。"
+            "en": "Not present. The baseline is organized sawtooth waves, and the QRS rhythm is regular; a chaotic baseline with an irregularly irregular rhythm would suggest atrial fibrillation.",
+            "zh": "不存在。基线为规整的锯齿波，QRS节律规则；基线杂乱且节律绝对不规则才提示心房颤动。"
           },
           {
             "refId": "r3",
-            "en": "A rate of 180 bpm with narrow complexes and buried P waves is diagnostic of SVT.",
-            "zh": "心率为180次/分且伴有窄波群和埋入P波是SVT的诊断标准。"
+            "en": "Present. The R-R intervals are equal.",
+            "zh": "存在。R-R间期相等。"
+          },
+          {
+            "refId": "r4",
+            "en": "Present. About three flutter waves occur for each QRS complex (3:1 conduction).",
+            "zh": "存在。每个QRS波群约对应3个扑动波（3:1传导）。"
+          },
+          {
+            "refId": "r5",
+            "en": "Not present. About 10 QRS complexes in the 6-second strip gives a ventricular rate of about 100/min.",
+            "zh": "不存在。6秒心律条内约有10个QRS波群，心室率约100次/分。"
           }
         ]
       },
       "testTakingStrategy": {
-        "en": "Inspect the visual keywords in the rows: 'wavy baseline/irregular' corresponds to AFib; 'sawtooth' corresponds to AFlutter; 'buried P waves/regular' corresponds to SVT. Match accordingly.",
-        "zh": "检查各行中的视觉关键字：“波状基线/不规则”对应房颤；“锯齿状”对应房扑；“埋入P波/规则”对应SVT。进行相应匹配。"
+        "en": "Read the strip feature by feature: the baseline (sawtooth, chaotic or flat), the regularity of the QRS complexes, the ratio of atrial waves to QRS complexes, and the rate (count the QRS complexes in 6 seconds and multiply by 10).",
+        "zh": "逐项判读心律条：基线（锯齿状、杂乱或平坦）、QRS波群是否规则、心房波与QRS波群的比例，以及心率（数6秒内的QRS波群数再乘以10）。"
       },
       "glossary": [
         {
@@ -3525,8 +3552,8 @@
       "topic": "Cardiovascular Disorders",
       "difficulty": "hard",
       "stem": {
-        "en": "The nurse enters a client's room and finds the client unresponsive. The cardiac monitor displays ventricular tachycardia at a rate of 170 beats per minute. The nurse is unable to palpate a carotid pulse. After calling for help, which action should the nurse perform first?",
-        "zh": "护士进入患者房间，发现患者无反应。心脏监护仪显示室性心动过速，心率为每分钟170次。护士无法触及颈动脉搏动。在呼叫求助后，护士首先应执行哪项操作？"
+        "en": "The nurse enters a client's room and finds the client unresponsive. The cardiac monitor displays the rhythm shown. The nurse is unable to palpate a carotid pulse. After calling for help, which action should the nurse perform first?",
+        "zh": "护士进入患者房间，发现患者无反应。心脏监护仪显示如图所示的心律。护士无法触及颈动脉搏动。在呼叫求助后，护士首先应执行哪项操作？"
       },
       "visual": {
         "kind": "rhythm_strip",
@@ -3554,8 +3581,8 @@
         },
         {
           "id": "D",
-          "en": "Perform bag-valve-mask ventilation with 100% oxygen",
-          "zh": "使用 100% 氧气进行简易呼吸器面罩通气"
+          "en": "Give epinephrine 1 mg IV and withhold shocks",
+          "zh": "静脉注射肾上腺素 1 mg，不予电击"
         },
         {
           "id": "C",
@@ -3568,8 +3595,8 @@
       ],
       "rationale": {
         "correct": {
-          "en": "Pulseless ventricular tachycardia is a cardiac arrest rhythm and is treated identically to ventricular fibrillation. The immediate, high-priority intervention is early defibrillation (unsynchronized high-energy shock) to depolarize the myocardium and allow the SA node to resume pacing. Synchronized cardioversion is contraindicated because there is no pulse and the machine cannot sync to a reliable R wave. Amiodarone and ventilation are secondary to defibrillation and CPR.",
-          "zh": "无脉性室性心动过速是一种心脏骤停心律，其治疗方法与心室颤动完全相同。首要、高优先级的干预措施是早期除颤（非同步高能电击），以使心肌除极并允许窦房结恢复起搏。同步电复律是禁忌的，因为没有脉搏且机器无法同步到可靠的R波。胺碘酮和通气对于除颤和CPR来说是次要的。"
+          "en": "The monitor shows a regular, wide-complex tachycardia at about 170/min: ventricular tachycardia. With no pulse, this is pulseless VT. Pulseless ventricular tachycardia is a cardiac arrest rhythm and is treated identically to ventricular fibrillation. The immediate, high-priority intervention is early defibrillation (unsynchronized high-energy shock) to depolarize the myocardium and allow the SA node to resume pacing. Synchronized cardioversion is contraindicated because there is no pulse and the machine cannot sync to a reliable R wave. Amiodarone and ventilation are secondary to defibrillation and CPR.",
+          "zh": "监护仪显示规则的宽QRS波心动过速，心率约170次/分，即室性心动过速。无脉搏时即为无脉性室速。无脉性室性心动过速是一种心脏骤停心律，其治疗方法与心室颤动完全相同。首要、高优先级的干预措施是早期除颤（非同步高能电击），以使心肌除极并允许窦房结恢复起搏。同步电复律是禁忌的，因为没有脉搏且机器无法同步到可靠的R波。胺碘酮和通气对于除颤和CPR来说是次要的。"
         },
         "byChoice": [
           {
@@ -3589,14 +3616,14 @@
           },
           {
             "refId": "D",
-            "en": "Airway and ventilation are important but are secondary to chest compressions and immediate defibrillation in adult cardiac arrest.",
-            "zh": "气道和通气很重要，但在成人心脏骤停中次于胸外按压和立即除颤。"
+            "en": "Epinephrine without a shock is the pathway for non-shockable arrest rhythms (asystole, PEA). This strip shows ventricular tachycardia, a shockable rhythm, so defibrillation comes first.",
+            "zh": "不电击而给予肾上腺素是不可除颤骤停心律（心室停搏、无脉电活动）的处理路径。此心律条显示室性心动过速，属于可除颤心律，因此应先除颤。"
           }
         ]
       },
       "testTakingStrategy": {
-        "en": "Recognize that 'unresponsive' and 'unable to palpate a carotid pulse' means cardiac arrest. The rhythm is VTach, which makes it pulseless VTach (a shockable rhythm). The priority treatment for shockable cardiac arrest (VFib/pulseless VT) is immediate unsynchronized shock (defibrillation). Eliminate drugs and synchronized options.",
-        "zh": "认识到“无反应”和“无法触及颈动脉搏动”意味着心脏骤停。该心律是室速，这使其成为无脉性室速（一种可除颤的心律）。对于可除颤的心脏骤停（室颤/无脉性室速），首要治疗是立即非同步电击（除颤）。排除药物和同步的选项。"
+        "en": "'Unresponsive' with no carotid pulse means cardiac arrest. Then read the strip: a regular, wide, fast rhythm is ventricular tachycardia, which without a pulse is shockable. The priority for a shockable arrest rhythm (VF or pulseless VT) is immediate unsynchronized defibrillation; epinephrine without a shock is for asystole or PEA.",
+        "zh": "“无反应”且无颈动脉搏动意味着心脏骤停。然后判读心律条：规则、宽大、快速的心律为室性心动过速，无脉时属于可除颤心律。可除颤骤停心律（室颤或无脉性室速）的首要处理是立即非同步电除颤；不电击而给予肾上腺素用于心室停搏或无脉电活动。"
       },
       "glossary": [
         {
@@ -4097,8 +4124,8 @@
       "topic": "Cardiovascular Disorders",
       "difficulty": "hard",
       "stem": {
-        "en": "The emergency department nurse is preparing to treat four clients in cardiac arrest. Match each rhythm presentation on the monitor/assessment to the correct initial ACLS electrical management status.",
-        "zh": "急诊科护士正准备抢救四名发生心脏骤停的患者。将监护仪/评估中的每种心律表现与正确的初始 ACLS 电学管理状态相匹配。"
+        "en": "The emergency department nurse is preparing to treat four clients in cardiac arrest. Client 1's monitor strip is shown. Classify each client's presentation by its initial ACLS electrical management.",
+        "zh": "急诊科护士正准备抢救四名发生心脏骤停的患者。图中为患者1的监护心律条。请按初始ACLS电学处理对每位患者的表现进行分类。"
       },
       "visual": {
         "kind": "rhythm_strip",
@@ -4108,31 +4135,31 @@
         "seed": 410,
         "calibrationPulse": true,
         "caption": {
-          "en": "Lethal rhythm baseline",
-          "zh": "致命性心律基线"
+          "en": "Client 1 monitor strip",
+          "zh": "患者1监护心律条"
         }
       },
       "matrix": {
         "rows": [
           {
             "id": "r1",
-            "en": "Ventricular Fibrillation (VFib), unresponsive, pulseless",
-            "zh": "心室颤动（室颤），无反应，无脉搏"
+            "en": "Client 1: rhythm on the displayed strip, unresponsive, pulseless",
+            "zh": "患者1：所示心律条上的心律，无反应，无脉搏"
           },
           {
             "id": "r2",
-            "en": "Ventricular Tachycardia (VTach), unresponsive, pulseless",
-            "zh": "室性心动过速（室速），无反应，无脉搏"
+            "en": "Client 2: ventricular tachycardia, unresponsive, pulseless",
+            "zh": "患者2：室性心动过速，无反应，无脉搏"
           },
           {
             "id": "r3",
-            "en": "Asystole (flatline on monitor), unresponsive, pulseless",
-            "zh": "心室停搏（监护仪平线），无反应，无脉搏"
+            "en": "Client 3: asystole (flat line on monitor), unresponsive, pulseless",
+            "zh": "患者3：心室停搏（监护仪平线），无反应，无脉搏"
           },
           {
             "id": "r4",
-            "en": "Normal sinus rhythm on monitor, unresponsive, pulseless (PEA)",
-            "zh": "监护仪上为正常窦性心律，无反应，无脉搏（无脉电活动）"
+            "en": "Client 4: organized rhythm on the monitor, unresponsive, pulseless (PEA)",
+            "zh": "患者4：监护仪上为规整心律，无反应，无脉搏（无脉电活动）"
           }
         ],
         "columns": [
@@ -4177,14 +4204,14 @@
       ],
       "rationale": {
         "correct": {
-          "en": "In cardiac arrest, VFib (Row 1) and pulseless VTach (Row 2) are shockable rhythms requiring immediate unsynchronized defibrillation to reset electrical activity. Asystole (Row 3) and Pulseless Electrical Activity (Row 4, PEA) are non-shockable rhythms where electrical shocks are ineffective and contraindicated; they are treated with high-quality CPR and IV epinephrine.",
-          "zh": "在心脏骤停中，室颤（第1行）和无脉性室速（第2行）是可除颤的心律，需要立即进行非同步除颤以重置电活动。心室停搏（第3行）和无脉电活动（第4行/PEA）是不可除颤的心律，电击在这些心律中无效且属于禁忌；它们使用高质量CPR和静脉注射肾上腺素进行治疗。"
+          "en": "Client 1's strip shows chaotic, irregular waves of varying size with no identifiable P waves, QRS complexes or T waves: ventricular fibrillation. In cardiac arrest, ventricular fibrillation (Client 1) and pulseless ventricular tachycardia (Client 2) are shockable rhythms that require immediate unsynchronized defibrillation. Asystole (Client 3) and pulseless electrical activity (Client 4) are non-shockable; shocks are ineffective, and they are treated with high-quality CPR and IV epinephrine.",
+          "zh": "患者1的心律条显示大小不一、杂乱不规则的波形，无法辨认P波、QRS波群或T波，即心室颤动。在心脏骤停中，心室颤动（患者1）和无脉性室性心动过速（患者2）是可除颤心律，需要立即非同步电除颤。心室停搏（患者3）和无脉电活动（患者4）属于不可除颤心律，电击无效，应采用高质量CPR和静脉注射肾上腺素治疗。"
         },
         "byChoice": [
           {
             "refId": "r1",
-            "en": "VFib is the classic shockable arrest rhythm.",
-            "zh": "室颤是经典的可除颤骤停心律。"
+            "en": "Shockable. The strip shows ventricular fibrillation, the classic shockable arrest rhythm.",
+            "zh": "可除颤。心律条显示心室颤动，这是经典的可除颤骤停心律。"
           },
           {
             "refId": "r2",
@@ -4204,8 +4231,8 @@
         ]
       },
       "testTakingStrategy": {
-        "en": "Recall the division of ACLS arrest algorithms. Shockable: VFib/pulseless VT. Non-shockable: Asystole/PEA. Classify rows 1 and 2 under shockable, and rows 3 and 4 under non-shockable.",
-        "zh": "回忆ACLS骤停流程的分支。可除颤：室颤/无脉室速。不可除颤：心室停搏/PEA。将第1行和第2行分类为可除颤，将第3行和第4行分类为不可除颤。"
+        "en": "Read Client 1's strip first: chaotic waves with no identifiable QRS complexes are ventricular fibrillation. Then apply the ACLS split: shockable is VF or pulseless VT; non-shockable is asystole or PEA.",
+        "zh": "先判读患者1的心律条：杂乱波形、无法辨认QRS波群即为心室颤动。然后按ACLS分类：可除颤为室颤或无脉性室速；不可除颤为心室停搏或无脉电活动。"
       },
       "glossary": [
         {
