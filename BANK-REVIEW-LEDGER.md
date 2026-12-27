@@ -7238,3 +7238,11 @@ Patch: [gpt r2](scripts/patches/2026-12-25-fb01-s28-ppe-r2-gpt.ts), 1 op, genera
 - gpt_gap_2026_06_10_b_fib_lung_screening_07: stem, rationale.correct, b3 feedback name USPSTF 2021.
 
 **Patches:** [gemini](scripts/patches/2026-12-27-fb01-cue-stems-gemini.ts), [gpt](scripts/patches/2026-12-27-fb01-cue-stems-gpt.ts). **Evidence:** `docs/evidence/MAINT-2026-12-27-FB01-CUE-STEMS/`.
+
+## MAINT-2026-12-27-FB01-CUE-S27: s27 P2 cue repairs (Astra Pro exact text; docket S8 under held item #16)
+
+**Date:** 2026-12-27. **Base:** `604054b50c32ad17529adc5f7d6183faaca1160a`. **Producer:** Claude (implementation only); all text Astra Pro S27 adjudication P2 REPAIR cards, exact EN/ZH. **Authority:** docket v4 S8 batched under Luke's held-item #16 cue rule, 2026-12-27. Draft only: needs a non-Claude exact-head review and Luke's merge clearance. Keys unchanged.
+
+- s27 Q13, Q16 (timing-cue-removed variant), Q19, Q22, Q33, Q50: six gpt records, 50 leaves.
+
+**Patch:** [gpt](scripts/patches/2026-12-27-fb01-cue-s27-gpt.ts). **Evidence:** `docs/evidence/MAINT-2026-12-27-FB01-CUE-S27/`.
