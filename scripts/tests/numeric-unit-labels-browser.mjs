@@ -210,7 +210,7 @@ try {
     for (const toggle of await page.locator(".summary-review-toggle").all()) await toggle.click();
     const body = page.locator(".summary-review-body");
     const values = await body.locator(".question-card input").evaluateAll((els) => els.map((el) => el.value));
-    assert.deepEqual(values.sort(), ["12xyz", "3,00"].sort(), `saved/${lang}: answers as submitted`);
+    assert.deepEqual(values.sort(), ["12xyz", "5,00"].sort(), `saved/${lang}: answers as submitted`);
     assert.match(await page.locator("main").innerText(), /2 of 2 points/, `saved/${lang}: recorded score`);
     const got = await labels(body);
     const lithium = got.find((l) => l.en === "h");

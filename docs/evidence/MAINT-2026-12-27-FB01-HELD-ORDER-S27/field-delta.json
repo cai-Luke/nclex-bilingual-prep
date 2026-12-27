@@ -1,0 +1,1116 @@
+[
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_jun05_b_or_seizure_29",
+  "path": [
+   "itemType"
+  ],
+  "before": "ordered_response",
+  "after": "select_all"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_jun05_b_or_seizure_29",
+  "path": [
+   "options"
+  ],
+  "before": [
+   {
+    "id": "B",
+    "en": "Turn the client onto their side.",
+    "zh": "协助患者侧卧。"
+   },
+   {
+    "id": "D",
+    "en": "Loosen tight clothing around the client's neck.",
+    "zh": "解开患者颈部过紧的衣领。"
+   },
+   {
+    "id": "A",
+    "en": "Ease the client to the floor.",
+    "zh": "协助患者平移到地板上。"
+   },
+   {
+    "id": "C",
+    "en": "Clear the surrounding area of sharp objects.",
+    "zh": "清除周围区域的尖锐物品。"
+   }
+  ],
+  "after": [
+   {
+    "id": "E",
+    "en": "Place a padded tongue blade between the client's teeth.",
+    "zh": "在患者上下牙之间放置包裹好的压舌板。"
+   },
+   {
+    "id": "B",
+    "en": "Gently turn the client onto one side when safe to do so.",
+    "zh": "在安全可行时，轻柔地帮助患者侧卧。"
+   },
+   {
+    "id": "D",
+    "en": "Loosen tight clothing around the client's neck.",
+    "zh": "解开患者颈部过紧的衣领。"
+   },
+   {
+    "id": "F",
+    "en": "Hold the client's arms and legs to stop the jerking movements.",
+    "zh": "按住患者的手臂和腿，以制止抽动。"
+   },
+   {
+    "id": "A",
+    "en": "If the client is at risk of falling, gently help the client down to the floor.",
+    "zh": "若患者有跌落危险，轻轻扶住患者，使其缓慢躺到地面上。"
+   },
+   {
+    "id": "C",
+    "en": "Move hard or sharp objects away from the client.",
+    "zh": "将坚硬或尖锐的物品从患者身边移开。"
+   }
+  ]
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_jun05_b_or_seizure_29",
+  "path": [
+   "rationale",
+   "byChoice"
+  ],
+  "before": [
+   {
+    "refId": "A",
+    "en": "Easing to the floor prevents mechanical injury from falling off the chair.",
+    "zh": "协助躺到地上可防止从椅子上跌落导致的机械性损伤。"
+   },
+   {
+    "refId": "B",
+    "en": "Side-lying (lateral) positioning prevents saliva or emesis from blocking the airway.",
+    "zh": "侧卧位可防止唾液或呕吐物阻塞气道。"
+   },
+   {
+    "refId": "C",
+    "en": "Clearing the space avoids head or limb trauma from flailing against obstacles.",
+    "zh": "清理空间可避免因手脚挥舞撞击障碍物而造成头部或肢体外伤。"
+   },
+   {
+    "refId": "D",
+    "en": "Loosening tight collars decreases pressure on the trachea and carotid sinus.",
+    "zh": "解开过紧的领口可以减轻对气管和颈动脉窦的压力。"
+   }
+  ],
+  "after": [
+   {
+    "refId": "A",
+    "en": "Lowering a client who could fall prevents injury from the fall.",
+    "zh": "让可能跌落的患者躺到地面上，可防止跌倒受伤。"
+   },
+   {
+    "refId": "B",
+    "en": "Side-lying helps saliva drain and keeps the airway clear.",
+    "zh": "侧卧有助于唾液流出，保持气道通畅。"
+   },
+   {
+    "refId": "C",
+    "en": "Removing hard or sharp objects prevents injury during the jerking phase.",
+    "zh": "移开坚硬或尖锐物品，可防止抽动期间受伤。"
+   },
+   {
+    "refId": "D",
+    "en": "Loosen restrictive clothing around the neck to help the client breathe.",
+    "zh": "松开颈部过紧的衣物，以利于呼吸。"
+   },
+   {
+    "refId": "E",
+    "en": "Objects in the mouth can break teeth, cause injury or block the airway; the client cannot swallow the tongue.",
+    "zh": "口中放置物品可能导致牙齿断裂、受伤或阻塞气道；患者不会吞下舌头。"
+   },
+   {
+    "refId": "F",
+    "en": "Restraining movements can cause injury and does not stop the seizure.",
+    "zh": "约束抽动可能造成损伤，也无法终止发作。"
+   }
+  ]
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_jun05_b_or_seizure_29",
+  "path": [
+   "rationale",
+   "correct",
+   "en"
+  ],
+  "before": "First, prevent injury from falling by easing the client to the floor. Second, turn the client onto their side to maintain a clear airway and prevent aspiration. Third, clear the environment of hazards. Finally, loosen clothing to ease breathing.",
+  "after": "Seizure first aid protects the client from injury and keeps the airway open; these actions are done as the situation allows, not in a fixed order. Lower the client gently to the floor if they could fall, move hard or sharp objects away, turn the client onto one side when it is safe, and loosen tight clothing at the neck. The nurse also times the seizure, watches breathing and calls for help as needed. Nothing is placed in the mouth, and movements are not restrained."
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_jun05_b_or_seizure_29",
+  "path": [
+   "rationale",
+   "correct",
+   "zh"
+  ],
+  "before": "首先，通过协助患者降到地板上来防止跌倒受伤。第二，协助患者侧卧以保持气道通畅并防止误吸。第三，清除周围危险物品。最后，解开衣物以利于呼吸。",
+  "after": "癫痫发作的急救目的是防止患者受伤并保持气道通畅；这些措施视情况进行，没有固定顺序。若患者可能跌落，应轻轻扶其躺到地面上，移开坚硬或尖锐物品，在安全时协助患者侧卧，并松开颈部过紧的衣物。护士还应记录发作时间，观察呼吸，并按需呼叫帮助。不要往口中放任何东西，也不要约束其抽动。"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_jun05_b_or_seizure_29",
+  "path": [
+   "stem",
+   "en"
+  ],
+  "before": "A client begins having a tonic-clonic seizure while sitting in a chair. Place the nurse's priority actions in the correct chronological order.",
+  "after": "A client begins having a tonic-clonic seizure while sitting in a chair. Which actions should the nurse take? Select all that apply."
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_jun05_b_or_seizure_29",
+  "path": [
+   "stem",
+   "zh"
+  ],
+  "before": "一名坐在椅子上的患者开始发生强直-阵挛性癫痫发作。将护士的首要行动按正确的顺序排列。",
+  "after": "一名坐在椅子上的患者开始发生强直-阵挛性癫痫发作。护士应采取哪些措施？选择所有适用项。"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_jun05_b_or_seizure_29",
+  "path": [
+   "testTakingStrategy",
+   "en"
+  ],
+  "before": "Safety first. Moving the client to a flat surface protects from falling, and lateral positioning secures the airway.",
+  "after": "For seizure first aid, choose actions that protect from injury and support breathing; rule out anything placed in the mouth or used to restrain movement."
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_jun05_b_or_seizure_29",
+  "path": [
+   "testTakingStrategy",
+   "zh"
+  ],
+  "before": "安全第一。将患者移至平坦表面可防跌落，侧卧位可保障气道安全。",
+  "after": "癫痫发作急救应选择防止受伤和支持呼吸的措施；排除往口中放置物品或约束抽动的做法。"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_d5_05",
+  "path": [
+   "correct"
+  ],
+  "before": [
+   "C",
+   "B",
+   "A",
+   "D"
+  ],
+  "after": [
+   "A"
+  ]
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_d5_05",
+  "path": [
+   "itemType"
+  ],
+  "before": "ordered_response",
+  "after": "multiple_choice"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_d5_05",
+  "path": [
+   "options",
+   0,
+   "en"
+  ],
+  "before": "Follow the facility's formal whistleblowing policy or chain of command if the issue persists.",
+  "after": "Keep checking the colleague's records for several more weeks to build a case before reporting"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_d5_05",
+  "path": [
+   "options",
+   0,
+   "id"
+  ],
+  "before": "D",
+  "after": "B"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_d5_05",
+  "path": [
+   "options",
+   0,
+   "zh"
+  ],
+  "before": "如果问题仍然存在，请遵循机构的正式举报政策或指挥系统。",
+  "after": "再持续检查该同事的记录数周，收集证据后再报告"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_d5_05",
+  "path": [
+   "options",
+   1,
+   "en"
+  ],
+  "before": "Ensure immediate client safety by checking the clients who received care from the colleague.",
+  "after": "Note in each affected client's medical record that the colleague may be diverting medication"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_d5_05",
+  "path": [
+   "options",
+   1,
+   "id"
+  ],
+  "before": "C",
+  "after": "D"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_d5_05",
+  "path": [
+   "options",
+   1,
+   "zh"
+  ],
+  "before": "通过检查接受过该同事护理的患者，确保患者的即时安全。",
+  "after": "在每位相关患者的病历中注明该同事可能挪用药物"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_d5_05",
+  "path": [
+   "options",
+   2,
+   "en"
+  ],
+  "before": "Report the observations to the nurse manager or supervisor.",
+  "after": "Assess affected clients for possible medication-related harm and promptly report the specific discrepancies to the nurse manager or supervisor"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_d5_05",
+  "path": [
+   "options",
+   2,
+   "zh"
+  ],
+  "before": "将观察到的情况报告给护士长或主管。",
+  "after": "评估相关患者是否可能因用药问题受到伤害，并及时将具体的记录差异报告给护士长或主管"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_d5_05",
+  "path": [
+   "options",
+   3,
+   "en"
+  ],
+  "before": "Gather and objectively document the specific instances of inconsistent record-keeping.",
+  "after": "Talk privately with the colleague and give them a chance to correct the records before involving anyone else"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_d5_05",
+  "path": [
+   "options",
+   3,
+   "id"
+  ],
+  "before": "B",
+  "after": "C"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_d5_05",
+  "path": [
+   "options",
+   3,
+   "zh"
+  ],
+  "before": "收集并客观记录记录不一致的具体实例。",
+  "after": "私下与该同事谈话，在告知他人之前给其改正记录的机会"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_d5_05",
+  "path": [
+   "rationale",
+   "byChoice",
+   0,
+   "en"
+  ],
+  "before": "Reporting to the manager follows the gathering of objective evidence.",
+  "after": "Client safety comes first, and the specific discrepancies go to the supervisor promptly so the facility can act."
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_d5_05",
+  "path": [
+   "rationale",
+   "byChoice",
+   0,
+   "zh"
+  ],
+  "before": "在收集客观证据后向经理报告。",
+  "after": "患者安全优先；应及时将具体差异报告给主管，以便机构采取措施。"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_d5_05",
+  "path": [
+   "rationale",
+   "byChoice",
+   1,
+   "en"
+  ],
+  "before": "Objective data collection provides the necessary evidence for reporting.",
+  "after": "Waiting to build a case delays a safety report; the nurse reports what was observed and does not investigate alone."
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_d5_05",
+  "path": [
+   "rationale",
+   "byChoice",
+   1,
+   "zh"
+  ],
+  "before": "客观数据收集为报告提供了必要的证据。",
+  "after": "为收集证据而等待会延误安全报告；护士应报告所观察到的情况，而不是自行调查。"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_d5_05",
+  "path": [
+   "rationale",
+   "byChoice",
+   2,
+   "en"
+  ],
+  "before": "Immediate client safety is the absolute first priority in any clinical situation.",
+  "after": "Handling it privately can leave clients at risk and does not meet the duty to report controlled-substance discrepancies."
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_d5_05",
+  "path": [
+   "rationale",
+   "byChoice",
+   2,
+   "zh"
+  ],
+  "before": "在任何临床情况下，即时的患者安全都是绝对的首要任务。",
+  "after": "私下处理可能使患者继续面临风险，也不符合报告受控物质记录差异的职责。"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_d5_05",
+  "path": [
+   "rationale",
+   "byChoice",
+   3,
+   "en"
+  ],
+  "before": "Formal whistleblowing is the final step if initial reporting does not resolve the issue.",
+  "after": "A concern is not proof of diversion, and the medical record is not the place to report a colleague."
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_d5_05",
+  "path": [
+   "rationale",
+   "byChoice",
+   3,
+   "zh"
+  ],
+  "before": "如果初步报告未能解决问题，正式举报是最后一步。",
+  "after": "怀疑并不等于证实挪用，且病历不是报告同事问题的地方。"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_d5_05",
+  "path": [
+   "rationale",
+   "correct",
+   "en"
+  ],
+  "before": "The nurse's first priority is always client safety. After ensuring the clients are safe, the nurse should gather objective data before reporting to a supervisor. If the supervisor does not act or the situation requires further escalation, the chain of command or whistleblowing policies are followed.",
+  "after": "Protect affected patients, promptly report the observed discrepancies to the appropriate supervisor and record objective facts through the designated process. Do not delay a safety report to investigate alone. Follow any additional reporting obligations that apply."
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_d5_05",
+  "path": [
+   "rationale",
+   "correct",
+   "zh"
+  ],
+  "before": "护士的首要任务始终是患者安全。在确保患者安全后，护士应在向主管报告 之前收集客观数据。如果主管不采取行动或情况需要进一步升级，则遵循指挥系统或举报政策。",
+  "after": "应保护相关患者，及时向相应主管报告发现的差异，并按规定客观记录事实。不要为自行调查而延误安全报告。还应遵守其他适用的报告要求。"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_d5_05",
+  "path": [
+   "stem",
+   "en"
+  ],
+  "before": "A nurse discovers that a colleague is consistently failing to document controlled substance administration accurately. Arrange the steps the nurse should take in the correct order to fulfill the role of advocate and ensure client safety.",
+  "after": "A nurse discovers that a colleague is consistently failing to document controlled substance administration accurately. Which action should the nurse take?"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_d5_05",
+  "path": [
+   "stem",
+   "zh"
+  ],
+  "before": "护士发现一位同事始终未能准确记录受控物质的给药情况。请按正确顺序排列护士应采取的步骤，以履行倡导者的角色并确保患者安全。",
+  "after": "护士发现一位同事始终未能准确记录受控物质的给药情况。护士应采取哪项措施？"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_d5_05",
+  "path": [
+   "testTakingStrategy",
+   "en"
+  ],
+  "before": "Safety first! Always prioritize the client's immediate physical well-being. Then move towards objective documentation and reporting.",
+  "after": "With possible controlled-substance problems, protect clients and report promptly through the facility's process; reject options that delay, hide or publicize the concern."
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_d5_05",
+  "path": [
+   "testTakingStrategy",
+   "zh"
+  ],
+  "before": "安全第一！始终优先考虑患者的即时身体健康。然后转向客观记录和报告。",
+  "after": "遇到可能的受控物质问题时，应保护患者并通过机构流程及时报告；排除延误、隐瞒或公开散布疑虑的选项。"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_gap_2026_06_10_b_or_dementia_caregiver_strain_02",
+  "path": [
+   "correct"
+  ],
+  "before": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E"
+  ],
+  "after": [
+   "A"
+  ]
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_gap_2026_06_10_b_or_dementia_caregiver_strain_02",
+  "path": [
+   "itemType"
+  ],
+  "before": "ordered_response",
+  "after": "multiple_choice"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_gap_2026_06_10_b_or_dementia_caregiver_strain_02",
+  "path": [
+   "options"
+  ],
+  "before": [
+   {
+    "id": "B",
+    "en": "Acknowledge the caregiver's exhaustion without judgment.",
+    "zh": "不带评判地肯定照护者的疲惫感。"
+   },
+   {
+    "id": "E",
+    "en": "Create a written crisis plan with contacts to use if the caregiver feels unsafe or unable to continue care.",
+    "zh": "制定书面的危机计划，列出照护者感到不安全或无法继续照护时可联系的对象。"
+   },
+   {
+    "id": "D",
+    "en": "Collaborate with the case manager or social worker to arrange respite and dementia-care resources.",
+    "zh": "与个案管理师或社工合作，安排喘息服务和失智照护资源。"
+   },
+   {
+    "id": "A",
+    "en": "Assess immediate safety, including whether the caregiver fears harming self or the client.",
+    "zh": "评估当前安全，包括照护者是否担心会伤害自己或患者。"
+   },
+   {
+    "id": "C",
+    "en": "Ask what support the family currently has and what tasks feel most overwhelming.",
+    "zh": "询问家庭目前有哪些支持，以及哪些照护任务最让人难以承受。"
+   }
+  ],
+  "after": [
+   {
+    "id": "B",
+    "en": "Whether the spouse's sleep schedule could be rearranged",
+    "zh": "配偶的睡眠时间能否重新安排"
+   },
+   {
+    "id": "D",
+    "en": "Whether the family can afford respite services",
+    "zh": "家庭能否负担喘息照护服务的费用"
+   },
+   {
+    "id": "A",
+    "en": "Whether the spouse has thoughts of harming themself or the client",
+    "zh": "配偶是否有伤害自己或患者的想法"
+   },
+   {
+    "id": "C",
+    "en": "The client's risk of wandering at night",
+    "zh": "患者夜间走失的风险"
+   }
+  ]
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_gap_2026_06_10_b_or_dementia_caregiver_strain_02",
+  "path": [
+   "rationale",
+   "byChoice"
+  ],
+  "before": [
+   {
+    "refId": "E",
+    "en": "A written crisis plan reinforces safety and tells the caregiver exactly what to do if the situation worsens.",
+    "zh": "书面危机计划可强化安全，并明确告诉照护者情况恶化时该怎么做。"
+   },
+   {
+    "refId": "A",
+    "en": "Immediate safety assessment is the priority when the caregiver describes loss of control, even if no injury is present.",
+    "zh": "当照护者描述失控时，即使目前没有伤害，也应优先评估即时安全。"
+   },
+   {
+    "refId": "C",
+    "en": "Assessing current support and the most stressful tasks helps match interventions to the family's actual needs.",
+    "zh": "评估现有支持和压力最大的任务，有助于将干预与家庭实际需求相匹配。"
+   },
+   {
+    "refId": "D",
+    "en": "Respite and dementia resources are appropriate after the nurse understands the caregiver's needs and risks.",
+    "zh": "在护士了解照护者需求和风险后，安排喘息服务和失智资源是合适的。"
+   },
+   {
+    "refId": "B",
+    "en": "Validation reduces shame and supports therapeutic communication after urgent safety concerns are addressed.",
+    "zh": "在处理紧急安全问题后，肯定其感受可减少羞耻感，并建立治疗性沟通。"
+   }
+  ],
+  "after": [
+   {
+    "refId": "A",
+    "en": "Asking directly helps assess immediate risk to both people. A denial alone does not establish safety.",
+    "zh": "直接询问有助于评估双方当前面临的风险。仅凭配偶否认有伤害想法，不能认定双方安全。"
+   },
+   {
+    "refId": "B",
+    "en": "Sleep matters for the support plan, but it is not the immediate risk to assess.",
+    "zh": "睡眠对支持计划很重要，但不是需要立即评估的风险。"
+   },
+   {
+    "refId": "C",
+    "en": "Wandering is a dementia safety concern, but the statement points to risk from the caregiver's loss of control.",
+    "zh": "走失是失智症的安全问题，但配偶的话提示的是其失控带来的风险。"
+   },
+   {
+    "refId": "D",
+    "en": "Cost of respite care is part of planning after safety has been assessed.",
+    "zh": "喘息照护的费用属于评估安全之后的计划内容。"
+   }
+  ]
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_gap_2026_06_10_b_or_dementia_caregiver_strain_02",
+  "path": [
+   "rationale",
+   "correct",
+   "en"
+  ],
+  "before": "Safety is assessed first because caregiver exhaustion can escalate to harm. The nurse then validates feelings, gathers more data about supports and burdens, activates resources, and leaves the family with a concrete crisis plan.",
+  "after": "Severe caregiver strain and a sense of losing control can signal danger even without visible injury. Ask directly and without judgment about thoughts of harming self or the client. Assess both people’s safety using the response and other findings. Act immediately if either is in danger, then arrange support such as respite care, community resources and a crisis plan."
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_gap_2026_06_10_b_or_dementia_caregiver_strain_02",
+  "path": [
+   "rationale",
+   "correct",
+   "zh"
+  ],
+  "before": "由于照护者过度疲惫可能升级为伤害风险，首先评估安全。随后护士应接纳其感受，进一步了解支持和负担，启动资源，并为家庭留下具体危机计划。",
+  "after": "照护者压力过大并感到快要失控，即使患者没有明显外伤，也可能存在危险。应直接且不带评判地询问配偶是否有伤害自己或患者的想法。结合回答及其他评估结果判断双方的安全状况。若任何一方有危险，应立即采取保护措施，随后安排喘息照护、社区资源和危机计划等支持。"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_gap_2026_06_10_b_or_dementia_caregiver_strain_02",
+  "path": [
+   "stem",
+   "en"
+  ],
+  "before": "A spouse caring for a client with dementia says, \"I have not slept more than 3 hours a night, and yesterday I yelled because I could not take it anymore.\" The client is clean and uninjured. Place the nurse's responses in the best order.",
+  "after": "A spouse caring for a client with dementia says, “I sleep at most 3 hours a night. Yesterday I yelled because I felt I was losing control.” The client has no visible injury. Which risk should the nurse assess immediately?"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_gap_2026_06_10_b_or_dementia_caregiver_strain_02",
+  "path": [
+   "stem",
+   "zh"
+  ],
+  "before": "一名照护失智症患者的配偶说：\"我每晚睡不到3小时，昨天我忍不住大吼，因为真的撑不下去了。\"患者清洁且没有受伤。请将护士的回应按最佳顺序排列。",
+  "after": "一名照护失智症患者的配偶说：“我每晚最多睡 3 小时。昨天我感觉自己快要失控了，就大吼起来。”患者未见明显外伤。护士应立即评估哪项风险？"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_gap_2026_06_10_b_or_dementia_caregiver_strain_02",
+  "path": [
+   "testTakingStrategy",
+   "en"
+  ],
+  "before": "When emotional distress includes possible loss of control, assess safety before offering reassurance or routine referrals.",
+  "after": "When a caregiver describes losing control, assess for danger to the caregiver and the person receiving care before planning support."
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_gap_2026_06_10_b_or_dementia_caregiver_strain_02",
+  "path": [
+   "testTakingStrategy",
+   "zh"
+  ],
+  "before": "当情绪困扰伴随可能失控时，应先评估安全，再提供安慰或常规转介。",
+  "after": "当照护者描述自己快要失控时，在计划支持之前，应先评估照护者和被照护者是否面临危险。"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_fresh_2026_06_22_moc_10",
+  "path": [
+   "correct"
+  ],
+  "before": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E"
+  ],
+  "after": [
+   "A"
+  ]
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_fresh_2026_06_22_moc_10",
+  "path": [
+   "itemType"
+  ],
+  "before": "ordered_response",
+  "after": "multiple_choice"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_fresh_2026_06_22_moc_10",
+  "path": [
+   "options"
+  ],
+  "before": [
+   {
+    "id": "A",
+    "en": "Assess the client's current understanding and readiness to perform ostomy care.",
+    "zh": "评估患者当前对造口护理的理解和操作准备程度。"
+   },
+   {
+    "id": "B",
+    "en": "Provide hands-on teaching and have the client demonstrate pouch emptying and changing.",
+    "zh": "提供动手教学，并让患者示范清空和更换造口袋。"
+   },
+   {
+    "id": "E",
+    "en": "Document the teaching, return demonstration, remaining barriers, and follow-up plan.",
+    "zh": "记录教学内容、回示操作、仍存在的障碍和跟进计划。"
+   },
+   {
+    "id": "D",
+    "en": "Notify the provider and case manager if the client cannot safely demonstrate required care.",
+    "zh": "如果患者无法安全示范必要护理，通知医师和个案管理人员。"
+   },
+   {
+    "id": "C",
+    "en": "Clarify the home-health visit date, supply plan, and contact number in the discharge instructions.",
+    "zh": "在出院指导中明确居家护理上门日期、用品计划和联系电话。"
+   }
+  ],
+  "after": [
+   {
+    "id": "C",
+    "en": "Give the client the written instructions and video link to review at home tonight",
+    "zh": "给患者书面指导和视频链接，让其今晚在家复习"
+   },
+   {
+    "id": "A",
+    "en": "Notify the provider and case manager so the team can review whether discharge today is safe and what support is needed",
+    "zh": "通知医生和个案管理人员，以便团队评估今天出院是否安全以及需要哪些支持"
+   },
+   {
+    "id": "D",
+    "en": "Ask the client to practice alone after discharge and call if the pouch leaks",
+    "zh": "让患者出院后自行练习，造口袋渗漏时再打电话"
+   },
+   {
+    "id": "B",
+    "en": "Continue the discharge as planned, because the home-health nurse will teach pouch care tomorrow",
+    "zh": "按原计划出院，因为居家护理人员明天会教造口袋护理"
+   }
+  ]
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_fresh_2026_06_22_moc_10",
+  "path": [
+   "rationale",
+   "byChoice"
+  ],
+  "before": [
+   {
+    "refId": "E",
+    "en": "Documentation records the education provided, the client's demonstrated ability, unresolved barriers, and follow-up arrangements.",
+    "zh": "记录应说明已提供的教育、患者示范能力、未解决障碍和跟进安排。"
+   },
+   {
+    "refId": "A",
+    "en": "Assessment identifies what the client understands and what must be taught before discharge.",
+    "zh": "评估可明确患者已理解的内容以及出院前必须教学的内容。"
+   },
+   {
+    "refId": "B",
+    "en": "Hands-on teaching with return demonstration verifies whether the client can perform essential ostomy care.",
+    "zh": "动手教学和回示可确认患者是否能完成基本造口护理。"
+   },
+   {
+    "refId": "D",
+    "en": "If the client cannot safely perform required care, the provider and case manager need to address the discharge barrier.",
+    "zh": "如果患者无法安全完成必要护理，医师和个案管理人员需要处理出院障碍。"
+   },
+   {
+    "refId": "C",
+    "en": "Confirming the home-health visit, supplies, and contact information supports continuity after discharge.",
+    "zh": "确认居家护理上门、用品和联系方式，有助于出院后的照护连续性。"
+   }
+  ],
+  "after": [
+   {
+    "refId": "A",
+    "en": "The team needs to know about the unsafe skill now, while discharge arrangements can still change.",
+    "zh": "团队需要立即了解这一不安全的技能问题，此时出院安排仍可调整。"
+   },
+   {
+    "refId": "B",
+    "en": "Going ahead leaves the client without safe pouch care until tomorrow; the gap needs team review first.",
+    "zh": "按原计划出院会使患者在明天之前无法安全护理造口袋；应先由团队评估这一缺口。"
+   },
+   {
+    "refId": "C",
+    "en": "Written instructions and a video can reinforce teaching, but they do not ensure safe pouch care tonight when the client cannot perform the skill and no trained helper is available.",
+    "zh": "书面指导和视频可以巩固所学内容，但患者仍不能安全地护理造口袋，今晚又没有受过培训的人员协助，仅靠这些资料无法确保当晚的护理安全。"
+   },
+   {
+    "refId": "D",
+    "en": "Practicing alone risks leakage and skin injury. A leaking pouch needs prompt replacement, so arrange help before discharge.",
+    "zh": "独自练习可能导致渗漏和皮肤损伤。造口袋发生渗漏时需及时更换，因此应在出院前安排好协助。"
+   }
+  ]
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_fresh_2026_06_22_moc_10",
+  "path": [
+   "rationale",
+   "correct",
+   "en"
+  ],
+  "before": "A safe discharge workflow assesses the learning gap, provides hands-on teaching with return demonstration, confirms follow-up and supplies, notifies the care team if the client cannot perform required care, and documents the plan.",
+  "after": "The client could not give a safe return demonstration, and no trained helper is available before tomorrow's home-health visit. That is a discharge barrier the nurse cannot solve alone: the provider and case manager need to know now so the team can decide whether discharge today is safe and arrange support (for example, more teaching, a trained helper or an earlier home visit). The nurse documents the teaching, the return demonstration and the plan."
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_fresh_2026_06_22_moc_10",
+  "path": [
+   "rationale",
+   "correct",
+   "zh"
+  ],
+  "before": "安全出院流程应评估学习缺口，进行动手教学并要求回示，确认随访和用品安排；若患者无法完成必要护理，则通知照护团队，并记录计划。",
+  "after": "患者未能完成安全的回示，且在明天居家护理上门前没有受过培训的人员协助。这是护士无法单独解决的出院障碍：需要立即告知医生和个案管理人员，以便团队判断今天出院是否安全，并安排支持（如增加教学、安排受过培训的协助者或提前上门）。护士应记录教学内容、回示情况和计划。"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_fresh_2026_06_22_moc_10",
+  "path": [
+   "stem",
+   "en"
+  ],
+  "before": "A client is being discharged after a new ostomy creation. The home-health agency can see the client tomorrow, but the client states, 'I watched the video, but I have not practiced changing the pouch.' Place the nurse's discharge workflow actions in order.",
+  "after": "After hands-on teaching, a client preparing for discharge cannot safely empty or change a new ostomy pouch. No trained helper is available today. The first home-health visit is tomorrow. Which action should the nurse take now to address the discharge barrier?"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_fresh_2026_06_22_moc_10",
+  "path": [
+   "stem",
+   "zh"
+  ],
+  "before": "一名患者造口术后准备出院。居家护理机构明天可以上门，但患者说：“我看过视频，但还没有练习更换造口袋。”请按顺序排列护士的出院流程行动。",
+  "after": "一名准备出院的新造口患者经实际操作指导后，仍不能安全地排空或更换造口袋。今天没有受过培训的人员可以协助，居家护理人员明天才能首次上门。护士现在应采取哪项措施来处理这一出院障碍？"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_fresh_2026_06_22_moc_10",
+  "path": [
+   "testTakingStrategy",
+   "en"
+  ],
+  "before": "For discharge teaching sequences, assess the need, teach and verify skill performance, confirm resources, escalate barriers, and document the final plan.",
+  "after": "When a client cannot safely perform a required self-care skill before discharge, choose the action that brings the team in to change the plan, not one that hopes the gap will close at home."
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_fresh_2026_06_22_moc_10",
+  "path": [
+   "testTakingStrategy",
+   "zh"
+  ],
+  "before": "出院教学排序题中，应评估需求，教学并确认技能表现，确认资源，上报障碍，并记录最终计划。",
+  "after": "当患者出院前无法安全完成必需的自我护理技能时，应选择让团队参与调整计划的措施，而不是寄希望于回家后再解决。"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_format7b_ambulatory_withdrawal_transfer",
+  "path": [
+   "correct",
+   0
+  ],
+  "before": "repeat_assessment",
+  "after": "urgent_transfer"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_format7b_ambulatory_withdrawal_transfer",
+  "path": [
+   "correct",
+   1
+  ],
+  "before": "urgent_transfer",
+  "after": "repeat_assessment"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_format7b_ambulatory_withdrawal_transfer",
+  "path": [
+   "itemType"
+  ],
+  "before": "ordered_response",
+  "after": "select_all"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_format7b_ambulatory_withdrawal_transfer",
+  "path": [
+   "options"
+  ],
+  "before": [
+   {
+    "id": "support_during_transfer",
+    "en": "Maintain direct observation and provide airway, positioning, fall-protection, and other supportive stabilization measures while emergency transport is arranged and underway.",
+    "zh": "在安排及进行紧急转运期间持续直接观察，并给予气道、体位、跌倒防护及其他支持性稳定措施。"
+   },
+   {
+    "id": "structured_handoff",
+    "en": "Give the receiving team a structured handoff of the alcohol-use and withdrawal history, serial findings, medications and times already given, and the client’s response.",
+    "zh": "向接收团队结构化交接饮酒及戒断史、连续评估结果、已给予药物及时间，以及患者反应。"
+   },
+   {
+    "id": "repeat_assessment",
+    "en": "Immediately repeat the focused withdrawal assessment and vital signs to confirm the criteria and identify threats requiring stabilization during transfer.",
+    "zh": "立即重复重点戒断评估和生命体征，确认转诊标准，并识别转运期间需要稳定处理的威胁。"
+   },
+   {
+    "id": "urgent_transfer",
+    "en": "Activate emergency transfer to the designated higher level of care and notify the receiving service that the pathway’s transfer criteria have been met.",
+    "zh": "启动紧急转运至指定的更高级别照护，并通知接收机构患者已达到流程规定的转诊标准。"
+   }
+  ],
+  "after": [
+   {
+    "id": "structured_handoff",
+    "en": "Give the receiving team a structured handoff of the alcohol-use and withdrawal history, serial findings, medications and times already given, and the client’s response.",
+    "zh": "向接收团队结构化交接饮酒及戒断史、连续评估结果、已给予药物及时间，以及患者反应。"
+   },
+   {
+    "id": "recheck_before_deciding",
+    "en": "Recheck the blood pressure in 1 hour before deciding whether transfer is needed.",
+    "zh": "1 小时后复测血压，再决定是否需要转运。"
+   },
+   {
+    "id": "urgent_transfer",
+    "en": "Activate emergency transfer to the designated higher level of care and notify the receiving service that the pathway’s transfer criteria have been met.",
+    "zh": "启动紧急转运至指定的更高级别照护，并通知接收机构患者已达到流程规定的转诊标准。"
+   },
+   {
+    "id": "repeat_assessment",
+    "en": "Keep reassessing vital signs and mental status while transport is arranged.",
+    "zh": "在安排转运期间持续复评生命体征和意识状态。"
+   },
+   {
+    "id": "private_vehicle",
+    "en": "Let a family member drive the client to the emergency department to save time.",
+    "zh": "为节省时间，让家属开车送患者去急诊科。"
+   },
+   {
+    "id": "support_during_transfer",
+    "en": "Observe the client directly, support the airway, position the client safely and prevent falls until the transport team takes over.",
+    "zh": "持续直接观察患者，保持气道通畅，协助患者采取安全体位并预防跌倒，直至转运团队接手。"
+   }
+  ]
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_format7b_ambulatory_withdrawal_transfer",
+  "path": [
+   "rationale",
+   "byChoice"
+  ],
+  "before": [
+   {
+    "refId": "repeat_assessment",
+    "en": "This confirms the supplied transfer triggers and identifies immediate stabilization needs.",
+    "zh": "此步骤确认题干所列转诊触发条件，并识别立即稳定处理的需要。"
+   },
+   {
+    "refId": "support_during_transfer",
+    "en": "Supportive stabilization and continuous observation reduce risk while definitive higher-level care is being reached.",
+    "zh": "在到达更高级别治疗前，支持性稳定措施和持续观察可降低风险。"
+   },
+   {
+    "refId": "urgent_transfer",
+    "en": "New confusion, persistent vomiting, and unstable blood pressure make the ambulatory setting unsafe.",
+    "zh": "新发意识混乱、持续呕吐和血压不稳定说明门诊环境已不安全。"
+   },
+   {
+    "refId": "structured_handoff",
+    "en": "The receiving team needs the withdrawal course and treatment already given to continue care safely.",
+    "zh": "接收团队需要了解戒断进程和已给予的治疗，才能安全继续照护。"
+   }
+  ],
+  "after": [
+   {
+    "refId": "urgent_transfer",
+    "en": "The transfer criteria are already met, so emergency transfer is activated now.",
+    "zh": "已达到转诊标准，因此应立即启动紧急转运。"
+   },
+   {
+    "refId": "repeat_assessment",
+    "en": "Ongoing reassessment tracks an unstable client and informs the receiving team, without delaying transfer.",
+    "zh": "持续复评可追踪不稳定患者的变化并为接收团队提供信息，同时不会延误转运。"
+   },
+   {
+    "refId": "support_during_transfer",
+    "en": "Direct observation and supportive measures keep the client safe until care is handed over.",
+    "zh": "直接观察和支持性措施可在交接前确保患者安全。"
+   },
+   {
+    "refId": "structured_handoff",
+    "en": "A structured handoff gives the receiving team the history, findings and treatments it needs.",
+    "zh": "结构化交接可向接收团队提供所需的病史、评估结果和已给予的治疗。"
+   },
+   {
+    "refId": "recheck_before_deciding",
+    "en": "The criteria are already met; waiting an hour delays care for a client who is unstable now.",
+    "zh": "标准已经达到；等待 1 小时会延误对当前不稳定患者的处理。"
+   },
+   {
+    "refId": "private_vehicle",
+    "en": "A confused, hypotensive client needs monitored emergency transport, not a private car.",
+    "zh": "意识混乱且低血压的患者需要有监护的紧急转运，而不是私家车。"
+   }
+  ]
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_format7b_ambulatory_withdrawal_transfer",
+  "path": [
+   "rationale",
+   "correct",
+   "en"
+  ],
+  "before": "The nurse first repeats a focused assessment to verify the transfer criteria and immediate risks. Because explicit criteria are met, urgent transfer is activated. The client then receives continuous observation and supportive stabilization while transport occurs, followed by a structured handoff of withdrawal history, serial findings, and treatments already given.",
+  "after": "New confusion, persistent vomiting and a blood pressure of 84/50 mm Hg already meet the clinic's transfer criteria, so emergency transfer is activated now. Activating transfer, reassessing, supporting the client and preparing the handoff happen together; none has to wait for another. Waiting to recheck delays care for an unstable client, and private transport leaves the client without monitoring or support."
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_format7b_ambulatory_withdrawal_transfer",
+  "path": [
+   "rationale",
+   "correct",
+   "zh"
+  ],
+  "before": "护士先进行重点复评，以确认转诊标准和当前风险。由于患者已达到明确的转诊标准，应立即启动紧急转运。在等待及转运过程中持续观察并给予支持性稳定措施，最后向接收团队完整交接戒断史、连续评估结果以及已给予的治疗。",
+  "after": "新发意识混乱、持续呕吐和 84/50 mm Hg 的血压已达到门诊转诊标准，因此应立即启动紧急转运。启动转运、复评、支持患者和准备交接同时进行，互不等待。等待复测会延误对不稳定患者的处理，私家车转运则使患者失去监测和支持。"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_format7b_ambulatory_withdrawal_transfer",
+  "path": [
+   "stem",
+   "en"
+  ],
+  "before": "An adult is receiving ambulatory alcohol-withdrawal management with daily check-ins. The written pathway requires transfer to a higher level of care for persistent vomiting, new confusion or hallucinations, seizure, worsening medical illness, oversedation, return to alcohol use, or syncope/unstable vital signs. At today’s visit, the client is newly confused, has persistent vomiting, and has a blood pressure of 84/50 mm Hg.\n\nThe clinic transfer protocol directs the following operational sequence. Place all actions in the correct order.",
+  "after": "An adult receiving outpatient alcohol-withdrawal care has daily visits. The clinic requires transfer for persistent vomiting, new confusion or hallucinations, a seizure, worsening illness, excessive sedation, resumed drinking, fainting or unstable vital signs. Today the client is newly confused, continues to vomit and has a blood pressure of 84/50 mm Hg. Which actions should the nurse take while arranging emergency transfer? Select all that apply."
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_format7b_ambulatory_withdrawal_transfer",
+  "path": [
+   "stem",
+   "zh"
+  ],
+  "before": "一名成人正在接受门诊酒精戒断管理，并每日复诊。书面流程规定，若出现持续呕吐、新发意识混乱或幻觉、癫痫、合并疾病恶化、过度镇静、再次饮酒，或晕厥/生命体征不稳定，应转至更高级别照护。今天复诊时，患者新出现意识混乱、持续呕吐，血压为 84/50 mm Hg。\n\n门诊转运流程规定以下操作顺序。请将所有措施按正确顺序排列。",
+  "after": "一名成人接受门诊酒精戒断治疗，每日复诊。门诊规定，如出现持续呕吐、新发意识混乱或幻觉、抽搐发作、病情恶化、过度镇静、再次饮酒、晕厥或生命体征不稳定，应转至更高级别的医疗机构。今天患者新出现意识混乱、持续呕吐，血压为 84/50 mm Hg。护士在安排紧急转运时应采取哪些措施？选择所有适用项。"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_format7b_ambulatory_withdrawal_transfer",
+  "path": [
+   "testTakingStrategy",
+   "en"
+  ],
+  "before": "Do not continue an unsafe ambulatory plan. Once the supplied transfer criteria are confirmed, move from reassessment to urgent transfer, support during transfer, and handoff.",
+  "after": "When stated transfer criteria are met, choose actions that move the client to a higher level of care now and keep them safe on the way; reject actions that delay or remove monitoring."
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_format7b_ambulatory_withdrawal_transfer",
+  "path": [
+   "testTakingStrategy",
+   "zh"
+  ],
+  "before": "不要继续不安全的门诊方案。确认题干给出的转诊标准后，依次进行复评、紧急转运、转运期间支持和交接。",
+  "after": "当达到规定的转诊标准时，应选择能立即将患者转至更高级别照护并确保途中安全的措施；排除延误转运或失去监测的做法。"
+ }
+]

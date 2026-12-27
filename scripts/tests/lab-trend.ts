@@ -4,6 +4,9 @@ import { readFile } from "node:fs/promises";
 import {
   buildLabTrendPresentationModel,
   buildLabTrendTableModel,
+  formatLabTrendLabelWithUnit,
+  normalizedLegendAccessibleName,
+  normalizedLegendLabel,
   renderLabTrendPresentationSvg,
   renderLabTrendSvg,
   selfCheckLabTrend,
@@ -173,6 +176,24 @@ for (const record of twoSeries) {
   if (record.ref.visual.kind !== "lab_trend") continue;
   assert.equal(buildLabTrendPresentationModel(record.ref.visual).mode, "normalized", `${record.parityId} must use normalized presentation`);
 }
+
+// U9 r2: each legend button's accessible name starts with the visible legend text and keeps the measured unit.
+let legendNames = 0;
+for (const record of twoSeries) {
+  if (record.ref.visual.kind !== "lab_trend") continue;
+  const m = buildLabTrendPresentationModel(record.ref.visual);
+  if (m.mode !== "normalized") continue;
+  const svgText = renderLabTrendPresentationSvg(record.ref.visual, m);
+  for (const entry of m.legend) {
+    const visible = normalizedLegendLabel(entry.label);
+    const name = normalizedLegendAccessibleName(entry);
+    assert(svgText.includes(`>${visible.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")}</text>`), `${record.parityId}: legend text "${visible}" must be drawn`);
+    assert(name.startsWith(visible), `${record.parityId}: accessible name must start with the visible legend "${visible}" (got "${name}")`);
+    assert(name.includes(formatLabTrendLabelWithUnit(entry.label, entry.unit)), `${record.parityId}: accessible name must keep the measured unit`);
+    legendNames++;
+  }
+}
+assert.equal(legendNames, 18, "18 legend buttons across the nine two-series charts");
 
 const registeredSnapshot = JSON.parse(
   await readFile(new URL("./__snapshots__/visual-parity-promoted/lab_trend.json", import.meta.url), "utf8"),
