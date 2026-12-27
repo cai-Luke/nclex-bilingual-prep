@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import "../../src/visuals/kinds";
 import { loadPromotedVisualRecords } from "../promoted-visual-parity";
 import {
+  MAR_LEGEND_HEIGHT,
   buildMarTableModel,
   marCanvasWidth,
   renderMarSvg,
@@ -203,7 +204,8 @@ assert(!forcingSvg.includes("<clipPath"), "contained cells must not emit global 
 const root = rootDimensions(forcingSvg);
 assert(root.width === forcingModel.width && root.viewWidth === forcingModel.width, "root width/viewBox must equal the table model width");
 assert(root.height === forcingModel.height && root.viewHeight === forcingModel.height, "root height/viewBox must equal measureDocTable");
-assert(forcingModel.height === measureDocTable(forcingModel.input), "MAR model and shared measurement must agree exactly");
+assert(forcingModel.tableHeight === measureDocTable(forcingModel.input), "MAR table height and shared measurement must agree exactly");
+assert(forcingModel.height === forcingModel.tableHeight + (forcingModel.legendStatuses.length > 0 ? MAR_LEGEND_HEIGHT : 0), "MAR height must be the table plus the legend band");
 pass("exact flag fill, multiline medication bold, per-cell bounds, and root geometry verified");
 
 console.log("\n=== Width and promoted source-model preservation ===");
@@ -237,6 +239,216 @@ for (const record of marRecords) {
   });
 }
 pass("five/six-slot widths and all 11 promoted source/line/status models verified");
+
+console.log("\n=== FB01 U1: status legend and word-boundary wrap ===");
+const pieces = (text: string) => text.split(/\s+/).flatMap(word => word.split(/((?<=-)|(?=-))/)).filter(Boolean);
+for (const record of marRecords) {
+  const spec = record.ref.visual as MarSpec;
+  const model = buildMarTableModel(spec);
+  const svg = renderMarSvg(spec);
+  const fracTotal = model.input.columns.reduce((sum, col) => sum + (col.widthFr ?? 1), 0);
+  assert(Math.abs(fracTotal - (5.5 + spec.timeGrid.length)) < 1e-9, `${record.parityId} column fractions must keep their total`);
+  model.input.rows.forEach(row => {
+    for (const key of ["med", "dose", "freq"]) {
+      const cell = cellObject(row.cells[key]);
+      const whole = new Set(pieces(cell.text));
+      for (const line of cell.displayLines ?? [cell.text]) {
+        for (const piece of pieces(line)) assert(whole.has(piece), `${record.parityId} ${key} line '${line}' breaks inside a word`);
+      }
+    }
+  });
+  const shown = new Set(spec.medications.flatMap(med => med.administrations.map(admin => admin.status)));
+  assert(JSON.stringify([...model.legendStatuses].sort()) === JSON.stringify([...shown].sort()), `${record.parityId} legend must list exactly the statuses shown`);
+  const legend = svg.match(/<text\b[^>]*data-role="mar-legend"[^>]*>(.*?)<\/text>/)?.[1] ?? "";
+  for (const status of shown) assert(legend.includes(`>${statusGlyphs[status]}</tspan>`), `${record.parityId} legend must show the ${status} glyph`);
+}
+const noAdminSpec: MarSpec = { kind: "mar", timeGrid: ["0800"], medications: [{ name: "ASA", dose: "81 mg", route: "PO", frequency: "daily", administrations: [] }] };
+const noAdminModel = buildMarTableModel(noAdminSpec);
+assert(noAdminModel.legendStatuses.length === 0 && noAdminModel.height === noAdminModel.tableHeight, "a MAR with no statuses must not add a legend band");
+assert(!renderMarSvg(noAdminSpec).includes("mar-legend"), "a MAR with no statuses must not render a legend");
+const fitsSpec: MarSpec = { kind: "mar", timeGrid: ["0800", "1200", "1600", "2000"], medications: [{ name: "metoprolol", dose: "25 mg", route: "PO", frequency: "BID", administrations: [] }] };
+assert(buildMarTableModel(fitsSpec).input.columns.map(col => col.widthFr).join(",") === "2,1.5,1,1,1,1,1,1", "MARs whose words fit must keep the default fractions");
+pass("legend lists exactly the shown statuses; no promoted MAR breaks inside a word; default fractions kept when words fit");
+
+console.log("\n=== FB01 U1 r2: allocator guarantees (per cell, per header, exact total) ===");
+// Default-width layout, computed here from the §4.1 fractions (not from the allocator).
+const BODY = 12;
+const HEADER = 11;
+const PAD = 16;
+// Independent of the allocator: pieces between whitespace and hyphens (r4: "9:00-10:00" -> 9:00, 10:00).
+const clockPieces = (text: string) => text.trim().split(/\s+/).flatMap(word => word.split("-")).filter(Boolean);
+const frUnitOf = (spec: MarSpec) => marCanvasWidth(spec.timeGrid.length) / (5.5 + spec.timeGrid.length);
+const defaultLayout = (spec: MarSpec) => {
+  const frUnit = marCanvasWidth(spec.timeGrid.length) / (5.5 + spec.timeGrid.length);
+  const w = (fr: number) => frUnit * fr - PAD;
+  return {
+    cells: spec.medications.map(med => ({
+      med: wrapText(med.name, w(2), BODY).length,
+      dose: wrapText(med.dose, w(1.5), BODY).length,
+      freq: wrapText(med.frequency, w(1), BODY).length,
+    })),
+    times: spec.timeGrid.map(t => wrapText(t, w(1), HEADER).length),
+    routes: spec.medications.map(med => wrapText(med.route, w(1), BODY).length),
+    timeWhole: spec.timeGrid.map(t => {
+      const whole = new Set(wrapText(t, w(1), HEADER).flatMap(clockPieces));
+      return clockPieces(t).filter(piece => whole.has(piece));
+    }),
+  };
+};
+const checkGuarantees = (label: string, spec: MarSpec) => {
+  const model = buildMarTableModel(spec);
+  const before = defaultLayout(spec);
+  const fr = model.input.columns.map(col => col.widthFr ?? 1);
+  const total = fr.reduce((sum, value) => sum + value, 0);
+  assert(Math.abs(total - (5.5 + spec.timeGrid.length)) < 1e-9, `${label}: weighted total must stay exact (${total})`);
+  for (const value of fr) assert(Math.abs(value * 100 - Math.round(value * 100)) < 1e-9, `${label}: fractions are whole hundredths`);
+  assert(fr[0] - 2 <= 0.5 + 1e-9 && fr[1] - 1.5 <= 0.5 + 1e-9 && fr[3] - 1 <= 0.5 + 1e-9, `${label}: growth cap 0.50`);
+  const slotFr = fr.slice(4);
+  assert(slotFr.every(value => value === slotFr[0]), `${label}: every time column gets the same width`);
+  spec.medications.forEach((med, rowIndex) => {
+    const row = model.input.rows[rowIndex];
+    for (const key of ["med", "dose", "freq"] as const) {
+      const got = cellObject(row.cells[key]).displayLines?.length ?? 1;
+      assert(got <= before.cells[rowIndex][key], `${label}: ${key} '${cellObject(row.cells[key]).text}' gains lines (${before.cells[rowIndex][key]} -> ${got})`);
+    }
+  });
+  spec.timeGrid.forEach((time, index) => {
+    const got = model.input.columnHeaderLines?.[index + 4]?.length ?? 1;
+    assert(got <= before.times[index], `${label}: time label '${time}' gains lines (${before.times[index]} -> ${got})`);
+    // r3: words whole on one default line stay whole (e.g. "10:00" never becomes "10:0" / "0 AM").
+    const shown = new Set((model.input.columnHeaderLines?.[index + 4] ?? [time]).flatMap(clockPieces));
+    for (const word of before.timeWhole[index]) assert(shown.has(word), `${label}: time label '${time}' splits '${word}'`);
+  });
+  // r3: a route that fits one line at the default still does; if any route overflows at the default, the column keeps 1.00.
+  const routeFr = fr[2];
+  spec.medications.forEach((med, rowIndex) => {
+    if (before.routes[rowIndex] === 1) assert(wrapText(med.route, frUnitOf(spec) * routeFr - PAD, BODY).length === 1, `${label}: route '${med.route}' no longer fits one line`);
+  });
+  if (before.routes.some(count => count > 1)) assert(routeFr >= 1 - 1e-9, `${label}: route column donated although a route already overflows (${routeFr})`);
+  return model;
+};
+for (const record of marRecords) checkGuarantees(record.parityId, record.ref.visual as MarSpec);
+// vis_06: the per-cell guard keeps "Heparin Infusion" on one line while "continuous" fits.
+{
+  const record = marRecords.find(r => r.parityId.includes("gpt_fresh_2026_06_22_vis_06"));
+  assert(record, "vis_06 must be a promoted MAR");
+  const model = checkGuarantees("vis_06", record!.ref.visual as MarSpec);
+  const heparin = model.input.rows.find(row => cellObject(row.cells.med).text === "Heparin Infusion")!;
+  assert(cellObject(heparin.cells.med).displayLines!.length === 1, "vis_06: Heparin Infusion stays on one line");
+  assert(cellObject(heparin.cells.freq).displayLines!.length === 1, "vis_06: continuous fits on one line");
+}
+// Reviewer fixtures A-C (synthetic, layout only; one due entry at the first slot).
+const marFixture = (times: string[], rows: Array<[string, string, string, string]>): MarSpec => ({
+  kind: "mar",
+  timeGrid: times,
+  medications: rows.map(([name, dose, route, frequency]) => ({ name, dose, route, frequency, administrations: [{ time: times[0], status: "due" }] })),
+} as MarSpec);
+const methyl: [string, string, string, string] = ["methylprednisolone", "40 mg", "IV", "q12h"];
+const linesOf = (model: ReturnType<typeof buildMarTableModel>, rowIndex: number, key: string) => cellObject(model.input.rows[rowIndex].cells[key]).displayLines ?? [];
+{
+  const spec = marFixture(["0830", "1230", "2030"], [methyl, ["0.9% sodium chloride flush", "10 mL", "IV", "per protocol"]]);
+  assert(validateMar(spec).length === 0, "fixture A validates");
+  const model = checkGuarantees("fixture A", spec);
+  assert(linesOf(model, 0, "med").join("|") === "methylprednisolone", `fixture A: methylprednisolone on one line (${linesOf(model, 0, "med").join("|")})`);
+  assert(linesOf(model, 1, "freq").join("|") === "per |protocol", `fixture A: 'per protocol' breaks at the space (${linesOf(model, 1, "freq").join("|")})`);
+}
+{
+  const spec = marFixture(["6 AM", "8 AM", "10 AM", "12 PM"], [methyl, ["Heparin Infusion", "Continuous", "IV", "continuous"]]);
+  assert(validateMar(spec).length === 0, "fixture B validates");
+  const model = checkGuarantees("fixture B", spec);
+  assert(spec.timeGrid.every((_, i) => model.input.columnHeaderLines?.[i + 4]?.length === 1), "fixture B: all four time labels on one line");
+  assert(model.input.headerHeight === 32, `fixture B: header height stays 32 (${model.input.headerHeight})`);
+  assert(linesOf(model, 0, "med").length === 1 && linesOf(model, 1, "freq").length === 1, "fixture B: methylprednisolone and continuous fit");
+}
+{
+  const spec = marFixture(["0800", "1000", "1200", "1400"], [methyl]);
+  assert(validateMar(spec).length === 0, "fixture C validates");
+  const model = checkGuarantees("fixture C", spec);
+  assert(linesOf(model, 0, "med").join("|") === "methylprednisolone", `fixture C: medication gets its full width (${linesOf(model, 0, "med").join("|")})`);
+}
+// r3 reviewer controls D, D2, F, E (synthetic layout only; exact rows from the R2 review).
+{
+  const g1 = ["6 AM", "8 AM", "10 AM", "12 PM"];
+  const heparin: [string, string, string, string] = ["Heparin Infusion", "Continuous", "IV", "continuous"];
+  const heparin2: [string, string, string, string] = ["Heparin Infusion", "500 units/h", "IV", "continuous"];
+  const timolol: [string, string, string, string] = ["Timolol", "1 drop", "ophthalmic", "BID"];
+  const frOf = (model: ReturnType<typeof buildMarTableModel>) => model.input.columns.map(col => col.widthFr ?? 1);
+  const d = marFixture(g1, [methyl, heparin, timolol]);
+  assert(validateMar(d).length === 0, "fixture D validates");
+  const dModel = checkGuarantees("fixture D", d);
+  assert(frOf(dModel).slice(0, 5).join("/") === "2/1.5/1/1/1", `fixture D: ophthalmic overflows at default, so no feasible allocation keeps it; defaults kept (${frOf(dModel).join("/")})`);
+  const d2 = marFixture(g1, [methyl, heparin2, timolol]);
+  assert(validateMar(d2).length === 0, "fixture D2 validates");
+  const d2Model = checkGuarantees("fixture D2", d2);
+  assert(frOf(d2Model)[2] === 1, `fixture D2: route column stays 1.00 (${frOf(d2Model)[2]})`);
+  assert(linesOf(d2Model, 0, "med").join("|") === "methylprednisolone", `fixture D2: methylprednisolone intact (${linesOf(d2Model, 0, "med").join("|")})`);
+  const f = marFixture(["6:00 AM", "8:00 AM", "10:00 AM", "12:00 PM"], [methyl, heparin2]);
+  assert(validateMar(f).length === 0, "fixture F validates");
+  const fModel = checkGuarantees("fixture F", f);
+  const tenLines = (fModel.input.columnHeaderLines?.[6] ?? []).map(line => line.trim());
+  assert(tenLines.join("|") === "10:00|AM", `fixture F: '10:00 AM' keeps its clock digits whole (${tenLines.join("|")})`);
+  assert(linesOf(fModel, 0, "med").join("|") === "methylprednisolone", `fixture F: methylprednisolone intact (${linesOf(fModel, 0, "med").join("|")})`);
+  const e = marFixture(["0800", "1000", "1200", "1400"], [["IV methylprednisolone injection", "40 mg", "IV", "q12h"]]);
+  assert(validateMar(e).length === 0, "fixture E validates");
+  const eModel = checkGuarantees("fixture E", e);
+  assert(linesOf(eModel, 0, "med").map(line => line.trim()).join("|") === "IV methylprednisolone|injection", `fixture E: two lines with the drug name whole (${linesOf(eModel, 0, "med").join("|")})`);
+  // r4: hyphenated clock ranges keep each clock whole (R3 split them as 9:00-1 / 0:00 and 09:0 / 0-10: / 00).
+  for (const [label, range] of [["G", "9:00-10:00"], ["G2", "09:00-10:00"]] as const) {
+    const g = marFixture([range, "11:00-12:00", "13:00-14:00", "15:00-16:00"], [methyl, heparin2]);
+    assert(validateMar(g).length === 0, `fixture ${label} validates`);
+    const gModel = checkGuarantees(`fixture ${label}`, g);
+    const head = (gModel.input.columnHeaderLines?.[4] ?? [range]).map(line => line.trim());
+    const pieces = new Set(head.flatMap(clockPieces));
+    assert(pieces.has(range.split("-")[0]) && pieces.has("10:00"), `fixture ${label}: '${range}' keeps both clocks whole (${head.join("|")})`);
+    assert(linesOf(gModel, 0, "med").join("|") === "methylprednisolone", `fixture ${label}: methylprednisolone intact (${linesOf(gModel, 0, "med").join("|")})`);
+    pass(`r4 control ${label}: '${range}' -> ${head.join(" / ")}; fractions ${frOf(gModel).slice(0, 5).join("/")}`);
+  }
+  pass(`r3 controls: D keeps defaults (${frOf(dModel).slice(0, 5).join("/")}), D2 ${frOf(d2Model).slice(0, 5).join("/")}, F ${frOf(fModel).slice(0, 5).join("/")}, E ${frOf(eModel).slice(0, 5).join("/")}`);
+}
+// Sweep: synthetic MARs from clinical-length words; the guarantees hold for every one.
+{
+  const names = ["methylprednisolone", "Heparin Infusion", "piperacillin-tazobactam", "0.9% sodium chloride flush", "Parenteral Nutrition", "acetaminophen", "Regular Insulin", "vancomycin", "ASA", "IV methylprednisolone injection"];
+  const doses = ["40 mg", "Continuous", "4.5 g", "10 mL", "1,000 units/hr", "6 units", "160 mg/800 mg"];
+  const freqs = ["q12h", "continuous", "per protocol", "q8h PRN anxiety", "once", "BID", "PRN protocol"];
+  const grids = [["0830", "1230", "2030"], ["6 AM", "8 AM", "10 AM", "12 PM"], ["0800", "1000", "1200", "1400"], ["0600", "1000", "1200", "1400", "1800"], ["10:00 PM", "2 AM"], ["6:00 AM", "8:00 AM", "10:00 AM", "12:00 PM"], ["9:00-10:00", "11:00-12:00", "13:00-14:00", "15:00-16:00"], ["09:00-10:00", "11:00-12:00"]];
+  const secondRoutes = ["PO", "ophthalmic", "SubQ"];
+  let count = 0;
+  for (const grid of grids) {
+    for (let a = 0; a < names.length; a += 1) {
+      for (let b = 0; b < doses.length; b += 1) {
+        const spec = marFixture(grid, [[names[a], doses[b], "IV", freqs[(a + b) % freqs.length]], [names[(a + 3) % names.length], doses[(b + 2) % doses.length], secondRoutes[(a + b) % secondRoutes.length], freqs[(a + 2 * b + 1) % freqs.length]]]);
+        assert(validateMar(spec).length === 0, `sweep ${count}: synthetic MAR validates (${validateMar(spec).join("; ")})`);
+        checkGuarantees(`sweep ${count}`, spec);
+        count += 1;
+      }
+    }
+  }
+  pass(`allocator guarantees hold on all promoted MARs, vis_06, fixtures A-C, controls D/D2/F/E and ${count} synthetic MARs`);
+}
+
+console.log("\n=== FB01 U1 r2: legend pairs each glyph with its exact label, in order ===");
+const LEGEND_ORDER: Array<[string, string, string]> = [["given", "✓", "Given"], ["held", "H", "Held"], ["due", "—", "Due"], ["missed", "×", "Missed"], ["late", "L", "Late"], ["not_given", "NG", "Not given"]];
+const legendPairs = (svg: string) => {
+  const body = svg.match(/<text\b[^>]*data-role="mar-legend"[^>]*>(.*?)<\/text>/)?.[1] ?? "";
+  const spans = [...body.matchAll(/<tspan\b[^>]*>(.*?)<\/tspan>/g)].map(m => m[1].replace(/&amp;/g, "&"));
+  const pairs: string[] = [];
+  for (let i = 0; i < spans.length; i += 2) pairs.push(`${spans[i]} ${spans[i + 1]}`);
+  return pairs;
+};
+for (const record of marRecords) {
+  const spec = record.ref.visual as MarSpec;
+  const shown = new Set(spec.medications.flatMap(med => med.administrations.filter(admin => spec.timeGrid.includes(admin.time)).map(admin => admin.status)));
+  const expected = LEGEND_ORDER.filter(([status]) => shown.has(status as never)).map(([, glyph, label]) => `${glyph} ${label}`);
+  assert(JSON.stringify(legendPairs(renderMarSvg(spec))) === JSON.stringify(expected), `${record.parityId} legend pairs ${JSON.stringify(legendPairs(renderMarSvg(spec)))}`);
+}
+{
+  const times = ["0600", "0800", "1000", "1200", "1400", "1600"];
+  const allSix: MarSpec = { kind: "mar", timeGrid: times, medications: [{ name: "test", dose: "1 mg", route: "PO", frequency: "q4h", administrations: [
+    { time: "1600", status: "not_given" }, { time: "1400", status: "late" }, { time: "1200", status: "missed" }, { time: "1000", status: "due" }, { time: "0800", status: "held" }, { time: "0600", status: "given" },
+  ] }] } as MarSpec;
+  assert(JSON.stringify(legendPairs(renderMarSvg(allSix))) === JSON.stringify(LEGEND_ORDER.map(([, g, l]) => `${g} ${l}`)), "six statuses out of order still list in legend order with their own labels");
+}
+pass("legend glyph/label pairs match exactly, in order, for all promoted MARs and a six-status control");
 
 console.log("\n=== Shared primitive and CSS non-regression ===");
 const legacyInput = {
