@@ -7121,3 +7121,14 @@ Patch: [gpt r2](scripts/patches/2026-12-25-fb01-s28-ppe-r2-gpt.ts), 1 op, genera
 **Unchanged:** all keys, IDs and their order; acceptable-answer lists; point totals; categories and topics. No grader, renderer or schema change.
 
 **Evidence:** `docs/evidence/MAINT-2026-12-26-FB01-S23-TEXT/`. Field delta vs base: exactly the 40 manifest lane-L leaves on 5 records, text only. History check ALL PASS, exhaustive on every record; 2 fingerprints change (Q5, Q50), each to Astra's predicted value. Captures (`cap-*.png`): Five post-submit Preview Lab captures show four responses consistent with the key. Q16 used Keep this order (stored A,C,E,B,D, scored 0/1) and shows the revised ISBAR strategy in both languages. The capture script attempts Chinese reveal and checks samples of up to 28 characters from each changed non-glossary leaf. The producer reports 39/39 samples found. Full wording and glossary values were verified in the bank JSON. The sticky bar obscures portions of some captures. Full gate GATE_RC=0; audit output identical to base.
+
+## MAINT-2026-12-27-FB01-PVC-STRIP: PVC strip redraw (s26 Q40) and rhythm_strip PVC timing fix
+
+**Date:** 2026-12-27. **Base:** `604054b50c32ad17529adc5f7d6183faaca1160a`. **Producer:** Claude (new wording flagged in the evidence README). **Authority:** Luke's held-item disposition #9, 2026-12-27 (new strip, U6 renderer fix, PVC name out of stem and caption, key stays potassium; also corrects the refeeding case strip). Draft only: needs a non-Claude review (renderer, visual certification, item wording) and Luke's merge clearance.
+
+- `rhythm_strip` renderer: PVCs now premature (60% R-R) with a full compensatory pause and narrow underlying sinus QRS; optional `ectopicCount` (pvc only, 1-3).
+- ekg_b4_mc_02: ectopicCount 2, neutral caption, stem/rationale/strategy rewritten so the strip must be read; key D (potassium) unchanged.
+- opus26_case_refeeding_syndrome_01 q3: visual ectopicCount 2 (spec only).
+- Parity: renderer-cause rebaseline (3 pvc strips) and content-cause rebaseline (2), receipts under `audit/visual-parity-rebaseline-2026-12-27T01-54-*`.
+
+**Patches:** [visual](scripts/patches/2026-12-27-fb01-pvc-strip-visual.ts), [claude](scripts/patches/2026-12-27-fb01-pvc-strip-claude.ts). **Evidence:** `docs/evidence/MAINT-2026-12-27-FB01-PVC-STRIP/`.

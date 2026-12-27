@@ -1,0 +1,32 @@
+--- visual:ekg_b4_mc_02 (multiple_choice)
+PASS item type unchanged (multiple_choice)
+     fingerprint fnv1a64-v1:ed95a04ef0bbfdf6 -> fnv1a64-v1:cb5aadce4046f676 (changed)
+PASS canonical: same score on old and new record (1/1)
+PASS canonical: saved answer IDs still fit the new record
+PASS canonical: completed-set entry vs new record = changed
+PASS canonical: stored score kept 1/1
+PASS canonical: in-progress resume sees fingerprint mismatch -> recovery
+PASS partial: same score on old and new record (0/1)
+PASS partial: saved answer IDs still fit the new record
+PASS partial: completed-set entry vs new record = changed
+PASS partial: stored score kept 0/1
+PASS partial: in-progress resume sees fingerprint mismatch -> recovery
+PASS exhaustive: 4/4 response sets score identically on old and new record (1 full-credit set)
+PASS stored key unchanged ["D"]
+PASS stored option/row/column ID order unchanged ["B","C","D","A"]
+PASS new record canonical answer = 1/1
+--- claude:opus26_case_refeeding_syndrome_01 (case_study)
+PASS item type unchanged (case_study)
+     fingerprint fnv1a64-v1:e7712611faeae6fe -> fnv1a64-v1:5aa3400fa0c8e60a (changed)
+/tmp/w35/wt8/docs/evidence/MAINT-2026-12-27-FB01-PVC-STRIP/history-check.ts:31
+    default: throw new Error(`no canonical answer for ${q.itemType}`);
+                   ^
+
+Error: no canonical answer for case_study
+    at canonical (/tmp/w35/wt8/docs/evidence/MAINT-2026-12-27-FB01-PVC-STRIP/history-check.ts:31:20)
+    at <anonymous> (/tmp/w35/wt8/docs/evidence/MAINT-2026-12-27-FB01-PVC-STRIP/history-check.ts:59:45)
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.5
