@@ -373,11 +373,9 @@ const STATUS_LEGEND_LABELS: Record<string, string> = {
 /** FB01 U1: legend band below the table, listing only the glyphs shown. */
 export const MAR_LEGEND_HEIGHT = 26;
 
-const FR_STEP = 0.01;
-const MAR_MAX_GROW = 0.5;
-const cleanFr = (value: number): number => Number(value.toFixed(2));
-const ceilFr = (value: number): number => cleanFr(Math.ceil(value / FR_STEP - 1e-9) * FR_STEP);
-const roundFr = (value: number): number => cleanFr(Math.round(value / FR_STEP) * FR_STEP);
+/** Column widths are allocated in hundredths of a fraction (integers, no float drift). */
+const FR_HUNDREDTHS = 100;
+const MAR_MAX_GROW_H = 50; // a column grows by at most 0.50 fr
 
 /** Widest whitespace/hyphen piece, using the same pieces wrapText breaks at. */
 const longestPieceWidth = (texts: string[], fontSize: number): number => {
@@ -400,6 +398,27 @@ export interface MarColumnFractions {
   slot: number;
 }
 
+type WrapKey = "med" | "dose" | "freq";
+type Hundredths = { med: number; dose: number; rte: number; freq: number; slot: number };
+const WRAP_KEYS: readonly WrapKey[] = ["med", "dose", "freq"];
+const DONOR_KEYS = ["med", "dose", "rte", "freq"] as const;
+const COLUMN_HEADERS = { med: "Medication", dose: "Dose", rte: "Route", freq: "Freq" } as const;
+
+/**
+ * FB01 U1 (r2): column fractions for the MAR. Start from the §4.1 defaults
+ * (2 / 1.5 / 1 / 1 / 1 per slot). Only when a single word (whitespace/hyphen
+ * piece) of a medication, dose or frequency cannot fit its column is width
+ * moved to that column from columns with room to spare. Guarantees, checked
+ * on the final allocation (otherwise the defaults are kept):
+ * - every recipient gets at least its required width, and grows by ≤ 0.50 fr;
+ * - no individual cell (each medication, dose and frequency text) wraps onto
+ *   more lines than at the default width;
+ * - column headers, routes and status glyphs that fit on one line at the
+ *   default still fit on one line; a time label that fits on one line at the
+ *   default keeps its full width, and a pre-wrapped one gains no lines;
+ * - the weighted total is exact, so the canvas width never moves.
+ * Allocation is in integer hundredths; a slot step counts once per time column.
+ */
 export const resolveMarColumnFractions = (
   timeGrid: string[],
   medications: MarSpec["medications"],
@@ -407,80 +426,148 @@ export const resolveMarColumnFractions = (
   pad: number,
 ): MarColumnFractions => {
   const base: MarColumnFractions = { med: 2, dose: 1.5, rte: 1, freq: 1, slot: 1 };
+  const baseH: Hundredths = { med: 200, dose: 150, rte: 100, freq: 100, slot: 100 };
   const meds = Array.isArray(medications) ? medications : [];
-  const need = (texts: string[], fontSize = MAR_BODY_FONT_SIZE) =>
-    ceilFr((longestPieceWidth(texts, fontSize) + pad) / frUnit);
-  const want = {
-    med: need(meds.map(m => m.name)),
-    dose: need(meds.map(m => m.dose)),
-    freq: need(meds.map(m => m.frequency)),
-  };
-  const gaps = (Object.keys(want) as Array<keyof typeof want>).map(key => want[key] - base[key]);
-  const deficit = gaps.reduce((sum, gap) => sum + Math.max(0, gap), 0);
-  if (deficit <= 0) return base;
-  // A column grows by at most MAR_MAX_GROW; longer tokens (synthetic stress
-  // strings, not clinical words) keep the default layout and hard-break.
-  if (gaps.some(gap => gap > MAR_MAX_GROW)) return base;
+  const n = timeGrid.length;
+  const inner = (h: number) => (frUnit * h) / FR_HUNDREDTHS - pad;
+  const toH = (width: number) => Math.ceil(((width + pad) / frUnit) * FR_HUNDREDTHS - 1e-9);
+  const lines = (text: string, h: number, font: number) => wrapText(text, inner(h), font).length;
+  const fitsOneLine = (text: string, h: number, font: number) => estimateWidth(text, font) <= inner(h) + 1e-9;
 
-  // Floors for donors: a donor never wraps a cell onto more lines than it does
-  // at the default width, and every header, route and glyph stays on one line.
-  const lineCount = (texts: string[], frac: number) =>
-    texts.reduce((max, text) => Math.max(max, wrapText(text, frUnit * frac - pad, MAR_BODY_FONT_SIZE).length), 1);
-  const donorFloor = (baseFr: number, texts: string[], wantFr: number, header: string): number => {
-    const lines = lineCount(texts, baseFr);
-    let floorFr = Math.min(baseFr, Math.max(wantFr, need([header], MAR_HEADER_FONT_SIZE)));
-    while (floorFr < baseFr && lineCount(texts, floorFr) > lines) floorFr = cleanFr(floorFr + FR_STEP);
-    return floorFr;
+  const texts: Record<WrapKey, string[]> = {
+    med: meds.map(m => m.name),
+    dose: meds.map(m => m.dose),
+    freq: meds.map(m => m.frequency),
+  };
+  const routes = meds.map(m => m.route);
+  const want: Record<WrapKey, number> = {
+    med: toH(longestPieceWidth(texts.med, MAR_BODY_FONT_SIZE)),
+    dose: toH(longestPieceWidth(texts.dose, MAR_BODY_FONT_SIZE)),
+    freq: toH(longestPieceWidth(texts.freq, MAR_BODY_FONT_SIZE)),
+  };
+  const gap = (key: WrapKey) => want[key] - baseH[key];
+  if (WRAP_KEYS.every(key => gap(key) <= 0)) return base;
+  // Longer tokens (synthetic stress strings, not clinical words) keep the
+  // default layout and hard-break.
+  if (WRAP_KEYS.some(key => gap(key) > MAR_MAX_GROW_H)) return base;
+
+  // Default-width facts every allocation must preserve, cell by cell.
+  const baseLines: Record<WrapKey, number[]> = {
+    med: texts.med.map(t => lines(t, baseH.med, MAR_BODY_FONT_SIZE)),
+    dose: texts.dose.map(t => lines(t, baseH.dose, MAR_BODY_FONT_SIZE)),
+    freq: texts.freq.map(t => lines(t, baseH.freq, MAR_BODY_FONT_SIZE)),
   };
   const glyphs = Object.values(STATUS_GLYPHS);
-  const slotFloor = Math.min(base.slot, Math.max(
-    need(timeGrid, MAR_HEADER_FONT_SIZE),
-    need(glyphs),
-  ));
-  const rteFloor = Math.min(base.rte, Math.max(
-    need(["Route"], MAR_HEADER_FONT_SIZE),
-    need(meds.map(m => m.route)),
-  ));
-  const floor: MarColumnFractions = {
-    med: donorFloor(base.med, meds.map(m => m.name), want.med, "Medication"),
-    dose: donorFloor(base.dose, meds.map(m => m.dose), want.dose, "Dose"),
-    rte: rteFloor,
-    freq: donorFloor(base.freq, meds.map(m => m.frequency), want.freq, "Freq"),
-    slot: slotFloor,
+  const oneLineAtBase = (text: string, key: keyof Hundredths, font: number) => fitsOneLine(text, baseH[key], font);
+  const singleLine: Record<keyof Hundredths, Array<[string, number]>> = {
+    med: [[COLUMN_HEADERS.med, MAR_HEADER_FONT_SIZE]],
+    dose: [[COLUMN_HEADERS.dose, MAR_HEADER_FONT_SIZE]],
+    rte: [[COLUMN_HEADERS.rte, MAR_HEADER_FONT_SIZE], ...routes.map((r): [string, number] => [r, MAR_BODY_FONT_SIZE])],
+    freq: [[COLUMN_HEADERS.freq, MAR_HEADER_FONT_SIZE]],
+    slot: [
+      ...glyphs.map((g): [string, number] => [g, MAR_BODY_FONT_SIZE]),
+      ...timeGrid.map((t): [string, number] => [t, MAR_HEADER_FONT_SIZE]),
+    ],
   };
-  const n = timeGrid.length;
-  const spare = {
-    med: base.med - floor.med,
-    dose: base.dose - floor.dose,
-    rte: base.rte - floor.rte,
-    freq: base.freq - floor.freq,
-    slots: (base.slot - floor.slot) * n,
+  const keepSingle: Record<keyof Hundredths, Array<[string, number]>> = {
+    med: singleLine.med.filter(([t, f]) => oneLineAtBase(t, "med", f)),
+    dose: singleLine.dose.filter(([t, f]) => oneLineAtBase(t, "dose", f)),
+    rte: singleLine.rte.filter(([t, f]) => oneLineAtBase(t, "rte", f)),
+    freq: singleLine.freq.filter(([t, f]) => oneLineAtBase(t, "freq", f)),
+    slot: singleLine.slot.filter(([t, f]) => oneLineAtBase(t, "slot", f)),
   };
-  const totalSpare = spare.med + spare.dose + spare.rte + spare.freq + spare.slots;
+  const timeBaseLines = timeGrid.map(t => lines(t, baseH.slot, MAR_HEADER_FONT_SIZE));
+
+  const columnOk = (key: keyof Hundredths, h: number): boolean => {
+    if (!keepSingle[key].every(([t, f]) => fitsOneLine(t, h, f))) return false;
+    if (key === "slot") return timeGrid.every((t, i) => lines(t, h, MAR_HEADER_FONT_SIZE) <= timeBaseLines[i]);
+    if (key === "rte") return true;
+    return texts[key].every((t, i) => lines(t, h, MAR_BODY_FONT_SIZE) <= baseLines[key][i]);
+  };
+
+  // Donor floors: scan down from the default while the column stays safe.
+  const floorOf = (key: keyof Hundredths, lowest: number) => {
+    let h = baseH[key];
+    while (h - 1 >= lowest && columnOk(key, h - 1)) h -= 1;
+    return h;
+  };
+  const isRecipient = (key: keyof Hundredths) => (WRAP_KEYS as readonly string[]).includes(key) && gap(key as WrapKey) > 0;
+  const spare: Record<(typeof DONOR_KEYS)[number], number> = { med: 0, dose: 0, rte: 0, freq: 0 };
+  for (const key of DONOR_KEYS) {
+    if (isRecipient(key)) continue;
+    const lowest = key === "rte" ? 1 : Math.max(1, want[key as WrapKey]);
+    spare[key] = baseH[key] - floorOf(key, lowest);
+  }
+  const slotSpare = n > 0 ? baseH.slot - floorOf("slot", 1) : 0; // per slot
+  const deficit = WRAP_KEYS.reduce((sum, key) => sum + Math.max(0, gap(key)), 0);
+  const nonSlot = DONOR_KEYS.reduce((sum, key) => sum + spare[key], 0);
+  const headroom = WRAP_KEYS.reduce((sum, key) => sum + (isRecipient(key) ? MAR_MAX_GROW_H - gap(key) : 0), 0);
   // All or nothing: if the spare room cannot fit every word, keep the default
-  // fractions and let wrapText hard-break as before (synthetic overlong tokens).
-  if (totalSpare < deficit) return base;
-  const moved = deficit;
-  const share = moved / totalSpare;
-  const grant = (key: keyof typeof want) => {
-    const gap = Math.max(0, want[key] - base[key]);
-    return gap * (moved / deficit);
+  // fractions and let wrapText hard-break as before.
+  if (nonSlot + slotSpare * n < deficit) return base;
+
+  // How much each slot gives (k hundredths per slot = k * n in total): start
+  // from the proportional share, take the nearest k the rest can complete
+  // exactly; a small overshoot goes to recipients within their growth cap.
+  const total = nonSlot + slotSpare * n;
+  const k0 = n > 0 ? Math.round((deficit * (slotSpare * n)) / total / n) : 0;
+  const ks = Array.from({ length: slotSpare + 1 }, (_, k) => k).sort((a, b) => Math.abs(a - k0) - Math.abs(b - k0) || a - b);
+  let slotTake = -1;
+  let fromDonors = 0;
+  let extra = 0;
+  for (const k of ks) {
+    const rest = deficit - k * n;
+    if (rest >= 0 && rest <= nonSlot) { slotTake = k; fromDonors = rest; extra = 0; break; }
+  }
+  if (slotTake < 0) {
+    for (const k of ks) {
+      const rest = deficit - k * n;
+      if (rest < 0 && -rest <= headroom) { slotTake = k; fromDonors = 0; extra = -rest; break; }
+    }
+  }
+  if (slotTake < 0) return base;
+
+  // Split the donor share by spare room (largest remainder, fixed tie order).
+  const take: Record<(typeof DONOR_KEYS)[number], number> = { med: 0, dose: 0, rte: 0, freq: 0 };
+  if (fromDonors > 0) {
+    const exact = DONOR_KEYS.map(key => ({ key, value: (fromDonors * spare[key]) / nonSlot }));
+    for (const { key, value } of exact) take[key] = Math.min(spare[key], Math.floor(value));
+    let left = fromDonors - DONOR_KEYS.reduce((sum, key) => sum + take[key], 0);
+    const order = [...exact].sort((a, b) => (b.value - Math.floor(b.value)) - (a.value - Math.floor(a.value)));
+    while (left > 0) {
+      const next = order.find(({ key }) => take[key] < spare[key]);
+      if (!next) return base;
+      take[next.key] += 1;
+      left -= 1;
+      order.push(order.splice(order.indexOf(next), 1)[0]);
+    }
+  }
+  const result: Hundredths = { ...baseH, slot: baseH.slot - slotTake };
+  for (const key of DONOR_KEYS) result[key] -= take[key];
+  for (const key of WRAP_KEYS) if (isRecipient(key)) result[key] = want[key];
+  for (const key of WRAP_KEYS) {
+    if (extra === 0) break;
+    if (!isRecipient(key)) continue;
+    const add = Math.min(extra, baseH[key] + MAR_MAX_GROW_H - result[key]);
+    result[key] += add;
+    extra -= add;
+  }
+
+  // Verify every guarantee on the final integers; otherwise keep the defaults.
+  const sum = (h: Hundredths) => h.med + h.dose + h.rte + h.freq + h.slot * n;
+  const ok =
+    extra === 0 &&
+    sum(result) === sum(baseH) &&
+    WRAP_KEYS.every(key => result[key] >= want[key] && result[key] - baseH[key] <= MAR_MAX_GROW_H) &&
+    (["med", "dose", "rte", "freq", "slot"] as const).every(key => columnOk(key, result[key]));
+  if (!ok) return base;
+  return {
+    med: result.med / FR_HUNDREDTHS,
+    dose: result.dose / FR_HUNDREDTHS,
+    rte: result.rte / FR_HUNDREDTHS,
+    freq: result.freq / FR_HUNDREDTHS,
+    slot: result.slot / FR_HUNDREDTHS,
   };
-  const result: MarColumnFractions = {
-    med: base.med - spare.med * share + grant("med"),
-    dose: base.dose - spare.dose * share + grant("dose"),
-    rte: roundFr(base.rte - spare.rte * share),
-    freq: base.freq - spare.freq * share + grant("freq"),
-    slot: roundFr(base.slot - (spare.slots * share) / Math.max(1, n)),
-  };
-  result.med = roundFr(result.med);
-  result.dose = roundFr(result.dose);
-  result.freq = roundFr(result.freq);
-  // Keep the fraction total exact so the canvas width never moves.
-  const total = base.med + base.dose + base.rte + base.freq + base.slot * n;
-  const drift = total - (result.med + result.dose + result.rte + result.freq + result.slot * n);
-  result.med = roundFr(result.med + drift);
-  return result;
 };
 
 export interface MarTableModel {
