@@ -7121,3 +7121,13 @@ Patch: [gpt r2](scripts/patches/2026-12-25-fb01-s28-ppe-r2-gpt.ts), 1 op, genera
 **Unchanged:** all keys, IDs and their order; acceptable-answer lists; point totals; categories and topics. No grader, renderer or schema change.
 
 **Evidence:** `docs/evidence/MAINT-2026-12-26-FB01-S23-TEXT/`. Field delta vs base: exactly the 40 manifest lane-L leaves on 5 records, text only. History check ALL PASS, exhaustive on every record; 2 fingerprints change (Q5, Q50), each to Astra's predicted value. Captures (`cap-*.png`): Five post-submit Preview Lab captures show four responses consistent with the key. Q16 used Keep this order (stored A,C,E,B,D, scored 0/1) and shows the revised ISBAR strategy in both languages. The capture script attempts Chinese reveal and checks samples of up to 28 characters from each changed non-glossary leaf. The producer reports 39/39 samples found. Full wording and glossary values were verified in the bank JSON. The sticky bar obscures portions of some captures. Full gate GATE_RC=0; audit output identical to base.
+
+## MAINT-2026-12-27-FB01-W10-CONSENSUS: 13 W10 consensus repairs (B6 held)
+
+**Date:** 2026-12-27. **Base:** `604054b50c32ad17529adc5f7d6183faaca1160a`. **Producer:** Claude (no Claude-authored records). **Authority:** Luke's walkthrough #19 (W10 leftovers to Workasaurus and Neon for consensus); Workasaurus for Luke, 03:13Z: draft only the agreed 13, B6 held. **Source:** `W10-CONSENSUS-604054b.md` selecting Workasaurus's exact EN/ZH (`WORKASAURUS-W10-INDEPENDENT-604054b.md`), plus Neon's B7 glossary leaf and the consensus C row. Draft only: needs a non-Claude exact-head review and Luke's merge clearance.
+
+- A2 trad_ppt_24, A4 gen_rrp_batch1_08, A5 gemini_d7_09, B1 gemini_jun05_a_sata_diabetes_sick_day_24, B2 trad_ppt_02, B3 trad_batchD_22, B4 easy_adult_health_04, B5 gen_psi_batch1_1, B7 trad_batchC_05, B8 gpt_deepen_2026_06_22_moc_08, B9 gpt_case_pressure_injury_prevention_mobility_01_bowtie, C gemini_b9_01: text only, keys and maxima kept.
+- **A3 gpt_pharm_easy_medium_2026_06_21_a_highlight_warfarin_rec_07: rekey s2,s3,s4 → s3,s4, max 3 → 2** (both reviewers); s2 stays selectable.
+- Held: B6 gemini_d8_08 (owner choice). Not applied: B9 optional stem colour.
+
+**Patches:** [gemini](scripts/patches/2026-12-27-fb01-w10-consensus-gemini.ts) (29 ops), [gpt](scripts/patches/2026-12-27-fb01-w10-consensus-gpt.ts) (6 ops). **Evidence:** `docs/evidence/MAINT-2026-12-27-FB01-W10-CONSENSUS/` (13 records, 136 leaves; history ALL PASS; A3 32-subset probe; 13/13 Preview Lab captures). No retroactive credit (A5, C skips stay uncredited).
