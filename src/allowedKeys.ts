@@ -90,6 +90,7 @@ export const allowedKeySets = {
       "calibrationPulse",
       "atrialRateBpm",
       "conductionRatio",
+      "ectopicCount",
       "prSec",
       "qrsSec",
       "qtSec",

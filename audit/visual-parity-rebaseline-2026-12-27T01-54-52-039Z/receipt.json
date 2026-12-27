@@ -1,0 +1,48 @@
+{
+  "added": [],
+  "arithmeticEvidence": [],
+  "beforeRef": "ac5c87d19f0acd8bb0a15e929f1de74714388563",
+  "changed": [
+    {
+      "after": "56aa2fdd24971855b29d4117f6c0bc0502bfff6228c5e583aea6b210df500e01",
+      "bank": "visual-canonical.json",
+      "before": "8992f150a6988d74b3ec8fe7c69fc4ddcf9abc7c492783ac3ad12da3b35e4dc3",
+      "cause": "content",
+      "kind": "rhythm_strip",
+      "location": "question",
+      "parityId": "ekg_b4_mc_02"
+    },
+    {
+      "after": "e49223e5202f39d2ac859870e08fae0b5ed93eebdce3ddb04550e29b0363524d",
+      "bank": "claude-canonical.json",
+      "before": "f550c720ef5d575f41594f21cc631924f4f07d2637360beba4d4bffb2cc16e67",
+      "cause": "content",
+      "kind": "rhythm_strip",
+      "location": "caseQuestion",
+      "parityId": "opus26_case_refeeding_syndrome_01_q3"
+    }
+  ],
+  "generatedAt": "2026-12-27T01:54:52.039Z",
+  "inputGitSha": "5fcfde64c16b219ca15828110e92b14d50d06c8e",
+  "reason": "MAINT-2026-12-27-FB01-PVC-STRIP: content change (ekg_b4_mc_02 ectopicCount 2 + neutral caption; refeeding q3 ectopicCount 2)",
+  "removed": [],
+  "scope": [
+    "rhythm_strip"
+  ],
+  "totals": {
+    "added": 0,
+    "changed": 2,
+    "removed": 0,
+    "unchangedTotal": 190
+  },
+  "visualReview": {
+    "certificationRequired": true,
+    "contactSheet": "audit/visual-parity-rebaseline-2026-12-27T01-54-52-039Z/rendered/contact-sheet.png",
+    "sampleRule": "all tracing deltas",
+    "sampledParityIds": [
+      "ekg_b4_mc_02",
+      "opus26_case_refeeding_syndrome_01_q3"
+    ],
+    "totalTracingDeltas": 2
+  }
+}

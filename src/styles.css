@@ -204,6 +204,19 @@ label span {
   color: var(--text-muted);
 }
 
+/* Fill-in rows are divs (not labels, FB01 U7 r2) but keep the label look.
+   Same specificity and order as the two label rules above. */
+div:where(.blank-row) {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 700;
+}
+
+div:where(.blank-row) span {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
 .app-shell {
   min-height: 100vh;
   display: grid;
@@ -1079,6 +1092,8 @@ h4 {
   font-size: calc(1.3rem * var(--font-scale));
   font-weight: 800;
   line-height: 1.35;
+  /* FB01 U8: keep authored line breaks (21 stems set an equation or list on its own line). */
+  white-space: pre-line;
 }
 
 .stem-row {
@@ -1402,6 +1417,13 @@ h4 {
   border-color: var(--focus-ring);
   outline: 3px solid var(--focus-ring);
   outline-offset: 1px;
+}
+
+/* Legend buttons sit just above the normalized-chart note; an inset ring keeps focus from crossing it at narrow widths. */
+.lab-trend-epic-controls
+  .lab-trend-epic-legend-button:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
 }
 
 .lab-trend-epic-readout {

@@ -1,0 +1,125 @@
+{
+ "base": "604054b",
+ "record": {
+  "id": "last",
+  "version": 1,
+  "sessionId": "thor-old-completed",
+  "startedAt": "2026-12-26T12:00:00.000Z",
+  "completedAt": "2026-12-27T03:29:14.921Z",
+  "title": "Thoracentesis old completed",
+  "endReason": "finished",
+  "languageMode": "always",
+  "requestedCount": 2,
+  "deliveredCount": 2,
+  "entries": [
+   {
+    "questionId": "gpt_gap_jun12_fib_thoracentesis_assessment_01",
+    "fingerprint": "fnv1a64-v1:4febaf61b05f3cc0",
+    "status": "submitted",
+    "attempt": {
+     "submissionId": "[\"thor-old-completed\",\"gpt_gap_jun12_fib_thoracentesis_assessment_01\"]",
+     "answer": {
+      "blanks": {
+       "b1": "pneumothorax",
+       "b2": "immediately"
+      }
+     },
+     "submittedAt": "2026-12-27T03:29:14.921Z",
+     "languageMode": "always",
+     "result": false,
+     "score": {
+      "earned": 1,
+      "possible": 2
+     }
+    }
+   },
+   {
+    "questionId": "gen_psi_batch2_05",
+    "fingerprint": "fnv1a64-v1:c2c6a3ada02db5fb",
+    "status": "submitted",
+    "attempt": {
+     "submissionId": "[\"thor-old-completed\",\"gen_psi_batch2_05\"]",
+     "answer": {
+      "blanks": {
+       "b1": "12"
+      }
+     },
+     "submittedAt": "2026-12-27T03:29:14.921Z",
+     "languageMode": "always",
+     "result": true,
+     "score": {
+      "earned": 1,
+      "possible": 1
+     }
+    }
+   }
+  ]
+ },
+ "active": {
+  "id": "thor-old-active",
+  "mode": "study",
+  "questionIds": [
+   "gpt_gap_jun12_fib_thoracentesis_assessment_01",
+   "gen_psi_batch2_05"
+  ],
+  "poolIds": [
+   "gpt_gap_jun12_fib_thoracentesis_assessment_01",
+   "gen_psi_batch2_05"
+  ],
+  "index": 0,
+  "answers": {
+   "gpt_gap_jun12_fib_thoracentesis_assessment_01": {
+    "blanks": {
+     "b1": "pneumothorax",
+     "b2": "within 1-4 hours when ordered"
+    }
+   }
+  },
+  "results": {
+   "gpt_gap_jun12_fib_thoracentesis_assessment_01": true
+  },
+  "scores": {
+   "gpt_gap_jun12_fib_thoracentesis_assessment_01": {
+    "earned": 2,
+    "possible": 2
+   }
+  },
+  "attempts": {
+   "gpt_gap_jun12_fib_thoracentesis_assessment_01": {
+    "submissionId": "[\"thor-old-active\",\"gpt_gap_jun12_fib_thoracentesis_assessment_01\"]",
+    "answer": {
+     "blanks": {
+      "b1": "pneumothorax",
+      "b2": "within 1-4 hours when ordered"
+     }
+    },
+    "submittedAt": "2026-12-27T03:29:14.921Z",
+    "languageMode": "always",
+    "result": true,
+    "score": {
+     "earned": 2,
+     "possible": 2
+    }
+   }
+  },
+  "fingerprints": {
+   "gpt_gap_jun12_fib_thoracentesis_assessment_01": "fnv1a64-v1:4febaf61b05f3cc0",
+   "gen_psi_batch2_05": "fnv1a64-v1:c2c6a3ada02db5fb"
+  },
+  "languageMode": "always",
+  "title": "Thoracentesis old in flight",
+  "startedAt": "2026-12-26T12:00:00.000Z",
+  "updatedAt": "2026-12-26T12:05:00.000Z",
+  "launchIntent": "ordinary"
+ },
+ "expect": {
+  "completedThor": {
+   "earned": 1,
+   "possible": 2
+  },
+  "activeThor": {
+   "earned": 2,
+   "possible": 2
+  }
+ }
+}
