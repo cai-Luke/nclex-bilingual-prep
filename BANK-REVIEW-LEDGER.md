@@ -7188,3 +7188,17 @@ Patch: [gpt r2](scripts/patches/2026-12-25-fb01-s28-ppe-r2-gpt.ts), 1 op, genera
 **Patches:** [gemini](scripts/patches/2026-12-27-fb01-held-order-s28-gemini.ts), [gpt](scripts/patches/2026-12-27-fb01-held-order-s28-gpt.ts). **Evidence:** `docs/evidence/MAINT-2026-12-27-FB01-HELD-ORDER-S28/` (3 records, intended type/key conversions, designed recovery on resume, census regenerated, local gate GATE_RC=0).
 
 **r2 (2026-12-27, Astra Pro RETURN at `f0792a4`).** Reviewer's exact EN/ZH: Q45 byChoice D (coughing not a late sign); Q34 activation context before the question sentence and terminal punctuation on distractors G/H. Q28 accepted unchanged. Keys unchanged. Patch [gpt r2](scripts/patches/2026-12-27-fb01-held-order-s28-r2-gpt.ts). Conversion-aware history ALL PASS.
+
+## MAINT-2026-12-27-FB01-HELD-ORDER-S27: held-item owner dispositions, batch 4c (ordering family, s27)
+
+**Date:** 2026-12-27. **Base:** `604054b50c32ad17529adc5f7d6183faaca1160a`. **Producer:** Claude; Astra Pro S27 owner design fragments used exactly (Q20/Q32/Q8 stems, Q27 options A/B and feedback D, Q18 rationale.correct); other text is new Claude wording. **Authority:** Luke's held-item disposition #14, 2026-12-27 (project chat; summarized in project memory `held-items-walkthrough.md`). Draft only: needs a non-Claude exact-head review and Luke's merge clearance.
+
+- gpt_fresh_2026_06_22_moc_10 (s27 Q20): ordered_response -> multiple_choice, key A.
+- gpt_gap_2026_06_10_b_or_dementia_caregiver_strain_02 (s27 Q32): ordered_response -> multiple_choice, key A.
+- gemini_jun05_b_or_seizure_29 (s27 Q27): ordered_response -> select_all, key A,B,C,D.
+- gpt_format7b_ambulatory_withdrawal_transfer (s27 Q8): ordered_response -> select_all, key = the four original action IDs.
+- gemini_d5_05 (s27 Q18): ordered_response -> multiple_choice, key A.
+
+**Patches:** [gemini](scripts/patches/2026-12-27-fb01-held-order-s27-gemini.ts), [gpt](scripts/patches/2026-12-27-fb01-held-order-s27-gpt.ts). **Evidence:** `docs/evidence/MAINT-2026-12-27-FB01-HELD-ORDER-S27/` (5 records, 67 leaves, intended type/key conversions, designed recovery on resume, census regenerated, local gate GATE_RC=0).
+
+**r2 (2026-12-27, Astra Pro RETURN at `e8231f2`).** Reviewer's exact EN/ZH on all five: Q18 keyed option A (harm assessment + prompt reporting), Q32 rationale and A feedback, Q20 C/D feedback, Q27 distractors E/F (punctuation cue removed), Q8 options (punctuation, hand-over wording). Keys, orders and maxima unchanged; fingerprints match the reviewer's predictions. Patches [gemini r2](scripts/patches/2026-12-27-fb01-held-order-s27-r2-gemini.ts), [gpt r2](scripts/patches/2026-12-27-fb01-held-order-s27-r2-gpt.ts). Conversion-aware history ALL PASS.
