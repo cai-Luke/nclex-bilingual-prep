@@ -7121,3 +7121,11 @@ Patch: [gpt r2](scripts/patches/2026-12-25-fb01-s28-ppe-r2-gpt.ts), 1 op, genera
 **Unchanged:** all keys, IDs and their order; acceptable-answer lists; point totals; categories and topics. No grader, renderer or schema change.
 
 **Evidence:** `docs/evidence/MAINT-2026-12-26-FB01-S23-TEXT/`. Field delta vs base: exactly the 40 manifest lane-L leaves on 5 records, text only. History check ALL PASS, exhaustive on every record; 2 fingerprints change (Q5, Q50), each to Astra's predicted value. Captures (`cap-*.png`): Five post-submit Preview Lab captures show four responses consistent with the key. Q16 used Keep this order (stored A,C,E,B,D, scored 0/1) and shows the revised ISBAR strategy in both languages. The capture script attempts Chinese reveal and checks samples of up to 28 characters from each changed non-glossary leaf. The producer reports 39/39 samples found. Full wording and glossary values were verified in the bank JSON. The sticky bar obscures portions of some captures. Full gate GATE_RC=0; audit output identical to base.
+
+## MAINT-2026-12-27-FB01-CUE-S27: s27 P2 cue repairs (Astra Pro exact text; docket S8 under held item #16)
+
+**Date:** 2026-12-27. **Base:** `604054b50c32ad17529adc5f7d6183faaca1160a`. **Producer:** Claude (implementation only); all text Astra Pro S27 adjudication P2 REPAIR cards, exact EN/ZH. **Authority:** docket v4 S8 batched under Luke's held-item #16 cue rule, 2026-12-27. Draft only: needs a non-Claude exact-head review and Luke's merge clearance. Keys unchanged.
+
+- s27 Q13, Q16 (timing-cue-removed variant), Q19, Q22, Q33, Q50: six gpt records, 50 leaves.
+
+**Patch:** [gpt](scripts/patches/2026-12-27-fb01-cue-s27-gpt.ts). **Evidence:** `docs/evidence/MAINT-2026-12-27-FB01-CUE-S27/`.
