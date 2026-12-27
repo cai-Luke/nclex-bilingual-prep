@@ -59,7 +59,22 @@ const cycleCount = (series: Array<[number, number]>, thresh: number) => {
 const canonical: CapnographySpec = { kind: "capnography", pattern: "normal", etco2: 40, respiratoryRate: 16, durationSec: 15 };
 const svgA = renderCapnographySvg(canonical);
 assert(svgA === renderCapnographySvg(canonical), "same capnography spec must render byte-identical SVG");
-assert(hash(svgA) === "c295ccae9f923c9554206604b8b2a6db52cbb6ac24408e064faec75e2605d370", "normal capnogram snapshot hash changed");
+assert(hash(svgA) === "02e09fc20a0d7e03435553534041a50c20d6937a90bfee1fbbf9673d14203ff6", "normal capnogram snapshot hash changed");
+
+// --- FB01 U10 r2: band labels clear the display frame's rounded corners ----
+// The frame has an 8 px radius and shows the SVG at 576 px minimum width, so a
+// corner covers width / 72 SVG units there. Both band labels must sit at least
+// that far from the side edges, for promoted lengths and long valid strips.
+for (const durationSec of [10, 15, 20, 30, 40, 45, 60]) {
+  const svg = renderCapnographySvg({ kind: "capnography", pattern: "rosc", etco2: 45, respiratoryRate: 10, durationSec, rosc: { atSec: durationSec / 2, lowEtco2: 15, highEtco2: 45 } } as CapnographySpec);
+  const width = Number(svg.match(/viewBox="0 0 ([\d.]+) /)![1]);
+  const corner = width / 72;
+  const unitX = Number(svg.match(/<text x="([\d.]+)"[^>]*text-anchor="start">mmHg<\/text>/)![1]);
+  const valueX = Number(svg.match(/<text x="([\d.]+)"[^>]*data-role="etco2-label"/)![1]);
+  assert(unitX >= corner, `${durationSec} s: mmHg unit at x=${unitX} is inside the ${corner.toFixed(1)}-unit corner`);
+  assert(width - valueX >= corner, `${durationSec} s: EtCO2 label ends ${(width - valueX).toFixed(1)} from the right edge, inside the ${corner.toFixed(1)}-unit corner`);
+  assert(valueX - unitX > width / 2, `${durationSec} s: band labels must stay well apart`);
+}
 
 // --- normal: sharp plateau at etco2, returns to zero baseline -------------
 {
