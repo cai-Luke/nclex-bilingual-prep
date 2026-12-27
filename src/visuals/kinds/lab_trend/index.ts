@@ -544,6 +544,10 @@ export const NORMALIZED_NOTE = "Lines show % change from each first value; measu
 
 export const normalizedLegendLabel = (label: string): string => `${label} (% change)`;
 
+/** Accessible name of a normalized-chart legend button: the visible legend text first, then the measured unit. */
+export const normalizedLegendAccessibleName = (entry: Pick<LabTrendLegendEntry, "label" | "unit">): string =>
+  `${normalizedLegendLabel(entry.label)} — emphasize trend / 突出显示百分比变化趋势 — measured values / 实测值 ${formatLabTrendLabelWithUnit(entry.label, entry.unit)}`;
+
 export const renderNormalizedLabTrendSvg = (model: NormalizedLabTrendPresentationModel): string => {
   const layout = LAB_TREND_PRESENTATION_LAYOUT;
   const plotWidth = layout.plotRight - layout.plotLeft;
