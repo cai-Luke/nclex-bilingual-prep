@@ -138,17 +138,10 @@ runPatch([
   }),
   setValue({
     id: "gemini_c2_02",
-    path: ["category"],
-    before: "Psychosocial Integrity",
-    after: "Basic Care and Comfort",
-    note: "Topic move under Luke's #20 housekeeping approval (2026-12-27: closest existing topic; new topic only where nothing fits). Finding: s22 Q37: cultural end-of-life care filed under Suicide & Crisis. Category move.",
-  }),
-  setValue({
-    id: "gemini_c2_02",
     path: ["topic"],
     before: "Suicide & Crisis Intervention",
-    after: "Palliative & Supportive Care",
-    note: "Topic move under Luke's #20 housekeeping approval (2026-12-27: closest existing topic; new topic only where nothing fits). Finding: s22 Q37: cultural end-of-life care filed under Suicide & Crisis.",
+    after: "Therapeutic Communication",
+    note: "Topic move under Luke's #20 housekeeping approval (2026-12-27: closest existing topic; new topic only where nothing fits). Finding: s22 Q37: cultural end-of-life care filed under Suicide & Crisis; Astra #253 r2 keeps the category and tests respectful communication.",
   }),
   setValue({
     id: "gemini_b7_04",

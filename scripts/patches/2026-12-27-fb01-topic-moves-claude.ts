@@ -38,18 +38,4 @@ runPatch([
     after: "Transfusion & Blood Products",
     note: "Topic move under Luke's #20 housekeeping approval (2026-12-27: closest existing topic; new topic only where nothing fits). Finding: s12c: transfusion-reaction actions filed under Prioritization & Delegation (Claude-authored item: metadata only).",
   }),
-  setValue({
-    id: "claude_a_sata_cultural_eol_38",
-    path: ["category"],
-    before: "Psychosocial Integrity",
-    after: "Basic Care and Comfort",
-    note: "Topic move under Luke's #20 housekeeping approval (2026-12-27: closest existing topic; new topic only where nothing fits). Finding: s26 Q60: cultural end-of-life care (Claude-authored item: metadata only). Category move.",
-  }),
-  setValue({
-    id: "claude_a_sata_cultural_eol_38",
-    path: ["topic"],
-    before: "Therapeutic Communication",
-    after: "Palliative & Supportive Care",
-    note: "Topic move under Luke's #20 housekeeping approval (2026-12-27: closest existing topic; new topic only where nothing fits). Finding: s26 Q60: cultural end-of-life care (Claude-authored item: metadata only).",
-  }),
 ]);
