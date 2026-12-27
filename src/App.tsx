@@ -1,4 +1,4 @@
-import { numericUnitLabel } from "./numericUnitLabels";
+import { blankAccessibleName, numericUnitLabel, promptRepeatsUnit } from "./numericUnitLabels";
 import { captureAttempt, questionFingerprint, makeCompletedSet, entryCompatibility, answerFitsQuestion } from "./completedMemory";
 import { commitSubmission, completeSession, loadCompletedSet, subscribePersistence, type PersistenceStatus } from "./storage";
 import type { CompletedSet, LaunchIntent, SessionReturnView, SubmittedAttempt } from "./types";
@@ -3465,6 +3465,9 @@ function HighlightControl({
   const lastRevealAllSignalRef = useRef(revealAllSignal);
   const selectedIds = answer.segments ?? [];
   const correctIds = new Set(question.highlight.correct);
+  // After Submit, each selectable segment shows the H-label its feedback row uses.
+  const markerById = buildChoiceMarkerMap(question);
+  const chipIdBase = useId();
   const hasZh = question.highlight.segments.some((segment) => (segment.zh ?? "").trim().length > 0);
   const showZh = hasZh && (languageMode === "always" || (languageMode === "on-tap" && revealed));
   useEffect(() => {
@@ -3505,22 +3508,40 @@ function HighlightControl({
           : selected
             ? "selected"
             : "";
+        const marker = submitted && segment.selectable ? markerById.get(segment.id) : undefined;
+        // One marker per segment: the EN copy carries the id; the ZH copy is a hidden visual duplicate.
+        // Built from the useId() prefix and the marker (H2, R3), never from bank ids:
+        // imported ids may contain spaces, which would split aria-describedby (FB01 U2 r2).
+        const chipId = marker ? `${chipIdBase}-${marker}` : undefined;
         return (
           <span className="highlight-segment-wrap" key={`${locale}-${segment.id}`}>
             {index > 0 && " "}
-            {segment.selectable ? (
-              <button
-                className={`highlight-segment ${statusClass}`}
-                type="button"
-                aria-pressed={selected}
-                disabled={submitted}
-                onClick={() => toggleSegment(segment.id)}
-              >
-                {text}
-              </button>
-            ) : (
-              <span className="highlight-static">{text}</span>
-            )}
+            <span className={marker ? "highlight-marked" : undefined}>
+              {marker && (
+                <span
+                  className="feedback-marker"
+                  id={locale === "en" ? chipId : undefined}
+                  aria-hidden={locale === "zh" ? true : undefined}
+                >
+                  {marker}
+                </span>
+              )}
+              {/* The flex wrapper keeps a chip on the same line as its segment. */}
+              {segment.selectable ? (
+                <button
+                  className={`highlight-segment ${statusClass}`}
+                  type="button"
+                  aria-pressed={selected}
+                  aria-describedby={chipId}
+                  disabled={submitted}
+                  onClick={() => toggleSegment(segment.id)}
+                >
+                  {text}
+                </button>
+              ) : (
+                <span className="highlight-static">{text}</span>
+              )}
+            </span>
           </span>
         );
       })}
@@ -3720,21 +3741,26 @@ function FillInBlankControl({
         const value = blanks[blank.id] ?? "";
         const isCorrect = !historicalAttempt && gradeQuestion({ ...question, blanks: [blank] }, { blanks: { [blank.id]: value } });
         const statusClass = submitted && !historicalAttempt ? (isCorrect ? "correct" : "incorrect") : "";
+        const showUnit = Boolean(blank.numeric?.unit) && !promptRepeatsUnit(blank.prompt.en, blank.numeric!.unit!);
         return (
-          <label className={`blank-row ${statusClass}`} key={blank.id}>
+          // A div, not a <label>: in On tap mode the prompt's 需要中文 reveal button would
+          // otherwise be the label's first labelable descendant and take the input's
+          // association. The input is named explicitly instead (FB01 U7 r2).
+          <div className={`blank-row ${statusClass}`} key={blank.id}>
             <BilingualText pair={blank.prompt} mode={languageMode} />
             <div className="blank-input-row">
               <input
+                aria-label={blankAccessibleName(blank, languageMode, showUnit ? numericUnitLabel(blank.numeric!.unit!, `${question.id}:${blank.id}`) : undefined)}
                 value={value}
                 disabled={submitted}
                 inputMode={blank.numeric ? "decimal" : "text"}
                 onChange={(event) => onAnswer({ ...answer, blanks: { ...blanks, [blank.id]: event.target.value } })}
               />
-              {blank.numeric?.unit && (
+              {showUnit && (
                 <span className="blank-unit">
                   <BilingualText
                     key={`${question.id}:${blank.id}`}
-                    pair={numericUnitLabel(blank.numeric.unit, `${question.id}:${blank.id}`)}
+                    pair={numericUnitLabel(blank.numeric!.unit!, `${question.id}:${blank.id}`)}
                     mode={languageMode}
                     className="blank-unit-text"
                     revealOnEnglishClick={false}
@@ -3742,12 +3768,15 @@ function FillInBlankControl({
                 </span>
               )}
             </div>
-          </label>
+          </div>
         );
       })}
     </div>
   );
 }
+
+// Neutral bilingual header for the row column: rows can be findings, actions or statements.
+const MATRIX_ROW_HEADER = { en: "Item", zh: "项目" } as const;
 
 function MatrixControl({
   question,
@@ -3768,6 +3797,9 @@ function MatrixControl({
 }) {
   const matrixAnswer = answer.matrix ?? {};
   const markUnanswered = showRowStatus && !submitted;
+  // After Submit, each row shows the R-label its feedback row uses.
+  const markerById = buildChoiceMarkerMap(question);
+  const chipIdBase = useId();
   const correctByRow = new Map(question.correct.map((entry) => [entry.rowId, entry.columnIds]));
   const toggleCell = (rowId: string, columnId: string) => {
     if (submitted) return;
@@ -3786,7 +3818,9 @@ function MatrixControl({
       <table className="matrix-table">
         <thead>
           <tr>
-            <th scope="col">Finding</th>
+            <th scope="col">
+              <BilingualText pair={MATRIX_ROW_HEADER} mode={languageMode} />
+            </th>
             {question.matrix.columns.map((column) => (
               <th scope="col" key={column.id}>
                 <BilingualText pair={column} mode={languageMode} glossary={question.glossary} onTerm={onTerm} />
@@ -3797,9 +3831,19 @@ function MatrixControl({
         <tbody>
           {question.matrix.rows.map((row) => {
             const rowUnanswered = markUnanswered && !isMatrixRowAnswered(answer, row.id);
+            const marker = submitted ? markerById.get(row.id) : undefined;
+            // Hidden from the row header's name; the row's cell buttons are described by it.
+            // Built from the useId() prefix and the marker (H2, R3), never from bank ids:
+            // imported ids may contain spaces, which would split aria-describedby (FB01 U2 r2).
+            const chipId = marker ? `${chipIdBase}-${marker}` : undefined;
             return (
             <tr key={row.id} className={rowUnanswered ? "matrix-row-unanswered" : undefined}>
               <th scope="row">
+                {marker && (
+                  <span className="feedback-marker" id={chipId} aria-hidden="true">
+                    {marker}
+                  </span>
+                )}
                 <BilingualText pair={row} mode={languageMode} glossary={question.glossary} onTerm={onTerm} />
                 {rowUnanswered && (
                   <span className="matrix-row-unanswered-marker">
@@ -3821,6 +3865,7 @@ function MatrixControl({
                       type="button"
                       onClick={() => toggleCell(row.id, column.id)}
                       aria-pressed={selected}
+                      aria-describedby={chipId}
                       aria-label={`${row.en} — ${column.en}${submitted ? correct ? " — Correct answer" : selected ? " — Not correct" : "" : ""}`}
                       aria-disabled={submitted || undefined}
                     >

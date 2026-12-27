@@ -1,0 +1,37 @@
+# MAINT-2026-12-27-FB01-KEPT-VISUALS
+
+Held item **#17, visual necessity** (Luke 2026-12-27): "prefer fixes where a picture or visual is kept. You can even generate a new visual if necessary but these exams get monotonous with words only." So every exhibit here is **kept**, and the text is changed so the learner has to read it. This overrides the reviewers' strip-removal options (s24 D1/D2, W10 D, s32 Q45/Q46; Astra's text-only option for s26 Q39). Base `604054b50c32ad17529adc5f7d6183faaca1160a`. Producer: Claude. Needs a non-Claude exact-head review; Luke clears any merge. No renderer or visual-spec change other than captions, so no parity rebaseline.
+
+| Record | Source of wording | Change | Key |
+|---|---|---|---|
+| io_matrix_bowel_prep_deficit_08 (s26 Q10) | Astra S26 C9.1 stem + rows exact | rows now judge the displayed I&O record; rationale, feedback, strategy, visual justification new | c1,c1,c2,c1 unchanged |
+| cap_gpt_2026_07_02_t03_005 (s26 Q14) | Astra C9.2 task sentence, rows, columns; R6a rationale exact | rows describe waveform features; feedback relabelled to the new columns | unchanged |
+| ekg_b2_mc_04 (s26 Q39, SVT) | Astra C9.3 stem, caption, option B, C feedback; M3 adenosine line and 迷走神经刺激动作 | stem/caption no longer name SVT or the rate | B unchanged |
+| rhy_afib_001 (s24 D1) | Neon/Workasaurus direction in S24-HELD-DECISIONS | ECG summary out of the stem; "suspected acute stroke"; c2 = notification or emergency escalation | unchanged |
+| ekg_b2_matrix_10 (s24 D2, flutter) | new | the matching item named its answers in the rows; now a 5-row present/not-present matrix read off the flutter strip | **re-keyed** (r1 c1, r2 c2, r3 c1, r4 c1, r5 c2; column c3 removed) |
+| ekg_b2_mc_02 (s32 Q45, AF) | new | stem and caption no longer name AF; rationale opens by reading the strip | B unchanged |
+| ekg_b4_mc_04 (s32 Q46, pulseless VT) | new | stem no longer names VT/170; distractor D becomes "epinephrine, withhold shocks" so the strip decides shock vs no shock | C unchanged |
+| ekg_b4_matrix_10 (W10 D) | new | row 1 becomes "Client 1: rhythm on the displayed strip" (VF); rows relabelled by client; PEA row says "organized rhythm" | unchanged |
+| rhy_sinus_brady_001 (W10 D) | new | stem no longer lists P/PR/QRS/rate | A unchanged |
+
+## For the reviewer
+- **New wording (Claude)** is everywhere the table says "new", plus: s26 Q10 rationale/feedback/strategy; s26 Q14 r1/r2/r4 feedback; s26 Q39 opening rationale sentence, B and D feedback, strategy, glossary 瓦尔萨尔瓦动作 (to match Astra's option B).
+- ekg_b2_matrix_10 is the only scoring change (3 → 5 points). The strip is atrial flutter, atrial 300/min, 3:1, ventricular 100/min; please check r4 ("more atrial waves than QRS complexes") and r5 (rate not above 150) against the render.
+- ekg_b4_mc_04 distractor D: the reviewer should confirm "epinephrine 1 mg IV and withhold shocks" is clearly wrong for pulseless VT and doesn't create a second defensible answer.
+- W10 D also listed `dka_potassium_glucose_04` (table duplicates the graph): left alone, since Luke prefers keeping visuals. `iot_fluid_challenge_output_divergence` (label overlap) needs a render check, not part of this PR.
+
+## Evidence
+- `field-delta-check.txt` / `field-delta.json` (regenerated at r2): exactly these 9 records, 161 leaves; ID order unchanged; only key change is ekg_b2_matrix_10. r2 `delta.py` also lists arrays whose length changed (compared whole, one leaf each): ekg_b2_matrix_10 `correct` 3→5, `matrix.rows` 3→5, `matrix.columns` 3→2, `rationale.byChoice` 3→5. The r1 summary showed only `correct` for that record.
+- `history-check.txt` (r2 conversion-aware checker): ALL PASS (2 intended changes on owner-approved conversions). ekg_b2_matrix_10 is run as an owner-approved conversion: its key and row/column set are reported as INTENDED CHANGE, and the check asserts the history guarantees instead (stored 3/3 and partial scores kept, completed entries classed "changed", fingerprint mismatch sends resumes to recovery, the new key scores 5/5, 1 full-credit set of 32). The other 8 records pass every unchanged-key assertion, exhaustively. r1's 7 FAIL lines came from applying the unchanged-key helper to the re-key; they were not scoring defects.
+- Legacy limitation (recorded, not fixed here): an old unfingerprinted snapshot of the flutter matrix bypasses the ID-mismatch recovery check when it names only surviving row/column IDs (8 of the 27 old complete responses). Every current session fingerprints its items, so this affects only pre-fingerprint drafts. No browser recovery-screen interaction was run.
+- Local full gate GATE_RC=0 (test-visuals included).
+
+## r2 (Astra Pro RETURN at de4f9cf: R1–R6)
+Accepted unchanged: io_matrix_bowel_prep_deficit_08, cap_gpt_2026_07_02_t03_005, ekg_b2_mc_04. All nine images kept; the flutter 5-point re-key kept; no other key change. Every r2 value below is Astra's exact EN/ZH (patch `2026-12-27-fb01-kept-visuals-r2-visual.ts`, 17 ops, generator `gen9r2.py`).
+- **R1 S32 Q46 ekg_b4_mc_04** (safety): stem now sets up a confirmed arrest with CPR under way, pads on and defibrillator ready, and asks for the rhythm-directed intervention; rationale.correct, byChoice A/B/D and strategy replaced (no "cannot synchronize because pulseless" claim; epinephrine timing by rhythm; amiodarone 300 mg bolus for shock-refractory VF/pVT). Stored C (unsynchronized shock), display D, option D and feedback C kept.
+- **R2 S32 Q45 ekg_b2_mc_02** (option-set redesign inside the record): options now pair rhythm and drug (A flutter–metoprolol, C AF–metoprolol, B AF–apixaban, D flutter–apixaban); stem drops the unsupported 85/min and states anticoagulation eligibility; rationale and all four feedback lines replaced (no "metoprolol is necessary", no atropine contraindication claim). Stored IDs, display order A,C,B,D and key B kept. Masked/visible check: with the strip masked, B and D are equally plausible (both apixaban; stem names no rhythm) and A/C are excluded only by drug class, so the item cannot be answered from text; with the strip visible, irregular R–R and no organized flutter waves select B. The pre-submit topic label "Anticoagulant Therapy" no longer singles out one option (two carry apixaban).
+- **R3 S24 D1 rhy_afib_001**: rationale.correct now states 11 QRS in 6 s ≈ 110/min (the drawn strip), not the generator's nominal 134.
+- **R4 S24 D2 ekg_b2_matrix_10**: caption states 25 mm/s; r5 feedback and strategy teach the 300 ÷ large-boxes method (three large boxes, about 100/min). Key r1 c1, r2 c2, r3 c1, r4 c1, r5 c2 and the 5-point maximum kept.
+- **R5 W10 D ekg_b4_matrix_10**: row r4 says "organized electrical activity" (ZH 有组织的心电活动, not 规整心律); r4 feedback and the PEA glossary definition no longer exclude weak mechanical contraction. Keys kept.
+- **R6 W10 D rhy_sinus_brady_001**: distractor C is now "atrial fibrillation with a slow ventricular response" (no PR measurement needed); rationale, feedback A/C and strategy replaced. Masked/visible check: masked, the stem gives no rate, rhythm or P-wave facts, so none of the four can be chosen; visible, the rate (~44/min), regular R–R and upright P before each narrow QRS select A and exclude C (no P waves, irregular), D (rate) and B (P waves present).
+- Gates: every Promotion Gate workflow step run locally plus tsc, strict validate-bank on all 13 banks and 8 extra suites (listed in the review request).

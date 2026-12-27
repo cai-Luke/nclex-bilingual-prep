@@ -1,0 +1,67 @@
+--- gemini:gen_sic_batch1_07 (multiple_choice)
+PASS item type unchanged (multiple_choice / multiple_choice)
+     fingerprint fnv1a64-v1:d47f50b1cdec0665 -> fnv1a64-v1:f506d01dfe5e5b23 (changed)
+PASS canonical (old 1/1): completed-set entry vs new record = changed
+PASS canonical: stored score kept 1/1 (never regraded)
+PASS canonical: in-progress resume sees fingerprint mismatch -> recovery
+PASS canonical: same score on old and new record (1/1)
+PASS canonical: saved answer IDs still fit the new record
+PASS partial (old 0/1): completed-set entry vs new record = changed
+PASS partial: stored score kept 0/1 (never regraded)
+PASS partial: in-progress resume sees fingerprint mismatch -> recovery
+PASS partial: same score on old and new record (0/1)
+PASS partial: saved answer IDs still fit the new record
+PASS exhaustive: 4/4 response sets score identically on old and new record (1 full-credit set)
+PASS stored key unchanged ["A"]
+PASS stored option/row/column ID order unchanged ["B","D","A","C"]
+PASS new record canonical answer = 1/1
+--- gemini:gen_psi_batch1_7 (dropdown_cloze)
+PASS item type unchanged (dropdown_cloze / dropdown_cloze)
+     fingerprint fnv1a64-v1:99675ca02999efbe -> fnv1a64-v1:efe6e88f83473948 (changed)
+PASS canonical (old 2/2): completed-set entry vs new record = changed
+PASS canonical: stored score kept 2/2 (never regraded)
+PASS canonical: in-progress resume sees fingerprint mismatch -> recovery
+PASS canonical: same score on old and new record (2/2)
+PASS canonical: saved answer IDs still fit the new record
+PASS partial (old 1/2): completed-set entry vs new record = changed
+PASS partial: stored score kept 1/2 (never regraded)
+PASS partial: in-progress resume sees fingerprint mismatch -> recovery
+PASS partial: same score on old and new record (1/2)
+PASS partial: saved answer IDs still fit the new record
+PASS exhaustive: 9/9 response sets score identically on old and new record (1 full-credit set)
+PASS stored key unchanged [["1","o1"],["2","o1"]]
+PASS stored option/row/column ID order unchanged [["o1","o3","o2"],["o3","o2","o1"]]
+PASS new record canonical answer = 2/2
+--- gemini:gap_50_bcc_12 (fill_in_blank -> multiple_choice) [owner-approved conversion]
+INTENDED CHANGE item type unchanged (fill_in_blank / multiple_choice)
+     fingerprint fnv1a64-v1:46ce59923090c866 -> fnv1a64-v1:3ea4cc279fbf6933 (changed)
+PASS conversion changes the fingerprint (completed entries classed changed; active sessions recover)
+PASS canonical (old 1/1): completed-set entry vs new record = changed
+PASS canonical: stored score kept 1/1 (never regraded)
+PASS canonical: in-progress resume sees fingerprint mismatch -> recovery
+INFO canonical: answerFitsQuestion(new, old answer) = true (ID membership only; not used as compatibility evidence)
+PASS partial (old 0/1): completed-set entry vs new record = changed
+PASS partial: stored score kept 0/1 (never regraded)
+PASS partial: in-progress resume sees fingerprint mismatch -> recovery
+INFO partial: answerFitsQuestion(new, old answer) = true (ID membership only; not used as compatibility evidence)
+INFO new record: 4 response sets, 1 full-credit ({"optionIds":["A"]})
+INTENDED CHANGE stored key unchanged ["A"]
+INTENDED CHANGE stored option/row/column ID order unchanged ["C","A","D","B"]
+PASS new record canonical answer = 1/1
+--- gemini:gap_50_mc_13 (fill_in_blank -> multiple_choice) [owner-approved conversion]
+INTENDED CHANGE item type unchanged (fill_in_blank / multiple_choice)
+     fingerprint fnv1a64-v1:56ee7bf77f176644 -> fnv1a64-v1:daa26888135c1e57 (changed)
+PASS conversion changes the fingerprint (completed entries classed changed; active sessions recover)
+PASS canonical (old 1/1): completed-set entry vs new record = changed
+PASS canonical: stored score kept 1/1 (never regraded)
+PASS canonical: in-progress resume sees fingerprint mismatch -> recovery
+INFO canonical: answerFitsQuestion(new, old answer) = true (ID membership only; not used as compatibility evidence)
+PASS partial (old 0/1): completed-set entry vs new record = changed
+PASS partial: stored score kept 0/1 (never regraded)
+PASS partial: in-progress resume sees fingerprint mismatch -> recovery
+INFO partial: answerFitsQuestion(new, old answer) = true (ID membership only; not used as compatibility evidence)
+INFO new record: 4 response sets, 1 full-credit ({"optionIds":["A"]})
+INTENDED CHANGE stored key unchanged ["A"]
+INTENDED CHANGE stored option/row/column ID order unchanged ["B","D","A","C"]
+PASS new record canonical answer = 1/1
+ALL PASS (6 intended changes on owner-approved conversions)

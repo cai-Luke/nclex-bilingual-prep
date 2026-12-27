@@ -275,6 +275,7 @@ Validation rules:
 - `prSec`, if present, must be 0.06–0.40 seconds.
 - `qrsSec`, if present, must be 0.04–0.24 seconds.
 - `qtSec`, if present, must be 0.16–0.70 seconds.
+- `ectopicCount`, if present, is valid only with `rhythm: "pvc"` and must be an integer from 1–3. Default is 1. Each PVC replaces one sinus slot, fires at 60% of the sinus R-R interval after the preceding sinus beat, has a wide (0.16 s) QRS with a discordant T wave, and is followed by a full compensatory pause; the underlying sinus beats keep a narrow QRS (`qrsSec` applies to them and must be at most 0.10 s on a `pvc` strip). PVCs are isolated (never adjacent). A `pvc` strip's `rateBpm` must be at most 120 (above it the PVC T wave collides with the next sinus beat), and a `pvc` strip cannot carry a `pacer`.
 - `pacer`, if present, renders ventricular pacing spikes and optional captured paced complexes. Phase 1 supports only `mode: "ventricular"`.
 - `pacer.setRateBpm` is required and must be 20–300.
 - `pacer.captureLatencySec`, if present, must be 0.03–0.20 seconds. Default is 0.08.
@@ -282,7 +283,7 @@ Validation rules:
 - `pacer.capturedSpikeTimesSec` is required when `pacer` is present, must be unique, and every entry must also appear in `spikeTimesSec`. Each captured spike must leave room for the generated captured QRS before the strip end.
 - `pacer.finding` must be one of `capture`, `failure_to_capture`, `failure_to_sense`, or `failure_to_pace`.
 - `caption.en`, if caption is present, is required. `caption.zh` is optional but must be non-empty if present.
-- `selfCheck` is a no-op for non-pacer rhythm strips. Pacer-bearing `rhythm_strip` visuals require bank schema `1.7`. For pacer strips, `selfCheck` requires `meta.visual_justification` and `meta.expected.pacerFinding`, verifies the expected finding matches `pacer.finding`, checks capture/failure-to-capture array consistency, verifies failure-to-pace gaps against the intrinsic rhythm, and verifies failure-to-sense spikes against intrinsic QRS/T windows.
+- For `pvc` strips, the kind validator (so every carrier: question visual, rationale visual, case and stage exhibit) verifies that the strip renders `ectopicCount` isolated PVCs, that each is premature and followed by a full compensatory pause, and, sampled from the drawn trace, that each PVC T wave is visibly negative, the next sinus P wave stays visible and the preceding sinus T wave is not swallowed. When the even-spread placement comes up short, the renderer falls back to the nearest feasible non-adjacent placement, so a count is rejected only when no isolated placement fits. `selfCheck` is a no-op for non-pacer rhythm strips. Pacer-bearing `rhythm_strip` visuals require bank schema `1.7`. For pacer strips, `selfCheck` requires `meta.visual_justification` and `meta.expected.pacerFinding`, verifies the expected finding matches `pacer.finding`, checks capture/failure-to-capture array consistency, verifies failure-to-pace gaps against the intrinsic rhythm, and verifies failure-to-sense spikes against intrinsic QRS/T windows.
 
 The `caption` must never reveal the answer. For example, do not caption a strip `"Atrial fibrillation"` on an item asking the learner to identify atrial fibrillation.
 

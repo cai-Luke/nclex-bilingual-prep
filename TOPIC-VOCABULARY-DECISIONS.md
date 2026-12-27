@@ -77,6 +77,7 @@ reviewed and approved into an execution manifest. See `Archive/root-specs-2026-0
 | Anticoagulant Therapy | STRICT | keep; STRICT |
 | Cardiovascular & Endocrine Medications | STRICT | keep; STRICT |
 | Psychotropic Medications | STRICT | keep; STRICT |
+| Anticonvulsant & Neurological Medications | STRICT | added 2026-12-27 (Luke, FB01 held item #20: add a topic only where nothing fits; seizure drugs) |
 | Parenteral Nutrition | STRICT | keep; STRICT |
 
 ## Reduction of Risk Potential
@@ -96,6 +97,7 @@ reviewed and approved into an execution manifest. See `Archive/root-specs-2026-0
 | Respiratory & Infectious Disorders | STRICT | keep; STRICT |
 | Renal & Gastrointestinal Disorders | STRICT | keep; STRICT |
 | Endocrine & Neurological Disorders | STRICT | keep; STRICT |
+| Eye & Sensory Disorders | STRICT | added 2026-12-27 (Luke, FB01 held item #20: add a topic only where nothing fits; eye) |
 | Electrolyte Imbalances | STRICT | keep; STRICT |
 | Diabetic Ketoacidosis (DKA) | STRICT | keep; STRICT |
 | Sepsis & Septic Shock | STRICT | keep; STRICT |
