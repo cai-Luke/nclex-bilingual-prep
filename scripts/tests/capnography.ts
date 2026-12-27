@@ -55,10 +55,11 @@ const cycleCount = (series: Array<[number, number]>, thresh: number) => {
 };
 
 // --- Determinism + snapshot ----------------------------------------------
+// FB01 U10 (2026-12-27): snapshot updated for the label band above the trace.
 const canonical: CapnographySpec = { kind: "capnography", pattern: "normal", etco2: 40, respiratoryRate: 16, durationSec: 15 };
 const svgA = renderCapnographySvg(canonical);
 assert(svgA === renderCapnographySvg(canonical), "same capnography spec must render byte-identical SVG");
-assert(hash(svgA) === "b4ab1ad8c2e106ae00c22ac6e534444dd38b93f79ffa084885b05c3e96bb9545", "normal capnogram snapshot hash changed");
+assert(hash(svgA) === "c295ccae9f923c9554206604b8b2a6db52cbb6ac24408e064faec75e2605d370", "normal capnogram snapshot hash changed");
 
 // --- normal: sharp plateau at etco2, returns to zero baseline -------------
 {

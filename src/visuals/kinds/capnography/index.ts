@@ -232,14 +232,18 @@ export const renderCapnographySvg = (input: CapnographySpec): string => {
   const leftPadding = 30; 
   const rightPadding = 18;
   const topPadding = 18;
+  // FB01 U10: a label band above the trace, so the value label and the mmHg
+  // unit never sit on the waveform or the grid.
+  const headerBand = 30;
   
   const maxEtco2 = spec.pattern === "rosc" && spec.rosc ? Math.max(spec.etco2, spec.rosc.highEtco2) : spec.etco2;
   const requiredBoxes = Math.max(5, Math.ceil((maxEtco2 + 5) / 10));
   const traceHeight = requiredBoxes * 30; 
   
   const width = leftPadding + secondsToPx(spec.durationSec) + rightPadding;
-  const height = topPadding * 2 + traceHeight;
-  const baselineY = topPadding + traceHeight;
+  const traceTop = headerBand + 8;
+  const height = traceTop + traceHeight + topPadding;
+  const baselineY = traceTop + traceHeight;
   
   const sampleStepSec = 0.004;
   const points: string[] = [];
@@ -267,15 +271,16 @@ export const renderCapnographySvg = (input: CapnographySpec): string => {
     const y = baselineY - box * 10 * pxPerMmHg;
     axisLabels.push(`<text x="${fmt(leftPadding - 4)}" y="${fmt(y + 4)}" font-family="sans-serif" font-size="12" fill="${axisColor}" text-anchor="end">${box * 10}</text>`);
   }
-  const unitLabel = `<text x="${fmt(leftPadding - 4)}" y="${fmt(topPadding - 7)}" font-family="sans-serif" font-size="9" fill="${axisColor}" text-anchor="end">mmHg</text>`;
+  const unitLabel = `<text x="${fmt(4)}" y="${fmt(headerBand - 9)}" font-family="sans-serif" font-size="12" fill="${axisColor}" text-anchor="start">mmHg</text>`;
   const zeroLine = `<line x1="${fmt(leftPadding)}" y1="${fmt(baselineY)}" x2="${fmt(width - rightPadding)}" y2="${fmt(baselineY)}" stroke="${axisColor}" stroke-width="1" stroke-dasharray="4 3" data-role="zero-baseline"/>`;
   const axis = `${zeroLine}${axisLabels.join("")}${unitLabel}`;
   const trace = `<polyline points="${points.join(" ")}" fill="none" stroke="#1f2933" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`;
   
   const etco2LabelText = spec.pattern === "rosc" && spec.rosc ? `${spec.rosc.lowEtco2} → ${spec.rosc.highEtco2}` : `${spec.etco2}`;
-  const label = `<text x="${fmt(width - rightPadding - 10)}" y="${fmt(topPadding + 20)}" font-family="sans-serif" font-size="16" font-weight="bold" fill="#1f2933" text-anchor="end">EtCO2: ${etco2LabelText} mmHg</text>`;
+  const label = `<text x="${fmt(width - rightPadding)}" y="${fmt(headerBand - 8)}" font-family="sans-serif" font-size="16" font-weight="bold" fill="#1f2933" text-anchor="end" data-role="etco2-label">EtCO2: ${etco2LabelText} mmHg</text>`;
+  const band = `<rect x="0" y="0" width="${fmt(width)}" height="${fmt(headerBand)}" fill="#ffffff" data-role="label-band"/>`;
   
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${fmt(width)} ${fmt(height)}" role="img" aria-label="Capnogram" data-kind="capnography" data-pattern="${spec.pattern}" data-duration-sec="${fmt(spec.durationSec)}" data-px-per-sec="${fmt(pxPerSec)}" data-px-per-mmhg="${fmt(pxPerMmHg)}" data-baseline-y="${fmt(baselineY)}">${grid}${axis}${trace}${label}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${fmt(width)} ${fmt(height)}" role="img" aria-label="Capnogram" data-kind="capnography" data-pattern="${spec.pattern}" data-duration-sec="${fmt(spec.durationSec)}" data-px-per-sec="${fmt(pxPerSec)}" data-px-per-mmhg="${fmt(pxPerMmHg)}" data-baseline-y="${fmt(baselineY)}">${grid}${band}${axis}${trace}${label}</svg>`;
 
 };
 
