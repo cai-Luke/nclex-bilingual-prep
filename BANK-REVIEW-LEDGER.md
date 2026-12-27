@@ -7122,6 +7122,24 @@ Patch: [gpt r2](scripts/patches/2026-12-25-fb01-s28-ppe-r2-gpt.ts), 1 op, genera
 
 **Evidence:** `docs/evidence/MAINT-2026-12-26-FB01-S23-TEXT/`. Field delta vs base: exactly the 40 manifest lane-L leaves on 5 records, text only. History check ALL PASS, exhaustive on every record; 2 fingerprints change (Q5, Q50), each to Astra's predicted value. Captures (`cap-*.png`): Five post-submit Preview Lab captures show four responses consistent with the key. Q16 used Keep this order (stored A,C,E,B,D, scored 0/1) and shows the revised ISBAR strategy in both languages. The capture script attempts Chinese reveal and checks samples of up to 28 characters from each changed non-glossary leaf. The producer reports 39/39 samples found. Full wording and glossary values were verified in the bank JSON. The sticky bar obscures portions of some captures. Full gate GATE_RC=0; audit output identical to base.
 
+## MAINT-2026-12-27-FB01-HELD-SAFETY: held-item owner dispositions, batch 1 (safety, Astra wording)
+
+**Date:** 2026-12-27. **Base:** `604054b50c32ad17529adc5f7d6183faaca1160a`. **Producer:** Claude (transcription; none of the 12 records is Claude-authored). **Authority:** Luke's one-by-one held-item dispositions, 2026-12-26 22:50Z–2026-12-27 01:24Z (project chat; summarized in project memory `held-items-walkthrough.md`). Draft only: needs a non-Claude exact-head review and Luke's merge clearance.
+
+- gen_hpm_batch2_3 (s27 Q15): PCV20, Astra S27 Option A; key ID D kept, keyed text changes.
+- gemini_c7_08 (s27 Q42): r4 plain steamed white rice, Astra S27.
+- gemini_b9_02, gemini_jun05_a_mc_confidentiality_09, gemini_jun05_a_matrix_hip_precautions_50, gemini_gap_hl_legal_ethics_05 (s30 Q9/Q41/Q32/Q45): S30 field manifest lane O.
+- gemini_c3_02 (s25 Q38): Astra S25 K2 package; key B,D,F, max 3.
+- gpt_gap_jun12_fib_thoracentesis_assessment_01 (s25 Q47): Astra S25 K3 option (a); blank b2 removed, max 2 → 1.
+- gemini_b5_10 (s27 Q48): Astra S27 proposed values.
+- gemini_d7_06 (s26 Q27): Astra S26 R4 redesign; key C.
+- gemini_jun05_a_sata_ocd_interventions_43 (s26 Q18): Astra S26 R5 set plus one new rationale sentence (flagged).
+- gap_50_ppt_08 (s32 Q41): new wording stating 24 hours after the dose (flagged); key unchanged.
+
+**Patches:** [gemini](scripts/patches/2026-12-27-fb01-held-safety-gemini.ts), [gpt](scripts/patches/2026-12-27-fb01-held-safety-gpt.ts). **Evidence:** `docs/evidence/MAINT-2026-12-27-FB01-HELD-SAFETY/` (delta: 12 records, ID order unchanged, only key/acceptable change is the thoracentesis blank removal; history check exhaustive and identical except the intended thoracentesis maximum change; all 12 fingerprints change; local gate GATE_RC=0).
+
+**r2 (2026-12-27, Astra Pro RETURN at `813c23e`; exact reviewer EN/ZH, patch [gemini r2](scripts/patches/2026-12-27-fb01-held-safety-r2-gemini.ts), 2 ops).** gap_50_ppt_08 (S32 Q41) stem (fingerprint 55c614441bd7dba5 as predicted; Q41 stays uncredited) and gemini_d7_06 (S26 Q27) rationale.correct. Delta 169 differences on the same 12 records; conversion-aware history ALL PASS; browser old→new check on one origin and profile: the completed set keeps thoracentesis at 1 of 2, the in-flight set opens recovery, a fresh attempt shows one blank scored out of 1 (10/10 PASS, `browser-recovery/`).
+
 ## MAINT-2026-12-27-FB01-HELD-FACTS: held-item owner dispositions, batch 2 (added facts and cue rule)
 
 **Date:** 2026-12-27. **Base:** `604054b50c32ad17529adc5f7d6183faaca1160a`. **Producer:** Claude (transcription plus flagged new wording; none of the 6 records is Claude-authored). **Authority:** Luke's held-item dispositions #13 (add facts) and #16 (cue rule, first batch), 2026-12-27 (project chat; summarized in project memory `held-items-walkthrough.md`). Draft only: needs a non-Claude exact-head review and Luke's merge clearance. Keys unchanged.
