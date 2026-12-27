@@ -7129,3 +7129,5 @@ Patch: [gpt r2](scripts/patches/2026-12-25-fb01-s28-ppe-r2-gpt.ts), 1 op, genera
 - gen_bcc_batch2_5 (stem instruction, rows r2/r4, strategy); gpt_gap_2026_06_10_fib_smart_goal_09 (stem question, blank prompt).
 
 **Patches:** [gemini](scripts/patches/2026-12-27-fb01-small-rewrites-gemini.ts), [gpt](scripts/patches/2026-12-27-fb01-small-rewrites-gpt.ts). **Evidence:** `docs/evidence/MAINT-2026-12-27-FB01-SMALL-REWRITES/`.
+
+**r2 (2026-12-27, Astra Pro RETURN at `b15e307`).** Q31 stem EN/ZH replaced with the reviewer's exact text (common objective: short-term symptom relief); fingerprint 1c7dce8ab7512075 as the reviewer predicted. Q53 accepted and untouched. [gemini r2 patch](scripts/patches/2026-12-27-fb01-small-rewrites-r2-gemini.ts). History ALL PASS.

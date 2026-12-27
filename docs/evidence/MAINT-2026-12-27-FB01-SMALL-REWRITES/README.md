@@ -13,3 +13,11 @@ Small rewrites that already have reviewer wording, from Luke's #20 housekeeping 
 
 ## Evidence
 - `field-delta-check.txt` / `field-delta.json`; `history-check.txt` all PASS; local full gate GATE_RC=0.
+
+## r2 (Astra Pro RETURN at b15e307)
+Q53 SMART goal was accepted at b15e307 and is untouched. Patch `2026-12-27-fb01-small-rewrites-r2-gemini.ts` (1 op; generator `gen13r2.py`).
+- **S26 Q31 gen_bcc_batch2_5**: `stem.en` and `stem.zh` replaced with the reviewer's exact text, which gives a common objective ("for short-term symptom relief" / 更适合短期缓解症状). The r1 instruction "for the stated treatment goal" came from the reviewer's earlier recommendation; the rows don't state goals. Rows, columns, order, selection mode and key are unchanged.
+- Fingerprint after r2 is 1c7dce8ab7512075, matching the reviewer's simulation. Q53 stays a3c9f25286f14199.
+- `history-check.txt` (r2 checker): ALL PASS; all 16 Q31 row combinations score as before.
+- Not applied: the reviewer's nonblocking note that the two heat-keyed rows are full sentences and the two cold-keyed rows are fragments. They said not to make it a return condition; it is left for a later pass.
+- Gates: every Promotion Gate workflow step run locally plus tsc, strict validate-bank on all banks and 8 extra suites.
