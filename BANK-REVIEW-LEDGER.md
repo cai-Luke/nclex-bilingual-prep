@@ -7133,3 +7133,5 @@ Patch: [gpt r2](scripts/patches/2026-12-25-fb01-s28-ppe-r2-gpt.ts), 1 op, genera
 - gemini_d5_05 (s27 Q18): ordered_response -> multiple_choice, key A.
 
 **Patches:** [gemini](scripts/patches/2026-12-27-fb01-held-order-s27-gemini.ts), [gpt](scripts/patches/2026-12-27-fb01-held-order-s27-gpt.ts). **Evidence:** `docs/evidence/MAINT-2026-12-27-FB01-HELD-ORDER-S27/` (5 records, 67 leaves, intended type/key conversions, designed recovery on resume, census regenerated, local gate GATE_RC=0).
+
+**r2 (2026-12-27, Astra Pro RETURN at `e8231f2`).** Reviewer's exact EN/ZH on all five: Q18 keyed option A (harm assessment + prompt reporting), Q32 rationale and A feedback, Q20 C/D feedback, Q27 distractors E/F (punctuation cue removed), Q8 options (punctuation, hand-over wording). Keys, orders and maxima unchanged; fingerprints match the reviewer's predictions. Patches [gemini r2](scripts/patches/2026-12-27-fb01-held-order-s27-r2-gemini.ts), [gpt r2](scripts/patches/2026-12-27-fb01-held-order-s27-r2-gpt.ts). Conversion-aware history ALL PASS.
