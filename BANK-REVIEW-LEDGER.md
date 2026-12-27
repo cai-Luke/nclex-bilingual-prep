@@ -7266,3 +7266,14 @@ Patch: [gpt r2](scripts/patches/2026-12-25-fb01-s28-ppe-r2-gpt.ts), 1 op, genera
 **Patches:** [gemini](scripts/patches/2026-12-27-fb01-small-rewrites-gemini.ts), [gpt](scripts/patches/2026-12-27-fb01-small-rewrites-gpt.ts). **Evidence:** `docs/evidence/MAINT-2026-12-27-FB01-SMALL-REWRITES/`.
 
 **r2 (2026-12-27, Astra Pro RETURN at `b15e307`).** Q31 stem EN/ZH replaced with the reviewer's exact text (common objective: short-term symptom relief); fingerprint 1c7dce8ab7512075 as the reviewer predicted. Q53 accepted and untouched. [gemini r2 patch](scripts/patches/2026-12-27-fb01-small-rewrites-r2-gemini.ts). History ALL PASS.
+
+## MAINT-2026-12-27-FB01-TOPIC-MOVES: FB01 topic moves and two new topics
+
+**Date:** 2026-12-27. **Base:** `604054b50c32ad17529adc5f7d6183faaca1160a`. **Producer:** Claude. **Authority:** Luke's #20 housekeeping approval, 2026-12-27 (closest existing topic; new topic only where nothing fits). Draft only: needs a non-Claude exact-head review and Luke's merge clearance. Metadata only; census regenerated.
+
+- New STRICT topics: Eye & Sensory Disorders (Physiological Adaptation); Anticonvulsant & Neurological Medications (Pharmacological and Parenteral Therapies).
+- 48 records retagged at r1; 46 at r2 (see r2 below). Full list with the finding for each in the evidence README.
+
+**Patches:** `scripts/patches/2026-12-27-fb01-topic-moves-*.ts`. **Evidence:** `docs/evidence/MAINT-2026-12-27-FB01-TOPIC-MOVES/`.
+
+**r2 (2026-12-27, Astra Pro RETURN at `a4dfecd`).** Scope is now **46 records, 60 metadata leaves**. Arthritis move deferred pending an owner taxonomy decision (base kept; hard-cases patch removed). cultural_eol_38 keeps base values. gemini_c2_02 → Psychosocial Integrity / Therapeutic Communication. Oxygen-cylinder duration → Physiological Adaptation / Respiratory & Infectious Disorders. Patches regenerated from base, census and vocabulary export regenerated. The r1 history "all PASS" claim is withdrawn: r2 history reaches all 46 records, ALL PASS, and reports the inherited `gemini_b7_04` grader exception (identical at base and head; separate fix).
