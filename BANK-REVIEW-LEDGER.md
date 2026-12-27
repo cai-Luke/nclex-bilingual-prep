@@ -7165,3 +7165,14 @@ Patch: [gpt r2](scripts/patches/2026-12-25-fb01-s28-ppe-r2-gpt.ts), 1 op, genera
 **Patch:** [gemini](scripts/patches/2026-12-27-fb01-held-redesign-gemini.ts). **Evidence:** `docs/evidence/MAINT-2026-12-27-FB01-HELD-REDESIGN/` (4 records, 58 leaves; two intended type/key conversions; history check exhaustive PASS on the two key-preserving records, designed recovery on all four; census regenerated; producer-local gate GATE_RC=0, which omitted several workflow steps; GitHub CI failed at 56007ff on test:numeric-fib and passed at the CI-fix head 19ac54e).
 
 **r2 (2026-12-27, Astra Pro RETURN `PR242_RETURN_56007ff3`; exact reviewer EN/ZH, patch [gemini r2](scripts/patches/2026-12-27-fb01-held-redesign-r2-gemini.ts), 11 ops).** R1 restraint (stem, option A, rationale.correct, strategy; byChoice A ZH 有助于保障解除约束时的安全), R2 catatonia (stem, clozeStem, rationale.correct, glossary defZh), R3 bladder scan (stem, option A, rationale.correct, byChoice A/B). Keys, orders and maxima unchanged; wrong dose accepted as is. Legacy numeric browser fixture regenerated with c9c00cb code on unchanged gap_50_sic_11 ("5,00") in place of the converted gap_50_bcc_12. Evidence: conversion-aware history ALL PASS; learner captures pre/post for all four; observed recovery for an old in-flight set. Producer-local checks: every workflow step plus extras; GitHub CI is recorded on the PR.
+
+## MAINT-2026-12-27-FB01-HELD-ORDER-EMERG: held-item owner dispositions, batch 4a (ordering family, emergencies)
+
+**Date:** 2026-12-27. **Base:** `604054b50c32ad17529adc5f7d6183faaca1160a`. **Producer:** Claude; stems and correct options are Astra Pro's exact EN/ZH (S31 B2, S28 Q51); distractors, feedback, rationales and strategies are new Claude wording. **Authority:** Luke's held-item disposition #14, 2026-12-27 (project chat; summarized in project memory `held-items-walkthrough.md`). Draft only: needs a non-Claude exact-head review and Luke's merge clearance.
+
+- gemini_jun05_a_or_chest_tube_disconnection_13 (s31 Q11): ordered_response -> multiple_choice (temporary water seal), key A.
+- gpt_canonical_or_cord_prolapse_078 (s28 Q51): ordered_response -> multiple_choice (manual decompression), key A.
+
+**Patches:** [gemini](scripts/patches/2026-12-27-fb01-held-order-emerg-gemini.ts), [gpt](scripts/patches/2026-12-27-fb01-held-order-emerg-gpt.ts). **Evidence:** `docs/evidence/MAINT-2026-12-27-FB01-HELD-ORDER-EMERG/` (2 records, 56 leaves, intended type/key conversions, designed recovery on resume, census regenerated, local gate GATE_RC=0).
+
+**r2 (2026-12-27, Astra Pro RETURN at `3a3d436`).** Chest-tube rationale.correct replaced with the reviewer's exact EN/ZH (functional immersion limits instead of "about 2 cm"; fingerprint unchanged), patch [gemini r2](scripts/patches/2026-12-27-fb01-held-order-emerg-r2-gemini.ts). Cord prolapse accepted unchanged. History evidence rerun with the conversion-aware checker: ALL PASS.
