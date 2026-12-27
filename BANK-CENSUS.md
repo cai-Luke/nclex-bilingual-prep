@@ -2,8 +2,8 @@
 
 # NCLEX Bank Census
 
-Generated: 2026-12-27T01:45:57.989Z
-Input Git SHA: 604054b50c32ad17529adc5f7d6183faaca1160a
+Generated: 2026-12-27T14:29:18.603Z
+Input Git SHA: 4686779a02fdeaad79bcca74c5f0620c9ba58e49
 
 ## Session-Unit Inventory and Delivery Capacity
 
@@ -59,13 +59,13 @@ Population basis: top-level delivery units. Category, topic, item-type, and diff
 
 - case_study: 145
 - bowtie: 164
-- ordered_response: 175
+- ordered_response: 170
+- fill_in_blank: 195
 - highlight: 195
-- fill_in_blank: 197
 - dropdown_cloze: 199
 - matrix: 200
-- select_all: 229
-- multiple_choice: 462
+- select_all: 231
+- multiple_choice: 467
 
 `case_study` is a delivery container here, not a scored item type.
 
@@ -297,12 +297,12 @@ Population basis: standalone top-level questions plus embedded case-study questi
 
 - bowtie: 164
 - highlight: 217
-- fill_in_blank: 223
-- ordered_response: 228
+- fill_in_blank: 221
+- ordered_response: 223
 - dropdown_cloze: 290
 - matrix: 344
-- select_all: 388
-- multiple_choice: 698
+- select_all: 390
+- multiple_choice: 703
 
 ### Scored-Leaf Difficulty Distribution
 
@@ -333,21 +333,22 @@ Over-served categories:
 Under-served scored item types:
 - bowtie: 164
 - highlight: 217
-- fill_in_blank: 223
-- ordered_response: 228
+- fill_in_blank: 221
+- ordered_response: 223
 - dropdown_cloze: 290
 
 ### Prompt Parameters
 
 PRIORITIZE_TOPICS:
+- Legal & Ethical Principles — add: fill_in_blank
 - Intrapartum Fetal Monitoring — add: ordered_response
 - Electroconvulsive Therapy (ECT) — add: ordered_response
 - ABG & Acid-Base Interpretation — add: select_all
 - Management of Care (381 vs target 459)
 - bowtie (164 vs target 319.0)
 - highlight (217 vs target 319.0)
-- fill_in_blank (223 vs target 319.0)
-- ordered_response (228 vs target 319.0)
+- fill_in_blank (221 vs target 319.0)
+- ordered_response (223 vs target 319.0)
 - dropdown_cloze (290 vs target 319.0)
 - IV Fluid Calculations
 - Electroconvulsive Therapy (ECT)
@@ -366,7 +367,6 @@ AVOID_TOPICS:
 - Medication Safety & Admin (126)
 - Cardiovascular Disorders (113)
 - Prioritization & Delegation (107)
-- Legal & Ethical Principles (86)
 - Laboratory & Diagnostic Tests (84)
 - Patient & Environment Safety (83)
 - Adult Health & Wellness (80)

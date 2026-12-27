@@ -4125,74 +4125,71 @@
     },
     {
       "id": "gpt_canonical_or_enteral_feeding_046",
-      "itemType": "ordered_response",
+      "itemType": "multiple_choice",
       "category": "Basic Care and Comfort",
       "topic": "Nutritional & Fluid Support",
       "difficulty": "medium",
       "ngnSkill": "take_action",
       "stem": {
-        "en": "The nurse is preparing to start an intermittent feeding through a newly placed nasogastric tube. Place the actions in the correct order.",
-        "zh": "护士准备通过新置入的鼻胃管开始间歇性喂养。请按正确顺序排列护理措施。"
+        "en": "The nurse has verified the prescribed formula and feeding amount and elevated the head of the bed. A newly inserted nasogastric tube, placed blindly at the bedside in an adult client, has not yet had its initial placement confirmed. What should the nurse do before beginning the first feeding?",
+        "zh": "护士已核对医嘱规定的营养配方及喂养量，并抬高床头。为成年患者在床旁盲插的新鼻胃管尚未完成首次位置确认。开始第一次喂养前，护士应采取什么措施？"
       },
       "options": [
         {
           "id": "C",
-          "en": "Confirm the prescribed formula and feeding amount.",
-          "zh": "确认医嘱配方和喂养量。"
-        },
-        {
-          "id": "B",
-          "en": "Elevate the head of bed at least 30 degrees.",
-          "zh": "将床头抬高至少 30 度。"
-        },
-        {
-          "id": "D",
-          "en": "Begin the feeding at the prescribed rate.",
-          "zh": "按医嘱速度开始喂养。"
+          "en": "Inject 30 mL of air through the tube and listen over the stomach for a rush of air",
+          "zh": "经管注入 30 mL 空气，并在胃部听诊是否有气过水声"
         },
         {
           "id": "A",
-          "en": "Verify tube placement according to facility policy.",
-          "zh": "按机构政策确认管道位置。"
+          "en": "Obtain x-ray confirmation of the tube's position, per facility policy, before using it",
+          "zh": "按机构政策，先通过 X 线确认管道位置，再开始使用"
+        },
+        {
+          "id": "D",
+          "en": "Start the feeding slowly and stop it if the client begins to cough",
+          "zh": "缓慢开始喂养，若患者开始咳嗽则停止"
+        },
+        {
+          "id": "B",
+          "en": "Confirm that the client can speak clearly and has no respiratory distress, then begin the feeding",
+          "zh": "确认患者能清楚说话且无呼吸窘迫后，开始喂养"
         }
       ],
       "correct": [
-        "A",
-        "B",
-        "C",
-        "D"
+        "A"
       ],
       "rationale": {
         "correct": {
-          "en": "Placement must be verified before using a newly placed tube. Head elevation reduces aspiration risk, and the nurse confirms the order before starting the feeding.",
-          "zh": "使用新置入管道前必须确认位置。抬高床头可降低误吸风险，开始喂养前护士需确认医嘱。"
+          "en": "A blindly inserted feeding tube can end up in the airway without obvious signs, so its initial position is confirmed by x-ray before the first use, as facility policy directs. Listening for injected air and watching for coughing or distress are not reliable ways to rule out misplacement. Raising the head of the bed and checking the formula are done, but they do not replace placement confirmation.",
+          "zh": "盲插的喂养管可能误入气道而无明显征象，因此首次使用前应按机构政策通过 X 线确认其位置。听诊注入的空气、观察咳嗽或呼吸窘迫，都不能可靠排除置管错位。抬高床头和核对配方已完成，但不能替代位置确认。"
         },
         "byChoice": [
           {
             "refId": "A",
-            "en": "Tube placement verification is the first safety step.",
-            "zh": "确认管道位置是首要安全步骤。"
+            "en": "X-ray is the reliable way to confirm the initial position of a blindly inserted tube before it is used.",
+            "zh": "X 线是首次使用前确认盲插管道位置的可靠方法。"
           },
           {
             "refId": "B",
-            "en": "Head elevation helps prevent aspiration.",
-            "zh": "抬高床头有助于预防误吸。"
+            "en": "A tube can sit in the airway while the client still speaks and breathes comfortably, so this does not confirm placement.",
+            "zh": "管道误入气道时，患者仍可能说话、呼吸平稳，因此这不能确认位置。"
           },
           {
             "refId": "C",
-            "en": "The correct formula and amount must be checked before administration.",
-            "zh": "给入前必须核对正确配方和剂量。"
+            "en": "The sound of injected air can be heard even when the tube is in the lung or esophagus; this method is not reliable.",
+            "zh": "即使管道位于肺部或食管内，也可能听到注气声；该方法不可靠。"
           },
           {
             "refId": "D",
-            "en": "Feeding starts after the safety checks are complete.",
-            "zh": "安全检查完成后才能开始喂养。"
+            "en": "Starting the feeding before confirming placement risks delivering formula into the lungs. A misplaced tube may cause coughing during insertion or no coughing at all.",
+            "zh": "未确认管道位置就开始喂养，可能使营养液进入肺内。管道误入气道时，患者可能在置管过程中就出现咳嗽，也可能完全不咳嗽。"
           }
         ]
       },
       "testTakingStrategy": {
-        "en": "Before putting anything into a tube, verify placement and reduce aspiration risk.",
-        "zh": "向管道内注入任何物质前，先确认位置并降低误吸风险。"
+        "en": "Before anything goes into a newly placed feeding tube, its position must be confirmed by a reliable method. Bedside signs that \"seem fine\" are not confirmation.",
+        "zh": "新置入的喂养管在注入任何物质前，必须用可靠方法确认位置。床旁“看起来正常”的征象不能作为确认依据。"
       },
       "glossary": [
         {
@@ -7210,74 +7207,71 @@
     },
     {
       "id": "gpt_canonical_or_cord_prolapse_078",
-      "itemType": "ordered_response",
+      "itemType": "multiple_choice",
       "category": "Reduction of Risk Potential",
       "topic": "Maternal-Newborn Care & Teaching",
       "difficulty": "hard",
       "ngnSkill": "take_action",
       "stem": {
-        "en": "After rupture of membranes, the fetal heart rate drops suddenly and the nurse sees the umbilical cord at the vaginal opening. Place the actions in order.",
-        "zh": "胎膜破裂后，胎心率突然下降，护士在阴道口看到脐带。请按顺序排列护理措施。"
+        "en": "After rupture of membranes, the fetal heart rate suddenly falls and the umbilical cord is visible at the vaginal opening. Another nurse is activating the obstetric emergency response, and the team is preparing for urgent birth. What should the bedside nurse do immediately to relieve cord compression manually?",
+        "zh": "胎膜破裂后，胎心率突然下降，阴道口可见脐带。另一名护士正在启动产科急救响应，团队正准备紧急分娩。床旁护士应立即采取哪项手法缓解脐带受压？"
       },
       "options": [
         {
-          "id": "D",
-          "en": "Prepare for emergency birth while maintaining pressure off the cord.",
-          "zh": "在持续减轻脐带受压的同时准备紧急分娩。"
-        },
-        {
           "id": "B",
-          "en": "Use a sterile gloved hand to lift the presenting part off the cord.",
-          "zh": "用戴无菌手套的手将先露部从脐带上托起。"
+          "en": "Gently push the cord back into the vagina above the presenting part",
+          "zh": "将脐带轻轻推回阴道内、先露部上方"
         },
         {
-          "id": "C",
-          "en": "Position the client knee-chest or Trendelenburg.",
-          "zh": "让患者采取膝胸位或头低脚高位。"
+          "id": "D",
+          "en": "Help the client sit upright in high Fowler's position",
+          "zh": "协助患者取高坐卧位（端坐）"
         },
         {
           "id": "A",
-          "en": "Call for help and notify the provider.",
-          "zh": "呼叫帮助并通知医疗提供者。"
+          "en": "Use a gloved hand to elevate the presenting part and maintain decompression while the team prepares for birth",
+          "zh": "用戴手套的手托起胎儿先露部，在团队准备分娩期间持续减轻脐带受压"
+        },
+        {
+          "id": "C",
+          "en": "Leave the bedside to call the provider directly",
+          "zh": "离开床旁，直接打电话通知医生"
         }
       ],
       "correct": [
-        "A",
-        "B",
-        "C",
-        "D"
+        "A"
       ],
       "rationale": {
         "correct": {
-          "en": "Cord prolapse threatens fetal oxygenation. The nurse calls for help, relieves pressure on the cord, positions to reduce compression, and prepares for emergency birth.",
-          "zh": "脐带脱垂威胁胎儿氧合。护士应呼叫帮助、解除脐带受压、摆位减少压迫，并准备紧急分娩。"
+          "en": "Umbilical cord prolapse threatens fetal oxygenation. Calling for help, relieving compression, positioning and preparing for birth happen at the same time, not in sequence. With help already being summoned, the bedside nurse's job is manual decompression: a gloved hand lifts the presenting part off the cord and stays in place until birth. Handle the cord as little as possible, because handling can cause it to spasm. Knee-chest or a head-down left lateral position helps reduce compression.",
+          "zh": "脐带脱垂威胁胎儿氧合。呼叫帮助、减轻压迫、调整体位和准备分娩应同时进行，而非依次进行。既然已有人呼叫支援，床旁护士的任务是手法减压：用戴手套的手将先露部从脐带上托起，并持续保持直至分娩。应尽量少触碰脐带，因为触碰可引起脐血管痉挛。膝胸位或头低左侧卧位有助于减轻压迫。"
         },
         "byChoice": [
           {
             "refId": "A",
-            "en": "Immediate help is needed for an obstetric emergency.",
-            "zh": "产科急症需要立即呼叫帮助。"
+            "en": "Elevating the presenting part relieves pressure on the cord directly and is maintained until birth.",
+            "zh": "托起先露部可直接解除脐带受压，并持续至分娩。"
           },
           {
             "refId": "B",
-            "en": "Lifting the presenting part relieves cord compression.",
-            "zh": "托起先露部可解除脐带受压。"
+            "en": "Pushing the cord back is not the nurse's action; handling the cord can cause vasospasm and delays relieving compression.",
+            "zh": "将脐带推回不是护士应采取的措施；触碰脐带可引起血管痉挛，并延误解除压迫。"
           },
           {
             "refId": "C",
-            "en": "Knee-chest or Trendelenburg uses gravity to reduce compression.",
-            "zh": "膝胸位或头低脚高位利用重力减少压迫。"
+            "en": "Help is already being activated; leaving the bedside abandons decompression when the fetus needs it.",
+            "zh": "已有人在启动急救响应；离开床旁会中断胎儿急需的减压。"
           },
           {
             "refId": "D",
-            "en": "Emergency birth is usually needed while pressure relief is maintained.",
-            "zh": "通常需要紧急分娩，同时维持解除压迫。"
+            "en": "Sitting upright lets gravity push the presenting part down onto the cord, increasing compression.",
+            "zh": "端坐会使先露部在重力作用下压向脐带，加重受压。"
           }
         ]
       },
       "testTakingStrategy": {
-        "en": "For cord prolapse, think fetal oxygenation: call, relieve pressure, position, prepare for emergency birth.",
-        "zh": "脐带脱垂题想到胎儿氧合：呼叫、解除压迫、摆位、准备紧急分娩。"
+        "en": "In cord prolapse the actions are simultaneous. When help is already on the way, choose the action that relieves pressure on the cord now.",
+        "zh": "脐带脱垂时各项措施同时进行。若已有人呼叫支援，应选择能立即解除脐带受压的措施。"
       },
       "glossary": [
         {
@@ -39697,59 +39691,38 @@
       "difficulty": "medium",
       "ngnSkill": "recognize_cues",
       "stem": {
-        "en": "After assisting with a thoracentesis for pleural effusion, the nurse auscultates breath sounds on the affected side and monitors oxygen saturation to detect the primary early complication of _____. When required, a post-procedure chest radiograph should be obtained _____.",
-        "zh": "协助胸腔穿刺抽液后，护士在患侧听诊呼吸音并监测血氧饱和度，以早期发现主要并发症 _____。如需术后胸片，应 _____ 获取。"
+        "en": "After thoracentesis for a pleural effusion, a client develops sudden shortness of breath and a drop in oxygen saturation. Breath sounds are markedly diminished on the procedure side, and percussion there is hyperresonant. Which complication should the nurse suspect first?",
+        "zh": "患者因胸腔积液接受胸腔穿刺抽液后，突然出现呼吸困难，血氧饱和度下降。穿刺侧呼吸音明显减弱，叩诊呈过清音。护士应首先怀疑哪种并发症？"
       },
       "blanks": [
         {
           "id": "b1",
           "prompt": {
-            "en": "Primary early complication",
-            "zh": "主要早期并发症"
+            "en": "Enter the medical term only, without a side or subtype.",
+            "zh": "请只填写并发症的医学名称，无需注明侧别或亚型。"
           },
           "acceptable": [
             "pneumothorax",
             "气胸"
           ]
-        },
-        {
-          "id": "b2",
-          "prompt": {
-            "en": "Chest radiograph timing",
-            "zh": "胸片时间"
-          },
-          "acceptable": [
-            "as ordered or per facility protocol, commonly within 1-4 hours when required",
-            "as ordered or per facility protocol, commonly within 1–4 hours when required",
-            "as ordered, commonly within 1-4 hours when required",
-            "per facility protocol, commonly within 1-4 hours when required",
-            "within 1-4 hours when ordered",
-            "1-4 hours when required",
-            "1–4 hours when required"
-          ]
         }
       ],
       "rationale": {
         "correct": {
-          "en": "Pneumothorax is a key early complication after thoracentesis and is assessed by respiratory status, breath sounds, and oxygenation. A chest radiograph is obtained as ordered or per facility protocol, commonly within 1–4 hours when required, rather than being assumed mandatory after every uncomplicated thoracentesis.",
-          "zh": "气胸是胸腔穿刺后重要的早期并发症，应通过呼吸状况、呼吸音和氧合情况评估。胸片应按医嘱或机构流程获取，需要时通常在 1–4 小时内完成，而不是所有无并发症穿刺后都必然需要。"
+          "en": "Pneumothorax is air in the pleural space. Assess breathing and summon urgent help for acute deterioration. A routine chest radiograph is unnecessary after a straightforward aspiration in an asymptomatic patient. Consider imaging for persistent symptoms, a complicated procedure or repeated attempts.",
+          "zh": "气胸是指胸膜腔内积气。患者病情急剧恶化时，应立即评估呼吸并呼叫紧急支援。若穿刺顺利且患者无症状，通常无需常规拍摄胸片。若症状持续、操作过程复杂或需多次尝试穿刺，应考虑影像学检查。"
         },
         "byChoice": [
           {
             "refId": "b1",
-            "en": "Pneumothorax can cause decreased breath sounds and oxygen desaturation on the affected side after pleural-space needle entry.",
-            "zh": "胸膜腔穿刺后气胸可能导致患侧呼吸音减弱和血氧下降。"
-          },
-          {
-            "refId": "b2",
-            "en": "The timing is protocol- and indication-dependent; commonly used windows when required are within 1–4 hours, not an absolute universal rule.",
-            "zh": "胸片时间取决于流程和适应证；需要时常见时间窗为 1–4 小时内，并非绝对普遍规则。"
+            "en": "New unilateral reduction in breath sounds and hyperresonance suggest pleural air. Oxygen saturation may fall.",
+            "zh": "新出现的单侧呼吸音明显减弱和叩诊过清音提示胸膜腔积气，血氧饱和度可能下降。"
           }
         ]
       },
       "testTakingStrategy": {
-        "en": "After procedures involving the pleural space, prioritize respiratory cues and avoid making protocol-dependent imaging sound universal.",
-        "zh": "胸膜腔相关操作后优先关注呼吸线索；对于依赖流程的影像检查，不要把它表述为普遍强制。"
+        "en": "Compare respiratory findings before and after the procedure. Escalate a sudden change immediately.",
+        "zh": "对比操作前后的呼吸评估结果。若突然出现异常，应立即报告并寻求支援。"
       },
       "glossary": [
         {
@@ -85155,14 +85128,14 @@
     },
     {
       "id": "gpt_fresh_2026_06_22_moc_08",
-      "itemType": "ordered_response",
+      "itemType": "select_all",
       "category": "Safety and Infection Prevention and Control",
       "topic": "Disaster & Emergency Preparedness",
       "difficulty": "medium",
       "ngnSkill": "take_action",
       "stem": {
-        "en": "The emergency department is notified that a bus crash will bring multiple clients within 15 minutes. The charge nurse is coordinating the initial unit response. Place the actions in order.",
-        "zh": "急诊科接到通知，15 分钟内会有多名公交车事故伤者到达。当班负责护士正在协调科室初始应对。请按顺序排列行动。"
+        "en": "The emergency department is notified that a bus crash will bring multiple clients within 15 minutes. Their number and injury severity are expected to exceed the department’s current capacity. Hospital policy designates the charge nurse to initiate the emergency response. Which actions should the emergency department charge nurse coordinate while preparing for the incoming casualties? Select all that apply.",
+        "zh": "急诊科接到通知，15 分钟内会有多名公交车事故伤者到达。根据预计的伤员人数和伤情严重程度，救治需求将超出急诊科目前的接诊能力。按本院规定，由当班负责护士启动应急响应。在准备接收即将到达的伤员时，急诊科当班负责护士应协调哪些措施？选择所有适用项。"
       },
       "options": [
         {
@@ -85171,9 +85144,9 @@
           "zh": "分派团队成员负责分诊、治疗区域、记录和家属沟通角色。"
         },
         {
-          "id": "F",
-          "en": "Continue situation updates through the incident-command communication channel.",
-          "zh": "通过事件指挥沟通渠道持续更新现场情况。"
+          "id": "G",
+          "en": "Hold all discharges until every incoming casualty has been triaged.",
+          "zh": "在所有到达伤员完成分诊之前，暂停一切出院。"
         },
         {
           "id": "B",
@@ -85181,9 +85154,9 @@
           "zh": "确认当前可用床位、人员、物资和关键设备。"
         },
         {
-          "id": "E",
-          "en": "Receive arriving clients through the disaster triage process.",
-          "zh": "通过灾难分诊流程接收陆续到达的伤者。"
+          "id": "H",
+          "en": "Send arriving clients straight to open beds without disaster triage to save time.",
+          "zh": "为节省时间，让到达的伤者不经灾难分诊直接进入空床。"
         },
         {
           "id": "C",
@@ -85200,51 +85173,49 @@
         "A",
         "B",
         "C",
-        "D",
-        "E",
-        "F"
+        "D"
       ],
       "rationale": {
         "correct": {
-          "en": "The initial disaster response uses the facility plan and incident-command structure, rapidly determines capacity, creates space, assigns roles, triages incoming clients, and keeps communication centralized.",
-          "zh": "初始灾难应对应按照机构预案和事件指挥结构进行，迅速确认容量、腾出空间、分配角色、对到达伤者进行分诊，并保持集中沟通。"
+          "en": "In the minutes before a mass-casualty surge, the charge nurse works within the facility disaster plan and incident command: activating the plan, finding available beds, staff and equipment, moving stable clients who meet criteria to free space, and assigning roles. These happen in parallel, not in a fixed order. Holding discharges and skipping triage work against surge capacity and safety.",
+          "zh": "在大批伤员到达前的几分钟内，当班负责护士应在机构灾难预案和事件指挥体系内工作：启动预案，确认可用床位、人员和设备，将符合条件的稳定患者转出以腾出空间，并分派角色。这些措施并行开展，没有固定顺序。暂停出院或跳过分诊，会削弱扩容能力并危及安全。"
         },
         "byChoice": [
           {
-            "refId": "C",
-            "en": "Moving stable clients who meet criteria creates capacity before multiple injured clients arrive.",
-            "zh": "在多名伤者到达前转移符合条件的稳定患者，可腾出接收能力。"
-          },
-          {
-            "refId": "F",
-            "en": "Ongoing updates through the incident-command channel keep the response coordinated as conditions change.",
-            "zh": "随着情况变化，通过事件指挥渠道持续更新信息，可保持应对协调。"
+            "refId": "A",
+            "en": "Activating the plan and joining incident command starts the coordinated response.",
+            "zh": "启动预案并加入事件指挥体系，是协调应对的开始。"
           },
           {
             "refId": "B",
-            "en": "Knowing available capacity and resources guides safe placement and staffing decisions.",
-            "zh": "了解可用容量和资源有助于安全安排床位和人员。"
+            "en": "Knowing available beds, staff, supplies and equipment shows how much surge the unit can absorb.",
+            "zh": "了解可用床位、人员、物资和设备，可判断科室能承受多大的扩容。"
           },
           {
-            "refId": "A",
-            "en": "Activating the disaster plan aligns the unit response with the facility incident-command system.",
-            "zh": "启动灾难预案可使科室应对与机构事件指挥系统保持一致。"
+            "refId": "C",
+            "en": "Moving stable clients who meet criteria frees space and staff for the casualties.",
+            "zh": "将符合条件的稳定患者转出，可为伤员腾出空间和人手。"
           },
           {
             "refId": "D",
-            "en": "Defined roles reduce duplication and confusion during a surge response.",
-            "zh": "明确角色可减少激增应对中的重复工作和混乱。"
+            "en": "Clear role assignments let the team work in parallel when clients arrive.",
+            "zh": "明确分工可让团队在伤者到达时并行工作。"
           },
           {
-            "refId": "E",
-            "en": "Disaster triage is used as arriving clients enter the emergency department response flow.",
-            "zh": "伤者进入急诊应对流程时，应使用灾难分诊。"
+            "refId": "G",
+            "en": "Holding discharges keeps beds full when the unit needs to make room.",
+            "zh": "暂停出院会使床位继续被占用，而科室此时需要腾出空间。"
+          },
+          {
+            "refId": "H",
+            "en": "Disaster triage sorts clients by need; skipping it risks missing the most critical clients.",
+            "zh": "灾难分诊按需要对伤者分类；跳过分诊可能遗漏最危重的患者。"
           }
         ]
       },
       "testTakingStrategy": {
-        "en": "For disaster-response sequences, look for activation of the plan, resource assessment, role assignment, triage, and centralized communication.",
-        "zh": "灾难应对排序题中，寻找启动预案、评估资源、分配角色、分诊以及集中沟通。"
+        "en": "In a mass-casualty alert, choose actions that create capacity and coordination within the disaster plan; reject actions that bypass triage or block capacity.",
+        "zh": "在大批伤员预警中，应选择能在灾难预案框架内增加容量和加强协调的措施；排除绕过分诊或占用容量的措施。"
       },
       "glossary": [
         {
@@ -89121,13 +89092,13 @@
       "difficulty": "medium",
       "ngnSkill": "recognize_cues",
       "stem": {
-        "en": "A client who takes clozapine calls the clinic and reports a sore throat, fever, and extreme fatigue. The morning laboratory report shows an absolute neutrophil count of 680/mm3.",
-        "zh": "一名服用氯氮平的患者打电话到门诊，报告咽痛、发热和极度疲乏。当天上午实验室报告显示绝对中性粒细胞计数为 680/mm3。"
+        "en": "A client taking clozapine calls the clinic about fever, a sore throat and extreme fatigue. The client follows the standard ANC monitoring schedule and has no documented Duffy-null associated neutrophil count. A repeat laboratory test confirms an absolute neutrophil count (ANC) of 680/mm³.",
+        "zh": "一名服用氯氮平的患者致电门诊，报告发热、咽痛及极度疲乏。患者按常规方案监测中性粒细胞绝对计数（ANC），无已记录的 Duffy 血型抗原缺失相关中性粒细胞计数偏低。复查确认 ANC 为 680/mm³。"
       },
       "rationale": {
         "correct": {
-          "en": "Clozapine can cause neutropenia. An ANC of 680/mm3 is moderate neutropenia (500–999/mm3), and with fever and sore throat it places the client at high risk for infection. The nurse should hold the medication as prescribed or per protocol and notify the prescriber immediately, while monitoring temperature and neutrophil count.",
-          "zh": "氯氮平可导致中性粒细胞减少。ANC 680/mm3 属于中度中性粒细胞减少（500–999/mm3），合并发热和咽痛时，患者感染风险很高。护士应按医嘱或流程暂停用药并立即通知处方者，同时监测体温和中性粒细胞计数。"
+          "en": "Under standard monitoring, an ANC of 680/mm³ is moderate neutropenia. Fever and sore throat require urgent evaluation for infection. Hold clozapine as ordered or per protocol and notify the prescriber immediately. Follow temperature, symptoms and ANC.",
+          "zh": "按常规监测方案，ANC 为 680/mm³ 属于中度中性粒细胞减少。发热和咽痛需立即评估有无感染。应按医嘱或流程暂停氯氮平并立即通知处方医师，持续监测体温、症状及 ANC。"
         },
         "byChoice": [
           {
@@ -91513,13 +91484,13 @@
       "difficulty": "medium",
       "ngnSkill": "take_action",
       "stem": {
-        "en": "A competent adult client has a scanned advance directive and current provider order stating 'DNR/DNI; comfort-focused treatment; no intubation.' The client is awake and says, 'I do not want a breathing tube.' The spouse says, 'Do everything, including intubation.' The client's respiratory distress is worsening, but the client can still answer questions. Facility policy states that a competent client's current expressed wishes and valid directive guide care, and disagreements are escalated to the charge nurse, provider, and ethics consult if needed. Complete the bowtie.",
-        "zh": "一名有决策能力的成年患者有已扫描的预立医疗指示及当前医嘱，内容为“DNR/DNI；以舒适为重点；不插管”。患者清醒并说：“我不要呼吸管。”配偶说：“什么都要做，包括插管。”患者呼吸窘迫加重，但仍能回答问题。机构政策规定，有决策能力患者当前表达的意愿和有效指示指导照护；若有分歧，应升级至责任护士、医师，必要时伦理咨询。请完成弓形题。"
+        "en": "An adult with decision-making capacity has an advance directive and current medical orders for comfort-focused treatment, no CPR and no intubation. Respiratory distress is worsening. The client remains able to answer questions and says, “I do not want a breathing tube.” The spouse says, “Do everything, including intubation.” Complete the bowtie.",
+        "zh": "一名具备医疗决策能力的成人患者有预立医疗指示和现行医嘱，均明确以舒适照护为主、不施行心肺复苏、不进行气管插管。患者呼吸窘迫加重，仍能回答问题，表示：“我不想插管。”配偶说：“什么措施都要用，包括插管。”请完成弓形题。"
       },
       "rationale": {
         "correct": {
-          "en": "The situation is a surrogate-family request that conflicts with the competent client's expressed wishes and valid directive. The nurse should advocate for the client's stated preferences, notify the provider and charge nurse, and monitor respiratory distress and comfort while the conflict is addressed.",
-          "zh": "该情况是代理/家属要求与有决策能力患者的表达意愿及有效指示相冲突。护士应维护患者已表达的偏好，通知医师和责任护士，并在处理冲突期间监测呼吸窘迫和舒适程度。"
+          "en": "The spouse’s request conflicts with the capable client’s current refusal and documented plan. Respect the refusal, provide prompt relief of distress within the agreed plan, and urgently involve the treating clinician and charge nurse. Seek ethics support if needed without delaying symptom relief.",
+          "zh": "配偶的要求与具备决策能力的患者当前拒绝插管的意愿及书面照护计划相冲突。应尊重患者的决定，按既定方案及时缓解呼吸窘迫，并立即请主管医师和当班带班护士参与处理。必要时寻求伦理咨询，不得延误症状缓解。"
         },
         "byChoice": [
           {
@@ -91539,13 +91510,13 @@
           },
           {
             "refId": "a21",
-            "en": "Advocating for the competent client's stated wishes is consistent with the policy.",
-            "zh": "维护有决策能力患者表达的意愿符合题干政策。"
+            "en": "The client’s current refusal of intubation is clear and consistent with the documented DNI order.",
+            "zh": "患者目前明确拒绝插管，与已记录的不插管医嘱一致。"
           },
           {
             "refId": "a22",
-            "en": "Notifying the provider and charge nurse begins the stated escalation pathway.",
-            "zh": "通知医师和责任护士可启动题干给出的升级路径。"
+            "en": "Worsening distress requires prompt clinical review. The charge nurse can help coordinate care and obtain ethics support if necessary.",
+            "zh": "呼吸窘迫加重需要立即进行临床评估。当班带班护士可协助协调照护，必要时安排伦理咨询。"
           },
           {
             "refId": "a23",
@@ -91554,13 +91525,13 @@
           },
           {
             "refId": "a24",
-            "en": "Ignoring the spouse without explanation can worsen conflict and misses the escalation pathway.",
-            "zh": "不解释就忽视配偶可能加重冲突，也没有遵循升级路径。"
+            "en": "Leaving would interrupt care. Listen to the spouse’s concerns while protecting the client’s choices.",
+            "zh": "离开会中断照护。应在维护患者选择的同时倾听配偶的顾虑。"
           },
           {
             "refId": "p21",
-            "en": "Respiratory distress and ability to speak help assess current capacity and urgency.",
-            "zh": "呼吸窘迫和能否说话有助于评估当前决策能力和紧急程度。"
+            "en": "Changes in breathing and ability to respond can signal deterioration. Speech alone does not establish decision-making capacity.",
+            "zh": "呼吸及应答能力的变化可能提示病情恶化。仅凭能否说话不能判断医疗决策能力。"
           },
           {
             "refId": "p22",
@@ -91617,8 +91588,8 @@
           "tokens": [
             {
               "id": "a22",
-              "en": "Notify the provider and charge nurse; request ethics support if conflict persists",
-              "zh": "通知医师和责任护士；冲突持续时请求伦理支持"
+              "en": "Notify the treating clinician and charge nurse immediately and seek ethics support if the conflict persists",
+              "zh": "立即通知主管医师和当班带班护士，如分歧持续则寻求伦理咨询"
             },
             {
               "id": "a24",
@@ -98490,8 +98461,8 @@
       "difficulty": "hard",
       "ngnSkill": "prioritize_hypotheses",
       "stem": {
-        "en": "A client with severe malnutrition is started on tube feeding at 60 mL/hr. The facility protocol states that new weakness, paresthesias, edema, or tachycardia with a new drop in phosphorus, potassium, or magnesium after calories are restarted should be treated as possible refeeding syndrome: slow or hold calories and replace electrolytes as prescribed. Twelve hours after feeding starts, the client reports leg weakness and tingling. Heart rate is 118/min, respirations are 24/min, phosphorus is 1.1 mg/dL, potassium is 3.0 mEq/L, magnesium is 1.3 mg/dL, and capillary glucose is 148 mg/dL. Complete the bowtie.",
-        "zh": "一名严重营养不良的患者开始经管饲喂，速度为 60 mL/小时。机构流程规定：重新给予热量后，如果出现新的无力、感觉异常、水肿或心动过速，并伴有磷、钾或镁下降，应按疑似再喂养综合征处理：减慢或暂停热量输入，并按医嘱补充电解质。喂养开始 12 小时后，患者诉双腿无力和麻刺感。心率 118 次/分，呼吸 24 次/分，磷 1.1 mg/dL，钾 3.0 mEq/L，镁 1.3 mg/dL，指尖血糖 148 mg/dL。请完成蝴蝶题。"
+        "en": "A severely malnourished adult begins tube feeding at 60 mL/hr under the hospital's enteral nutrition protocol. Before feeding, phosphorus, potassium and magnesium were within the laboratory's reference intervals. Twelve hours later, the client reports leg weakness and tingling. Heart rate is 118/min, respirations are 24/min, phosphorus is 1.1 mg/dL, potassium is 3.0 mEq/L, magnesium is 1.3 mg/dL and capillary glucose is 148 mg/dL. Complete the bowtie.",
+        "zh": "一名严重营养不良的成年患者按医院肠内营养流程开始管饲，速度为 60 mL/小时。喂养前，血磷、血钾和血镁均在实验室参考区间内。12 小时后，患者诉双腿无力并有麻刺感。心率 118 次/分，呼吸 24 次/分，血磷 1.1 mg/dL，血钾 3.0 mEq/L，血镁 1.3 mg/dL，指尖血糖 148 mg/dL。请完成蝴蝶题。"
       },
       "bowtie": {
         "condition": {
@@ -98595,8 +98566,8 @@
       },
       "rationale": {
         "correct": {
-          "en": "The electrolyte pattern after calories are restarted, plus neuromuscular symptoms and tachycardia, fits refeeding syndrome. The safest nursing response is to slow or hold calorie delivery according to the stated protocol, notify the provider, replace electrolytes as prescribed, and trend cardiopulmonary and neuromuscular status.",
-          "zh": "重新给予热量后出现低磷、低钾、低镁，并伴神经肌肉症状和心动过速，符合再喂养综合征。最安全的护理处理是按题干流程减慢或暂停热量输入、通知医务人员、按医嘱补充电解质，并连续评估心肺和神经肌肉状态。"
+          "en": "The electrolyte pattern after calories are restarted, plus neuromuscular symptoms and tachycardia, fits refeeding syndrome. The safest nursing response is to slow or hold calorie delivery according to the enteral nutrition protocol, notify the provider, replace electrolytes as prescribed, and trend cardiopulmonary and neuromuscular status.",
+          "zh": "重新给予热量后出现低磷、低钾、低镁，并伴神经肌肉症状和心动过速，符合再喂养综合征。最安全的护理处理是按肠内营养流程减慢或暂停热量输入、通知医务人员、按医嘱补充电解质，并连续评估心肺和神经肌肉状态。"
         },
         "byChoice": [
           {
@@ -98621,8 +98592,8 @@
           },
           {
             "refId": "bcc01_act_slow_calories",
-            "en": "Slowing or holding calories follows the stated protocol and reduces ongoing electrolyte shift.",
-            "zh": "减慢或暂停热量输入符合题干流程，可减少持续的电解质转移。"
+            "en": "Slowing or holding calories follows the enteral nutrition protocol and reduces ongoing electrolyte shift.",
+            "zh": "减慢或暂停热量输入符合肠内营养流程，可减少持续的电解质转移。"
           },
           {
             "refId": "bcc01_act_replace_electrolytes",
@@ -98641,8 +98612,8 @@
           },
           {
             "refId": "bcc01_act_restrict_fluids",
-            "en": "Fluid restriction alone misses the electrolyte emergency described in the protocol.",
-            "zh": "单纯限液会漏掉题干流程所描述的电解质急症。"
+            "en": "Fluid restriction alone misses the electrolyte emergency shown by the laboratory values.",
+            "zh": "单纯限液会漏掉实验室结果所显示的电解质急症。"
           },
           {
             "refId": "bcc01_param_electrolytes",
@@ -100132,8 +100103,8 @@
       "difficulty": "hard",
       "ngnSkill": "prioritize_hypotheses",
       "stem": {
-        "en": "A client with a COPD exacerbation becomes increasingly drowsy. The item protocol says pH < 7.30 with a rising PaCO₂ and worsening mental status requires urgent respiratory escalation. ABG: pH 7.28, PaCO₂ 62 mm Hg, HCO₃⁻ 29 mEq/L, PaO₂ 58 mm Hg on 2 L/min nasal cannula. Complete the bowtie.",
-        "zh": "一名 COPD 急性加重患者逐渐嗜睡。本题流程规定：pH < 7.30、PaCO₂ 持续上升且意识状态恶化时，需紧急升级呼吸支持。动脉血气：pH 7.28，PaCO₂ 62 mm Hg，HCO₃⁻ 29 mEq/L，鼻导管 2 L/min 时 PaO₂ 58 mm Hg。请完成蝴蝶结题。"
+        "en": "A client with a COPD exacerbation becomes increasingly drowsy. Compared with the previous blood gas, PaCO₂ has risen. The unit classifies a pH below 7.30 together with rising PaCO₂ and worsening mental status as high risk. ABG: pH 7.28, PaCO₂ 62 mm Hg, HCO₃⁻ 29 mEq/L, PaO₂ 58 mm Hg on 2 L/min nasal cannula. Complete the bowtie.",
+        "zh": "一名 COPD 急性加重患者逐渐嗜睡。与上一次血气分析相比，PaCO₂ 已升高。科室流程将 pH 低于 7.30、PaCO₂ 较前升高且意识状态恶化的情况列为高危。动脉血气：pH 7.28，PaCO₂ 62 mm Hg，HCO₃⁻ 29 mEq/L，鼻导管 2 L/min 时 PaO₂ 58 mm Hg。请完成蝴蝶结题。"
       },
       "bowtie": {
         "condition": {
@@ -100242,8 +100213,8 @@
       },
       "rationale": {
         "correct": {
-          "en": "The ABG shows acidemia with elevated PaCO₂, indicating acute respiratory acidosis in the setting of ventilatory failure. Drowsiness and the stated pH/PaCO₂ rule make airway and ventilation escalation urgent; ABG and neuro-respiratory trends show whether ventilation is improving.",
-          "zh": "血气显示酸血症并伴 PaCO₂ 升高，符合通气衰竭导致的急性呼吸性酸中毒。嗜睡以及题干给出的 pH/PaCO₂ 规则提示必须紧急处理气道和通气；复查血气和神经呼吸状态可判断通气是否改善。"
+          "en": "Low pH with elevated PaCO₂ indicates respiratory acidosis. Rising PaCO₂ and increasing drowsiness suggest acute deterioration, possibly superimposed on chronic CO₂ retention. Assess the airway and breathing immediately and escalate for ventilatory support. Reassess alertness, respiratory effort and serial blood gases to judge the response.",
+          "zh": "pH 降低且 PaCO₂ 升高表明存在呼吸性酸中毒。PaCO₂ 较前升高并伴嗜睡加重，提示病情急性恶化，可能发生在慢性二氧化碳潴留的基础上。应立即评估气道和呼吸，并紧急联系医疗团队升级通气支持。复评意识状态、呼吸费力程度和血气变化，以判断治疗效果。"
         },
         "byChoice": [
           {
@@ -100273,8 +100244,8 @@
           },
           {
             "refId": "q01_a_escalate_vent",
-            "en": "The stated protocol requires escalation when low pH, rising PaCO₂, and mental status change occur together.",
-            "zh": "题干流程规定低 pH、PaCO₂ 升高和意识改变同时出现时需升级处理。"
+            "en": "Escalate immediately for airway and ventilation assessment. Prepare for noninvasive ventilation if appropriate under the protocol, without delaying invasive airway support if needed.",
+            "zh": "立即升级处理，评估气道和通气情况。若符合流程规定的适用条件，应准备无创通气；如需建立人工气道并进行有创通气，不得因此延误。"
           },
           {
             "refId": "q01_a_paper_bag",

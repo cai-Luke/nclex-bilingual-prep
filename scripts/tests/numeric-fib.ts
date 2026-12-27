@@ -46,14 +46,24 @@ const collect = (node: unknown) => {
 for (const file of readdirSync(banksDir).filter((f) => f.endsWith(".json"))) {
   collect(JSON.parse(readFileSync(join(banksDir, file), "utf8")).questions);
 }
-assert.equal(blanks.length, 210, "numeric blank count changed; review the sweep");
+// FB01 held redesigns (2026-12-27): gap_50_bcc_12 and gap_50_mc_13 became MC, 210 → 208.
+assert.equal(blanks.length, 208, "numeric blank count changed; review the sweep");
 
 const score = (question: FillInBlankQuestion, blank: Blank, value: string) =>
   scoreQuestion({ ...question, blanks: [blank] } as Question, { blanks: { [blank.id]: value } }).earned === 1;
 
 const byId = new Map(blanks.map((b) => [`${b.qid}:${b.blank.id}`, b]));
+// gap_50_bcc_12 was redesigned as MC in the FB01 held-item batch (2026-12-27). Its
+// pre-redesign blank (key 300, tolerance 0, author-listed units only) stays here as a
+// frozen grader fixture so the strict-parser cases below keep their coverage.
+const FROZEN_BCC_12 = {"id": "gap_50_bcc_12", "itemType": "fill_in_blank", "stem": {"en": "A nurse performs a bladder scan on a post-operative client who has been unable to void for 6 hours. According to institutional protocol, urinary catheterization is indicated if the bladder scan reveals a residual urine volume of ____ mL or greater.", "zh": "护士对一名术后 6 小时内无法排尿的患者进行膀胱扫描。根据机构规程，如果膀胱扫描显示残余尿量达到 ____ 毫升或以上，则需要进行导尿。"}, "blanks": [{"id": "b1", "prompt": {"en": "mL", "zh": "毫升"}, "acceptable": ["300", "300 mL", "300毫升", "300ml"], "numeric": {"value": 300, "tolerance": 0}}]} as unknown as FillInBlankQuestion;
+// Kept out of byId so the bank-wide loops below still cover only live bank blanks.
+const frozenById = new Map<string, (typeof blanks)[number]>();
+if (!byId.has("gap_50_bcc_12:b1")) {
+  frozenById.set("gap_50_bcc_12:b1", { qid: "gap_50_bcc_12", question: FROZEN_BCC_12, blank: FROZEN_BCC_12.blanks[0] as NumericBlank });
+}
 const fixed = (key: string, cases: [string, boolean][]) => {
-  const entry = byId.get(key);
+  const entry = byId.get(key) ?? frozenById.get(key);
   assert.ok(entry, `fixture ${key} missing`);
   for (const [input, expected] of cases) {
     assert.equal(score(entry.question, entry.blank, input), expected, `${key} ${JSON.stringify(input)}`);
