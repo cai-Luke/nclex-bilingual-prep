@@ -19,3 +19,13 @@ Held item **#16, cue rule** (Luke 2026-12-27): "a stem may give numbers the lear
 - `field-delta-check.txt` / `field-delta.json`: 5 records; no key, answer-ID or type change.
 - `history-check.txt`: all PASS.
 - Local full gate GATE_RC=0.
+
+## r2 (Astra Pro RETURN at b943262)
+Q39 appendicitis and Q25 transfusion anaphylaxis were accepted at b943262 and are untouched. Patches `2026-12-27-fb01-cue-rest-r2-{gpt,hard-cases}.ts` (1 + 7 ops; generator `gen12r2.py`). Every value is the reviewer's exact EN/ZH. IDs, keys, token order and maxima unchanged.
+- **S29 Q17 theophylline** (required): D1 feedback (refId 1). The antibiotic is unspecified, and the allergy exclusion no longer says a reaction must bring rash or airway symptoms.
+- **S21 Q52 post-thrombectomy hemorrhage** (required): stem now gives the first-2-hour window, initial alertness, persistent hypertension and the actual IV nicardipine order (individualized goal and dosing limits; no target in the stem). A2 and P1 no longer name the drug. Recommended A1 feedback (q15 checks in the first 2 hours) also applied.
+- **S22 Q23 GBS** (required): steroid distractor A1 no longer names GBS, and all three condition explanations are now probability-based with no "confirmed GBS". Recommended A2 (gag reflex "on one side") and P3 (dangerous swings) feedback applied. Optional EN stem alignment applied: "Campylobacter jejuni enteritis", matching ZH 空肠弯曲杆菌.
+- `history-check.txt` (r2 checker): ALL PASS. Keys, types and complete-set scores unchanged; fingerprints change, so saved sessions recover.
+- `field-delta-check.txt`: 5 records, 56 leaves.
+- Residual construction weaknesses the reviewer noted and did not require changing: Q52 correct tokens still sit first in each zone, and its action and monitoring choices overlap.
+- Gates: every Promotion Gate workflow step run locally plus tsc, strict validate-bank on all banks and 8 extra suites.

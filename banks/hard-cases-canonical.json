@@ -31218,7 +31218,7 @@
       "difficulty": "hard",
       "ngnSkill": "take_action",
       "stem": {
-        "en": "A 32-year-old client developed symmetric weakness that began in the legs and ascended over 5 days, with absent deep tendon reflexes, starting 2 weeks after Campylobacter enteritis. The client now has progressive quadriparesis, labile blood pressure, tachycardia, ineffective cough, unilateral absent gag reflex, FVC 1.6 L (19 mL/kg), and MIP -26 cmH2O. He speaks only a few words at a time and is diaphoretic while receiving IVIG in the ICU. Complete the bow-tie by selecting the most likely condition, two priority actions, and two parameters to monitor.",
+        "en": "A 32-year-old client developed symmetric weakness that began in the legs and ascended over 5 days, with absent deep tendon reflexes, starting 2 weeks after Campylobacter jejuni enteritis. The client now has progressive quadriparesis, labile blood pressure, tachycardia, ineffective cough, unilateral absent gag reflex, FVC 1.6 L (19 mL/kg), and MIP -26 cmH2O. He speaks only a few words at a time and is diaphoretic while receiving IVIG in the ICU. Complete the bow-tie by selecting the most likely condition, two priority actions, and two parameters to monitor.",
         "zh": "一名32岁患者在空肠弯曲杆菌肠炎2周后出现从双下肢开始、5天内逐渐上升的对称性无力，深腱反射消失。患者现出现进行性四肢轻瘫、血压波动、心动过速、咳嗽无效、单侧咽反射消失、FVC 1.6 L（19 mL/kg）和MIP -26 cmH2O。他在ICU接受IVIG时一次只能说几个词并出汗。请完成弓形题，选择最可能的状况、两个优先行动和两个需要监测的参数。"
       },
       "rationale": {
@@ -31229,23 +31229,23 @@
         "byChoice": [
           {
             "refId": "cond_gbs_resp_failure",
-            "en": "Confirmed GBS with progressive weakness, ineffective cough, impaired gag reflex, low respiratory-mechanics measurements, and limited speech supports impending respiratory failure.",
-            "zh": "已确诊 GBS，并出现进行性无力、咳嗽无效、咽反射受损、呼吸力学指标降低和说话受限，支持即将发生的呼吸衰竭。"
+            "en": "Symmetric ascending weakness and absent reflexes after enteritis favor Guillain-Barré syndrome. Ineffective cough, impaired gag, speech limited to a few words and reduced respiratory muscle strength indicate impending respiratory failure.",
+            "zh": "肠炎后出现对称性上行性无力和腱反射消失，提示格林-巴利综合征。咳嗽无效、咽反射受损、一次只能说几个词和呼吸肌力下降提示即将发生呼吸衰竭。"
           },
           {
             "refId": "cond_myasthenic_crisis",
-            "en": "The client already has confirmed GBS, and the progressive weakness with autonomic instability is better explained by that diagnosis.",
-            "zh": "患者已确诊 GBS，进行性无力伴自主神经不稳定更符合该诊断。"
+            "en": "Myasthenic crisis can cause bulbar and respiratory weakness. In myasthenia gravis, weakness typically worsens with activity. Here, the ascending weakness, absent reflexes and marked blood pressure swings after enteritis favor Guillain-Barré syndrome.",
+            "zh": "重症肌无力危象可导致延髓支配的肌群和呼吸肌无力。重症肌无力的典型表现是活动后无力加重。本例肠炎后出现上行性无力、腱反射消失和血压明显波动，更符合格林-巴利综合征。"
           },
           {
             "refId": "cond_transverse_myelitis",
-            "en": "The confirmed GBS diagnosis and current peripheral weakness and respiratory findings make transverse myelitis the less likely explanation.",
-            "zh": "已确诊 GBS，且当前周围性无力和呼吸表现使横贯性脊髓炎成为较不可能的解释。"
+            "en": "Transverse myelitis can cause bilateral weakness. A clear sensory level would suggest spinal cord involvement. None is described, and the ascending weakness, absent reflexes and bulbar findings favor Guillain-Barré syndrome.",
+            "zh": "横贯性脊髓炎可引起双侧无力。明确的感觉障碍平面提示脊髓受累。题干未描述这种表现，而上行性无力、腱反射消失和延髓功能受损的表现更支持格林-巴利综合征。"
           },
           {
             "refId": "act_prepare_intubation",
-            "en": "Correct. FVC 19 mL/kg, MIP -26 cmH2O, ineffective cough, and absent gag indicate unsafe airway and ventilatory reserve.",
-            "zh": "正确。FVC 19 mL/kg、MIP -26 cmH2O、咳嗽无效和咽反射消失提示气道和通气储备不安全。"
+            "en": "FVC 19 mL/kg, MIP -26 cmH2O, ineffective cough and loss of the gag reflex on one side indicate poor ventilatory reserve and impaired airway protection. Prepare for urgent intubation.",
+            "zh": "FVC 19 mL/kg、MIP -26 cmH2O、咳嗽无效和单侧咽反射消失提示通气储备不足、气道保护能力受损。应准备紧急气管插管。"
           },
           {
             "refId": "act_continue_ivig",
@@ -31269,8 +31269,8 @@
           },
           {
             "refId": "param_hr_bp",
-            "en": "Correct. Dysautonomia in GBS can cause dangerous BP and rhythm instability; narrowing variability signals improvement.",
-            "zh": "正确。GBS自主神经功能障碍可导致危险的血压和心律不稳定；波动缩小提示改善。"
+            "en": "Autonomic dysfunction can cause abrupt swings in heart rate and blood pressure. Monitor for dangerous bradycardia, tachycardia, hypotension and hypertension.",
+            "zh": "自主神经功能障碍可导致心率和血压骤变。应监测是否出现危险的心动过缓、心动过速、低血压或高血压。"
           },
           {
             "refId": "param_spo2_alone",
@@ -31330,8 +31330,8 @@
           "tokens": [
             {
               "id": "act_give_steroids",
-              "en": "Administer high-dose IV corticosteroids to halt GBS progression",
-              "zh": "给予大剂量IV糖皮质激素以阻止GBS进展"
+              "en": "Administer high-dose IV corticosteroids to halt progression of the weakness",
+              "zh": "静脉给予大剂量糖皮质激素以阻止无力症状加重"
             },
             {
               "id": "act_prepare_intubation",
@@ -39048,8 +39048,8 @@
       "difficulty": "hard",
       "ngnSkill": "take_action",
       "stem": {
-        "en": "Complete the bow-tie for this Stage 4 situation: after successful left MCA thrombectomy, the client initially improved, then became somnolent and stopped speaking. The left pupil is now 5 mm and sluggishly reactive to light. The right pupil remains 3 mm and briskly reactive. Emergent CT shows a 3 cm left frontoparietal intraparenchymal hemorrhage with edema and 4 mm left-to-right midline shift. The client is intubated, and emergency medication orders are in place.",
-        "zh": "请根据第 4 阶段的情况完成蝴蝶结图。左侧大脑中动脉取栓成功后，患者起初好转，随后出现嗜睡、不再说话。左侧瞳孔现为 5 mm，对光反应迟钝；右侧瞳孔仍为 3 mm，对光反应灵敏。急诊 CT 显示左侧额顶叶有 3 cm 的脑实质内出血，伴水肿，中线自左向右移位 4 mm。患者已行气管插管，紧急用药医嘱已开立。"
+        "en": "The client is within the first 2 hours after successful left MCA thrombectomy. Initially alert and improving, the client suddenly became somnolent and stopped speaking. The left pupil is now 5 mm and sluggishly reactive to light. The right pupil remains 3 mm and briskly reactive. Emergent CT shows a 3 cm left frontoparietal intraparenchymal hemorrhage with edema and 4 mm left-to-right midline shift. The client is now intubated. For persistent hypertension, the stroke team has ordered an IV nicardipine infusion with an individualized treatment goal and dosing limits. Complete the bow-tie by selecting the most likely condition, two priority actions, and two parameters to monitor.",
+        "zh": "患者左侧大脑中动脉取栓成功，距手术结束尚不足 2 小时。患者起初意识清醒，病情好转，随后突然出现嗜睡，不再说话。左侧瞳孔现为 5 mm，对光反应迟钝；右侧瞳孔仍为 3 mm，对光反应灵敏。急诊 CT 显示左侧额顶叶有 3 cm 的脑实质内出血，伴水肿，中线自左向右移位 4 mm。患者现已行气管插管。因患者持续存在高血压，卒中团队已开立静脉输注尼卡地平的医嘱，并规定了个体化治疗目标和剂量限度。请完成蝴蝶结图，选择最可能的病情、两项优先措施和两项应监测的指标。"
       },
       "bowtie": {
         "condition": {
@@ -39089,8 +39089,8 @@
             },
             {
               "id": "act_titrate_nicardipine",
-              "en": "Titrate nicardipine per order to maintain the prescribed systolic BP target",
-              "zh": "按医嘱调节尼卡地平输注速度，使收缩压维持在规定目标"
+              "en": "Titrate the infusion within the ordered limits to maintain the prescribed systolic BP range",
+              "zh": "在医嘱规定的限度内调节输注速度，使收缩压维持在医嘱规定的范围内"
             },
             {
               "id": "act_hourly_neuro",
@@ -39116,8 +39116,8 @@
           "tokens": [
             {
               "id": "param_sbp_trend",
-              "en": "Systolic BP trend on the nicardipine infusion",
-              "zh": "尼卡地平输注期间收缩压的变化趋势"
+              "en": "Systolic BP trend during the infusion",
+              "zh": "输注期间收缩压的变化趋势"
             },
             {
               "id": "param_neuro_exam",
@@ -39164,8 +39164,8 @@
           },
           {
             "refId": "act_serial_neuro_q15",
-            "en": "Frequent serial neurologic checks detect hematoma expansion or rising ICP while the risk is highest.",
-            "zh": "频繁连续神经检查能在风险最高时发现血肿扩大或 ICP 升高。"
+            "en": "In the first 2 hours after thrombectomy, neurologic checks every 15 minutes can reveal deterioration. Escalate any worsening immediately for evaluation of possible hematoma expansion or rising intracranial pressure.",
+            "zh": "取栓后最初 2 小时内，每 15 分钟进行一次神经评估有助于发现病情恶化。如有恶化，应立即报告并启动紧急评估，判断是否存在血肿扩大或颅内压升高。"
           },
           {
             "refId": "act_titrate_nicardipine",
