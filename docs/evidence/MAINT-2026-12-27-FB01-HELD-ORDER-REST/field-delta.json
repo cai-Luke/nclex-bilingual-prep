@@ -1,0 +1,1201 @@
+[
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gen_bcc_batch1_9",
+  "path": [
+   "correct"
+  ],
+  "before": [
+   "C",
+   "E",
+   "A",
+   "B",
+   "D"
+  ],
+  "after": [
+   "A",
+   "B",
+   "C",
+   "E"
+  ]
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gen_bcc_batch1_9",
+  "path": [
+   "itemType"
+  ],
+  "before": "ordered_response",
+  "after": "select_all"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gen_bcc_batch1_9",
+  "path": [
+   "options"
+  ],
+  "before": [
+   {
+    "id": "A",
+    "en": "Position the wheelchair on the client's right (stronger) side.",
+    "zh": "将轮椅放在患者的右侧（健侧）。"
+   },
+   {
+    "id": "E",
+    "en": "Ensure the client is wearing non-skid footwear.",
+    "zh": "确保患者穿着防滑鞋。"
+   },
+   {
+    "id": "D",
+    "en": "Apply a gait belt and assist the client to stand and pivot toward the chair.",
+    "zh": "系好移位腰带，协助患者站立并向椅子方向转动身体。"
+   },
+   {
+    "id": "B",
+    "en": "Help the client sit on the edge of the bed and dangle their feet.",
+    "zh": "帮助患者坐在床边，双脚悬空。"
+   },
+   {
+    "id": "C",
+    "en": "Securely lock the wheels of both the bed and the wheelchair.",
+    "zh": "锁紧床和轮椅的轮子。"
+   }
+  ],
+  "after": [
+   {
+    "id": "E",
+    "en": "The client is wearing non-skid footwear",
+    "zh": "患者已穿好防滑鞋"
+   },
+   {
+    "id": "F",
+    "en": "The wheelchair footrests are down so the client can step onto them",
+    "zh": "轮椅脚踏板已放下，方便患者踩上去"
+   },
+   {
+    "id": "C",
+    "en": "The bed wheels are locked",
+    "zh": "床轮已锁好"
+   },
+   {
+    "id": "B",
+    "en": "The client is sitting at the edge of the bed, steady and not dizzy",
+    "zh": "患者坐在床沿，坐姿平稳且无头晕"
+   },
+   {
+    "id": "G",
+    "en": "The wheelchair is on the client's left (weaker) side so the weaker leg leads",
+    "zh": "轮椅放在患者左侧（患侧），以便患侧腿先移动"
+   },
+   {
+    "id": "A",
+    "en": "The wheelchair is on the client's right (stronger) side with its brakes locked",
+    "zh": "轮椅放在患者右侧（健侧），并已锁好刹车"
+   }
+  ]
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gen_bcc_batch1_9",
+  "path": [
+   "rationale",
+   "byChoice"
+  ],
+  "before": [
+   {
+    "refId": "A",
+    "en": "The wheelchair should be positioned on the client's stronger side to provide a stable target during the pivot.",
+    "zh": "轮椅应放在患者的健侧，以便在转动过程中提供一个稳定的目标。"
+   },
+   {
+    "refId": "B",
+    "en": "Helping the client sit and dangle allows them to adjust to an upright position and check for orthostatic hypotension.",
+    "zh": "帮助患者坐起并悬空双腿，可以让他们适应直立姿势并检查是否有体位性低血压。"
+   },
+   {
+    "refId": "C",
+    "en": "Locking the wheels of both the bed and wheelchair is the first safety step to prevent equipment movement.",
+    "zh": "锁紧床和轮椅的轮子是首要安全步骤，以防止设备移动。"
+   },
+   {
+    "refId": "D",
+    "en": "The final step is the actual transfer using a gait belt for assistance and safety.",
+    "zh": "最后一步是使用移位腰带进行实际转移，以保证协助和安全。"
+   },
+   {
+    "refId": "E",
+    "en": "Non-skid footwear must be on before the client attempts to stand or move.",
+    "zh": "在患者尝试站立或移动之前，必须穿好防滑鞋。"
+   }
+  ],
+  "after": [
+   {
+    "refId": "A",
+    "en": "A chair on the stronger side with locked brakes lets the client pivot on the stronger leg onto a stable seat.",
+    "zh": "轮椅放在健侧并锁好刹车，患者可以健侧腿为支点转身坐到稳定的座位上。"
+   },
+   {
+    "refId": "B",
+    "en": "Checking sitting balance and dizziness first shows whether it is safe to stand.",
+    "zh": "先评估坐位平衡和有无头晕，可判断站立是否安全。"
+   },
+   {
+    "refId": "C",
+    "en": "A locked bed will not roll as the client pushes up to stand.",
+    "zh": "床已锁好，患者撑起站立时床不会滑动。"
+   },
+   {
+    "refId": "E",
+    "en": "Non-skid footwear prevents slipping during the stand and pivot.",
+    "zh": "防滑鞋可防止站立和转身时滑倒。"
+   },
+   {
+    "refId": "F",
+    "en": "Footrests should be moved out of the way; stepping onto them can tip the chair or cause a fall.",
+    "zh": "脚踏板应移开；踩在上面可能使轮椅倾翻或导致跌倒。"
+   },
+   {
+    "refId": "G",
+    "en": "The chair belongs on the stronger side; pivoting toward the weaker side increases fall risk.",
+    "zh": "轮椅应放在健侧；向患侧转身会增加跌倒风险。"
+   }
+  ]
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gen_bcc_batch1_9",
+  "path": [
+   "rationale",
+   "correct",
+   "en"
+  ],
+  "before": "Safety is the priority. Locking wheels and providing non-skid footwear come first. The wheelchair should be on the stronger side. Then the client sits up and is transferred using a gait belt.",
+  "after": "Before the client stands, the setup must be safe: the bed locked, the wheelchair on the stronger right side with its brakes locked, non-skid footwear on, and the client sitting steadily at the edge of the bed without dizziness. These can be completed in more than one order. Footrests are moved out of the way so the client cannot trip or step on them, and the chair goes on the stronger side so the client pivots on the stronger leg."
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gen_bcc_batch1_9",
+  "path": [
+   "rationale",
+   "correct",
+   "zh"
+  ],
+  "before": "安全是首要任务。首先是锁紧轮子 和提供防滑鞋。轮椅应放在健侧。然后患者坐起，并使用移位腰带进行转移。",
+  "after": "在患者站立之前，准备工作必须安全：床已锁好，轮椅放在健侧（右侧）并锁好刹车，患者已穿防滑鞋，且坐在床沿时平稳、无头晕。这些准备可以按不同顺序完成。脚踏板应移开，以免患者绊倒或踩上去；轮椅放在健侧，使患者以健侧腿为支点转身。"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gen_bcc_batch1_9",
+  "path": [
+   "stem",
+   "en"
+  ],
+  "before": "A nurse is preparing to transfer a client with left-sided weakness from the bed to a wheelchair. Arrange the steps in the correct order for a safe transfer.",
+  "after": "A nurse is preparing to transfer a client with left-sided weakness from the bed to a wheelchair using a gait belt. Before helping the client stand, which conditions should the nurse confirm? Select all that apply."
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gen_bcc_batch1_9",
+  "path": [
+   "stem",
+   "zh"
+  ],
+  "before": "护士正准备将一名左侧肢体无力的患者从床上转移到轮椅上。请按正确顺序排列安全转移的步骤。",
+  "after": "护士准备使用移位腰带将一名左侧肢体无力的患者从床上转移到轮椅上。在协助患者站立之前，护士应确认哪些条件？选择所有适用项。"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gen_bcc_batch1_9",
+  "path": [
+   "testTakingStrategy",
+   "en"
+  ],
+  "before": "Always prioritize environmental safety (locking wheels) before moving the client.",
+  "after": "For a bed-to-chair transfer, check the setup before the client stands: locked surfaces, the chair on the stronger side, safe footwear and a steady, symptom-free client."
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gen_bcc_batch1_9",
+  "path": [
+   "testTakingStrategy",
+   "zh"
+  ],
+  "before": "在移动患者之前，始终优先考虑环境安全（如锁紧轮子）。",
+  "after": "进行床到轮椅转移时，应在患者站立前检查准备工作：床和轮椅已锁定、轮椅在健侧、鞋子安全，且患者平稳无不适。"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_canonical_or_suspected_stroke_072",
+  "path": [
+   "correct"
+  ],
+  "before": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  "after": [
+   "A"
+  ]
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_canonical_or_suspected_stroke_072",
+  "path": [
+   "itemType"
+  ],
+  "before": "ordered_response",
+  "after": "multiple_choice"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_canonical_or_suspected_stroke_072",
+  "path": [
+   "options",
+   0,
+   "en"
+  ],
+  "before": "Prepare the client for urgent brain imaging as ordered.",
+  "after": "Check the blood glucose and wait for the result before calling for help"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_canonical_or_suspected_stroke_072",
+  "path": [
+   "options",
+   0,
+   "id"
+  ],
+  "before": "D",
+  "after": "B"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_canonical_or_suspected_stroke_072",
+  "path": [
+   "options",
+   0,
+   "zh"
+  ],
+  "before": "按医嘱准备患者进行紧急脑部影像检查。",
+  "after": "先检查血糖，等结果出来后再呼叫支援"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_canonical_or_suspected_stroke_072",
+  "path": [
+   "options",
+   1,
+   "en"
+  ],
+  "before": "Activate the stroke response or notify the rapid response team.",
+  "after": "Have the client lie flat and recheck the neurologic signs in 30 minutes"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_canonical_or_suspected_stroke_072",
+  "path": [
+   "options",
+   1,
+   "id"
+  ],
+  "before": "A",
+  "after": "D"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_canonical_or_suspected_stroke_072",
+  "path": [
+   "options",
+   1,
+   "zh"
+  ],
+  "before": "启动卒中响应或通知快速反应团队。",
+  "after": "让患者平卧，30 分钟后复查神经系统体征"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_canonical_or_suspected_stroke_072",
+  "path": [
+   "options",
+   2,
+   "en"
+  ],
+  "before": "Determine the time the client was last known well.",
+  "after": "Activate the stroke response or notify the rapid response team"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_canonical_or_suspected_stroke_072",
+  "path": [
+   "options",
+   2,
+   "id"
+  ],
+  "before": "B",
+  "after": "A"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_canonical_or_suspected_stroke_072",
+  "path": [
+   "options",
+   2,
+   "zh"
+  ],
+  "before": "确定患者最后一次被确认正常的时间。",
+  "after": "启动卒中急救响应或通知快速反应团队"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_canonical_or_suspected_stroke_072",
+  "path": [
+   "options",
+   3,
+   "en"
+  ],
+  "before": "Check blood glucose.",
+  "after": "Give the client aspirin by mouth"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_canonical_or_suspected_stroke_072",
+  "path": [
+   "options",
+   3,
+   "id"
+  ],
+  "before": "C",
+  "after": "E"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_canonical_or_suspected_stroke_072",
+  "path": [
+   "options",
+   3,
+   "zh"
+  ],
+  "before": "检查血糖。",
+  "after": "让患者口服阿司匹林"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_canonical_or_suspected_stroke_072",
+  "path": [
+   "rationale",
+   "byChoice",
+   0,
+   "en"
+  ],
+  "before": "Early activation speeds time-sensitive stroke care.",
+  "after": "Activating the stroke response brings the team and imaging pathway into motion immediately."
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_canonical_or_suspected_stroke_072",
+  "path": [
+   "rationale",
+   "byChoice",
+   0,
+   "zh"
+  ],
+  "before": "早期启动可加快时间敏感的卒中护理。",
+  "after": "启动卒中急救响应可立即调动团队和影像检查流程。"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_canonical_or_suspected_stroke_072",
+  "path": [
+   "rationale",
+   "byChoice",
+   1,
+   "en"
+  ],
+  "before": "Last-known-well time determines treatment eligibility windows.",
+  "after": "Glucose is checked promptly, but waiting for the result before calling for help delays stroke care."
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_canonical_or_suspected_stroke_072",
+  "path": [
+   "rationale",
+   "byChoice",
+   1,
+   "zh"
+  ],
+  "before": "最后正常时间决定治疗时间窗资格。",
+  "after": "应尽快检查血糖，但等结果出来再呼叫支援会延误卒中救治。"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_canonical_or_suspected_stroke_072",
+  "path": [
+   "rationale",
+   "byChoice",
+   2,
+   "en"
+  ],
+  "before": "Hypoglycemia can mimic stroke symptoms.",
+  "after": "Aspirin is not given before imaging excludes bleeding, and nothing is given by mouth before a swallow screen."
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_canonical_or_suspected_stroke_072",
+  "path": [
+   "rationale",
+   "byChoice",
+   2,
+   "refId"
+  ],
+  "before": "C",
+  "after": "E"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_canonical_or_suspected_stroke_072",
+  "path": [
+   "rationale",
+   "byChoice",
+   2,
+   "zh"
+  ],
+  "before": "低血糖可模拟卒中症状。",
+  "after": "影像检查排除出血前不给阿司匹林，吞咽筛查前也不经口给药。"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_canonical_or_suspected_stroke_072",
+  "path": [
+   "rationale",
+   "byChoice",
+   3,
+   "en"
+  ],
+  "before": "Imaging helps differentiate ischemic and hemorrhagic stroke.",
+  "after": "Waiting 30 minutes loses time that determines treatment options."
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_canonical_or_suspected_stroke_072",
+  "path": [
+   "rationale",
+   "byChoice",
+   3,
+   "zh"
+  ],
+  "before": "影像有助于区分缺血性和出血性卒中。",
+  "after": "等待 30 分钟会耽误决定治疗方案的关键时间。"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_canonical_or_suspected_stroke_072",
+  "path": [
+   "rationale",
+   "correct",
+   "en"
+  ],
+  "before": "Suspected stroke requires rapid activation, last-known-well time, glucose check to rule out mimic, and urgent imaging to guide treatment.",
+  "after": "Sudden facial droop and arm weakness suggest acute stroke. Activate the stroke response immediately and assess and support airway, breathing and circulation as needed. The team can determine when the client was last known well, check blood glucose and prepare for emergency brain imaging in parallel. Give nothing by mouth until swallowing is confirmed safe. Do not give aspirin before imaging excludes intracranial bleeding."
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_canonical_or_suspected_stroke_072",
+  "path": [
+   "rationale",
+   "correct",
+   "zh"
+  ],
+  "before": "疑似卒中需要快速启动响应、确认最后正常时间、检查血糖以排除类似表现，并进行紧急影像检查指导治疗。",
+  "after": "突发面部下垂和手臂无力提示急性卒中。应立即启动卒中急救响应，同时评估气道、呼吸和循环，并按需提供支持。团队可同时确定患者最后一次被确认正常的时间、检查血糖并准备紧急脑部影像检查。确认吞咽安全前，禁止经口进食、饮水或给药。影像检查排除颅内出血前，不得给予阿司匹林。"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_canonical_or_suspected_stroke_072",
+  "path": [
+   "stem",
+   "en"
+  ],
+  "before": "A client suddenly develops facial droop and right arm weakness. Place the nurse's actions in the correct order.",
+  "after": "A client suddenly develops facial droop and right arm weakness. Which action should the nurse take first?"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_canonical_or_suspected_stroke_072",
+  "path": [
+   "stem",
+   "zh"
+  ],
+  "before": "一位患者突然出现面瘫和右臂无力。请按正确顺序排列护士行动。",
+  "after": "一位患者突然出现面瘫和右臂无力。护士应首先采取哪项措施？"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_canonical_or_suspected_stroke_072",
+  "path": [
+   "testTakingStrategy",
+   "en"
+  ],
+  "before": "Stroke questions are time questions: activate help, establish last-known-well, check glucose, and prepare for imaging.",
+  "after": "With sudden stroke signs, choose the action that starts the time-critical team response; other urgent tasks run alongside it."
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_canonical_or_suspected_stroke_072",
+  "path": [
+   "testTakingStrategy",
+   "zh"
+  ],
+  "before": "卒中题就是时间题：启动帮助、确定最后正常时间、查血糖、准备影像。",
+  "after": "出现突发卒中征象时，应选择能启动时间关键型团队响应的措施；其他紧急任务同时进行。"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_gap_2026_06_10_or_pressure_injury_prevention_04",
+  "path": [
+   "correct"
+  ],
+  "before": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E"
+  ],
+  "after": [
+   "A",
+   "B",
+   "C",
+   "E"
+  ]
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_gap_2026_06_10_or_pressure_injury_prevention_04",
+  "path": [
+   "itemType"
+  ],
+  "before": "ordered_response",
+  "after": "select_all"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_gap_2026_06_10_or_pressure_injury_prevention_04",
+  "path": [
+   "options"
+  ],
+  "before": [
+   {
+    "id": "C",
+    "en": "Create an individualized turning, mobility, nutrition, and moisture-management plan with the care team.",
+    "zh": "与照护团队制定个体化翻身、活动、营养和湿度管理计划。"
+   },
+   {
+    "id": "A",
+    "en": "Complete a head-to-toe skin inspection and a standardized pressure-injury risk assessment.",
+    "zh": "完成从头到脚的皮肤检查，并进行标准化压力性损伤风险评估。"
+   },
+   {
+    "id": "E",
+    "en": "Evaluate skin condition and adherence to the plan each shift and revise the plan if redness or moisture develops.",
+    "zh": "每班评估皮肤状况和计划执行情况；若出现发红或潮湿，及时修订计划。"
+   },
+   {
+    "id": "D",
+    "en": "Teach the client and caregiver to inspect skin daily and report nonblanchable redness.",
+    "zh": "教导患者和照护者每天检查皮肤，并报告不可压白的发红。"
+   },
+   {
+    "id": "B",
+    "en": "Relieve pressure from the heels and sacrum and place the client on an appropriate pressure-redistributing surface.",
+    "zh": "减轻足跟和骶尾部压力，并让患者使用合适的减压支撑面。"
+   }
+  ],
+  "after": [
+   {
+    "id": "C",
+    "en": "Create an individualized turning, mobility, nutrition, and moisture-management plan with the care team.",
+    "zh": "与照护团队制定个体化翻身、活动、营养和湿度管理计划。"
+   },
+   {
+    "id": "G",
+    "en": "Wait for the care team to meet and agree on a turning plan before relieving pressure on the heels and sacrum.",
+    "zh": "等照护团队开会确定翻身计划后，再开始为足跟和骶尾部减压。"
+   },
+   {
+    "id": "A",
+    "en": "Complete a head-to-toe skin inspection and a standardized pressure-injury risk assessment.",
+    "zh": "完成从头到脚的皮肤检查，并进行标准化压力性损伤风险评估。"
+   },
+   {
+    "id": "E",
+    "en": "Evaluate skin condition and adherence to the plan each shift and revise the plan if redness or moisture develops.",
+    "zh": "每班评估皮肤状况和计划执行情况；若出现发红或潮湿，及时修订计划。"
+   },
+   {
+    "id": "H",
+    "en": "Gently massage reddened skin over bony prominences during repositioning to improve local circulation.",
+    "zh": "每次翻身时轻柔按摩骨突处发红的皮肤，以促进局部血液循环。"
+   },
+   {
+    "id": "B",
+    "en": "Relieve pressure from the heels and sacrum and place the client on an appropriate pressure-redistributing surface.",
+    "zh": "减轻足跟和骶尾部压力，并让患者使用合适的减压支撑面。"
+   }
+  ]
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_gap_2026_06_10_or_pressure_injury_prevention_04",
+  "path": [
+   "rationale",
+   "byChoice"
+  ],
+  "before": [
+   {
+    "refId": "D",
+    "en": "Client and caregiver teaching supports prevention after discharge and between staff checks.",
+    "zh": "患者和照护者教育可支持出院后及工作人员检查之间的预防。"
+   },
+   {
+    "refId": "C",
+    "en": "A prevention plan should address mobility, pressure, moisture, and nutrition rather than one factor alone.",
+    "zh": "预防计划应同时处理活动、压力、潮湿和营养，而不是只关注单一因素。"
+   },
+   {
+    "refId": "A",
+    "en": "Baseline skin and risk assessment determines which prevention measures are needed.",
+    "zh": "基础皮肤和风险评估决定需要哪些预防措施。"
+   },
+   {
+    "refId": "B",
+    "en": "Pressure should be relieved promptly from high-risk bony prominences.",
+    "zh": "应及时减轻高风险骨突部位的压力。"
+   },
+   {
+    "refId": "E",
+    "en": "Ongoing evaluation identifies early breakdown and whether the prevention plan needs revision.",
+    "zh": "持续评价可发现早期皮肤破损，并判断是否需要修订预防计划。"
+   }
+  ],
+  "after": [
+   {
+    "refId": "A",
+    "en": "Baseline skin and risk assessment determines which prevention measures are needed.",
+    "zh": "基线皮肤状况评估和压力性损伤风险评估有助于确定所需的预防措施。"
+   },
+   {
+    "refId": "B",
+    "en": "Pressure should be relieved promptly from high-risk bony prominences.",
+    "zh": "应及时减轻高风险骨突部位的压力。"
+   },
+   {
+    "refId": "C",
+    "en": "A prevention plan should address mobility, pressure, moisture, and nutrition rather than one factor alone.",
+    "zh": "预防计划应同时处理活动、压力、潮湿和营养，而不是只关注单一因素。"
+   },
+   {
+    "refId": "E",
+    "en": "Ongoing evaluation identifies early breakdown and whether the prevention plan needs revision.",
+    "zh": "持续评价可发现早期皮肤破损，并判断是否需要修订预防计划。"
+   },
+   {
+    "refId": "G",
+    "en": "Pressure relief should not wait for a meeting; it starts as soon as risk is identified.",
+    "zh": "减压不应等待会议，一旦识别风险就应开始。"
+   },
+   {
+    "refId": "H",
+    "en": "Massaging reddened skin over bony prominences can damage tissue and is not recommended.",
+    "zh": "按摩骨突处发红的皮肤可能损伤组织，不推荐这样做。"
+   }
+  ]
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_gap_2026_06_10_or_pressure_injury_prevention_04",
+  "path": [
+   "rationale",
+   "correct",
+   "en"
+  ],
+  "before": "Prevention starts with risk and skin assessment. Immediate pressure relief follows, then an individualized interdisciplinary plan, teaching for continued prevention, and ongoing evaluation with plan revision.",
+  "after": "Pressure-injury prevention combines assessment, immediate pressure relief, an individualized plan and ongoing reassessment. These overlap: pressure relief starts right away while the team builds the plan, and the plan is revised as the skin is reassessed. Waiting for a meeting delays offloading, and massaging reddened skin over bony prominences can damage tissue."
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_gap_2026_06_10_or_pressure_injury_prevention_04",
+  "path": [
+   "rationale",
+   "correct",
+   "zh"
+  ],
+  "before": "预防应从风险和皮肤评估开始。随后立即减压，制定个体化跨专业计划，进行持续预防教育，并持续评价和修订计划。",
+  "after": "预防压力性损伤包括评估、立即减压、个体化计划和持续复评，这些措施相互交叉：团队制定计划的同时就应开始减压，并根据皮肤复评结果修订计划。等待会议会延误减压，按摩骨突处发红的皮肤可能损伤组织。"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_gap_2026_06_10_or_pressure_injury_prevention_04",
+  "path": [
+   "stem",
+   "en"
+  ],
+  "before": "A client with limited sensation and decreased mobility is admitted to a rehabilitation unit with intact skin. Arrange the nursing actions to prevent a pressure injury.",
+  "after": "A client with limited sensation and decreased mobility is admitted to a rehabilitation unit with intact skin. Which actions should the nurse include to prevent a pressure injury? Select all that apply."
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_gap_2026_06_10_or_pressure_injury_prevention_04",
+  "path": [
+   "stem",
+   "zh"
+  ],
+  "before": "一名感觉减退且活动能力下降的患者入住康复病区，目前皮肤完整。请排列护士预防压力性损伤的行动顺序。",
+  "after": "一名感觉减退且活动能力下降的患者入住康复病区，目前皮肤完整。护士应采取哪些措施预防压力性损伤？选择所有适用项。"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_gap_2026_06_10_or_pressure_injury_prevention_04",
+  "path": [
+   "testTakingStrategy",
+   "en"
+  ],
+  "before": "For prevention questions, start with risk assessment, then implement targeted measures and evaluate the response.",
+  "after": "Choose actions that assess risk, relieve pressure now and keep the plan under review; reject anything that delays offloading or harms fragile skin."
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_gap_2026_06_10_or_pressure_injury_prevention_04",
+  "path": [
+   "testTakingStrategy",
+   "zh"
+  ],
+  "before": "预防类题目先做风险评估，再实施针对性措施，最后评价效果。",
+  "after": "选择能评估风险、立即减压并持续复评计划的措施；排除延误减压或损伤脆弱皮肤的做法。"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_gap_jun12_or_transfusion_reaction_01",
+  "path": [
+   "correct"
+  ],
+  "before": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "after": [
+   "A"
+  ]
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_gap_jun12_or_transfusion_reaction_01",
+  "path": [
+   "itemType"
+  ],
+  "before": "ordered_response",
+  "after": "multiple_choice"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_gap_jun12_or_transfusion_reaction_01",
+  "path": [
+   "options"
+  ],
+  "before": [
+   {
+    "id": "A",
+    "en": "Stop the transfusion immediately and disconnect the blood tubing at the IV hub.",
+    "zh": "立即停止输血，并在静脉接口处断开输血管路。"
+   },
+   {
+    "id": "E",
+    "en": "Obtain blood specimens and a urine sample as required by facility transfusion-reaction protocol.",
+    "zh": "按机构输血反应流程采集血标本和尿标本。"
+   },
+   {
+    "id": "B",
+    "en": "Maintain IV access and begin infusing 0.9% sodium chloride through new tubing.",
+    "zh": "保持静脉通路，并通过新的输液管路输入 0.9% 氯化钠。"
+   },
+   {
+    "id": "D",
+    "en": "Return the blood bag and original tubing to the blood bank with a completed transfusion reaction report.",
+    "zh": "将血袋和原输血管路连同已填写的输血反应报告送回血库。"
+   },
+   {
+    "id": "F",
+    "en": "Document the reaction, interventions, notifications, specimens obtained, and the client's response.",
+    "zh": "记录输血反应、已采取的干预、通知对象、已采集的标本以及患者反应。"
+   },
+   {
+    "id": "C",
+    "en": "Notify the prescribing provider and charge nurse of the suspected transfusion reaction.",
+    "zh": "通知开嘱医务人员和责任护士/护士长，说明疑似输血反应。"
+   }
+  ],
+  "after": [
+   {
+    "id": "C",
+    "en": "Notify the blood bank and wait for its instructions before changing the transfusion",
+    "zh": "通知血库，并在更改输血之前等待其指示"
+   },
+   {
+    "id": "A",
+    "en": "Stop the transfusion immediately",
+    "zh": "立即停止输血"
+   },
+   {
+    "id": "D",
+    "en": "Give the prescribed acetaminophen and continue the transfusion",
+    "zh": "给予医嘱规定的对乙酰氨基酚，并继续输血"
+   },
+   {
+    "id": "B",
+    "en": "Slow the transfusion and recheck vital signs in 15 minutes",
+    "zh": "减慢输血速度，15 分钟后复测生命体征"
+   }
+  ]
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_gap_jun12_or_transfusion_reaction_01",
+  "path": [
+   "rationale",
+   "byChoice"
+  ],
+  "before": [
+   {
+    "refId": "B",
+    "en": "Normal saline through new tubing keeps access available for emergency medications or fluids without flushing residual blood product into the client.",
+    "zh": "使用新管路输入生理盐水可维持静脉通路，便于急救用药或补液，同时避免把原管路中的血制品继续冲入体内。"
+   },
+   {
+    "refId": "E",
+    "en": "Blood and urine specimens help evaluate hemolysis and renal involvement associated with an acute transfusion reaction.",
+    "zh": "血液和尿液标本可帮助评估急性输血反应相关的溶血和肾脏受累。"
+   },
+   {
+    "refId": "D",
+    "en": "The blood bank needs the original blood bag and tubing to investigate clerical error, hemolysis, contamination, or incompatibility.",
+    "zh": "血库需要原血袋和输血管路来调查身份核对错误、溶血、污染或配血不合等问题。"
+   },
+   {
+    "refId": "C",
+    "en": "Provider and charge-nurse notification initiates urgent evaluation and unit-level response after the immediate safety actions are completed.",
+    "zh": "完成立即安全措施后通知医务人员和责任护士/护士长，可启动紧急评估和病区层面的处理。"
+   },
+   {
+    "refId": "A",
+    "en": "Stopping and disconnecting the transfusion prevents additional incompatible or contaminated blood from entering the client.",
+    "zh": "停止并断开输血可避免更多不相容或受污染的血液进入患者体内。"
+   },
+   {
+    "refId": "F",
+    "en": "Documentation comes after clinical actions and captures objective findings, interventions, notifications, and the client's response.",
+    "zh": "记录应在临床处理后进行，内容包括客观表现、干预、通知情况和患者反应。"
+   }
+  ],
+  "after": [
+   {
+    "refId": "A",
+    "en": "Stopping the transfusion first limits how much of the implicated blood the client receives.",
+    "zh": "首先停止输血，可减少患者接受的可疑血液量。"
+   },
+   {
+    "refId": "B",
+    "en": "Slowing the rate still gives more of a product that may be causing a serious reaction.",
+    "zh": "减慢速度仍会继续输入可能引起严重反应的血制品。"
+   },
+   {
+    "refId": "C",
+    "en": "The transfusion service must be notified, but the transfusion is stopped first; waiting delays protection.",
+    "zh": "必须通知输血科，但应先停止输血；等待会延误保护措施。"
+   },
+   {
+    "refId": "D",
+    "en": "Treating the fever while continuing the transfusion masks a possible serious reaction and continues exposure.",
+    "zh": "继续输血同时处理发热，会掩盖可能的严重反应并继续暴露。"
+   }
+  ]
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_gap_jun12_or_transfusion_reaction_01",
+  "path": [
+   "rationale",
+   "correct",
+   "en"
+  ],
+  "before": "The first priority is to stop exposure to the suspected blood product while preserving venous access with normal saline through new tubing. The nurse then escalates care, returns the implicated product and tubing for investigation, obtains required specimens, and documents the clinical course.",
+  "after": "Fever, chills and flank pain during a red cell transfusion can signal a serious reaction such as hemolysis or bacterial contamination, so the transfusion is stopped immediately to limit exposure. The nurse then gets urgent help, assesses airway, breathing, circulation and vital signs, keeps IV access open with new tubing without flushing the remaining blood into the client, rechecks the client and unit identification, and immediately notifies the treating clinician, the charge nurse and the transfusion service. The bag and tubing are kept for the investigation, and specimens and documentation follow the facility protocol without delaying care."
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_gap_jun12_or_transfusion_reaction_01",
+  "path": [
+   "rationale",
+   "correct",
+   "zh"
+  ],
+  "before": "首要任务是停止继续接触疑似导致反应的血制品，同时用新的管路输入生理盐水以保留静脉通路。随后通知相关人员、将相关血制品和管路送回血库调查、采集所需标本，并记录全过程。",
+  "after": "输注红细胞期间出现发热、寒战和腰背部疼痛，可能提示溶血或细菌污染等严重反应，因此应立即停止输血以减少暴露。随后护士应呼叫紧急支援，评估气道、呼吸、循环和生命体征，用新的管路保持静脉通路，且不要把残留血液冲入患者体内；重新核对患者和血袋信息，并立即将疑似输血反应报告给负责诊治的医师、带班护士和输血科。保留血袋和管路以供调查，标本采集和记录按机构流程进行，不得延误救治。"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_gap_jun12_or_transfusion_reaction_01",
+  "path": [
+   "stem",
+   "en"
+  ],
+  "before": "A client develops fever, chills, and flank pain 15 minutes after a packed red blood cell transfusion is started. Place the nursing actions in the correct order.",
+  "after": "A client develops fever, chills, and flank pain 15 minutes after a packed red blood cell transfusion is started. Which action should the nurse take first?"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_gap_jun12_or_transfusion_reaction_01",
+  "path": [
+   "stem",
+   "zh"
+  ],
+  "before": "一名患者开始输注浓缩红细胞 15 分钟后出现发热、寒战和腰背部疼痛。请将护理措施按正确顺序排列。",
+  "after": "一名患者开始输注浓缩红细胞 15 分钟后出现发热、寒战和腰背部疼痛。护士应首先采取哪项措施？"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_gap_jun12_or_transfusion_reaction_01",
+  "path": [
+   "testTakingStrategy",
+   "en"
+  ],
+  "before": "For a suspected transfusion reaction, first stop the source, then maintain access with normal saline, then notify, collect/return materials, and document.",
+  "after": "When a transfusion reaction is suspected, stop the transfusion before anything else; assessment, notification and investigation follow at once."
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_gap_jun12_or_transfusion_reaction_01",
+  "path": [
+   "testTakingStrategy",
+   "zh"
+  ],
+  "before": "遇到疑似输血反应，先停止来源，再用生理盐水维持通路，然后通知、收集/送回血制品相关材料，最后记录。",
+  "after": "怀疑输血反应时，首先停止输血；评估、报告和调查随即进行。"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_deepen_2026_06_22_sic_05",
+  "path": [
+   "correct"
+  ],
+  "before": [
+   "B",
+   "A",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "after": [
+   "A"
+  ]
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_deepen_2026_06_22_sic_05",
+  "path": [
+   "itemType"
+  ],
+  "before": "ordered_response",
+  "after": "multiple_choice"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_deepen_2026_06_22_sic_05",
+  "path": [
+   "options"
+  ],
+  "before": [
+   {
+    "id": "B",
+    "en": "Remove gloves using glove-to-glove and skin-to-skin technique.",
+    "zh": "用“手套接触手套、皮肤接触皮肤”的方法脱手套。"
+   },
+   {
+    "id": "C",
+    "en": "Perform hand hygiene.",
+    "zh": "进行手卫生。"
+   },
+   {
+    "id": "D",
+    "en": "Remove the face shield by handling the strap.",
+    "zh": "抓住固定带取下面屏。"
+   },
+   {
+    "id": "F",
+    "en": "Perform hand hygiene again after all PPE is removed.",
+    "zh": "所有个人防护用品脱下后再次进行手卫生。"
+   },
+   {
+    "id": "A",
+    "en": "Remove the gown without touching the outside surface.",
+    "zh": "脱下隔离衣，避免接触外表面。"
+   },
+   {
+    "id": "E",
+    "en": "Remove the mask by handling the ties or ear loops.",
+    "zh": "抓住系带或耳挂取下口罩。"
+   }
+  ],
+  "after": [
+   {
+    "id": "D",
+    "en": "Put on a new pair of gloves, then remove the face shield",
+    "zh": "先戴上新手套，再取下面屏"
+   },
+   {
+    "id": "A",
+    "en": "Perform hand hygiene before touching the face shield or mask",
+    "zh": "先进行手卫生，再接触面屏或口罩"
+   },
+   {
+    "id": "C",
+    "en": "Remove the mask by its ties, then clean the hands once all PPE is off",
+    "zh": "通过系带取下口罩，待全部防护用品脱除后再清洁双手"
+   },
+   {
+    "id": "B",
+    "en": "Remove the face shield by its strap, then clean the hands",
+    "zh": "抓住固定带取下面屏，然后清洁双手"
+   }
+  ]
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_deepen_2026_06_22_sic_05",
+  "path": [
+   "rationale",
+   "byChoice"
+  ],
+  "before": [
+   {
+    "refId": "F",
+    "en": "Hand hygiene is repeated after all PPE is off.",
+    "zh": "所有个人防护用品脱下后需再次进行手卫生。"
+   },
+   {
+    "refId": "C",
+    "en": "Hand hygiene is required after removing gloves and gown.",
+    "zh": "脱下手套和隔离衣后需要进行手卫生。"
+   },
+   {
+    "refId": "E",
+    "en": "The mask is removed by ties or ear loops, not by touching the front.",
+    "zh": "口罩应通过系带或耳挂取下，而不是接触正面。"
+   },
+   {
+    "refId": "B",
+    "en": "Gloves are removed using a technique that avoids touching contaminated outer surfaces.",
+    "zh": "脱手套时应避免接触被污染的外表面。"
+   },
+   {
+    "refId": "D",
+    "en": "The face shield is removed by the strap to avoid touching the front.",
+    "zh": "取下面屏时应抓固定带，避免接触正面。"
+   },
+   {
+    "refId": "A",
+    "en": "The gown is removed after gloves in the stated facility sequence.",
+    "zh": "根据机构规定，隔离衣在手套之后脱下。"
+   }
+  ],
+  "after": [
+   {
+    "refId": "A",
+    "en": "Cleaning both hands immediately reduces the risk of transferring contamination to the face shield, mask or face.",
+    "zh": "立即清洁双手可降低将污染物带到面屏、口罩或面部的风险。"
+   },
+   {
+    "refId": "B",
+    "en": "Touching the face shield with a contaminated hand can spread contamination toward the face.",
+    "zh": "用受污染的手接触面屏，可能将污染带向面部。"
+   },
+   {
+    "refId": "C",
+    "en": "Handling the mask with a contaminated hand risks contaminating the face before hand hygiene.",
+    "zh": "用受污染的手处理口罩，在手卫生之前就可能污染面部。"
+   },
+   {
+    "refId": "D",
+    "en": "New gloves do not remove contamination. Perform hand hygiene on both hands immediately.",
+    "zh": "戴上新手套不能去除污染物。应立即对双手进行手卫生。"
+   }
+  ]
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_deepen_2026_06_22_sic_05",
+  "path": [
+   "rationale",
+   "correct",
+   "en"
+  ],
+  "before": "The stem provides the facility sequence. The nurse removes the most contaminated items in the stated order, performs hand hygiene after removing gown and gloves, removes face protection by clean straps or ties, and ends with hand hygiene.",
+  "after": "Perform hand hygiene on both hands immediately, before touching face protection. Use soap and water if the hands are visibly soiled. Remove the face shield by its strap and the mask by its ties or ear loops, then perform hand hygiene again."
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_deepen_2026_06_22_sic_05",
+  "path": [
+   "rationale",
+   "correct",
+   "zh"
+  ],
+  "before": "题干给出了机构规定的顺序。护士按规定先脱污染较重的物品，脱手套和隔离衣后进行手卫生，通过清洁的固定带或系带取下面部防护用品，最后再次进行手卫生。",
+  "after": "应立即对双手进行手卫生，再接触面部防护用品。若手上有可见污物，应使用肥皂和流动水洗手。抓住固定带取下面屏，通过系带或耳挂取下口罩，最后再次进行手卫生。"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_deepen_2026_06_22_sic_05",
+  "path": [
+   "stem",
+   "en"
+  ],
+  "before": "The nurse wore gloves, gown, face shield, and mask for a procedure with expected body fluid splashing. The facility doffing sequence is gloves, gown, hand hygiene, face shield, mask, hand hygiene. Place the nurse's actions in the correct order.",
+  "after": "After a splash-risk procedure, a nurse follows a unit protocol that requires removing the gown with ungloved hands while face protection remains in place. The nurse notices contamination on one hand immediately after removing the gown. What should the nurse do next?"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_deepen_2026_06_22_sic_05",
+  "path": [
+   "stem",
+   "zh"
+  ],
+  "before": "护士在一项可能有体液飞溅的操作中穿戴了手套、隔离衣、面屏和口罩。机构规定的脱卸顺序为：手套、隔离衣、手卫生、面屏、口罩、手卫生。请按正确顺序排列护士的操作。",
+  "after": "完成有液体飞溅风险的操作后，护士按照科室流程，在已脱去手套且仍佩戴面部防护用品的情况下脱去隔离衣。刚脱去隔离衣，护士发现一只手受到污染。护士接下来应怎么做？"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_deepen_2026_06_22_sic_05",
+  "path": [
+   "testTakingStrategy",
+   "en"
+  ],
+  "before": "When the stem provides a local sequence, follow it exactly and use contamination principles to confirm each step.",
+  "after": "If either hand becomes contaminated during PPE removal, perform hand hygiene immediately before continuing."
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_deepen_2026_06_22_sic_05",
+  "path": [
+   "testTakingStrategy",
+   "zh"
+  ],
+  "before": "当题干提供本机构流程时，要严格按该流程排序，并用污染控制原则核对每一步。",
+  "after": "脱卸个人防护用品时，只要有一只手受到污染，就应立即对双手进行手卫生，再继续脱卸。"
+ }
+]

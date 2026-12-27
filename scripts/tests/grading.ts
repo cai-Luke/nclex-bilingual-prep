@@ -317,4 +317,32 @@ assert.deepEqual(
   }
 }
 
+// Text-only blanks, including ones stored with `numeric: null`, must score numeric-looking input as a
+// normal miss instead of throwing (gemini_b7_04 "0" used to throw in production grading).
+{
+  const walk = (node: unknown, out: Array<{ q: any; blank: any }>, owner?: any) => {
+    if (Array.isArray(node)) { for (const x of node) walk(x, out, owner); return; }
+    if (!node || typeof node !== "object") return;
+    const rec = node as Record<string, unknown>;
+    if (rec.itemType === "fill_in_blank" && Array.isArray(rec.blanks)) for (const blank of rec.blanks as any[]) if (blank.numeric == null) out.push({ q: rec, blank });
+    for (const v of Object.values(rec)) walk(v, out, owner);
+  };
+  const textBlanks: Array<{ q: any; blank: any }> = [];
+  for (const file of readdirSync("banks").filter((f) => f.endsWith("-canonical.json"))) walk(JSON.parse(readFileSync(join("banks", file), "utf8")), textBlanks);
+  const nullNumeric = textBlanks.filter(({ blank }) => blank.numeric === null).map(({ q }) => q.id).sort();
+  assert.deepEqual(nullNumeric, ["gemini_b7_04", "gemini_p3_05", "gemini_p3_06"], "text blanks stored with numeric: null");
+  let probes = 0;
+  for (const { q, blank } of textBlanks) {
+    for (const input of ["0", "123", "1.5", "-2", "1,000", "5 mg", "3/4"]) {
+      const others = Object.fromEntries(q.blanks.map((b: any) => [b.id, b.acceptable?.[0] ?? String(b.numeric?.value ?? "")]));
+      const answer = { blanks: { ...others, [blank.id]: input } } as AnswerState;
+      const listed = (blank.acceptable ?? []).some((a: string) => a.trim().toLowerCase() === input);
+      const score = scoreQuestion(q as Question, answer);
+      assert.equal(score.earned, q.blanks.length - (listed ? 0 : 1), `${q.id}:${blank.id} ${JSON.stringify(input)} must score as a normal miss`);
+      probes++;
+    }
+  }
+  console.log(`text-only blanks: ${textBlanks.length} blanks, ${probes} numeric-looking inputs scored without throwing`);
+}
+
 console.log("grading tests passed");

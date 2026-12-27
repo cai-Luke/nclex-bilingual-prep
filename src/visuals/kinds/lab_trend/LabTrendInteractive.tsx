@@ -15,6 +15,7 @@ import {
   buildLabTrendPresentationModel,
   formatLabTrendLabelWithUnit,
   LAB_TREND_PRESENTATION_LAYOUT,
+  normalizedLegendAccessibleName,
   renderLabTrendPresentationSvg,
   type LabTrendLegendEntry,
   type NormalizedLabTrendPresentationModel,
@@ -121,7 +122,7 @@ function LabTrendGraphic({
                     className="lab-trend-epic-legend-button"
                     type="button"
                     key={entry.key}
-                    aria-label={`Emphasize ${formatLabTrendLabelWithUnit(entry.label, entry.unit)} / 突出显示 ${entry.label}`}
+                    aria-label={normalizedLegendAccessibleName(entry)}
                     style={{
                       left: percent(left, LAB_TREND_PRESENTATION_LAYOUT.width),
                       top: percent(top, LAB_TREND_PRESENTATION_LAYOUT.height),

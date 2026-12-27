@@ -13,6 +13,7 @@ export const TOPIC_CATEGORY_ORDER = [
 
 export const TOPICS = {
   ABG_ACID_BASE: "ABG & Acid-Base Interpretation",
+  ANTICONVULSANT_NEUROLOGICAL_MEDICATIONS: "Anticonvulsant & Neurological Medications",
   ADULT_HEALTH: "Adult Health & Wellness",
   ANTICOAGULANT_THERAPY: "Anticoagulant Therapy",
   BURN_MANAGEMENT: "Burn Management",
@@ -31,6 +32,7 @@ export const TOPICS = {
   ELECTROLYTE_IMBALANCES: "Electrolyte Imbalances",
   ELIMINATION_COMFORT: "Elimination & Comfort",
   ENDOCRINE_NEUROLOGICAL_DISORDERS: "Endocrine & Neurological Disorders",
+  EYE_SENSORY_DISORDERS: "Eye & Sensory Disorders",
   INTRAPARTUM_FETAL_MONITORING: "Intrapartum Fetal Monitoring",
   IV_FLUID_CALCULATIONS: "IV Fluid Calculations",
   LAB_DIAGNOSTIC_TESTS: "Laboratory & Diagnostic Tests",
@@ -109,6 +111,7 @@ export const STRICT_TOPIC_CATEGORY: Record<Category, readonly string[]> = {
     TOPICS.ANTICOAGULANT_THERAPY,
     TOPICS.CARDIOVASCULAR_ENDOCRINE_MEDICATIONS,
     TOPICS.PSYCHOTROPIC_MEDICATIONS,
+    TOPICS.ANTICONVULSANT_NEUROLOGICAL_MEDICATIONS,
     TOPICS.PARENTERAL_NUTRITION,
   ],
   "Reduction of Risk Potential": [
@@ -122,6 +125,7 @@ export const STRICT_TOPIC_CATEGORY: Record<Category, readonly string[]> = {
     TOPICS.RESPIRATORY_INFECTIOUS_DISORDERS,
     TOPICS.RENAL_GASTROINTESTINAL_DISORDERS,
     TOPICS.ENDOCRINE_NEUROLOGICAL_DISORDERS,
+    TOPICS.EYE_SENSORY_DISORDERS,
     TOPICS.ELECTROLYTE_IMBALANCES,
     TOPICS.DIABETIC_KETOACIDOSIS,
     TOPICS.SEPSIS_SEPTIC_SHOCK,
