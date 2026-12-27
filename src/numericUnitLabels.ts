@@ -76,16 +76,44 @@ export const numericUnitLabel = (unit: string, slot: string): { en: string; zh?:
   return zh === undefined ? { en: unit } : { en: unit, zh };
 };
 
-const unitKey = (text: string): string =>
-  text.toLowerCase().replace(/\(s\)/g, "").replace(/[^a-z0-9%/]/g, "").replace(/s$/, "");
+/**
+ * Reviewed spelling variants that display the same unit. Everything else must match
+ * exactly (after trimming), so dimensions, case-sensitive symbols, prefixes and
+ * exponents are never merged: cm² is not cm, µL is not L, ms is not m (FB01 U7 r2).
+ */
+const SAME_DISPLAY_UNIT: ReadonlyArray<readonly [string, string]> = [
+  ["tablet(s)", "tablets"],
+  ["Pack-years", "pack-years"],
+  ["mm Hg", "mmHg"],
+];
 
 /**
  * True when a blank's English prompt only repeats its declared unit (for example
  * prompt "mL/hr" with unit "mL/hr", or "tablet(s)" with "tablets"). The unit is
  * then shown once, as the prompt, instead of again beside the input (FB01 U7).
+ * When unsure it returns false, so the unit stays beside the input.
  * Display only; grading never reads it.
  */
 export const promptRepeatsUnit = (promptEn: string, unit: string): boolean => {
-  const key = unitKey(promptEn);
-  return key.length > 0 && key === unitKey(unit);
+  const prompt = promptEn.trim();
+  const declared = unit.trim();
+  if (prompt.length === 0 || declared.length === 0) return false;
+  if (prompt === declared) return true;
+  return SAME_DISPLAY_UNIT.some(([a, b]) => (prompt === a && declared === b) || (prompt === b && declared === a));
+};
+
+/**
+ * Accessible name for a numeric/text blank's input: the visible prompt, plus the
+ * beside-input unit when one is shown. Chinese is included only in Always mode, so
+ * the name stays the same before and after an On tap reveal and never contains the
+ * reveal button's caption.
+ */
+export const blankAccessibleName = (
+  blank: { prompt: { en: string; zh?: string } },
+  mode: "off" | "on-tap" | "always",
+  unitLabel?: { en: string; zh?: string },
+): string => {
+  const zh = (text?: string) => (mode === "always" && text && text.trim().length > 0 ? ` / ${text.trim()}` : "");
+  const prompt = `${blank.prompt.en.trim()}${zh(blank.prompt.zh)}`;
+  return unitLabel ? `${prompt} (${unitLabel.en}${zh(unitLabel.zh)})` : prompt;
 };
