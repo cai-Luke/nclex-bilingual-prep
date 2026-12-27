@@ -1,32 +1,50 @@
---- visual:ekg_b4_mc_02 (multiple_choice)
-PASS item type unchanged (multiple_choice)
-     fingerprint fnv1a64-v1:ed95a04ef0bbfdf6 -> fnv1a64-v1:cb5aadce4046f676 (changed)
+--- visual:ekg_b4_mc_01 (multiple_choice)
+PASS item type unchanged (multiple_choice / multiple_choice)
+     fingerprint fnv1a64-v1:f41b93890f34609d -> fnv1a64-v1:f41b93890f34609d (same)
+PASS canonical (old 1/1): completed-set entry vs new record = match
+PASS canonical: stored score kept 1/1 (never regraded)
 PASS canonical: same score on old and new record (1/1)
 PASS canonical: saved answer IDs still fit the new record
-PASS canonical: completed-set entry vs new record = changed
-PASS canonical: stored score kept 1/1
-PASS canonical: in-progress resume sees fingerprint mismatch -> recovery
+PASS partial (old 0/1): completed-set entry vs new record = match
+PASS partial: stored score kept 0/1 (never regraded)
 PASS partial: same score on old and new record (0/1)
 PASS partial: saved answer IDs still fit the new record
-PASS partial: completed-set entry vs new record = changed
-PASS partial: stored score kept 0/1
+PASS exhaustive: 4/4 response sets score identically on old and new record (1 full-credit set)
+PASS stored key unchanged ["B"]
+PASS stored option/row/column ID order unchanged ["D","C","B","A"]
+PASS new record canonical answer = 1/1
+--- visual:ekg_b4_mc_02 (multiple_choice)
+PASS item type unchanged (multiple_choice / multiple_choice)
+     fingerprint fnv1a64-v1:ed95a04ef0bbfdf6 -> fnv1a64-v1:cb5aadce4046f676 (changed)
+PASS canonical (old 1/1): completed-set entry vs new record = changed
+PASS canonical: stored score kept 1/1 (never regraded)
+PASS canonical: in-progress resume sees fingerprint mismatch -> recovery
+PASS canonical: same score on old and new record (1/1)
+PASS canonical: saved answer IDs still fit the new record
+PASS partial (old 0/1): completed-set entry vs new record = changed
+PASS partial: stored score kept 0/1 (never regraded)
 PASS partial: in-progress resume sees fingerprint mismatch -> recovery
+PASS partial: same score on old and new record (0/1)
+PASS partial: saved answer IDs still fit the new record
 PASS exhaustive: 4/4 response sets score identically on old and new record (1 full-credit set)
 PASS stored key unchanged ["D"]
 PASS stored option/row/column ID order unchanged ["B","C","D","A"]
 PASS new record canonical answer = 1/1
 --- claude:opus26_case_refeeding_syndrome_01 (case_study)
-PASS item type unchanged (case_study)
+PASS item type unchanged (case_study / case_study)
      fingerprint fnv1a64-v1:e7712611faeae6fe -> fnv1a64-v1:5aa3400fa0c8e60a (changed)
-/tmp/w35/wt8/docs/evidence/MAINT-2026-12-27-FB01-PVC-STRIP/history-check.ts:31
-    default: throw new Error(`no canonical answer for ${q.itemType}`);
-                   ^
-
-Error: no canonical answer for case_study
-    at canonical (/tmp/w35/wt8/docs/evidence/MAINT-2026-12-27-FB01-PVC-STRIP/history-check.ts:31:20)
-    at <anonymous> (/tmp/w35/wt8/docs/evidence/MAINT-2026-12-27-FB01-PVC-STRIP/history-check.ts:59:45)
-    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
-    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
-    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
-
-Node.js v22.23.5
+PASS canonical (old 12/12): completed-set entry vs new record = changed
+PASS canonical: stored score kept 12/12 (never regraded)
+PASS canonical: in-progress resume sees fingerprint mismatch -> recovery
+PASS canonical: same score on old and new record (12/12)
+PASS canonical: saved answer IDs still fit the new record
+PASS partial (old 11/12): completed-set entry vs new record = changed
+PASS partial: stored score kept 11/12 (never regraded)
+PASS partial: in-progress resume sees fingerprint mismatch -> recovery
+PASS partial: same score on old and new record (11/12)
+PASS partial: saved answer IDs still fit the new record
+PASS exhaustive (per part, others keyed): 147/147 response sets score identically on old and new record (6 full-credit sets)
+PASS stored key unchanged [["opus26_case_refeeding_syndrome_01_q1",["A","B","C"]],["opus26_case_refeeding_syndrome_01_q2",["A"]],["opus26_case_refeeding_syndrome_01_q3",["A"]],["opus26_case_refeeding_syndrome_01_q4",["A","B","C","F"]],["opus26_case_refeeding_syndrome_01_q5",["A"]],["opus26_case_refeeding_syndrome_01_q6",[["1","o1"],["2","o1"]]]]
+PASS stored option/row/column ID order unchanged [["opus26_case_refeeding_syndrome_01_q1",["A","F","E","C","B","D"]],["opus26_case_refeeding_syndrome_01_q2",["A","D","B","C"]],["opus26_case_refeeding_syndrome_01_q3",["B","D","C","A"]],["opus26_case_refeeding_syndrome_01_q4",["F","B","C","D","A","E"]],["opus26_case_refeeding_syndrome_01_q5",["B","D","A","C"]],["opus26_case_refeeding_syndrome_01_q6",[["o1","o3","o2"],["o2","o3","o1"]]]]
+PASS new record canonical answer = 12/12
+ALL PASS

@@ -1,6 +1,8 @@
 import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
+import { validateBankObject, validateVisual } from "../../src/schema";
 import { rhythmClasses } from "../../src/schema";
-import { ECG_SCALE, largeBoxSec, pxPerSec, secondsToPx, smallBoxSec } from "../../src/visuals/primitives/graphPaper";
+import { ECG_SCALE, largeBoxSec, pxPerMv, pxPerSec, secondsToPx, smallBoxSec } from "../../src/visuals/primitives/graphPaper";
 import { renderRhythmStripSvg, rhythmStripModule, selfCheckRhythmStrip } from "../../src/visuals/kinds/rhythmStrip";
 import type { RhythmClass, RhythmStripVisual } from "../../src/types";
 import * as rhythmRenderer from "../../src/visuals/kinds/rhythmStrip";
@@ -194,14 +196,135 @@ for (const [rateBpm, ectopicCount] of [[75, 1], [70, 2], [64, 2]] as const) {
     assert(Math.abs(pvc.rSec - beats[index - 1].rSec - rrSec * 0.6) < 1e-9, "PVC must fire at 60% of the sinus R-R");
     assert(Math.abs(beats[index + 1].rSec - beats[index - 1].rSec - 2 * rrSec) < 1e-9, "PVC must be followed by a full compensatory pause");
   });
-  assert(selfCheckRhythmStrip(pvcSpec, questionWithMeta({})).length === 0, "valid PVC strip must pass selfCheck");
+  assert(rhythmStripModule.validate(pvcSpec).length === 0, "valid PVC strip must pass the kind validator");
 }
-assert(
-  selfCheckRhythmStrip({ kind: "rhythm_strip", rhythm: "pvc", rateBpm: 70, durationSec: 6, ectopicCount: 3 }, questionWithMeta({})).some(
-    (error) => error.code === "self_check_pvc_count_mismatch",
-  ),
-  "PVC selfCheck must reject a count the strip cannot show as isolated PVCs",
-);
+
+// FB01 #247 r2 (R1): count feasibility. 70/6/3 has no non-adjacent placement
+// under the end margin; 75/6/3 does (slots 1, 3, 5 -> PVCs at 1.23, 2.83, 4.43 s).
+const pvcCodes = (spec: Partial<RhythmStripVisual>) =>
+  rhythmStripModule.validate({ kind: "rhythm_strip", rhythm: "pvc", rateBpm: 75, durationSec: 6, ...spec } as RhythmStripVisual).map((error) => error.code);
+assert(pvcCodes({ rateBpm: 70, ectopicCount: 3 }).includes("self_check_pvc_count_mismatch"), "70/6/3 must be rejected (no isolated placement)");
+assert(pvcCodes({ rateBpm: 75, ectopicCount: 3 }).length === 0, "75/6/3 must render three isolated PVCs");
+{
+  const n = { kind: "rhythm_strip", rhythm: "pvc", rateBpm: 75, durationSec: 6, seed: 0, calibrationPulse: true, ectopicCount: 3 } as Parameters<typeof rhythmRenderer.buildIntrinsicBeats>[0];
+  const pvcTimes = rhythmRenderer.buildIntrinsicBeats(n, rhythmRenderer.buildRenderContext(n).rng).filter((beat) => beat.wide).map((beat) => beat.rSec.toFixed(3));
+  assert(JSON.stringify(pvcTimes) === JSON.stringify(["1.230", "2.830", "4.430"]), `75/6/3 PVC times ${pvcTimes}`);
+}
+// Exhaustive: the count check rejects exactly the specs with no feasible
+// non-adjacent placement (supported rates 20-120, durations 3-12 s, counts 1-3).
+{
+  let falseRejections = 0;
+  let falseAccepts = 0;
+  for (let rateBpm = 20; rateBpm <= rhythmRenderer.PVC_MAX_RATE_BPM; rateBpm += 1) {
+    for (let durationSec = 3; durationSec <= 12; durationSec += 1) {
+      const rrSec = 60 / rateBpm;
+      const eligible: number[] = [];
+      for (let slotSec = 0.75, index = 0; slotSec < durationSec + 0.3; slotSec += rrSec, index += 1) {
+        if (index >= 1 && slotSec + rrSec <= durationSec - 0.2) eligible.push(index);
+      }
+      // Max isolated (non-adjacent) PVCs from consecutive eligible slots.
+      const maxIsolated = Math.ceil(eligible.length / 2);
+      for (let count = 1; count <= 3; count += 1) {
+        const rejected = pvcCodes({ rateBpm, durationSec, ectopicCount: count }).includes("self_check_pvc_count_mismatch");
+        if (rejected && count <= maxIsolated) falseRejections += 1;
+        if (!rejected && count > maxIsolated) falseAccepts += 1;
+      }
+    }
+  }
+  assert(falseRejections === 0 && falseAccepts === 0, `PVC count feasibility: ${falseRejections} false rejections, ${falseAccepts} false accepts`);
+}
+
+// FB01 #247 r2 (R2): morphology guards, checked against the drawn polyline.
+const polylineMvAt = (svgText: string, timeSec: number) => {
+  const leftPadding = 72; // calibration pulse on
+  const baselineY = 18 + 150 / 2;
+  const points = svgText.match(/<polyline points="([^"]+)"/)![1].split(" ").map((pair) => pair.split(",").map(Number));
+  const x = leftPadding + secondsToPx(timeSec);
+  const nearest = points.reduce((best, point) => (Math.abs(point[0] - x) < Math.abs(best[0] - x) ? point : best));
+  return (baselineY - nearest[1]) / pxPerMv;
+};
+for (const spec of [
+  { kind: "rhythm_strip", rhythm: "pvc", rateBpm: 75, durationSec: 6, seed: 401 },
+  { kind: "rhythm_strip", rhythm: "pvc", rateBpm: 70, durationSec: 6, seed: 402, ectopicCount: 2 },
+  { kind: "rhythm_strip", rhythm: "pvc", rateBpm: 64, durationSec: 6, seed: 401, prSec: 0.16, qrsSec: 0.08, qtSec: 0.48, ectopicCount: 2 },
+  { kind: "rhythm_strip", rhythm: "pvc", rateBpm: 75, durationSec: 6, seed: 1, ectopicCount: 3 },
+] as RhythmStripVisual[]) {
+  const n = { durationSec: 6, seed: 0, calibrationPulse: true, ...spec } as Parameters<typeof rhythmRenderer.buildIntrinsicBeats>[0];
+  const beats = rhythmRenderer.buildIntrinsicBeats(n, rhythmRenderer.buildRenderContext(n).rng);
+  const drawn = renderRhythmStripSvg(spec);
+  beats.forEach((beat, index) => {
+    if (!beat.wide) return;
+    const label = `${spec.rateBpm} bpm PVC at ${beat.rSec.toFixed(2)} s`;
+    assert(polylineMvAt(drawn, beat.rSec) > 0.8, `${label}: drawn R must be tall and positive`);
+    assert(polylineMvAt(drawn, beat.tSec!) < -0.1, `${label}: drawn T must be negative (discordant)`);
+    // No P wave before the PVC: from the preceding sinus T peak to the PVC's
+    // QRS onset the drawn trace only falls (no new bump of 0.03 mV or more).
+    const windowStart = beats[index - 1].tSec!;
+    const windowEnd = beat.rSec - beat.qrsSec * 0.75;
+    let low = Number.POSITIVE_INFINITY;
+    let maxRise = 0;
+    for (let t = windowStart; t <= windowEnd; t += 0.004) {
+      const mv = polylineMvAt(drawn, t);
+      low = Math.min(low, mv);
+      maxRise = Math.max(maxRise, mv - low);
+    }
+    assert(maxRise < 0.03, `${label}: no P wave drawn before the PVC (rise ${maxRise.toFixed(3)} mV)`);
+    const next = beats[index + 1];
+    assert(polylineMvAt(drawn, next.pSec!) > 0.08, `${label}: next sinus P wave must stay visible`);
+    assert(polylineMvAt(drawn, beats[index - 1].tSec!) > 0.15, `${label}: preceding sinus T must stay upright`);
+  });
+}
+assert(pvcCodes({ rateBpm: 300, durationSec: 3, ectopicCount: 1 }).includes("pvc_rate_unsupported"), "300 bpm PVC strip must be rejected");
+assert(pvcCodes({ rateBpm: 168, ectopicCount: 1 }).includes("pvc_rate_unsupported"), "168 bpm PVC strip must be rejected");
+assert(pvcCodes({ rateBpm: 75, qrsSec: 0.24 }).includes("pvc_sinus_qrs_not_narrow"), "wide sinus QRS override must be rejected on a PVC strip");
+assert(pvcCodes({ rateBpm: 20, durationSec: 3, ectopicCount: 1 }).includes("self_check_pvc_count_mismatch"), "20 bpm, 3 s cannot show one PVC");
+// The sampled waveform checks themselves (used under the explicit ceiling).
+{
+  const above = { kind: "rhythm_strip", rhythm: "pvc", rateBpm: 168, durationSec: 6, seed: 0 } as RhythmStripVisual;
+  const codes = rhythmRenderer.pvcIntrinsicErrors(above).map((error) => error.code);
+  assert(codes.includes("pvc_discordant_t_lost") && codes.includes("pvc_next_p_obscured"), `168 bpm sampled checks: ${codes}`);
+  assert(rhythmRenderer.pvcIntrinsicErrors({ ...above, rateBpm: 300, durationSec: 3 }).some((error) => error.code === "pvc_discordant_t_lost"), "300 bpm sampled T check");
+}
+
+// FB01 #247 r2 (R3): every carrier runs the kind validator, so impossible
+// intrinsic PVC specs fail as a question visual, a rationale visual and a
+// case/stage exhibit, and a PVC strip cannot carry a pacer.
+{
+  const impossible = { kind: "rhythm_strip", rhythm: "pvc", rateBpm: 70, durationSec: 6, ectopicCount: 3 };
+  const withPacer = {
+    kind: "rhythm_strip",
+    rhythm: "pvc",
+    rateBpm: 75,
+    durationSec: 6,
+    pacer: { mode: "ventricular", setRateBpm: 60, spikeTimesSec: [1], capturedSpikeTimesSec: [1], finding: "capture" },
+  };
+  // Bank reasons carry the message, not the code.
+  const COUNT = "too short for the requested count";
+  for (const [carrier, spec, code] of [
+    ["question visual", impossible, COUNT],
+    ["question visual with pacer", withPacer, "cannot carry a pacer"],
+    ["rationale visual", impossible, COUNT],
+    ["rationale visual 20 bpm 3 s", { kind: "rhythm_strip", rhythm: "pvc", rateBpm: 20, durationSec: 3 }, COUNT],
+    ["case exhibit", impossible, COUNT],
+    ["stage exhibit", impossible, COUNT],
+  ] as const) {
+    const reasons: string[] = [];
+    validateVisual(spec, carrier, reasons, carrier.startsWith("question") ? { itemType: "multiple_choice", schemaVersion: "2.0", question: questionWithMeta({}) as never } : {});
+    assert(reasons.some((reason) => reason.includes(code)), `${carrier} must reject with ${code}: ${reasons.join("; ")}`);
+  }
+  const bankFiles = ["hard-cases-canonical.json", "visual-canonical.json"];
+  const banks = Object.fromEntries(bankFiles.map((file) => [file, JSON.parse(readFileSync(`banks/${file}`, "utf8"))]));
+  const hard = structuredClone(banks["hard-cases-canonical.json"]);
+  const caseQ = hard.questions.find((q: { caseStudy?: { exhibits?: unknown[]; stages?: unknown[] } }) => q.caseStudy?.exhibits?.length && q.caseStudy?.stages?.length);
+  caseQ.caseStudy.exhibits[0].visual = impossible;
+  caseQ.caseStudy.stages[0].exhibits[0].visual = impossible;
+  const visualBank = structuredClone(banks["visual-canonical.json"]);
+  visualBank.questions[0].rationale.visuals = [impossible];
+  const caseReasons = validateBankObject(hard).ok ? [] : (validateBankObject(hard) as { reasons: string[] }).reasons;
+  const rationaleReasons = validateBankObject(visualBank).ok ? [] : (validateBankObject(visualBank) as { reasons: string[] }).reasons;
+  assert(caseReasons.join("\n").includes(`caseStudy.exhibits[0].visual.ectopicCount renders`) && caseReasons.join("\n").includes(`caseStudy.stages[0].exhibits[0].visual.ectopicCount renders`), `case + stage exhibits must both reject: ${caseReasons.slice(0, 4).join("; ")}`);
+  assert(rationaleReasons.some((reason) => reason.includes("rationale.visuals[0]") && reason.includes(COUNT)), `bank rationale visual must reject: ${rationaleReasons.slice(0, 4).join("; ")}`);
+}
 
 runMobitzWaveformTests(rhythmRenderer);
 console.log("rhythm-strip tests passed");
