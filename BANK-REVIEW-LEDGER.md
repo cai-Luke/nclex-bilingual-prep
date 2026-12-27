@@ -7246,3 +7246,13 @@ Patch: [gpt r2](scripts/patches/2026-12-25-fb01-s28-ppe-r2-gpt.ts), 1 op, genera
 - s27 Q13, Q16 (timing-cue-removed variant), Q19, Q22, Q33, Q50: six gpt records, 50 leaves.
 
 **Patch:** [gpt](scripts/patches/2026-12-27-fb01-cue-s27-gpt.ts). **Evidence:** `docs/evidence/MAINT-2026-12-27-FB01-CUE-S27/`.
+
+## MAINT-2026-12-27-FB01-CUE-REST: cue-rule repairs without reviewer wording (held queue A5, A6, B1)
+
+**Date:** 2026-12-27. **Base:** `604054b50c32ad17529adc5f7d6183faaca1160a`. **Producer:** Claude; all text new. **Authority:** Luke's held-item disposition #16 (cue rule), 2026-12-27, which names queue A5/A6/B1 and asks for a non-Claude check one item at a time. Draft only: needs a non-Claude exact-head review per record and Luke's merge clearance. Keys unchanged.
+
+- gemini_b7_10 (s29 Q39), gpt_u6_matrix_cloze_2026_06_09_cloze_theophylline_toxicity_16 (s29 Q17), gpt_format15_transfusion_anaphylaxis_cues_highlight (s29 Q25), gpt_stroke_2026_06_16_case_acute_ischemic_stroke_warfarin_01_bowtie (s21 Q52), gpt_case_gbs_respiratory_compromise_01_bowtie (s22 Q23).
+
+**Patches:** [gemini](scripts/patches/2026-12-27-fb01-cue-rest-gemini.ts), [gpt](scripts/patches/2026-12-27-fb01-cue-rest-gpt.ts), [hard-cases](scripts/patches/2026-12-27-fb01-cue-rest-hard-cases.ts). **Evidence:** `docs/evidence/MAINT-2026-12-27-FB01-CUE-REST/`.
+
+**r2 (2026-12-27, Astra Pro RETURN at `b943262`).** Reviewer's exact EN/ZH: Q17 D1 feedback (no unsafe allergy exclusion), Q52 stem facts (timing, alertness, hypertension, actual nicardipine order) with drug-name echo removed from A2/P1, Q23 GBS name removed from the steroid distractor and the three condition explanations rewritten, plus the recommended feedback clarifications. Q39 and Q25 accepted and untouched. Patches [gpt r2](scripts/patches/2026-12-27-fb01-cue-rest-r2-gpt.ts), [hard-cases r2](scripts/patches/2026-12-27-fb01-cue-rest-r2-hard-cases.ts). History ALL PASS.
