@@ -7152,3 +7152,16 @@ Patch: [gpt r2](scripts/patches/2026-12-25-fb01-s28-ppe-r2-gpt.ts), 1 op, genera
 **Patches:** [gemini](scripts/patches/2026-12-27-fb01-held-facts-gemini.ts), [gpt](scripts/patches/2026-12-27-fb01-held-facts-gpt.ts). **Evidence:** `docs/evidence/MAINT-2026-12-27-FB01-HELD-FACTS/` (6 records, 58 leaves, ID order unchanged, no key changes; exhaustive history ALL PASS; 6 fingerprints change; local gate GATE_RC=0).
 
 **r2 (2026-12-27, Astra Pro RETURN at `def19e7`).** Reviewer's exact EN/ZH: heparin final question and byChoice E (aPTT 130 s kept); COPD stem sentence three and rationale.correct. Other four records accepted unchanged; keys unchanged. Patches [gemini r2](scripts/patches/2026-12-27-fb01-held-facts-r2-gemini.ts), [gpt r2](scripts/patches/2026-12-27-fb01-held-facts-r2-gpt.ts). History ALL PASS (891/891 complete response sets identical); README's generator description corrected.
+
+## MAINT-2026-12-27-FB01-HELD-REDESIGN: held-item owner dispositions, batch 3 (redesigns, new wording)
+
+**Date:** 2026-12-27. **Base:** `604054b50c32ad17529adc5f7d6183faaca1160a`. **Producer:** Claude; learner-facing text is NEW Claude wording except the gap_50_bcc_12 stem and option A (Workasaurus S21 A12/B4) and the gap_50_mc_13 route-neutral ZH clause (GPT Pro W9 A4). **Authority:** Luke's held-item dispositions #8, #15 A and #18, 2026-12-27 (project chat; summarized in project memory `held-items-walkthrough.md`). Draft only: needs a non-Claude exact-head clinical and bilingual review and Luke's merge clearance.
+
+- gen_sic_batch1_07 (s26 Q23): redesigned around compromised circulation in a wrist restraint; option IDs and key A kept.
+- gen_psi_batch1_7 (s31 Q59): mutism added; dropdown 2 o1 "positive" -> "psychomotor"; keys kept; rationale notes the older label.
+- gap_50_bcc_12: fill_in_blank -> multiple_choice protocol application, key A.
+- gap_50_mc_13: fill_in_blank -> multiple_choice wrong-dose response, key A (assess first).
+
+**Patch:** [gemini](scripts/patches/2026-12-27-fb01-held-redesign-gemini.ts). **Evidence:** `docs/evidence/MAINT-2026-12-27-FB01-HELD-REDESIGN/` (4 records, 58 leaves; two intended type/key conversions; history check exhaustive PASS on the two key-preserving records, designed recovery on all four; census regenerated; producer-local gate GATE_RC=0, which omitted several workflow steps; GitHub CI failed at 56007ff on test:numeric-fib and passed at the CI-fix head 19ac54e).
+
+**r2 (2026-12-27, Astra Pro RETURN `PR242_RETURN_56007ff3`; exact reviewer EN/ZH, patch [gemini r2](scripts/patches/2026-12-27-fb01-held-redesign-r2-gemini.ts), 11 ops).** R1 restraint (stem, option A, rationale.correct, strategy; byChoice A ZH 有助于保障解除约束时的安全), R2 catatonia (stem, clozeStem, rationale.correct, glossary defZh), R3 bladder scan (stem, option A, rationale.correct, byChoice A/B). Keys, orders and maxima unchanged; wrong dose accepted as is. Legacy numeric browser fixture regenerated with c9c00cb code on unchanged gap_50_sic_11 ("5,00") in place of the converted gap_50_bcc_12. Evidence: conversion-aware history ALL PASS; learner captures pre/post for all four; observed recovery for an old in-flight set. Producer-local checks: every workflow step plus extras; GitHub CI is recorded on the PR.

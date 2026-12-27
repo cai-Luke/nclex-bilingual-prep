@@ -1,8 +1,11 @@
 // Saved numeric answers keep their recorded outcome after the strict parser lands.
 //
 // Fixture `fixtures/numeric-legacy-c9c00cb.json` was produced by the c9c00cb app code
-// (old parseFloat grader): "12xyz" on gen_psi_batch2_05 and "3,00" on gap_50_bcc_12 were
-// both recorded as full marks. This test loads them into a served build of the new code
+// (old parseFloat grader): "12xyz" on gen_psi_batch2_05 and "5,00" on gap_50_sic_11 were
+// both recorded as full marks. Regenerate with `docs/evidence/MAINT-2026-12-27-FB01-HELD-REDESIGN/numeric-legacy-fixture-gen.ts`, run
+// from a c9c00cb worktree. (FB01 #242 r2: the second item was gap_50_bcc_12 with "3,00"
+// until that record became multiple choice; gap_50_sic_11 is an unchanged numeric item whose
+// old grader also credited the comma form, so the test keeps the same coverage.) This test loads them into a served build of the new code
 // and checks what a learner sees:
 //   1. Completed-set review shows the recorded full marks, with the saved answers.
 //   2. An in-flight set resumes with the submitted item still showing its recorded result.
@@ -27,7 +30,7 @@ const bank = new Map(
 for (const [id, fingerprint] of Object.entries(seed.active.fingerprints)) {
   assert.equal(questionFingerprint(bank.get(id)), fingerprint, `${id} changed since the c9c00cb fixture; regenerate it`);
 }
-assert.deepEqual(seed.results, { gen_psi_batch2_05: true, gap_50_bcc_12: true }, "fixture must hold old full-credit records");
+assert.deepEqual(seed.results, { gen_psi_batch2_05: true, gap_50_sic_11: true }, "fixture must hold old full-credit records");
 
 const browser = await chromium.launch();
 let checks = 0;
@@ -60,7 +63,7 @@ try {
   assert.match(review, /2 of 2 points/, "completed points keep the recorded score");
   assert.equal(await page.locator(".summary-review-body .question-card").count(), 2, "both saved items open");
   const values = await page.locator(".summary-review-body .question-card input").evaluateAll((els) => els.map((el) => el.value));
-  assert.deepEqual(values.sort(), ["12xyz", "3,00"].sort(), "saved answers are shown as submitted");
+  assert.deepEqual(values.sort(), ["12xyz", "5,00"].sort(), "saved answers are shown as submitted");
   assert.equal(
     await page.locator(".summary-review-body").getByText(/Not fully correct|0 of 1/).count(),
     0,
@@ -82,11 +85,11 @@ try {
   // 3. A new submission in the same resumed set uses the strict parser.
   await page.getByRole("button", { name: /^Next$/ }).first().click();
   const next = page.locator(".question-card").first();
-  await next.locator("input").first().fill("3,00");
+  await next.locator("input").first().fill("5,00");
   await page.getByRole("button", { name: /Submit/ }).first().click();
   await page.waitForTimeout(300);
   const fresh = await page.locator("main").innerText();
-  assert.match(fresh, /Not fully correct/, "a new '3,00' submission is not credited");
+  assert.match(fresh, /Not fully correct/, "a new '5,00' submission is not credited");
   checks += 1;
 
   assert.deepEqual(errors, [], "page errors");

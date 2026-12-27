@@ -2,8 +2,8 @@
 
 # NCLEX Bank Census
 
-Generated: 2026-12-27T14:19:32.545Z
-Input Git SHA: 11457ab2d069d81deca6efefd66685cb0fdbd9a2
+Generated: 2026-12-27T14:22:05.127Z
+Input Git SHA: 8cf84dcccbf78c35e9af05fd8c3fa02fdc4a2210
 
 ## Session-Unit Inventory and Delivery Capacity
 
@@ -60,12 +60,12 @@ Population basis: top-level delivery units. Category, topic, item-type, and diff
 - case_study: 145
 - bowtie: 164
 - ordered_response: 180
+- fill_in_blank: 195
 - highlight: 195
-- fill_in_blank: 197
 - dropdown_cloze: 199
 - matrix: 200
 - select_all: 227
-- multiple_choice: 459
+- multiple_choice: 461
 
 `case_study` is a delivery container here, not a scored item type.
 
@@ -297,12 +297,12 @@ Population basis: standalone top-level questions plus embedded case-study questi
 
 - bowtie: 164
 - highlight: 217
-- fill_in_blank: 223
+- fill_in_blank: 221
 - ordered_response: 233
 - dropdown_cloze: 290
 - matrix: 344
 - select_all: 386
-- multiple_choice: 695
+- multiple_choice: 697
 
 ### Scored-Leaf Difficulty Distribution
 
@@ -333,20 +333,21 @@ Over-served categories:
 Under-served scored item types:
 - bowtie: 164
 - highlight: 217
-- fill_in_blank: 223
+- fill_in_blank: 221
 - ordered_response: 233
 - dropdown_cloze: 290
 
 ### Prompt Parameters
 
 PRIORITIZE_TOPICS:
+- Legal & Ethical Principles — add: fill_in_blank
 - Intrapartum Fetal Monitoring — add: ordered_response
 - Electroconvulsive Therapy (ECT) — add: ordered_response
 - ABG & Acid-Base Interpretation — add: select_all
 - Management of Care (381 vs target 459)
 - bowtie (164 vs target 319.0)
 - highlight (217 vs target 319.0)
-- fill_in_blank (223 vs target 319.0)
+- fill_in_blank (221 vs target 319.0)
 - ordered_response (233 vs target 319.0)
 - dropdown_cloze (290 vs target 319.0)
 - IV Fluid Calculations
@@ -366,7 +367,6 @@ AVOID_TOPICS:
 - Medication Safety & Admin (126)
 - Cardiovascular Disorders (113)
 - Prioritization & Delegation (107)
-- Legal & Ethical Principles (86)
 - Laboratory & Diagnostic Tests (84)
 - Patient & Environment Safety (83)
 - Adult Health & Wellness (80)
