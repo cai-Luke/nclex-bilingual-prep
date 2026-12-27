@@ -7121,3 +7121,12 @@ Patch: [gpt r2](scripts/patches/2026-12-25-fb01-s28-ppe-r2-gpt.ts), 1 op, genera
 **Unchanged:** all keys, IDs and their order; acceptable-answer lists; point totals; categories and topics. No grader, renderer or schema change.
 
 **Evidence:** `docs/evidence/MAINT-2026-12-26-FB01-S23-TEXT/`. Field delta vs base: exactly the 40 manifest lane-L leaves on 5 records, text only. History check ALL PASS, exhaustive on every record; 2 fingerprints change (Q5, Q50), each to Astra's predicted value. Captures (`cap-*.png`): Five post-submit Preview Lab captures show four responses consistent with the key. Q16 used Keep this order (stored A,C,E,B,D, scored 0/1) and shows the revised ISBAR strategy in both languages. The capture script attempts Chinese reveal and checks samples of up to 28 characters from each changed non-glossary leaf. The producer reports 39/39 samples found. Full wording and glossary values were verified in the bank JSON. The sticky bar obscures portions of some captures. Full gate GATE_RC=0; audit output identical to base.
+
+## MAINT-2026-12-27-FB01-TOPIC-MOVES: FB01 topic moves and two new topics
+
+**Date:** 2026-12-27. **Base:** `604054b50c32ad17529adc5f7d6183faaca1160a`. **Producer:** Claude. **Authority:** Luke's #20 housekeeping approval, 2026-12-27 (closest existing topic; new topic only where nothing fits). Draft only: needs a non-Claude exact-head review and Luke's merge clearance. Metadata only; census regenerated.
+
+- New STRICT topics: Eye & Sensory Disorders (Physiological Adaptation); Anticonvulsant & Neurological Medications (Pharmacological and Parenteral Therapies).
+- 48 records retagged; full list with the finding for each in the evidence README.
+
+**Patches:** `scripts/patches/2026-12-27-fb01-topic-moves-*.ts`. **Evidence:** `docs/evidence/MAINT-2026-12-27-FB01-TOPIC-MOVES/`.
