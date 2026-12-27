@@ -717,7 +717,7 @@
       "ngnSkill": "take_action",
       "stem": {
         "en": "A nurse receives a telephone call at the nursing station from an individual claiming to be the sibling of a newly admitted client. The caller asks for details about the client's current medical status and treatment plan. Which action should the nurse take first?",
-        "zh": "护士在护士站接到电话，来电者声称是新入院患者的兄弟。来电者询问有关患者当前医疗状况和治疗计划的详细信息。护士首先应采取哪项行动？"
+        "zh": "护士在护士站接到电话，来电者自称是新入院患者的兄弟姐妹，询问患者目前病情和治疗计划的详细信息。护士首先应采取哪项行动？"
       },
       "options": [
         {
@@ -727,13 +727,13 @@
         },
         {
           "id": "D",
-          "en": "Inform the caller that no information can be shared without the client's consent.",
-          "zh": "告知来电者，未经患者同意，不得分享任何信息。"
+          "en": "Explain that you must first check what information you may share with the caller.",
+          "zh": "告知来电者，需先核实可以向其提供哪些信息。"
         },
         {
           "id": "B",
           "en": "Provide the requested information after confirming the caller's sibling relationship.",
-          "zh": "在确认来电者的兄弟关系后，提供所请求的信息。"
+          "zh": "确认来电者与患者是兄弟姐妹后，提供其所询问的信息。"
         },
         {
           "id": "C",
@@ -746,35 +746,35 @@
       ],
       "rationale": {
         "correct": {
-          "en": "Under HIPAA and professional nursing standards, a client's medical information is confidential. The nurse cannot confirm admission or share any health information with anyone, including family members, without the client's explicit consent or a verification code/password established by the facility and the client.",
-          "zh": "根据 HIPAA 和专业护理标准，患者的医疗信息是保密的。未经患者明确同意或出示医院和患者制定的验证码/密码，护士不能向任何人（包括家属）确认患者入院或分享任何健康信息。"
+          "en": "Check the client's preferences and follow facility privacy procedures before discussing details. HIPAA may permit sharing information directly relevant to a family member's involvement in care if the client agrees or has an opportunity to object and does not object. If the client is absent or cannot be consulted because of incapacity or an emergency, use professional judgment to decide whether sharing relevant information is in the client’s best interests. A facility directory may permit a location or general condition update for someone asking by name, subject to the client's restrictions. It does not authorize treatment details.",
+          "zh": "讨论具体病情前，应核实患者的意愿并遵循机构的隐私保护流程。若患者同意，或有机会反对但未反对，HIPAA 可允许向参与照护的家属提供与其照护职责直接相关的信息。若患者不在场，或因缺乏决策能力或紧急情况无法征询其意见，应运用专业判断，决定披露相关信息是否符合患者的最佳利益。对于指名询问患者的人，在遵守患者所设限制的前提下，可按医院名录规定告知患者所在位置或大致情况。名录规定不允许提供具体治疗信息。"
         },
         "byChoice": [
           {
             "refId": "B",
-            "en": "Confirming the sibling relationship is insufficient because the client has not consented to share information with them.",
-            "zh": "确认兄弟关系是不够的，因为患者尚未同意与他们分享信息。"
+            "en": "Being a sibling alone does not establish permission to receive the requested treatment details.",
+            "zh": "仅凭兄弟姐妹关系，不能确定来电者可以获知所询问的治疗细节。"
           },
           {
             "refId": "D",
-            "en": "Stating that information cannot be shared without consent maintains confidentiality and complies with privacy regulations.",
-            "zh": "声明未经同意不得共享信息维护了机密性，并符合隐私法规。"
+            "en": "This response protects privacy while the nurse checks whether any disclosure is appropriate.",
+            "zh": "这样回应可在护士核实能否披露信息的同时保护患者隐私。"
           },
           {
             "refId": "C",
-            "en": "Transferring the call to the client's room indirectly confirms the client is admitted to the hospital, which is a breach of privacy.",
-            "zh": "将电话转接到患者的房间间接确认了患者已入院，这侵犯了隐私。"
+            "en": "A transfer could reveal the client's presence before the nurse has checked whether that is permitted.",
+            "zh": "未先核实能否告知患者在院，转接电话可能会透露这一信息。"
           },
           {
             "refId": "A",
-            "en": "Referring the caller to the provider is incorrect, as the provider is also bound by confidentiality and cannot share information without consent.",
-            "zh": "将来电者转介给医生是不正确的，因为医生同样受保密义务约束，未经同意亦不能分享信息。"
+            "en": "A referral alone does not establish what the provider may disclose.",
+            "zh": "仅将来电者转介给医务人员，无法确定后者可以披露哪些信息。"
           }
         ]
       },
       "testTakingStrategy": {
-        "en": "Always protect client confidentiality. Unless the client has explicitly authorized disclosure (e.g., using a disclosure code), do not share any details or confirm their hospital presence.",
-        "zh": "始终保护患者隐私。除非患者已明确授权披露（例如，使用披露代码），否则不要分享任何细节或确认其在院情况。"
+        "en": "Identify what the caller wants to know and what may be shared. Distinguish a directory inquiry from a request for treatment details.",
+        "zh": "先明确来电者想了解什么以及可以提供哪些信息。区分住院名录查询与询问具体治疗信息。"
       },
       "glossary": [
         {
@@ -1059,74 +1059,71 @@
     },
     {
       "id": "gemini_jun05_a_or_chest_tube_disconnection_13",
-      "itemType": "ordered_response",
+      "itemType": "multiple_choice",
       "category": "Reduction of Risk Potential",
       "topic": "Procedural Complications & Dialysis",
       "difficulty": "medium",
       "ngnSkill": "take_action",
       "stem": {
-        "en": "A client with a left pneumothorax has a chest tube connected to a closed water-seal drainage system. While turning the client, the chest tube accidentally becomes disconnected from the drainage tubing. Place the nursing actions in the correct sequential order.",
-        "zh": "一名左侧气胸患者留置有连接在密闭式水封瓶引流系统上的胸腔引流管。在协助患者翻身时，胸腔引流管意外与引流管路脱开。请按正确的顺序排列护理操作。"
+        "en": "A client's chest tube remains in the pleural space but has disconnected from the drainage tubing. Help has been summoned. Immediate safe reconnection is unavailable, and the unit's emergency procedure permits a temporary water seal. Which action should the nurse take to reestablish the seal while a replacement system is prepared?",
+        "zh": "患者的胸腔引流管仍位于胸膜腔内，但已与引流系统管路脱开。护士已呼叫协助，目前无法立即安全地重新连接，且本科室应急流程允许建立临时水封。在准备新的引流系统期间，护士应采取哪项措施重新建立水封？"
       },
       "options": [
         {
+          "id": "C",
+          "en": "Cover the open end of the chest tube with a dry sterile gauze dressing",
+          "zh": "用干燥的无菌纱布覆盖胸腔引流管的开放端"
+        },
+        {
           "id": "A",
-          "en": "Immerse the distal end of the chest tube in a bottle of sterile water.",
-          "zh": "将胸腔引流管的远端浸入一瓶无菌水中。"
+          "en": "Immerse the open end of the patient-side chest tube below the surface of sterile water to the depth specified by the emergency procedure",
+          "zh": "按照应急流程规定的深度，将患者侧胸腔引流管的开放端浸入无菌水液面以下"
         },
         {
           "id": "D",
-          "en": "Obtain and set up a new sterile chest drainage system.",
-          "zh": "获取并组装一套新的无菌胸腔引流系统。"
+          "en": "Ask the client to hold their breath until the replacement system is connected",
+          "zh": "让患者屏住呼吸，直到新的引流系统连接好"
         },
         {
           "id": "B",
-          "en": "Assess the client's breath sounds and respiratory effort.",
-          "zh": "评估患者的呼吸音和呼吸努力程度。"
-        },
-        {
-          "id": "C",
-          "en": "Notify the healthcare provider of the event.",
-          "zh": "将该事件通知医疗服务提供者。"
+          "en": "Clamp the chest tube close to the chest wall until the replacement system is connected",
+          "zh": "在新的引流系统连接好之前，在靠近胸壁处夹闭胸腔引流管"
         }
       ],
       "correct": [
-        "A",
-        "B",
-        "C",
-        "D"
+        "A"
       ],
       "rationale": {
         "correct": {
-          "en": "The immediate priority when a chest tube disconnects from its system is to submerge the distal end in 2 cm of sterile water. This acts as a temporary water seal and prevents air from rushing back into the pleural space, causing a tension pneumothorax. Next, the nurse should immediately assess the client's respiratory status. Following assessment, the provider should be notified, and finally, a new sterile drainage system should be prepared and connected.",
-          "zh": "当胸腔引流管与系统断开时，首要任务是立即将引流管的远端浸入 2 厘米深的无菌水中。这起到临时水封的作用，可防止空气涌回胸膜腔，引发张力性气胸。接下来，护士应立即评估患者的呼吸状况。评估后，应通知医生，最后，准备并连接新的无菌引流系统。"
+          "en": "Immerse the open end of the patient-side chest tube in sterile water to the depth specified by the unit’s emergency procedure. Keep the tube opening submerged and the container vented. The temporary water seal allows air and fluid to drain while keeping outside air out of the pleural space. Too little immersion can compromise the seal. Excessive depth can impede air escape. While a team member prepares the replacement system, promptly assess breathing and breath sounds and ensure the provider is notified. Restore closed drainage as soon as possible. Avoid prolonged clamping because trapping air from an ongoing leak can cause a tension pneumothorax.",
+          "zh": "按本科室应急流程规定的深度，将患者侧胸腔引流管的开放端浸入无菌水中。保持管口在液面下，并确保容器排气通畅。临时水封可让胸膜腔内的气体和液体排出，同时阻止外界空气进入胸膜腔。浸入过浅可能使水封失效，过深则可能阻碍排气。在团队成员准备新引流系统的同时，及时评估患者的呼吸情况和呼吸音，并确保已通知医生。尽快恢复密闭引流。应避免长时间夹闭引流管。若持续漏入胸膜腔的气体无法排出，可能引起张力性气胸。"
         },
         "byChoice": [
           {
             "refId": "A",
-            "en": "Immersing the tube in sterile water is the immediate safety priority to establish a temporary water seal and prevent atmospheric air from entering the pleural cavity.",
-            "zh": "将引流管浸入无菌水中是首要的安全优先级，以建立临时水封并防止外界空气进入胸膜腔。"
+            "en": "A temporary water seal lets air escape but stops outside air from entering the pleural space until drainage is restored.",
+            "zh": "临时水封可让空气排出，同时阻止外界空气进入胸膜腔，直到恢复引流。"
           },
           {
             "refId": "B",
-            "en": "Assessing the client's clinical status is the second step to determine if the client is experiencing acute respiratory distress or pneumothorax re-accumulation.",
-            "zh": "评估患者的临床状况是第二步，以确定患者是否正在经历急性呼吸困难或气胸复发。"
+            "en": "Clamping traps air that is still leaking into the pleural space and can cause a tension pneumothorax; it is not a routine way to bridge a disconnection.",
+            "zh": "夹闭会使仍在漏入胸膜腔的空气无法排出，可能引起张力性气胸；不能作为处理脱开的常规过渡方法。"
           },
           {
             "refId": "C",
-            "en": "Notifying the healthcare provider must happen once the patient's immediate safety is secured and initial assessment is completed.",
-            "zh": "一旦保障了患者的直接安全并完成了初步评估，就必须通知医疗服务提供者。"
+            "en": "Gauze does not form a one-way seal, so it neither keeps outside air out reliably nor lets trapped air escape safely.",
+            "zh": "纱布无法形成单向密封，既不能可靠阻止外界空气进入，也不能让积聚的空气安全排出。"
           },
           {
             "refId": "D",
-            "en": "Obtaining and connecting a new sterile drainage system is a corrective step performed after the client's condition has been stabilized and assessed.",
-            "zh": "获取并连接新的无菌引流系统是在患者情况稳定并经评估后进行的纠正性步骤。"
+            "en": "Breath-holding cannot be sustained and does not create a seal; the tube needs a water seal now.",
+            "zh": "屏气无法持续，也不能形成密封；引流管需要立即建立水封。"
           }
         ]
       },
       "testTakingStrategy": {
-        "en": "Remember the hierarchy of interventions. Creating a temporary water seal (submerging in sterile water) prevents immediate life-threatening injury and must be performed before assessment and notification.",
-        "zh": "记住干预措施的层级关系。建立临时水封（浸入无菌水中）可防止即刻危及生命的伤害，必须在评估和通知之前进行。"
+        "en": "For a disconnected chest tube, think \"keep air out, let air escape\": a temporary water seal does both, while clamping and occlusive covers can trap air.",
+        "zh": "胸腔引流管脱开时，记住“阻止空气进入、让空气排出”：临时水封两者兼顾，而夹闭或封闭覆盖可能使空气积聚。"
       },
       "glossary": [
         {
@@ -3571,7 +3568,7 @@
       "ngnSkill": "take_action",
       "stem": {
         "en": "The nurse is caring for a client with obsessive-compulsive disorder (OCD) who has a ritual of washing hands for 15 minutes before every meal. Which interventions should the nurse include in the client's care plan? Select all that apply.",
-        "zh": "护士正在护理一名患有强迫症（OCD）的患者，该患者习惯在每餐前洗手 15 分钟。护士应在患者的护理计划中纳入哪些干预措施？选择所有适用项。"
+        "zh": "护士正在护理一名强迫症（OCD）患者。该患者有每餐前持续洗手 15 分钟的强迫性仪式行为。护士应将哪些干预措施纳入护理计划？请选择所有适用项。"
       },
       "options": [
         {
@@ -3581,8 +3578,8 @@
         },
         {
           "id": "B",
-          "en": "Allow the client sufficient time for the ritual early in the treatment.",
-          "zh": "在治疗初期，为患者的仪式保留足够的时间。"
+          "en": "Initially assess the ritual's duration and its effect on daily activities, and agree on a treatment plan with the client.",
+          "zh": "治疗初期，评估仪式行为的持续时间及其对日常活动的影响，并与患者共同商定治疗计划。"
         },
         {
           "id": "C",
@@ -3592,12 +3589,12 @@
         {
           "id": "A",
           "en": "Prevent the client from performing the handwashing ritual immediately upon admission.",
-          "zh": "在入院时立即强行阻止患者进行洗手仪式。"
+          "zh": "患者一入院就阻止其进行洗手仪式。"
         },
         {
           "id": "D",
-          "en": "Gradually limit the time allowed for the ritualistic behavior in collaboration with the client.",
-          "zh": "与患者合作，逐步限制允许进行仪式性行为的时间。"
+          "en": "Collaborate with the client and treatment team to gradually reduce ritual time as part of the treatment plan.",
+          "zh": "按照治疗计划，与患者和治疗团队合作，逐步缩短仪式行为的时间。"
         }
       ],
       "correct": [
@@ -3608,19 +3605,19 @@
       ],
       "rationale": {
         "correct": {
-          "en": "Initially, preventing rituals causes severe panic and escalation of anxiety, so the nurse should allow time for the ritual early in treatment. The goal is to gradually limit the time while teaching coping skills and identifying triggers. Gradually reducing the time is a key component of systematic desensitization.",
-          "zh": "最初强行阻止仪式会引起严重的恐慌和焦虑加剧，因此护士在治疗初期应允许仪式时间。目标是逐步限制时间，同时教授应对技巧并识别诱因。逐步减少时间是系统脱敏疗法的关键组成部分。"
+          "en": "Identify triggers and assess how compulsions interfere with daily life. Work collaboratively on gradual changes and coping strategies. Exposure and response prevention (ERP) involves planned exposure to triggers while helping the client resist compulsions. Abruptly imposing an unplanned prohibition can increase distress. Not forcing an early stop is different from encouraging the ritual: early in treatment the nurse tolerates it while assessment and the agreed plan are established, without reinforcing it.",
+          "zh": "应识别诱因，评估强迫行为对日常生活的影响，并与患者合作，逐步调整行为和学习应对方法。暴露与反应预防（ERP）是指有计划地接触诱发强迫症状的情境，同时帮助患者抵制实施强迫行为的冲动。未经计划就突然禁止仪式行为可能加重患者的痛苦。治疗初期不强制中止仪式行为并不等于鼓励这种行为：在完成评估和共同制定计划的过程中，护士容许其进行，但不予强化。"
         },
         "byChoice": [
           {
             "refId": "A",
-            "en": "Abruptly stopping rituals will cause overwhelming anxiety and may damage the therapeutic relationship.",
-            "zh": "突然停止仪式会导致极度焦虑，并可能破坏治疗关系。"
+            "en": "An abrupt, unilateral prohibition can increase distress and undermine collaboration.",
+            "zh": "突然单方面禁止仪式行为可能加重患者的痛苦，并影响治疗合作。"
           },
           {
             "refId": "B",
-            "en": "Allowing the ritual early in treatment maintains safety and prevents panic, providing a baseline for therapy.",
-            "zh": "在治疗初期允许仪式进行可维持安全并防止恐慌，为治疗提供基础。"
+            "en": "Baseline assessment and collaborative planning help establish individualized treatment goals.",
+            "zh": "基线评估和共同制定计划有助于确立个体化治疗目标。"
           },
           {
             "refId": "C",
@@ -3629,19 +3626,19 @@
           },
           {
             "refId": "D",
-            "en": "Gradually contracting with the client to limit ritual time helps build confidence and adaptive control.",
-            "zh": "逐步与患者达成协议以限制仪式时间有助于建立信心和适应性控制。"
+            "en": "Agreed reductions can support treatment goals. ERP also requires planned exposure and response prevention.",
+            "zh": "双方商定的逐步减少措施有助于实现治疗目标。ERP 还包括有计划的暴露和反应预防。"
           },
           {
             "refId": "E",
-            "en": "Teaching alternative relaxation methods provides the client with healthier tools to manage anxiety without rituals.",
-            "zh": "教授替代性放松方法可为患者提供更健康的工具来管理焦虑，而无需依赖仪式。"
+            "en": "Coping skills may support distress tolerance without becoming substitute rituals.",
+            "zh": "应对技巧可帮助患者耐受痛苦，同时应避免其演变为新的仪式行为。"
           }
         ]
       },
       "testTakingStrategy": {
-        "en": "Avoid extreme, sudden clinical actions. Preventing a ritual immediately is too abrupt and harmful. Choose options that reflect gradual limits, collaboration, and teaching replacement coping mechanisms.",
-        "zh": "避免极端的、突然的临床行动。立即强行阻止仪式太突然且有害。选择反映逐步限制、合作和教授替代应对机制的选项。"
+        "en": "Favor collaborative assessment and planned treatment. Distinguish supportive care from reinforcing compulsions.",
+        "zh": "优先选择共同评估和有计划的治疗措施，并区分支持性护理与强化强迫行为。"
       },
       "glossary": [
         {
@@ -4214,8 +4211,8 @@
       "difficulty": "medium",
       "ngnSkill": "take_action",
       "stem": {
-        "en": "The nurse is caring for a client who is postoperative day 1 following a total hip arthroplasty using a posterior approach. For each nursing intervention, specify whether the action is indicated (appropriate) or contraindicated (harmful) for this client's care.",
-        "zh": "护士正在护理一名全髋关节置换术（后侧入路）术后第1天的患者。对于以下每项护理措施，请选择该操作对该患者的护理是属于“适应证”（合适）还是“禁忌证”（有害）。"
+        "en": "On day 1 after posterior total hip arthroplasty, a client is following prescribed posterior hip precautions and has no swallowing restrictions. Classify each action as indicated or contraindicated under these precautions.",
+        "zh": "患者行后侧入路全髋关节置换术后第 1 天，医嘱要求遵循常规后侧入路髋关节防脱位注意事项，患者无吞咽方面的限制。请将各项护理措施归为“适宜”或“禁忌”。"
       },
       "matrix": {
         "rows": [
@@ -4236,8 +4233,8 @@
           },
           {
             "id": "r4",
-            "en": "Keep the head of the bed elevated at 45 to 60 degrees during meals.",
-            "zh": "进餐时将床头抬高 45 至 60 度。"
+            "en": "Raise the head of the bed to 45 to 60 degrees for meals, supporting the trunk with the hips flexed to 60 degrees.",
+            "zh": "进餐时将床头抬高 45 至 60 度，支撑躯干，保持屈髋 60 度。"
           },
           {
             "id": "r5",
@@ -4293,8 +4290,8 @@
       ],
       "rationale": {
         "correct": {
-          "en": "To prevent dislocation after a posterior-approach total hip arthroplasty, the client must avoid hip flexion >90 degrees, adduction (crossing midline), and internal rotation. Placing an abduction wedge and using a raised toilet seat prevent adduction and flexion. Elevating the head of bed to 45-60 degrees is safe because it is <90 degrees. Bending forward to tie shoes and crossing legs violate these precautions and are contraindicated.",
-          "zh": "为了预防全髋关节置换术（后侧入路）术后的关节脱位，患者必须避免髋关节屈曲超过90度、内收（交叉过中线）和内旋。放置外展楔和使用加高座便器可防止内收和过度屈曲。将床头抬高45-60度是安全的，因为小于90度。向前倾身系鞋带和交叉双腿违反了这些预防措施，属于禁忌证。"
+          "en": "Under these precautions, avoid hip flexion beyond 90 degrees, crossing the legs and internal rotation. A wedge supports alignment and a raised seat limits flexion. Check the actual hip position during meals. Leaning down to tie shoes risks excess flexion.",
+          "zh": "按本例要求，避免屈髋超过 90 度、交叉双腿和髋关节内旋。外展楔有助于保持对位，加高座便器有助于减少屈髋。进餐时要检查髋关节的实际体位。俯身系鞋带可能导致屈髋过度。"
         },
         "byChoice": [
           {
@@ -4304,8 +4301,8 @@
           },
           {
             "refId": "r2",
-            "en": "Bending forward at the waist creates hip flexion greater than 90 degrees, which is a high-risk position for dislocation.",
-            "zh": "腰部向前弯曲会导致髋关节屈曲度大于90度，这是极易发生脱位的高危体位。"
+            "en": "Leaning down to tie shoes can flex the hip beyond the prescribed 90-degree limit.",
+            "zh": "俯身系鞋带可能使屈髋角度超过规定的 90 度上限。"
           },
           {
             "refId": "r3",
@@ -4314,19 +4311,19 @@
           },
           {
             "refId": "r4",
-            "en": "Keeping the HOB at 45 to 60 degrees is comfortable and safe, staying well under the 90-degree flexion limit.",
-            "zh": "将床头抬高45至60度既舒适又安全，远低于90度屈曲的限制。"
+            "en": "The stated 60 degrees of hip flexion is within this client’s limit. Bed angle alone does not measure hip flexion. Check meal positioning separately.",
+            "zh": "本例屈髋 60 度未超出规定范围。仅凭床头角度无法判断屈髋角度。还需另行确认进餐体位是否合适。"
           },
           {
             "refId": "r5",
-            "en": "A raised toilet seat prevents the hips from flexing beyond 90 degrees during transfer and toileting.",
-            "zh": "加高座便器可防止在转移和如厕过程中髋关节屈曲超过90度。"
+            "en": "A raised toilet seat reduces the hip flexion needed to sit and stand.",
+            "zh": "加高座便器可减少坐下和起身时所需的屈髋幅度。"
           }
         ]
       },
       "testTakingStrategy": {
-        "en": "Visualize the angles and movements. Any action that bends the hip past a right angle (90 degrees) or brings the legs together/crossed is contraindicated.",
-        "zh": "想象角度和运动。任何弯曲髋关节超过直角（90度）或使双腿靠拢/交叉的动作都是禁忌证。"
+        "en": "Compare the actual hip position with the prescribed limits on flexion, adduction and internal rotation.",
+        "zh": "将髋关节的实际体位与医嘱规定的屈曲、内收和内旋限制进行比较。"
       },
       "glossary": [
         {
@@ -19335,14 +19332,14 @@
       "topic": "Nutritional & Fluid Support",
       "difficulty": "medium",
       "stem": {
-        "en": "The nurse is checking the gastric residual volume (GRV) of a client receiving continuous enteral nutrition. The GRV is 300 mL. What is the priority nursing action?",
-        "zh": "护士正在检查一名接受持续肠内营养患者的胃残留量 (GRV)。GRV 为 300 毫升。首要护理措施是什么？"
+        "en": "An adult in intensive care is receiving continuous gastric tube feeding. The unit monitors gastric residual volume (GRV). A single check shows 300 mL. The client has no vomiting, abdominal distention or other signs of feeding intolerance. What should the nurse do next?",
+        "zh": "一名重症监护病房的成人患者正经胃管持续接受肠内营养。科室监测胃残留量（GRV），本次测得 300 mL。患者无呕吐、腹胀或其他喂养不耐受表现。护士下一步应如何处理？"
       },
       "options": [
         {
           "id": "D",
-          "en": "Return the aspirate and reassess the client's tolerance to the feeding.",
-          "zh": "返回抽吸物并重新评估患者对喂养的耐受性。"
+          "en": "Reassess feeding tolerance and aspiration risk and manage the aspirate according to unit protocol.",
+          "zh": "重新评估喂养耐受性及误吸风险，并按科室规程处理抽出的胃内容物。"
         },
         {
           "id": "A",
@@ -19365,35 +19362,35 @@
       ],
       "rationale": {
         "correct": {
-          "en": "Current guidelines suggest that a single GRV measurement of 200–500 mL should not automatically lead to stopping the feeding. The nurse should return the aspirate and assess for signs of intolerance (e.g., distention, nausea).",
-          "zh": "目前的指南建议，200-500 毫升的单次 GRV 测量不应自动导致停止喂养。护士应返回抽吸物并评估不耐受症状（如膨胀、恶心）。"
+          "en": "This isolated 300 mL result without other signs of intolerance does not by itself justify stopping feeding. Reassess tolerance and aspiration risk. Follow unit policy for handling the aspirate and escalate concerning findings.",
+          "zh": "本次胃残留量为 300 mL，且没有其他不耐受表现，不能仅据此停喂。应重新评估喂养耐受性和误吸风险，按科室规程处理抽出的胃内容物，并及时报告异常情况。"
         },
         "byChoice": [
           {
             "refId": "B",
-            "en": "Feeding is typically only held if GRV exceeds 500 mL or if the client is symptomatic.",
-            "zh": "通常只有在 GRV 超过 500 毫升或患者出现症状时才暂停喂养。"
+            "en": "In adult ICUs that check GRV, guidelines advise against stopping feeding solely for a GRV below 500 mL without other signs of intolerance.",
+            "zh": "对于监测胃残留量的成人重症监护病房，指南建议在无其他不耐受表现时，不要仅因胃残留量低于 500 mL 就停喂。"
           },
           {
             "refId": "C",
-            "en": "Discarding residuals can cause electrolyte and fluid imbalances.",
-            "zh": "丢弃残留物会导致电解质和液体失衡。"
+            "en": "Routine disposal is not justified by this reading. Follow the local protocol for discarding or returning aspirate.",
+            "zh": "不能仅凭该读数就常规弃去胃内容物。应按本机构规程决定弃去还是回输。"
           },
           {
             "refId": "D",
-            "en": "Assessment of tolerance is more important than the absolute GRV number.",
-            "zh": "对耐受性的评估比绝对 GRV 数值更重要。"
+            "en": "Use the full assessment to guide feeding decisions and follow the unit’s procedure for the aspirate.",
+            "zh": "应结合整体评估决定如何喂养，并按科室规程处理抽出的胃内容物。"
           },
           {
             "refId": "A",
-            "en": "Increasing the rate when residuals are high would increase the risk of aspiration and intolerance.",
-            "zh": "在残留量较高时增加速度会增加误吸和不耐受的风险。"
+            "en": "Increasing the rate without reassessing tolerance could increase risk.",
+            "zh": "未重新评估耐受性就加快喂养速度可能增加风险。"
           }
         ]
       },
       "testTakingStrategy": {
-        "en": "Be aware of updated guidelines; high GRV alone (without symptoms) is no longer the sole indicator for stopping feeds.",
-        "zh": "了解更新后的指南；单纯的高 GRV（无症状）不再是停止喂养的唯一指标。"
+        "en": "Interpret a residual volume in context. Check symptoms, aspiration risk and the applicable feeding protocol.",
+        "zh": "结合症状、误吸风险和适用的喂养规程判断胃残留量的意义。"
       },
       "glossary": [
         {
@@ -21809,8 +21806,8 @@
       "difficulty": "medium",
       "ngnSkill": "generate_solutions",
       "stem": {
-        "en": "A client with type 2 diabetes mellitus is scheduled for a CT scan with IV contrast. The client takes metformin 500 mg twice daily. The nurse reviews the client's pre-procedure instructions.",
-        "zh": "一名患有2型糖尿病的患者预定进行增强CT扫描。该患者每日两次服用二甲双胍500毫克。护士正在审查患者的术前指令。"
+        "en": "An adult with type 2 diabetes takes metformin 500 mg twice daily and is scheduled for CT with IV iodinated contrast. The client's eGFR is stable at 52 mL/min/1.73 m², with no acute kidney injury. The imaging center follows the US prescribing information for metformin.",
+        "zh": "一名 2 型糖尿病成人患者每日两次服用二甲双胍，每次 500 mg，即将接受静脉注射碘对比剂的 CT 检查。患者的估算肾小球滤过率（eGFR）稳定在 52 mL/min/1.73 m²，无急性肾损伤。该影像中心按美国二甲双胍药品说明书处理用药。"
       },
       "clozeStem": {
         "en": "The nurse should instruct the client to {{1}} to reduce the risk of {{2}}.",
@@ -21827,8 +21824,8 @@
             },
             {
               "id": "o1",
-              "en": "discontinue metformin 24-48 hours before the procedure",
-              "zh": "在检查前24-48小时停止服用二甲双胍"
+              "en": "hold metformin at or before the procedure",
+              "zh": "在检查时或检查前暂停服用二甲双胍"
             },
             {
               "id": "o2",
@@ -21843,8 +21840,8 @@
           "options": [
             {
               "id": "o1",
-              "en": "contrast-induced lactic acidosis",
-              "zh": "造影剂诱发的乳酸性酸中毒"
+              "en": "lactic acidosis from drug accumulation",
+              "zh": "药物蓄积所致的乳酸性酸中毒"
             },
             {
               "id": "o3",
@@ -21862,13 +21859,13 @@
       ],
       "rationale": {
         "correct": {
-          "en": "Metformin must be withheld before and for 48 hours after procedures involving iodine-based contrast media to prevent the development of lactic acidosis in case of contrast-induced renal failure.",
-          "zh": "在涉及碘造影剂的检查前及检查后48小时内必须停用二甲双胍，以防止在发生造影剂诱发的肾衰竭时出现乳酸性酸中毒。"
+          "en": "At this eGFR, the US label directs a temporary hold at or before the scan. If kidney function worsens, metformin can accumulate and increase the risk of lactic acidosis. Recheck eGFR 48 hours after the scan and restart only if kidney function is stable. ACR guidance allows continuation for IV iodinated contrast when there is no acute kidney injury and eGFR is at least 30 mL/min/1.73 m².",
+          "zh": "按美国药品说明书，患者目前的 eGFR 提示应在检查时或检查前暂停服用二甲双胍。若肾功能恶化，二甲双胍可能蓄积，增加乳酸性酸中毒风险。检查后 48 小时复查 eGFR，只有确认肾功能稳定后才可恢复用药。美国放射学会（ACR）指南允许无急性肾损伤且 eGFR ≥30 mL/min/1.73 m² 的患者在静脉使用碘对比剂时继续服用二甲双胍。"
         }
       },
       "testTakingStrategy": {
-        "en": "Remember the specific interaction between metformin and IV contrast media regarding renal function and acid-base balance.",
-        "zh": "记住二甲双胍与静脉造影剂在肾功能和酸碱平衡方面的特定相互作用。"
+        "en": "Check the contrast route, kidney function and instructions used by the imaging center. Distinguish when to hold a drug from when to reassess it for restart.",
+        "zh": "核对对比剂的给药途径、肾功能和影像中心采用的用药指引。区分暂停用药的时机与复查后决定是否恢复用药的时机。"
       },
       "glossary": [
         {
@@ -25735,39 +25732,39 @@
       "topic": "Confidentiality & HIPAA",
       "difficulty": "medium",
       "stem": {
-        "en": "Which actions by a nurse constitute a violation of the Health Insurance Portability and Accountability Act (HIPAA)? Select all that apply.",
-        "zh": "护士的哪些行为构成了违反《健康保险隐私及责任法案》(HIPAA)？请选择所有适用项。"
+        "en": "At a hospital covered by the Health Insurance Portability and Accountability Act (HIPAA), which nursing actions conflict with HIPAA privacy or security requirements? Select all that apply.",
+        "zh": "在受美国《健康保险可携性与责任法案》（HIPAA）约束的医院中，护士的哪些行为不符合 HIPAA 的隐私或安全要求？请选择所有适用项。"
       },
       "options": [
         {
           "id": "C",
-          "en": "Leaving a printed laboratory report face down on the nurse's station desk",
-          "zh": "将打印的化验报告正面朝下放在护士站桌子上"
+          "en": "Keeping a printed lab report face down beside the nurse while charting at a staff-only desk",
+          "zh": "在仅限工作人员使用的桌前书写护理记录时，将纸质检验报告正面朝下放在自己身旁"
         },
         {
           "id": "B",
-          "en": "Reviewing the electronic health record of a client assigned to another nurse to 'learn' about an interesting case",
-          "zh": "查看分配给另一名护士的患者的电子健康档案，以“学习”一个有趣的案例"
+          "en": "Opening the chart of a patient on another unit solely out of curiosity about an unusual diagnosis",
+          "zh": "仅因对某种罕见诊断感到好奇而查阅另一病区患者的病历"
         },
         {
           "id": "A",
-          "en": "Discussing a client's condition with a family member who has the client's code word",
-          "zh": "与持有患者密码的家属讨论患者的病情"
+          "en": "With the patient’s agreement, reviewing dressing changes with the family member who will provide wound care",
+          "zh": "经患者同意，与将为患者护理伤口的家属一起复习换药方法"
         },
         {
           "id": "E",
-          "en": "Posting a general update about a busy shift on a personal social media page without names",
-          "zh": "在个人社交媒体页面上发布关于班次繁忙的概括性更新，未提及姓名"
+          "en": "Posting only “Busy shift today. Grateful for my team.” on a personal social media page",
+          "zh": "在个人社交媒体上只发布“今天工作很忙，感谢我的团队。”"
         },
         {
           "id": "D",
-          "en": "Giving a change-of-shift report at the client's bedside with the roommate present",
-          "zh": "在有室友在场的情况下，在患者床边进行交接班报告"
+          "en": "During routine handoff, continuing to call out the patient’s diagnoses across the room after the roommate says every word is audible",
+          "zh": "常规交班时，同病房的另一名患者已表示听得一清二楚，护士仍隔着病房大声说出患者的诊断"
         },
         {
           "id": "F",
-          "en": "Sharing a computer password with a colleague who needs to document an emergency intervention",
-          "zh": "与需要记录紧急干预措施的同事分享电脑密码"
+          "en": "Giving a colleague the nurse’s individual login password for the electronic health record to document emergency care under the nurse’s account",
+          "zh": "把自己的电子病历登录密码告诉同事，让同事用该账号记录急救处理情况"
         }
       ],
       "correct": [
@@ -25777,51 +25774,51 @@
       ],
       "rationale": {
         "correct": {
-          "en": "Accessing records without a professional 'need to know', failing to maintain privacy during reports (incidental disclosures should be minimized), and sharing passwords are all violations. Discussing with authorized family members is permitted. General updates on social media are risky but if truly de-identified and non-specific, they might not be HIPAA violations (though often against hospital policy). Bedside reports must protect privacy; if a roommate can overhear, it's a risk.",
-          "zh": "在没有专业“知情必要”的情况下访问记录、在报告期间未能保护隐私（应尽量减少偶然泄露）以及分享密码均属于违规行为。允许与获得授权的家属讨论。社交媒体上的概括性更新存在风险，但如果确实去除了身份信息且非特异性，可能不属于 HIPAA 违规（尽管通常违反医院政策）。床边报告必须保护隐私；如果室友能听到，则存在风险。"
+          "en": "Access records for permitted work, protect information from avoidable exposure and use individual credentials. Bedside handoff can be appropriate with reasonable safeguards. With the patient’s agreement, family members can receive information relevant to their care role. A post about workload alone contains no patient information.",
+          "zh": "仅在获准的工作范围内查阅病历，避免不必要的信息泄露，并使用本人账号。采取合理保护措施后，可以在床旁交班。经患者同意，可向家属提供与其照护职责相关的信息。只谈工作繁忙的帖子不含患者信息。"
         },
         "byChoice": [
           {
             "refId": "A",
-            "en": "Incorrect. This is acceptable if the client has authorized the family member.",
-            "zh": "错误。如果患者授权了该家属，这是可以接受的。"
+            "en": "The patient agreed, and the instructions concern the wound care this person will provide.",
+            "zh": "患者已同意，指导内容与该家属将提供的伤口护理直接相关。"
           },
           {
             "refId": "B",
-            "en": "Correct. Accessing records for curiosity or learning without being assigned to the client is a violation.",
-            "zh": "正确。出于好奇或学习目的访问未分配给自己的患者记录属于违规行为。"
+            "en": "Curiosity does not justify chart access. Authorized coverage or supervised training may justify access within the person’s role.",
+            "zh": "不能仅凭好奇心查阅病历。经授权代班或参加有督导的培训时，可在职责范围内查阅相关病历。"
           },
           {
             "refId": "C",
-            "en": "Incorrect. Placing a report face down is a standard practice to maintain privacy, provided it is not left unattended in a public area.",
-            "zh": "错误。将报告正面朝下放置是维护隐私的标准做法，前提是其不处于公共区域且无人看管。"
+            "en": "The nurse stays with the report in a restricted area. Turning it face down alone might be inadequate in a public area.",
+            "zh": "护士在限制进入的区域内看管报告。在公共区域，仅将报告正面朝下可能不足以保护隐私。"
           },
           {
             "refId": "D",
-            "en": "Correct. Bedside reports should be conducted in a way that minimizes disclosure to others (e.g., closing curtains, speaking quietly).",
-            "zh": "正确。床边报告的进行方式应尽量减少向他人的泄露（例如，拉上窗帘，小声说话）。"
+            "en": "The nurse knows the roommate can hear and continues a loud routine report. Lower the voice or move the sensitive discussion. Incidental overhearing can be permissible when reasonable precautions are taken.",
+            "zh": "护士明知同病房的另一名患者能听见，仍大声交班。应降低音量或换个地方讨论敏感内容。采取合理保护措施后，旁人偶然听到部分内容可能属于允许的情形。"
           },
           {
             "refId": "E",
-            "en": "Incorrect. While unprofessional, a general update with no identifying info is not necessarily a HIPAA violation.",
-            "zh": "错误。虽然不专业，但没有任何识别信息的概括性更新不一定违反 HIPAA。"
+            "en": "This post contains no patient information. Even without a name, other details could identify a patient in a different post.",
+            "zh": "这条帖子不含患者信息。其他帖子即使没有姓名，也可能通过其他细节识别患者。"
           },
           {
             "refId": "F",
-            "en": "Correct. Password sharing is a security violation that compromises the integrity of protected health information.",
-            "zh": "正确。密码共享是破坏受保护健康信息完整性的安全违规行为。"
+            "en": "Charting under another person’s account defeats reliable user tracking. Use individual credentials or the hospital’s emergency access procedure.",
+            "zh": "使用他人的账号记录病情会使系统无法可靠追踪实际操作人。应使用本人账号或按医院规定的紧急访问流程操作。"
           }
         ]
       },
       "testTakingStrategy": {
-        "en": "Focus on the 'need to know' principle. If the action isn't directly related to the care of your assigned patient or violates security protocols, it's likely a violation.",
-        "zh": "关注“知情必要”原则。如果行为与分配给你的患者的护理不直接相关，或违反了安全协议，则很可能是违规行为。"
+        "en": "Check the purpose of access, who can hear or see the information and whose identity the system records.",
+        "zh": "判断查阅信息的目的、谁能听到或看到相关信息，以及系统记录的是谁的身份。"
       },
       "glossary": [
         {
           "termEn": "HIPAA",
-          "termZh": "健康保险隐私及责任法案",
-          "defZh": "一套美国联邦标准，旨在保护患者的医疗记录和其他个人健康信息。"
+          "termZh": "健康保险可携性与责任法案",
+          "defZh": "美国联邦法律，其相关规则规定如何保护个人健康信息的隐私以及电子受保护健康信息的安全。"
         }
       ]
     },
@@ -29554,8 +29551,8 @@
           },
           {
             "id": "r4",
-            "en": "Commercial canned soup (yeast-free)",
-            "zh": "市售罐装汤（不含酵母）"
+            "en": "Plain steamed white rice",
+            "zh": "原味白米饭"
           }
         ],
         "columns": [
@@ -29600,13 +29597,13 @@
       ],
       "rationale": {
         "correct": {
-          "en": "Fresh meats and fish are safe. Smoked, cured, or fermented foods (like smoked salmon) and overripe produce (like overripe avocados) contain high levels of tyramine and must be avoided. Yeast-free commercial products are generally safe.",
-          "zh": "新鲜肉类和鱼类是安全的。熏制、腌制或发酵食品（如烟熏三文鱼）和过熟的农产品（如过熟的鳄梨）含有高水平的酪胺，必须避免。不含酵母的市售产品通常是安全的。"
+          "en": "With isocarboxazid, avoid foods that may contain high levels of tyramine because they can precipitate a hypertensive crisis. Fresh, properly stored and cooked salmon and plain rice are suitable choices. Avoid smoked salmon and overripe avocados under these dietary precautions.",
+          "zh": "服用异卡波肼时，应避免可能含有大量酪胺的食物，以免诱发高血压危象。妥善保存并烹熟的新鲜三文鱼和原味白米饭可以食用。按此用药的饮食注意事项，应避免烟熏三文鱼和过熟的牛油果。"
         }
       },
       "testTakingStrategy": {
-        "en": "Distinguish between 'fresh' (safe) and 'aged/smoked/fermented' (unsafe).",
-        "zh": "区分“新鲜”（安全）和“陈年/熏制/发酵”（不安全）。"
+        "en": "Check the ingredients, freshness and preparation method against the medication’s food restrictions. A yeast-free label alone cannot establish safety.",
+        "zh": "根据药物的饮食禁忌，核对食材、新鲜程度和加工方式。仅凭“不含酵母”不能判断食物是否安全。"
       },
       "glossary": [
         {
@@ -37910,8 +37907,8 @@
       "topic": "Transmission-Based Precautions",
       "difficulty": "hard",
       "stem": {
-        "en": "A client with an absolute neutrophil count (ANC) of 350/mm³ is admitted. Which healthcare provider's order should the nurse clarify?",
-        "zh": "一名绝对嗜中性粒细胞计数 (ANC) 为 350/mm³ 的病人入院。护士应该核实医生的哪项医嘱？"
+        "en": "A clinically stable adult with chemotherapy-induced neutropenia has an absolute neutrophil count of 350/mm³. The client voids independently, has no urinary retention and does not require critical-care fluid monitoring. A prescribed course of filgrastim is underway. Which new order should the nurse clarify?",
+        "zh": "一名化疗后出现中性粒细胞减少的成年患者病情稳定，中性粒细胞绝对计数为 350/mm³。患者能够自行排尿，无尿潴留，也不需要重症监护级别的液体出入量监测，目前正按医嘱接受非格司亭治疗。护士应核实哪项新增医嘱？"
       },
       "options": [
         {
@@ -37926,13 +37923,13 @@
         },
         {
           "id": "D",
-          "en": "Initiate a low-microbial (neutropenic) diet",
-          "zh": "开始低微生物（中性粒细胞减少症）饮食"
+          "en": "Provide food-safety teaching on safe food preparation, thorough cooking and avoidance of high-risk foods.",
+          "zh": "指导患者安全处理食物、彻底煮熟食物，并避免摄入高风险食品。"
         },
         {
           "id": "A",
-          "en": "Administer filgrastim subcutaneously daily",
-          "zh": "每日皮下注射非格司亭"
+          "en": "Continue the prescribed daily filgrastim regimen.",
+          "zh": "继续按医嘱每日给予非格司亭。"
         }
       ],
       "correct": [
@@ -37940,8 +37937,8 @@
       ],
       "rationale": {
         "correct": {
-          "en": "Invasive procedures such as urinary catheterization should be avoided in neutropenic clients due to the high risk of infection. Rectal temperatures and suppositories are also contraindicated.",
-          "zh": "由于感染风险高，中性粒细胞减少症病人应避免有创操作，如导尿。直肠测温和栓剂也是禁忌的。"
+          "en": "Avoid unnecessary invasive procedures in clients with neutropenia to reduce infection risk. This client has no indication for an indwelling urinary catheter. Avoid rectal temperature measurement and rectal suppositories.",
+          "zh": "为降低感染风险，中性粒细胞减少患者应避免不必要的有创操作。该患者没有留置导尿指征。应避免经直肠测温和使用直肠栓剂。"
         },
         "byChoice": [
           {
@@ -37951,8 +37948,8 @@
           },
           {
             "refId": "C",
-            "en": "Catheterization is a major source of hospital-acquired infections and should be avoided unless absolutely necessary.",
-            "zh": "导尿是医院感染的主要来源，除非绝对必要，否则应避免。"
+            "en": "An indwelling urinary catheter creates avoidable infection risk because this client has no stated indication for catheterization.",
+            "zh": "该患者没有明确的留置导尿指征，留置导尿管会增加本可避免的感染风险。"
           },
           {
             "refId": "A",
@@ -37961,8 +37958,8 @@
           },
           {
             "refId": "D",
-            "en": "A neutropenic diet reduces the risk of foodborne pathogens.",
-            "zh": "中性粒细胞减少症饮食可降低食源性病原体的风险。"
+            "en": "Safe food handling reduces exposure to foodborne pathogens. Additional dietary restrictions depend on the patient's treatment and clinical protocol.",
+            "zh": "安全处理食物有助于减少接触食源性病原体的机会。是否需要额外的饮食限制取决于患者的治疗情况和相应临床流程。"
           }
         ]
       },
@@ -46135,19 +46132,19 @@
       "topic": "Laboratory & Diagnostic Tests",
       "difficulty": "hard",
       "stem": {
-        "en": "A nurse is reviewing the laboratory results of a client receiving heparin via continuous IV infusion for a pulmonary embolism. Which of the following results should the nurse report to the provider? Select all that apply.",
-        "zh": "护士正在查看一名因肺栓塞接受肝素持续静脉输注患者的实验室检查结果。护士应向医生汇报以下哪些结果？（多项选择）"
+        "en": "A nurse is reviewing the laboratory results of a client receiving heparin via continuous IV infusion for a pulmonary embolism. The facility's therapeutic aPTT target for this infusion is 60–80 seconds. Which results should the nurse highlight in an urgent update to the provider about the safety of this infusion? Select all that apply.",
+        "zh": "护士正在查看一名因肺栓塞接受肝素持续静脉输注患者的实验室检查结果。本机构规定此次肝素输注的治疗目标aPTT为60–80秒。护士就此次输注的安全性向医生作紧急汇报时，应重点报告以下哪些结果？（多项选择）"
       },
       "options": [
         {
           "id": "E",
-          "en": "Hematocrit of 32%.",
-          "zh": "红细胞压积 32%。"
+          "en": "Hematocrit has fallen unexpectedly to 32% from a previously normal baseline.",
+          "zh": "红细胞压积从既往正常水平意外下降至32%。"
         },
         {
           "id": "A",
-          "en": "aPTT of 90 seconds (control range 25–35 seconds).",
-          "zh": "aPTT 90秒（对照范围25–35秒）。"
+          "en": "aPTT of 130 seconds.",
+          "zh": "aPTT为130秒。"
         },
         {
           "id": "C",
@@ -46172,14 +46169,14 @@
       ],
       "rationale": {
         "correct": {
-          "en": "The aPTT is above the stated control-based range and should be managed according to the facility's heparin protocol. A platelet count of 95 ×10³/µL is reportable thrombocytopenia during heparin therapy and requires evaluation; HIT probability depends on the percentage fall, timing, thrombosis, and other causes rather than this absolute count alone. A hematocrit of 32% is low and may indicate occult bleeding.",
-          "zh": "该 aPTT 高于题目所给的对照范围，应按机构肝素方案处理。肝素治疗期间血小板计数 95 ×10³/µL 属于应报告的血小板减少，需要进一步评估；HIT 概率取决于血小板下降百分比、发生时间、血栓及其他原因，而不能仅凭这一绝对计数诊断。红细胞压积 32% 偏低，可能提示隐匿性出血。"
+          "en": "The aPTT is well above the facility's stated 60–80-second therapeutic target, which increases bleeding risk; report it and manage the infusion according to the facility's heparin protocol. A platelet count of 95 ×10³/µL is reportable thrombocytopenia during heparin therapy and requires evaluation; HIT probability depends on the percentage fall, timing, thrombosis, and other causes rather than this absolute count alone. An unexpected fall in hematocrit to 32% from a normal baseline may indicate occult bleeding.",
+          "zh": "该 aPTT 明显高于本机构规定的 60–80 秒治疗目标，出血风险增加，应报告并按机构肝素方案处理输注。肝素治疗期间血小板计数 95 ×10³/µL 属于应报告的血小板减少，需要进一步评估；HIT 概率取决于血小板下降百分比、发生时间、血栓及其他原因，而不能仅凭这一绝对计数诊断。红细胞压积从正常水平意外下降至 32%，可能提示隐匿性出血。"
         },
         "byChoice": [
           {
             "refId": "A",
-            "en": "90 seconds is generally considered too high for a standard control of 25-35 seconds, increasing bleeding risk.",
-            "zh": "对于 25-35 秒的标准对照，90 秒通常被认为过高，增加了出血风险。"
+            "en": "130 seconds is well above the facility's 60–80-second therapeutic target and increases bleeding risk.",
+            "zh": "130 秒明显高于本机构 60–80 秒的治疗目标，出血风险增加。"
           },
           {
             "refId": "B",
@@ -46198,8 +46195,8 @@
           },
           {
             "refId": "E",
-            "en": "A hematocrit of 32% is below the normal range (approx 37-52%) and could signal bleeding.",
-            "zh": "红细胞压积 32% 低于正常范围（约 37-52%），可能预示出血。"
+            "en": "An unexpected fall in hematocrit to 32% from a previously normal baseline may indicate occult bleeding and warrants prompt assessment.",
+            "zh": "红细胞压积从既往正常水平意外降至 32%，可能提示隐匿性出血，需立即评估。"
           }
         ]
       },
@@ -49720,29 +49717,29 @@
       "topic": "Patient & Environment Safety",
       "difficulty": "medium",
       "stem": {
-        "en": "A client has been placed in bilateral wrist restraints due to aggressive behavior. How often must the nurse assess the client's skin integrity and neurovascular status?",
-        "zh": "一名患者因攻击行为被戴上双侧腕部约束带。护士必须每隔多久评估一次患者的皮肤完整性和神经血管状态？"
+        "en": "A client is in bilateral wrist restraints for violent behavior that endangered staff. Trained staff are at the bedside to assist. During a scheduled check, the nurse finds the client's right hand cool and pale, with a capillary refill time of 4 seconds, and the client reports numbness in the fingers. The left hand is warm and pink. What is the nurse's priority action?",
+        "zh": "一名患者因危及工作人员的暴力行为而使用双侧腕部约束带。受过培训的工作人员已在床旁协助。定时检查时，护士发现患者右手发凉、苍白，毛细血管再充盈时间为4秒，患者诉手指麻木。左手温暖、红润。护士应优先采取哪项措施？"
       },
       "options": [
         {
           "id": "B",
-          "en": "Every 15 minutes",
-          "zh": "每 15 分钟一次"
+          "en": "Document the findings and recheck the hand at the next scheduled check",
+          "zh": "记录这些发现，并在下一次定时检查时再评估该手"
         },
         {
           "id": "D",
-          "en": "Every 30 minutes",
-          "zh": "每 30 分钟一次"
+          "en": "Request an order to change to a different restraint before adjusting the wrist restraint",
+          "zh": "在调整腕部约束带之前，先申请改用其他约束方式的医嘱"
         },
         {
           "id": "A",
-          "en": "Every 2 hours",
-          "zh": "每 2 小时一次"
+          "en": "Immediately release the right wrist restraint with staff assisting and reassess circulation, sensation and movement in the hand.",
+          "zh": "在其他工作人员协助下，立即解开右腕约束带，并重新评估右手的血液循环、感觉和运动功能。"
         },
         {
           "id": "C",
-          "en": "Once per shift",
-          "zh": "每班一次"
+          "en": "Elevate the right hand on a pillow and leave the restraint as applied",
+          "zh": "保持约束带原样，将右手垫枕抬高"
         }
       ],
       "correct": [
@@ -49750,35 +49747,35 @@
       ],
       "rationale": {
         "correct": {
-          "en": "Standard nursing practice for physical restraints requires assessment and release of the restraint at least every 2 hours to check skin, circulation, and range of motion. (Note: Continuous observation or 15-minute checks may be required for behavioral reasons, but the physical assessment is every 2 hours).",
-          "zh": "物理约束的标准护理实践要求至少每 2 小时评估并松开一次约束，以检查皮肤、循环和活动度。（注：出于行为原因可能需要持续观察或每 15 分钟检查一次，但物理评估是每 2 小时一次）。"
+          "en": "The cool, pale hand, delayed capillary refill and numbness suggest neurovascular compromise from compression. Release the right restraint immediately while trained staff maintain safety. Reassess the hand and have a colleague notify the provider promptly. Escalate urgently if abnormalities persist. Document the findings, actions and response. If restraint remains necessary, follow applicable orders, facility policy and device-specific fitting instructions, and verify adequate circulation.",
+          "zh": "右手发凉、苍白、毛细血管再充盈延迟及麻木提示受压可能导致神经血管功能受损。在受过培训的工作人员协助保障安全的同时，立即解开右腕约束带。重新评估右手，并请同事及时通知医生。如异常持续，应立即升级处理。记录评估结果、所采取的措施及患者反应。如仍需约束，应遵守相关医嘱、机构规定及该装置的佩戴说明，并确认血液循环良好。"
         },
         "byChoice": [
           {
-            "refId": "B",
-            "en": "Standard monitoring frequency for behavioral observation, but not necessarily for physical skin assessment.",
-            "zh": "行为观察的标准监测频率，但不一定是皮肤物理评估的频率。"
-          },
-          {
-            "refId": "D",
-            "en": "Too frequent as a general requirement, though may be hospital specific.",
-            "zh": "作为一般要求过于频繁，尽管可能是医院特定的。"
-          },
-          {
             "refId": "A",
-            "en": "Standard requirement for skin and neurovascular checks in clients with physical restraints.",
-            "zh": "物理约束患者皮肤和神经血管检查的标准要求。"
+            "en": "Releasing the restraint removes the likely cause of the impaired circulation, and having enough staff present keeps the release safe.",
+            "zh": "松开约束带可去除循环受损的可能原因；有足够人员在场有助于保障解除约束时的安全。"
+          },
+          {
+            "refId": "B",
+            "en": "Waiting until the next check leaves a hand with impaired circulation at risk of injury. Documentation follows action.",
+            "zh": "等到下一次检查会使循环受损的手面临损伤风险。应先处理，再记录。"
           },
           {
             "refId": "C",
-            "en": "Unsafe; once per shift is far too infrequent for restraint monitoring.",
-            "zh": "不安全；每班一次对于约束监测来说太不频繁了。"
+            "en": "Elevation does not relieve compression from a tight restraint, so the cause remains.",
+            "zh": "抬高不能解除过紧约束带造成的压迫，病因仍然存在。"
+          },
+          {
+            "refId": "D",
+            "en": "Seeking a different restraint order delays relief of the compression; the hand needs attention now.",
+            "zh": "申请其他约束医嘱会延误解除压迫；该手需要立即处理。"
           }
         ]
       },
       "testTakingStrategy": {
-        "en": "Identify the safest interval that balances monitoring needs with practical care delivery for physical assessments.",
-        "zh": "确定最安全的时间间隔，以平衡监测需求与物理评估的实际护理提供。"
+        "en": "Relieve suspected device-related compression immediately, reassess neurovascular status and arrange prompt clinical escalation.",
+        "zh": "怀疑器具造成压迫时，应立即解除压迫，重新评估神经血管功能，并及时寻求进一步临床处理。"
       },
       "glossary": [
         {
@@ -52615,14 +52612,14 @@
       "topic": "Adult Health & Wellness",
       "difficulty": "medium",
       "stem": {
-        "en": "A nurse at a community health clinic is advising a 65-year-old client about recommended immunizations. Which of the following vaccines should the nurse recommend?",
-        "zh": "社区健康诊所的护士正在向一位 65 岁的客户建议推荐的免疫接种。护士应建议以下哪种疫苗？"
+        "en": "A healthy 65-year-old adult in a US community clinic has no available immunization records and cannot recall any previous vaccinations. No additional exposure or travel risks are identified. Which listed vaccine should the nurse recommend now?",
+        "zh": "美国一家社区诊所接诊了一名健康的 65 岁成人。此人没有可供查阅的接种记录，也不记得以往的接种情况，未发现额外的暴露或旅行风险。护士现在应推荐下列哪种疫苗？"
       },
       "options": [
         {
           "id": "D",
-          "en": "Pneumococcal polysaccharide vaccine (PPSV23)",
-          "zh": "肺炎球菌多糖疫苗 (PPSV23)"
+          "en": "20-valent pneumococcal conjugate vaccine (PCV20)",
+          "zh": "20 价肺炎球菌结合疫苗（PCV20）"
         },
         {
           "id": "B",
@@ -52645,14 +52642,14 @@
       ],
       "rationale": {
         "correct": {
-          "en": "PPSV23 is recommended for all adults 65 years of age or older to prevent pneumococcal disease.",
-          "zh": "建议所有 65 岁及以上的成年人接种 PPSV23，以预防肺炎球菌疾病。"
+          "en": "For an adult aged 50 or older with unknown pneumococcal vaccination history, PCV20 is one recommended option. PCV21 is another. If PCV15 is used, PPSV23 generally follows one year later. No PPSV23 is needed after PCV20 or PCV21.",
+          "zh": "肺炎球菌疫苗接种史不详的 50 岁及以上成人可接种 PCV20，也可接种 PCV21。若选用 PCV15，通常在 1 年后接种 PPSV23。接种 PCV20 或 PCV21 后无需再接种 PPSV23。"
         },
         "byChoice": [
           {
             "refId": "A",
-            "en": "HPV vaccine is typically recommended for individuals up to age 26, though some adults up to 45 may receive it.",
-            "zh": "通常建议 26 岁以下的人接种 HPV 疫苗，尽管一些 45 岁以下的成年人也可以接种。"
+            "en": "HPV catch-up vaccination is recommended through age 26. Some adults aged 27–45 may benefit after shared decision-making.",
+            "zh": "HPV 疫苗补种建议适用于 26 岁及以下人群。部分 27 至 45 岁的成人可与医务人员共同决定是否接种。"
           },
           {
             "refId": "C",
@@ -52661,19 +52658,19 @@
           },
           {
             "refId": "D",
-            "en": "PPSV23 is a standard recommendation for the 65+ population.",
-            "zh": "PPSV23 是对 65 岁以上人群的标准建议。"
+            "en": "PCV20 completes the recommended pneumococcal series for this adult.",
+            "zh": "这名成人接种 PCV20 后即完成推荐的肺炎球菌疫苗接种程序。"
           },
           {
             "refId": "B",
-            "en": "Meningococcal vaccine is typically recommended for adolescents and young adults in high-risk settings.",
-            "zh": "通常建议青少年和高风险环境中的年轻成年人接种脑膜炎球菌疫苗。"
+            "en": "Age 65 alone is not an indication for meningococcal vaccination. No specific risk is given here.",
+            "zh": "仅年满 65 岁并非接种脑膜炎球菌疫苗的指征。本例未提示相关特殊风险。"
           }
         ]
       },
       "testTakingStrategy": {
-        "en": "Recall the specific vaccine schedule for the geriatric population, especially those turning 65.",
-        "zh": "回想老年人群的特定疫苗接种计划，尤其是年满 65 岁的人群。"
+        "en": "Use age, risk factors and the vaccination record to decide which dose is due.",
+        "zh": "结合年龄、危险因素和接种记录，判断目前应接种哪种疫苗。"
       },
       "glossary": [
         {
@@ -53485,12 +53482,12 @@
       "topic": "Mental Health Disorders",
       "difficulty": "hard",
       "stem": {
-        "en": "A client with schizophrenia is exhibiting a state where they remain in the same fixed position for long periods and exhibit 'waxy flexibility'.",
-        "zh": "一名患有精神分裂症的患者表现出长时间保持同一固定姿势的状态，并表现出“蜡样屈曲”。"
+        "en": "A client with schizophrenia has been mute for several hours and spontaneously maintains an unusual posture against gravity. When the nurse gently repositions the client's arm, the nurse feels slight, even resistance (waxy flexibility).",
+        "zh": "一名精神分裂症患者已缄默数小时，并自发地维持一种对抗重力的异常姿势。护士轻轻改变患者手臂的位置时，可感到轻微而均匀的阻力（蜡样屈曲）。"
       },
       "clozeStem": {
-        "en": "The nurse identifies this as {{1}}, which is a {{2}} symptom of schizophrenia.",
-        "zh": "护士将其识别为 {{1}}，这是精神分裂症的一种 {{2}} 症状。"
+        "en": "These findings suggest {{1}}, with symptoms primarily in the {{2}} domain.",
+        "zh": "这些表现提示 {{1}}，其症状主要属于 {{2}} 领域。"
       },
       "dropdowns": [
         {
@@ -53529,8 +53526,8 @@
             },
             {
               "id": "o1",
-              "en": "positive",
-              "zh": "阳性"
+              "en": "psychomotor",
+              "zh": "精神运动"
             }
           ],
           "correct": "o1"
@@ -53538,19 +53535,19 @@
       ],
       "rationale": {
         "correct": {
-          "en": "Catatonia includes motor behaviors like waxy flexibility and is considered a positive symptom (an addition to normal behavior).",
-          "zh": "紧张症包括蜡样屈曲等运动行为，被认为是一种阳性症状（在正常行为基础上的增加）。"
+          "en": "Mutism, spontaneous posturing and waxy flexibility suggest catatonia. The diagnostic sign-count criterion is at least three catatonic signs, and diagnosis requires clinical assessment. Some older teaching frameworks group catatonic behavior with positive symptoms. ICD-11 describes these findings in the psychomotor symptom domain and recognizes the full syndrome of catatonia separately.",
+          "zh": "缄默、自发维持异常姿势和蜡样屈曲提示紧张症。诊断要求至少具备三项紧张症表现，并需结合临床评估。部分较早的教学分类将紧张性行为归入阳性症状。ICD-11将这些表现归入精神运动症状维度，并将符合完整诊断要求的紧张症单独列为诊断。"
         }
       },
       "testTakingStrategy": {
-        "en": "Recall the definitions of positive vs negative symptoms. Positive symptoms are 'excessive' behaviors (hallucinations, delusions, catatonia), while negative symptoms are 'missing' behaviors (apathy, social withdrawal).",
-        "zh": "回忆阳性症状与阴性症状的定义。阳性症状是“过度的”行为（幻觉、妄想、紧张症），而阴性症状是“缺失的”行为（冷漠、社交退缩）。"
+        "en": "Link motor findings such as posturing, waxy flexibility and mutism to catatonia, and classify it by what is disturbed: movement and behavior (psychomotor), not perception or thought content.",
+        "zh": "将固定姿势、蜡样屈曲、缄默等运动表现与紧张症联系起来，并按受累领域归类：受影响的是运动和行为（精神运动），而不是知觉或思维内容。"
       },
       "glossary": [
         {
           "termEn": "waxy flexibility",
           "termZh": "蜡样屈曲",
-          "defZh": "一种患者的肢体可像蜡一样被随意摆布并长时间保持在被摆布姿势的状态。"
+          "defZh": "检查者轻轻改变患者肢体位置时，可感到轻微而均匀的阻力。"
         }
       ]
     },
@@ -58969,41 +58966,45 @@
     },
     {
       "id": "gap_50_mc_13",
-      "itemType": "fill_in_blank",
+      "itemType": "multiple_choice",
       "category": "Management of Care",
       "topic": "Legal & Ethical Principles",
       "difficulty": "medium",
       "stem": {
-        "en": "A nurse administers an incorrect dose of medication to a client. The nurse assesses the client, notifies the provider, and prepares to complete an incident report. According to standard institutional policy, the nurse must complete and submit the incident report within ____ hours of the event.",
-        "zh": "护士给患者错误地注射了剂量的药物。护士评估患者，通知医生，并准备填写一份差错报告。根据标准的机构政策，护士必须在事件发生后 ____ 小时内填写并提交事故报告。"
+        "en": "A nurse realizes that a client received an incorrect dose of a medication 10 minutes ago. Which action should the nurse take first?",
+        "zh": "护士发现 10 分钟前给患者的药物剂量有误。护士应首先采取哪项措施？"
       },
-      "blanks": [
-        {
-          "id": "b1",
-          "prompt": {
-            "en": "hours",
-            "zh": "小时"
-          },
-          "acceptable": [
-            "24",
-            "24 hours",
-            "twenty-four"
-          ],
-          "numeric": {
-            "value": 24,
-            "tolerance": 0
-          }
-        }
-      ],
       "rationale": {
         "correct": {
-          "en": "Standard hospital quality management policy requires that an incident (or variance) report be completed and submitted within 24 hours of the occurrence of the error. This ensures timely investigation and factual recall.",
-          "zh": "标准的医院质量管理政策要求差错（或变异）报告必须在差错发生后 24 小时内填写并提交。这确保了调查的及时性和对事实的准确记忆。"
-        }
+          "en": "After a medication error, the nurse first assesses the client for any effects of the wrong dose, then notifies the provider and carries out any new orders. An incident report is completed within the time the facility's policy sets. It is a quality and safety document, so the client's medical record describes the event and the care given but does not mention the incident report.",
+          "zh": "发生给药差错后，护士应先评估患者是否出现错误剂量所致的影响，然后通知医生并执行新的医嘱。不良事件报告应在机构政策规定的时间内填写。它属于质量与安全文件，因此患者病历应记录事件经过和所给予的护理，但不提及不良事件报告。"
+        },
+        "byChoice": [
+          {
+            "refId": "A",
+            "en": "The client's safety comes first: assessment shows whether the wrong dose is causing harm and what the provider needs to know.",
+            "zh": "患者安全优先：评估可判断错误剂量是否造成损害，以及需要向医生报告哪些信息。"
+          },
+          {
+            "refId": "B",
+            "en": "Notifying the provider is required, but it comes after a quick assessment so the report includes the client's condition.",
+            "zh": "必须通知医生，但应在快速评估之后，以便报告中包含患者的状况。"
+          },
+          {
+            "refId": "C",
+            "en": "The incident report is required but is completed after the client is assessed and the provider is notified.",
+            "zh": "需要填写不良事件报告，但应在评估患者并通知医生之后进行。"
+          },
+          {
+            "refId": "D",
+            "en": "The incident report is not part of the medical record and should not be referred to there.",
+            "zh": "不良事件报告不属于病历内容，不应在病历中提及。"
+          }
+        ]
       },
       "testTakingStrategy": {
-        "en": "Know standard timeline windows for quality improvement. 24 hours is the universal timeframe for documentation of deviations from standard care.",
-        "zh": "了解质量改进的标准时间窗口。24 小时是记录偏离标准护理事件的通用时间框架。"
+        "en": "After an error, protect the client first: assess, then notify and treat, then report through the facility's process.",
+        "zh": "发生差错后，先保护患者：评估，再通知并处理，然后按机构流程上报。"
       },
       "glossary": [
         {
@@ -59011,6 +59012,31 @@
           "termZh": "事故报告/不良事件报告",
           "defZh": "记录偏离常规医疗运作或患者护理差错事件的客观事实文件"
         }
+      ],
+      "options": [
+        {
+          "id": "B",
+          "en": "Notify the provider of the error",
+          "zh": "向医生报告该差错"
+        },
+        {
+          "id": "D",
+          "en": "Note in the client's medical record that an incident report was completed",
+          "zh": "在患者病历中注明已填写不良事件报告"
+        },
+        {
+          "id": "A",
+          "en": "Assess the client, including vital signs and any effects of the medication",
+          "zh": "评估患者，包括生命体征及药物可能产生的影响"
+        },
+        {
+          "id": "C",
+          "en": "Complete an incident report",
+          "zh": "填写不良事件报告"
+        }
+      ],
+      "correct": [
+        "A"
       ]
     },
     {
@@ -59823,42 +59849,45 @@
     },
     {
       "id": "gap_50_bcc_12",
-      "itemType": "fill_in_blank",
+      "itemType": "multiple_choice",
       "category": "Basic Care and Comfort",
       "topic": "Elimination & Comfort",
       "difficulty": "medium",
       "stem": {
-        "en": "A nurse performs a bladder scan on a post-operative client who has been unable to void for 6 hours. According to institutional protocol, urinary catheterization is indicated if the bladder scan reveals a residual urine volume of ____ mL or greater.",
-        "zh": "护士对一名术后 6 小时内无法排尿的患者进行膀胱扫描。根据机构规程，如果膀胱扫描显示残余尿量达到 ____ 毫升或以上，则需要进行导尿。"
+        "en": "A postoperative adult has been unable to void for the past 6 hours and reports suprapubic pain. A bladder scan shows 350 mL. The unit's nurse-driven urinary retention protocol authorizes intervention at a bladder volume of at least 300 mL with symptoms or at least 500 mL without symptoms. The client has no indication for ongoing bladder drainage. Which initial action is most appropriate?",
+        "zh": "一名术后成人患者已连续6小时无法排尿，并诉耻骨上区疼痛。膀胱扫描显示膀胱内尿量为350 mL。本病区的护士主导尿潴留处理规程规定，有症状时膀胱内尿量达到300 mL、无症状时达到500 mL，即可实施干预。患者无持续膀胱引流的指征。护士首先应采取哪项措施？"
       },
-      "blanks": [
-        {
-          "id": "b1",
-          "prompt": {
-            "en": "mL",
-            "zh": "毫升"
-          },
-          "acceptable": [
-            "300",
-            "300 mL",
-            "300毫升",
-            "300ml"
-          ],
-          "numeric": {
-            "value": 300,
-            "tolerance": 0
-          }
-        }
-      ],
       "rationale": {
         "correct": {
-          "en": "According to clinical guidelines, urinary catheterization is indicated for acute urinary retention if the bladder scan reveals 300-400 mL of urine, to prevent detrusor overstretch and urinary tract infection.",
-          "zh": "根据临床指南，如果膀胱扫描显示有 300-400 毫升的尿液，则对于急性尿潴留需要进行导尿，以防止逼尿肌过度伸展和尿路感染。"
-        }
+          "en": "Suprapubic pain makes this client symptomatic. The bladder volume of 350 mL meets the unit's 300 mL intervention threshold. Intermittent catheterization relieves the retention while avoiding unnecessary indwelling catheter exposure. The 500 mL threshold applies to clients without symptoms.",
+          "zh": "耻骨上区疼痛表明患者存在尿潴留症状。膀胱内尿量350 mL已达到本病区针对有症状患者规定的300 mL干预阈值。间歇导尿可解除尿潴留，并避免不必要的导尿管留置。500 mL阈值适用于无症状患者。"
+        },
+        "byChoice": [
+          {
+            "refId": "A",
+            "en": "The symptomatic threshold is met. Intermittent catheterization provides initial drainage without leaving a catheter in place.",
+            "zh": "患者已达到有症状时的干预阈值。间歇导尿可进行初次引流，无需留置导尿管。"
+          },
+          {
+            "refId": "B",
+            "en": "The client has no indication for continued drainage. An indwelling catheter would introduce unnecessary exposure to catheter-associated complications.",
+            "zh": "患者无持续引流指征。留置导尿管会带来不必要的导尿管相关并发症风险。"
+          },
+          {
+            "refId": "C",
+            "en": "The 500 mL threshold is for clients without symptoms. This client has suprapubic pain, so 300 mL applies and action is due now.",
+            "zh": "500 mL 阈值适用于无症状患者。该患者有耻骨上区疼痛，适用 300 mL 阈值，应立即处理。"
+          },
+          {
+            "refId": "D",
+            "en": "More fluid adds to a bladder that cannot empty and delays the protocol action the client now meets.",
+            "zh": "在膀胱无法排空时增加饮水会加重充盈，并延误患者已符合的规程措施。"
+          }
+        ]
       },
       "testTakingStrategy": {
-        "en": "Recall that 300 mL represents the standard threshold where nursing intervention for retention is indicated to avoid bladder distention.",
-        "zh": "回想一下，300 毫升代表了需要进行导尿干预以避免膀胱过度膨胀的标准阈值。"
+        "en": "When a protocol gives different thresholds, first decide which condition the client meets (here, symptoms are present), then compare the measurement with that threshold.",
+        "zh": "规程给出不同阈值时，先判断患者符合哪种情况（本题为有症状），再将测量值与相应阈值比较。"
       },
       "glossary": [
         {
@@ -59866,6 +59895,31 @@
           "termZh": "尿潴留",
           "defZh": "膀胱内尿液积聚无法自主排出的一种临床状态"
         }
+      ],
+      "options": [
+        {
+          "id": "C",
+          "en": "Repeat the bladder scan in 2 hours, because the volume is below 500 mL",
+          "zh": "2 小时后复查膀胱扫描，因为尿量低于 500 mL"
+        },
+        {
+          "id": "A",
+          "en": "Perform intermittent urinary catheterization.",
+          "zh": "进行间歇导尿。"
+        },
+        {
+          "id": "D",
+          "en": "Encourage oral fluids and reassess in 4 hours",
+          "zh": "鼓励经口饮水，4 小时后再评估"
+        },
+        {
+          "id": "B",
+          "en": "Insert an indwelling urinary catheter and leave it in place",
+          "zh": "留置导尿管并保留"
+        }
+      ],
+      "correct": [
+        "A"
       ]
     },
     {
@@ -61410,12 +61464,12 @@
       "topic": "Dosage Calculations",
       "difficulty": "hard",
       "stem": {
-        "en": "A client is prescribed a drug with a half-life of 6 hours. The client takes a single dose of 400 mg.",
-        "zh": "患者被开具了半衰期为 6 小时的药物。患者服用单次剂量 400 毫克。"
+        "en": "A client took a single 400 mg dose of a drug 24 hours ago. For this calculation, assume immediate and complete absorption, a constant elimination half-life of 6 hours and no further doses.",
+        "zh": "患者于 24 小时前单次服用某药 400 毫克。本题假设药物立即被完全吸收，消除半衰期恒为 6 小时，且此后未再给药。"
       },
       "clozeStem": {
-        "en": "The nurse should expect that {{1}} of the drug remains in the client's body, which corresponds to {{2}}.",
-        "zh": "护士应预期患者体内残留该药物的 {{1}}，这对应于 {{2}}。"
+        "en": "At 24 hours after the dose, the nurse should expect that {{1}} of the drug remains in the client's body, which corresponds to {{2}}.",
+        "zh": "服药 24 小时后，护士应预期患者体内残留该药物的 {{1}}，这对应于 {{2}}。"
       },
       "dropdowns": [
         {
@@ -74236,8 +74290,8 @@
           },
           {
             "id": "s3",
-            "en": "Places bed rails up (2 side rails) for a client who is identified as a high fall risk.",
-            "zh": "为被确定为跌倒高危的患者拉起双侧床栏（2个侧栏）。",
+            "en": "Uses two upper side rails to assist repositioning after assessing the client. The client can still leave the bed freely.",
+            "zh": "评估患者后，升起床头两侧的床栏以协助变换体位。患者仍可自由下床。",
             "selectable": true
           },
           {
@@ -74248,8 +74302,8 @@
           },
           {
             "id": "s5",
-            "en": "Withholds a dose of digoxin because the client's apical pulse is 52 bpm, and documents the rationale.",
-            "zh": "由于患者心尖率为 52次/分而暂停给予一剂地高辛，并记录了理由。",
+            "en": "Withholds digoxin under the prescribed hold parameters when the apical pulse is 52 beats/min, notifies the prescriber and documents the findings and action.",
+            "zh": "患者心尖脉率为 52 次/分，符合医嘱规定的暂停给药条件。护士暂缓给予地高辛，通知开方医师并记录评估结果及处置。",
             "selectable": true
           },
           {
@@ -74267,40 +74321,40 @@
       },
       "rationale": {
         "correct": {
-          "en": "Hiding medication in applesauce without consent or a prescription (s2) is battery and chemical restraint, which violates patient rights. Threatening a client with restraints to control their behavior (s4) is assault (causing apprehension of harmful contact). Failing to document a client's fall (s6) is negligence and falsification of medical records, which compromises safety. Placing two bed rails up for safety (s3) is a standard fall prevention measure and is not a restraint (four rails would be). Withholding digoxin based on parameters and documenting it (s5) is correct nursing practice.",
-          "zh": "在没有同意或处方的情况下将药物藏在苹果酱中 (s2) 是殴打（蓄意伤害）和化学约束，这侵犯了患者的权利。威胁患者使用约束以控制其行为 (s4) 是威胁（引起对有害接触的恐惧）。未能记录患者的跌倒 (s6) 是疏忽和伪造医疗记录，这危害了安全。拉起两个床栏进行安全防护 (s3) 是标准的跌倒预防措施，不属于约束（四个栏才属于）。根据参数暂停使用地高辛并予以记录 (s5) 是正确的护理操作。"
+          "en": "Giving an unordered sedative despite refusal violates the client’s rights. Threatening restraint to silence a call light is coercive. A fall requires assessment and clinical documentation even without obvious injury. The rails here assist repositioning and allow exit. The digoxin dose is held under the prescribed parameters.",
+          "zh": "患者已拒绝用药，仍暗中给予未经医嘱开立的镇静药，侵犯了患者的权利。以约束威胁患者停止按呼叫铃属于胁迫。跌倒后即使没有明显损伤，也须评估并在病历中记录。本例床栏用于协助变换体位，患者可自由下床。地高辛按医嘱规定的条件暂缓给予。"
         },
         "byChoice": [
           {
             "refId": "s2",
-            "en": "Giving a drug covertly without prescription or consent constitutes chemical restraint and battery.",
-            "zh": "在无处方或同意的情况下隐蔽给药构成了化学约束和蓄意伤害。"
+            "en": "Hiding the sedative bypasses refusal and the medication order process.",
+            "zh": "把镇静药藏在食物中，既违背患者的拒绝意愿，也违反给药医嘱要求。"
           },
           {
             "refId": "s3",
-            "en": "Using 2 side rails is a standard safety measure, not a restraint, as it leaves an open exit for the client.",
-            "zh": "拉起2个侧栏是一项标准安全措施，并非约束，因为它为患者留出了开放的出口。"
+            "en": "Assess what the rails do for this client. Here they assist movement without blocking exit.",
+            "zh": "应评估床栏对这名患者的实际作用。本例床栏协助患者活动，未阻碍其下床。"
           },
           {
             "refId": "s4",
-            "en": "Threatening physical restraint constitutes assault, causing psychological intimidation.",
-            "zh": "威胁进行躯体约束构成了人身威胁，会造成心理恐吓。"
+            "en": "Restraints must never be used to intimidate a client into stopping requests for help.",
+            "zh": "绝不能以约束恐吓患者，使其停止求助。"
           },
           {
             "refId": "s5",
-            "en": "Holding a medication based on clinical parameters (pulse <60 for digoxin) and documenting the action is correct.",
-            "zh": "根据临床参数暂停给药（地高辛心率 <60）并记录该行动是正确的。"
+            "en": "The nurse follows the prescribed hold parameters, communicates the finding and documents the action.",
+            "zh": "护士遵照医嘱规定的暂停给药条件处理，报告评估结果并记录处置。"
           },
           {
             "refId": "s6",
-            "en": "All client falls must be documented in the medical record and incident report to ensure proper medical surveillance, even if no injury is apparent.",
-            "zh": "所有患者跌倒都必须记录在病历和事件报告中，以确保进行适当的医学监测，即使没有明显的伤害。"
+            "en": "Assess the client and document the fall, findings and care in the clinical record. Complete the separate safety report according to facility policy.",
+            "zh": "评估患者，在病历中记录跌倒经过、评估结果及护理措施。按机构规定另行填写安全事件报告。"
           }
         ]
       },
       "testTakingStrategy": {
-        "en": "Understand definitions of legal torts: Assault is a threat of contact; Battery is unauthorized physical contact (like covert drugging); Negligence is failure to perform duty (like undocumented falls). Select these tort violations.",
-        "zh": "理解法律侵权行为的定义：威胁 (Assault) 是对接触的威胁；伤害 (Battery) 是未经授权的身体接触（如隐蔽给药）；疏忽 (Negligence) 是未能履行职责（如未记录跌倒）。选择这些侵权行为。"
+        "en": "Check consent, orders, the actual effect of any restriction and the duty to document care.",
+        "zh": "核实患者意愿和医嘱，判断限制措施的实际作用，并检查是否履行护理记录义务。"
       },
       "glossary": [
         {
@@ -74310,7 +74364,7 @@
         },
         {
           "termEn": "battery",
-          "termZh": "殴打（蓄意伤害）",
+          "termZh": "未经同意的侵害性身体接触",
           "defZh": "未经同意对他人身体进行的蓄意、非法接触（如隐蔽给药）。"
         },
         {
@@ -83135,12 +83189,12 @@
       "topic": "Patient & Environment Safety",
       "difficulty": "easy",
       "stem": {
-        "en": "The nurse is providing discharge instructions to a client with left-sided weakness who will be using a cane at home.",
-        "zh": "护士正在向一名左侧无力且将在家中使用手杖的患者提供出院指导。"
+        "en": "A client has left-sided weakness. The nurse reviews the physical therapist’s instructions for walking on level ground using a cane, with the cane and each leg advanced in separate steps.",
+        "zh": "一名患者左侧肢体无力。护士复习物理治疗师教给患者的平地行走方法，该方法要求手杖和双腿分别依次向前移动。"
       },
       "clozeStem": {
-        "en": "The client should hold the cane on the {{1}} side. When walking, the client should advance the cane first, followed by the {{2}} leg.",
-        "zh": "患者应在 {{1}} 侧扶手杖。行走时，患者应先将手杖迈出，随后迈出 {{2}} 侧腿。"
+        "en": "Hold the cane in the {{1}} hand. After placing the cane ahead, step first with the {{2}} leg.",
+        "zh": "用{{1}}手持杖。将手杖向前放稳后，先迈{{2}}腿。"
       },
       "dropdowns": [
         {
@@ -83148,13 +83202,13 @@
           "options": [
             {
               "id": "o1",
-              "en": "right (unaffected)",
-              "zh": "右（健）"
+              "en": "right",
+              "zh": "右"
             },
             {
               "id": "o2",
-              "en": "left (affected)",
-              "zh": "左（患）"
+              "en": "left",
+              "zh": "左"
             }
           ],
           "correct": "o1"
@@ -83164,13 +83218,13 @@
           "options": [
             {
               "id": "o1",
-              "en": "left (weak)",
-              "zh": "左（弱）"
+              "en": "left",
+              "zh": "左"
             },
             {
               "id": "o2",
-              "en": "right (strong)",
-              "zh": "右（强）"
+              "en": "right",
+              "zh": "右"
             }
           ],
           "correct": "o1"
@@ -83178,14 +83232,14 @@
       ],
       "rationale": {
         "correct": {
-          "en": "A cane should always be held on the unaffected (stronger) side to provide balance and redistribute weight away from the affected limb. In this client, that is the right hand. When walking, the sequence is: advance the cane first, then advance the weaker leg (left) to the level of the cane, and finally step past with the stronger leg (right).",
-          "zh": "手杖应始终持在未受累（较强健）的一侧，以提供平衡并分担患侧肢体的重量。对于该患者，即右手。行走时，顺序为：先迈手杖，再将较弱的腿（左腿）迈至手杖水平，最后将健侧的腿（右腿）迈过手杖。"
+          "en": "For this pattern, the client holds the cane in the right hand, opposite the weaker left leg. Place the cane ahead, bring the left foot up to the cane, then step forward with the right foot.",
+          "zh": "按本例所教的步法，患者用较弱的左腿对侧的右手持杖。先向前放稳手杖，再将左脚迈至与手杖平齐，最后迈出右脚。"
         },
         "byChoice": [
           {
             "refId": "1",
-            "en": "Holding the cane on the strong side creates a wider base of support and mimics normal reciprocal arm swing.",
-            "zh": "健侧持手杖可创造更宽的支撑基底，并模拟正常的手臂交替摆动。"
+            "en": "Using the right hand allows the cane to help support the weaker left leg.",
+            "zh": "用右手持杖有助于支撑较弱的左腿。"
           },
           {
             "refId": "2",
