@@ -23,3 +23,19 @@ The allocator (`resolveMarColumnFractions`) is rewritten in integer hundredths o
 6. **Parity.** Commit 3 is the allocator and tests; commit 4 is the rebaseline `audit/visual-parity-rebaseline-2026-12-27T04-58-17-335Z` (scope mar, renderer cause, before-ref b71dab9): 2 changed (vis_06, mar_opioid_benzodiazepine_due_05), 190 unchanged, 0 added/removed. vis_05 and missed_antibiotic_07 render the same as r1. New PNGs: vis_06 before/after; opioid_05 after refreshed (`png-r2.mjs`).
 
 **Header contract, corrected:** previously fitting time headers stay on one line. Pre-existing splits are kept, not fixed: the five-slot `mar_acetaminophen_duplicate_products_04` shows `060`/`0` and `100`/`0` at base and here (default layout, outside this PR).
+
+## r3 (independent RETURN on 8f2b735)
+
+Only the allocator, `scripts/tests/mar.ts` and this evidence change. No shared table, CSS, bank, scoring, schema or history change.
+
+1. **Route protected.** If any route (or the Route header) is already wider than the default estimate, the route column keeps 1.00 at the donor floor and at final verification. Otherwise it may donate only while the header and every actual route still fit one line.
+2. **Clock digits kept whole.** For a time label that is already wrapped at the default, every word that sits whole on a default line must stay whole (alongside the existing whole-label and line-count guards). `10:00 AM` stays `10:00` / `AM`.
+3. **Recipient width that satisfies both limits.** Each recipient now takes the first whole hundredth, from its longest-word width up to default + 0.50, at which its cells and header also pass the line-count checks. Deficit and headroom use that width. The final checks and default fallback are kept for genuine infeasibility.
+4. **Reviewer controls (synthetic, layout only)**, medication / dose / route / frequency / each slot:
+   - D: no feasible allocation keeps `ophthalmic`, so the defaults 2 / 1.5 / 1 / 1 / 1 apply (the reviewer's expected fallback).
+   - D2: 2.22 / 1.18 / 1.00 / 1.38 / 0.93, route at 1.00, methylprednisolone whole.
+   - F: 2.22 / 1.14 / 0.84 / 1.38 / 0.98, `10:00` / `AM`.
+   - E: 2.47 / 1.30 / 0.94 / 0.91 / 0.97, `IV methylprednisolone` / `injection`.
+   At 8f2b735 these produce exactly the reviewer's "Actual R2" fractions, and the new assertions fail there.
+5. **Tests.** `checkGuarantees` now also asserts that a route fitting one line at the default still fits, that the route column stays ≥ 1.00 when any route overflows at the default, and that time-label words whole at the default stay whole. The sweep adds `IV methylprednisolone injection`, the `6:00 AM … 12:00 PM` grid and second-row routes PO / ophthalmic / subcutaneous (420 synthetic MARs).
+6. **Parity.** No promoted render changes: `npm run test-visuals` passes on the r2 baseline (192 snapshots), so there is no rebaseline and no new PNGs.

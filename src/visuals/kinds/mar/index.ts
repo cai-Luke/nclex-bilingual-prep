@@ -415,7 +415,13 @@ const COLUMN_HEADERS = { med: "Medication", dose: "Dose", rte: "Route", freq: "F
  *   more lines than at the default width;
  * - column headers, routes and status glyphs that fit on one line at the
  *   default still fit on one line; a time label that fits on one line at the
- *   default keeps its full width, and a pre-wrapped one gains no lines;
+ *   default keeps its full width, and a pre-wrapped one gains no lines and
+ *   keeps every word that was whole at the default whole (r3);
+ * - the route column never donates if any route or its header is already
+ *   wider than the default allowance (r3: routes draw as one clipped line);
+ * - each recipient takes the first whole-hundredth width, from its longest
+ *   word up to default + 0.50, at which its cells and header also pass the
+ *   line-count checks (r3), not merely the longest-word width;
  * - the weighted total is exact, so the canvas width never moves.
  * Allocation is in integer hundredths; a slot step counts once per time column.
  */
@@ -477,13 +483,38 @@ export const resolveMarColumnFractions = (
     slot: singleLine.slot.filter(([t, f]) => oneLineAtBase(t, "slot", f)),
   };
   const timeBaseLines = timeGrid.map(t => lines(t, baseH.slot, MAR_HEADER_FONT_SIZE));
+  // r3: words of a time label that sit whole on one default line must stay whole.
+  const wholeWords = (text: string, h: number) =>
+    new Set(wrapText(text, inner(h), MAR_HEADER_FONT_SIZE).flatMap(line => line.trim().split(/\s+/)).filter(Boolean));
+  const timeBaseWhole = timeGrid.map(t => {
+    const atBase = wholeWords(t, baseH.slot);
+    return t.split(/\s+/).filter(word => word && atBase.has(word));
+  });
+  // r3: a route (or the header) already wider than the default keeps the default width.
+  const routeOverflowsAtBase = singleLine.rte.some(([t, f]) => !oneLineAtBase(t, "rte", f));
 
   const columnOk = (key: keyof Hundredths, h: number): boolean => {
     if (!keepSingle[key].every(([t, f]) => fitsOneLine(t, h, f))) return false;
-    if (key === "slot") return timeGrid.every((t, i) => lines(t, h, MAR_HEADER_FONT_SIZE) <= timeBaseLines[i]);
-    if (key === "rte") return true;
+    if (key === "slot") {
+      return timeGrid.every((t, i) => {
+        if (lines(t, h, MAR_HEADER_FONT_SIZE) > timeBaseLines[i]) return false;
+        const whole = wholeWords(t, h);
+        return timeBaseWhole[i].every(word => whole.has(word));
+      });
+    }
+    if (key === "rte") return h >= baseH.rte || !routeOverflowsAtBase;
     return texts[key].every((t, i) => lines(t, h, MAR_BODY_FONT_SIZE) <= baseLines[key][i]);
   };
+
+  // r3: each recipient's target is the first width, from its longest word up
+  // to the growth cap, at which its cells and header pass the column checks.
+  for (const key of WRAP_KEYS) {
+    if (gap(key) <= 0) continue;
+    let h = want[key];
+    while (h <= baseH[key] + MAR_MAX_GROW_H && !columnOk(key, h)) h += 1;
+    if (h > baseH[key] + MAR_MAX_GROW_H) return base;
+    want[key] = h;
+  }
 
   // Donor floors: scan down from the default while the column stays safe.
   const floorOf = (key: keyof Hundredths, lowest: number) => {
