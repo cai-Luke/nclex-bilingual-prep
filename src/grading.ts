@@ -86,7 +86,8 @@ const blankIsCorrect = (questionId: string, blank: NumericBlank, submitted: stri
   // Author-listed answers are matched first, exactly as before.
   const textMatch =
     blank.acceptable?.some((acceptable) => normalizedText(acceptable) === normalizedText(submitted)) ?? false;
-  if (textMatch || blank.numeric === undefined) return textMatch;
+  // Text-only blanks may store `numeric: null` (three bank items do); treat that like an absent numeric config.
+  if (textMatch || blank.numeric == null) return textMatch;
   const numericValue = parseNumericAnswer(blank, submitted, questionId);
   return (
     numericValue !== undefined &&
