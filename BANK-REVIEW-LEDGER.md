@@ -7229,3 +7229,12 @@ Patch: [gpt r2](scripts/patches/2026-12-25-fb01-s28-ppe-r2-gpt.ts), 1 op, genera
 **Patches:** [io](scripts/patches/2026-12-27-fb01-kept-visuals-io.ts), [gpt](scripts/patches/2026-12-27-fb01-kept-visuals-gpt.ts), [visual](scripts/patches/2026-12-27-fb01-kept-visuals-visual.ts). **Evidence:** `docs/evidence/MAINT-2026-12-27-FB01-KEPT-VISUALS/`.
 
 **r2 (2026-12-27, Astra Pro RETURN at `de4f9cf`, R1–R6; exact reviewer EN/ZH, patch [visual r2](scripts/patches/2026-12-27-fb01-kept-visuals-r2-visual.ts), 17 ops).** Accepted unchanged: io bowel prep, capnography t03_005, ekg_b2_mc_04. R1 ekg_b4_mc_04 (S32 Q46): arrest set-up stem, rationale, feedback A/B/D, strategy; key C kept. R2 ekg_b2_mc_02 (S32 Q45): rhythm–drug option pairs, stem without the 85/min, rationale, all feedback, strategy; stored IDs, order and key B kept. R3 rhy_afib_001: rate stated as 11 QRS/6 s ≈ 110/min. R4 ekg_b2_matrix_10: 25 mm/s caption, r5 feedback and strategy (300 ÷ large boxes); 5-point re-key kept. R5 ekg_b4_matrix_10: PEA row, r4 feedback, glossary defZh. R6 rhy_sinus_brady_001: distractor C, rationale, feedback A/C, strategy; key A kept. All nine images unchanged; no other key change. History evidence rerun with the conversion-aware checker (ALL PASS, flutter reported as an intended change); field delta 161 leaves on the same 9 records.
+
+## MAINT-2026-12-27-FB01-CUE-STEMS: cue-rule stems (s30 Q26/Q31/Q38) and lung screening USPSTF
+
+**Date:** 2026-12-27. **Base:** `604054b50c32ad17529adc5f7d6183faaca1160a`. **Producer:** Claude; s30 stems are Astra Pro lane K exact EN/ZH (S30-FIELD-MANIFEST-e4161aa.json); lung-screening text is new. **Authority:** Luke's held-item disposition #16 (cue rule), 2026-12-27, and his W10 A6 ruling, 2026-12-19. Draft only: needs a non-Claude exact-head review and Luke's merge clearance. Keys unchanged.
+
+- gemini_jun05_b_fib_fluid_03, gap_50_ppt_02, gpt_format11a_acute_primary_angle_closure: stem only.
+- gpt_gap_2026_06_10_b_fib_lung_screening_07: stem, rationale.correct, b3 feedback name USPSTF 2021.
+
+**Patches:** [gemini](scripts/patches/2026-12-27-fb01-cue-stems-gemini.ts), [gpt](scripts/patches/2026-12-27-fb01-cue-stems-gpt.ts). **Evidence:** `docs/evidence/MAINT-2026-12-27-FB01-CUE-STEMS/`.
