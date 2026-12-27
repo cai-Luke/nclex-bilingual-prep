@@ -7130,3 +7130,5 @@ Patch: [gpt r2](scripts/patches/2026-12-25-fb01-s28-ppe-r2-gpt.ts), 1 op, genera
 - gpt_canonical_or_cord_prolapse_078 (s28 Q51): ordered_response -> multiple_choice (manual decompression), key A.
 
 **Patches:** [gemini](scripts/patches/2026-12-27-fb01-held-order-emerg-gemini.ts), [gpt](scripts/patches/2026-12-27-fb01-held-order-emerg-gpt.ts). **Evidence:** `docs/evidence/MAINT-2026-12-27-FB01-HELD-ORDER-EMERG/` (2 records, 56 leaves, intended type/key conversions, designed recovery on resume, census regenerated, local gate GATE_RC=0).
+
+**r2 (2026-12-27, Astra Pro RETURN at `3a3d436`).** Chest-tube rationale.correct replaced with the reviewer's exact EN/ZH (functional immersion limits instead of "about 2 cm"; fingerprint unchanged), patch [gemini r2](scripts/patches/2026-12-27-fb01-held-order-emerg-r2-gemini.ts). Cord prolapse accepted unchanged. History evidence rerun with the conversion-aware checker: ALL PASS.

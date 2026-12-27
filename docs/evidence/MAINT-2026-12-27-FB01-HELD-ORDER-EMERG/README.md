@@ -18,3 +18,11 @@ Batch 4a of the held-item owner dispositions: **#14 ordering family, emergencies
 - `field-delta-check.txt` / `field-delta.json`: exactly these 2 records, 56 leaves; ID order unchanged; type and key change only on these two (intended conversions).
 - `history-check.txt`: same-type/same-score checks FAIL by design (ordered_response → multiple_choice); fingerprints change and both canonical and partial in-progress resumes open the designed recovery screen (PASS).
 - Census regenerated (ordered_response −2, multiple_choice +2). Local full gate GATE_RC=0. Learner-UI captures not included in this draft.
+
+## r2 (Astra Pro RETURN at 3a3d436)
+- **Chest tube gemini_jun05_a_or_chest_tube_disconnection_13**: rationale.correct replaced with Astra's exact EN/ZH (depth set by the unit's emergency procedure; too shallow loses the seal, too deep impedes air escape; no "often about 2 cm" target). Fingerprint unchanged (2202edff9662e7fe), as Astra confirmed. Patch `2026-12-27-fb01-held-order-emerg-r2-gemini.ts` (1 op), generator `gen4r2.py`.
+- Cord prolapse: accepted; the optional byChoice B refinement was not applied.
+- `history-check.txt` (r2 conversion-aware checker): ALL PASS (6 intended changes). Both records run as owner-approved conversions (ordered_response → multiple_choice): stored scores kept, completed entries classed "changed", resumes recover, new keys score 1/1. r1 reported these as 10 FAILs from unchanged-key assertions; they were not scoring defects. No browser recovery observation was run; recovery is shown by the fingerprint check and Astra's in-memory hydration test.
+- Legacy limitation (recorded, not fixed here): an unsubmitted pre-fingerprint draft holding all four old ordering IDs passes the ID-membership check against the new MC record, and MC completeness accepts any nonempty selection. Current sessions fingerprint every item.
+- `gen4.py`/`gen4r2.py` import a producer-local helper (`/tmp/w20/lib.py`); the committed TypeScript patches are the reproducible route. No learner captures in this PR.
+- Gates: every Promotion Gate workflow step run locally plus tsc, strict validate-bank on all 13 banks and 8 extra suites.
