@@ -7121,3 +7121,15 @@ Patch: [gpt r2](scripts/patches/2026-12-25-fb01-s28-ppe-r2-gpt.ts), 1 op, genera
 **Unchanged:** all keys, IDs and their order; acceptable-answer lists; point totals; categories and topics. No grader, renderer or schema change.
 
 **Evidence:** `docs/evidence/MAINT-2026-12-26-FB01-S23-TEXT/`. Field delta vs base: exactly the 40 manifest lane-L leaves on 5 records, text only. History check ALL PASS, exhaustive on every record; 2 fingerprints change (Q5, Q50), each to Astra's predicted value. Captures (`cap-*.png`): Five post-submit Preview Lab captures show four responses consistent with the key. Q16 used Keep this order (stored A,C,E,B,D, scored 0/1) and shows the revised ISBAR strategy in both languages. The capture script attempts Chinese reveal and checks samples of up to 28 characters from each changed non-glossary leaf. The producer reports 39/39 samples found. Full wording and glossary values were verified in the bank JSON. The sticky bar obscures portions of some captures. Full gate GATE_RC=0; audit output identical to base.
+
+## MAINT-2026-12-27-FB01-HELD-ORDER-REST: held-item owner dispositions, batch 4d (ordering family, last five)
+
+**Date:** 2026-12-27. **Base:** `604054b50c32ad17529adc5f7d6183faaca1160a`. **Producer:** Claude; exact reviewer text where noted in the evidence README (Astra S26 M6, Astra S28 Q40 stem and rationale); other text is new Claude wording. **Authority:** Luke's held-item disposition #14, 2026-12-27 (project chat; summarized in project memory `held-items-walkthrough.md`). Draft only: needs a non-Claude exact-head review and Luke's merge clearance.
+
+- gpt_gap_2026_06_10_or_pressure_injury_prevention_04 (s26 Q8): ordered_response -> select_all, key A,B,C,E.
+- gpt_gap_jun12_or_transfusion_reaction_01 (s30 Q50): ordered_response -> multiple_choice, key A.
+- gpt_canonical_or_suspected_stroke_072 (s30 Q25): ordered_response -> multiple_choice, key A.
+- gen_bcc_batch1_9 (s25 Q18): ordered_response -> select_all readiness check, key A,B,C,E.
+- gpt_deepen_2026_06_22_sic_05 (s28 Q40): ordered_response -> multiple_choice, key A.
+
+**Patches:** [gemini](scripts/patches/2026-12-27-fb01-held-order-rest-gemini.ts), [gpt](scripts/patches/2026-12-27-fb01-held-order-rest-gpt.ts). **Evidence:** `docs/evidence/MAINT-2026-12-27-FB01-HELD-ORDER-REST/` (5 records, 67 leaves, intended type/key conversions, designed recovery on resume, census regenerated, local gate GATE_RC=0).
