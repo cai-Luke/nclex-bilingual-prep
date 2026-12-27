@@ -220,7 +220,7 @@ assert(pvcCodes({ rateBpm: 75, ectopicCount: 3 }).length === 0, "75/6/3 must ren
       const rrSec = 60 / rateBpm;
       const eligible: number[] = [];
       for (let slotSec = 0.75, index = 0; slotSec < durationSec + 0.3; slotSec += rrSec, index += 1) {
-        if (index >= 1 && slotSec + rrSec <= durationSec - 0.2) eligible.push(index);
+        if (index >= 1 && slotSec + rrSec <= durationSec - rhythmRenderer.PVC_END_MARGIN_SEC + rhythmRenderer.PVC_SLOT_EPSILON_SEC) eligible.push(index);
       }
       // Max isolated (non-adjacent) PVCs from consecutive eligible slots.
       const maxIsolated = Math.ceil(eligible.length / 2);
@@ -278,6 +278,66 @@ assert(pvcCodes({ rateBpm: 300, durationSec: 3, ectopicCount: 1 }).includes("pvc
 assert(pvcCodes({ rateBpm: 168, ectopicCount: 1 }).includes("pvc_rate_unsupported"), "168 bpm PVC strip must be rejected");
 assert(pvcCodes({ rateBpm: 75, qrsSec: 0.24 }).includes("pvc_sinus_qrs_not_narrow"), "wide sinus QRS override must be rejected on a PVC strip");
 assert(pvcCodes({ rateBpm: 20, durationSec: 3, ectopicCount: 1 }).includes("self_check_pvc_count_mismatch"), "20 bpm, 3 s cannot show one PVC");
+// FB01 #247 r3 (R1): exact decimal end-margin boundaries are feasible; just below them is not.
+assert(pvcCodes({ rateBpm: 100, durationSec: 3.35, ectopicCount: 2 }).length === 0, "100 bpm, 3.35 s, 2 PVCs sits exactly on the end margin and must pass");
+assert(pvcCodes({ rateBpm: 100, durationSec: 4.55, ectopicCount: 3 }).length === 0, "100 bpm, 4.55 s, 3 PVCs sits exactly on the end margin and must pass");
+assert(pvcCodes({ rateBpm: 100, durationSec: 3.34, ectopicCount: 2 }).includes("self_check_pvc_count_mismatch"), "100 bpm, 3.34 s, 2 PVCs is just short and must be rejected");
+assert(pvcCodes({ rateBpm: 100, durationSec: 4.54, ectopicCount: 3 }).includes("self_check_pvc_count_mismatch"), "100 bpm, 4.54 s, 3 PVCs is just short and must be rejected");
+// Centisecond sweep: the count check matches feasibility computed in exact
+// integer milliseconds (no floating-point drift), supported rates, 3.00-8.00 s.
+{
+  let mismatches = 0;
+  for (let rateBpm = 20; rateBpm <= rhythmRenderer.PVC_MAX_RATE_BPM; rateBpm += 5) {
+    for (let cs = 300; cs <= 800; cs += 1) {
+      const durationSec = cs / 100;
+      // Slots at 750 ms + k * R-R; R-R in ms is exact only when 60000 / rate is an integer.
+      if (60000 % rateBpm !== 0) continue;
+      const rrMs = 60000 / rateBpm;
+      let eligibleCount = 0;
+      for (let slotMs = 750, index = 0; slotMs < cs * 10 + 300; slotMs += rrMs, index += 1) {
+        if (index >= 1 && slotMs + rrMs <= cs * 10 - 200) eligibleCount += 1;
+      }
+      const maxIsolated = Math.ceil(eligibleCount / 2);
+      for (let count = 1; count <= 3; count += 1) {
+        const rejected = pvcCodes({ rateBpm, durationSec, ectopicCount: count }).includes("self_check_pvc_count_mismatch");
+        if (rejected !== count > maxIsolated) mismatches += 1;
+      }
+    }
+  }
+  assert(mismatches === 0, `PVC centisecond feasibility: ${mismatches} mismatches`);
+}
+// FB01 #247 r3 (R2): at long QT the preceding sinus T center falls on or after the
+// PVC R; the amplitude there is the PVC upstroke, so the spec must be rejected.
+for (const qtSec of [0.52, 0.7]) {
+  const spec = { kind: "rhythm_strip", rhythm: "pvc", rateBpm: 120, durationSec: 6, ectopicCount: 1, qtSec } as RhythmStripVisual;
+  assert(rhythmStripModule.validate(spec).some((error) => error.code === "pvc_on_preceding_t"), `120 bpm, QT ${qtSec} s must be rejected as pvc_on_preceding_t`);
+  const n = { seed: 0, calibrationPulse: true, ...spec } as Parameters<typeof rhythmRenderer.buildIntrinsicBeats>[0];
+  const beats = rhythmRenderer.buildIntrinsicBeats(n, rhythmRenderer.buildRenderContext(n).rng);
+  const pvcIndex = beats.findIndex((beat) => beat.wide);
+  assert(beats[pvcIndex - 1].tSec! >= beats[pvcIndex].rSec - beats[pvcIndex].qrsSec / 2, `QT ${qtSec}: the modeled preceding T sits inside the PVC QRS`);
+}
+// Every accepted rate/QT combination keeps the preceding T before the PVC QRS
+// and visibly upright in the drawn polyline.
+{
+  let checked = 0;
+  for (let rateBpm = 40; rateBpm <= rhythmRenderer.PVC_MAX_RATE_BPM; rateBpm += 5) {
+    for (let qtMs = 300; qtMs <= 700; qtMs += 20) {
+      const spec = { kind: "rhythm_strip", rhythm: "pvc", rateBpm, durationSec: 6, ectopicCount: 1, qtSec: qtMs / 1000 } as RhythmStripVisual;
+      if (rhythmStripModule.validate(spec).length > 0) continue;
+      const n = { seed: 0, calibrationPulse: true, ...spec } as Parameters<typeof rhythmRenderer.buildIntrinsicBeats>[0];
+      const beats = rhythmRenderer.buildIntrinsicBeats(n, rhythmRenderer.buildRenderContext(n).rng);
+      const drawn = renderRhythmStripSvg(spec);
+      beats.forEach((beat, index) => {
+        if (!beat.wide) return;
+        const before = beats[index - 1];
+        assert(before.tSec! < beat.rSec - beat.qrsSec / 2, `${rateBpm} bpm QT ${qtMs} ms: preceding T must precede the PVC QRS`);
+        assert(polylineMvAt(drawn, before.tSec!) > 0.15, `${rateBpm} bpm QT ${qtMs} ms: drawn preceding T must stay upright`);
+        checked += 1;
+      });
+    }
+  }
+  assert(checked > 0, "long-QT sweep checked no accepted strips");
+}
 // The sampled waveform checks themselves (used under the explicit ceiling).
 {
   const above = { kind: "rhythm_strip", rhythm: "pvc", rateBpm: 168, durationSec: 6, seed: 0 } as RhythmStripVisual;

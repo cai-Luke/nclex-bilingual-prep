@@ -147,6 +147,12 @@ export const buildRenderContext = (spec: NormalizedRhythmStripVisual): { rng: Rn
 const PVC_COUPLING = 0.6;
 const PVC_QRS_SEC = 0.16;
 
+// The sinus beat after the last PVC must end at least this far before the
+// strip end. Slot times accumulate R-R in floating point (100 bpm: 3.1500000000000004
+// against a 3.15 limit), so the comparison carries a tiny tolerance (FB01 #247 r3, R1).
+export const PVC_END_MARGIN_SEC = 0.2;
+export const PVC_SLOT_EPSILON_SEC = 1e-9;
+
 /**
  * Sinus-slot indexes replaced by PVCs. A slot is eligible when it has a sinus
  * beat before it and one after it inside the strip (so the premature timing
@@ -161,7 +167,7 @@ const PVC_QRS_SEC = 0.16;
 export const pvcSlotIndexes = (slots: readonly number[], rrSec: number, durationSec: number, count: number): number[] => {
   const eligible = slots
     .map((slotSec, index) => ({ slotSec, index }))
-    .filter(({ index, slotSec }) => index >= 1 && slotSec + rrSec <= durationSec - 0.2)
+    .filter(({ index, slotSec }) => index >= 1 && slotSec + rrSec <= durationSec - PVC_END_MARGIN_SEC + PVC_SLOT_EPSILON_SEC)
     .map(({ index }) => index);
   const targets: number[] = [];
   const picked: number[] = [];
@@ -651,7 +657,14 @@ export const pvcIntrinsicErrors = (spec: RhythmStripVisual): VisualError[] => {
     if (after?.pSec !== undefined && traceMvAt(after.pSec, normalized, rngValues, beats) < PVC_NEXT_P_MIN_MV) {
       push("rateBpm", "pvc_next_p_obscured", "the sinus P wave after the PVC is hidden by the PVC T wave at this rate");
     }
-    if (before?.tSec !== undefined && !before.wide && traceMvAt(before.tSec, normalized, rngValues, beats) < PVC_PRECEDING_T_MIN_MV) {
+    // The preceding sinus T must both peak before the PVC QRS begins (FB01 #247 r3,
+    // R2: at long QT its modeled center can fall on or after the PVC R, where the
+    // trace amplitude is the PVC's own upstroke) and stay visibly upright.
+    if (
+      before?.tSec !== undefined &&
+      !before.wide &&
+      (before.tSec >= pvc.rSec - pvc.qrsSec / 2 || traceMvAt(before.tSec, normalized, rngValues, beats) < PVC_PRECEDING_T_MIN_MV)
+    ) {
       push("rateBpm", "pvc_on_preceding_t", "the PVC lands on the preceding sinus T wave at this rate");
     }
   });
