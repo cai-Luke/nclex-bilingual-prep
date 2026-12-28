@@ -143,15 +143,30 @@
   }
 }
 
-/* The picture questions have two response columns. Keep both choices
-   beside their row even in the phone layout and the narrower split pane. */
+/* Keep both choices beside the row in two-column picture matrices.
+   The doorway and body map also need to fit on 320px phones. */
+.question-card:has(.picture-sample [data-kind="clinical_scene"]) {
+  --picture-row-width: 23%;
+  --picture-table-min: 0;
+}
+
+.question-card:has(.picture-sample [data-kind="burn_map"]) {
+  --picture-row-width: 35%;
+  --picture-table-min: 0;
+}
+
+.question-card:has(.picture-sample [data-kind="fetal_monitoring"]) .matrix-table {
+  min-width: 0;
+  table-layout: fixed;
+}
+
 .question-card:has(.picture-sample) .matrix-table:has(thead th:nth-child(3):last-child) {
-  min-width: 20rem;
+  min-width: var(--picture-table-min, 20rem);
   table-layout: fixed;
 }
 
 .question-card:has(.picture-sample) .matrix-table:has(thead th:nth-child(3):last-child) thead th:first-child {
-  width: 48%;
+  width: var(--picture-row-width, 48%);
 }
 
 .question-card:has(.picture-sample) .matrix-table :is(th, td) {
@@ -161,8 +176,41 @@
 }
 
 @media (max-width: 480px) {
+  .question-card:has(.picture-sample :is([data-kind="clinical_scene"], [data-kind="burn_map"], [data-kind="fetal_monitoring"])) .matrix-table {
+    & :is(th, td) {
+      padding-inline: 0.15rem;
+    }
+
+    & td button[aria-disabled="true"]:has(small) {
+      padding-inline: 0.1rem;
+    }
+
+    /* Let the row number sit above the bilingual text in narrow reviews. */
+    & th[scope="row"] > .feedback-marker {
+      float: none;
+      margin: 0 0 0.2rem;
+    }
+
+    & .inline-reveal {
+      max-width: 100%;
+      padding-inline: 0.15rem;
+      text-wrap: balance;
+    }
+  }
+
   .question-card:has(.picture-sample) .matrix-table .bilingual-text {
     font-size: calc(0.9rem * var(--font-scale));
+  }
+}
+
+@media (max-width: 359px) {
+  .question-card:has(.picture-sample :is([data-kind="clinical_scene"], [data-kind="burn_map"], [data-kind="fetal_monitoring"])) .matrix-table thead .bilingual-text,
+  .question-card:has(.picture-sample [data-kind="fetal_monitoring"]) .matrix-table tbody .bilingual-text {
+    font-size: calc(0.81rem * var(--font-scale));
+  }
+
+  .picture-sample:has([data-kind="clinical_scene"]) > header h3 {
+    flex-basis: 5.25rem;
   }
 }
 

@@ -52,11 +52,11 @@ const fixtures: [QuestionVisual, QuestionVisual, AnswerState, AnswerState][] = [
   [center, below, rows(1, 1, 1, 2), rows(2, 1, 2, 2)],
 ];
 
-function substitute(q: Question, visual: QuestionVisual, key: AnswerState) {
+export function substitute(q: Question, visual: QuestionVisual, key: AnswerState, meta: Record<string, unknown> = {}) {
   const { kind, caption, ...fields } = visual;
   const expected: Record<string, unknown> = { ...fields };
-  delete expected.durationSec;
-  const copy = { ...structuredClone(q), visual, meta: { visual_justification: "Test swap", expected } };
+  if (kind === "rhythm_strip") delete expected.durationSec;
+  const copy = { ...structuredClone(q), visual, meta: { visual_justification: "Test swap", ...meta, expected } };
   switch (copy.itemType) {
     case "multiple_choice":
     case "select_all":
