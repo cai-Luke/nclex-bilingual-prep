@@ -7309,14 +7309,20 @@ Patch: [gpt r2](scripts/patches/2026-12-25-fb01-s28-ppe-r2-gpt.ts), 1 op, genera
 
 ## 2026-12-28 — Drawn picture questions, batch 1
 
-**Status — pending independent review.** Luke authorized a branch-only candidate under the
+**Status — accepted and merged.** Neon (Gemini) accepted all 18 items at `a511aed9`. Luke reviewed
+the batch and approved the merge on 2026-12-28 under the
 [2026-12-28 P6 decision](DECISIONS.md#p6--application-drawn-questions-and-fundal-position).
-Independent clinical review of all rendered items and Luke’s approval are outstanding.
+PR #263 merged as `58004a71`, with a tree identical to the reviewed head.
 
-Codex produced the questions and drawings and ran the mechanical promotion gates.
-Neon is the requested independent reviewer. No review outcome has been recorded.
+- **Producer:** Codex wrote the questions and drawings and ran the mechanical promotion gates. Claude wrote the work order, including the intended answers, so it did not act as reviewer.
+- **Independent reviewer:** Neon, relayed by Workasaurus on 2026-12-28. Verdict ACCEPT 18/18, with a finding and cited sources for each clinical area.
+- **What Neon viewed:** all 36 question and swap pictures, the ECG contact sheet and 19 of the 72 answer screenshots.
+- **Not covered by that review:** Neon did not play the drain recording, view the other 53 screenshots, rerun the browser tests or use a screen reader. Voice switching and pronunciation remain unchecked.
+- **Optional polish, not blocking:** at 390 px, item 13's third menu clips its selected text. The full text appears directly beneath it.
 
-- `banks/banks-raw/gpt-picture-questions-1.json` → `banks/gpt-canonical.json` on `codex/picture-questions-1` only. The source was removed after consolidation, audit and this ledger entry.
-- `gpt_picture_1_01` through `gpt_picture_1_18` add 18 standalone candidates, bringing this bank from 797 to 815. Only its envelope moves from `2.1` to `2.2`. All prior question objects and registered pictures match `37f0308a`.
+The evidence packet was written before the review and still describes the batch as pending. This entry supersedes that status.
+
+- `banks/banks-raw/gpt-picture-questions-1.json` → `banks/gpt-canonical.json`, prepared on `codex/picture-questions-1` and merged by PR #263. The source was removed after consolidation, audit and this ledger entry.
+- `gpt_picture_1_01` through `gpt_picture_1_18` add 18 standalone questions, bringing this bank from 797 to 815. Only its envelope moves from `2.1` to `2.2`. All prior question objects and registered pictures match `37f0308a`.
 - Raw SHA-256 `a276a683e51a4803836708b4f5e398c6fa4faa93bda8c629aa89c40766f478d0`. Promoted SHA-256 `fde2650c58557b78b3c230f72af68577906b3efc0b97419502fa5ebe83d023e4`.
 - [Bilingual packet, source passages and picture swaps](docs/evidence/picture-questions-1/README.md). Item 07 asks about delivery risk because the relative volumes cannot be inferred from the setup.
