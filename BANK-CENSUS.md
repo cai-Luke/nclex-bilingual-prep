@@ -2,18 +2,18 @@
 
 # NCLEX Bank Census
 
-Generated: 2026-12-28T05:34:38.397Z
-Input Git SHA: 25bdde2d50116ad1f5fb61f7a72809d378bbf21a
+Generated: 2026-12-28T19:00:01.365Z
+Input Git SHA: fdd75259d9b796211d49e7fd74902b92ae5acf31
 
 ## Session-Unit Inventory and Delivery Capacity
 
 Population basis: top-level delivery units. Category, topic, item-type, and difficulty distributions in this section are inventory comparisons, not content-planning targets.
 
-- Total session units: 1984
-- Standalone top-level supply: 1839
+- Total session units: 1993
+- Standalone top-level supply: 1848
 - Case-container supply: 145
 - Embedded-part inventory (not session units): 731
-- Question-shaped inventory records: 2715
+- Question-shaped inventory records: 2724
 
 ### Per-File Session-Unit Inventory
 
@@ -24,7 +24,7 @@ Population basis: top-level delivery units. Category, topic, item-type, and diff
 | claude-canonical.json | 2.1 | 98 | 98 | — |
 | device-canonical.json | 1.2 | 8 | 8 | — |
 | gemini-canonical.json | 2.1 | 871 | 871 | — |
-| gpt-canonical.json | 2.2 | 815 | 815 | — |
+| gpt-canonical.json | 2.3 | 824 | 824 | — |
 | hard-cases-canonical.json | 2.1 | 66 | 66 | — |
 | io-canonical.json | 1.2 | 8 | 8 | — |
 | lab-canonical.json | 1.2 | 20 | 20 | — |
@@ -36,23 +36,23 @@ Population basis: top-level delivery units. Category, topic, item-type, and diff
 ### Session-Unit Category Inventory
 
 - Psychosocial Integrity: 180
-- Basic Care and Comfort: 187
-- Health Promotion and Maintenance: 187
-- Reduction of Risk Potential: 217
-- Safety and Infection Prevention and Control: 242
+- Health Promotion and Maintenance: 188
+- Basic Care and Comfort: 189
+- Reduction of Risk Potential: 221
+- Safety and Infection Prevention and Control: 243
 - Management of Care: 289
 - Pharmacological and Parenteral Therapies: 329
-- Physiological Adaptation: 353
+- Physiological Adaptation: 354
 
 ### Session-Unit Topic Concentration
 
 - Management of Care: Prioritization & Delegation (80), Legal & Ethical Principles (69), Discharge Planning & Handoff (53), Confidentiality & HIPAA (32), Client Advocacy (31), Conflict Resolution (20), Caregiver Role Strain & Family Coping (4)
-- Safety and Infection Prevention and Control: Patient & Environment Safety (77), Transmission-Based Precautions (55), Standard Precautions & Hygiene (39), PPE & Sterile Technique (33), Disaster & Emergency Preparedness (24), Transfusion & Blood Products (7), Medication Safety & Admin (4), Skin & Wound Care (3)
-- Health Promotion and Maintenance: Adult Health & Wellness (48), Maternal-Newborn Care & Teaching (37), Pediatric & Adolescent Health (34), Chronic Disease Management & Lifestyle (29), Pediatric & Toddler Safety (20), Reproductive & Endocrine Health (19)
+- Safety and Infection Prevention and Control: Patient & Environment Safety (77), Transmission-Based Precautions (56), Standard Precautions & Hygiene (39), PPE & Sterile Technique (33), Disaster & Emergency Preparedness (24), Transfusion & Blood Products (7), Medication Safety & Admin (4), Skin & Wound Care (3)
+- Health Promotion and Maintenance: Adult Health & Wellness (48), Maternal-Newborn Care & Teaching (37), Pediatric & Adolescent Health (34), Chronic Disease Management & Lifestyle (29), Pediatric & Toddler Safety (21), Reproductive & Endocrine Health (19)
 - Psychosocial Integrity: Mental Health Disorders (64), Therapeutic Communication (34), Suicide & Crisis Intervention (29), Substance Use & Withdrawal (25), Electroconvulsive Therapy (ECT) (16), Caregiver Role Strain & Family Coping (12)
-- Basic Care and Comfort: Nutritional & Fluid Support (60), Elimination & Comfort (34), Mobility & Immobility (34), Palliative & Supportive Care (23), Skin & Wound Care (18), Sleep & Rest (18)
+- Basic Care and Comfort: Nutritional & Fluid Support (61), Mobility & Immobility (35), Elimination & Comfort (34), Palliative & Supportive Care (23), Skin & Wound Care (18), Sleep & Rest (18)
 - Pharmacological and Parenteral Therapies: Medication Safety & Admin (101), Dosage Calculations (50), Anticoagulant Therapy (46), Cardiovascular & Endocrine Medications (42), Psychotropic Medications (30), Parenteral Nutrition (24), Burn Management (16), IV Fluid Calculations (11), Transfusion & Blood Products (7), Anticonvulsant & Neurological Medications (1)
-- Reduction of Risk Potential: Procedural Complications & Dialysis (65), Laboratory & Diagnostic Tests (48), Perioperative Care (43), Intrapartum Fetal Monitoring (18), ABG & Acid-Base Interpretation (17), Maternal-Newborn Care & Teaching (10), Burn Management (7), Oncology & Immunotherapy Complications (4), Skin & Wound Care (3), Transfusion & Blood Products (2)
+- Reduction of Risk Potential: Procedural Complications & Dialysis (65), Laboratory & Diagnostic Tests (50), Perioperative Care (43), Intrapartum Fetal Monitoring (19), ABG & Acid-Base Interpretation (17), Maternal-Newborn Care & Teaching (10), Burn Management (8), Oncology & Immunotherapy Complications (4), Skin & Wound Care (3), Transfusion & Blood Products (2)
 - Physiological Adaptation: Cardiovascular Disorders (101), Endocrine & Neurological Disorders (53), Respiratory & Infectious Disorders (48), Renal & Gastrointestinal Disorders (45), Electrolyte Imbalances (32), Sepsis & Septic Shock (21), Diabetic Ketoacidosis (DKA) (18), Oncology & Immunotherapy Complications (13), Burn Management (10), Maternal-Newborn Care & Teaching (8)
 
 ### Session-Unit Item-Type Inventory
@@ -62,34 +62,34 @@ Population basis: top-level delivery units. Category, topic, item-type, and diff
 - ordered_response: 165
 - fill_in_blank: 195
 - highlight: 195
-- dropdown_cloze: 200
-- matrix: 203
-- select_all: 236
-- multiple_choice: 481
+- dropdown_cloze: 201
+- matrix: 206
+- select_all: 237
+- multiple_choice: 485
 
 `case_study` is a delivery container here, not a scored item type.
 
 ### Session-Unit Difficulty Inventory
 
-- easy: 286
-- hard: 661
-- medium: 1037
+- easy: 287
+- hard: 662
+- medium: 1044
 
 ### Standalone Draw Capacity (requested session size 50)
 
-- Total standalone draw-eligible supply: 1839
+- Total standalone draw-eligible supply: 1848
 - Full requested session constructible: yes
 
 | Category | Standalone Supply | Requested Seats | Gap |
 |----------|------------------:|----------------:|----:|
 | Management of Care | 274 | 9.0 | 265.0 |
-| Safety and Infection Prevention and Control | 228 | 6.5 | 221.5 |
-| Health Promotion and Maintenance | 169 | 4.5 | 164.5 |
+| Safety and Infection Prevention and Control | 229 | 6.5 | 222.5 |
+| Health Promotion and Maintenance | 170 | 4.5 | 165.5 |
 | Psychosocial Integrity | 158 | 4.5 | 153.5 |
-| Basic Care and Comfort | 175 | 4.5 | 170.5 |
+| Basic Care and Comfort | 177 | 4.5 | 172.5 |
 | Pharmacological and Parenteral Therapies | 319 | 8.0 | 311.0 |
-| Reduction of Risk Potential | 207 | 6.0 | 201.0 |
-| Physiological Adaptation | 309 | 7.0 | 302.0 |
+| Reduction of Risk Potential | 211 | 6.0 | 205.0 |
+| Physiological Adaptation | 310 | 7.0 | 303.0 |
 
 Operational shortfalls:
 - none
@@ -98,14 +98,14 @@ Operational shortfalls:
 
 - Schema v1.2: 77 session units (burn-canonical.json, capnography-canonical.json, device-canonical.json, io-canonical.json, lab-canonical.json, mar-canonical.json, medlabel-canonical.json, vitals-canonical.json)
 - Schema v2.1: 1035 session units (claude-canonical.json, gemini-canonical.json, hard-cases-canonical.json)
-- Schema v2.2: 815 session units (gpt-canonical.json)
+- Schema v2.3: 824 session units (gpt-canonical.json)
 - Schema v2.0: 57 session units (visual-canonical.json)
 - burn-canonical.json: 8
 - capnography-canonical.json: 7
 - claude-canonical.json: 98
 - device-canonical.json: 8
 - gemini-canonical.json: 871
-- gpt-canonical.json: 815
+- gpt-canonical.json: 824
 - hard-cases-canonical.json: 66
 - io-canonical.json: 8
 - lab-canonical.json: 20
@@ -268,30 +268,30 @@ Operational shortfalls:
 
 Population basis: standalone top-level questions plus embedded case-study questions, excluding case containers. Each leaf contributes its own category, topic, item type, and difficulty. This is the authoritative planning lane.
 
-- Total scored leaves: 2570
-- Standalone scored leaves: 1839
+- Total scored leaves: 2579
+- Standalone scored leaves: 1848
 - Embedded scored leaves: 731
 
 ### Scored-Leaf Category Distribution
 
-- Basic Care and Comfort: 236
-- Health Promotion and Maintenance: 253
+- Basic Care and Comfort: 238
+- Health Promotion and Maintenance: 254
 - Psychosocial Integrity: 257
-- Reduction of Risk Potential: 277
-- Safety and Infection Prevention and Control: 290
+- Reduction of Risk Potential: 281
+- Safety and Infection Prevention and Control: 291
 - Management of Care: 380
 - Pharmacological and Parenteral Therapies: 414
-- Physiological Adaptation: 463
+- Physiological Adaptation: 464
 
 ### Scored-Leaf Topic Concentration
 
 - Management of Care: Prioritization & Delegation (105), Legal & Ethical Principles (84), Discharge Planning & Handoff (82), Confidentiality & HIPAA (37), Client Advocacy (36), Conflict Resolution (30), Caregiver Role Strain & Family Coping (6)
-- Safety and Infection Prevention and Control: Patient & Environment Safety (84), Transmission-Based Precautions (65), Standard Precautions & Hygiene (41), Disaster & Emergency Preparedness (34), PPE & Sterile Technique (34), Transfusion & Blood Products (19), Skin & Wound Care (7), Medication Safety & Admin (6)
-- Health Promotion and Maintenance: Adult Health & Wellness (79), Chronic Disease Management & Lifestyle (52), Maternal-Newborn Care & Teaching (39), Pediatric & Adolescent Health (37), Pediatric & Toddler Safety (27), Reproductive & Endocrine Health (19)
+- Safety and Infection Prevention and Control: Patient & Environment Safety (84), Transmission-Based Precautions (66), Standard Precautions & Hygiene (41), Disaster & Emergency Preparedness (34), PPE & Sterile Technique (34), Transfusion & Blood Products (19), Skin & Wound Care (7), Medication Safety & Admin (6)
+- Health Promotion and Maintenance: Adult Health & Wellness (79), Chronic Disease Management & Lifestyle (52), Maternal-Newborn Care & Teaching (39), Pediatric & Adolescent Health (37), Pediatric & Toddler Safety (28), Reproductive & Endocrine Health (19)
 - Psychosocial Integrity: Mental Health Disorders (76), Suicide & Crisis Intervention (55), Therapeutic Communication (47), Caregiver Role Strain & Family Coping (33), Substance Use & Withdrawal (30), Electroconvulsive Therapy (ECT) (16)
-- Basic Care and Comfort: Nutritional & Fluid Support (69), Mobility & Immobility (47), Elimination & Comfort (43), Palliative & Supportive Care (28), Sleep & Rest (25), Skin & Wound Care (24)
+- Basic Care and Comfort: Nutritional & Fluid Support (70), Mobility & Immobility (48), Elimination & Comfort (43), Palliative & Supportive Care (28), Sleep & Rest (25), Skin & Wound Care (24)
 - Pharmacological and Parenteral Therapies: Medication Safety & Admin (127), Dosage Calculations (65), Anticoagulant Therapy (56), Cardiovascular & Endocrine Medications (54), Psychotropic Medications (42), Parenteral Nutrition (30), Burn Management (17), IV Fluid Calculations (12), Transfusion & Blood Products (8), Laboratory & Diagnostic Tests (2)
-- Reduction of Risk Potential: Laboratory & Diagnostic Tests (79), Procedural Complications & Dialysis (68), Perioperative Care (54), Intrapartum Fetal Monitoring (22), ABG & Acid-Base Interpretation (21), Maternal-Newborn Care & Teaching (13), Burn Management (8), Oncology & Immunotherapy Complications (7), Skin & Wound Care (3), Transfusion & Blood Products (2)
+- Reduction of Risk Potential: Laboratory & Diagnostic Tests (81), Procedural Complications & Dialysis (68), Perioperative Care (54), Intrapartum Fetal Monitoring (23), ABG & Acid-Base Interpretation (21), Maternal-Newborn Care & Teaching (13), Burn Management (9), Oncology & Immunotherapy Complications (7), Skin & Wound Care (3), Transfusion & Blood Products (2)
 - Physiological Adaptation: Cardiovascular Disorders (117), Endocrine & Neurological Disorders (68), Renal & Gastrointestinal Disorders (61), Respiratory & Infectious Disorders (55), Electrolyte Imbalances (54), Sepsis & Septic Shock (29), Oncology & Immunotherapy Complications (28), Diabetic Ketoacidosis (DKA) (21), Maternal-Newborn Care & Teaching (13), Burn Management (12)
 
 ### Scored-Leaf Item-Type Distribution
@@ -300,43 +300,43 @@ Population basis: standalone top-level questions plus embedded case-study questi
 - highlight: 217
 - ordered_response: 218
 - fill_in_blank: 221
-- dropdown_cloze: 291
-- matrix: 347
-- select_all: 395
-- multiple_choice: 717
+- dropdown_cloze: 292
+- matrix: 350
+- select_all: 396
+- multiple_choice: 721
 
 ### Scored-Leaf Difficulty Distribution
 
-- easy: 289
-- hard: 1000
-- medium: 1281
+- easy: 290
+- hard: 1001
+- medium: 1288
 
 ### Targets
 
 Category targets (scored-leaf denominator):
-- Management of Care: 462.6
-- Safety and Infection Prevention and Control: 334.1
-- Health Promotion and Maintenance: 231.3
-- Psychosocial Integrity: 231.3
-- Basic Care and Comfort: 231.3
-- Pharmacological and Parenteral Therapies: 411.2
-- Reduction of Risk Potential: 308.4
-- Physiological Adaptation: 359.8
+- Management of Care: 464.2
+- Safety and Infection Prevention and Control: 335.3
+- Health Promotion and Maintenance: 232.1
+- Psychosocial Integrity: 232.1
+- Basic Care and Comfort: 232.1
+- Pharmacological and Parenteral Therapies: 412.6
+- Reduction of Risk Potential: 309.5
+- Physiological Adaptation: 361.1
 
-Equal-average scored item-type target: 321.3
+Equal-average scored item-type target: 322.4
 
 Under-served categories:
 - Management of Care: 380
 
 Over-served categories:
-- Physiological Adaptation: 463
+- Physiological Adaptation: 464
 
 Under-served scored item types:
 - bowtie: 164
 - highlight: 217
 - ordered_response: 218
 - fill_in_blank: 221
-- dropdown_cloze: 291
+- dropdown_cloze: 292
 
 ### Prompt Parameters
 
@@ -346,12 +346,12 @@ PRIORITIZE_TOPICS:
 - Intrapartum Fetal Monitoring — add: ordered_response
 - Electroconvulsive Therapy (ECT) — add: ordered_response
 - ABG & Acid-Base Interpretation — add: select_all
-- Management of Care (380 vs target 463)
-- bowtie (164 vs target 321.3)
-- highlight (217 vs target 321.3)
-- ordered_response (218 vs target 321.3)
-- fill_in_blank (221 vs target 321.3)
-- dropdown_cloze (291 vs target 321.3)
+- Management of Care (380 vs target 464)
+- bowtie (164 vs target 322.4)
+- highlight (217 vs target 322.4)
+- ordered_response (218 vs target 322.4)
+- fill_in_blank (221 vs target 322.4)
+- dropdown_cloze (292 vs target 322.4)
 - Anticonvulsant & Neurological Medications
 - Eye & Sensory Disorders
 - IV Fluid Calculations
@@ -361,8 +361,8 @@ PRIORITIZE_TOPICS:
 - Diabetic Ketoacidosis (DKA)
 - Intrapartum Fetal Monitoring
 - Sleep & Rest
-- Pediatric & Toddler Safety
 - Palliative & Supportive Care
+- Pediatric & Toddler Safety
 - Sepsis & Septic Shock
 
 AVOID_TOPICS:
@@ -370,29 +370,30 @@ AVOID_TOPICS:
 - Cardiovascular Disorders (117)
 - Prioritization & Delegation (105)
 - Patient & Environment Safety (84)
+- Laboratory & Diagnostic Tests (83)
 - Discharge Planning & Handoff (82)
-- Laboratory & Diagnostic Tests (81)
 - Adult Health & Wellness (79)
 
 ## Recursive Visual Artifact Inventory
 
 Population basis: independent recursive traversal of question-level visuals, case exhibits, staged case exhibits, and embedded-leaf visuals. This section uses neither the session-unit nor scored-leaf denominator.
 
-Total visual artifacts: 210
+Total visual artifacts: 219
 
 ### Visual Artifacts by Kind
 
-- burn_map: 10 (burn_fib_parkland_first8h_leg_arm_08, burn_fib_parkland_rate_arm_trunk_genitalia_04, burn_fib_parkland_total_posterior_03, burn_fib_tbsa_anterior_mix_01, burn_matrix_parkland_values_05, …+5)
+- burn_map: 11 (burn_fib_parkland_first8h_leg_arm_08, burn_fib_parkland_rate_arm_trunk_genitalia_04, burn_fib_parkland_total_posterior_03, burn_fib_tbsa_anterior_mix_01, burn_matrix_parkland_values_05, …+6)
 - capnography: 25 (cap_01, cap_02, cap_03, cap_04, cap_05, …+20)
 - chest_drain: 5 (gpt_picture_1_01, gpt_picture_1_02, gpt_picture_1_03, gpt_picture_1_04, gpt_picture_1_05)
+- clinical_scene: 6 (gpt_picture_2_01, gpt_picture_2_02, gpt_picture_2_03, gpt_picture_2_06, gpt_picture_2_07, …+1)
 - device_screen: 12 (dev_enteral_volume_shift_01, dev_high_alert_kcl_pump_mismatch_01, dev_infusion_duration_vtbi_01, dev_pca_basal_opioid_naive_01, dev_pca_delivered_total_basal_01, …+7)
 - equipment_setup: 7 (gpt_picture_1_06, gpt_picture_1_07, gpt_picture_1_08, gpt_picture_1_09, gpt_picture_1_10, …+2)
-- fetal_monitoring: 6 (fhr_gemini_smoke_2026_06_13_01, fhr_gemini_smoke_2026_06_13_02, fhr_gemini_smoke_2026_06_13_03, fhr_gemini_smoke_2026_06_13_04, fhr_gemini_smoke_2026_06_13_05, …+1)
+- fetal_monitoring: 7 (fhr_gemini_smoke_2026_06_13_01, fhr_gemini_smoke_2026_06_13_02, fhr_gemini_smoke_2026_06_13_03, fhr_gemini_smoke_2026_06_13_04, fhr_gemini_smoke_2026_06_13_05, …+2)
 - fundal_position: 2 (gpt_picture_1_17, gpt_picture_1_18)
 - injection_site: 8 (gpt_injection_smoke_2026_06_15_matrix_route_match_08, gpt_injection_smoke_2026_06_15_matrix_subq_cues_07, gpt_injection_smoke_2026_06_15_mc_intradermal_01, gpt_injection_smoke_2026_06_15_mc_intramuscular_03, gpt_injection_smoke_2026_06_15_mc_intravenous_04, …+3)
 - io_record: 11 (gpt_visual_smoke_2026_06_12_fib_io_net_balance_04, gpt_visual_smoke_2026_06_12_matrix_io_totals_06, gpt_visual_smoke_2026_06_12_mc_io_output_total_05, io_fib_hf_net_balance_01, io_fib_postop_output_total_06, …+6)
 - io_trend: 4 (iot_fluid_challenge_output_divergence, iot_furosemide_late_partial_reversal, iot_furosemide_positive_to_negative_crossover, iot_hf_ckd_declining_output)
-- lab_trend: 20 (gpt_u3_labtrend_2026_06_09_b_cloze_inr_amiodarone_09, gpt_u3_labtrend_2026_06_09_b_cloze_sodium_overcorrection_08, gpt_u3_labtrend_2026_06_09_b_fib_creatinine_increase_10, gpt_u3_labtrend_2026_06_09_b_matrix_dka_potassium_glucose_04, gpt_u3_labtrend_2026_06_09_b_matrix_neutropenia_wbc_05, …+15)
+- lab_trend: 21 (gpt_picture_2_08, gpt_u3_labtrend_2026_06_09_b_cloze_inr_amiodarone_09, gpt_u3_labtrend_2026_06_09_b_cloze_sodium_overcorrection_08, gpt_u3_labtrend_2026_06_09_b_fib_creatinine_increase_10, gpt_u3_labtrend_2026_06_09_b_matrix_dka_potassium_glucose_04, …+16)
 - mar: 11 (gpt_fresh_2026_06_22_vis_01, gpt_fresh_2026_06_22_vis_05, gpt_fresh_2026_06_22_vis_06, mar_acetaminophen_duplicate_products_04, mar_av_nodal_blockers_1600_01, …+6)
 - medication_label: 13 (gpt_fresh_2026_06_22_vis_02, gpt_fresh_2026_06_22_vis_03, gpt_fresh_2026_06_22_vis_07, gpt_visual_smoke_2026_06_12_fib_medlabel_heparin_rate_07, gpt_visual_smoke_2026_06_12_mc_medlabel_tablet_quantity_08, …+8)
 - rhythm_strip: 47 (ekg_b1_matrix_09, ekg_b1_mc_01, ekg_b1_mc_02, ekg_b1_mc_04, ekg_b1_mc_05, …+42)

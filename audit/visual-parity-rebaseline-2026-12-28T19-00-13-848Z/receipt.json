@@ -1,0 +1,118 @@
+{
+  "added": [
+    {
+      "after": "cedb7430fb8c7367e647bb74cf2059e6c87985d30dd7ef656cf9e969dce01938",
+      "bank": "gpt-canonical.json",
+      "cause": "content",
+      "kind": "clinical_scene",
+      "location": "question",
+      "parityId": "gpt_picture_2_01"
+    },
+    {
+      "after": "4b505f7d551800fa453463f0b4ff0c21d922085d123c25fc872158d2ab931d7e",
+      "bank": "gpt-canonical.json",
+      "cause": "content",
+      "kind": "clinical_scene",
+      "location": "question",
+      "parityId": "gpt_picture_2_02"
+    },
+    {
+      "after": "b49940f90246dba7743eb503c4a04d48c76a7c467d9c63708bc2a77ab1438f0c",
+      "bank": "gpt-canonical.json",
+      "cause": "content",
+      "kind": "clinical_scene",
+      "location": "question",
+      "parityId": "gpt_picture_2_03"
+    },
+    {
+      "after": "0a0d6b9c461b555d2c3dfdeea1b5046d534c4d8f35576106afb328afefb99b70",
+      "bank": "gpt-canonical.json",
+      "cause": "content",
+      "kind": "burn_map",
+      "location": "question",
+      "parityId": "gpt_picture_2_04"
+    },
+    {
+      "after": "78d903e9c8ab7da3bf64c9693438cb17fb147d08a9136e2611e0b5a6b48d95fd",
+      "bank": "gpt-canonical.json",
+      "cause": "content",
+      "kind": "fetal_monitoring",
+      "location": "question",
+      "parityId": "gpt_picture_2_05"
+    },
+    {
+      "after": "4e3df0b3a217eb0ce3902dbd873e550bb11431719643a032c770a1e8baae7eca",
+      "bank": "gpt-canonical.json",
+      "cause": "content",
+      "kind": "clinical_scene",
+      "location": "question",
+      "parityId": "gpt_picture_2_06"
+    },
+    {
+      "after": "59ce09c37ce6101793161b4ac8f125aef3a1cb2aa5aecc2e44288d63b54322f2",
+      "bank": "gpt-canonical.json",
+      "cause": "content",
+      "kind": "clinical_scene",
+      "location": "question",
+      "parityId": "gpt_picture_2_07"
+    },
+    {
+      "after": "b1075476d30f89a1f85d60b97836192a855822e8f54ef8683e1722170f0c2542",
+      "bank": "gpt-canonical.json",
+      "cause": "content",
+      "kind": "lab_trend",
+      "location": "question",
+      "parityId": "gpt_picture_2_08"
+    },
+    {
+      "after": "5d9ce60b53100ffcfb39e917a023c16f6acb5b5f23bfd60ed23734a63c6ba219",
+      "bank": "gpt-canonical.json",
+      "cause": "content",
+      "kind": "clinical_scene",
+      "location": "question",
+      "parityId": "gpt_picture_2_09"
+    }
+  ],
+  "arithmeticEvidence": [
+    {
+      "declaredKeyed": {
+        "after": {
+          "tbsa_pct": 9
+        }
+      },
+      "delta": "added",
+      "kind": "burn_map",
+      "parityId": "gpt_picture_2_04",
+      "selfCheckErrors": {
+        "after": []
+      }
+    }
+  ],
+  "beforeRef": "4d63d95340b33a68b281d311125df60214d4330b",
+  "changed": [],
+  "generatedAt": "2026-12-28T19:00:13.848Z",
+  "inputGitSha": "fdd75259d9b796211d49e7fd74902b92ae5acf31",
+  "reason": "Add the nine One More Look picture candidates under the December 28 P6 decision, preserving all 210 earlier pictures.",
+  "removed": [],
+  "scope": [
+    "burn_map",
+    "clinical_scene",
+    "fetal_monitoring",
+    "lab_trend"
+  ],
+  "totals": {
+    "added": 9,
+    "changed": 0,
+    "removed": 0,
+    "unchangedTotal": 210
+  },
+  "visualReview": {
+    "certificationRequired": true,
+    "contactSheet": "audit/visual-parity-rebaseline-2026-12-28T19-00-13-848Z/rendered/contact-sheet.png",
+    "sampleRule": "all tracing deltas",
+    "sampledParityIds": [
+      "gpt_picture_2_05"
+    ],
+    "totalTracingDeltas": 1
+  }
+}
