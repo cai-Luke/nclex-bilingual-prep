@@ -9,6 +9,9 @@ import { rhythmClasses, rhythmStripModule, type RhythmStripVisual } from "../../
 import { chestDrain, describeDrain, drains, renderStoryboard } from "../../src/visuals/kinds/chest_drain";
 import { describeSetup, equipmentSetup, equipmentPairs, setups } from "../../src/visuals/kinds/equipment_setup";
 import { fundalPosition, positions } from "../../src/visuals/kinds/fundal_position";
+import { burnSamples } from "../../src/visuals/kinds/burn_map";
+import { monitorSamples } from "../../src/visuals/kinds/fetal_monitoring";
+import { glucoseSamples } from "../../src/visuals/kinds/lab_trend";
 import { airSamples, clinicalScene, rulerSamples } from "../../src/visuals/kinds/clinical_scene";
 import { typedBaselineCase } from "./typed-baseline-fixture";
 
@@ -307,12 +310,56 @@ for (const [i, s] of airSamples.entries()) {
   assert.equal(clinicalScene.renderSvg(s).match(/<animateTransform/g)?.length, 2);
 }
 
+// Two projections, the same total, different fill owners.
+for (const [i, s] of burnSamples.entries()) {
+  const svg = getVisual(s.kind)!.renderSvg(s);
+  const shaded = [...svg.matchAll(/data-region="([^"]+)" d="[^"]+" fill="#dc2626"/g)].map(m => m[1]);
+  assert.deepEqual(shaded, ["arm_l_anterior", i ? "arm_r_anterior" : "arm_l_posterior"]);
+  assert.doesNotMatch(svg, /circumferential|TBSA|\d%/i);
+}
+
+// Read the plotted extrema off the actual polylines on a shared axis.
+// The smooth envelope of each dip and each contraction spans 60 seconds.
+for (const [i, s] of monitorSamples.entries()) {
+  const svg = getVisual(s.kind)!.renderSvg(s);
+  const lines = [...svg.matchAll(/data-channel="(?:fhr|ua)" points="([^"]+)"/g)]
+    .map(m => m[1].split(" ").map(pair => pair.split(",").map(Number)));
+  assert.equal(lines.length, 2);
+  const [fhr, ua] = lines;
+  assert.deepEqual(fhr.map(p => p[0]), ua.map(p => p[0]));
+  for (const [j, peak] of [45, 165].entries()) {
+    const nadir = peak + (i === j ? 0 : 30);
+    const xAtExtreme = (line: number[][], sign: number) =>
+      line.slice(j * 240, (j + 1) * 240).reduce((a, b) => a[1] * sign > b[1] * sign ? a : b)[0];
+    assert.equal(xAtExtreme(ua, -1), 82 + peak * 1.2);
+    assert.equal(xAtExtreme(fhr, 1), 82 + nadir * 1.2);
+    assert.equal(s.decelerations![j].durationSec, 60);
+    assert.equal(s.decelerations![j].depthBpm, 35);
+    assert.equal(s.contractions![j].durationSec, 60);
+  }
+}
+
+// Read the chart against the labeled tick positions, including the
+// all-low alternative. Neither a reference band nor a value list is drawn.
+for (const [i, s] of glucoseSamples.entries()) {
+  const svg = getVisual(s.kind)!.renderSvg(s);
+  const line = Number(svg.match(/<line [^>]*y1="([\d.]+)"[^>]*stroke-dasharray="9 5"/)?.[1]);
+  const ticks = [...svg.matchAll(/<text x="52" y="([\d.]+)" [^>]*>(\d+)<\/text>/g)];
+  assert.deepEqual(ticks.map(t => Number(t[2])), [50, 60, 70, 80, 90, 100]);
+  assert.equal(line, Number(ticks[2][1]) - 4);
+  const points = [...svg.matchAll(/<circle cx="([\d.]+)" cy="([\d.]+)"/g)];
+  assert.deepEqual(points.map(p => Number(p[2]) < line), i ? Array(9).fill(false) :
+    [false, false, false, true, true, true, true, false, false]);
+  assert.deepEqual(points.map(p => Math.round((Number(p[1]) - 60) * 60 / 330)), s.time.values);
+  assert.doesNotMatch(svg, /opacity="0.6"/);
+}
+
 // All six carrier locations: bare learner imports, old/new envelopes,
 // round trips and strict repository validation. Unknown kinds stay rejected.
 const original = JSON.parse(readFileSync("banks/visual-canonical.json", "utf8")).questions[0];
 const upload = (raw: unknown) => importQuestionsFromText(JSON.stringify(raw), new Set(), "picture test");
-const contexts = (v: unknown, expected: unknown) => {
-  const q = { ...structuredClone(original), meta: { visual_justification: "fixture", expected } };
+const contexts = (v: unknown, expected: unknown, extra = {}) => {
+  const q = { ...structuredClone(original), meta: { visual_justification: "fixture", expected, ...extra } };
   const container = typedBaselineCase();
   const { caseStudy } = container;
   const part = { ...q, id: "embedded" };
@@ -335,19 +382,25 @@ const specimens: QuestionVisual[] = [drains[0], on, ...setups, ...equipmentPairs
   { ...comparisonStrip, lead: "II" }, { ...comparisonStrip, stOffsetMv: 0 },
   { ...comparisonStrip, lead: "II", tWave: "peaked" }, { ...comparisonStrip, tWave: "flat_with_u" }];
 checkRegistered(clinicalScene);
-for (const visual of [...specimens, ...clinicalScene.fixtures.valid]) {
-  const floor = visual.kind === "clinical_scene" ? "2.3" : "2.2";
+const newPictures = [...clinicalScene.fixtures.valid, ...burnSamples, ...monitorSamples, ...glucoseSamples];
+for (const visual of [...specimens, ...newPictures]) {
+  const floor = specimens.includes(visual) ? "2.2" : "2.3";
   const { kind, caption, ...fields } = visual;
   const expected: Record<string, unknown> = { ...fields };
-  delete expected.durationSec;
+  if (kind === "rhythm_strip") delete expected.durationSec;
+  const extra =
+    kind === "burn_map" ? { derived_values_keyed: { tbsa_pct: 9 } } :
+    kind === "fetal_monitoring" ? { expected_pattern: { decelerations: ["early", "late"] } } :
+    kind === "lab_trend" ? { expected_trend: [{ series: "glucose", direction: "up", window: [0, 15] }] } :
+    {};
   const mod = getVisual(kind)!;
   for (const key of Object.keys(expected)) {
     const meta = { visual_justification: "fixture", expected: { ...expected, [key]: null } };
     const errors = mod.selfCheck!(visual, { ...original, meta } as Question);
     assert(errors.some(e => e.path === `meta.expected.${key}` && e.code === "picture_mismatch"), key);
   }
-  assert(!validateBankObject([contexts(visual, undefined)[0]]).ok);
-  for (const q of contexts(visual, expected)) {
+  assert(!validateBankObject([contexts(visual, undefined, extra)[0]]).ok);
+  for (const q of contexts(visual, structuredClone(expected), extra)) {
     const { records, summary } = upload([q]);
     assert.equal(records.length, 1, JSON.stringify(summary.skipped));
     const bank = toExportEnvelope([records[0].question]);
@@ -372,4 +425,12 @@ for (const visual of [...specimens, ...clinicalScene.fixtures.valid]) {
     }
   }
 }
+// A later figure can raise the floor. An older picture must not lower it.
+const oldAndNew = contexts(drains[0], {})[1];
+oldAndNew.rationale.visuals = [drains[0], burnSamples[0]];
+const mixed = toExportEnvelope([oldAndNew]);
+assert.equal(mixed.meta?.schemaVersion, "2.3");
+assert.equal(upload(mixed).records.length, 1);
+assert.equal(upload({ ...mixed, meta: { ...mixed.meta, schemaVersion: "2.2" } }).records.length, 0);
+
 console.log("Registered pictures: geometry, timing, waveform measurements, expected cues and all six carrier floors passed.");

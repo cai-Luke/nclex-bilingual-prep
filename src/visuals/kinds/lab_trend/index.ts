@@ -1,4 +1,5 @@
-import { type VisualError, type VisualKindModule } from "../../registry";
+import { checkExpected } from "../../primitives/picture";
+import { type RenderOptions, type VisualError, type VisualKindModule } from "../../registry";
 import { type ChartSeries, type LineChartInput, renderLineChart } from "../../primitives/lineChart";
 import { type LabAnalyteKey, type LabTrendSpec } from "./types";
 import { fmt, fmtNum } from "../../primitives/graphPaper";
@@ -132,6 +133,20 @@ export const validateLabTrend = (spec: LabTrendSpec): VisualError[] => {
     });
   });
 
+  if (value.thresholdMgDl !== undefined) {
+    const line = value.thresholdMgDl;
+    const { min, max } = ANALYTE_DEFS.glucose.sanity;
+    if (typeof line !== "number" || !Number.isInteger(line) || line < min || line > max) {
+      errs.push({ path: "thresholdMgDl", code: "bad_threshold", message: "use a whole glucose value within the plotting bounds" });
+    }
+    const [series] = seriesArr;
+    if (seriesArr.length !== 1 || series?.analyte !== "glucose" || timeObj.unit !== "min" ||
+        (series.unit !== undefined && series.unit !== "mg/dL") || series.showReferenceBand !== false) {
+      errs.push({ path: "thresholdMgDl", code: "bad_threshold_series",
+        message: "requires one glucose series in mg/dL over minutes with the reference band off" });
+    }
+  }
+
   if (value.caption !== undefined) {
     if (!isRecord(value.caption) || !nonEmptyString(value.caption.en)) {
       errs.push({ path: "caption.en", code: "caption_en_required", message: "is required when caption is present" });
@@ -167,6 +182,11 @@ export const selfCheckLabTrend = (spec: LabTrendSpec, question: unknown): Visual
   const meta = isRecord(question) && isRecord((question as Record<string, unknown>).meta)
     ? (question as Record<string, unknown>).meta as Record<string, unknown>
     : null;
+
+  if (spec.thresholdMgDl !== undefined) {
+    const { kind, caption, ...state } = spec;
+    errs.push(...checkExpected(meta?.expected, state));
+  }
 
   // 4a. Necessity: visual_justification
   if (meta !== null && !nonEmptyString(meta.visual_justification)) {
@@ -267,7 +287,41 @@ export const selfCheckLabTrend = (spec: LabTrendSpec, question: unknown): Visual
 
 // ---------- renderSvg ----------
 
-export const renderLabTrendSvg = (spec: LabTrendSpec): string => {
+function describeGlucose(spec: LabTrendSpec) {
+  const points = spec.series[0].values.map((v, i) => [spec.time.values[i], v]);
+  return {
+    en: `Glucose in milligrams per deciliter. Dashed line at ${spec.thresholdMgDl}. ${points.map(([t, v]) => `Minute ${t}, ${v}`).join(". ")}.`,
+    zh: `血糖单位为毫克/分升，虚线位于 ${spec.thresholdMgDl}。${points.map(([t, v]) => `${t} 分钟时为 ${v}`).join("，")}。`,
+  };
+}
+
+// Leave room on both sides of the threshold, even if the entire curve
+// lies below it. Equal time divisions keep irregular samples legible.
+function glucoseChart(spec: LabTrendSpec, line: number, series: ChartSeries, bilingual: boolean) {
+  const times = spec.time.values;
+  const first = times[0], last = times[times.length - 1];
+  const values = spec.series[0].values;
+  const low = Math.max(0, Math.min(line - 20, ...values));
+  const high = Math.max(line + 30, ...values);
+  const step = Math.ceil((high - low) / 50) * 10;
+  const min = Math.floor(low / step) * step;
+  const max = Math.ceil(high / step) * step;
+  const ticks = Array.from({ length: (max - min) / step + 1 }, (_, i) => min + step * i);
+  const body = renderLineChart({
+    series: [series], width: 420, height: 282, showLegend: false, threshold: line,
+    xAxis: { label: "", min: first, max: last, ticks: [0, 1, 2, 3, 4].map(n => first + (last - first) * n / 4) },
+    yAxisLeft: { label: "", min, max, ticks },
+  });
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 310" role="img" lang="en" aria-label="${escapeXml(describeGlucose(spec).en)}" data-kind="lab_trend" font-family="system-ui, sans-serif" font-size="18" font-weight="600" fill="#193b50">
+    <rect width="420" height="310" fill="white"/>
+    <path d="M60 23H103" stroke="#864619" stroke-width="2.6" stroke-dasharray="9 5"/>
+    <text x="113" y="29">Threshold${bilingual ? '<tspan lang="zh-Hans"> 阈值</tspan>' : ""} · ${line} mg/dL</text>
+    <g transform="translate(0 24)">${body}</g>
+    <text x="225" y="302" text-anchor="middle">Time (min)${bilingual ? '<tspan lang="zh-Hans"> 时间（分）</tspan>' : ""}</text>
+  </svg>`;
+}
+
+export const renderLabTrendSvg = (spec: LabTrendSpec, { bilingual = false }: RenderOptions = {}): string => {
   const times = spec.time?.values ?? [];
   const timeUnit = spec.time?.unit ?? "hr";
   const pop: Population = spec.population ?? "adult";
@@ -290,6 +344,8 @@ export const renderLabTrendSvg = (spec: LabTrendSpec): string => {
       referenceBand: s.showReferenceBand !== false && band ? band : undefined,
     };
   });
+
+  if (spec.thresholdMgDl !== undefined) return glucoseChart(spec, spec.thresholdMgDl, chartSeries[0], bilingual);
 
   const xMin = times.length > 0 ? Math.min(...times) : 0;
   const xMax = times.length > 0 ? Math.max(...times) : 1;
@@ -633,8 +689,17 @@ export const renderLabTrendPresentationSvg = (
 
 // ---------- fixtures ----------
 
+export const glucoseSamples: LabTrendSpec[] = [
+  [58, 62, 65, 79, 92, 86, 75, 64, 60],
+  [58, 62, 65, 64, 66, 61, 63, 64, 60],
+].map(values => ({
+  kind: "lab_trend", thresholdMgDl: 70, time: { unit: "min", values: [0, 8, 15, 22, 30, 38, 45, 52, 60] },
+  series: [{ analyte: "glucose", unit: "mg/dL", showReferenceBand: false, values }],
+}));
+
 const fixtures: VisualKindModule<LabTrendSpec>["fixtures"] = {
   valid: [
+    ...glucoseSamples,
     // Rising creatinine over 72 h (AKI worsening, single analyte, left axis)
     {
       kind: "lab_trend",
@@ -662,6 +727,12 @@ const fixtures: VisualKindModule<LabTrendSpec>["fixtures"] = {
     },
   ],
   invalid: [
+    { spec: { ...glucoseSamples[0], thresholdMgDl: 0 }, expectCode: "bad_threshold" },
+    { spec: { ...glucoseSamples[0], thresholdMgDl: "70" }, expectCode: "bad_threshold" },
+    ...[{ unit: "mmol/L" }, { analyte: "sodium" }, { showReferenceBand: true }].map(patch => ({
+      spec: { ...glucoseSamples[0], series: [{ ...glucoseSamples[0].series[0], ...patch }] },
+      expectCode: "bad_threshold_series",
+    })),
     // too_few_timepoints: only 2 points
     { spec: { kind: "lab_trend", time: { unit: "hr", values: [0, 24] }, series: [{ analyte: "creatinine", values: [1.0, 2.0] }] }, expectCode: "too_few_timepoints" },
     // too_many_series: 3 analytes
@@ -700,6 +771,9 @@ export const labTrendModule: VisualKindModule<LabTrendSpec> = {
   allowedItemTypes: ["multiple_choice", "select_all", "matrix", "ordered_response", "dropdown_cloze", "fill_in_blank"],
   validate: validateLabTrend,
   selfCheck: selfCheckLabTrend,
+  schemaVersionFor: s => s.thresholdMgDl === undefined ? "1.2" : "2.3",
+  picture: s => s.thresholdMgDl === undefined ? undefined :
+    { name: { en: "Glucose", zh: "血糖" }, description: describeGlucose(s) },
   renderSvg: renderLabTrendSvg,
   fixtures,
 };

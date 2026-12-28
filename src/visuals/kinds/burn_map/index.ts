@@ -1,3 +1,5 @@
+import { checkExpected } from "../../primitives/picture";
+import type { RenderOptions } from "../../registry";
 import { escapeXml } from "../../primitives/escapeXml";
 import { fmtNum, roundTo } from "../../primitives/graphPaper";
 import { type VisualError, type VisualKindModule, registerVisual } from "../../registry";
@@ -42,6 +44,9 @@ export const validateBurnMap = (spec: BurnMapSpec): VisualError[] => {
   }
 
   const errors: VisualError[] = [];
+  if (value.picture !== undefined && value.picture !== true) {
+    errors.push({ path: "picture", code: "invalid_picture", message: "must be true when present" });
+  }
   if (value.population !== undefined && !POPULATIONS.has(value.population as BurnPopulation)) {
     errors.push({
       path: "population",
@@ -151,6 +156,11 @@ export const selfCheckBurnMap = (
     });
   }
 
+  if (spec.picture) {
+    const { kind, caption, ...state } = spec;
+    errors.push(...checkExpected(meta?.expected, state));
+  }
+
   const keyed = meta !== null && isRecord(meta.derived_values_keyed)
     ? meta.derived_values_keyed
     : null;
@@ -225,7 +235,31 @@ export const selfCheckBurnMap = (
 const regionAttributes = (burned: boolean): string =>
   burned ? 'fill="#dc2626" fill-opacity="0.55"' : 'fill="#f7f7f5"';
 
-export const renderBurnMapSvg = (spec: BurnMapSpec): string => {
+function describeMap(spec: BurnMapSpec) {
+  // Side here is the viewer's on the page. Reflect it between the two
+  // projections, just as regions.ts reflects the same physical limb.
+  function view(face: "anterior" | "posterior", zh: boolean) {
+    const shaded = BURN_REGION_KEYS.filter(k => REGION_GEOMETRY[k].view === face && spec.burns.includes(k));
+    if (!shaded.length) return zh ? "没有着色" : "no shading";
+    const parts = shaded.map(k => {
+      if (k.startsWith("head")) return zh ? "头颈部" : "head and neck";
+      if (k.startsWith("trunk")) return zh ? "躯干" : "trunk";
+      if (k === "genitalia") return zh ? "会阴部" : "perineum";
+      const left = k.includes("_l_") === (face === "posterior");
+      const arm = k.startsWith("arm");
+      return zh ? `${left ? "左" : "右"}侧的${arm ? "上肢" : "下肢"}` :
+        `${arm ? "arm" : "leg"} on the viewer’s ${left ? "left" : "right"}`;
+    }).join(zh ? "、" : ", ");
+    return zh ? parts + "有着色" : parts;
+  }
+  const adult = spec.population !== "pediatric";
+  return {
+    en: `${adult ? "Adult" : "Pediatric"} diagram. Shaded areas in the front view, ${view("anterior", false)}. Back view, ${view("posterior", false)}.`,
+    zh: `${adult ? "成人" : "儿童"}示意图。正面图中，${view("anterior", true)}。背面图中，${view("posterior", true)}。`,
+  };
+}
+
+export const renderBurnMapSvg = (spec: BurnMapSpec, { bilingual = false }: RenderOptions = {}): string => {
   const population = spec.population ?? "adult";
   const burned = new Set(Array.isArray(spec.burns) ? spec.burns : []);
   const fills = BURN_REGION_KEYS
@@ -245,15 +279,21 @@ export const renderBurnMapSvg = (spec: BurnMapSpec): string => {
       return `<clipPath id="burn-${view}-clip">${paths}</clipPath>`;
     })
     .join("");
-  const ariaLabel = escapeXml(spec.caption?.en ?? "Burn diagram");
+  const ariaLabel = escapeXml(spec.picture ? describeMap(spec).en : spec.caption?.en ?? "Burn diagram");
   const populationLabel = population === "pediatric" ? "Pediatric" : "Adult";
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="${ariaLabel}" data-kind="burn_map" data-population="${population}">
+  const label = (x: number, y: number, en: string, zh: string) =>
+    `<text x="${x}" y="${y}" font-size="34" font-weight="600">${en}${bilingual ? `<tspan lang="zh-Hans"> ${zh}</tspan>` : ""}</text>`;
+  const headings = spec.picture ? [
+    label(210, 38, "Anterior", "正面"), label(590, 38, "Posterior", "背面"),
+    label(400, 590, populationLabel, population === "adult" ? "成人" : "儿童"),
+  ].join("") : `<text x="210" y="38" font-size="21" font-weight="600">Anterior</text>
+<text x="590" y="38" font-size="21" font-weight="600">Posterior</text>
+<text x="400" y="584" font-size="17" fill="#687179">${escapeXml(populationLabel)}</text>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${spec.picture ? "40 -4 720 610" : "0 0 800 600"}" role="img" aria-label="${ariaLabel}" data-kind="burn_map" data-population="${population}">
 <defs>${clipPaths}</defs>
 <g font-family="system-ui, sans-serif" fill="#39434a" text-anchor="middle">
-<text x="210" y="38" font-size="21" font-weight="600">Anterior</text>
-<text x="590" y="38" font-size="21" font-weight="600">Posterior</text>
-<text x="400" y="584" font-size="17" fill="#687179">${escapeXml(populationLabel)}</text>
+${headings}
 </g>
 <g>${fills}</g>
 <g stroke="#64748b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" fill="none">
@@ -266,8 +306,14 @@ ${outlines}
 </svg>`;
 };
 
+export const burnSamples: BurnMapSpec[] = [
+  { kind: "burn_map", picture: true, population: "adult", burns: ["arm_l_anterior", "arm_l_posterior"] },
+  { kind: "burn_map", picture: true, population: "adult", burns: ["arm_l_anterior", "arm_r_anterior"] },
+];
+
 const fixtures: VisualKindModule<BurnMapSpec>["fixtures"] = {
   valid: [
+    ...burnSamples,
     {
       kind: "burn_map",
       population: "adult",
@@ -297,6 +343,7 @@ const fixtures: VisualKindModule<BurnMapSpec>["fixtures"] = {
     },
   ],
   invalid: [
+    { spec: { ...burnSamples[0], picture: false }, expectCode: "invalid_picture" },
     { spec: { kind: "mar" }, expectCode: "invalid_kind" },
     { spec: { kind: "burn_map", population: "neonate", burns: ["head_anterior"] }, expectCode: "invalid_population" },
     { spec: { kind: "burn_map", burns: [] }, expectCode: "burns_empty" },
@@ -312,6 +359,8 @@ export const burnMapModule: VisualKindModule<BurnMapSpec> = {
   allowedItemTypes: ["multiple_choice", "select_all", "matrix", "fill_in_blank"],
   validate: validateBurnMap,
   selfCheck: selfCheckBurnMap,
+  schemaVersionFor: s => s.picture ? "2.3" : "1.2",
+  picture: s => s.picture ? { name: { en: "Body map", zh: "体表示意图" }, description: describeMap(s) } : undefined,
   renderSvg: renderBurnMapSvg,
   fixtures,
 };

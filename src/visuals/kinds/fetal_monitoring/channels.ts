@@ -185,15 +185,21 @@ const renderAxisLabels = (
   layout: ChannelLayout,
   values: readonly number[],
   valueToY: (value: number, layout: ChannelLayout) => number,
+  picture: boolean,
 ) =>
   values
     .map(
       (value) =>
-        `<text x="${fmt(layout.plotLeft - 8)}" y="${fmt(valueToY(value, layout) + 4)}" text-anchor="end" font-family="system-ui, sans-serif" font-size="10" fill="#64748b">${value}</text>`,
+        `<text x="${fmt(layout.plotLeft - 8)}" y="${fmt(valueToY(value, layout) + 4)}" text-anchor="end" font-family="system-ui, sans-serif" font-size="${picture ? 16 : 10}" fill="${picture ? "#334155" : "#64748b"}">${value}</text>`,
     )
     .join("");
 
-export const renderChannels = (input: FetalMonitoringSpec): string => {
+export const renderChannels = (input: FetalMonitoringSpec, bilingual = false): string => {
+  const picture = input.picture === true;
+  const zh = picture && bilingual;
+  const axis = (y: number, en: string, translation: string) =>
+    `<text x="18" y="${fmt(y)}" transform="rotate(-90 18 ${fmt(y)})" text-anchor="middle" font-family="system-ui, sans-serif" font-size="${picture ? 16 : 12}" font-weight="600" fill="#334155">${en}</text>` +
+    (zh ? `<text x="36" y="${fmt(y)}" transform="rotate(-90 36 ${fmt(y)})" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" fill="#334155" lang="zh-Hans">${translation}</text>` : "");
   const spec = normalizeFetalMonitoringSpec(input);
   const layout = createChannelLayout(spec.durationSec);
   const variability = buildVariabilitySeries(spec.durationSec, spec.variability, spec.seed);
@@ -220,7 +226,7 @@ export const renderChannels = (input: FetalMonitoringSpec): string => {
   const timeLabels: string[] = [];
   for (let sec = 0; sec <= spec.durationSec; sec += 60) {
     timeLabels.push(
-      `<text x="${fmt(timeToX(sec, layout))}" y="${fmt(layout.uaTop + layout.uaHeight + 18)}" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#64748b">${sec / 60}</text>`,
+      `<text x="${fmt(timeToX(sec, layout))}" y="${fmt(layout.uaTop + layout.uaHeight + 18)}" text-anchor="middle" font-family="system-ui, sans-serif" font-size="${picture ? 16 : 10}" fill="${picture ? "#334155" : "#64748b"}">${sec / 60}</text>`,
     );
   }
 
@@ -234,17 +240,17 @@ export const renderChannels = (input: FetalMonitoringSpec): string => {
   return `<rect x="0" y="0" width="${fmt(layout.width)}" height="${fmt(layout.height)}" fill="#ffffff"/>
 <g id="fhr-panel" data-panel="fhr">
 ${renderPanelGrid(layout, layout.fhrTop, layout.fhrHeight, fhrValues, fhrToY)}
-${renderAxisLabels(layout, fhrValues, fhrToY)}
-<text x="18" y="${fmt(layout.fhrTop + layout.fhrHeight / 2)}" transform="rotate(-90 18 ${fmt(layout.fhrTop + layout.fhrHeight / 2)})" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#334155">FHR (bpm)</text>
+${renderAxisLabels(layout, fhrValues, fhrToY, picture)}
+${axis(layout.fhrTop + layout.fhrHeight / 2, "FHR (bpm)", "胎心率（次/分）")}
 <polyline data-channel="fhr" points="${fhrPoints.join(" ")}" fill="none" stroke="#1f2933" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
 <g id="ua-panel" data-panel="ua">
 ${renderPanelGrid(layout, layout.uaTop, layout.uaHeight, uaValues, uaToY)}
-${renderAxisLabels(layout, uaValues, uaToY)}
-<text x="18" y="${fmt(layout.uaTop + layout.uaHeight / 2)}" transform="rotate(-90 18 ${fmt(layout.uaTop + layout.uaHeight / 2)})" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#334155">UA (mmHg)</text>
+${renderAxisLabels(layout, uaValues, uaToY, picture)}
+${axis(layout.uaTop + layout.uaHeight / 2, "UA (mmHg)", "宫缩（毫米汞柱）")}
 <polyline data-channel="ua" points="${uaPoints.join(" ")}" fill="none" stroke="#1f2933" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
 ${contractionMarkers}
 ${timeLabels.join("")}
-<text x="${fmt(layout.plotLeft + layout.plotWidth / 2)}" y="${fmt(layout.height - 4)}" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#64748b">Time (min)</text>
+<text x="${fmt(layout.plotLeft + layout.plotWidth / 2)}" y="${fmt(layout.height - 4)}" text-anchor="middle" font-family="system-ui, sans-serif" font-size="${picture ? 16 : 10}" fill="${picture ? "#334155" : "#64748b"}">Time (min)${zh ? '<tspan lang="zh-Hans"> 时间（分）</tspan>' : ""}</text>
 </g>`;
 };

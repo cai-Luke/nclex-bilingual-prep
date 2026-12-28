@@ -1,8 +1,11 @@
+import { checkExpected } from "../../primitives/picture";
+import type { RenderOptions } from "../../registry";
 import { escapeXml } from "../../primitives/escapeXml";
 import { fmt } from "../../primitives/graphPaper";
 import { registerVisual, type VisualError, type VisualKindModule } from "../../registry";
 import {
   createChannelLayout,
+  DEFAULT_CONTRACTION_DURATION_SEC,
   CTG_PX_PER_SEC,
   normalizeFetalMonitoringSpec,
   renderChannels,
@@ -40,6 +43,10 @@ export const validateFetalMonitoring = (spec: FetalMonitoringSpec): VisualError[
 
   if (value.kind !== "fetal_monitoring") {
     errors.push({ path: "kind", code: "invalid_kind", message: "must be fetal_monitoring" });
+  }
+
+  if (value.picture !== undefined && value.picture !== true) {
+    errors.push({ path: "picture", code: "invalid_picture", message: "must be true when present" });
   }
 
   if (value.baselineFhr === undefined) {
@@ -166,11 +173,27 @@ export const validateFetalMonitoring = (spec: FetalMonitoringSpec): VisualError[
   return errors;
 };
 
-export const renderFetalMonitoringSvg = (input: FetalMonitoringSpec): string => {
+function describeTracing(input: FetalMonitoringSpec) {
+  const s = normalizeFetalMonitoringSpec(input);
+  const time = (center: number, width: number) =>
+    [center - width / 2, center, center + width / 2].map(t => fmt(t));
+  const contractions = [...s.contractions].sort((a, b) => a.peakSec - b.peakSec).map(c => time(c.peakSec, c.durationSec ?? DEFAULT_CONTRACTION_DURATION_SEC));
+  const dips = [...s.decelerations].sort((a, b) => a.nadirSec - b.nadirSec).map(d => time(d.nadirSec, d.durationSec));
+  const rises = [...s.accelerations].sort((a, b) => a.peakSec - b.peakSec).map(a => time(a.peakSec, a.durationSec));
+  function events(list: string[][], zh = false) {
+    return list.map(times => times.join(zh ? "、" : ", ")).join(zh ? "。下一次为 " : ". Next, ") || (zh ? "无" : "none");
+  }
+  return {
+    en: `Seconds from the start of the strip. Upper trace, about ${fmt(s.baselineFhr)} beats per minute. Each dip starts, reaches its lowest point and ends at ${events(dips)}. ${rises.length ? `Rise start, peak and end at ${events(rises)}. ` : ""}Lower trace, contraction start, peak and end at ${events(contractions)}.`,
+    zh: `时间从记录开始算起，单位为秒。上图胎心率约为每分钟 ${fmt(s.baselineFhr)} 次。每次下降的起点、最低点和终点分别为 ${events(dips, true)}。${rises.length ? `上升的起点、最高点和终点分别为 ${events(rises, true)}。` : ""}下图每次宫缩的起点、峰值和终点分别为 ${events(contractions, true)}。`,
+  };
+}
+
+export const renderFetalMonitoringSvg = (input: FetalMonitoringSpec, { bilingual = false }: RenderOptions = {}): string => {
   const spec = normalizeFetalMonitoringSpec(input);
   const layout = createChannelLayout(spec.durationSec);
-  const ariaLabel = escapeXml(spec.caption?.en ?? "Fetal monitoring tracing");
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${fmt(layout.width)} ${fmt(layout.height)}" role="img" aria-label="${ariaLabel}" data-kind="fetal_monitoring" data-baseline-fhr="${fmt(spec.baselineFhr)}" data-variability="${spec.variability}" data-variability-peak-to-trough-bpm="${fmt(VARIABILITY_PEAK_TO_TROUGH_BPM[spec.variability])}" data-duration-sec="${fmt(spec.durationSec)}" data-px-per-sec="${fmt(CTG_PX_PER_SEC)}">${renderChannels(spec)}</svg>`;
+  const ariaLabel = escapeXml(spec.picture ? describeTracing(spec).en : spec.caption?.en ?? "Fetal monitoring tracing");
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${fmt(layout.width)} ${fmt(layout.height)}" role="img" aria-label="${ariaLabel}" data-kind="fetal_monitoring" data-baseline-fhr="${fmt(spec.baselineFhr)}" data-variability="${spec.variability}" data-variability-peak-to-trough-bpm="${fmt(VARIABILITY_PEAK_TO_TROUGH_BPM[spec.variability])}" data-duration-sec="${fmt(spec.durationSec)}" data-px-per-sec="${fmt(CTG_PX_PER_SEC)}">${renderChannels(spec, bilingual)}</svg>`;
 };
 
 const structuralSpec = (value: Record<string, unknown>) => {
@@ -214,6 +237,11 @@ export const selfCheckFetalMonitoring = (
       code: "self_check_missing_justification",
       message: "must be present and non-empty",
     });
+  }
+
+  if (spec.picture) {
+    const { kind, caption, ...state } = spec;
+    errors.push(...checkExpected(meta.expected, state));
   }
 
   const expectedPattern = isRecord(meta.expected_pattern) ? meta.expected_pattern : {};
@@ -313,8 +341,24 @@ export const selfCheckFetalMonitoring = (
   return errors;
 };
 
+// Shift only the dips on the common time base. The same seeded baseline
+// places the visible minimum at each of the four possible center times.
+export const monitorSamples: FetalMonitoringSpec[] = [0, 1].map(earlyIndex => {
+  const contractions = [45, 165].map(peakSec => ({ peakSec, durationSec: 60, amplitudeMmHg: 50 }));
+  return {
+    kind: "fetal_monitoring", picture: true, durationSec: 240, baselineFhr: 140, seed: 2670, variability: "minimal",
+    contractions,
+    decelerations: contractions.map(({ peakSec }, contractionIndex) => ({
+      contractionIndex, durationSec: 60, depthBpm: 35,
+      type: contractionIndex === earlyIndex ? "early" : "late",
+      nadirSec: peakSec + (contractionIndex === earlyIndex ? 0 : 30),
+    })),
+  };
+});
+
 const fixtures: VisualKindModule<FetalMonitoringSpec>["fixtures"] = {
   valid: [
+    ...monitorSamples,
     {
       kind: "fetal_monitoring",
       durationSec: 300,
@@ -373,6 +417,7 @@ const fixtures: VisualKindModule<FetalMonitoringSpec>["fixtures"] = {
     },
   ],
   invalid: [
+    { spec: { ...monitorSamples[0], picture: "yes" }, expectCode: "invalid_picture" },
     { spec: { kind: "rhythm_strip", baselineFhr: 140, variability: "moderate" }, expectCode: "invalid_kind" },
     { spec: { kind: "fetal_monitoring", variability: "moderate" }, expectCode: "baseline_required" },
     { spec: { kind: "fetal_monitoring", baselineFhr: 400, variability: "moderate" }, expectCode: "baseline_out_of_range" },
@@ -397,6 +442,8 @@ export const fetalMonitoringModule: VisualKindModule<FetalMonitoringSpec> = {
   kind: "fetal_monitoring",
   validate: validateFetalMonitoring,
   selfCheck: selfCheckFetalMonitoring,
+  schemaVersionFor: s => s.picture ? "2.3" : "1.2",
+  picture: s => s.picture ? { name: { en: "Monitor strip", zh: "监护图" }, description: describeTracing(s), portrait: true } : undefined,
   renderSvg: renderFetalMonitoringSvg,
   fixtures,
 };

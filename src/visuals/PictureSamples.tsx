@@ -4,6 +4,9 @@ import type { LanguageMode, QuestionVisual } from "../types";
 import { VisualStimulus } from "./VisualStimulus";
 import { drains } from "./kinds/chest_drain";
 import { equipmentPairs, setups } from "./kinds/equipment_setup";
+import { burnSamples } from "./kinds/burn_map";
+import { monitorSamples } from "./kinds/fetal_monitoring";
+import { glucoseSamples } from "./kinds/lab_trend";
 import { mealSamples, airSamples, rulerSamples } from "./kinds/clinical_scene";
 import { positions } from "./kinds/fundal_position";
 import type { RhythmStripVisual } from "./kinds/rhythmStrip";
@@ -40,6 +43,15 @@ const groups: { name: string; zh: string; note: string; translation: string; pic
   },
   {
     name: "Forearm", zh: "前臂", note: "Inner forearm · Millimeters", translation: "前臂内侧 · 毫米", pictures: rulerSamples,
+  },
+  {
+    name: "Body maps", zh: "体表图", note: "Adult · Two views", translation: "成人 · 正面和背面", pictures: burnSamples,
+  },
+  {
+    name: "Monitor", zh: "监护图", note: "Fetal heart rate and uterine activity", translation: "胎心率和宫缩", pictures: monitorSamples,
+  },
+  {
+    name: "Glucose", zh: "血糖", note: "One hour · mg/dL", translation: "一小时 · 毫克/分升", pictures: glucoseSamples,
   },
 ];
 

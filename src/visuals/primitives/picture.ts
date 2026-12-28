@@ -16,6 +16,17 @@ export function checkCaption({ caption }: Caption): VisualError[] {
     : [{ path: "caption", code: "bad_caption", message: "requires English and a non-empty translation if supplied" }];
 }
 
+// Picture state is JSON. Object field order is immaterial, array order
+// matters (including which event is coupled to which contraction).
+function sameValue(a: unknown, b: unknown): boolean {
+  if (a === b) return true;
+  if (Array.isArray(a)) {
+    return Array.isArray(b) && a.length === b.length && a.every((v, i) => sameValue(v, b[i]));
+  }
+  return record(a) && record(b) && Object.keys(a).length === Object.keys(b).length &&
+    Object.keys(a).every(k => Object.prototype.hasOwnProperty.call(b, k) && sameValue(a[k], b[k]));
+}
+
 // The expected object is independently authored, never used to draw the
 // picture or shown to the learner. Require every cue and reject stale ones.
 export function checkPicture(question: unknown, cues: Record<string, unknown>): VisualError[] {
@@ -24,12 +35,18 @@ export function checkPicture(question: unknown, cues: Record<string, unknown>): 
   if (!text(meta.visual_justification)) {
     errors.push({ path: "meta.visual_justification", code: "missing_justification", message: "explain why the picture is necessary" });
   }
-  const expected = meta.expected;
+  return errors.concat(checkExpected(meta.expected, cues));
+}
+
+// Reused kinds already check justification and their own arithmetic or
+// pattern claims. Add the exact-state comparison alongside those checks.
+export function checkExpected(expected: unknown, cues: Record<string, unknown>): VisualError[] {
+  const errors: VisualError[] = [];
   if (!record(expected)) {
     errors.push({ path: "meta.expected", code: "missing_expected", message: "declare the pictured state" });
   } else {
     for (const key of new Set([...Object.keys(cues), ...Object.keys(expected)])) {
-      if (!Object.prototype.hasOwnProperty.call(cues, key) || expected[key] !== cues[key]) {
+      if (!Object.prototype.hasOwnProperty.call(cues, key) || !Object.prototype.hasOwnProperty.call(expected, key) || !sameValue(expected[key], cues[key])) {
         errors.push({ path: `meta.expected.${key}`, code: "picture_mismatch", message: "does not match the picture" });
       }
     }
