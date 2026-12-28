@@ -10,6 +10,7 @@ import {
 } from "react";
 import { Maximize2, X } from "lucide-react";
 import type { LanguageMode } from "../types";
+import { PictureStimulus } from "./PictureStimulus";
 import { getVisual } from "./registry";
 import type { QuestionVisual } from "./types";
 import { VitalsTrendInteractiveStimulus } from "./kinds/vitals_trend/VitalsTrendInteractive";
@@ -69,13 +70,26 @@ function VisualGraphic({
 export function VisualStimulus({
   visual,
   languageMode,
+  sampleLabel,
+  revealPictureTranslation,
 }: {
   visual?: QuestionVisual;
   languageMode: LanguageMode;
+  sampleLabel?: string;
+  revealPictureTranslation?: boolean;
 }) {
   if (!visual) return null;
   const mod = getVisual(visual.kind);
   if (!mod) return null; // graceful no-op on unknown kind
+
+  const picture = mod.picture?.(visual);
+  if (picture) {
+    return <PictureStimulus key={JSON.stringify(visual)}
+      name={sampleLabel ?? picture.name.en} nameZh={sampleLabel ? undefined : picture.name.zh}
+      languageMode={languageMode} description={picture.description} caption={visual.caption}
+      portrait={picture.portrait} translated={revealPictureTranslation}
+      storyboard={picture.storyboard} render={options => mod.renderSvg(visual, options)} />;
+  }
 
   const caption =
     visual.caption &&

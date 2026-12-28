@@ -7,14 +7,8 @@ verification watch-items — `NCLEX-Question-Schema.md`'s per-kind sections own 
 
 ## Status
 
-The renderer registry is complete at twelve kinds (`rhythm_strip`, `capnography`, `vitals_trend`,
-`lab_trend`, `mar`, `io_record`, `io_trend`, `medication_label`, `device_screen`,
-`fetal_monitoring`, `burn_map`, `injection_site` — see `NCLEX-Question-Schema.md`'s visual kind
-taxonomy table for the current, authoritative list). U0's registry refactor and the U1–U10 renderer
-build-out are done; `io_trend` landed later under the same registry discipline and the principle 25
-necessity waiver (`DECISIONS.md`). The taxonomy is closed to new kinds by default — see *Adding a
-new kind* below — not because the roadmap ran out, but because the gating rule this file states
-already screens most candidates out before a renderer is worth building.
+See the [visual kind taxonomy](NCLEX-Question-Schema.md#visual-kind-taxonomy) for the
+registered kinds. The gating rule below applies to every proposed addition.
 
 Per-kind content-generation volume is tracked live in `BANK-CENSUS.md` and `npm run
 coverage-report`, not here — a count restated in this file goes stale the next time content lands.
@@ -46,20 +40,18 @@ decoratively, that is a reason **against** building it, not a neutral — genera
 available tool as an invitation and will apply it to questions that don't need it. On an
 already-polished product, a decorative-capable renderer is a net negative.
 
-## Unregistered prototypes
+## Drawn observations
 
-Under Luke’s 2026-12-27 decision (`DECISIONS.md` P6), a chest drainage unit can show motion that
-the learner must observe, and an equipment drawing can show a setup the learner must trace.
-The wet-suction water-seal drain and the IV piggyback setup are developer previews only.
-Registration awaits visual and independent clinical review and real, reviewed questions that
-need the pictures. Device settings screens remain covered by `device_screen`.
+Luke’s 2026-12-28 decision in `DECISIONS.md` P6 allows deterministic chest-drain motion,
+equipment configurations and a fundal position read from a scale and midline. The
+picture must change the answer when swapped for a different configuration. Fundal
+firmness stays in the text. Device settings screens remain covered by `device_screen`.
+See the schema for payloads and the review ledger for the status of each batch.
 
 ## Rejected visual classes (do not build; standing rejections)
 
 - **Pressure-injury staging.** Tissue-depth/appearance judgment; a synthetic wound can't carry it.
   Text scenarios or curated licensed photos via a separate acquisition/review pipeline.
-- **Fundal assessment.** The only renderable cue (displacement) is conveyed fine in text; tone — the
-  actual diagnostic cue — can't be rendered, so the kind is decorative under the gating rule.
 - All original non-goals stand: no AI-generated medical photos, radiology, dermatology, wound
   photos, stock scenarios, or anything needing licensing (`AGENTS.md`).
 

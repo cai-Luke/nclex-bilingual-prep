@@ -14,3 +14,6 @@ import "./burn_map";
 import "./fetal_monitoring";
 import "./injection_site";
 import "./io_trend";
+import "./chest_drain";
+import "./equipment_setup";
+import "./fundal_position";

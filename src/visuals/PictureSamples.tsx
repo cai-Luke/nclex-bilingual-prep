@@ -1,0 +1,62 @@
+import { useState } from "react";
+import { ChevronLeft } from "lucide-react";
+import type { LanguageMode, QuestionVisual } from "../types";
+import { VisualStimulus } from "./VisualStimulus";
+import { drains } from "./kinds/chest_drain";
+import { equipmentPairs, setups } from "./kinds/equipment_setup";
+import { positions } from "./kinds/fundal_position";
+import type { RhythmStripVisual } from "./kinds/rhythmStrip";
+
+const strip: RhythmStripVisual = { kind: "rhythm_strip", rhythm: "sinus", rateBpm: 75, durationSec: 3.2, lead: "II" };
+const groups: { name: string; zh: string; note: string; translation: string; pictures: QuestionVisual[] }[] = [
+  {
+    name: "Chest drains", zh: "胸腔引流", note: "Wet suction · A–D off · E–F on", translation: "湿式吸引装置 · A–D 未接负压 · E–F 已接负压",
+    pictures: [...drains, ...[drains[3], drains[0]].map(s => ({ ...s, suctionOn: true, drainageMl: 250 }))],
+  },
+  {
+    name: "IV setup", zh: "静脉输液", note: "Secondary infusion · Single channel with height-dependent flow",
+    translation: "副袋输液 · 单通道，流量受液面高度差影响", pictures: setups,
+  },
+  {
+    name: "ECG", zh: "心电图", note: "Lead II · 25 mm/s · 10 mm/mV", translation: "II 导联 · 25 毫米/秒 · 10 毫米/毫伏",
+    pictures: [
+      { ...strip, stOffsetMv: 0.2 }, { ...strip, stOffsetMv: 0 }, { ...strip, stOffsetMv: -0.2 },
+      { ...strip, tWave: "flat_with_u" }, { ...strip, tWave: "peaked" },
+    ],
+  },
+  {
+    name: "Equipment", zh: "护理设备", note: "Oxygen · Urinary drainage · Tube feeding · Speaking valve",
+    translation: "吸氧 · 导尿 · 管饲 · 发声阀", pictures: equipmentPairs.flat(),
+  },
+  {
+    name: "Fundus", zh: "宫底", note: "Front view · Centimeters", translation: "正面图 · 单位为厘米", pictures: positions,
+  },
+];
+
+export function PictureSamples({ languageMode, onBack }: { languageMode: LanguageMode; onBack: () => void }) {
+  const [index, setIndex] = useState(0);
+  const group = groups[index];
+  const bilingual = languageMode === "always";
+  return (
+    <section className="picture-samples">
+      <header>
+        <button type="button" onClick={onBack}><ChevronLeft aria-hidden="true" /> Preview Lab</button>
+        <h2>Picture samples{bilingual && <span lang="zh-Hans">图例预览</span>}</h2>
+      </header>
+      <div className="picture-groups" role="group" aria-label="Picture samples">
+        {groups.map(({ name, zh }, i) => (
+          <button key={name} type="button" aria-pressed={i === index} onClick={() => setIndex(i)}>
+            {name}{bilingual && <span lang="zh-Hans">{zh}</span>}
+          </button>
+        ))}
+      </div>
+      <p className="picture-note">{group.note}{bilingual && <span lang="zh-Hans">{group.translation}</span>}</p>
+      <div className="picture-grid" key={group.name}>
+        {group.pictures.map((visual, i) => (
+          <VisualStimulus key={i} visual={visual} languageMode={languageMode}
+            sampleLabel={`${index === 0 ? "Chest drain" : group.name} ${String.fromCharCode(65 + i)}`} />
+        ))}
+      </div>
+    </section>
+  );
+}

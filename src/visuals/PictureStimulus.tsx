@@ -2,21 +2,28 @@ import { useEffect, useEffectEvent, useId, useLayoutEffect, useMemo, useRef, use
 import { flushSync } from "react-dom";
 import { Maximize2, Pause, Play, X } from "lucide-react";
 import type { LanguageMode } from "../types";
+import type { Picture } from "./registry";
+import "./pictureSamples.css";
 
 const reducedMotion = "(prefers-reduced-motion: reduce)";
 
-type PictureProps = {
+type PictureProps = Omit<Picture, "name"> & {
   name: string;
+  nameZh?: string;
+  caption?: { en: string; zh?: string };
   languageMode: LanguageMode;
   render: (options: { bilingual: boolean; stillAtSec?: number }) => string;
-  description: { en: string; zh: string };
-  storyboard?: string;
+  translated?: boolean;
 };
 
-export function PictureStimulus({ name, languageMode, render, storyboard, description }: PictureProps) {
+export function PictureStimulus({
+  name, nameZh, caption, languageMode, render, storyboard: drawFrames, description, portrait, translated,
+}: PictureProps) {
   const title = useId();
   const [revealed, setRevealed] = useState(false);
-  const bilingual = languageMode === "always" || (languageMode === "on-tap" && revealed);
+  const showChinese = languageMode === "always" || (languageMode === "on-tap" && (revealed || !!translated));
+  const [bilingual, setBilingual] = useState(showChinese);
+  const storyboard = drawFrames?.(bilingual);
   const [pausedAt, setPausedAt] = useState<number | undefined>(() => window.matchMedia(reducedMotion).matches ? 0 : undefined);
   const playing = pausedAt === undefined;
   const [expanded, setExpanded] = useState(false);
@@ -37,6 +44,14 @@ export function PictureStimulus({ name, languageMode, render, storyboard, descri
     if (storyboard && playing && drawing?.isConnected) elapsed.current = drawing.getCurrentTime();
   }
 
+  // Session language tabs and Translate all are outside this component.
+  // Snapshot the live viewport before replacing its labels, before paint.
+  useLayoutEffect(() => {
+    if (showChinese === bilingual) return;
+    rememberTime();
+    setBilingual(showChinese);
+  }, [showChinese, bilingual]);
+
   function pause() {
     rememberTime();
     setPausedAt(elapsed.current);
@@ -52,12 +67,17 @@ export function PictureStimulus({ name, languageMode, render, storyboard, descri
 
   useLayoutEffect(() => {
     if (!storyboard || !playing) return;
-    // Nested SVG viewports may run independent animation timelines.
-    graphic.current!.querySelectorAll<SVGSVGElement>(".sample-art svg").forEach(viewport => {
-      viewport.pauseAnimations();
-      viewport.setCurrentTime(elapsed.current);
-      viewport.unpauseAnimations();
+    // Nested chambers have independent SMIL clocks. Seeking them during
+    // insertion can freeze the painted frame in Chromium while time advances.
+    // Restore the master now (even a quick close needs it), then sync the
+    // chambers on their first animation frame, before the browser paints.
+    const svg = graphic.current!.querySelector<SVGSVGElement>(".sample-image > svg")!;
+    if (elapsed.current) svg.setCurrentTime(elapsed.current);
+    const frame = requestAnimationFrame(() => {
+      const time = svg.getCurrentTime();
+      svg.querySelectorAll("svg").forEach(chamber => chamber.setCurrentTime(time));
     });
+    return () => cancelAnimationFrame(frame);
   }, [expanded, playing, storyboard, markup]);
 
   function close() {
@@ -85,11 +105,12 @@ export function PictureStimulus({ name, languageMode, render, storyboard, descri
     };
   }, [expanded, storyboard]);
 
+  const heading = <>{name}{nameZh && bilingual && <span lang="zh-Hans"> {nameZh}</span>}</>;
   const controls = (
     <>
-      {languageMode === "on-tap" && !revealed && (
+      {languageMode === "on-tap" && !bilingual && (
         <button type="button" lang="zh-Hans" aria-describedby={title}
-          onClick={() => { rememberTime(); setRevealed(true); }}>中文</button>
+          onClick={() => setRevealed(true)}>中文</button>
       )}
       {storyboard && (
         <button type="button" aria-describedby={title} onClick={playing ? pause : () => setPausedAt(undefined)}>
@@ -115,13 +136,14 @@ export function PictureStimulus({ name, languageMode, render, storyboard, descri
           in the reading order outside the atomic image, with its own lang. */}
       {bilingual && <span className="sr-only" lang="zh-Hans">{description.zh}</span>}
       {!playing && storyboard && <div className="sample-frames" dangerouslySetInnerHTML={frames} />}
+      {caption && <p className="picture-caption">{caption.en}{bilingual && caption.zh && <span lang="zh-Hans"> {caption.zh}</span>}</p>}
     </div>
   );
 
   return (
-    <article className="picture-sample" aria-labelledby={title}>
+    <article className={portrait ? "picture-sample picture-portrait" : "picture-sample"} aria-labelledby={title}>
       <header>
-        <h3 id={title}>{name}</h3>
+        <h3 id={title}>{heading}</h3>
         {!expanded && controls}
         <button ref={trigger} type="button" title={`Enlarge ${name}`}
           onClick={() => {
@@ -142,7 +164,7 @@ export function PictureStimulus({ name, languageMode, render, storyboard, descri
             onClose={close}>
             <div className="visual-focus-panel">
               <header className="visual-focus-header">
-                <h2>{name}</h2>
+                <h2>{heading}</h2>
                 {controls}
                 <button type="button" className="visual-focus-close" onClick={close}>
                   <X aria-hidden="true" /> Close {bilingual && <span lang="zh-Hans">关闭</span>}

@@ -23,15 +23,29 @@ const motion = card => button(card, /^(Play|Pause)/);
 
 // Observe the water and bubbles themselves. An outer SVG can report
 // animationsPaused() while a nested chamber continues playing.
-const frame = card => card.locator(".sample-art").evaluate(async el => {
-  // SVG seeks take effect at the next paint after a remount.
-  await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)));
-  const well = el.querySelectorAll("svg > g > svg")[1];
-  return [
-    ...Array.from(well.querySelectorAll("g[transform]"), g => g.transform.animVal.getItem(0).matrix.f),
-    ...Array.from(well.querySelectorAll("circle"), c => [c.cx.animVal.value, c.cy.animVal.value, getComputedStyle(c).opacity]),
-  ];
-});
+const frame = async card => {
+  // Chromium defers SMIL painting for offscreen SVGs even while the
+  // viewport clock advances. Observe pixels in the learner's viewport.
+  await card.locator(".sample-image > svg").scrollIntoViewIfNeeded();
+  return card.locator(".sample-art").evaluate(async el => {
+    // SVG seeks take effect at the next paint after a remount.
+    await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)));
+    const well = el.querySelectorAll("svg > g > svg")[1];
+    if (well.querySelector("animateTransform") && !well.querySelector("circle")) {
+      // Measure the inner water column against the master clock, including
+      // after a remount. A running outer clock alone does not prove motion.
+      const t = el.querySelector("svg").getCurrentTime();
+      const u = 1 - Math.abs((t % 4) / 2 - 1);
+      const expected = 88 - 29 * u * u * (3 - 2 * u);
+      const actual = well.querySelectorAll("g[transform]")[1].transform.animVal.getItem(0).matrix.f;
+      if (Math.abs(actual - expected) > 2) throw new Error(`Water at ${actual}, expected ${expected} at ${t}s`);
+    }
+    return [
+      ...Array.from(well.querySelectorAll("g[transform]"), g => g.transform.animVal.getItem(0).matrix.f),
+      ...Array.from(well.querySelectorAll("circle"), c => [c.cx.animVal.value, c.cy.animVal.value, getComputedStyle(c).opacity]),
+    ];
+  });
+};
 
 async function freshStudy(url, width) {
   // dev=1 persists in localStorage. Deliberately never reuse a dev context.
@@ -47,7 +61,7 @@ async function freshStudy(url, width) {
     await activate(button(page, "Project Shrimp · Study"), width);
     await activate(button(page, "Study all questions"), width);
     await page.locator(".session-active .question-card").first().waitFor();
-    assert.equal(await page.locator(".picture-samples, [data-kind=chest_drain], [data-kind=equipment_setup]").count(), 0);
+    assert.equal(await page.locator(".picture-samples, .picture-groups, .picture-grid").count(), 0);
     assert.equal(await button(page, /Preview Lab|Picture samples/).count(), 0);
     console.log(`Fresh ${width} px, ${url} — no developer launcher or samples in Settings or Study`);
   } finally {
@@ -93,9 +107,9 @@ async function preview(url, width, theme, language, reduced) {
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
       assert(await art.evaluateAll(images => images.every(svg => svg.clientWidth > 300 && svg.clientWidth <= svg.parentElement.clientWidth + 1)));
     };
-    await checkLayout(4);
+    await checkLayout(6);
     assert.equal(await lab.locator("[role=img] button").count(), 0);
-    assert.equal(await lab.locator(".sample-frames").count(), reduced ? 4 : 0);
+    assert.equal(await lab.locator(".sample-frames").count(), reduced ? 6 : 0);
     assert.equal(await lab.locator(".sample-art animate, .sample-art animateTransform").count() === 0, reduced);
     for (const img of await art.all()) {
       const label = await img.getAttribute("aria-label");
@@ -104,6 +118,22 @@ async function preview(url, width, theme, language, reduced) {
       assert(!/tidaling|bubbling|air leak|漏气|堵塞/i.test(label));
     }
 
+    const both = cards.nth(4);
+    assert.deepEqual(await both.locator(".sample-image svg > g > svg").evaluateAll(wells =>
+      wells.map(well => well.querySelectorAll("circle").length > 0)), [true, true, false]);
+    if (reduced) assert.equal(await both.locator(".sample-frames svg svg").count(), 10);
+    if (reduced) await motion(both).press("Space");
+    const chambers = async () => {
+      await frame(both);
+      return both.locator(".sample-image svg > g > svg").evaluateAll(wells =>
+        wells.slice(0, 2).map(well => Array.from(well.querySelectorAll("circle"), c => c.cy.animVal.value)));
+    };
+    const pair = await chambers();
+    await page.waitForTimeout(200);
+    const moved = await chambers();
+    for (let i = 0; i < 2; i++) assert.notDeepEqual(pair[i], moved[i]);
+    await motion(both).press("Space");
+    assert.equal(await both.locator(".sample-frames svg svg").count(), 10);
     const card = cards.nth(1);
     const bubbles = cards.nth(3);
     const spoken = card.locator('.sample-picture > [lang="zh-Hans"]');
@@ -217,10 +247,11 @@ async function preview(url, width, theme, language, reduced) {
       window.dispatchEvent(new Event("beforeprint"));
       return !document.querySelector("dialog[open]") && document.body.style.overflow !== "hidden";
     }));
-    await checkLayout(2);
+    await checkLayout(3);
     for (const [i, img] of (await art.all()).entries()) {
       const label = await img.getAttribute("aria-label");
       assert(label.includes(i ? "higher than" : "lower than"));
+      assert(label.includes(i === 2 ? "secondary roller clamp is closed" : "secondary roller clamp is open"));
       assert(!/\p{Script=Han}/u.test(label));
       assert.equal((await cards.nth(i).ariaSnapshot()).includes("副袋"), language === "always");
       if (language === "on-tap") {
@@ -230,9 +261,20 @@ async function preview(url, width, theme, language, reduced) {
       assert(!/wrong|incorrect|error|错误|应该/i.test(label));
     }
     await activate(button(lab, /ECG/), width);
-    await checkLayout(2);
+    await checkLayout(5);
     assert.doesNotMatch(await lab.ariaSnapshot(), /ST[- ]?(segment )?elevation|STEMI|infarct|抬高|心肌梗死/i);
-    assert.deepEqual(await lab.locator("svg text").allTextContents(), ["II", "II"]);
+    assert.deepEqual(await lab.locator("svg text").allTextContents(), Array(5).fill("II"));
+    for (const [name, count] of [["Equipment", 8], ["Fundus", 4]]) {
+      await activate(button(lab, name), width);
+      await checkLayout(count);
+      for (const card of await cards.all()) {
+        assert.equal(await card.locator('.sample-picture > [lang="zh-Hans"]').count(), language === "always" ? 1 : 0);
+        if (language === "on-tap") await activate(button(card, "中文"), width);
+        assert.equal(await card.locator('.sample-image text[lang="zh-Hans"]').count() > 0, language !== "off");
+        assert.doesNotMatch(await card.ariaSnapshot(), /incorrect|danger|unsafe|aspiration|remove|错误|异常|应该/i);
+        assert.equal(await motion(card).count(), 0);
+      }
+    }
     assert.deepEqual(errors, []);
     console.log(`${engine} ${width}px ${theme} ${language} reduce=${reduced} ${page.url()}`);
   } finally {

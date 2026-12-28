@@ -27,6 +27,9 @@ export const STANDALONE_SPLIT_VISUAL_KINDS: ReadonlySet<QuestionVisual["kind"]> 
   "io_record",
   "io_trend",
   "vitals_trend",
+  "chest_drain",
+  "equipment_setup",
+  "fundal_position",
 ]);
 
 export const usesStandaloneVisualSplit = (

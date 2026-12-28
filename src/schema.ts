@@ -22,13 +22,13 @@ import { allowedKeySets } from "./allowedKeys";
 import { ALLOWLIST_KEYS, MEASUREMENT_ALLOWLIST } from "./measurementAllowlist";
 import { normalizeUnit } from "./measurementUnitPolicy";
 import { isPopulation, POPULATIONS } from "./population";
-import { getVisual, VISUAL_ITEM_TYPES, type VisualError } from "./visuals/registry";
+import { getVisual, visualSchemaFloor, VISUAL_ITEM_TYPES, type VisualError } from "./visuals/registry";
 import "./visuals/kinds"; // register every visual kind for validation (React-free)
 export { rhythmClasses } from "./visuals/kinds/rhythmStrip";
 
 export const SCHEMA_VERSION = "2.0";
 
-export const supportedSchemaVersions = ["1.0", "1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "1.7", "1.8", "1.9", "2.0", "2.1"] as const satisfies readonly SchemaVersion[];
+export const supportedSchemaVersions = ["1.0", "1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "1.7", "1.8", "1.9", "2.0", "2.1", "2.2"] as const satisfies readonly SchemaVersion[];
 
 export const categories = [
   "Management of Care",
@@ -156,6 +156,9 @@ const schemaVersionIndex = (version: SchemaVersion): number => {
   if (index === -1) throw new Error(`Unsupported schema version: ${version}`);
   return index;
 };
+
+export const isSchemaVersion = (value: unknown): value is SchemaVersion =>
+  enumIncludes(supportedSchemaVersions, value);
 
 export const schemaVersionAtLeast = (version: SchemaVersion, floor: SchemaVersion): boolean =>
   schemaVersionIndex(version) >= schemaVersionIndex(floor);
@@ -505,11 +508,9 @@ export const validateVisual = (
       return;
     }
   }
-  if (
-    options.schemaVersion !== undefined &&
-    !schemaVersionAtLeast(options.schemaVersion, mod.requiredSchemaVersion ?? "1.2")
-  ) {
-    reasons.push(`${basePath} requires schema ${mod.requiredSchemaVersion ?? "1.2"}`);
+  if (options.schemaVersion !== undefined) {
+    const floor = visualSchemaFloor(value as { kind: string });
+    if (!schemaVersionAtLeast(options.schemaVersion, floor)) reasons.push(`${basePath} requires schema ${floor}`);
   }
   const initialReasonsLen = reasons.length;
   for (const err of mod.validate(value as never)) reasons.push(formatVisualError(basePath, err));
@@ -1313,6 +1314,11 @@ export const collectVisualRefs = (question: Question): VisualRef[] => {
 export const collectAllVisuals = (question: Question): NonNullable<Question["visual"]>[] =>
   collectVisualRefs(question).map(({ visual }) => visual);
 
+// The same traversal covers standalone and embedded stimuli, rationale
+// figures and both exhibit locations in validation, import and export.
+export const hasSchema22Visual = (question: Question): boolean =>
+  collectAllVisuals(question).some(visual => visualSchemaFloor(visual) === "2.2");
+
 const hasSchema16CaseFields = (question: Question): boolean => {
   if (question.itemType !== "case_study") return false;
   if (question.caseStudy.exhibits.some((exhibit) => exhibit.type !== undefined)) return true;
@@ -1390,7 +1396,7 @@ export const validateBankObject = (raw: unknown, options: ValidateBankOptions = 
       reasons.push("meta must be an object");
     } else {
       meta = payload.meta;
-      if (!enumIncludes(supportedSchemaVersions, meta.schemaVersion)) {
+      if (!isSchemaVersion(meta.schemaVersion)) {
         reasons.push(`meta.schemaVersion must be one of ${supportedSchemaVersions.join(", ")}`);
       } else {
         schemaVersion = meta.schemaVersion;
@@ -1418,6 +1424,10 @@ export const validateBankObject = (raw: unknown, options: ValidateBankOptions = 
       reasons.push(`questions[${index}]: ${result.reasons.join("; ")}`);
       return;
     }
+    if (schemaVersion !== undefined && hasSchema22Visual(result.value) && !schemaVersionAtLeast(schemaVersion, "2.2")) {
+      reasons.push(`questions[${index}]: visual requires meta.schemaVersion 2.2`);
+    }
+
     if (schemaVersion !== undefined && hasTypedCaseBaseline(result.value) && !schemaVersionAtLeast(schemaVersion, "2.1")) {
       reasons.push(`questions[${index}]: typed baseline boundary requires meta.schemaVersion 2.1`);
       return;

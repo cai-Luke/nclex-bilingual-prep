@@ -1,62 +1,7 @@
-import { escapeXml } from "../primitives/escapeXml";
-import type { RenderOptions, VisualError, VisualKindModule } from "../registry";
+import { drawing, labels, edge, type Description } from "../../primitives/picture";
+import type { Piggyback } from "../equipment_setup";
 
-type Clamp = "open" | "closed";
-
-// Secondary mode on ONE height-dependent pump channel. A one-way valve
-// upstream of the upper Y-site allows automatic return to primary flow.
-// This geometry and height rule do not describe cassette-regulated selection
-// or infusions on separate channels. The drawing is not a height prescription.
-type Piggyback = {
-  kind: "equipment_setup";
-  equipment: "iv_piggyback";
-  connection: "upper_y_below_check_valve";
-  secondaryHeight: "higher" | "lower" | "level";
-  primaryClamp: Clamp;
-  secondaryClamp: Clamp;
-};
-
-export type EquipmentSetup = Piggyback;
-
-const sample: Piggyback = {
-  kind: "equipment_setup", equipment: "iv_piggyback", connection: "upper_y_below_check_valve",
-  secondaryHeight: "lower", primaryClamp: "open", secondaryClamp: "open",
-};
-export const setups: EquipmentSetup[] = [sample, { ...sample, secondaryHeight: "higher" }];
-
-function validate(spec: EquipmentSetup): VisualError[] {
-  if (spec?.kind !== "equipment_setup" || spec.equipment !== "iv_piggyback") {
-    return [{ path: "equipment", code: "bad_equipment", message: "expected an IV piggyback setup" }];
-  }
-  const errors: VisualError[] = [];
-  if (spec.connection !== "upper_y_below_check_valve") {
-    errors.push({ path: "connection", code: "bad_connection", message: "unsupported tubing layout" });
-  }
-  // A setup the learner might need to change must still be drawable.
-  if (!["higher", "lower", "level"].includes(spec.secondaryHeight)) {
-    errors.push({ path: "secondaryHeight", code: "bad_height", message: "unknown relative height" });
-  }
-  for (const path of ["primaryClamp", "secondaryClamp"] as const) {
-    if (spec[path] !== "open" && spec[path] !== "closed") {
-      errors.push({ path, code: "bad_clamp", message: "expected open or closed" });
-    }
-  }
-  return errors;
-}
-
-export function describeSetup(s: EquipmentSetup) {
-  const height = {
-    higher: ["higher than", "高于左侧主袋"], lower: ["lower than", "低于左侧主袋"], level: ["level with", "与左侧主袋等高"],
-  }[s.secondaryHeight];
-  const state = (c: Clamp) => c === "open" ? "打开" : "关闭";
-  return {
-    en: `The secondary bag on the right hangs ${height[0]} the primary bag on the left. Both have fluid and a drip chamber. The secondary roller clamp is ${s.secondaryClamp}. The line joins the primary line at the upper Y-site below its back-check valve. One line runs through the pump and the ${s.primaryClamp} primary roller clamp toward the patient.`,
-    zh: `右侧副袋${height[1]}。两袋内均有液体，各有一个滴斗。副管滚轮夹${state(s.secondaryClamp)}。副管在主管止回阀下方的上端 Y 型接口接入。汇合后的管路通过输液泵和${state(s.primaryClamp)}的主管滚轮夹，通向患者。`,
-  };
-}
-
-const ink = "#193b50";
-const edge = "#456579";
+type Clamp = Piggyback["primaryClamp"];
 
 function tube(d: string) {
   return `<g fill="none" stroke-linecap="round">
@@ -73,7 +18,8 @@ function roller(x: number, y: number, state: Clamp) {
   return `<g transform="translate(${x} ${y})" stroke-width="2">
     <path d="M-10 -28H33L19 28H-10Z" fill="#f9d195" stroke="#7f501b" stroke-linejoin="round"/>
     <path d="M0 -28V28" stroke="${edge}" stroke-width="9"/>
-    <path d="M0 -28V28" stroke="#c5f2ff" stroke-width="5"/>
+    <path d="${open ? "M0 -28V28" : "M0 -28V5L-3 16L0 25V28"}" stroke="#c5f2ff" stroke-width="5"/>
+    ${open ? "" : '<path d="M-8 16H3" stroke="#714422" stroke-width="3"/>'}
     <path d="M18 -16L9 16" stroke="#87552a" stroke-width="4" stroke-linecap="round"/>
     <g transform="translate(${open ? "18 -16" : "9 16"})">
       <circle r="10" fill="#fff3d8" stroke="#7b480f"/>
@@ -113,16 +59,11 @@ function bag(x: number, top: number, primary: boolean, bilingual: boolean) {
   </g>`;
 }
 
-function renderSvg(s: EquipmentSetup, { bilingual = false }: RenderOptions & { bilingual?: boolean } = {}) {
+export function drawPiggyback(s: Piggyback, bilingual: boolean, description: Description) {
   const primaryTop = s.secondaryHeight === "higher" ? 164 : 30;
   const secondaryTop = s.secondaryHeight === "lower" ? 164 : 30;
-  const description = describeSetup(s);
-  const caption = (x: number, y: number, en: string, zh: string, size = 16) =>
-    `<g transform="translate(${x} ${y})" text-anchor="middle" font-size="${size}" font-weight="600">
-      <text y="${bilingual ? -3 : 5}">${en}</text>
-      ${bilingual ? `<text y="16" lang="zh-Hans">${zh}</text>` : ""}
-    </g>`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 432 666" data-kind="equipment_setup" role="img" lang="en" aria-label="${escapeXml(description.en)}" fill="${ink}" font-family="system-ui, sans-serif">
+  const caption = labels(bilingual);
+  return drawing("equipment_setup", 432, 666, description, `
     <path d="M218 14V666M88 14H344" fill="none" stroke="#8ba2b0" stroke-width="12" stroke-linecap="round"/>
     <path d="M216 16V666M88 12H344" fill="none" stroke="#d9e4eb" stroke-width="5" stroke-linecap="round"/>
     ${tube(`M114 ${primaryTop + 189}V653`)}
@@ -156,21 +97,5 @@ function renderSvg(s: EquipmentSetup, { bilingual = false }: RenderOptions & { b
     <g fill="#edffff">${caption(189, 515, "Pump", "输液泵")}</g>
     <path d="M149 550h11m11 0h11m11 0h11" stroke="#678399" stroke-width="7" stroke-linecap="round"/>
     <circle cx="225" cy="550" r="6" fill="#147663"/>
-  </svg>`;
+  `);
 }
-
-export const equipmentSetup = {
-  kind: "equipment_setup",
-  validate,
-  renderSvg,
-  fixtures: {
-    valid: [...setups, { ...sample, secondaryHeight: "level", primaryClamp: "closed", secondaryClamp: "closed" }],
-    invalid: [
-      { spec: { ...sample, equipment: "other" }, expectCode: "bad_equipment" },
-      { spec: { ...sample, connection: "downstream" }, expectCode: "bad_connection" },
-      { spec: { ...sample, secondaryHeight: "unknown" }, expectCode: "bad_height" },
-      { spec: { ...sample, primaryClamp: "loose" }, expectCode: "bad_clamp" },
-      { spec: { ...sample, secondaryClamp: false }, expectCode: "bad_clamp" },
-    ],
-  },
-} satisfies VisualKindModule<EquipmentSetup>;

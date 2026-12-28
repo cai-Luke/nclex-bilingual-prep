@@ -1,11 +1,12 @@
 import { escapeXml } from "../primitives/escapeXml";
 import { fmt } from "../primitives/graphPaper";
-import type { RenderOptions, VisualError, VisualKindModule } from "../registry";
+import { registerVisual, type RenderOptions, type VisualError, type VisualKindModule } from "../registry";
+import { checkCaption, checkPicture, type Caption } from "../primitives/picture";
 
 const behaviors = ["still", "tidaling", "intermittent_bubbling", "continuous_bubbling"] as const;
 type Behavior = (typeof behaviors)[number];
 
-export type ChestDrain = {
+export type ChestDrain = Caption & {
   kind: "chest_drain";
   drainageMl: number;
   waterSealCm: number;
@@ -20,12 +21,12 @@ export const drains: ChestDrain[] = behaviors.map(waterSealBehavior => ({
 
 function validate(spec: ChestDrain): VisualError[] {
   if (spec?.kind !== "chest_drain") return [{ path: "kind", code: "bad_kind", message: "expected chest_drain" }];
-  const errors: VisualError[] = [];
+  const errors = checkCaption(spec);
   // These limits are the drawable scales, not treatment recommendations.
   for (const [path, low, high] of [["drainageMl", 0, 500], ["waterSealCm", 1, 3], ["suctionControlCm", 5, 25]] as const) {
     const value = spec[path];
-    if (!Number.isFinite(value) || value < low || value > high) {
-      errors.push({ path, code: "off_scale", message: `must be between ${low} and ${high}` });
+    if (!Number.isInteger(value) || value < low || value > high || (path === "drainageMl" && value % 50 !== 0)) {
+      errors.push({ path, code: "off_scale", message: `use marked values from ${low} to ${high} in steps of ${path === "drainageMl" ? 50 : 1}` });
     }
   }
   if (typeof spec.suctionOn !== "boolean") {
@@ -162,9 +163,7 @@ function collection(ml: number) {
     ${scale("mL", 154, 25, 100, 5)}`;
 }
 
-type DrainOptions = RenderOptions & { bilingual?: boolean; stillAtSec?: number };
-
-function renderSvg(s: ChestDrain, { bilingual = false, stillAtSec }: DrainOptions = {}) {
+function renderSvg(s: ChestDrain, { bilingual = false, stillAtSec }: RenderOptions = {}) {
   const description = describeDrain(s);
   const chamber = (x: number, title: string, zh: string, interior: string) =>
     `<g transform="translate(${x} 51)">
@@ -199,8 +198,24 @@ function renderSvg(s: ChestDrain, { bilingual = false, stillAtSec }: DrainOption
   </svg>`;
 }
 
-// Cropped views of the very same water seal. Only the clock labels change.
-export function renderStoryboard(s: ChestDrain) {
+// Crops of the same wells. With suction connected show both series,
+// aligned to a shared clock so neither moving chamber is lost on pause.
+export function renderStoryboard(s: ChestDrain, bilingual = false) {
+  if (s.suctionOn) {
+    const row = (title: string, zh: string, top: number, render: (t: number) => string) =>
+      `<g transform="translate(0 ${top})">
+        <text x="228" y="19" fill="currentColor" font-weight="600" text-anchor="middle" font-size="18">${title}${bilingual ? `<tspan lang="zh-Hans"> ${zh}</tspan>` : ""}</text>
+        ${[0, 1, 2, 3, 4].map(t => `<g transform="translate(${6 + 90 * t} 28)">
+          <rect width="84" height="134" rx="5" fill="white" stroke="#57788d" stroke-width="2"/>
+          <svg x="2" y="2" width="80" height="130" viewBox="0 25 80 130" overflow="hidden">${render(t)}</svg>
+        </g>`).join("")}
+      </g>`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 456 368" aria-hidden="true" font-family="system-ui, sans-serif">
+      ${row("Suction control", "负压调节室", 0, t => suctionControl(s, t))}
+      ${row("Water seal", "水封室", 173, t => waterSeal(s, t))}
+      ${[0, 1, 2, 3, 4].map(t => `<text x="${48 + 90 * t}" y="359" text-anchor="middle" fill="currentColor" font-size="18" font-weight="600">${t} s</text>`).join("")}
+    </svg>`;
+  }
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 456 166" aria-hidden="true" font-family="system-ui, sans-serif">
     ${[0, 1, 2, 3, 4].map(t => `<g transform="translate(${6 + 90 * t} 1)">
       <rect width="84" height="132" rx="5" fill="#fff" stroke="#57788d" stroke-width="2"/>
@@ -212,11 +227,20 @@ export function renderStoryboard(s: ChestDrain) {
 
 export const chestDrain = {
   kind: "chest_drain",
+  requiredSchemaVersion: "2.2",
   validate,
+  selfCheck: ({ waterSealBehavior, suctionOn, drainageMl, waterSealCm, suctionControlCm }, question) =>
+    checkPicture(question, { waterSealBehavior, suctionOn, drainageMl, waterSealCm, suctionControlCm }),
+  picture: spec => ({
+    name: { en: "Chest drain", zh: "胸腔引流装置" },
+    description: describeDrain(spec),
+    storyboard: bilingual => renderStoryboard(spec, bilingual),
+  }),
   renderSvg,
   fixtures: {
-    valid: [...drains, { ...drains[0], suctionOn: true }],
+    valid: [...drains, { ...drains[0], suctionOn: true }, { ...drains[3], suctionOn: true, drainageMl: 250 }],
     invalid: [
+      { spec: { ...drains[0], drainageMl: 251 }, expectCode: "off_scale" },
       { spec: { ...drains[0], drainageMl: -1 }, expectCode: "off_scale" },
       { spec: { ...drains[0], waterSealCm: NaN }, expectCode: "off_scale" },
       { spec: { ...drains[0], suctionControlCm: 40 }, expectCode: "off_scale" },
@@ -226,3 +250,5 @@ export const chestDrain = {
     ],
   },
 } satisfies VisualKindModule<ChestDrain>;
+
+registerVisual(chestDrain);

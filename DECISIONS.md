@@ -99,6 +99,7 @@ retains the recorded statuses of those entries.
 | P5 | P | ACTIVE | AUTHORIZING | Narrowing: named-model restrictions are lane policy |
 | P6 | P | ACTIVE | BINDING | Visuals are deterministic, curated imagery has a separate lane |
 | P6 | P | ACTIVE | AUTHORIZING | Application: motion and equipment drawings |
+| P6 | P | ACTIVE | AUTHORIZING | Application: drawn questions and fundal position |
 | P7 | P | ACTIVE | ADVISORY | Precision over volume |
 | P8 | P | ACTIVE | BINDING | Clinical truth is authored upstream and read-only downstream |
 | P10 | P | ACTIVE | BINDING | Study sessions mirror the exam distribution |
@@ -162,7 +163,7 @@ retains the recorded statuses of those entries.
 | — | T | PARKED | ADVISORY | Exam-condition test and adaptive modes |
 | — | T | REVISIT | ADVISORY | Unresolved vital sanity bounds |
 
-**Declared total:** 71 entry blocks.
+**Declared total:** 72 entry blocks.
 
 ## 4. Governing principles
 
@@ -279,6 +280,19 @@ necessary to answer the question and prohibits AI-generated clinical images.
 - **Status:** ACTIVE
 - **Force:** AUTHORIZING
 - **Date:** 2026-12-27
+
+#### P6 — Application: drawn questions and fundal position
+
+On 2026-12-28 Luke chose 18 bilingual questions using schema `2.2` chest drains,
+equipment setups, fundal positions and ECG fields. A fundal drawing may carry height
+or displacement while the text supplies firmness. For this batch only, the draft branch
+may bundle candidates before P5 review, with independent clinical review and Luke’s
+approval of the rendered questions required before merge.
+
+- **Kind:** P
+- **Status:** ACTIVE
+- **Force:** AUTHORIZING
+- **Date:** 2026-12-28
 
 ### P7 — Precision over volume
 

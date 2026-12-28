@@ -1,5 +1,5 @@
 import { hasTypedCaseBaseline } from "./caseVisibilityBoundary";
-import { collectAllVisuals, validateQuestion } from "./schema";
+import { collectAllVisuals, hasSchema22Visual, isSchemaVersion, schemaVersionAtLeast, validateQuestion } from "./schema";
 import type { BankEnvelope, ImportSummary, Question, QuestionRecord } from "./types";
 
 const isObject = (value: unknown): value is Record<string, unknown> =>
@@ -80,6 +80,7 @@ export const importQuestionsFromText = (
 ): { records: QuestionRecord[]; summary: ImportSummary } => {
   const raw = parseBankText(input);
   const questions = getRawQuestions(raw);
+  const version = isObject(raw) && isObject(raw.meta) ? raw.meta.schemaVersion : undefined;
   const importedAt = new Date().toISOString();
   const seenIncoming = new Set<string>();
   const records: QuestionRecord[] = [];
@@ -96,6 +97,11 @@ export const importQuestionsFromText = (
     const rawId = isObject(rawQuestion) && typeof rawQuestion.id === "string" ? rawQuestion.id : undefined;
     if (!result.ok) {
       summary.skipped.push({ index, id: rawId, reasons: result.reasons });
+      return;
+    }
+    if (version !== undefined && hasSchema22Visual(result.value) &&
+        (!isSchemaVersion(version) || !schemaVersionAtLeast(version, "2.2"))) {
+      summary.skipped.push({ index, id: rawId, reasons: ["visual requires meta.schemaVersion 2.2"] });
       return;
     }
     if (seenIncoming.has(result.value.id)) {
@@ -211,7 +217,9 @@ const hasIoTrend = (question: Question) =>
 
 export const toExportEnvelope = (questions: Question[]): BankEnvelope => ({
   meta: {
-    schemaVersion: questions.some(hasTypedCaseBaseline)
+    schemaVersion: questions.some(hasSchema22Visual)
+      ? "2.2"
+      : questions.some(hasTypedCaseBaseline)
       ? "2.1"
       : questions.some(hasStructuredMeasurementV2Feature)
       ? "2.0"
