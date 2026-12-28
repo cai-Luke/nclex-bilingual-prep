@@ -1,6 +1,6 @@
 import { hasTypedCaseBaseline } from "./caseVisibilityBoundary";
-import { collectAllVisuals, hasSchema22Visual, isSchemaVersion, schemaVersionAtLeast, validateQuestion } from "./schema";
-import type { BankEnvelope, ImportSummary, Question, QuestionRecord } from "./types";
+import { minimumVisualSchemaVersion, pictureVersionError, schemaVersionAtLeast, validateQuestion } from "./schema";
+import type { BankEnvelope, ImportSummary, Question, QuestionRecord, SchemaVersion } from "./types";
 
 const isObject = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null && !Array.isArray(value);
@@ -99,9 +99,9 @@ export const importQuestionsFromText = (
       summary.skipped.push({ index, id: rawId, reasons: result.reasons });
       return;
     }
-    if (version !== undefined && hasSchema22Visual(result.value) &&
-        (!isSchemaVersion(version) || !schemaVersionAtLeast(version, "2.2"))) {
-      summary.skipped.push({ index, id: rawId, reasons: ["visual requires meta.schemaVersion 2.2"] });
+    const versionError = pictureVersionError(result.value, version);
+    if (versionError) {
+      summary.skipped.push({ index, id: rawId, reasons: [versionError] });
       return;
     }
     if (seenIncoming.has(result.value.id)) {
@@ -142,16 +142,6 @@ const regenerateId = (id: string, existingIds: Set<string>) => {
   return next;
 };
 
-const hasVisual = (question: Question) => {
-  if (question.visual !== undefined) return true;
-  if (question.itemType !== "case_study") return false;
-  return (
-    question.caseStudy.exhibits.some((exhibit) => exhibit.visual !== undefined) ||
-    question.caseStudy.stages?.some((stage) => stage.exhibits.some((exhibit) => exhibit.visual !== undefined)) ||
-    question.caseStudy.questions.some((caseQuestion) => caseQuestion.visual !== undefined)
-  );
-};
-
 const hasHighlight = (question: Question) =>
   question.itemType === "highlight" ||
   (question.itemType === "case_study" &&
@@ -183,9 +173,6 @@ const hasSchema16CaseFields = (question: Question) => {
   );
 };
 
-const hasPacerRhythmVisual = (visual: NonNullable<Question["visual"]>) =>
-  visual.kind === "rhythm_strip" && "pacer" in visual && visual.pacer !== undefined;
-
 const hasStructuredMeasurements = (question: Question) => {
   if (question.itemType !== "case_study") return false;
   return (
@@ -212,36 +199,23 @@ const hasStructuredMeasurementV2Feature = (question: Question) => {
   });
 };
 
-const hasIoTrend = (question: Question) =>
-  collectAllVisuals(question).some((visual) => visual.kind === "io_trend");
+function exportVersion(questions: Question[]): SchemaVersion {
+  const features: SchemaVersion =
+    questions.some(hasTypedCaseBaseline) ? "2.1" :
+    questions.some(hasStructuredMeasurementV2Feature) ? "2.0" :
+    questions.some(hasStructuredMeasurements) ? "1.8" :
+    questions.some(hasSchema16CaseFields) ? "1.6" :
+    questions.some(hasRationaleVisuals) ? "1.5" :
+    questions.some(hasBowtie) ? "1.4" :
+    questions.some(hasHighlight) ? "1.3" :
+    questions.some(q => q.itemType === "case_study") ? "1.1" : "1.0";
+  const visual = minimumVisualSchemaVersion(questions);
+  return schemaVersionAtLeast(visual, features) ? visual : features;
+}
 
 export const toExportEnvelope = (questions: Question[]): BankEnvelope => ({
   meta: {
-    schemaVersion: questions.some(hasSchema22Visual)
-      ? "2.2"
-      : questions.some(hasTypedCaseBaseline)
-      ? "2.1"
-      : questions.some(hasStructuredMeasurementV2Feature)
-      ? "2.0"
-      : questions.some(hasIoTrend)
-      ? "1.9"
-      : questions.some(hasStructuredMeasurements)
-      ? "1.8"
-      : questions.some((question) => collectAllVisuals(question).some(hasPacerRhythmVisual))
-      ? "1.7"
-      : questions.some(hasSchema16CaseFields)
-      ? "1.6"
-      : questions.some(hasRationaleVisuals)
-      ? "1.5"
-      : questions.some(hasBowtie)
-        ? "1.4"
-        : questions.some(hasHighlight)
-          ? "1.3"
-          : questions.some(hasVisual)
-            ? "1.2"
-            : questions.some((question) => question.itemType === "case_study")
-              ? "1.1"
-              : "1.0",
+    schemaVersion: exportVersion(questions),
     exam: "NCLEX-RN",
     topic: "exported library",
     category: "mixed",

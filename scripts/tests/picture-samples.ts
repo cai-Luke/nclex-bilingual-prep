@@ -2,13 +2,14 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { importQuestionsFromText, toExportEnvelope } from "../../src/bankImport";
-import { validateBankObject, supportedSchemaVersions } from "../../src/schema";
+import { schemaVersionAtLeast, validateBankObject, supportedSchemaVersions } from "../../src/schema";
 import type { Question, QuestionVisual } from "../../src/types";
 import { getVisual, listVisualKinds, type VisualKindModule } from "../../src/visuals/registry";
 import { rhythmClasses, rhythmStripModule, type RhythmStripVisual } from "../../src/visuals/kinds/rhythmStrip";
 import { chestDrain, describeDrain, drains, renderStoryboard } from "../../src/visuals/kinds/chest_drain";
 import { describeSetup, equipmentSetup, equipmentPairs, setups } from "../../src/visuals/kinds/equipment_setup";
 import { fundalPosition, positions } from "../../src/visuals/kinds/fundal_position";
+import { airSamples, clinicalScene, rulerSamples } from "../../src/visuals/kinds/clinical_scene";
 import { typedBaselineCase } from "./typed-baseline-fixture";
 
 const checkRegistered = <T extends { kind: string }>(module: VisualKindModule<T>) => {
@@ -279,6 +280,33 @@ assert(!dual.includes("<animate"));
 assert(dual.includes("负压调节室") && dual.includes("水封室"));
 assert(wells(on).slice(0, 2).every(well => well.includes("<animate")));
 
+// Compare the pen strokes to the actual 1 mm divisions, independently of
+// the text description. A wider red area cannot move either endpoint.
+for (const [i, s] of rulerSamples.entries()) {
+  const svg = clinicalScene.renderSvg(s);
+  const ticks = [...svg.matchAll(/<g transform="translate\((\d+) 194\)">/g)].map(m => Number(m[1]));
+  assert.equal(ticks.length, 31);
+  assert(ticks.every((x, n) => x === ticks[0] + (ticks[1] - ticks[0]) * n));
+  const marks = [...svg.matchAll(/<path d="M(\d+) 138V194"/g)].map(m => ticks.indexOf(Number(m[1])));
+  assert.deepEqual(marks, [9, i === 1 ? 17 : 21]);
+  assert.equal(marks[1] - marks[0], i === 1 ? 8 : 12);
+}
+
+// Match both positions in each still with the same particles in the
+// storyboard. The four combinations must change each room independently.
+for (const [i, s] of airSamples.entries()) {
+  const positions = (svg: string) => [...svg.matchAll(/<g transform="translate\((\d+) 0\)">\s*(?:<g transform="scale\(1.75 1\)">)?<circle cx="-25"/g)].map(m => Number(m[1]));
+  const start = [i % 2 ? 325 : 95, i >= 2 ? 95 : 325];
+  const track = [...start, 210, 210, ...start.map(x => 420 - x)];
+  const stills = [0, 1, 2].map(stillAtSec => clinicalScene.renderSvg(s, { stillAtSec }));
+  assert.deepEqual(stills.flatMap(positions), track);
+  assert.doesNotMatch(stills.join(""), /<animate/);
+  for (const bilingual of [false, true]) {
+    assert.deepEqual(positions(clinicalScene.picture(s).storyboard!(bilingual)), track);
+  }
+  assert.equal(clinicalScene.renderSvg(s).match(/<animateTransform/g)?.length, 2);
+}
+
 // All six carrier locations: bare learner imports, old/new envelopes,
 // round trips and strict repository validation. Unknown kinds stay rejected.
 const original = JSON.parse(readFileSync("banks/visual-canonical.json", "utf8")).questions[0];
@@ -306,7 +334,9 @@ for (const q of contexts({ kind: "unknown_picture" }, {})) {
 const specimens: QuestionVisual[] = [drains[0], on, ...setups, ...equipmentPairs.flat(), positions[0],
   { ...comparisonStrip, lead: "II" }, { ...comparisonStrip, stOffsetMv: 0 },
   { ...comparisonStrip, lead: "II", tWave: "peaked" }, { ...comparisonStrip, tWave: "flat_with_u" }];
-for (const visual of specimens) {
+checkRegistered(clinicalScene);
+for (const visual of [...specimens, ...clinicalScene.fixtures.valid]) {
+  const floor = visual.kind === "clinical_scene" ? "2.3" : "2.2";
   const { kind, caption, ...fields } = visual;
   const expected: Record<string, unknown> = { ...fields };
   delete expected.durationSec;
@@ -321,15 +351,24 @@ for (const visual of specimens) {
     const { records, summary } = upload([q]);
     assert.equal(records.length, 1, JSON.stringify(summary.skipped));
     const bank = toExportEnvelope([records[0].question]);
-    assert.equal(bank.meta?.schemaVersion, "2.2");
+    assert.equal(bank.meta?.schemaVersion, floor);
     const strict = validateBankObject(bank, { rejectUnknownKeys: true });
     assert(strict.ok, JSON.stringify(strict));
     assert.equal(upload(bank).records.length, 1);
-    for (const version of supportedSchemaVersions.filter(v => v !== "2.2")) {
-      const old: unknown = { meta: { ...bank.meta, schemaVersion: version }, questions: [q] };
-      const result = validateBankObject(old);
-      assert(!result.ok && result.reasons.some(r => r.includes("visual requires meta.schemaVersion 2.2")));
-      assert.equal(upload(old).records.length, 0);
+    for (const version of supportedSchemaVersions) {
+      const candidate = { meta: { ...bank.meta, schemaVersion: version }, questions: [q] };
+      const result = validateBankObject(candidate, { rejectUnknownKeys: true });
+      const imported = upload(candidate);
+      if (schemaVersionAtLeast(version, floor)) {
+        assert(result.ok, JSON.stringify(result));
+        assert.deepEqual(imported.records.map(r => r.question), [q]);
+        assert.deepEqual(toExportEnvelope(imported.records.map(r => r.question)), bank);
+      } else {
+        const message = `visual requires meta.schemaVersion ${floor}`;
+        assert(!result.ok && result.reasons.some(r => r.includes(message)));
+        assert.equal(imported.records.length, 0);
+        assert.deepEqual(imported.summary.skipped[0].reasons, [message]);
+      }
     }
   }
 }

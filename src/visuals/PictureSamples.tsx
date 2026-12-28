@@ -4,6 +4,7 @@ import type { LanguageMode, QuestionVisual } from "../types";
 import { VisualStimulus } from "./VisualStimulus";
 import { drains } from "./kinds/chest_drain";
 import { equipmentPairs, setups } from "./kinds/equipment_setup";
+import { mealSamples, airSamples, rulerSamples } from "./kinds/clinical_scene";
 import { positions } from "./kinds/fundal_position";
 import type { RhythmStripVisual } from "./kinds/rhythmStrip";
 
@@ -30,6 +31,15 @@ const groups: { name: string; zh: string; note: string; translation: string; pic
   },
   {
     name: "Fundus", zh: "宫底", note: "Front view · Centimeters", translation: "正面图 · 单位为厘米", pictures: positions,
+  },
+  {
+    name: "Breakfast", zh: "早餐", note: "Tray and star sheet", translation: "餐盘和练习纸", pictures: mealSamples,
+  },
+  {
+    name: "Doorways", zh: "病房门口", note: "Closed doors · Gaps enlarged", translation: "房门关闭 · 门缝已放大", pictures: airSamples,
+  },
+  {
+    name: "Forearm", zh: "前臂", note: "Inner forearm · Millimeters", translation: "前臂内侧 · 毫米", pictures: rulerSamples,
   },
 ];
 

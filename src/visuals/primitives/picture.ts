@@ -40,7 +40,7 @@ export function checkPicture(question: unknown, cues: Record<string, unknown>): 
 export const ink = "#193b50";
 export const edge = "#456579";
 
-export function drawing(kind: "equipment_setup" | "fundal_position", width: number, height: number, description: Description, content: string) {
+export function drawing(kind: "equipment_setup" | "fundal_position" | "clinical_scene", width: number, height: number, description: Description, content: string) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" data-kind="${kind}" role="img" lang="en" aria-label="${escapeXml(description.en)}" fill="${ink}" font-family="system-ui, sans-serif">
     ${content}
   </svg>`;
