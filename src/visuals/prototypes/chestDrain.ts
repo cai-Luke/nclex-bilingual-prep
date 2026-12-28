@@ -42,8 +42,8 @@ function validate(spec: ChestDrain): VisualError[] {
 const observations: Record<Behavior, [string, string]> = {
   still: ["The water stays level with no bubbles.", "水面不动，没有气泡。"],
   tidaling: ["The water in the narrow tube rises and falls every four seconds. No bubbles appear.", "细管内的水柱每四秒起伏一次，没有气泡。"],
-  intermittent_bubbling: ["Groups of bubbles rise, with clear gaps between groups.", "一串串气泡上升，两串之间有一段时间没有气泡。"],
-  continuous_bubbling: ["Bubbles rise one after another without a break.", "气泡接连不断地上升。"],
+  intermittent_bubbling: ["The narrow tube clears down to its tip. Groups of bubbles rise, with clear gaps as water returns to the tube.", "细管内的水柱降至管口，一串串气泡上升。间歇期看不到气泡，水又回到细管内。"],
+  continuous_bubbling: ["The narrow tube is clear to its tip. Bubbles rise one after another without a break.", "细管内的水柱降至管口，气泡接连不断地上升。"],
 };
 
 export function describeDrain(s: ChestDrain) {
@@ -98,6 +98,26 @@ function water(x: number, width: number, y: number, excursion: number, time?: nu
 
 const sealStep = 29;
 
+// Air displaces water down to the submerged opening before escaping.
+// See RN.org, Chest Drainage Systems, figure 17. For bursts, clear by
+// 0.4 s (first bubble) and refill only after the final release at 1.6 s.
+function inlet(y: number, behavior: Behavior, time?: number) {
+  if (behavior === "continuous_bubbling") return "";
+  if (behavior !== "intermittent_bubbling") {
+    return water(15, 22, y, behavior === "tidaling" ? -sealStep : 0, time);
+  }
+  const t = (time ?? 0) % cycle;
+  const fraction = Math.max(0, Math.min(1, t / 0.4, (2.8 - t) / 1.2));
+  const top = y + fraction * (zero - y);
+  const motion = time === undefined
+    ? `<animateTransform attributeName="transform" type="translate" dur="${cycle}s" repeatCount="indefinite" values="0 ${fmt(y)};0 ${zero};0 ${zero};0 ${fmt(y)};0 ${fmt(y)}" keyTimes="0;0.1;0.4;0.7;1"/>`
+    : "";
+  return `<g transform="translate(0 ${fmt(top)})">${motion}
+    <rect x="15" width="22" height="162" fill="#6cc7f5"/>
+    <path d="M15 0h22" stroke="#085f9a" stroke-width="3"/>
+  </g>`;
+}
+
 function waterSeal(spec: ChestDrain, time?: number) {
   const y = zero - spec.waterSealCm * sealStep;
   const swing = spec.waterSealBehavior === "tidaling" ? sealStep : 0;
@@ -106,7 +126,7 @@ function waterSeal(spec: ChestDrain, time?: number) {
   // depth scale is the submerged end of the tube, not the chamber floor.
   return `${water(0, 132, y, swing / 5, time)}
     <path d="M15 0h22V146H15Z" fill="#eef8fc"/>
-    ${water(15, 22, y, -swing, time)}
+    ${inlet(y, spec.waterSealBehavior, time)}
     <path d="M15 0V146M37 0V146" stroke="#395c74" stroke-width="3"/>
     <path d="M20 0V144" stroke="white" stroke-width="3" opacity=".75"/>
     ${intermittent || spec.waterSealBehavior === "continuous_bubbling" ? bubbles(y, intermittent, time) : ""}`;
@@ -144,7 +164,7 @@ function collection(ml: number) {
 
 type DrainOptions = RenderOptions & { bilingual?: boolean; stillAtSec?: number };
 
-function renderSvg(s: ChestDrain, { bilingual = true, stillAtSec }: DrainOptions = {}) {
+function renderSvg(s: ChestDrain, { bilingual = false, stillAtSec }: DrainOptions = {}) {
   const description = describeDrain(s);
   const chamber = (x: number, title: string, zh: string, interior: string) =>
     `<g transform="translate(${x} 51)">
@@ -161,7 +181,7 @@ function renderSvg(s: ChestDrain, { bilingual = true, stillAtSec }: DrainOptions
       </svg>
     </g>`;
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 456 292" data-kind="chest_drain" role="img" aria-label="${escapeXml(description.en + (bilingual ? " " + description.zh : ""))}" font-family="system-ui, sans-serif">
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 456 292" data-kind="chest_drain" role="img" lang="en" aria-label="${escapeXml(description.en)}" font-family="system-ui, sans-serif">
     <g stroke="#38576d" stroke-linejoin="round" fill="#c0d8e6">
       <path d="M159 44V24Q159 10 174 10H282Q297 10 297 24V44H284V27Q284 23 279 23H177Q172 23 172 27V44Z" stroke-width="2.5"/>
       <path d="M38 44V26H60V44M99 44V21H116V44" stroke-width="2.5"/>

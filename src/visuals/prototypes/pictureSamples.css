@@ -90,14 +90,14 @@
   color-scheme: light;
 }
 
-.sample-art > svg,
+.sample-image > svg,
 .sample-frames > svg {
   display: block;
   width: 100%;
   margin: auto;
 }
 
-.sample-art > svg[data-kind="equipment_setup"] {
+.sample-image > svg[data-kind="equipment_setup"] {
   max-width: 25rem;
 }
 
@@ -132,7 +132,7 @@
 }
 
 @container (width < 34rem) {
-  .sample-pan:not(:has(+ .sample-art > [data-kind="equipment_setup"])) {
+  .sample-pan:not(:has(+ .sample-art .sample-image > [data-kind="equipment_setup"])) {
     display: block;
   }
 }
@@ -147,11 +147,11 @@
   overflow-x: auto;
 }
 
-.visual-focus-body .sample-art > svg {
+.visual-focus-body .sample-image > svg {
   min-width: 34rem;
 }
 
-.visual-focus-body .sample-art > svg[data-kind="equipment_setup"] {
+.visual-focus-body .sample-image > svg[data-kind="equipment_setup"] {
   min-width: 30rem;
   max-width: 35rem;
 }
@@ -188,4 +188,9 @@
   .picture-sample button {
     padding-inline: 0.45rem;
   }
+}
+
+.visual-focus-body .sample-art:focus-visible {
+  outline: 3px solid #125a96;
+  outline-offset: -4px;
 }

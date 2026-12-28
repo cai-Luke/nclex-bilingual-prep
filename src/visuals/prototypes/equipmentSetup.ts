@@ -113,7 +113,7 @@ function bag(x: number, top: number, primary: boolean, bilingual: boolean) {
   </g>`;
 }
 
-function renderSvg(s: EquipmentSetup, { bilingual = true }: RenderOptions & { bilingual?: boolean } = {}) {
+function renderSvg(s: EquipmentSetup, { bilingual = false }: RenderOptions & { bilingual?: boolean } = {}) {
   const primaryTop = s.secondaryHeight === "higher" ? 164 : 30;
   const secondaryTop = s.secondaryHeight === "lower" ? 164 : 30;
   const description = describeSetup(s);
@@ -122,7 +122,7 @@ function renderSvg(s: EquipmentSetup, { bilingual = true }: RenderOptions & { bi
       <text y="${bilingual ? -3 : 5}">${en}</text>
       ${bilingual ? `<text y="16" lang="zh-Hans">${zh}</text>` : ""}
     </g>`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 432 666" data-kind="equipment_setup" role="img" aria-label="${escapeXml(description.en + (bilingual ? " " + description.zh : ""))}" fill="${ink}" font-family="system-ui, sans-serif">
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 432 666" data-kind="equipment_setup" role="img" lang="en" aria-label="${escapeXml(description.en)}" fill="${ink}" font-family="system-ui, sans-serif">
     <path d="M218 14V666M88 14H344" fill="none" stroke="#8ba2b0" stroke-width="12" stroke-linecap="round"/>
     <path d="M216 16V666M88 12H344" fill="none" stroke="#d9e4eb" stroke-width="5" stroke-linecap="round"/>
     ${tube(`M114 ${primaryTop + 189}V653`)}

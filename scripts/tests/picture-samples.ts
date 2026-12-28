@@ -47,7 +47,7 @@ for (const [i, s] of drains.entries()) {
   const [left, middle, right] = wells(s);
   assert.equal(left, control);
   assert.equal(right, collection);
-  assert.equal(middle.includes("<animateTransform"), i === 1);
+  assert.equal(middle.includes("<animateTransform"), i === 1 || i === 2);
   assert.equal(middle.includes("<circle"), i >= 2);
   const { en, zh } = describeDrain(s);
   assert.match(zh, /水封室/);
@@ -66,9 +66,23 @@ for (const [i, s] of drains.entries()) {
   assert.deepEqual(frames.map(f => f.includes("<circle")), i === 2
     ? [false, true, true, false, false] : Array(5).fill(i === 3));
   if (i === 0) assert.equal(new Set(frames).size, 1);
+  if (i === 2) {
+    // At first release the tube is clear to its end, refilling only in the gap.
+    const levels = [0, 0.4, 1, 1.6, 2.2, 2.8, 3.5].map(stillAtSec =>
+      Number([...chestDrain.renderSvg(s, { stillAtSec }).matchAll(/translate\(0 ([\d.]+)\)/g)][1][1]));
+    assert.deepEqual(levels, [88, 146, 146, 146, 117, 88, 88]);
+  }
+  if (i === 3) assert(!middle.includes('x="15" width="22"'));
   if (i === 1) {
     assert.deepEqual(frames.map(f => Number([...f.matchAll(/translate\(0 ([\d.]+)\)/g)][1][1])), [88, 73.5, 59, 73.5, 88]);
   }
+}
+
+for (const [module, s] of [[chestDrain, drains[0]], [equipmentSetup, setups[0]]] as const) {
+  assert.doesNotMatch(module.renderSvg(s as never), /\p{Script=Han}/u);
+  const svg = module.renderSvg(s as never, { bilingual: true });
+  assert.match(svg, /lang="zh-Hans"/);
+  assert.doesNotMatch(svg, /aria-label="[^"]*\p{Script=Han}/u);
 }
 
 // Measure hang points and actual liquid surfaces. The primary clamp is

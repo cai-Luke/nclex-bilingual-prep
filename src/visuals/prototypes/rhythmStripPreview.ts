@@ -80,10 +80,10 @@ export const comparisonStrip: RhythmStripVisual = { kind: "rhythm_strip", rhythm
 export const stripOptions = [{ lead: "II", stOffsetMv: 0.2 }, { lead: "II", stOffsetMv: 0 }] satisfies StripOptions[];
 
 // Describe the drawn geometry, without naming a finding or assigning a cause.
-export function describeComparison({ lead, stOffsetMv }: Required<StripOptions>, bilingual: boolean) {
+export function describeComparison({ lead, stOffsetMv }: Required<StripOptions>) {
   const boxes = fmt(Math.abs(stOffsetMv) * ECG_SCALE.gainMmPerMv / ECG_SCALE.smallBoxMm);
   const relative = stOffsetMv === 0 ? "level with" : `${boxes} small squares ${stOffsetMv > 0 ? "above" : "below"}`;
   const position = stOffsetMv === 0 ? "与两次心搏之间的基线齐平" : `比两次心搏之间的基线${stOffsetMv > 0 ? "高" : "低"} ${boxes} 小格`;
   const en = `Lead ${lead}. After each narrow spike, a short flat section lies ${relative} the line between beats. A rounded wave follows.`;
-  return bilingual ? `${en} ${lead} 导联。每个窄尖波后有一小段水平线，${position}，随后是一个圆钝的波。` : en;
+  return { en, zh: `${lead} 导联。每个窄尖波后有一小段水平线，${position}，随后是一个圆钝的波。` };
 }

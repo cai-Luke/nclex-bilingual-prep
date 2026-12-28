@@ -19,7 +19,7 @@ const activate = (target, width) => {
   return engine === "webkit" ? target.press("Enter") : target.click();
 };
 const focused = locator => locator.evaluate(el => el === document.activeElement);
-const motion = card => button(card, /Play \/ 播放|Pause \/ 暂停/);
+const motion = card => button(card, /^(Play|Pause)/);
 
 // Observe the water and bubbles themselves. An outer SVG can report
 // animationsPaused() while a nested chamber continues playing.
@@ -66,7 +66,18 @@ async function preview(url, width, theme, language, reduced) {
     const errors = [];
     page.on("pageerror", e => errors.push(e.message));
     page.on("requestfailed", r => console.warn("Resource failed:", r.url(), r.failure()?.errorText));
-    await page.goto(`${url}?dev=1`);
+    // Hold the real startup check until playback has started. Its new-build
+    // banner re-renders App, PreviewLab and the samples with unchanged props.
+    const forceParent = url.startsWith("http") && !reduced;
+    let release;
+    if (forceParent) {
+      const ready = new Promise(resolve => { release = resolve; });
+      await page.route("**/build-info.json?*", async route => {
+        await ready;
+        await route.fulfill({ json: { buildId: "browser-test", builtAt: "2026-12-01T12:00:00.000Z" } });
+      });
+    }
+    await page.goto(`${url}?dev=1`, { waitUntil: "domcontentloaded" });
     assert.equal(await page.evaluate(() => location.search), "?dev=1");
     await activate(button(page, /^Settings$/), width);
     await page.getByLabel("Theme").selectOption(theme);
@@ -75,7 +86,7 @@ async function preview(url, width, theme, language, reduced) {
     await activate(button(page, "Picture samples"), width);
     const lab = page.locator(".picture-samples");
     const cards = lab.locator(".picture-sample");
-    const art = lab.locator(".sample-art > svg");
+    const art = lab.locator(".sample-image > svg");
     const checkLayout = async count => {
       assert.equal(await art.count(), count);
       assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), theme);
@@ -88,12 +99,63 @@ async function preview(url, width, theme, language, reduced) {
     assert.equal(await lab.locator(".sample-art animate, .sample-art animateTransform").count() === 0, reduced);
     for (const img of await art.all()) {
       const label = await img.getAttribute("aria-label");
-      assert.equal(label.includes("水封室"), language === "always");
+      assert(!/\p{Script=Han}/u.test(label));
+      assert.equal(await img.locator('text[lang="zh-Hans"]').count(), language === "always" ? 3 : 0);
       assert(!/tidaling|bubbling|air leak|漏气|堵塞/i.test(label));
     }
 
     const card = cards.nth(1);
     const bubbles = cards.nth(3);
+    const spoken = card.locator('.sample-picture > [lang="zh-Hans"]');
+    assert.equal(await spoken.count(), language === "always" ? 1 : 0);
+    if (language === "on-tap") {
+      await activate(button(card, "中文"), width);
+      assert.match(await spoken.textContent(), /水封室/);
+      assert.equal(await card.locator('.sample-image text[lang="zh-Hans"]').count(), 3);
+      assert.equal(await bubbles.locator('.sample-image text[lang="zh-Hans"]').count(), 0);
+    }
+    assert.equal((await card.ariaSnapshot()).includes("水封室"), language !== "off");
+    const clock = item => item.locator(".sample-image > svg").evaluate(el => el.getCurrentTime());
+    const continues = async (item, action) => {
+      const elapsed = await clock(item);
+      const started = Date.now();
+      await action();
+      await frame(item);
+      const after = await clock(item);
+      assert(after >= elapsed - 0.08 && after <= elapsed + (Date.now() - started) / 1000 + 0.12,
+        `SVG clock jumped ${elapsed} → ${after}`);
+    };
+    if (forceParent) {
+      await page.waitForTimeout(460);
+      const node = await card.locator(".sample-image > svg").elementHandle();
+      await continues(card, async () => {
+        release();
+        await page.locator(".app-update-banner").waitFor();
+      });
+      assert(await node.evaluate(el => el.isConnected), "Parent render replaced a playing SVG");
+    }
+    if (!reduced) {
+      await page.waitForTimeout(520);
+      const modal = page.locator("dialog.visual-focus-dialog");
+      await continues(card, async () => {
+        await button(card, /Enlarge/).press("Enter");
+        await modal.waitFor();
+      });
+      assert.equal(await page.evaluate(() => document.body.style.overflow), "hidden");
+      await page.waitForTimeout(180);
+      await continues(card, async () => {
+        await button(modal, /Close/).press("Enter");
+        await modal.waitFor({ state: "detached" });
+      });
+      const then = await clock(card);
+      await motion(card).press("Space");
+      const paused = await frame(card);
+      await page.waitForTimeout(300);
+      assert.deepEqual(await frame(card), paused);
+      await motion(card).press("Space");
+      const now = await clock(card);
+      assert(then > 0.3 && Math.abs(now - then) < 0.25, `Pause lost time ${then} → ${now}`);
+    }
     const start = [await frame(card), await frame(bubbles)];
     await page.waitForTimeout(240);
     for (const [i, item] of [card, bubbles].entries()) {
@@ -102,10 +164,10 @@ async function preview(url, width, theme, language, reduced) {
         assert.notDeepEqual(await frame(item), start[i]);
         await motion(item).press("Space");
       }
-      assert(await button(item, /Play \/ 播放/).isVisible());
+      assert(await button(item, /^Play/).isVisible());
       const still = await frame(item);
       const enlarge = button(item, /Enlarge/);
-      const before = await item.locator(".sample-art > svg").boundingBox();
+      const before = await item.locator(".sample-image > svg").boundingBox();
       await enlarge.press("Enter");
       // Wait for React to unmount the node. Native close hides the role
       // before the subsequent close event restores the inline picture.
@@ -113,17 +175,24 @@ async function preview(url, width, theme, language, reduced) {
       await modal.waitFor();
       const close = button(modal, /Close/);
       assert(await focused(close));
-      assert((await modal.locator(".sample-art > svg").boundingBox()).width > before.width);
+      assert((await modal.locator(".sample-image > svg").boundingBox()).width > before.width);
       assert.equal(await modal.locator(".sample-frames text").count(), 5);
       assert.equal(await modal.locator(".sample-pan").isVisible(), width === 390);
       assert.equal(await modal.locator("animate, animateTransform").count(), 0);
+      const pan = modal.getByRole("region", { name: /detail/ });
+      await pan.focus();
+      assert(await focused(pan));
+      assert(await pan.evaluate(el => {
+        const css = getComputedStyle(el);
+        return parseFloat(css.outlineWidth) >= 2 && parseFloat(css.outlineOffset) < 0;
+      }));
       await page.waitForTimeout(120);
       assert.deepEqual(await frame(item), still);
       await page.keyboard.press("Escape");
       await modal.waitFor({ state: "detached" });
       assert(await focused(enlarge));
       assert.deepEqual(await frame(item), still);
-      assert(await button(item, /Play \/ 播放/).isVisible());
+      assert(await button(item, /^Play/).isVisible());
 
       // A change made inside the dialog must also survive a button close.
       await enlarge.press("Enter");
@@ -132,7 +201,7 @@ async function preview(url, width, theme, language, reduced) {
       await page.keyboard.press(engine === "webkit" && process.platform === "darwin" ? "Alt+Shift+Tab" : "Shift+Tab");
       assert(await focused(motion(modal)));
       await page.keyboard.press("Enter");
-      await button(modal, /Pause \/ 暂停/).waitFor();
+      await button(modal, /^Pause/).waitFor();
       await close.press("Enter");
       await modal.waitFor({ state: "detached" });
       assert(await focused(enlarge));
@@ -142,11 +211,22 @@ async function preview(url, width, theme, language, reduced) {
     }
 
     await activate(button(lab, /IV setup/), width);
+    await button(cards.first(), /Enlarge/).press("Enter");
+    await page.locator("dialog[open]").waitFor();
+    assert(await page.evaluate(() => {
+      window.dispatchEvent(new Event("beforeprint"));
+      return !document.querySelector("dialog[open]") && document.body.style.overflow !== "hidden";
+    }));
     await checkLayout(2);
     for (const [i, img] of (await art.all()).entries()) {
       const label = await img.getAttribute("aria-label");
       assert(label.includes(i ? "higher than" : "lower than"));
-      assert.equal(label.includes("副袋"), language === "always");
+      assert(!/\p{Script=Han}/u.test(label));
+      assert.equal((await cards.nth(i).ariaSnapshot()).includes("副袋"), language === "always");
+      if (language === "on-tap") {
+        await activate(button(cards.nth(i), "中文"), width);
+        assert.match(await cards.nth(i).ariaSnapshot(), /副袋/);
+      }
       assert(!/wrong|incorrect|error|错误|应该/i.test(label));
     }
     await activate(button(lab, /ECG/), width);
@@ -162,7 +242,7 @@ async function preview(url, width, theme, language, reduced) {
 
 try {
   for (const url of urls) for (const width of [390, 1280]) {
-    for (const theme of ["light", "dark"]) for (const language of ["off", "always"]) {
+    for (const theme of ["light", "dark"]) for (const language of ["off", "on-tap", "always"]) {
       for (const reduced of [false, true]) await preview(url, width, theme, language, reduced);
     }
     await freshStudy(url, width);
