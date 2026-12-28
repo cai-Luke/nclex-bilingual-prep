@@ -109,6 +109,7 @@ async function preview(url, width, theme, language, reduced) {
     };
     await checkLayout(6);
     assert.equal(await lab.locator("[role=img] button").count(), 0);
+    assert.equal(await lab.getByRole("img").count(), 6, "One spoken image per drain");
     assert.equal(await lab.locator(".sample-frames").count(), reduced ? 6 : 0);
     assert.equal(await lab.locator(".sample-art animate, .sample-art animateTransform").count() === 0, reduced);
     for (const img of await art.all()) {

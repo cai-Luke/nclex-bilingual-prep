@@ -143,6 +143,39 @@
   }
 }
 
+/* The picture questions have two response columns. Keep both choices
+   beside their row even in the phone layout and the narrower split pane. */
+.question-card:has(.picture-sample) .matrix-table:has(thead th:nth-child(3):last-child) {
+  min-width: 20rem;
+  table-layout: fixed;
+}
+
+.question-card:has(.picture-sample) .matrix-table:has(thead th:nth-child(3):last-child) thead th:first-child {
+  width: 48%;
+}
+
+.question-card:has(.picture-sample) .matrix-table :is(th, td) {
+  padding: 0.6rem 0.35rem;
+  overflow-wrap: anywhere;
+  vertical-align: middle;
+}
+
+@media (max-width: 480px) {
+  .question-card:has(.picture-sample) .matrix-table .bilingual-text {
+    font-size: calc(0.9rem * var(--font-scale));
+  }
+}
+
+.question-card:has(.picture-sample) .matrix-table td button {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  max-width: 100%;
+}
+
+.question-card:has(.picture-sample) .matrix-table td button[aria-disabled="true"] small {
+  white-space: normal;
+}
+
 .picture-caption {
   text-align: center;
   margin: 0.5rem;

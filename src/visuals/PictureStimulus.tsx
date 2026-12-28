@@ -129,8 +129,11 @@ export function PictureStimulus({
       )}
       <div className="sample-art" tabIndex={expanded ? 0 : undefined}
         role={expanded ? "region" : undefined} aria-label={expanded ? `${name} detail` : undefined}>
-        <div className="sample-image" role="img" lang="en" aria-label={description.en}
-          dangerouslySetInnerHTML={markup} />
+        <div role="img" lang="en" aria-label={description.en}>
+          {/* The SVG has its own fallback label when used standalone. Avoid
+              reading that image and its individual labels a second time. */}
+          <div className="sample-image" aria-hidden="true" dangerouslySetInnerHTML={markup} />
+        </div>
       </div>
       {/* An aria-label cannot mark a change of language. Keep the translation
           in the reading order outside the atomic image, with its own lang. */}
