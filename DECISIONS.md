@@ -98,6 +98,7 @@ retains the recorded statuses of those entries.
 | P5 | P | ACTIVE | BINDING | Generated is not reviewed |
 | P5 | P | ACTIVE | AUTHORIZING | Narrowing: named-model restrictions are lane policy |
 | P6 | P | ACTIVE | BINDING | Visuals are deterministic, curated imagery has a separate lane |
+| P6 | P | ACTIVE | AUTHORIZING | Application: motion and equipment drawings |
 | P7 | P | ACTIVE | ADVISORY | Precision over volume |
 | P8 | P | ACTIVE | BINDING | Clinical truth is authored upstream and read-only downstream |
 | P10 | P | ACTIVE | BINDING | Study sessions mirror the exam distribution |
@@ -161,7 +162,7 @@ retains the recorded statuses of those entries.
 | — | T | PARKED | ADVISORY | Exam-condition test and adaptive modes |
 | — | T | REVISIT | ADVISORY | Unresolved vital sanity bounds |
 
-**Declared total:** 70 entry blocks.
+**Declared total:** 71 entry blocks.
 
 ## 4. Governing principles
 
@@ -267,6 +268,17 @@ remains load-bearing: a visual whose removal leaves the answer unchanged is deco
 - **Status:** ACTIVE
 - **Force:** BINDING
 - **Date:** 2026-07-14
+
+#### P6 — Application: motion and equipment drawings
+
+Luke approved deterministic animation when motion is the cue and equipment drawings when the
+learner must read the setup from the picture. P6 still requires every question stimulus to be
+necessary to answer the question and prohibits AI-generated clinical images.
+
+- **Kind:** P
+- **Status:** ACTIVE
+- **Force:** AUTHORIZING
+- **Date:** 2026-12-27
 
 ### P7 — Precision over volume
 

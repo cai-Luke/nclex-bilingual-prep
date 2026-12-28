@@ -1,3 +1,4 @@
+import { escapeXml } from "../primitives/escapeXml";
 import { mulberry32, type Rng } from "../primitives/prng";
 import { fmt, mvToPx, pxPerMv, pxPerSec, renderGrid, secondsToPx } from "../primitives/graphPaper";
 import { registerVisual, type VisualError, type VisualKindModule } from "../registry";
@@ -420,33 +421,52 @@ const renderCalibrationPulse = (x: number, baselineY: number) => {
   return `<path d="M ${fmt(x)} ${fmt(baselineY)} h ${fmt(foot)} v ${fmt(-mvToPx(1))} h ${fmt(width)} v ${fmt(mvToPx(1))} h ${fmt(foot)}" fill="none" stroke="#263238" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-calibration-mv="1" data-calibration-sec="0.2" data-calibration-top-y="${fmt(topY)}"/>`;
 };
 
-export const renderRhythmStripSvg = (input: RhythmStripVisual): string => {
-  const spec = normalizeSpec(input);
-  const { rng, rngValues } = buildRenderContext(spec);
-  const leftPadding = spec.calibrationPulse ? 72 : 18;
+export const limbLeads = ["I", "II", "III"] as const;
+export type LimbLead = (typeof limbLeads)[number];
+
+// The developer preview can supply a trace on the same calibrated paper.
+// Neither the optional label nor the trace builder is a bank field.
+export const drawRhythmStrip = (
+  spec: RhythmStripVisual,
+  drawTrace: (plot: (timeSec: number, mv: number) => void) => void,
+  lead?: LimbLead,
+) => {
+  const { calibrationPulse, durationSec, rhythm } = normalizeSpec(spec);
+  const leftPadding = calibrationPulse ? 72 : 18;
   const rightPadding = 18;
   const topPadding = 18;
   const traceHeight = 150;
-  const width = leftPadding + secondsToPx(spec.durationSec) + rightPadding;
+  const width = leftPadding + secondsToPx(durationSec) + rightPadding;
   const height = topPadding * 2 + traceHeight;
   const baselineY = topPadding + traceHeight / 2;
-  const beats = composeRenderBeats(spec, rng);
-  const sampleStepSec = 0.004;
   const points: string[] = [];
-
-  for (let timeSec = 0; timeSec <= spec.durationSec + sampleStepSec / 2; timeSec += sampleStepSec) {
-    const mv = traceMvAt(timeSec, spec, rngValues, beats);
+  drawTrace((timeSec, mv) => {
     const x = leftPadding + secondsToPx(timeSec);
     const y = baselineY - mvToPx(clamp(mv, -1.4, 1.7));
     points.push(`${fmt(x)},${fmt(y)}`);
-  }
+  });
 
   const grid = renderGrid(width, height);
-  const calibration = spec.calibrationPulse ? renderCalibrationPulse(18, baselineY) : "";
+  const calibration = calibrationPulse ? renderCalibrationPulse(18, baselineY) : "";
+  const label = lead ? `<text x="18" y="23" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#1f2933">${escapeXml(lead)}</text>` : "";
   const trace = `<polyline points="${points.join(" ")}" fill="none" stroke="#1f2933" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`;
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${fmt(width)} ${fmt(height)}" role="img" aria-label="ECG rhythm strip" data-kind="rhythm_strip" data-rhythm="${spec.rhythm}" data-duration-sec="${fmt(spec.durationSec)}" data-px-per-sec="${fmt(pxPerSec)}" data-px-per-mv="${fmt(pxPerMv)}">${grid}${calibration}${trace}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${fmt(width)} ${fmt(height)}" role="img" aria-label="ECG rhythm strip${lead ? `, lead ${escapeXml(lead)}` : ""}" data-kind="rhythm_strip" data-rhythm="${rhythm}" data-duration-sec="${fmt(durationSec)}" data-px-per-sec="${fmt(pxPerSec)}" data-px-per-mv="${fmt(pxPerMv)}">${grid}${label}${calibration}${trace}</svg>`;
 };
+
+export const renderLabelledRhythmStrip = (input: RhythmStripVisual, lead?: LimbLead): string => {
+  const spec = normalizeSpec(input);
+  const { rng, rngValues } = buildRenderContext(spec);
+  const beats = composeRenderBeats(spec, rng);
+  const sampleStepSec = 0.004;
+  return drawRhythmStrip(spec, (plot) => {
+    for (let timeSec = 0; timeSec <= spec.durationSec + sampleStepSec / 2; timeSec += sampleStepSec) {
+      plot(timeSec, traceMvAt(timeSec, spec, rngValues, beats));
+    }
+  }, lead);
+};
+
+export const renderRhythmStripSvg = (input: RhythmStripVisual): string => renderLabelledRhythmStrip(input);
 
 // ---------------------------------------------------------------------------
 // Validation (reproduces the schema doc's rhythm-strip rules verbatim)
