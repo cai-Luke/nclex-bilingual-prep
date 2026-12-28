@@ -81,9 +81,9 @@ assert.equal(
   "case_study never standalone-splits",
 );
 
-for (const kind of ["chest_drain", "equipment_setup", "fundal_position"]) {
+for (const kind of ["chest_drain", "equipment_setup", "fundal_position", "clinical_scene"]) {
   assert.equal(usesStandaloneVisualSplit(mc(kind)), true, `${kind} splits`);
 }
-assert.equal(STANDALONE_SPLIT_VISUAL_KINDS.size, 11, "exactly eleven standalone split-eligible kinds");
+assert.equal(STANDALONE_SPLIT_VISUAL_KINDS.size, 12, "exactly twelve standalone split-eligible kinds");
 
 console.log("exam layout tests passed");

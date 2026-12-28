@@ -200,6 +200,15 @@ assert.throws(() => buildOrdinaryDeltas([one], [one, firstDrain], ["chest_drain"
 assert.throws(() => buildOrdinaryDeltas([one], [one, firstDrain], ["chest_drain"],
   ["src/visuals/kinds/chest_drain.ts", "banks/visual-canonical.json"]), /ambiguous/);
 
+const scene = state("tray", { kind: "clinical_scene", bank: "gpt-canonical.json" });
+const moved = { ...scene, svgHash: "f".repeat(64) };
+const drawingFile = "src/visuals/kinds/scenes/mealTray.ts";
+assert.equal(buildOrdinaryDeltas([scene], [moved], ["clinical_scene"], [drawingFile]).changed[0].cause, "renderer");
+assert.throws(() => buildOrdinaryDeltas([scene], [moved], ["clinical_scene"],
+  ["src/visuals/kinds/equipment/bed.ts"]), /cannot derive cause/);
+assert.throws(() => buildOrdinaryDeltas([], [scene], ["clinical_scene"], [drawingFile, "banks/gpt-canonical.json"]),
+  /ambiguous/);
+
 const changed = state("one", { svgHash: "b".repeat(64) });
 assert.throws(
   () => buildOrdinaryDeltas([one], [changed], [], ["banks/visual-canonical.json"]),

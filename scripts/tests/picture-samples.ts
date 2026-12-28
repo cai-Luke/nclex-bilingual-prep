@@ -382,6 +382,19 @@ const specimens: QuestionVisual[] = [drains[0], on, ...setups, ...equipmentPairs
   { ...comparisonStrip, lead: "II" }, { ...comparisonStrip, stOffsetMv: 0 },
   { ...comparisonStrip, lead: "II", tWave: "peaked" }, { ...comparisonStrip, tWave: "flat_with_u" }];
 checkRegistered(clinicalScene);
+// Only the doorway has a time dimension. Language labels cannot move the
+// drawn objects. Compare the artwork after excluding each label block.
+for (const s of clinicalScene.fixtures.valid) {
+  const art = (bilingual: boolean) => clinicalScene.renderSvg(s, { bilingual })
+    .replace(/<text\b[^>]*>[^<]*<\/text>/g, "").replace(/\s+/g, " ");
+  assert.equal(art(true), art(false));
+  assert.equal(art(false).includes("<animate"), s.scene === "room_airflow");
+  assert.equal(Boolean(clinicalScene.picture(s).storyboard), s.scene === "room_airflow");
+  for (const field of ["x", "y", "svg", "coordinates", "markup"]) {
+    assert(clinicalScene.validate({ ...s, [field]: "<svg/>" }).some(e => e.code === "foreign_field"));
+  }
+}
+
 const newPictures = [...clinicalScene.fixtures.valid, ...burnSamples, ...monitorSamples, ...glucoseSamples];
 for (const visual of [...specimens, ...newPictures]) {
   const floor = specimens.includes(visual) ? "2.2" : "2.3";

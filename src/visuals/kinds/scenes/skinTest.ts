@@ -21,8 +21,8 @@ export function drawSkinTest(s: SkinTest, bilingual: boolean) {
     </g>`).join("");
   const mark = (mm: number) => `<path d="M${x(mm)} 138V194" stroke="#223972" stroke-width="5" stroke-linecap="round"/>`;
   return drawing("clinical_scene", 420, 313, describeSkinTest(s), `
-    <path d="M86 -3Q108 10 85 39C53 77 25 166 13 317H407C395 166 367 77 335 39Q312 10 334 -3" fill="#eabe99" stroke="#9c7159" stroke-width="3"/>
-    <path d="M92 24Q204 43 324 24M128 42Q198 53 258 46" fill="none" stroke="#b27e61" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M43 -3Q55 16 49 49C36 124 19 198 9 317H411C401 163 387 84 370 35Q363 11 364 -3" fill="#eabe99" stroke="#9c7159" stroke-width="3"/>
+    <path d="M52 19Q175 46 353 20M105 43Q201 58 251 46" fill="none" stroke="#b27e61" stroke-width="2.5" stroke-linecap="round"/>
     <g transform="translate(210 174) scale(${s.rednessMm * 6} 93)" fill="#c9414a">
       <ellipse rx="1" ry="1" opacity=".38"/>
       <ellipse rx=".95" ry=".92" opacity=".18"/>

@@ -389,6 +389,7 @@ const rendererChangedForKind = (kind: string, changedFiles: Set<string>): boolea
   if (kind === "rhythm_strip") return changedFiles.has("src/visuals/kinds/rhythmStrip.ts") ||
     changedFiles.has("src/visuals/kinds/repolarization.ts");
   if (changedFiles.has(`src/visuals/kinds/${kind}.ts`)) return true;
+  if (kind === "clinical_scene" && [...changedFiles].some(path => path.startsWith("src/visuals/kinds/scenes/"))) return true;
   if (kind === "equipment_setup" && [...changedFiles].some(path => path.startsWith("src/visuals/kinds/equipment/"))) return true;
   return [...changedFiles].some((path) => path.startsWith(`src/visuals/kinds/${kind}/`));
 };

@@ -88,7 +88,10 @@ export const allowedKeySets = {
       "reservoir", "flowLpm", "bagPosition", "headAngleDeg", "feedingRunning", "cuff",
     ],
     fundal_position: ["heightCm", "position"],
-    clinical_scene: ["scene", "untouchedSide", "plate", "roomA", "roomB", "markStartMm", "markEndMm", "rednessMm"],
+    clinical_scene: [
+      "scene", "untouchedSide", "plate", "roomA", "roomB", "markStartMm", "markEndMm", "rednessMm",
+      "caneHand", "firstFoot", "today", "sky", "shrimp",
+    ],
     rhythm_strip: [
       "lead",
       "stOffsetMv",

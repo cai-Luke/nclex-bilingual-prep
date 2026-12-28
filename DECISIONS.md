@@ -100,6 +100,7 @@ retains the recorded statuses of those entries.
 | P6 | P | ACTIVE | BINDING | Visuals are deterministic, curated imagery has a separate lane |
 | P6 | P | ACTIVE | AUTHORIZING | Application: motion and equipment drawings |
 | P6 | P | ACTIVE | AUTHORIZING | Application: drawn questions and fundal position |
+| P6 | P | ACTIVE | AUTHORIZING | Application: One More Look |
 | P7 | P | ACTIVE | ADVISORY | Precision over volume |
 | P8 | P | ACTIVE | BINDING | Clinical truth is authored upstream and read-only downstream |
 | P10 | P | ACTIVE | BINDING | Study sessions mirror the exam distribution |
@@ -163,7 +164,7 @@ retains the recorded statuses of those entries.
 | — | T | PARKED | ADVISORY | Exam-condition test and adaptive modes |
 | — | T | REVISIT | ADVISORY | Unresolved vital sanity bounds |
 
-**Declared total:** 72 entry blocks.
+**Declared total:** 73 entry blocks.
 
 ## 4. Governing principles
 
@@ -288,6 +289,19 @@ equipment setups, fundal positions and ECG fields. A fundal drawing may carry he
 or displacement while the text supplies firmness. For this batch only, the draft branch
 may bundle candidates before P5 review, with independent clinical review and Luke’s
 approval of the rendered questions required before merge.
+
+- **Kind:** P
+- **Status:** ACTIVE
+- **Force:** AUTHORIZING
+- **Date:** 2026-12-28
+
+#### P6 — Application: One More Look
+
+On 2026-12-28 Luke chose one draft with nine bilingual picture questions, the
+`clinical_scene` kind and schema `2.3`. The skin-test drawing permits only measurement
+between marks and excludes drawn wounds and skin diagnosis. This draft branch may
+bundle these nine candidates before P5 review, with independent clinical review
+and Luke’s approval of the rendered questions required before merge.
 
 - **Kind:** P
 - **Status:** ACTIVE

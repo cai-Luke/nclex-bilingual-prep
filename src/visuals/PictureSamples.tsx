@@ -7,7 +7,7 @@ import { equipmentPairs, setups } from "./kinds/equipment_setup";
 import { burnSamples } from "./kinds/burn_map";
 import { monitorSamples } from "./kinds/fetal_monitoring";
 import { glucoseSamples } from "./kinds/lab_trend";
-import { mealSamples, airSamples, rulerSamples } from "./kinds/clinical_scene";
+import { mealSamples, airSamples, rulerSamples, stepSamples, windowSamples, cribSamples } from "./kinds/clinical_scene";
 import { positions } from "./kinds/fundal_position";
 import type { RhythmStripVisual } from "./kinds/rhythmStrip";
 
@@ -52,6 +52,15 @@ const groups: { name: string; zh: string; note: string; translation: string; pic
   },
   {
     name: "Glucose", zh: "血糖", note: "One hour · mg/dL", translation: "一小时 · 毫克/分升", pictures: glucoseSamples,
+  },
+  {
+    name: "Walking", zh: "行走", note: "Overhead view · One sequence", translation: "俯视图 · 一组动作", pictures: stepSamples,
+  },
+  {
+    name: "Window", zh: "窗户", note: "Two days · One eye", translation: "两天 · 同一只眼睛", pictures: windowSamples,
+  },
+  {
+    name: "Crib", zh: "婴儿床", note: "Crib and shelf · Overhead view", translation: "婴儿床和置物架 · 俯视图", pictures: cribSamples,
   },
 ];
 
