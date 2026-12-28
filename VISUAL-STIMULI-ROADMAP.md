@@ -46,7 +46,11 @@ Luke’s 2026-12-28 decision in `DECISIONS.md` P6 allows deterministic chest-dra
 equipment configurations and a fundal position read from a scale and midline. The
 picture must change the answer when swapped for a different configuration. Fundal
 firmness stays in the text. Device settings screens remain covered by `device_screen`.
-See the schema for payloads and the review ledger for the status of each batch.
+For One More Look, the same decision allows six
+[clinical scenes](NCLEX-Question-Schema.md#kind-clinical_scene) and opt-in picture
+views of burn maps, fetal tracings and a glucose threshold. The skin-test task
+uses ruler marks placed after palpation. Color and tissue appearance cannot
+supply a diagnosis. See the schema for payloads and the review ledger for each batch.
 
 ## Rejected visual classes (do not build; standing rejections)
 

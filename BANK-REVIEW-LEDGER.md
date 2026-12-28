@@ -7326,3 +7326,12 @@ The evidence packet was written before the review and still describes the batch 
 - `gpt_picture_1_01` through `gpt_picture_1_18` add 18 standalone questions, bringing this bank from 797 to 815. Only its envelope moves from `2.1` to `2.2`. All prior question objects and registered pictures match `37f0308a`.
 - Raw SHA-256 `a276a683e51a4803836708b4f5e398c6fa4faa93bda8c629aa89c40766f478d0`. Promoted SHA-256 `fde2650c58557b78b3c230f72af68577906b3efc0b97419502fa5ebe83d023e4`.
 - [Bilingual packet, source passages and picture swaps](docs/evidence/picture-questions-1/README.md). Item 07 asks about delivery risk because the relative volumes cannot be inferred from the setup.
+
+## 2026-12-28 — One More Look, picture questions batch 2
+
+**Status — pending independent review.** Under [Luke’s P6 decision](DECISIONS.md#p6--application-one-more-look), these nine candidates are bundled only on the draft branch `codex/one-more-look`. Codex produced the bilingual questions and drawings and ran the mechanical checks. Claude specified the intended answers. Neon is the requested independent clinical reviewer. Luke still needs to inspect the rendered questions and decide on a merge.
+
+- `banks/banks-raw/gpt-picture-questions-2-2026-12-28.json` → `banks/gpt-canonical.json`. The temporary draft was removed after the staged and bundled audits, consolidation and this entry.
+- `gpt_picture_2_01` through `gpt_picture_2_09` take this bank from 815 to 824 standalone and case units combined. Only this envelope moves from 2.2 to 2.3. The 1,984 existing units and 210 pictures match fetched main `7d7955dd`.
+- Raw SHA-256 `a38a2f3c63be1915577b6f4dddfe69a3190aee07cbffa552da18d971084961ea`. Promoted SHA-256 `31f2bd8851a8b8272ed7f00e9f3cccce9082b66ff3c6d9850af8e1a08b68a520`.
+- [Bilingual questions, sources and swaps](docs/evidence/picture-questions-2/README.md) · [Checks](docs/evidence/picture-questions-2/checks.md)

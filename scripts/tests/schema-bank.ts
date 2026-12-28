@@ -33,10 +33,13 @@ assert.equal(schemaVersionAtLeast("1.9", "1.2"), true);
 assert.equal(schemaVersionAtLeast("1.2", "1.7"), false);
 assert.equal(schemaVersionAtLeast("2.0", "1.9"), true);
 assert.equal(schemaVersionAtLeast("2.0", "1.2"), true);
-assert.throws(() => schemaVersionAtLeast("2.3" as SchemaVersion, "1.9"), /Unsupported schema version: 2\.3/);
+assert.throws(() => schemaVersionAtLeast("2.4" as SchemaVersion, "1.9"), /Unsupported schema version: 2\.4/);
 assert.throws(() => schemaVersionAtLeast(undefined as unknown as SchemaVersion, "1.9"), /Unsupported schema version/);
-assert.throws(() => schemaVersionAtLeast("1.9", "2.3" as SchemaVersion), /Unsupported schema version: 2\.3/);
+assert.throws(() => schemaVersionAtLeast("1.9", "2.4" as SchemaVersion), /Unsupported schema version: 2\.4/);
 
+assert(supportedSchemaVersions.includes("2.3"));
+assert.equal(schemaVersionAtLeast("2.3", "2.2"), true);
+assert.equal(schemaVersionAtLeast("2.2", "2.3"), false);
 assert(supportedSchemaVersions.includes("2.2"));
 assert.equal(schemaVersionAtLeast("2.2", "2.1"), true);
 assert.equal(schemaVersionAtLeast("2.1", "2.2"), false);

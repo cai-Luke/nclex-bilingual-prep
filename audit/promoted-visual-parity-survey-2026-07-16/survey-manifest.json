@@ -23,30 +23,31 @@
       "visual-canonical.json",
       "vitals-canonical.json"
     ],
-    "records": 210,
-    "registeredKinds": 15,
-    "representedKinds": 15
+    "records": 219,
+    "registeredKinds": 16,
+    "representedKinds": 16
   },
   "counts": {
     "byKind": {
-      "burn_map": 10,
+      "burn_map": 11,
       "capnography": 25,
       "chest_drain": 5,
+      "clinical_scene": 6,
       "device_screen": 12,
       "equipment_setup": 7,
-      "fetal_monitoring": 6,
+      "fetal_monitoring": 7,
       "fundal_position": 2,
       "injection_site": 8,
       "io_record": 11,
       "io_trend": 4,
-      "lab_trend": 20,
+      "lab_trend": 21,
       "mar": 11,
       "medication_label": 13,
       "rhythm_strip": 47,
       "vitals_trend": 29
     },
     "byLocation": {
-      "question": 206,
+      "question": 215,
       "questionRationale": 0,
       "caseExhibit": 1,
       "caseStageExhibit": 1,
@@ -55,7 +56,7 @@
     },
     "byKindAndLocation": {
       "burn_map": {
-        "question": 10,
+        "question": 11,
         "questionRationale": 0,
         "caseExhibit": 0,
         "caseStageExhibit": 0,
@@ -72,6 +73,14 @@
       },
       "chest_drain": {
         "question": 5,
+        "questionRationale": 0,
+        "caseExhibit": 0,
+        "caseStageExhibit": 0,
+        "caseQuestion": 0,
+        "caseQuestionRationale": 0
+      },
+      "clinical_scene": {
+        "question": 6,
         "questionRationale": 0,
         "caseExhibit": 0,
         "caseStageExhibit": 0,
@@ -95,7 +104,7 @@
         "caseQuestionRationale": 0
       },
       "fetal_monitoring": {
-        "question": 6,
+        "question": 7,
         "questionRationale": 0,
         "caseExhibit": 0,
         "caseStageExhibit": 0,
@@ -135,7 +144,7 @@
         "caseQuestionRationale": 0
       },
       "lab_trend": {
-        "question": 20,
+        "question": 21,
         "questionRationale": 0,
         "caseExhibit": 0,
         "caseStageExhibit": 0,
@@ -176,10 +185,10 @@
       }
     },
     "byTier": {
-      "calibrated-tracing": 78,
-      "load-bearing-arithmetic": 50,
-      "chart-trend": 53,
-      "spatial-anatomical": 32,
+      "calibrated-tracing": 79,
+      "load-bearing-arithmetic": 51,
+      "chart-trend": 54,
+      "spatial-anatomical": 39,
       "structured-document": 11
     }
   },
@@ -3381,6 +3390,236 @@
       "carrierQuestionId": "gpt_picture_1_18",
       "carrierRoute": "top-level-question",
       "rendererModule": "src/visuals/kinds/fundal_position.ts",
+      "proposedTiers": [
+        "spatial-anatomical"
+      ],
+      "renderDeterministic": true,
+      "renderError": null,
+      "selfCheckErrors": [],
+      "declaredKeyedPresent": false,
+      "recognizedProofSurfaces": [],
+      "recognizedDerivedKeys": [],
+      "recognizedKeyedSettings": [],
+      "recognizedExpectedTrendCount": 0,
+      "recognizedCrossover": false,
+      "recognizedKeyedRelationship": false,
+      "recognizedKeyedCells": []
+    },
+    {
+      "parityId": "gpt_picture_2_01",
+      "kind": "clinical_scene",
+      "location": "question",
+      "bank": "gpt-canonical.json",
+      "parentQuestionId": "gpt_picture_2_01",
+      "ownerId": "gpt_picture_2_01",
+      "carrierQuestionId": "gpt_picture_2_01",
+      "carrierRoute": "top-level-question",
+      "rendererModule": "src/visuals/kinds/clinical_scene.ts",
+      "proposedTiers": [
+        "spatial-anatomical"
+      ],
+      "renderDeterministic": true,
+      "renderError": null,
+      "selfCheckErrors": [],
+      "declaredKeyedPresent": false,
+      "recognizedProofSurfaces": [],
+      "recognizedDerivedKeys": [],
+      "recognizedKeyedSettings": [],
+      "recognizedExpectedTrendCount": 0,
+      "recognizedCrossover": false,
+      "recognizedKeyedRelationship": false,
+      "recognizedKeyedCells": []
+    },
+    {
+      "parityId": "gpt_picture_2_02",
+      "kind": "clinical_scene",
+      "location": "question",
+      "bank": "gpt-canonical.json",
+      "parentQuestionId": "gpt_picture_2_02",
+      "ownerId": "gpt_picture_2_02",
+      "carrierQuestionId": "gpt_picture_2_02",
+      "carrierRoute": "top-level-question",
+      "rendererModule": "src/visuals/kinds/clinical_scene.ts",
+      "proposedTiers": [
+        "spatial-anatomical"
+      ],
+      "renderDeterministic": true,
+      "renderError": null,
+      "selfCheckErrors": [],
+      "declaredKeyedPresent": false,
+      "recognizedProofSurfaces": [],
+      "recognizedDerivedKeys": [],
+      "recognizedKeyedSettings": [],
+      "recognizedExpectedTrendCount": 0,
+      "recognizedCrossover": false,
+      "recognizedKeyedRelationship": false,
+      "recognizedKeyedCells": []
+    },
+    {
+      "parityId": "gpt_picture_2_03",
+      "kind": "clinical_scene",
+      "location": "question",
+      "bank": "gpt-canonical.json",
+      "parentQuestionId": "gpt_picture_2_03",
+      "ownerId": "gpt_picture_2_03",
+      "carrierQuestionId": "gpt_picture_2_03",
+      "carrierRoute": "top-level-question",
+      "rendererModule": "src/visuals/kinds/clinical_scene.ts",
+      "proposedTiers": [
+        "spatial-anatomical"
+      ],
+      "renderDeterministic": true,
+      "renderError": null,
+      "selfCheckErrors": [],
+      "declaredKeyedPresent": false,
+      "recognizedProofSurfaces": [],
+      "recognizedDerivedKeys": [],
+      "recognizedKeyedSettings": [],
+      "recognizedExpectedTrendCount": 0,
+      "recognizedCrossover": false,
+      "recognizedKeyedRelationship": false,
+      "recognizedKeyedCells": []
+    },
+    {
+      "parityId": "gpt_picture_2_04",
+      "kind": "burn_map",
+      "location": "question",
+      "bank": "gpt-canonical.json",
+      "parentQuestionId": "gpt_picture_2_04",
+      "ownerId": "gpt_picture_2_04",
+      "carrierQuestionId": "gpt_picture_2_04",
+      "carrierRoute": "top-level-question",
+      "rendererModule": "src/visuals/kinds/burn_map/index.ts",
+      "proposedTiers": [
+        "load-bearing-arithmetic",
+        "spatial-anatomical"
+      ],
+      "renderDeterministic": true,
+      "renderError": null,
+      "selfCheckErrors": [],
+      "declaredKeyedPresent": true,
+      "recognizedProofSurfaces": [
+        "derived_values_keyed"
+      ],
+      "recognizedDerivedKeys": [
+        "tbsa_pct"
+      ],
+      "recognizedKeyedSettings": [],
+      "recognizedExpectedTrendCount": 0,
+      "recognizedCrossover": false,
+      "recognizedKeyedRelationship": false,
+      "recognizedKeyedCells": []
+    },
+    {
+      "parityId": "gpt_picture_2_05",
+      "kind": "fetal_monitoring",
+      "location": "question",
+      "bank": "gpt-canonical.json",
+      "parentQuestionId": "gpt_picture_2_05",
+      "ownerId": "gpt_picture_2_05",
+      "carrierQuestionId": "gpt_picture_2_05",
+      "carrierRoute": "top-level-question",
+      "rendererModule": "src/visuals/kinds/fetal_monitoring/index.ts",
+      "proposedTiers": [
+        "calibrated-tracing"
+      ],
+      "renderDeterministic": true,
+      "renderError": null,
+      "selfCheckErrors": [],
+      "declaredKeyedPresent": false,
+      "recognizedProofSurfaces": [],
+      "recognizedDerivedKeys": [],
+      "recognizedKeyedSettings": [],
+      "recognizedExpectedTrendCount": 0,
+      "recognizedCrossover": false,
+      "recognizedKeyedRelationship": false,
+      "recognizedKeyedCells": []
+    },
+    {
+      "parityId": "gpt_picture_2_06",
+      "kind": "clinical_scene",
+      "location": "question",
+      "bank": "gpt-canonical.json",
+      "parentQuestionId": "gpt_picture_2_06",
+      "ownerId": "gpt_picture_2_06",
+      "carrierQuestionId": "gpt_picture_2_06",
+      "carrierRoute": "top-level-question",
+      "rendererModule": "src/visuals/kinds/clinical_scene.ts",
+      "proposedTiers": [
+        "spatial-anatomical"
+      ],
+      "renderDeterministic": true,
+      "renderError": null,
+      "selfCheckErrors": [],
+      "declaredKeyedPresent": false,
+      "recognizedProofSurfaces": [],
+      "recognizedDerivedKeys": [],
+      "recognizedKeyedSettings": [],
+      "recognizedExpectedTrendCount": 0,
+      "recognizedCrossover": false,
+      "recognizedKeyedRelationship": false,
+      "recognizedKeyedCells": []
+    },
+    {
+      "parityId": "gpt_picture_2_07",
+      "kind": "clinical_scene",
+      "location": "question",
+      "bank": "gpt-canonical.json",
+      "parentQuestionId": "gpt_picture_2_07",
+      "ownerId": "gpt_picture_2_07",
+      "carrierQuestionId": "gpt_picture_2_07",
+      "carrierRoute": "top-level-question",
+      "rendererModule": "src/visuals/kinds/clinical_scene.ts",
+      "proposedTiers": [
+        "spatial-anatomical"
+      ],
+      "renderDeterministic": true,
+      "renderError": null,
+      "selfCheckErrors": [],
+      "declaredKeyedPresent": false,
+      "recognizedProofSurfaces": [],
+      "recognizedDerivedKeys": [],
+      "recognizedKeyedSettings": [],
+      "recognizedExpectedTrendCount": 0,
+      "recognizedCrossover": false,
+      "recognizedKeyedRelationship": false,
+      "recognizedKeyedCells": []
+    },
+    {
+      "parityId": "gpt_picture_2_08",
+      "kind": "lab_trend",
+      "location": "question",
+      "bank": "gpt-canonical.json",
+      "parentQuestionId": "gpt_picture_2_08",
+      "ownerId": "gpt_picture_2_08",
+      "carrierQuestionId": "gpt_picture_2_08",
+      "carrierRoute": "top-level-question",
+      "rendererModule": "src/visuals/kinds/lab_trend/index.ts",
+      "proposedTiers": [
+        "chart-trend"
+      ],
+      "renderDeterministic": true,
+      "renderError": null,
+      "selfCheckErrors": [],
+      "declaredKeyedPresent": false,
+      "recognizedProofSurfaces": [],
+      "recognizedDerivedKeys": [],
+      "recognizedKeyedSettings": [],
+      "recognizedExpectedTrendCount": 0,
+      "recognizedCrossover": false,
+      "recognizedKeyedRelationship": false,
+      "recognizedKeyedCells": []
+    },
+    {
+      "parityId": "gpt_picture_2_09",
+      "kind": "clinical_scene",
+      "location": "question",
+      "bank": "gpt-canonical.json",
+      "parentQuestionId": "gpt_picture_2_09",
+      "ownerId": "gpt_picture_2_09",
+      "carrierQuestionId": "gpt_picture_2_09",
+      "carrierRoute": "top-level-question",
+      "rendererModule": "src/visuals/kinds/clinical_scene.ts",
       "proposedTiers": [
         "spatial-anatomical"
       ],

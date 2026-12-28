@@ -88,6 +88,10 @@ export const allowedKeySets = {
       "reservoir", "flowLpm", "bagPosition", "headAngleDeg", "feedingRunning", "cuff",
     ],
     fundal_position: ["heightCm", "position"],
+    clinical_scene: [
+      "scene", "untouchedSide", "plate", "roomA", "roomB", "markStartMm", "markEndMm", "rednessMm",
+      "caneHand", "firstFoot", "today", "sky", "shrimp",
+    ],
     rhythm_strip: [
       "lead",
       "stOffsetMv",
@@ -115,7 +119,7 @@ export const allowedKeySets = {
       "rosc",
     ],
     vitals_trend: ["timepointsHr", "time", "population", "series", "tempUnit"],
-    lab_trend: ["time", "population", "series"],
+    lab_trend: ["time", "population", "series", "thresholdMgDl"],
     mar: ["timeGrid", "medications"],
     io_record: ["periodLabel", "intake", "output", "showTotals"],
     io_trend: ["time", "intervals", "binLabels", "showCumulativeNet", "periodLabel"],
@@ -130,6 +134,7 @@ export const allowedKeySets = {
     ],
     device_screen: ["device", "title", "settings"],
     fetal_monitoring: [
+      "picture",
       "durationSec",
       "baselineFhr",
       "variability",
@@ -138,7 +143,7 @@ export const allowedKeySets = {
       "accelerations",
       "decelerations",
     ],
-    burn_map: ["population", "burns"],
+    burn_map: ["population", "burns", "picture"],
     injection_site: ["route", "vessel"],
   },
   rosc: ["lowEtco2", "highEtco2", "stepAtSec"],

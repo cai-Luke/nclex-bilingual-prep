@@ -165,7 +165,10 @@ const allPromoted = await loadPromotedVisualRecords();
 const promotedLabs = allPromoted.filter((record) => record.ref.visual.kind === "lab_trend");
 const oneSeries = promotedLabs.filter((record) => record.ref.visual.kind === "lab_trend" && record.ref.visual.series.length === 1);
 const twoSeries = promotedLabs.filter((record) => record.ref.visual.kind === "lab_trend" && record.ref.visual.series.length === 2);
-assert.deepEqual({ total: promotedLabs.length, one: oneSeries.length, two: twoSeries.length }, { total: 20, one: 11, two: 9 });
+const thresholdPictures = promotedLabs.filter(({ ref }) => ref.visual.kind === "lab_trend" && ref.visual.thresholdMgDl !== undefined);
+assert.deepEqual(thresholdPictures.map(record => record.ref.ownerId), ["gpt_picture_2_08"]);
+assert(oneSeries.includes(thresholdPictures[0]));
+assert.deepEqual({ total: promotedLabs.length, one: oneSeries.length, two: twoSeries.length }, { total: 21, one: 12, two: 9 });
 
 for (const record of promotedLabs) {
   if (record.ref.visual.kind !== "lab_trend") continue;

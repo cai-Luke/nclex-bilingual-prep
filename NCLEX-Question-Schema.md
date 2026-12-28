@@ -1,6 +1,6 @@
 # NCLEX Bank — Canonical Question Schema
 
-**schemaVersion: `2.0` — current/default authoring version.** This document is the canonical authoring and review contract; runtime behavior is implemented by `src/types.ts`, `src/schema.ts`, and the registered modules under `src/visuals/`. `1.0` standalone-question banks, `1.1` case-study banks, `1.2` visual banks, `1.3` highlight banks, `1.4` bowtie banks, `1.5` rationale-visual banks, `1.6` unfolding case-study metadata banks, `1.7` pacer-bearing rhythm-strip banks, `1.8` structured-measurement banks, `1.9` `io_trend` banks, `2.0` censored-value (`bound`) and structured-measurement `population` banks, `2.1` explicit typed-baseline boundary banks, and `2.2` drawn-picture banks remain supported. Support for 2.1 and 2.2 does not change the ordinary authoring default from 2.0. The `SchemaVersion` union in `src/types.ts` is the single source of truth for supported versions. Do not change shapes without bumping `schemaVersion` and writing a migration.
+**schemaVersion: `2.0` — current/default authoring version.** This document is the canonical authoring and review contract; runtime behavior is implemented by `src/types.ts`, `src/schema.ts`, and the registered modules under `src/visuals/`. `1.0` standalone-question banks, `1.1` case-study banks, `1.2` visual banks, `1.3` highlight banks, `1.4` bowtie banks, `1.5` rationale-visual banks, `1.6` unfolding case-study metadata banks, `1.7` pacer-bearing rhythm-strip banks, `1.8` structured-measurement banks, `1.9` `io_trend` banks, `2.0` censored-value (`bound`) and structured-measurement `population` banks, `2.1` explicit typed-baseline boundary banks, `2.2` drawn-picture banks and `2.3` clinical-scene and opt-in picture banks remain supported. Support for 2.1 through 2.3 does not change the ordinary authoring default from 2.0. The `SchemaVersion` union in `src/types.ts` is the single source of truth for supported versions. Do not change shapes without bumping `schemaVersion` and writing a migration.
 
 ---
 
@@ -36,7 +36,7 @@ A generated bank is one JSON object:
 }
 ```
 
-The importer also accepts a bare `[ ... ]` array of Question objects (no envelope). When present, `meta.schemaVersion` must be `"1.0"`, `"1.1"`, `"1.2"`, `"1.3"`, `"1.4"`, `"1.5"`, `"1.6"`, `"1.7"`, `"1.8"`, `"1.9"`, `"2.0"`, `"2.1"`, or `"2.2"`. Bare learner imports remain version-agnostic; supported tokens and feature floors apply to versioned envelopes. `case_study` requires `"1.1"` or later. `visual` requires `"1.2"` or later. `highlight`, including a highlight embedded in a case study, requires `"1.3"`. Standalone `bowtie` requires `"1.4"`. `rationale.visuals` (explanation visuals) requires `"1.5"`. Case-study unfolding metadata fields (`stageId`, `answerableAfterStageId`, stage `trigger`/`narrative`/`timeOffset`, and exhibit `type`) require `"1.6"`. Pacer-bearing `rhythm_strip` visuals require `"1.7"`. Case-study exhibit `structuredMeasurements` requires `"1.8"`. `io_trend` visuals require `"1.9"`. A censored panel value's `bound` and structured-measurement `population` require `"2.0"`. Exact typed baseline `answerableAfterStageId: {"kind":"baseline"}` requires `"2.1"`. A `chest_drain`, `equipment_setup`, `fundal_position` or any `rhythm_strip` with `lead`, `stOffsetMv` (including zero) or `tWave` requires `"2.2"`. This floor covers standalone and embedded questions, their rationale figures, global case exhibits and stage exhibits. For those fields the learner importer rejects older versioned envelopes per affected question, and export chooses 2.2. Bare arrays remain version-agnostic. To receive these items migrate only the destination envelope’s `meta.schemaVersion` before consolidation. No existing question needs conversion.
+The importer also accepts a bare `[ ... ]` array of Question objects (no envelope). When present, `meta.schemaVersion` must be `"1.0"`, `"1.1"`, `"1.2"`, `"1.3"`, `"1.4"`, `"1.5"`, `"1.6"`, `"1.7"`, `"1.8"`, `"1.9"`, `"2.0"`, `"2.1"`, `"2.2"`, or `"2.3"`. Bare learner imports remain version-agnostic; supported tokens and feature floors apply to versioned envelopes. `case_study` requires `"1.1"` or later. `visual` requires `"1.2"` or later. `highlight`, including a highlight embedded in a case study, requires `"1.3"`. Standalone `bowtie` requires `"1.4"`. `rationale.visuals` (explanation visuals) requires `"1.5"`. Case-study unfolding metadata fields (`stageId`, `answerableAfterStageId`, stage `trigger`/`narrative`/`timeOffset`, and exhibit `type`) require `"1.6"`. Pacer-bearing `rhythm_strip` visuals require `"1.7"`. Case-study exhibit `structuredMeasurements` requires `"1.8"`. `io_trend` visuals require `"1.9"`. A censored panel value's `bound` and structured-measurement `population` require `"2.0"`. Exact typed baseline `answerableAfterStageId: {"kind":"baseline"}` requires `"2.1"`. A `chest_drain`, `equipment_setup`, `fundal_position` or any `rhythm_strip` with `lead`, `stOffsetMv` (including zero) or `tWave` requires `"2.2"`. A `clinical_scene`, a `burn_map` or `fetal_monitoring` with `picture: true`, or a `lab_trend` with `thresholdMgDl` requires `"2.3"`. Both picture floors cover standalone and embedded questions, their rationale figures, global case exhibits and stage exhibits. The learner importer rejects older versioned envelopes per affected question. Export takes the highest minimum required by the actual features, so pictures that require only 2.2 still export as 2.2. Bare arrays remain version-agnostic. To receive these items migrate only the destination envelope’s `meta.schemaVersion` before consolidation. No existing question needs conversion.
 
 ---
 
@@ -120,6 +120,7 @@ Committed visual lanes (append-only). The per-kind sections below are canonical 
 | `chest_drain` | Wet-suction drain with timed chamber observations |
 | `equipment_setup` | IV, oxygen, urinary, feeding or tracheostomy equipment |
 | `fundal_position` | Front view with midline, umbilicus and centimeter scale |
+| `clinical_scene` | Tray and star sheet, room airflow, ruler marks, cane steps, window or crib |
 | `capnography` | End-tidal CO₂ capnogram |
 | `vitals_trend` | Multi-vital time-series chart |
 | `lab_trend` | Serial laboratory values (1–2 analytes, ≥3 timepoints) |
@@ -341,6 +342,31 @@ Captions must leave bag height, clamps, flow, angle and cuff state for the learn
 for height or displacement, and give firmness in the text. A caption must leave the
 position and height unstated.
 
+### Kind: `clinical_scene`
+
+Schema `2.3`, default placements. Use exactly one listed scene, its fields, `kind` and optionally
+a neutral bilingual `caption`. The renderer supplies the geometry. Author coordinates, markup
+and fields from other scenes are invalid. Artwork and scale are identical across languages.
+Only room airflow animates. Paused and reduced-motion views show the same three tracers
+at 0, 1 and 2 seconds in each room. A swap must change the answer with the prompt held fixed.
+
+| `scene` | Required fields and drawing limits |
+|---|---|
+| `meal_tray` | `untouchedSide` is `left` or `right` from the patient's seat. It governs both food and pen strokes. `plate` is `blue` or `ivory`. |
+| `room_airflow` | `roomA` and `roomB` are independently `in` or `out` relative to the room. Direction alone cannot certify a room. |
+| `skin_test` | Whole millimeter positions `0 < markStartMm < markEndMm ≤ 30` and a separate whole `rednessMm` width of 2–26. The stem identifies the palpated edges. Measure only the distance between marks. |
+| `cane_steps` | `caneHand` and `firstFoot` are each `left` or `right`. The cane advances first. The stem supplies the individualized plan and the weaker leg. |
+| `window_view` | `today` is `straight` or `curved`. `sky` is `sun` or `cloud` in both views. The comparison illustrates a report from one eye. |
+| `crib` | `shrimp` is `crib` or `shelf`. The other objects and all marker numbers are fixed. |
+
+For all four schema 2.3 picture paths, declare `meta.visual_justification` and independently
+record every visual field except `kind` and `caption` in `meta.expected`, including any opt-in
+field. Mismatched or extra fields fail. Nested objects compare by key and arrays by value
+in order. Retain the existing kind’s arithmetic, pattern or trend checks as applicable.
+Spoken observations must give the same evidence without classifying it. Captions and
+visible labels cannot disclose an interpretation or action. Rationale and exhibit figures
+retain the structural-only checks described above.
+
 ### Kind: `capnography`
 
 ```json
@@ -409,6 +435,13 @@ The application can present this unchanged authored payload through either a use
 ### Kind: `lab_trend`
 
 Renders serial laboratory values for 1–2 analytes across ≥3 timepoints. One-series records retain the fitted numeric chart and eligible reference band. Two-series learner-facing records use a shared percent-change-from-baseline graph plus a visible semantic exact-value table; a valid zero-baseline record falls back to the legacy dual-axis graph while retaining the table. This routing is presentation-only and does not change the authored payload, validator, or `selfCheck` contract. Load-bearing use still requires the answer to turn on the *trajectory over time*, not a single snapshot value. Items that can be answered from a single final value are invalid.
+
+With `thresholdMgDl` (schema `2.3`), plot one glucose series in mg/dL over minutes,
+with `showReferenceBand: false`. Use a whole threshold within the analyte’s plotting bounds.
+The viewer adds a labeled dashed protocol line, round vertical-axis ticks and equally spaced
+time divisions. Each reading retains its own time. The line is separate from the reference
+interval. Keep the task about the path across the threshold and declare the exact picture
+state as for `clinical_scene`. Omit the field to retain the original chart and viewer.
 
 Unlike the global visual default, `lab_trend` is also allowed on `ordered_response`, `dropdown_cloze`, and `fill_in_blank`.
 
@@ -839,11 +872,18 @@ Validation and phase rules:
   - The item must require reading the phase relationship between FHR nadir and contraction peak.
   - Rationales must be position-agnostic and not rely on option order.
 - **STRICTEST tier.** Definitions were checked against the 2008 NICHD workshop report and AWHONN's current statement. See `audit/visual-source-verification-2026-06-12.md`.
-- Future content uses globally unique `fhr_*` IDs and follows the [Visual Question Workflow](AGENTS.md#visual-question-workflow).
+- Optional `picture: true` (schema `2.3`) uses the bilingual viewer, describes the event times without naming the pattern and checks the complete ordered events, including contraction indices, against `meta.expected`. The same channel functions supply both traces. Omit the field to retain the original rendering.
+- New tracings use globally unique `fhr_*` IDs outside the owner-authorized picture batch. Follow the [Visual Question Workflow](AGENTS.md#visual-question-workflow).
 
 ### Kind: `burn_map`
 
 Renders fixed anterior and posterior body schematics with whole burned regions shaded in solid translucent red. The visual is load-bearing only when the learner must identify the shaded regions and derive %TBSA or a Parkland value; the stem must not restate %TBSA.
+
+Optional `picture: true` (schema `2.3`) uses the bilingual viewer, describes the shaded
+regions in each projection from the viewer’s perspective and checks the exact region list
+and other fields against `meta.expected` in addition to the arithmetic. The stem supplies
+depth. Keep percentages and interpretations out of labels. Omit the field to retain the
+original rendering.
 
 Unlike the global visual default, `burn_map` is allowed on `multiple_choice`, `select_all`, `matrix`, and `fill_in_blank`.
 

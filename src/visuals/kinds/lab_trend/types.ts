@@ -28,5 +28,7 @@ export interface LabTrendSpec {
     /** Show the verified band. Default true; must be false for pediatric trend-only use. */
     showReferenceBand?: boolean;
   }[];
+  /** Labeled protocol line for a single glucose series, with the band off. */
+  thresholdMgDl?: number;
   caption?: { en: string; zh?: string };
 }

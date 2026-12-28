@@ -14,10 +14,11 @@ import type { IoTrendSpec } from "./kinds/io_trend/types";
 import type { ChestDrain } from "./kinds/chest_drain";
 import type { EquipmentSetup } from "./kinds/equipment_setup";
 import type { FundalPosition } from "./kinds/fundal_position";
+import type { ClinicalScene } from "./kinds/clinical_scene";
 
 // Append-only: add ` | CapnographyVisual` etc. as kinds land. This is the ONLY
 // shared compile-time touch-point when adding a visual kind.
-export type QuestionVisual = RhythmStripVisual | CapnographySpec | VitalsTrendSpec | LabTrendSpec | MarSpec | IoRecordSpec | MedLabelSpec | DeviceScreenSpec | BurnMapSpec | FetalMonitoringSpec | InjectionSiteSpec | IoTrendSpec | ChestDrain | EquipmentSetup | FundalPosition;
+export type QuestionVisual = RhythmStripVisual | CapnographySpec | VitalsTrendSpec | LabTrendSpec | MarSpec | IoRecordSpec | MedLabelSpec | DeviceScreenSpec | BurnMapSpec | FetalMonitoringSpec | InjectionSiteSpec | IoTrendSpec | ChestDrain | EquipmentSetup | FundalPosition | ClinicalScene;
 
 export interface VisualBase {
   kind: string;

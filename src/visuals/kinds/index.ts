@@ -17,3 +17,4 @@ import "./io_trend";
 import "./chest_drain";
 import "./equipment_setup";
 import "./fundal_position";
+import "./clinical_scene";

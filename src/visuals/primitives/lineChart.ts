@@ -20,6 +20,8 @@ export interface LineChartInput {
   width?: number;
   height?: number;
   showLegend?: boolean;
+  /** Optional protocol line on the left scale. */
+  threshold?: number;
 }
 
 const colorForRole = (role?: string) => {
@@ -70,6 +72,9 @@ export function renderLineChart(input: LineChartInput): string {
   const mapY = (y: number, axis?: "left" | "right") => axis === "right" ? mapYRight(y) : mapYLeft(y);
   
   let elements: string[] = [];
+  const hasLine = input.threshold !== undefined;
+  const tickSize = hasLine ? 17 : 12;
+  const tickInk = hasLine ? "#334155" : "#64748b";
   
   // 1. Draw Reference Bands
   input.series.forEach(s => {
@@ -90,7 +95,7 @@ export function renderLineChart(input: LineChartInput): string {
   leftTicks.forEach(tick => {
     const y = mapYLeft(tick);
     elements.push(`<line x1="${fmt(marginLeft)}" y1="${fmt(y)}" x2="${fmt(width - marginRight)}" y2="${fmt(y)}" stroke="#e2e8f0" stroke-width="1"/>`);
-    elements.push(`<text x="${fmt(marginLeft - 8)}" y="${fmt(y + 4)}" font-family="sans-serif" font-size="12" fill="#64748b" text-anchor="end">${fmt(tick)}</text>`);
+    elements.push(`<text x="${fmt(marginLeft - 8)}" y="${fmt(y + 4)}" font-family="sans-serif" font-size="${tickSize}" fill="${tickInk}" text-anchor="end">${fmt(tick)}</text>`);
   });
   
   // Right Y-axis ticks
@@ -107,7 +112,7 @@ export function renderLineChart(input: LineChartInput): string {
   xTicks.forEach(tick => {
     const x = mapX(tick);
     elements.push(`<line x1="${fmt(x)}" y1="${fmt(marginTop)}" x2="${fmt(x)}" y2="${fmt(height - marginBottom)}" stroke="#e2e8f0" stroke-width="1"/>`);
-    elements.push(`<text x="${fmt(x)}" y="${fmt(height - marginBottom + 16)}" font-family="sans-serif" font-size="12" fill="#64748b" text-anchor="middle">${escapeXml(fmt(tick))}</text>`);
+    elements.push(`<text x="${fmt(x)}" y="${fmt(height - marginBottom + (hasLine ? 21 : 16))}" font-family="sans-serif" font-size="${tickSize}" fill="${tickInk}" text-anchor="middle">${escapeXml(fmt(tick))}</text>`);
   });
   
   // Axis lines
@@ -126,18 +131,23 @@ export function renderLineChart(input: LineChartInput): string {
     elements.push(`<text x="${fmt(width - marginRight + 40)}" y="${fmt(marginTop - 10)}" font-family="sans-serif" font-size="12" font-weight="500" fill="#334155" text-anchor="end">${escapeXml(input.yAxisRight.label)}</text>`);
   }
 
+  if (input.threshold !== undefined) {
+    const y = fmt(mapYLeft(input.threshold));
+    elements.push(`<line x1="${fmt(marginLeft)}" y1="${y}" x2="${fmt(width - marginRight)}" y2="${y}" stroke="#864619" stroke-dasharray="9 5" stroke-width="2.6"/>`);
+  }
+
   // 3. Draw Series Polylines and Points
   input.series.forEach(s => {
     if (s.points.length === 0) return;
     
-    const color = colorForRole(s.styleRole);
+    const color = hasLine ? "#14579c" : colorForRole(s.styleRole);
     
     const svgPts = s.points.map(p => `${fmt(mapX(p.x))},${fmt(mapY(p.y, s.axis))}`).join(" ");
     const strokeDash = s.strokeDash ? ` stroke-dasharray="6 4"` : "";
-    elements.push(`<polyline points="${svgPts}" fill="none" stroke="${color}" stroke-width="2"${strokeDash} stroke-linecap="round" stroke-linejoin="round"/>`);
+    elements.push(`<polyline points="${svgPts}" fill="none" stroke="${color}" stroke-width="${hasLine ? 3.5 : 2}"${strokeDash} stroke-linecap="round" stroke-linejoin="round"/>`);
     
     s.points.forEach(p => {
-      elements.push(`<circle cx="${fmt(mapX(p.x))}" cy="${fmt(mapY(p.y, s.axis))}" r="4" fill="#ffffff" stroke="${color}" stroke-width="2"/>`);
+      elements.push(`<circle cx="${fmt(mapX(p.x))}" cy="${fmt(mapY(p.y, s.axis))}" r="${hasLine ? 5 : 4}" fill="#ffffff" stroke="${color}" stroke-width="${hasLine ? 3 : 2}"/>`);
     });
   });
   

@@ -29,7 +29,7 @@ const LOAD_BEARING_ARITHMETIC = new Set([
   "io_trend",
 ]);
 const CHART_TREND = new Set(["vitals_trend", "lab_trend", "io_trend"]);
-const DRAWN_KINDS = new Set(["chest_drain", "equipment_setup", "fundal_position"]);
+const DRAWN_KINDS = new Set(["chest_drain", "equipment_setup", "fundal_position", "clinical_scene"]);
 const SPATIAL_ANATOMICAL = new Set(["injection_site", "burn_map", ...DRAWN_KINDS]);
 const STRUCTURED_DOCUMENT = new Set(["mar"]);
 const EXACT_ARITHMETIC = new Set(["io_record", "medication_label", "burn_map"]);

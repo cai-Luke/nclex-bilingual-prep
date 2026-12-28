@@ -30,6 +30,7 @@ export interface FhrDeceleration {
 
 export interface FetalMonitoringSpec {
   kind: "fetal_monitoring";
+  picture?: true;
   /** Strip length in seconds. Default 600. */
   durationSec?: number;
   /** Baseline fetal heart rate, in bpm. */

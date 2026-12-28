@@ -28,7 +28,7 @@ export { rhythmClasses } from "./visuals/kinds/rhythmStrip";
 
 export const SCHEMA_VERSION = "2.0";
 
-export const supportedSchemaVersions = ["1.0", "1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "1.7", "1.8", "1.9", "2.0", "2.1", "2.2"] as const satisfies readonly SchemaVersion[];
+export const supportedSchemaVersions = ["1.0", "1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "1.7", "1.8", "1.9", "2.0", "2.1", "2.2", "2.3"] as const satisfies readonly SchemaVersion[];
 
 export const categories = [
   "Management of Care",
@@ -1316,8 +1316,26 @@ export const collectAllVisuals = (question: Question): NonNullable<Question["vis
 
 // The same traversal covers standalone and embedded stimuli, rationale
 // figures and both exhibit locations in validation, import and export.
-export const hasSchema22Visual = (question: Question): boolean =>
-  collectAllVisuals(question).some(visual => visualSchemaFloor(visual) === "2.2");
+export function minimumVisualSchemaVersion(questions: readonly Question[]): SchemaVersion {
+  let minimum: SchemaVersion = "1.0";
+  for (const question of questions) {
+    for (const visual of collectAllVisuals(question)) {
+      const floor = visualSchemaFloor(visual);
+      if (!schemaVersionAtLeast(minimum, floor)) minimum = floor;
+    }
+  }
+  return minimum;
+}
+
+// Older banks have dedicated feature diagnostics below. Learner imports
+// started enforcing versioned picture envelopes with the 2.2 drawings.
+export function pictureVersionError(question: Question, version: unknown): string | undefined {
+  if (version === undefined) return;
+  const floor = minimumVisualSchemaVersion([question]);
+  if (schemaVersionAtLeast(floor, "2.2") && (!isSchemaVersion(version) || !schemaVersionAtLeast(version, floor))) {
+    return `visual requires meta.schemaVersion ${floor}`;
+  }
+}
 
 const hasSchema16CaseFields = (question: Question): boolean => {
   if (question.itemType !== "case_study") return false;
@@ -1424,9 +1442,8 @@ export const validateBankObject = (raw: unknown, options: ValidateBankOptions = 
       reasons.push(`questions[${index}]: ${result.reasons.join("; ")}`);
       return;
     }
-    if (schemaVersion !== undefined && hasSchema22Visual(result.value) && !schemaVersionAtLeast(schemaVersion, "2.2")) {
-      reasons.push(`questions[${index}]: visual requires meta.schemaVersion 2.2`);
-    }
+    const versionError = pictureVersionError(result.value, schemaVersion);
+    if (versionError) reasons.push(`questions[${index}]: ${versionError}`);
 
     if (schemaVersion !== undefined && hasTypedCaseBaseline(result.value) && !schemaVersionAtLeast(schemaVersion, "2.1")) {
       reasons.push(`questions[${index}]: typed baseline boundary requires meta.schemaVersion 2.1`);
