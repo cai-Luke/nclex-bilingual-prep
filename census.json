@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-27T15:07:48.193Z",
-  "inputGitSha": "d5c4002f83c52cce134563071454da2c76bf8bbe",
+  "generatedAt": "2026-12-28T05:34:38.397Z",
+  "inputGitSha": "25bdde2d50116ad1f5fb61f7a72809d378bbf21a",
   "sessionUnits": {
     "populationBasis": "top_level_session_units",
-    "total": 1966,
-    "standalone": 1821,
+    "total": 1984,
+    "standalone": 1839,
     "caseContainers": 145,
     "embeddedParts": 731,
-    "inventoryRecords": 2697,
+    "inventoryRecords": 2715,
     "perFile": [
       {
         "file": "burn-canonical.json",
@@ -46,9 +46,9 @@
       },
       {
         "file": "gpt-canonical.json",
-        "schemaVersion": "2.1",
-        "metaCount": 797,
-        "questionsLength": 797,
+        "schemaVersion": "2.2",
+        "metaCount": 815,
+        "questionsLength": 815,
         "mismatch": false
       },
       {
@@ -107,20 +107,20 @@
       "ordered_response": 165,
       "fill_in_blank": 195,
       "highlight": 195,
-      "dropdown_cloze": 199,
-      "matrix": 200,
-      "select_all": 233,
-      "multiple_choice": 470
+      "dropdown_cloze": 200,
+      "matrix": 203,
+      "select_all": 236,
+      "multiple_choice": 481
     },
     "byCategory": {
       "Psychosocial Integrity": 180,
-      "Basic Care and Comfort": 185,
-      "Health Promotion and Maintenance": 186,
-      "Reduction of Risk Potential": 211,
+      "Basic Care and Comfort": 187,
+      "Health Promotion and Maintenance": 187,
+      "Reduction of Risk Potential": 217,
       "Safety and Infection Prevention and Control": 242,
       "Management of Care": 289,
-      "Pharmacological and Parenteral Therapies": 326,
-      "Physiological Adaptation": 347
+      "Pharmacological and Parenteral Therapies": 329,
+      "Physiological Adaptation": 353
     },
     "withinCategory": {
       "Management of Care": {
@@ -199,7 +199,7 @@
           },
           {
             "topic": "Maternal-Newborn Care & Teaching",
-            "count": 36
+            "count": 37
           },
           {
             "topic": "Pediatric & Adolescent Health",
@@ -251,15 +251,15 @@
         "topTopics": [
           {
             "topic": "Nutritional & Fluid Support",
-            "count": 59
+            "count": 60
+          },
+          {
+            "topic": "Elimination & Comfort",
+            "count": 34
           },
           {
             "topic": "Mobility & Immobility",
             "count": 34
-          },
-          {
-            "topic": "Elimination & Comfort",
-            "count": 33
           },
           {
             "topic": "Palliative & Supportive Care",
@@ -279,7 +279,7 @@
         "topTopics": [
           {
             "topic": "Medication Safety & Admin",
-            "count": 98
+            "count": 101
           },
           {
             "topic": "Dosage Calculations",
@@ -323,7 +323,7 @@
         "topTopics": [
           {
             "topic": "Procedural Complications & Dialysis",
-            "count": 60
+            "count": 65
           },
           {
             "topic": "Laboratory & Diagnostic Tests",
@@ -343,7 +343,7 @@
           },
           {
             "topic": "Maternal-Newborn Care & Teaching",
-            "count": 9
+            "count": 10
           },
           {
             "topic": "Burn Management",
@@ -367,7 +367,7 @@
         "topTopics": [
           {
             "topic": "Cardiovascular Disorders",
-            "count": 99
+            "count": 101
           },
           {
             "topic": "Endocrine & Neurological Disorders",
@@ -375,7 +375,7 @@
           },
           {
             "topic": "Respiratory & Infectious Disorders",
-            "count": 46
+            "count": 48
           },
           {
             "topic": "Renal & Gastrointestinal Disorders",
@@ -383,7 +383,7 @@
           },
           {
             "topic": "Electrolyte Imbalances",
-            "count": 30
+            "count": 32
           },
           {
             "topic": "Sepsis & Septic Shock",
@@ -409,13 +409,13 @@
       }
     },
     "byDifficulty": {
-      "easy": 284,
-      "hard": 652,
-      "medium": 1030
+      "easy": 286,
+      "hard": 661,
+      "medium": 1037
     },
     "deliveryCapacity": {
       "requestedSessionSize": 50,
-      "standaloneDrawEligible": 1821,
+      "standaloneDrawEligible": 1839,
       "insufficientForFullSession": false,
       "byCategory": [
         [
@@ -428,7 +428,7 @@
         ],
         [
           "Health Promotion and Maintenance",
-          168
+          169
         ],
         [
           "Psychosocial Integrity",
@@ -436,19 +436,19 @@
         ],
         [
           "Basic Care and Comfort",
-          173
+          175
         ],
         [
           "Pharmacological and Parenteral Therapies",
-          316
+          319
         ],
         [
           "Reduction of Risk Potential",
-          201
+          207
         ],
         [
           "Physiological Adaptation",
-          303
+          309
         ]
       ],
       "requestedCategoryTargets": [
@@ -502,12 +502,17 @@
         ]
       },
       "2.1": {
-        "questions": 1832,
+        "questions": 1035,
         "files": [
           "claude-canonical.json",
           "gemini-canonical.json",
-          "gpt-canonical.json",
           "hard-cases-canonical.json"
+        ]
+      },
+      "2.2": {
+        "questions": 815,
+        "files": [
+          "gpt-canonical.json"
         ]
       },
       "2.0": {
@@ -523,7 +528,7 @@
       "claude-canonical.json": 98,
       "device-canonical.json": 8,
       "gemini-canonical.json": 871,
-      "gpt-canonical.json": 797,
+      "gpt-canonical.json": 815,
       "hard-cases-canonical.json": 66,
       "io-canonical.json": 8,
       "lab-canonical.json": 20,
@@ -1407,28 +1412,28 @@
   },
   "scoredLeaves": {
     "populationBasis": "standalone_top_level_plus_embedded_leaves",
-    "total": 2552,
-    "standalone": 1821,
+    "total": 2570,
+    "standalone": 1839,
     "embedded": 731,
     "byItemType": {
       "bowtie": 164,
       "highlight": 217,
       "ordered_response": 218,
       "fill_in_blank": 221,
-      "dropdown_cloze": 290,
-      "matrix": 344,
-      "select_all": 392,
-      "multiple_choice": 706
+      "dropdown_cloze": 291,
+      "matrix": 347,
+      "select_all": 395,
+      "multiple_choice": 717
     },
     "byCategory": {
-      "Basic Care and Comfort": 234,
-      "Health Promotion and Maintenance": 252,
+      "Basic Care and Comfort": 236,
+      "Health Promotion and Maintenance": 253,
       "Psychosocial Integrity": 257,
-      "Reduction of Risk Potential": 271,
+      "Reduction of Risk Potential": 277,
       "Safety and Infection Prevention and Control": 290,
       "Management of Care": 380,
-      "Pharmacological and Parenteral Therapies": 411,
-      "Physiological Adaptation": 457
+      "Pharmacological and Parenteral Therapies": 414,
+      "Physiological Adaptation": 463
     },
     "withinCategory": {
       "Management of Care": {
@@ -1511,7 +1516,7 @@
           },
           {
             "topic": "Maternal-Newborn Care & Teaching",
-            "count": 38
+            "count": 39
           },
           {
             "topic": "Pediatric & Adolescent Health",
@@ -1559,7 +1564,7 @@
         "topTopics": [
           {
             "topic": "Nutritional & Fluid Support",
-            "count": 68
+            "count": 69
           },
           {
             "topic": "Mobility & Immobility",
@@ -1567,7 +1572,7 @@
           },
           {
             "topic": "Elimination & Comfort",
-            "count": 42
+            "count": 43
           },
           {
             "topic": "Palliative & Supportive Care",
@@ -1587,7 +1592,7 @@
         "topTopics": [
           {
             "topic": "Medication Safety & Admin",
-            "count": 124
+            "count": 127
           },
           {
             "topic": "Dosage Calculations",
@@ -1635,7 +1640,7 @@
           },
           {
             "topic": "Procedural Complications & Dialysis",
-            "count": 63
+            "count": 68
           },
           {
             "topic": "Perioperative Care",
@@ -1651,7 +1656,7 @@
           },
           {
             "topic": "Maternal-Newborn Care & Teaching",
-            "count": 12
+            "count": 13
           },
           {
             "topic": "Burn Management",
@@ -1675,7 +1680,7 @@
         "topTopics": [
           {
             "topic": "Cardiovascular Disorders",
-            "count": 115
+            "count": 117
           },
           {
             "topic": "Endocrine & Neurological Disorders",
@@ -1687,11 +1692,11 @@
           },
           {
             "topic": "Respiratory & Infectious Disorders",
-            "count": 53
+            "count": 55
           },
           {
             "topic": "Electrolyte Imbalances",
-            "count": 52
+            "count": 54
           },
           {
             "topic": "Sepsis & Septic Shock",
@@ -1717,46 +1722,46 @@
       }
     },
     "byDifficulty": {
-      "easy": 287,
-      "hard": 991,
-      "medium": 1274
+      "easy": 289,
+      "hard": 1000,
+      "medium": 1281
     },
     "targets": {
       "categoryTargets": [
         [
           "Management of Care",
-          459.35999999999996
+          462.59999999999997
         ],
         [
           "Safety and Infection Prevention and Control",
-          331.76
+          334.1
         ],
         [
           "Health Promotion and Maintenance",
-          229.67999999999998
+          231.29999999999998
         ],
         [
           "Psychosocial Integrity",
-          229.67999999999998
+          231.29999999999998
         ],
         [
           "Basic Care and Comfort",
-          229.67999999999998
+          231.29999999999998
         ],
         [
           "Pharmacological and Parenteral Therapies",
-          408.32
+          411.2
         ],
         [
           "Reduction of Risk Potential",
-          306.24
+          308.4
         ],
         [
           "Physiological Adaptation",
-          357.28000000000003
+          359.8
         ]
       ],
-      "itemTypeAverage": 319,
+      "itemTypeAverage": 321.25,
       "underCategories": [
         [
           "Management of Care",
@@ -1766,7 +1771,7 @@
       "overCategories": [
         [
           "Physiological Adaptation",
-          457
+          463
         ]
       ],
       "underItemTypes": [
@@ -1788,7 +1793,7 @@
         ],
         [
           "dropdown_cloze",
-          290
+          291
         ]
       ]
     },
@@ -1798,12 +1803,12 @@
       "Intrapartum Fetal Monitoring — add: ordered_response",
       "Electroconvulsive Therapy (ECT) — add: ordered_response",
       "ABG & Acid-Base Interpretation — add: select_all",
-      "Management of Care (380 vs target 459)",
-      "bowtie (164 vs target 319.0)",
-      "highlight (217 vs target 319.0)",
-      "ordered_response (218 vs target 319.0)",
-      "fill_in_blank (221 vs target 319.0)",
-      "dropdown_cloze (290 vs target 319.0)",
+      "Management of Care (380 vs target 463)",
+      "bowtie (164 vs target 321.3)",
+      "highlight (217 vs target 321.3)",
+      "ordered_response (218 vs target 321.3)",
+      "fill_in_blank (221 vs target 321.3)",
+      "dropdown_cloze (291 vs target 321.3)",
       "Anticonvulsant & Neurological Medications",
       "Eye & Sensory Disorders",
       "IV Fluid Calculations",
@@ -1818,8 +1823,8 @@
       "Sepsis & Septic Shock"
     ],
     "avoidTopics": [
-      "Medication Safety & Admin (130)",
-      "Cardiovascular Disorders (115)",
+      "Medication Safety & Admin (133)",
+      "Cardiovascular Disorders (117)",
       "Prioritization & Delegation (105)",
       "Patient & Environment Safety (84)",
       "Discharge Planning & Handoff (82)",
@@ -1829,19 +1834,22 @@
   },
   "visualArtifacts": {
     "populationBasis": "recursive_visual_artifacts",
-    "total": 192,
+    "total": 210,
     "byKind": {
       "burn_map": 10,
       "capnography": 25,
+      "chest_drain": 5,
       "device_screen": 12,
+      "equipment_setup": 7,
       "fetal_monitoring": 6,
+      "fundal_position": 2,
       "injection_site": 8,
       "io_record": 11,
       "io_trend": 4,
       "lab_trend": 20,
       "mar": 11,
       "medication_label": 13,
-      "rhythm_strip": 43,
+      "rhythm_strip": 47,
       "vitals_trend": 29
     },
     "rhythmSubtypes": {
@@ -1853,7 +1861,7 @@
       "avb_2_mobitz2": 2,
       "avb_3": 1,
       "pvc": 3,
-      "sinus": 4,
+      "sinus": 8,
       "sinus_brady": 6,
       "sinus_tach": 2,
       "svt": 3,
@@ -1900,6 +1908,13 @@
         "cap_gpt_2026_07_02_t03_005",
         "cap_gpt_2026_07_02_t03_006"
       ],
+      "chest_drain": [
+        "gpt_picture_1_01",
+        "gpt_picture_1_02",
+        "gpt_picture_1_03",
+        "gpt_picture_1_04",
+        "gpt_picture_1_05"
+      ],
       "device_screen": [
         "dev_enteral_volume_shift_01",
         "dev_high_alert_kcl_pump_mismatch_01",
@@ -1914,6 +1929,15 @@
         "gpt_visual_smoke_2026_06_12_fib_device_enteral_duration_10",
         "gpt_visual_smoke_2026_06_12_matrix_device_pca_basal_09"
       ],
+      "equipment_setup": [
+        "gpt_picture_1_06",
+        "gpt_picture_1_07",
+        "gpt_picture_1_08",
+        "gpt_picture_1_09",
+        "gpt_picture_1_10",
+        "gpt_picture_1_11",
+        "gpt_picture_1_12"
+      ],
       "fetal_monitoring": [
         "fhr_gemini_smoke_2026_06_13_01",
         "fhr_gemini_smoke_2026_06_13_02",
@@ -1921,6 +1945,10 @@
         "fhr_gemini_smoke_2026_06_13_04",
         "fhr_gemini_smoke_2026_06_13_05",
         "fhr_gemini_smoke_2026_06_13_06"
+      ],
+      "fundal_position": [
+        "gpt_picture_1_17",
+        "gpt_picture_1_18"
       ],
       "injection_site": [
         "gpt_injection_smoke_2026_06_15_matrix_route_match_08",
@@ -2039,6 +2067,10 @@
         "ekg_pacer_failure_to_capture_2026_07_01",
         "ekg_pacer_failure_to_pace_2026_07_01",
         "ekg_pacer_failure_to_sense_2026_07_01",
+        "gpt_picture_1_13",
+        "gpt_picture_1_14",
+        "gpt_picture_1_15",
+        "gpt_picture_1_16",
         "gpt_stroke_2026_06_16_case_acute_ischemic_stroke_warfarin_01",
         "opus26_case_refeeding_syndrome_01_q3",
         "opus26_case_refeeding_syndrome_01_q5",

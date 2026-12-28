@@ -28,7 +28,7 @@
 
 .picture-groups {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 0.35rem;
   margin: 1rem 0 0.65rem;
 }
@@ -90,15 +90,95 @@
   color-scheme: light;
 }
 
-.sample-art > svg,
+.sample-image > svg,
 .sample-frames > svg {
   display: block;
   width: 100%;
   margin: auto;
 }
 
-.sample-art > svg[data-kind="equipment_setup"] {
+.picture-portrait .sample-image > svg {
   max-width: 25rem;
+}
+
+.question-card .picture-sample {
+  width: min(100%, 38rem);
+  margin: 0 auto;
+}
+
+.question-card .picture-sample:has([data-kind="rhythm_strip"]) {
+  width: min(100%, 56rem);
+}
+
+.picture-sample > header,
+.picture-sample .visual-focus-header {
+  flex-wrap: wrap;
+}
+
+.picture-sample h3,
+.picture-sample .visual-focus-header h2 {
+  min-width: 0;
+  flex: 1 1 7rem;
+  overflow-wrap: anywhere;
+}
+
+.picture-sample h3 span,
+.picture-sample .visual-focus-header h2 span {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+@media (min-width: 1101px) {
+  .standalone-visual-layout:has(.picture-sample) {
+    grid-template-columns: minmax(25rem, 0.72fr) minmax(0, 1fr);
+  }
+
+  .standalone-visual-pane .picture-portrait {
+    width: min(100%, 23rem);
+  }
+
+  .standalone-visual-pane .picture-sample:has(.sample-frames) {
+    width: min(100%, max(23rem, 57vh));
+  }
+}
+
+/* The picture questions have two response columns. Keep both choices
+   beside their row even in the phone layout and the narrower split pane. */
+.question-card:has(.picture-sample) .matrix-table:has(thead th:nth-child(3):last-child) {
+  min-width: 20rem;
+  table-layout: fixed;
+}
+
+.question-card:has(.picture-sample) .matrix-table:has(thead th:nth-child(3):last-child) thead th:first-child {
+  width: 48%;
+}
+
+.question-card:has(.picture-sample) .matrix-table :is(th, td) {
+  padding: 0.6rem 0.35rem;
+  overflow-wrap: anywhere;
+  vertical-align: middle;
+}
+
+@media (max-width: 480px) {
+  .question-card:has(.picture-sample) .matrix-table .bilingual-text {
+    font-size: calc(0.9rem * var(--font-scale));
+  }
+}
+
+.question-card:has(.picture-sample) .matrix-table td button {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  max-width: 100%;
+}
+
+.question-card:has(.picture-sample) .matrix-table td button[aria-disabled="true"] small {
+  white-space: normal;
+}
+
+.picture-caption {
+  text-align: center;
+  margin: 0.5rem;
 }
 
 .sample-picture svg[data-kind="rhythm_strip"] {
@@ -132,7 +212,7 @@
 }
 
 @container (width < 34rem) {
-  .sample-pan:not(:has(+ .sample-art > [data-kind="equipment_setup"])) {
+  .picture-sample:not(.picture-portrait) .sample-pan {
     display: block;
   }
 }
@@ -147,11 +227,11 @@
   overflow-x: auto;
 }
 
-.visual-focus-body .sample-art > svg {
+.visual-focus-body .sample-image > svg {
   min-width: 34rem;
 }
 
-.visual-focus-body .sample-art > svg[data-kind="equipment_setup"] {
+.picture-portrait .visual-focus-body .sample-image > svg {
   min-width: 30rem;
   max-width: 35rem;
 }
@@ -164,6 +244,10 @@
 @media (max-width: 760px) {
   .picture-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .picture-groups {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .picture-groups button {
@@ -188,4 +272,9 @@
   .picture-sample button {
     padding-inline: 0.45rem;
   }
+}
+
+.visual-focus-body .sample-art:focus-visible {
+  outline: 3px solid #125a96;
+  outline-offset: -4px;
 }

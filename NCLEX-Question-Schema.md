@@ -1,6 +1,6 @@
 # NCLEX Bank — Canonical Question Schema
 
-**schemaVersion: `2.0` — current/default authoring version.** This document is the canonical authoring and review contract; runtime behavior is implemented by `src/types.ts`, `src/schema.ts`, and the registered modules under `src/visuals/`. `1.0` standalone-question banks, `1.1` case-study banks, `1.2` visual banks, `1.3` highlight banks, `1.4` bowtie banks, `1.5` rationale-visual banks, `1.6` unfolding case-study metadata banks, `1.7` pacer-bearing rhythm-strip banks, `1.8` structured-measurement banks, `1.9` `io_trend` banks, `2.0` censored-value (`bound`) and structured-measurement `population` banks, and `2.1` explicit typed-baseline boundary banks remain supported. Support for 2.1 does not change the ordinary authoring default from 2.0. The `SchemaVersion` union in `src/types.ts` is the single source of truth for supported versions. Do not change shapes without bumping `schemaVersion` and writing a migration.
+**schemaVersion: `2.0` — current/default authoring version.** This document is the canonical authoring and review contract; runtime behavior is implemented by `src/types.ts`, `src/schema.ts`, and the registered modules under `src/visuals/`. `1.0` standalone-question banks, `1.1` case-study banks, `1.2` visual banks, `1.3` highlight banks, `1.4` bowtie banks, `1.5` rationale-visual banks, `1.6` unfolding case-study metadata banks, `1.7` pacer-bearing rhythm-strip banks, `1.8` structured-measurement banks, `1.9` `io_trend` banks, `2.0` censored-value (`bound`) and structured-measurement `population` banks, `2.1` explicit typed-baseline boundary banks, and `2.2` drawn-picture banks remain supported. Support for 2.1 and 2.2 does not change the ordinary authoring default from 2.0. The `SchemaVersion` union in `src/types.ts` is the single source of truth for supported versions. Do not change shapes without bumping `schemaVersion` and writing a migration.
 
 ---
 
@@ -36,7 +36,7 @@ A generated bank is one JSON object:
 }
 ```
 
-The importer also accepts a bare `[ ... ]` array of Question objects (no envelope). When present, `meta.schemaVersion` must be `"1.0"`, `"1.1"`, `"1.2"`, `"1.3"`, `"1.4"`, `"1.5"`, `"1.6"`, `"1.7"`, `"1.8"`, `"1.9"`, `"2.0"`, or `"2.1"`. Bare learner imports remain version-agnostic; supported tokens and feature floors apply to versioned envelopes. `case_study` requires `"1.1"` or later. `visual` requires `"1.2"` or later. `highlight`, including a highlight embedded in a case study, requires `"1.3"`. Standalone `bowtie` requires `"1.4"`. `rationale.visuals` (explanation visuals) requires `"1.5"`. Case-study unfolding metadata fields (`stageId`, `answerableAfterStageId`, stage `trigger`/`narrative`/`timeOffset`, and exhibit `type`) require `"1.6"`. Pacer-bearing `rhythm_strip` visuals require `"1.7"`. Case-study exhibit `structuredMeasurements` requires `"1.8"`. `io_trend` visuals require `"1.9"`. A censored panel value's `bound` and structured-measurement `population` require `"2.0"`. Exact typed baseline `answerableAfterStageId: {"kind":"baseline"}` requires `"2.1"`.
+The importer also accepts a bare `[ ... ]` array of Question objects (no envelope). When present, `meta.schemaVersion` must be `"1.0"`, `"1.1"`, `"1.2"`, `"1.3"`, `"1.4"`, `"1.5"`, `"1.6"`, `"1.7"`, `"1.8"`, `"1.9"`, `"2.0"`, `"2.1"`, or `"2.2"`. Bare learner imports remain version-agnostic; supported tokens and feature floors apply to versioned envelopes. `case_study` requires `"1.1"` or later. `visual` requires `"1.2"` or later. `highlight`, including a highlight embedded in a case study, requires `"1.3"`. Standalone `bowtie` requires `"1.4"`. `rationale.visuals` (explanation visuals) requires `"1.5"`. Case-study unfolding metadata fields (`stageId`, `answerableAfterStageId`, stage `trigger`/`narrative`/`timeOffset`, and exhibit `type`) require `"1.6"`. Pacer-bearing `rhythm_strip` visuals require `"1.7"`. Case-study exhibit `structuredMeasurements` requires `"1.8"`. `io_trend` visuals require `"1.9"`. A censored panel value's `bound` and structured-measurement `population` require `"2.0"`. Exact typed baseline `answerableAfterStageId: {"kind":"baseline"}` requires `"2.1"`. A `chest_drain`, `equipment_setup`, `fundal_position` or any `rhythm_strip` with `lead`, `stOffsetMv` (including zero) or `tWave` requires `"2.2"`. This floor covers standalone and embedded questions, their rationale figures, global case exhibits and stage exhibits. For those fields the learner importer rejects older versioned envelopes per affected question, and export chooses 2.2. Bare arrays remain version-agnostic. To receive these items migrate only the destination envelope’s `meta.schemaVersion` before consolidation. No existing question needs conversion.
 
 ---
 
@@ -116,7 +116,10 @@ Committed visual lanes (append-only). The per-kind sections below are canonical 
 
 | `kind` | Description |
 |---|---|
-| `rhythm_strip` | ECG waveform |
+| `rhythm_strip` | ECG waveform with optional limb lead, ST offset or T/U morphology |
+| `chest_drain` | Wet-suction drain with timed chamber observations |
+| `equipment_setup` | IV, oxygen, urinary, feeding or tracheostomy equipment |
+| `fundal_position` | Front view with midline, umbilicus and centimeter scale |
 | `capnography` | End-tidal CO₂ capnogram |
 | `vitals_trend` | Multi-vital time-series chart |
 | `lab_trend` | Serial laboratory values (1–2 analytes, ≥3 timepoints) |
@@ -192,7 +195,7 @@ These fields give validators, `selfCheck`, and auditors a shared contract to ver
 - Verifying pattern assertions where applicable (e.g. capnography plateau/phase assertions)
 - Verifying necessity assertions (`visual_justification` present; at least one keyed cue declared)
 
-`selfCheck` errors are non-fatal at import (items are not skipped) but must be resolved before visual items are treated as reviewed study material.
+A question-level `selfCheck` error fails validation and skips that item on import. Exhibits and rationale figures receive structural checks without the question-level comparison.
 
 Default supported locations:
 - Top-level or embedded `multiple_choice`, `select_all`, and `matrix` questions.
@@ -215,7 +218,8 @@ Every visual `kind` is a self-contained module under `src/visuals/kinds/<kind>.t
 - `validate(spec) → VisualError[]` — structural + range validation of the spec **alone**; this is what the per-kind "Validation rules" below enumerate.
 - `selfCheck?(spec, question) → VisualError[]` — optional cross-consistency check of render-vs-answer. This includes arithmetic gates (I&O totals, label dose, Parkland volume), waveform phase gates (`fetal_monitoring`), and pacer cross-checks for `rhythm_strip` items that include a `pacer` object.
 - `renderSvg(spec) → string` — pure, deterministic, XML-escaped SVG. No `Math.random` (seed the shared PRNG from `spec.seed ?? 0`), no `Date`/`performance`, no DOM, no network, no module-level mutable state. Route all coordinate numbers through the shared fixed-decimal formatter so float formatting can't drift; XML-escape any free text (only `caption` today).
-- `requiredSchemaVersion?` / `allowedItemTypes?` — default to `"1.2"` and the global placement set above; a kind overrides only if it differs.
+- `picture?(spec)` supplies neutral names, spoken observations and an optional storyboard to the shared picture viewer. The same viewer serves the Preview Lab, study and review.
+- `schemaVersionFor?(spec)` can declare a feature-specific version. Static `requiredSchemaVersion?` / `allowedItemTypes?` — default to `"1.2"` and the global placement set above; a kind overrides only if it differs.
 - `fixtures` — colocated valid + invalid examples the generic conformance harness runs automatically.
 
 The compile-time spec union (`QuestionVisual`) is assembled in one barrel (`src/visuals/types.ts`) with **append-only** single-line additions; that union line is the only shared compile-time touch-point.
@@ -226,7 +230,7 @@ The compile-time spec union (`QuestionVisual`) is assembled in one barrel (`src/
 2. Reuse `src/visuals/primitives/` (`prng`, `graphPaper`, `escapeXml`, and later `chart`/`table`) — do not re-implement scaling or PRNG.
 3. Add `| <Kind>Visual` to the union in `src/visuals/types.ts` (append-only).
 4. Add `import "./<kind>";` to `src/visuals/kinds/index.ts` (append-only registration barrel).
-5. Add a per-kind subsection here (params, vocab, validation rules, caption rule).
+5. Declare the allowed keys in `src/allowedKeys.ts`. Add a per-kind subsection here (params, vocab, validation rules, caption rule).
 6. Run `npm run test-visuals` + `npm run validate-bank -- banks/*.json` + `npm run coverage-report` + `npm run build`.
 7. Separately, generate questions via the kind's content lane and follow the [Visual Question Workflow](AGENTS.md#visual-question-workflow).
 
@@ -283,15 +287,59 @@ Validation rules:
 - `pacer.capturedSpikeTimesSec` is required when `pacer` is present, must be unique, and every entry must also appear in `spikeTimesSec`. Each captured spike must leave room for the generated captured QRS before the strip end.
 - `pacer.finding` must be one of `capture`, `failure_to_capture`, `failure_to_sense`, or `failure_to_pace`.
 - `caption.en`, if caption is present, is required. `caption.zh` is optional but must be non-empty if present.
-- For `pvc` strips, the kind validator (so every carrier: question visual, rationale visual, case and stage exhibit) verifies that the strip renders `ectopicCount` isolated PVCs, that each is premature and followed by a full compensatory pause, and, sampled from the drawn trace, that each PVC T wave is visibly negative, the next sinus P wave stays visible and the preceding sinus T wave is not swallowed. When the even-spread placement comes up short, the renderer falls back to the nearest feasible non-adjacent placement, so a count is rejected only when no isolated placement fits. `selfCheck` is a no-op for non-pacer rhythm strips. Pacer-bearing `rhythm_strip` visuals require bank schema `1.7`. For pacer strips, `selfCheck` requires `meta.visual_justification` and `meta.expected.pacerFinding`, verifies the expected finding matches `pacer.finding`, checks capture/failure-to-capture array consistency, verifies failure-to-pace gaps against the intrinsic rhythm, and verifies failure-to-sense spikes against intrinsic QRS/T windows.
+- For `pvc` strips, the kind validator (so every carrier: question visual, rationale visual, case and stage exhibit) verifies that the strip renders `ectopicCount` isolated PVCs, that each is premature and followed by a full compensatory pause, and, sampled from the drawn trace, that each PVC T wave is visibly negative, the next sinus P wave stays visible and the preceding sinus T wave is not swallowed. When the even-spread placement comes up short, the renderer falls back to the nearest feasible non-adjacent placement, so a count is rejected only when no isolated placement fits. Legacy rhythm strips without a pacer or schema 2.2 fields have no question-level comparison. Pacer-bearing `rhythm_strip` visuals require bank schema `1.7`. For pacer strips, `selfCheck` requires `meta.visual_justification` and `meta.expected.pacerFinding`, verifies the expected finding matches `pacer.finding`, checks capture/failure-to-capture array consistency, verifies failure-to-pace gaps against the intrinsic rhythm, and verifies failure-to-sense spikes against intrinsic QRS/T windows.
 
 The `caption` must never reveal the answer. For example, do not caption a strip `"Atrial fibrillation"` on an item asking the learner to identify atrial fibrillation.
 
-**Developer preview only.** The comparison view passes optional `lead` (I, II or III) and
-`stOffsetMv` (finite, −0.2 to +0.2 mV at the J point) separately from the bank visual.
-An explicit offset, including zero, requires unpaced `sinus`, QRS ≤ 0.10 s, PR ≥ 0.12 s,
-QT ≥ QRS + 0.20 s and R–R ≥ PR + QT + 0.04 s. These limits keep the waves separate.
-Omit the offset for the existing trace. Neither preview option is a bank field.
+**Schema 2.2.** `lead` labels I, II or III. With a label alone, the legacy waveform
+is unchanged. Optional `stOffsetMv` is finite, −0.2 to +0.2 mV, measured at the
+J point against the TP baseline. Zero gives a level comparison. Alternatively set
+`tWave` to `flat_with_u` or `peaked` at 60–90 bpm. Do not combine the two shape fields.
+Both paths require unpaced `sinus`, QRS ≤ 0.10 s, PR ≥ 0.12 s and QT ≥ QRS + 0.20 s.
+R–R must cover PR + QT + 0.04 s, plus another 0.18 s for the separate U wave.
+These are drawing limits. A single lead cannot establish an infarction or an electrolyte level.
+
+For a question using any new field, `meta.expected` includes `rhythm`, `rateBpm` and the
+exact new fields present on the strip. Keep `pacerFinding` on labeled pacer strips.
+The pacer checks above still apply. Omit all new fields for byte-identical legacy output.
+
+### Drawn pictures — schema `2.2`
+
+Each of the next three kinds uses the default placements. For a question, supply
+`meta.visual_justification` and independently declare the pictured state in
+`meta.expected` with every field below except `kind` and `caption`. The renderer reads
+the visual only. The comparison rejects missing, extra or different state fields.
+An optional `caption` requires nonempty `en` and, if supplied, nonempty `zh`.
+Label parts and units only. Keep interpretations out of captions and spoken text.
+A reviewer should swap the picture, keep the question wording fixed and verify that
+the answer changes. These value limits describe drawable ranges.
+
+### Kind: `chest_drain`
+
+- `drainageMl` is 0–500 in 50 mL steps. `waterSealCm` is a whole 1–3 and `suctionControlCm` a whole 5–25.
+- `suctionOn` is boolean. `waterSealBehavior` is `still`, `tidaling`, `intermittent_bubbling` or `continuous_bubbling`. Use `tidaling` only off suction in this model.
+- The 0–4 s storyboard samples the same paths and water levels as playback. With suction on it includes both moving wells. Identify the chamber without labeling the finding.
+
+### Kind: `equipment_setup`
+
+Choose one `equipment` and only its fields. Both normal and misplaced configurations must render.
+
+| Equipment | Required state |
+|---|---|
+| `iv_piggyback` | `connection: "upper_y_below_check_valve"`, `secondaryHeight` of `higher`, `level` or `lower`, and `primaryClamp` and `secondaryClamp` each `open` or `closed`. Specify single-channel height-dependent flow in the scenario. |
+| `non_rebreather` | `flowLpm` is a whole 0–15, measured at the float center. `reservoir` is `full` or `nearly_collapsed`. |
+| `urinary_drainage` | `bagPosition` is `frame_below_bladder` or `rail_above_bladder`. |
+| `tube_feeding` | `feedingRunning: true` with a whole `headAngleDeg` of 0–45. |
+| `speaking_valve` | `cuff` is `inflated` or `deflated`. The attached one-way valve is fixed. The cuff determines the pilot balloon. |
+
+Captions must leave bag height, clamps, flow, angle and cuff state for the learner to read.
+
+### Kind: `fundal_position`
+
+`heightCm` is an integer from −4 to +4 relative to the umbilicus. Positive is above.
+`position` is `left`, `midline` or `right` from the client’s perspective. Use the picture
+for height or displacement, and give firmness in the text. A caption must leave the
+position and height unstated.
 
 ### Kind: `capnography`
 

@@ -296,6 +296,23 @@ export const verifySnapshotParity = (
   }
 };
 
+// The reference can predate the first content for a newly registered kind.
+// Only first appearances with real, in-scope content can lack a prior file.
+// verifySnapshotParity still checks every prior ID, hash and proof, and the
+// new baseline still has to cover the entire current registry.
+export const verifyPriorSnapshots = (
+  before: ParityStateRecord[],
+  after: ParityStateRecord[],
+  snapshots: Awaited<ReturnType<typeof loadSnapshotRecords>>,
+  scope: string[],
+  registered = listVisualKinds(),
+): void => {
+  const priorKinds = new Set(before.map(record => record.kind));
+  const addedKinds = new Set(after.filter(record => !priorKinds.has(record.kind)).map(record => record.kind));
+  const expected = registered.filter(kind => !addedKinds.has(kind) || !scope.includes(kind));
+  verifySnapshotParity(before, snapshots.kinds, snapshots.records, expected.sort(byteSort));
+};
+
 export const verifyCommittedPromotedBaseline = async (): Promise<number> => {
   const live = await buildLiveParityState();
   const snapshots = await loadSnapshotRecords();
@@ -369,7 +386,10 @@ const rendererChangedForKind = (kind: string, changedFiles: Set<string>): boolea
     path.startsWith("src/visuals/primitives/")
   );
   if (shared) return true;
-  if (kind === "rhythm_strip") return changedFiles.has("src/visuals/kinds/rhythmStrip.ts");
+  if (kind === "rhythm_strip") return changedFiles.has("src/visuals/kinds/rhythmStrip.ts") ||
+    changedFiles.has("src/visuals/kinds/repolarization.ts");
+  if (changedFiles.has(`src/visuals/kinds/${kind}.ts`)) return true;
+  if (kind === "equipment_setup" && [...changedFiles].some(path => path.startsWith("src/visuals/kinds/equipment/"))) return true;
   return [...changedFiles].some((path) => path.startsWith(`src/visuals/kinds/${kind}/`));
 };
 
@@ -803,8 +823,8 @@ const runBootstrap = async (options: CliOptions, beforeRef: string): Promise<str
 const runOrdinaryRebaseline = async (options: CliOptions, beforeRef: string): Promise<string> => {
   const baseline = await loadSnapshotRecords();
   const beforeState = await renderStateAtRef(beforeRef);
-  verifySnapshotParity(beforeState, baseline.kinds, baseline.records);
   const afterState = await buildLiveParityState();
+  verifyPriorSnapshots(beforeState, afterState, baseline, options.scope);
   const deltas = buildOrdinaryDeltas(beforeState, afterState, options.scope, changedFilesFrom(beforeRef));
   const generatedAt = new Date().toISOString();
   const path = receiptPath(generatedAt, false);

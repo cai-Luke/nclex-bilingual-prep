@@ -25,6 +25,7 @@ import {
   stripReceiptVolatile,
   verifyCommittedPromotedBaseline,
   verifySnapshotParity,
+  verifyPriorSnapshots,
   withTemporaryWorktree,
   writeTracingArtifacts,
   type ParityStateRecord,
@@ -182,6 +183,23 @@ assert.throws(
   /SVG hash drift for one/,
 );
 
+const firstDrain = state("first-drain", { kind: "chest_drain" });
+const prior = { kinds: ["rhythm_strip"], records: [expected] };
+const registry = ["rhythm_strip", "chest_drain"];
+verifyPriorSnapshots([one], [one, firstDrain], prior, ["chest_drain"], registry);
+assert.throws(() => verifyPriorSnapshots([one], [one, firstDrain], prior, [], registry), /expected snapshot files/);
+assert.throws(() => verifyPriorSnapshots([one], [one], prior, ["chest_drain"], registry), /expected snapshot files/);
+assert.throws(() => verifyPriorSnapshots([one, firstDrain], [one, firstDrain], prior, ["chest_drain"], registry),
+  /expected snapshot files/);
+assert.throws(() => verifyPriorSnapshots([one], [one, firstDrain], { ...prior, records: [] }, ["chest_drain"], registry),
+  /missing snapshot record one/);
+assert.throws(() => verifySnapshotParity([one, firstDrain], prior.kinds, prior.records, registry), /expected snapshot files/);
+assert.throws(() => serializeSnapshotFiles([one], registry), /do not equal registered kinds/);
+assert.throws(() => buildOrdinaryDeltas([one], [one, firstDrain], ["chest_drain"], ["src/visuals/kinds/chest_drain.ts"]),
+  /identity drift/);
+assert.throws(() => buildOrdinaryDeltas([one], [one, firstDrain], ["chest_drain"],
+  ["src/visuals/kinds/chest_drain.ts", "banks/visual-canonical.json"]), /ambiguous/);
+
 const changed = state("one", { svgHash: "b".repeat(64) });
 assert.throws(
   () => buildOrdinaryDeltas([one], [changed], [], ["banks/visual-canonical.json"]),
@@ -338,12 +356,12 @@ const worktreesAfterFailure = execFileSync("git", ["worktree", "list", "--porcel
 assert.equal(worktreesAfterFailure, worktreesBefore, "failed callbacks must not leave a registered worktree");
 
 const beforeState = await renderStateAtRef(head);
-assert.equal(beforeState.length, 192, "the before-ref worktree must render the old source tree and full bank population");
+assert.equal(beforeState.length, 210, "the before-ref worktree must render the old source tree and full bank population");
 const worktreesAfterSuccess = execFileSync("git", ["worktree", "list", "--porcelain"], { encoding: "utf8" });
 assert.equal(worktreesAfterSuccess, worktreesBefore, "successful renders must not leave a registered worktree");
 
 const liveCount = await verifyCommittedPromotedBaseline();
-assert.equal(liveCount, 192);
+assert.equal(liveCount, 210);
 
 const legacySnapshot = JSON.parse(await readFile(LEGACY_SNAPSHOT_PATH, "utf8")) as Record<string, unknown>;
 assert.equal(Object.hasOwn(legacySnapshot, "svgHashes"), false);
@@ -360,4 +378,4 @@ assert.equal(initialReceipt.u0Migration?.allStructurallyEligible, true);
 assert.equal(initialReceipt.u0Migration?.migrated?.length, 3);
 assert(initialReceipt.u0Migration?.migrated?.every((record) => record.equal === true));
 
-console.log("promoted visual parity tests passed (192 snapshots, bootstrap/steady-state mechanics, clean before-ref worktree)");
+console.log("promoted visual parity tests passed (210 snapshots, bootstrap/steady-state mechanics, clean before-ref worktree)");

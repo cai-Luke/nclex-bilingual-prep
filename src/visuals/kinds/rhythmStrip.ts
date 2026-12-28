@@ -1,3 +1,6 @@
+import { checkPicture } from "../primitives/picture";
+import { hasStripFields, plotRepolarization, validateStripFields, describeStrip, type LimbLead } from "./repolarization";
+export { limbLeads, type LimbLead } from "./repolarization";
 import { escapeXml } from "../primitives/escapeXml";
 import { mulberry32, type Rng } from "../primitives/prng";
 import { fmt, mvToPx, pxPerMv, pxPerSec, renderGrid, secondsToPx } from "../primitives/graphPaper";
@@ -28,6 +31,9 @@ export type PacerFinding = "capture" | "failure_to_capture" | "failure_to_sense"
 export type RhythmStripVisual = {
   kind: "rhythm_strip";
   rhythm: RhythmClass;
+  lead?: LimbLead;
+  stOffsetMv?: number;
+  tWave?: "flat_with_u" | "peaked";
   rateBpm: number;
   durationSec?: number;
   seed?: number;
@@ -421,11 +427,7 @@ const renderCalibrationPulse = (x: number, baselineY: number) => {
   return `<path d="M ${fmt(x)} ${fmt(baselineY)} h ${fmt(foot)} v ${fmt(-mvToPx(1))} h ${fmt(width)} v ${fmt(mvToPx(1))} h ${fmt(foot)}" fill="none" stroke="#263238" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-calibration-mv="1" data-calibration-sec="0.2" data-calibration-top-y="${fmt(topY)}"/>`;
 };
 
-export const limbLeads = ["I", "II", "III"] as const;
-export type LimbLead = (typeof limbLeads)[number];
-
-// The developer preview can supply a trace on the same calibrated paper.
-// Neither the optional label nor the trace builder is a bank field.
+// All traces use the same paper and calibration pulse.
 export const drawRhythmStrip = (
   spec: RhythmStripVisual,
   drawTrace: (plot: (timeSec: number, mv: number) => void) => void,
@@ -466,7 +468,14 @@ export const renderLabelledRhythmStrip = (input: RhythmStripVisual, lead?: LimbL
   }, lead);
 };
 
-export const renderRhythmStripSvg = (input: RhythmStripVisual): string => renderLabelledRhythmStrip(input);
+export const renderRhythmStripSvg = (input: RhythmStripVisual): string => {
+  if (!hasStripFields(input)) return renderLabelledRhythmStrip(input);
+  const errors = validateRhythmStrip(input);
+  if (errors.length) throw new RangeError(errors.map(e => e.message).join(", "));
+  return input.stOffsetMv === undefined && input.tWave === undefined
+    ? renderLabelledRhythmStrip(input, input.lead)
+    : drawRhythmStrip(input, plot => plotRepolarization(input, plot), input.lead);
+};
 
 // ---------------------------------------------------------------------------
 // Validation (reproduces the schema doc's rhythm-strip rules verbatim)
@@ -611,6 +620,7 @@ const validateRhythmStrip = (spec: RhythmStripVisual): VisualError[] => {
     if (errs.length === 0) errs.push(...pvcIntrinsicErrors(spec));
   }
 
+  if (!errs.length && hasStripFields(spec)) errs.push(...validateStripFields(spec));
   if (value.calibrationPulse !== undefined && typeof value.calibrationPulse !== "boolean") {
     errs.push({ path: "calibrationPulse", code: "calibration_not_boolean", message: "must be a boolean" });
   }
@@ -693,13 +703,21 @@ export const pvcIntrinsicErrors = (spec: RhythmStripVisual): VisualError[] => {
 
 export const selfCheckRhythmStrip = (spec: RhythmStripVisual, question: unknown): VisualError[] => {
   const value = spec as unknown as Record<string, unknown>;
+  const errors: VisualError[] = [];
+  if (hasStripFields(spec)) {
+    const { rhythm, rateBpm, lead, stOffsetMv, tWave, pacer } = spec;
+    errors.push(...checkPicture(question, {
+      rhythm, rateBpm,
+      ...(lead !== undefined && { lead }),
+      ...(stOffsetMv !== undefined && { stOffsetMv }),
+      ...(tWave !== undefined && { tWave }),
+      ...(pacer && { pacerFinding: pacer.finding }),
+    }));
+  }
   // Intrinsic PVC count/timing/morphology is enforced by validateRhythmStrip
   // for every carrier; PVC strips cannot carry a pacer.
-  if (value.rhythm === "pvc") return [];
-  if (value.pacer === undefined) return [];
-  if (!isRecord(value.pacer)) return [];
+  if (value.rhythm === "pvc" || !isRecord(value.pacer)) return errors;
 
-  const errors: VisualError[] = [];
   const normalized = normalizeSpec(spec);
   const pacer = normalized.pacer;
   if (!pacer || !isPacerFinding(pacer.finding)) return errors;
@@ -841,8 +859,15 @@ const fixtures: VisualKindModule<RhythmStripVisual>["fixtures"] = {
       durationSec: 6,
       pacer: { mode: "ventricular", setRateBpm: 60, spikeTimesSec: [1, 2, 5], capturedSpikeTimesSec: [1, 2, 5], finding: "failure_to_pace" },
     },
+    { kind: "rhythm_strip", rhythm: "sinus", rateBpm: 75, lead: "II", stOffsetMv: 0.2 },
+    { kind: "rhythm_strip", rhythm: "sinus", rateBpm: 75, lead: "II", tWave: "flat_with_u" },
+    { kind: "rhythm_strip", rhythm: "sinus", rateBpm: 75, lead: "II", tWave: "peaked" },
   ],
   invalid: [
+    { spec: { kind: "rhythm_strip", rhythm: "sinus", rateBpm: 75, lead: "V9" }, expectCode: "bad_lead" },
+    { spec: { kind: "rhythm_strip", rhythm: "sinus", rateBpm: 75, stOffsetMv: -0.3 }, expectCode: "bad_offset" },
+    { spec: { kind: "rhythm_strip", rhythm: "sinus", rateBpm: 90, tWave: "flat_with_u" }, expectCode: "insufficient_space" },
+    { spec: { kind: "rhythm_strip", rhythm: "sinus", rateBpm: 95, tWave: "peaked" }, expectCode: "wave_rate" },
     { spec: { kind: "rhythm_strip", rhythm: "nope", rateBpm: 75 }, expectCode: "bad_rhythm_class" },
     { spec: { kind: "rhythm_strip", rhythm: "sinus", rateBpm: 9999 }, expectCode: "rate_out_of_range" },
     { spec: { kind: "rhythm_strip", rhythm: "sinus" }, expectCode: "rate_required" },
@@ -879,15 +904,17 @@ const fixtures: VisualKindModule<RhythmStripVisual>["fixtures"] = {
 export const rhythmStripModule: VisualKindModule<RhythmStripVisual> = {
   kind: "rhythm_strip",
   allowedItemTypes: ["multiple_choice", "select_all", "matrix", "ordered_response", "dropdown_cloze"],
+  schemaVersionFor: s => hasStripFields(s) ? "2.2" : s.pacer ? "1.7" : "1.2",
+  picture: s => s.stOffsetMv === undefined && s.tWave === undefined ? undefined : {
+    name: { en: "ECG strip", zh: "心电图" },
+    description: describeStrip(s),
+  },
   validate: validateRhythmStrip,
   selfCheck: selfCheckRhythmStrip,
   renderSvg: renderRhythmStripSvg,
   fixtures,
 };
 
-// `requiredSchemaVersion` omitted -> registry default ("1.2"), matching current
-// behavior for non-pacer strips. Pacer-bearing strips still require schema "1.7"
-// via the full-schema visual traversal and explicit pacer predicate in schema.ts.
 // `allowedItemTypes` widened 2026-07-01 to add ordered_response/dropdown_cloze,
 // matching the existing lab_trend placement-override pattern. Permission only:
 // this does not convert any existing item.

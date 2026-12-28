@@ -82,7 +82,16 @@ export const allowedKeySets = {
   caption: ["en", "zh"],
   visualCommon: ["kind", "caption"],
   visualByKind: {
+    chest_drain: ["waterSealBehavior", "suctionOn", "drainageMl", "waterSealCm", "suctionControlCm"],
+    equipment_setup: [
+      "equipment", "connection", "secondaryHeight", "primaryClamp", "secondaryClamp",
+      "reservoir", "flowLpm", "bagPosition", "headAngleDeg", "feedingRunning", "cuff",
+    ],
+    fundal_position: ["heightCm", "position"],
     rhythm_strip: [
+      "lead",
+      "stOffsetMv",
+      "tWave",
       "rhythm",
       "rateBpm",
       "durationSec",

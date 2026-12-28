@@ -91,7 +91,7 @@ import { buildQuestionRescuePromptText } from "./reviewPrompt";
 import { StructuredMeasurementsStimulus } from "./StructuredMeasurementsStimulus";
 import { ExamCalculator } from "./ExamCalculatorPanel";
 import { VisualStimulus } from "./visuals";
-import { PictureSamples } from "./visuals/prototypes/PictureSamples";
+import { PictureSamples } from "./visuals/PictureSamples";
 import { mulberry32 } from "./visuals/primitives/prng";
 import { STANDALONE_SPLIT_VISUAL_KINDS, getVisibleCaseStages, usesStandaloneVisualSplit } from "./examLayout";
 import { useAppUpdate } from "./appUpdate";
@@ -3112,13 +3112,13 @@ export function QuestionCard({
           className={`exam-split-layout standalone-visual-layout ${usesStandaloneIoTrendLayout ? "standalone-io-trend-layout" : ""} ${usesStandaloneVitalsLayout ? "standalone-vitals-layout" : ""}`}
         >
           <aside className="standalone-visual-pane" aria-label="Clinical visual">
-            <VisualStimulus visual={question.visual} languageMode={languageMode} />
+            <VisualStimulus visual={question.visual} languageMode={languageMode} revealPictureTranslation={fullRevealed} />
           </aside>
           <div className="standalone-work-pane">{revealedAnswerBody}</div>
         </div>
       ) : (
         <>
-          <VisualStimulus visual={question.visual} languageMode={languageMode} />
+          <VisualStimulus visual={question.visual} languageMode={languageMode} revealPictureTranslation={fullRevealed} />
           {revealedAnswerBody}
         </>
       )}

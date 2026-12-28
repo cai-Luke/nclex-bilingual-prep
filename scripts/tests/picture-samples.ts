@@ -1,18 +1,19 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
-import { importQuestionsFromText } from "../../src/bankImport";
-import { validateBankObject } from "../../src/schema";
-import type { QuestionVisual } from "../../src/types";
+import { importQuestionsFromText, toExportEnvelope } from "../../src/bankImport";
+import { validateBankObject, supportedSchemaVersions } from "../../src/schema";
+import type { Question, QuestionVisual } from "../../src/types";
 import { getVisual, listVisualKinds, type VisualKindModule } from "../../src/visuals/registry";
-import { rhythmClasses, rhythmStripModule } from "../../src/visuals/kinds/rhythmStrip";
-import { chestDrain, describeDrain, drains, renderStoryboard } from "../../src/visuals/prototypes/chestDrain";
-import { describeSetup, equipmentSetup, setups } from "../../src/visuals/prototypes/equipmentSetup";
-import { comparisonStrip, renderStripPreview, stripOptions, validateStripPreview } from "../../src/visuals/prototypes/rhythmStripPreview";
+import { rhythmClasses, rhythmStripModule, type RhythmStripVisual } from "../../src/visuals/kinds/rhythmStrip";
+import { chestDrain, describeDrain, drains, renderStoryboard } from "../../src/visuals/kinds/chest_drain";
+import { describeSetup, equipmentSetup, equipmentPairs, setups } from "../../src/visuals/kinds/equipment_setup";
+import { fundalPosition, positions } from "../../src/visuals/kinds/fundal_position";
 import { typedBaselineCase } from "./typed-baseline-fixture";
 
-const checkPrototype = <T extends { kind: string }>(module: VisualKindModule<T>) => {
-  assert.equal(getVisual(module.kind), undefined);
-  assert(!listVisualKinds().includes(module.kind));
+const checkRegistered = <T extends { kind: string }>(module: VisualKindModule<T>) => {
+  assert.equal(getVisual(module.kind), module);
+  assert(listVisualKinds().includes(module.kind));
   for (const spec of module.fixtures.valid) {
     assert.deepEqual(module.validate(spec), []);
     const svg = module.renderSvg(spec);
@@ -24,8 +25,9 @@ const checkPrototype = <T extends { kind: string }>(module: VisualKindModule<T>)
     assert(module.validate(spec as T).some(e => e.code === expectCode), expectCode);
   }
 };
-checkPrototype(chestDrain);
-checkPrototype(equipmentSetup);
+checkRegistered(chestDrain);
+checkRegistered(equipmentSetup);
+checkRegistered(fundalPosition);
 
 // Compare the well interiors, including the drawn levels and graduations.
 const wells = (s: typeof drains[number]) =>
@@ -47,7 +49,7 @@ for (const [i, s] of drains.entries()) {
   const [left, middle, right] = wells(s);
   assert.equal(left, control);
   assert.equal(right, collection);
-  assert.equal(middle.includes("<animateTransform"), i === 1);
+  assert.equal(middle.includes("<animateTransform"), i === 1 || i === 2);
   assert.equal(middle.includes("<circle"), i >= 2);
   const { en, zh } = describeDrain(s);
   assert.match(zh, /水封室/);
@@ -66,14 +68,29 @@ for (const [i, s] of drains.entries()) {
   assert.deepEqual(frames.map(f => f.includes("<circle")), i === 2
     ? [false, true, true, false, false] : Array(5).fill(i === 3));
   if (i === 0) assert.equal(new Set(frames).size, 1);
+  if (i === 2) {
+    // At first release the tube is clear to its end, refilling only in the gap.
+    const levels = [0, 0.4, 1, 1.6, 2.2, 2.8, 3.5].map(stillAtSec =>
+      Number([...chestDrain.renderSvg(s, { stillAtSec }).matchAll(/translate\(0 ([\d.]+)\)/g)][1][1]));
+    assert.deepEqual(levels, [88, 146, 146, 146, 117, 88, 88]);
+  }
+  if (i === 3) assert(!middle.includes('x="15" width="22"'));
   if (i === 1) {
     assert.deepEqual(frames.map(f => Number([...f.matchAll(/translate\(0 ([\d.]+)\)/g)][1][1])), [88, 73.5, 59, 73.5, 88]);
   }
 }
 
+for (const [module, s] of [[chestDrain, drains[0]], [equipmentSetup, setups[0]]] as const) {
+  assert.doesNotMatch(module.renderSvg(s as never), /\p{Script=Han}/u);
+  const svg = module.renderSvg(s as never, { bilingual: true });
+  assert.match(svg, /lang="zh-Hans"/);
+  assert.doesNotMatch(svg, /aria-label="[^"]*\p{Script=Han}/u);
+}
+
 // Measure hang points and actual liquid surfaces. The primary clamp is
 // downstream of the single pump. The secondary joins below the valve.
 for (const s of equipmentSetup.fixtures.valid) {
+  if (s.equipment !== "iv_piggyback") continue;
   const svg = equipmentSetup.renderSvg(s);
   const surfaces = [...svg.matchAll(/translate\((114|300) (\d+)\)">\s*<path d="M0 [^]*?<path d="M-\d+ (\d+)H\d+V/g)]
     .map(m => Number(m[2]) + Number(m[3]));
@@ -103,10 +120,15 @@ assert.equal(setups[0].secondaryHeight, "lower");
 assert.equal(setups[0].primaryClamp, "open");
 assert.equal(setups[0].secondaryClamp, "open");
 
+const comparisonStrip: RhythmStripVisual = { kind: "rhythm_strip", rhythm: "sinus", rateBpm: 75, durationSec: 3 };
+const stripOptions = [{ lead: "II", stOffsetMv: 0.2 }, { lead: "II", stOffsetMv: 0 }] as const;
+const drawStrip = (strip: RhythmStripVisual, fields: Partial<RhythmStripVisual> = {}) =>
+  rhythmStripModule.renderSvg({ ...strip, ...fields });
+
 // The calibration path is 1 mV. Measure from the isoelectric Q onset to
 // the first flat segment after S on every drawn beat, without data-* hints.
 const points = (svg: string) => /<polyline points="([^"]+)"/.exec(svg)![1].split(" ").map(p => p.split(",").map(Number));
-const [raised, normal] = stripOptions.map(options => renderStripPreview(comparisonStrip, options));
+const [raised, normal] = stripOptions.map(options => drawStrip(comparisonStrip, options));
 const pulse = Number(/<path d="M [\d.]+ [\d.]+ h [\d.]+ v -([\d.]+)/.exec(raised)![1]);
 assert.equal(pulse, 60);
 assert.match(raised, />II<\/text>/);
@@ -135,69 +157,180 @@ for (const [n, r] of peaks.entries()) {
   if (n) assert(Math.abs(a[r][0] - a[peaks[n - 1]][0] - 120) < 1e-9); // 75 bpm
 }
 for (const rhythm of rhythmClasses.filter(r => r !== "sinus")) {
-  assert(validateStripPreview({ ...comparisonStrip, rhythm }, { stOffsetMv: 0 }).some(e => e.code === "unsupported_beat"));
+  assert(rhythmStripModule.validate({ ...comparisonStrip, rhythm, stOffsetMv: 0 }).some(e => e.code === "unsupported_beat"));
 }
 for (const stOffsetMv of [NaN, Infinity, -Infinity, 0.201, -0.201, "0.2" as unknown as number]) {
-  assert.throws(() => renderStripPreview(comparisonStrip, { stOffsetMv }), RangeError);
+  assert.throws(() => drawStrip(comparisonStrip, { stOffsetMv }), RangeError);
 }
-assert.throws(() => renderStripPreview(comparisonStrip, { lead: "<script>" as "II" }), RangeError);
+assert.throws(() => drawStrip(comparisonStrip, { lead: "<script>" as "II" }), RangeError);
 for (const patch of [
   { pacer: rhythmStripModule.fixtures.valid.find(s => s.pacer)!.pacer }, { qrsSec: 0.12 },
   { qtSec: 0.19 }, { prSec: 0.06 }, { rateBpm: 140 }, { qtSec: 0.7, rateBpm: 100 },
 ]) {
-  assert.throws(() => renderStripPreview({ ...comparisonStrip, ...patch }, stripOptions[0]), RangeError);
+  assert.throws(() => drawStrip({ ...comparisonStrip, ...patch }, stripOptions[0]), RangeError);
 }
 for (const rateBpm of [20, 67, 100]) {
   for (const stOffsetMv of [-0.2, 0, 0.2]) {
-    const trace = points(renderStripPreview({ ...comparisonStrip, qrsSec: 0.1, rateBpm }, { stOffsetMv }));
+    const trace = points(drawStrip({ ...comparisonStrip, qrsSec: 0.1, rateBpm }, { stOffsetMv }));
     assert(trace.every(([x, y], i) => y > 0 && y < 186 && x >= 72 && x <= 522 && (!i || x > trace[i - 1][0])));
     assert.equal(trace.at(-1)![1], baseline);
   }
 }
-for (const spec of rhythmStripModule.fixtures.valid) {
-  assert.equal(renderStripPreview(spec), rhythmStripModule.renderSvg(spec));
-}
+// Independent oracle from all nine original fixtures at 37f0308a.
+assert.equal(createHash("sha256").update(rhythmStripModule.fixtures.valid.slice(0, 9)
+  .map(spec => rhythmStripModule.renderSvg(spec)).join("\n")).digest("hex"),
+  "dd4e90cd1b07d807dd3f5f7de5a55b6152d0bdfad726c2e9de4219ff74c88378");
 const legacy = rhythmStripModule.renderSvg(comparisonStrip);
 for (const lead of ["I", "II", "III"] as const) {
-  const labelled = renderStripPreview(comparisonStrip, { lead });
+  const labelled = drawStrip(comparisonStrip, { lead });
   assert(labelled.includes(`>${lead}</text>`));
   assert.deepEqual(points(labelled), points(legacy));
 }
 
-// Exercise the actual learner importer on every carrier, using in-memory
-// copies only. No prototype is a QuestionVisual, even in a rationale.
-const original = JSON.parse(readFileSync("banks/visual-canonical.json", "utf8")).questions[0];
-const upload = (q: unknown) => importQuestionsFromText(JSON.stringify([q]), new Set(), "picture test");
-for (const visual of [drains[0], setups[0]]) {
-  const contexts = (v: unknown) => {
-    const q = structuredClone(original);
-    const container = typedBaselineCase();
-    const { caseStudy } = container;
-    const part = { ...q, id: "embedded" };
-    const rationale = { ...q.rationale, visuals: [v] };
-    return [
-      { ...q, visual: v }, { ...q, rationale },
-      { ...container, caseStudy: { ...caseStudy, questions: [{ ...part, visual: v }, caseStudy.questions[1]] } },
-      { ...container, caseStudy: { ...caseStudy, questions: [{ ...part, rationale }, caseStudy.questions[1]] } },
-      { ...container, caseStudy: { ...caseStudy, exhibits: [{ ...caseStudy.exhibits[0], visual: v }] } },
-      { ...container, caseStudy: { ...caseStudy, stages: [{ ...caseStudy.stages![0], exhibits: [{ ...caseStudy.stages![0].exhibits[0], visual: v }] }] } },
-    ];
-  };
-  for (const control of contexts(comparisonStrip)) { const { summary } = upload(control); assert.equal(summary.imported, 1, JSON.stringify(summary.skipped)); }
-  for (const q of contexts(visual)) {
-    const { records, summary } = upload(q);
-    assert.equal(records.length, 0);
-    assert(summary.skipped[0].reasons.some(r => r.includes(".kind is invalid")));
-    assert.equal(validateBankObject([q]).ok, false);
+// Sample the drawn polyline in calibrated coordinates on every beat.
+// A flat T, U and following P must have distinct peaks separated by TP.
+// A peaked T has a symmetric 120 ms base and a single 9 mm summit.
+for (const tWave of ["flat_with_u", "peaked"] as const) {
+  for (const bpm of [60, 67, 75, 81, 82, 90]) {
+    const strip = { ...comparisonStrip, tWave, rateBpm: bpm, durationSec: 6 };
+    if (tWave === "flat_with_u" && bpm > 81) {
+      assert(rhythmStripModule.validate(strip).some(e => e.code === "insufficient_space"));
+      continue;
+    }
+    const trace = points(drawStrip(strip));
+    const rises: number[][] = trace.map(([x, y]) => [x, (baseline - y) / (pulse / 10)]);
+    const spikes = rises.flatMap(([, h], i) => h === 10 ? [i] : []);
+    assert(spikes.length >= 5);
+    for (const [n, r] of spikes.entries()) {
+      const end = spikes[n + 1] ?? trace.length;
+      const between = rises.slice(r + 2, end - (spikes[n + 1] ? 1 : 0));
+      assert.equal(between[0][1], 0);
+      const peaks = between.flatMap(([, height], i) =>
+        height > 0 && height > (between[i - 1]?.[1] ?? Infinity) && height >= (between[i + 1]?.[1] ?? Infinity) ? [i] : []);
+      const last = n === spikes.length - 1;
+      const heights = tWave === "flat_with_u" ? [0.55, 2.2] : [9];
+      if (!last) heights.push(1.4);
+      assert.deepEqual(peaks.map(i => +between[i][1].toFixed(2)), heights);
+      for (const [k, peak] of peaks.entries()) {
+        if (!k) continue;
+        const gap = between.slice(peaks[k - 1], peak).filter(([, h]) => h === 0);
+        assert(gap.length >= 2 && gap.at(-1)![0] - gap[0][0] >= 5.99);
+      }
+      if (tWave === "peaked") {
+        const top = peaks[0];
+        const left = between.slice(0, top).filter(([, h]) => !h).at(-1)!;
+        const right = between.slice(top).find(([, h]) => !h)!;
+        assert(Math.abs(right[0] - left[0] - 18) < 0.01);
+        for (let i = 1; i <= 15; i++) assert.equal(between[top - i][1], between[top + i][1]);
+      }
+    }
+  }
+  for (const rhythm of rhythmClasses.filter(r => r !== "sinus")) {
+    assert(rhythmStripModule.validate({ ...comparisonStrip, rhythm, tWave }).length);
+  }
+  for (const patch of [{ stOffsetMv: 0 }, { prSec: 0.08 }, { qrsSec: 0.12 }, { qtSec: 0.24 }, { rateBpm: 59 },
+    { pacer: rhythmStripModule.fixtures.valid.find(s => s.pacer)!.pacer }]) {
+    assert.throws(() => drawStrip({ ...comparisonStrip, ...patch, tWave }), RangeError);
   }
 }
+const down = points(drawStrip(comparisonStrip, { lead: "II", stOffsetMv: -0.2 }));
+for (const r of peaks) assert.equal(down[r + 2][1] - baseline, 12);
 
-const extraFields = { ...original, visual: { ...comparisonStrip, ...stripOptions[0] } };
-const strict = validateBankObject([extraFields], { rejectUnknownKeys: true });
-assert(!strict.ok && strict.reasons.some(r => r.includes("stOffsetMv")) && strict.reasons.some(r => r.includes("lead")));
-// The permissive importer ignores unknown options, and the registered
-// renderer only takes its normal bank input.
-const imported: QuestionVisual = upload(extraFields).records[0].question.visual!;
-assert(imported.kind === "rhythm_strip");
-assert.equal(rhythmStripModule.renderSvg(imported), rhythmStripModule.renderSvg(comparisonStrip));
-console.log("Picture samples: prototype geometry, animation frames, ECG calibration and import boundaries passed.");
+for (const [low, high] of equipmentPairs) {
+  assert.notEqual(equipmentSetup.renderSvg(low), equipmentSetup.renderSvg(high));
+  for (const spec of [low, high]) {
+    const svg = equipmentSetup.renderSvg(spec);
+    assert.doesNotMatch(svg, /correct|unsafe|wrong|aspiration|remove|raise|collapse|deflat|inflated/i);
+    switch (spec.equipment) {
+      case "non_rebreather":
+        assert.equal(Number(/cx="356" cy="(\d+)" r="11"/.exec(svg)![1]), 282 - 13 * spec.flowLpm);
+        assert.equal(svg.includes("M144 218L126"), spec.reservoir === "nearly_collapsed");
+        break;
+      case "urinary_drainage": {
+        const hook = Number(/translate\(417 (\d+)\)/.exec(svg)![1]);
+        const rail = spec.bagPosition === "rail_above_bladder";
+        assert.equal(hook, rail ? 65 : 263);
+        assert(rail ? hook + 118 < 205 : hook > 205 && hook + 118 < 397);
+        break;
+      }
+      case "tube_feeding":
+        assert(svg.includes(`rotate(${spec.headAngleDeg})`) && svg.includes(`>${spec.headAngleDeg}°<`) && svg.includes(">RUN<"));
+        break;
+      case "speaking_valve":
+        assert.equal(svg.includes("M241 230C221"), spec.cuff === "inflated");
+        assert.equal(svg.includes("M51 293Q58"), spec.cuff === "inflated");
+        break;
+    }
+  }
+}
+for (const position of ["left", "right", "midline"] as const) {
+  for (let heightCm = -4; heightCm <= 4; heightCm++) {
+    const svg = fundalPosition.renderSvg({ kind: "fundal_position", position, heightCm });
+    const contour = /M\d+ \d+Q\d+ \d+ (\d+) (\d+)T\d+ \d+L\d+ \d+Q/.exec(svg)!;
+    assert.equal(Math.sign(Number(contour[1]) - 236), { left: 1, midline: 0, right: -1 }[position]);
+    assert.equal((211 - Number(contour[2])) / 25, heightCm);
+    assert.match(svg, /cx="236" cy="211"/);
+  }
+}
+const on = { ...drains[3], suctionOn: true };
+const dual = renderStoryboard(on, true);
+assert.equal((dual.match(/<svg x=/g) ?? []).length, 10);
+assert(!dual.includes("<animate"));
+assert(dual.includes("负压调节室") && dual.includes("水封室"));
+assert(wells(on).slice(0, 2).every(well => well.includes("<animate")));
+
+// All six carrier locations: bare learner imports, old/new envelopes,
+// round trips and strict repository validation. Unknown kinds stay rejected.
+const original = JSON.parse(readFileSync("banks/visual-canonical.json", "utf8")).questions[0];
+const upload = (raw: unknown) => importQuestionsFromText(JSON.stringify(raw), new Set(), "picture test");
+const contexts = (v: unknown, expected: unknown) => {
+  const q = { ...structuredClone(original), meta: { visual_justification: "fixture", expected } };
+  const container = typedBaselineCase();
+  const { caseStudy } = container;
+  const part = { ...q, id: "embedded" };
+  const rationale = { ...q.rationale, visuals: [v] };
+  return [
+    { ...q, visual: v }, { ...q, rationale },
+    { ...container, caseStudy: { ...caseStudy, questions: [{ ...part, visual: v }, caseStudy.questions[1]] } },
+    { ...container, caseStudy: { ...caseStudy, questions: [{ ...part, rationale }, caseStudy.questions[1]] } },
+    { ...container, caseStudy: { ...caseStudy, exhibits: [{ ...caseStudy.exhibits[0], visual: v }] } },
+    { ...container, caseStudy: { ...caseStudy, stages: [{ ...caseStudy.stages![0], exhibits: [{ ...caseStudy.stages![0].exhibits[0], visual: v }] }] } },
+  ];
+};
+for (const q of contexts({ kind: "unknown_picture" }, {})) {
+  const { records, summary } = upload([q]);
+  assert.equal(records.length, 0);
+  assert(summary.skipped[0].reasons.some(r => r.includes(".kind is invalid")));
+  assert(!validateBankObject([q]).ok);
+}
+const specimens: QuestionVisual[] = [drains[0], on, ...setups, ...equipmentPairs.flat(), positions[0],
+  { ...comparisonStrip, lead: "II" }, { ...comparisonStrip, stOffsetMv: 0 },
+  { ...comparisonStrip, lead: "II", tWave: "peaked" }, { ...comparisonStrip, tWave: "flat_with_u" }];
+for (const visual of specimens) {
+  const { kind, caption, ...fields } = visual;
+  const expected: Record<string, unknown> = { ...fields };
+  delete expected.durationSec;
+  const mod = getVisual(kind)!;
+  for (const key of Object.keys(expected)) {
+    const meta = { visual_justification: "fixture", expected: { ...expected, [key]: null } };
+    const errors = mod.selfCheck!(visual, { ...original, meta } as Question);
+    assert(errors.some(e => e.path === `meta.expected.${key}` && e.code === "picture_mismatch"), key);
+  }
+  assert(!validateBankObject([contexts(visual, undefined)[0]]).ok);
+  for (const q of contexts(visual, expected)) {
+    const { records, summary } = upload([q]);
+    assert.equal(records.length, 1, JSON.stringify(summary.skipped));
+    const bank = toExportEnvelope([records[0].question]);
+    assert.equal(bank.meta?.schemaVersion, "2.2");
+    const strict = validateBankObject(bank, { rejectUnknownKeys: true });
+    assert(strict.ok, JSON.stringify(strict));
+    assert.equal(upload(bank).records.length, 1);
+    for (const version of supportedSchemaVersions.filter(v => v !== "2.2")) {
+      const old: unknown = { meta: { ...bank.meta, schemaVersion: version }, questions: [q] };
+      const result = validateBankObject(old);
+      assert(!result.ok && result.reasons.some(r => r.includes("visual requires meta.schemaVersion 2.2")));
+      assert.equal(upload(old).records.length, 0);
+    }
+  }
+}
+console.log("Registered pictures: geometry, timing, waveform measurements, expected cues and all six carrier floors passed.");

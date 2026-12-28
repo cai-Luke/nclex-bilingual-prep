@@ -11,12 +11,24 @@ export interface VisualError {
 
 export type RenderOptions = {
   variant?: "unit_pure" | "epic";
+  bilingual?: boolean;
+  stillAtSec?: number;
+};
+
+export type Picture = {
+  name: { en: string; zh: string };
+  description: { en: string; zh: string };
+  storyboard?: (bilingual: boolean) => string;
+  portrait?: boolean;
 };
 
 export interface VisualKindModule<S extends { kind: string } = { kind: string }> {
   kind: S["kind"];
   /** Minimum bank schemaVersion that may carry this kind. Default "1.2". */
   requiredSchemaVersion?: SchemaVersion;
+  schemaVersionFor?(spec: S): SchemaVersion;
+  /** Opt into the accessible picture viewer only for supported specs. */
+  picture?(spec: S): Picture | undefined;
   /** Item types this kind may attach to. Default: the global visual-supporting set. */
   allowedItemTypes?: ItemType[];
   /** Structural + range validation of the spec ALONE. Maps to the schema doc's validation rules. */
@@ -40,6 +52,10 @@ export function registerVisual(m: VisualKindModule): void {
 }
 export function getVisual(kind: string): VisualKindModule | undefined {
   return registry.get(kind);
+}
+export function visualSchemaFloor(spec: { kind: string }): SchemaVersion {
+  const mod = getVisual(spec.kind);
+  return mod?.schemaVersionFor?.(spec) ?? mod?.requiredSchemaVersion ?? "1.2";
 }
 export function listVisualKinds(): string[] {
   return [...registry.keys()];
