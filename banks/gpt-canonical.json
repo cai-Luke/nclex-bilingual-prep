@@ -1,7 +1,7 @@
 {
   "meta": {
-    "schemaVersion": "2.2",
-    "count": 815,
+    "schemaVersion": "2.3",
+    "count": 824,
     "exam": "NCLEX-RN",
     "topic": "assorted NCLEX-RN GPT canonical bank",
     "category": "mixed",
@@ -147622,6 +147622,1096 @@
           "termEn": "lochia",
           "termZh": "恶露",
           "defZh": "分娩后从阴道排出的血液、黏液和组织等。"
+        }
+      ]
+    },
+    {
+      "id": "gpt_picture_2_01",
+      "itemType": "multiple_choice",
+      "category": "Basic Care and Comfort",
+      "topic": "Nutritional & Fluid Support",
+      "difficulty": "medium",
+      "ngnSkill": "take_action",
+      "stem": {
+        "en": "A client in stroke rehabilitation is cleared for a regular diet. After breakfast, the nurse asks the client to cross out every star on a sheet. Based on both tasks, what should the nurse do at the next meal?",
+        "zh": "一名正在接受脑卒中康复治疗的患者已可进食普通饮食。早餐后，护士请患者划掉纸上所有的星星。结合这两项活动中的表现，下一餐护士应怎么做？"
+      },
+      "visual": {
+        "kind": "clinical_scene",
+        "scene": "meal_tray",
+        "untouchedSide": "left",
+        "plate": "blue"
+      },
+      "meta": {
+        "visual_justification": "Only the tray and sheet together show which side the client misses across two activities.",
+        "expected": {
+          "scene": "meal_tray",
+          "plate": "blue",
+          "untouchedSide": "left"
+        },
+        "source": "https://www.stroke.org/en/about-stroke/effects-of-stroke/cognitive-effects/spatial-neglect · https://www.stroke.org/en/about-stroke/effects-of-stroke/vision-and-hearing/one-sided-neglect · https://ebrsr.com/sites/default/files/EBRSR%20Handbook%20Chapter%205_Rehab%20of%20Cognitive%20Impairment.pdf#page=44"
+      },
+      "options": [
+        {
+          "id": "B",
+          "en": "Assess awareness of the left side and guide the client’s hand and gaze to food there.",
+          "zh": "评估患者能否注意到左侧，引导患者把手和视线移向左侧的食物。"
+        },
+        {
+          "id": "D",
+          "en": "Assess fatigue during meals and plan a rest break before the client finishes eating.",
+          "zh": "评估患者进餐时是否疲倦，安排患者中途休息片刻再吃。"
+        },
+        {
+          "id": "A",
+          "en": "Assess awareness of the right side and guide the client’s hand and gaze to food there.",
+          "zh": "评估患者能否注意到右侧，引导患者把手和视线移向右侧的食物。"
+        },
+        {
+          "id": "C",
+          "en": "Assess food preferences and ask the client to choose different foods for the next tray.",
+          "zh": "评估患者的饮食喜好，请患者为下一餐另选几种合口味的食物。"
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "rationale": {
+        "correct": {
+          "en": "From the client’s seat, the left half of the meal is untouched and the left stars are unmarked. Check whether the client notices objects on that side. Gently guide the client’s hand toward the food and help the eyes follow.",
+          "zh": "从患者的座位看，左半盘食物原封未动，纸上左半边的星星也都没划掉。应评估患者能否注意到左侧的物品，轻轻引导患者把手伸向那边的食物，让视线跟着手移动。"
+        },
+        "byChoice": [
+          {
+            "refId": "C",
+            "en": "Both halves started with the same foods. A dislike of one food would also leave some of it on the right and would not explain the stars.",
+            "zh": "餐前两边的食物相同。若只是不爱吃某种食物，右边也应有剩余，而且这解释不了星星被漏划的情况。"
+          },
+          {
+            "refId": "B",
+            "en": "The same side is missed twice. Assessing attention and providing hands-on guidance helps with eating while the team investigates the cause.",
+            "zh": "两次都遗漏了同一侧。评估注意情况并用手引导，既能帮助患者进餐，也为团队进一步查明原因提供依据。"
+          },
+          {
+            "refId": "D",
+            "en": "A break can help with fatigue, but fatigue alone poorly explains the same sharp dividing line on the plate and the paper.",
+            "zh": "休息有助于缓解疲劳，但单凭疲劳很难解释为什么餐盘和纸上都恰好有同一半被遗漏。"
+          },
+          {
+            "refId": "A",
+            "en": "The client reached the food and crossed out the stars on the right. Directing attention there misses the difficulty seen in both tasks.",
+            "zh": "患者已经吃了右侧的食物，也划掉了右侧的星星。继续引导患者看右侧，无法帮助患者完成两项活动中都遗漏的部分。"
+          }
+        ]
+      },
+      "testTakingStrategy": {
+        "en": "Use the client’s viewpoint. Compare what was available at the start with what remains, then look for the same pattern on the page.",
+        "zh": "以患者的视角比较餐前和餐后，再看纸上是否也有相同的规律。"
+      },
+      "glossary": [
+        {
+          "termEn": "regular diet",
+          "termZh": "普通饮食",
+          "defZh": "食物质地等无特殊限制的日常膳食。"
+        },
+        {
+          "termEn": "cross out",
+          "termZh": "划掉",
+          "defZh": "用笔在目标上划线，表示已找到该目标。"
+        }
+      ]
+    },
+    {
+      "id": "gpt_picture_2_02",
+      "itemType": "matrix",
+      "category": "Safety and Infection Prevention and Control",
+      "topic": "Transmission-Based Precautions",
+      "difficulty": "medium",
+      "ngnSkill": "analyze_cues",
+      "stem": {
+        "en": "A nurse watches tracer particles at two closed hospital room doors. For each room, which purpose fits the direction of airflow at the door? A purpose may be used more than once.",
+        "zh": "两间病房的房门均已关闭。护士在门口观察示踪粒子。根据各自门口的气流方向，判断每间病房适合哪种用途。同一用途可以重复选择。"
+      },
+      "visual": {
+        "kind": "clinical_scene",
+        "scene": "room_airflow",
+        "roomA": "in",
+        "roomB": "out"
+      },
+      "meta": {
+        "visual_justification": "Each closed door has its own tracer path. There is no requirement for the two rooms to have different uses.",
+        "expected": {
+          "scene": "room_airflow",
+          "roomA": "in",
+          "roomB": "out"
+        },
+        "source": "https://www.cdc.gov/infection-control/hcp/environmental-control/air.html"
+      },
+      "matrix": {
+        "rows": [
+          {
+            "id": "r1",
+            "en": "Room A",
+            "zh": "A 病房"
+          },
+          {
+            "id": "r2",
+            "en": "Room B",
+            "zh": "B 病房"
+          }
+        ],
+        "columns": [
+          {
+            "id": "c2",
+            "en": "Protective environment",
+            "zh": "保护性环境"
+          },
+          {
+            "id": "c1",
+            "en": "Airborne isolation",
+            "zh": "空气隔离"
+          }
+        ],
+        "selectionMode": "single_per_row"
+      },
+      "correct": [
+        {
+          "rowId": "r1",
+          "columnIds": [
+            "c1"
+          ]
+        },
+        {
+          "rowId": "r2",
+          "columnIds": [
+            "c2"
+          ]
+        }
+      ],
+      "rationale": {
+        "correct": {
+          "en": "Follow the same particles across each doorway. In A they travel from the hall into the room. In B they travel from the room into the hall. These directions fit different infection control goals. Tracers alone cannot verify that a room meets all requirements.",
+          "zh": "跟踪同一组粒子经过门下的路径。A 病房的粒子从走廊进入室内，B 病房的粒子从室内移向走廊。两种方向对应不同的感染防控目标。仅凭示踪粒子的移动，无法确认病房符合全部要求。"
+        },
+        "byChoice": [
+          {
+            "refId": "r1",
+            "en": "Air entering A helps contain airborne contaminants in the room. An outward flow would let room air escape toward the hall.",
+            "zh": "空气流入 A 病房，有助于把经空气传播的污染物限制在室内。若气流向外，室内空气就会流向走廊。"
+          },
+          {
+            "refId": "r2",
+            "en": "Air leaving B helps keep unfiltered hall air away from a vulnerable client. Inward flow would draw hall air into that protective space.",
+            "zh": "空气从 B 病房向外流，有助于防止走廊中未经过滤的空气接触易感患者。若气流向内，则会把走廊的空气带入保护性环境。"
+          }
+        ]
+      },
+      "testTakingStrategy": {
+        "en": "Locate the bed and the hall first. Track where each group starts and ends, then decide which space the airflow helps protect.",
+        "zh": "先找出病床和走廊，再看每组粒子的起点和终点，判断这样的气流有助于保护哪一侧。"
+      },
+      "glossary": [
+        {
+          "termEn": "tracer particle",
+          "termZh": "示踪粒子",
+          "defZh": "随气流移动、便于观察空气流动路径的微粒。"
+        },
+        {
+          "termEn": "door gap",
+          "termZh": "门缝",
+          "defZh": "这里指门底部与地面之间的空隙。"
+        }
+      ]
+    },
+    {
+      "id": "gpt_picture_2_03",
+      "itemType": "multiple_choice",
+      "category": "Reduction of Risk Potential",
+      "topic": "Laboratory & Diagnostic Tests",
+      "difficulty": "easy",
+      "ngnSkill": "recognize_cues",
+      "stem": {
+        "en": "A client returns 48 hours after a tuberculin skin test. The nurse feels the area and marks the two edges of the firmness across the forearm. What measurement should the nurse record?",
+        "zh": "患者在接受结核菌素皮肤试验 48 小时后复诊。护士触诊试验部位，沿前臂横向在摸到的硬结两端各做了一个标记。应记录的测量值是多少？"
+      },
+      "visual": {
+        "kind": "clinical_scene",
+        "scene": "skin_test",
+        "markStartMm": 9,
+        "markEndMm": 21,
+        "rednessMm": 24
+      },
+      "meta": {
+        "visual_justification": "The millimeter distance requires both nonzero ruler readings. Redness can vary independently.",
+        "expected": {
+          "scene": "skin_test",
+          "markStartMm": 9,
+          "markEndMm": 21,
+          "rednessMm": 24
+        },
+        "source": "https://www.cdc.gov/tb/hcp/testing-diagnosis/tuberculin-skin-test.html"
+      },
+      "options": [
+        {
+          "id": "C",
+          "en": "12 mm",
+          "zh": "12 毫米"
+        },
+        {
+          "id": "D",
+          "en": "24 mm",
+          "zh": "24 毫米"
+        },
+        {
+          "id": "B",
+          "en": "21 mm",
+          "zh": "21 毫米"
+        },
+        {
+          "id": "A",
+          "en": "8 mm",
+          "zh": "8 毫米"
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "rationale": {
+        "correct": {
+          "en": "The marks line up with 9 mm and 21 mm. Subtract the starting reading from the ending reading to get 12 mm of induration. Record that width in millimeters. Interpretation depends on the client’s risk factors.",
+          "zh": "两个标记分别对准 9 毫米和 21 毫米。用终点读数减去起点读数，得到硬结横径为 12 毫米。按毫米记录测量结果，判读时还需考虑患者的风险因素。"
+        },
+        "byChoice": [
+          {
+            "refId": "D",
+            "en": "The red area extends about 24 mm. Redness can spread beyond the palpable edges and does not determine the recorded measurement.",
+            "zh": "发红区域宽约 24 毫米。红斑可超出能摸到的硬结边缘，不能用红斑的宽度作为记录值。"
+          },
+          {
+            "refId": "B",
+            "en": "The second mark is at 21 mm. Using that reading alone counts the space from zero to the first mark as well.",
+            "zh": "21 毫米只是第二个标记的读数。单用这个读数会把零刻度到第一个标记的距离也算进去。"
+          },
+          {
+            "refId": "C",
+            "en": "Count the twelve 1 mm spaces between the marks. They span the firm swelling the nurse felt.",
+            "zh": "两个标记之间有 12 个小格，每格 1 毫米，正好是护士摸到的硬结宽度。"
+          },
+          {
+            "refId": "A",
+            "en": "Starting at 9 mm, an 8 mm span would end at 17 mm. The second mark is past 20 mm.",
+            "zh": "从 9 毫米处量 8 毫米，终点应在 17 毫米处。图中第二个标记已超过 20 毫米。"
+          }
+        ]
+      },
+      "testTakingStrategy": {
+        "en": "Find each pen mark on the scale and measure the interval between them. Check the size of one small division.",
+        "zh": "在尺上找出两条笔迹对应的刻度，确认每小格代表的长度，再量出两者间的距离。"
+      },
+      "glossary": [
+        {
+          "termEn": "forearm",
+          "termZh": "前臂",
+          "defZh": "上肢从肘到腕的部分。"
+        },
+        {
+          "termEn": "firmness",
+          "termZh": "硬结",
+          "defZh": "触摸时感觉比周围组织硬的区域。"
+        }
+      ]
+    },
+    {
+      "id": "gpt_picture_2_04",
+      "itemType": "matrix",
+      "category": "Reduction of Risk Potential",
+      "topic": "Burn Management",
+      "difficulty": "medium",
+      "ngnSkill": "analyze_cues",
+      "stem": {
+        "en": "The shaded areas on this adult’s body map show the full extent of the burns. All are full-thickness burns. Using the adult rule of nines, decide whether each handoff statement is accurate.",
+        "zh": "图中阴影标出了这名成人患者的全部烧伤部位，均为全层烧伤。请结合成人烧伤面积九分法，判断各项交班内容是否准确。"
+      },
+      "visual": {
+        "kind": "burn_map",
+        "picture": true,
+        "population": "adult",
+        "burns": [
+          "arm_l_anterior",
+          "arm_l_posterior"
+        ]
+      },
+      "meta": {
+        "visual_justification": "Two different distributions have the same area. Matching surfaces across the front and back determines which location statements are true.",
+        "expected": {
+          "population": "adult",
+          "burns": [
+            "arm_l_anterior",
+            "arm_l_posterior"
+          ],
+          "picture": true
+        },
+        "source": "https://www.ameriburn.org/burn-care-team/resources/guidelines-for-burn-patient-referral · https://www.ncbi.nlm.nih.gov/sites/books/NBK482120/",
+        "tier": "strictest",
+        "derived_values_keyed": {
+          "tbsa_pct": 9
+        }
+      },
+      "matrix": {
+        "rows": [
+          {
+            "id": "r1",
+            "en": "The burn goes all the way around one arm.",
+            "zh": "一侧上肢有整圈烧伤。"
+          },
+          {
+            "id": "r2",
+            "en": "Both arms are involved.",
+            "zh": "双上肢均有烧伤。"
+          },
+          {
+            "id": "r3",
+            "en": "The burn covers 9% of total body surface area.",
+            "zh": "烧伤面积占体表总面积的 9%。"
+          }
+        ],
+        "columns": [
+          {
+            "id": "c2",
+            "en": "Inaccurate",
+            "zh": "不准确"
+          },
+          {
+            "id": "c1",
+            "en": "Accurate",
+            "zh": "准确"
+          }
+        ],
+        "selectionMode": "single_per_row"
+      },
+      "correct": [
+        {
+          "rowId": "r1",
+          "columnIds": [
+            "c1"
+          ]
+        },
+        {
+          "rowId": "r2",
+          "columnIds": [
+            "c2"
+          ]
+        },
+        {
+          "rowId": "r3",
+          "columnIds": [
+            "c1"
+          ]
+        }
+      ],
+      "rationale": {
+        "correct": {
+          "en": "Trace the shaded arm as the body turns from front to back. The shading changes sides on the page because the view reverses. The front and back of the same arm are burned. Together those surfaces account for 9% of an adult’s body surface area.",
+          "zh": "从正面图看到背面图时，想象患者转过身。由于观察角度改变，阴影在图上换了边，实际标出的是同一侧上肢的前后两面。两面合计占成人体表总面积的 9%。"
+        },
+        "byChoice": [
+          {
+            "refId": "r1",
+            "en": "Both surfaces of the same arm are shaded along its length, so the burn encircles it. With swelling, a full-thickness burn around a limb can restrict blood flow. Check circulation beyond the burn.",
+            "zh": "同一侧上肢从上到下，前后两面均有阴影，提示环形烧伤。肢体肿胀时，环形全层烧伤可能妨碍血流，应评估烧伤部位远端的血液循环。"
+          },
+          {
+            "refId": "r2",
+            "en": "The arm on the other side of the body is clear in both views. Counting a new arm each time the shading switches sides on the page would double-count one limb.",
+            "zh": "另一侧上肢在两幅图中均无阴影。若看到阴影在图上换了边就当成另一侧上肢，会把同一条上肢算两次。"
+          },
+          {
+            "refId": "r3",
+            "en": "The anterior surface contributes 4.5% and the posterior surface another 4.5%. Both count toward the total. Each view shows half of an arm’s surface.",
+            "zh": "上肢前面占 4.5%，后面也占 4.5%，两者都计入烧伤面积。每幅图显示的是这条上肢一半的表面。"
+          }
+        ]
+      },
+      "testTakingStrategy": {
+        "en": "Account for the change in viewpoint before counting surfaces. Check the location and the area separately.",
+        "zh": "先弄清前后视角的变化，再数受累的表面。把烧伤部位和烧伤面积分开核对。"
+      },
+      "glossary": [
+        {
+          "termEn": "handoff",
+          "termZh": "交班",
+          "defZh": "医护人员交接照护职责时传递患者信息的过程。"
+        },
+        {
+          "termEn": "full-thickness burn",
+          "termZh": "全层烧伤",
+          "defZh": "累及表皮和整个真皮层的烧伤。"
+        }
+      ]
+    },
+    {
+      "id": "gpt_picture_2_05",
+      "itemType": "matrix",
+      "category": "Reduction of Risk Potential",
+      "topic": "Intrapartum Fetal Monitoring",
+      "difficulty": "hard",
+      "ngnSkill": "analyze_cues",
+      "stem": {
+        "en": "The nurse reviews a fetal heart rate strip during labor. Compare each dip in the upper tracing with the corresponding contraction below it. How should the nurse classify each dip?",
+        "zh": "护士查看产程中的胎心监护图。将上方胎心率曲线的每次下降与下方相应的宫缩进行比较，应如何判断这两次减速的类型？"
+      },
+      "visual": {
+        "kind": "fetal_monitoring",
+        "picture": true,
+        "durationSec": 240,
+        "baselineFhr": 140,
+        "seed": 2670,
+        "variability": "minimal",
+        "contractions": [
+          {
+            "peakSec": 45,
+            "durationSec": 60,
+            "amplitudeMmHg": 50
+          },
+          {
+            "peakSec": 165,
+            "durationSec": 60,
+            "amplitudeMmHg": 50
+          }
+        ],
+        "decelerations": [
+          {
+            "contractionIndex": 0,
+            "durationSec": 60,
+            "depthBpm": 35,
+            "type": "early",
+            "nadirSec": 45
+          },
+          {
+            "contractionIndex": 1,
+            "durationSec": 60,
+            "depthBpm": 35,
+            "type": "late",
+            "nadirSec": 195
+          }
+        ]
+      },
+      "meta": {
+        "visual_justification": "Depth, duration and gradual descent are matched. The two rows require separate comparisons on the shared time axis.",
+        "expected": {
+          "picture": true,
+          "durationSec": 240,
+          "baselineFhr": 140,
+          "variability": "minimal",
+          "seed": 2670,
+          "contractions": [
+            {
+              "peakSec": 45,
+              "durationSec": 60,
+              "amplitudeMmHg": 50
+            },
+            {
+              "peakSec": 165,
+              "durationSec": 60,
+              "amplitudeMmHg": 50
+            }
+          ],
+          "decelerations": [
+            {
+              "type": "early",
+              "contractionIndex": 0,
+              "nadirSec": 45,
+              "depthBpm": 35,
+              "durationSec": 60
+            },
+            {
+              "type": "late",
+              "contractionIndex": 1,
+              "nadirSec": 195,
+              "depthBpm": 35,
+              "durationSec": 60
+            }
+          ]
+        },
+        "source": "https://obgyn.wustl.edu/app/uploads/2025/09/acog_clinical_practice_guideline_no_.22.pdf#page=6",
+        "tier": "strictest",
+        "expected_pattern": {
+          "decelerations": [
+            "early",
+            "late"
+          ],
+          "variability": "minimal",
+          "accelerations_present": false
+        }
+      },
+      "matrix": {
+        "rows": [
+          {
+            "id": "r1",
+            "en": "First dip",
+            "zh": "第一次"
+          },
+          {
+            "id": "r2",
+            "en": "Second dip",
+            "zh": "第二次"
+          }
+        ],
+        "columns": [
+          {
+            "id": "c3",
+            "en": "Neither",
+            "zh": "均非"
+          },
+          {
+            "id": "c1",
+            "en": "Early",
+            "zh": "早期"
+          },
+          {
+            "id": "c2",
+            "en": "Late",
+            "zh": "晚期"
+          }
+        ],
+        "selectionMode": "single_per_row"
+      },
+      "correct": [
+        {
+          "rowId": "r1",
+          "columnIds": [
+            "c1"
+          ]
+        },
+        {
+          "rowId": "r2",
+          "columnIds": [
+            "c2"
+          ]
+        }
+      ],
+      "rationale": {
+        "correct": {
+          "en": "Both dips take about 30 seconds to reach their lowest point, a gradual descent. In the first pair, the dip mirrors the contraction. In the second, all three landmarks of the dip follow the matching landmarks of the contraction by about 30 seconds.",
+          "zh": "两次胎心率下降从开始到最低点均约为 30 秒，属于逐渐下降。第一次减速与宫缩同步，第二次减速的三个时间点都比相应的宫缩时间点晚约 30 秒。"
+        },
+        "byChoice": [
+          {
+            "refId": "r1",
+            "en": "The first dip begins with the contraction, bottoms out at its peak and recovers as it ends. This is early timing. There is no delay to support late timing, and the gradual mirror image fits a named type.",
+            "zh": "第一次减速与宫缩同时开始，在宫缩高峰时降至最低点，随宫缩结束而恢复，符合早期减速。各时间点没有延后，不符合晚期减速，也不能选均非。"
+          },
+          {
+            "refId": "r2",
+            "en": "The second contraction is already at its peak when the dip begins. The low point comes after the peak and recovery after the contraction ends. This gradual, delayed dip fits late timing and rules out both other choices.",
+            "zh": "第二次减速开始时宫缩已达高峰，胎心率最低点出现在宫缩高峰之后，恢复时宫缩已经结束。这种逐渐下降且时间延后的表现符合晚期减速，可排除早期减速和均非。"
+          }
+        ]
+      },
+      "testTakingStrategy": {
+        "en": "Read straight down the grid at the start, lowest point and end of each dip. Use the same clock for both curves.",
+        "zh": "沿网格从每次减速的起点、最低点和终点垂直向下看，用同一时间轴比较两条曲线。"
+      },
+      "glossary": [
+        {
+          "termEn": "tracing",
+          "termZh": "监护曲线",
+          "defZh": "监护仪连续记录的数值随时间形成的曲线。"
+        },
+        {
+          "termEn": "contraction",
+          "termZh": "宫缩",
+          "defZh": "子宫肌肉收缩的过程。"
+        }
+      ]
+    },
+    {
+      "id": "gpt_picture_2_06",
+      "itemType": "multiple_choice",
+      "category": "Basic Care and Comfort",
+      "topic": "Mobility & Immobility",
+      "difficulty": "medium",
+      "ngnSkill": "evaluate_outcomes",
+      "stem": {
+        "en": "A client’s left leg is weaker. On level ground, the physical therapist wants the client to hold the cane in the hand opposite the weaker leg and move the cane, weaker leg and stronger leg separately, in that order. What feedback should the nurse give after watching the sequence shown?",
+        "zh": "患者左腿较弱。物理治疗师要求患者在平地行走时，用较弱腿对侧的手持杖，分三步走，先移手杖，再迈较弱的腿，最后迈较强的腿。护士观察图中的动作后，应如何指导患者？"
+      },
+      "visual": {
+        "kind": "clinical_scene",
+        "scene": "cane_steps",
+        "caneHand": "right",
+        "firstFoot": "right"
+      },
+      "meta": {
+        "visual_justification": "The plan is supplied. The observed cane hand and the first foot to advance must each be checked against it.",
+        "expected": {
+          "scene": "cane_steps",
+          "caneHand": "right",
+          "firstFoot": "right"
+        },
+        "source": "https://seiuhcilin.org/wp-content/uploads/2021/07/SEIU-Body-Mechanics-HO-11.4-1.pdf#page=16 · https://www.healthlinkbc.ca/healthwise/using-cane · https://wtcs.pressbooks.pub/nurseassist/chapter/8-5-assisting-with-ambulation/"
+      },
+      "options": [
+        {
+          "id": "B",
+          "en": "Keep the same hand and the same foot order.",
+          "zh": "持杖的手和迈步顺序都保持不变。"
+        },
+        {
+          "id": "D",
+          "en": "Keep the same hand and reverse the foot order.",
+          "zh": "持杖的手不变，调换两脚迈出的顺序。"
+        },
+        {
+          "id": "A",
+          "en": "Switch hands and keep the same foot order.",
+          "zh": "换手持杖，保持原来的迈步顺序。"
+        },
+        {
+          "id": "C",
+          "en": "Switch hands and reverse the foot order.",
+          "zh": "换手持杖，同时调换两脚迈出的顺序。"
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "rationale": {
+        "correct": {
+          "en": "The cane is in the right hand, opposite the weaker left leg. After the cane advances, frame 2 shows the right foot moving first. For this client’s plan, the left foot should move next and the right foot should follow.",
+          "zh": "患者右手持杖，与较弱的左腿相对，持杖侧正确。手杖前移后，第 2 步显示右脚先迈出。按这名患者的方案，移杖后应先迈左脚，右脚再跟上。"
+        },
+        "byChoice": [
+          {
+            "refId": "D",
+            "en": "Keep the cane on the right. Moving the left foot before the right brings the two steps into line with the prescribed sequence.",
+            "zh": "继续用右手持杖。先迈左脚，再迈右脚，两个步子就都符合治疗师的方案了。"
+          },
+          {
+            "refId": "B",
+            "en": "The cane moves first as planned. Continuing the entire sequence would still send the stronger leg forward too soon.",
+            "zh": "手杖先移符合方案，但如果整套动作照旧，较强的腿仍会过早迈出。"
+          },
+          {
+            "refId": "C",
+            "en": "Reversing the foot order would fix the steps. Switching hands as well would introduce a second problem.",
+            "zh": "调换迈步顺序可以纠正步法，但同时换手反而会让持杖侧出错。"
+          },
+          {
+            "refId": "A",
+            "en": "Changing hands would put the cane on the same side as the weaker leg and leave the error in frame 2 uncorrected.",
+            "zh": "换手后手杖会移到较弱腿同侧，第 2 步的错误仍未纠正。"
+          }
+        ]
+      },
+      "testTakingStrategy": {
+        "en": "Check which hand holds the cane, then follow the two shoes from frame to frame. Compare each observation with this client’s plan.",
+        "zh": "先辨认哪只手持杖，再逐格观察两只鞋的位置变化，逐项对照患者的行走方案。"
+      },
+      "glossary": [
+        {
+          "termEn": "level ground",
+          "termZh": "平地",
+          "defZh": "没有台阶或明显坡度的地面。"
+        },
+        {
+          "termEn": "advance",
+          "termZh": "前移",
+          "defZh": "向行走方向移动。"
+        }
+      ]
+    },
+    {
+      "id": "gpt_picture_2_07",
+      "itemType": "multiple_choice",
+      "category": "Physiological Adaptation",
+      "topic": "Eye & Sensory Disorders",
+      "difficulty": "medium",
+      "ngnSkill": "take_action",
+      "stem": {
+        "en": "A client with early age-related macular degeneration describes looking at a window yesterday and today. Both pictures show the same eye’s view of the same window from the same seat. The client reports no other symptoms. What should the nurse advise?",
+        "zh": "一名早期年龄相关性黄斑变性患者描述了昨天和今天看到的窗户。患者两次都坐在同一把椅子上，用同一只眼看同一扇窗，没有其他症状。护士应给出什么建议？"
+      },
+      "visual": {
+        "kind": "clinical_scene",
+        "scene": "window_view",
+        "today": "curved",
+        "sky": "sun"
+      },
+      "meta": {
+        "visual_justification": "Only comparison of the central panes distinguishes a new distortion from an unchanged view.",
+        "expected": {
+          "scene": "window_view",
+          "today": "curved",
+          "sky": "sun"
+        },
+        "source": "https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/age-related-macular-degeneration"
+      },
+      "options": [
+        {
+          "id": "D",
+          "en": "Rest the eyes today and decide whether to call tomorrow.",
+          "zh": "今天先让眼睛休息，明天再决定是否联系医生。"
+        },
+        {
+          "id": "B",
+          "en": "Continue the usual monitoring and scheduled eye visits.",
+          "zh": "照常监测视力，按原计划复诊。"
+        },
+        {
+          "id": "A",
+          "en": "Contact the eye doctor right away for an evaluation.",
+          "zh": "立即联系眼科医生，安排评估。"
+        },
+        {
+          "id": "C",
+          "en": "Schedule a routine vision check for new lenses next week.",
+          "zh": "预约下周常规验光，检查眼镜度数。"
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "rationale": {
+        "correct": {
+          "en": "Compare the middle panes. The bars ran straight yesterday and look wavy in the center today, even though the outer bars still look straight. New distortion can signal progression of macular degeneration and warrants immediate contact with the eye doctor.",
+          "zh": "比较窗格中央的线条。昨天还是直的，今天中央的线条看起来弯曲了，周边的线条却仍然笔直。新出现的视物变形可能提示黄斑变性进展，应立即联系眼科医生。"
+        },
+        "byChoice": [
+          {
+            "refId": "C",
+            "en": "A routine lens check next week would delay evaluation of a possible change in the macula.",
+            "zh": "等到下周常规验光，会延误对黄斑病情可能发生变化的评估。"
+          },
+          {
+            "refId": "A",
+            "en": "Prompt assessment is appropriate even without pain or other symptoms. The eye doctor needs to evaluate the new distortion.",
+            "zh": "即使没有疼痛或其他症状，也应让眼科医生及时评估新出现的视物变形。"
+          },
+          {
+            "refId": "B",
+            "en": "The routine plan fits stable vision. The difference in the central panes makes waiting for the scheduled visit unsafe.",
+            "zh": "视力稳定时可照原计划复诊。现在中央窗格的形状看起来有了变化，不宜等到下次常规复诊。"
+          },
+          {
+            "refId": "D",
+            "en": "The same straight lines now look bent. Waiting overnight to see whether rest helps delays a time-sensitive assessment.",
+            "zh": "同样的直线现在看起来弯曲了。若先休息一晚再看，可能错过及时评估的机会。"
+          }
+        ]
+      },
+      "testTakingStrategy": {
+        "en": "Compare the same part of the scene on both days. Decide whether the usual follow-up plan still fits what the client sees.",
+        "zh": "对照两天画面中的同一部位，再判断原来的随访计划是否仍适合患者目前的情况。"
+      },
+      "glossary": [
+        {
+          "termEn": "macula",
+          "termZh": "黄斑",
+          "defZh": "视网膜中央负责精细视觉的区域。"
+        },
+        {
+          "termEn": "follow-up",
+          "termZh": "随访",
+          "defZh": "按计划再次评估病情的过程。"
+        }
+      ]
+    },
+    {
+      "id": "gpt_picture_2_08",
+      "itemType": "dropdown_cloze",
+      "category": "Reduction of Risk Potential",
+      "topic": "Laboratory & Diagnostic Tests",
+      "difficulty": "medium",
+      "ngnSkill": "analyze_cues",
+      "stem": {
+        "en": "The nurse reviews one hour of glucose monitoring for a client who is awake and able to swallow. The unit protocol calls for treatment below 70 mg/dL. Describe the curve relative to this threshold, using minutes from the start of monitoring.",
+        "zh": "患者神志清楚，能够吞咽。按病区规定，血糖低于 70 mg/dL 时应予处理。护士查看一小时的血糖监测图，以监测开始时为计时起点，应如何描述血糖曲线与这条界线的关系？"
+      },
+      "visual": {
+        "kind": "lab_trend",
+        "thresholdMgDl": 70,
+        "time": {
+          "unit": "min",
+          "values": [
+            0,
+            8,
+            15,
+            22,
+            30,
+            38,
+            45,
+            52,
+            60
+          ]
+        },
+        "series": [
+          {
+            "analyte": "glucose",
+            "unit": "mg/dL",
+            "showReferenceBand": false,
+            "values": [
+              58,
+              62,
+              65,
+              79,
+              92,
+              86,
+              75,
+              64,
+              60
+            ]
+          }
+        ]
+      },
+      "meta": {
+        "visual_justification": "The first and last readings alone fit both trajectories. Each half-hour requires tracing a separate interval against the threshold.",
+        "expected": {
+          "time": {
+            "unit": "min",
+            "values": [
+              0,
+              8,
+              15,
+              22,
+              30,
+              38,
+              45,
+              52,
+              60
+            ]
+          },
+          "thresholdMgDl": 70,
+          "series": [
+            {
+              "analyte": "glucose",
+              "showReferenceBand": false,
+              "values": [
+                58,
+                62,
+                65,
+                79,
+                92,
+                86,
+                75,
+                64,
+                60
+              ],
+              "unit": "mg/dL"
+            }
+          ]
+        },
+        "source": "https://www.cdc.gov/diabetes/treatment/treatment-low-blood-sugar-hypoglycemia.html",
+        "tier": "strictest",
+        "expected_trend": [
+          {
+            "series": "glucose",
+            "direction": "up",
+            "window": [
+              0,
+              30
+            ]
+          },
+          {
+            "series": "glucose",
+            "direction": "down",
+            "window": [
+              30,
+              60
+            ]
+          }
+        ]
+      },
+      "clozeStem": {
+        "en": "In the first half hour, glucose {{1}}. In the second half hour, glucose {{2}}.",
+        "zh": "前半小时，血糖{{1}}。后半小时，血糖{{2}}。"
+      },
+      "dropdowns": [
+        {
+          "id": "1",
+          "options": [
+            {
+              "id": "A",
+              "en": "rose above it before 15 min",
+              "zh": "在第 15 分钟前升至界线以上"
+            },
+            {
+              "id": "C",
+              "en": "rose above it after 15 min",
+              "zh": "在第 15 分钟后升至界线以上"
+            },
+            {
+              "id": "B",
+              "en": "stayed below it throughout",
+              "zh": "一直低于界线"
+            }
+          ],
+          "correct": "C"
+        },
+        {
+          "id": "2",
+          "options": [
+            {
+              "id": "B",
+              "en": "fell below it after 45 min",
+              "zh": "在第 45 分钟后降至界线以下"
+            },
+            {
+              "id": "D",
+              "en": "fell below it before 45 min",
+              "zh": "在第 45 分钟前降至界线以下"
+            },
+            {
+              "id": "A",
+              "en": "stayed below it throughout",
+              "zh": "一直低于界线"
+            },
+            {
+              "id": "C",
+              "en": "stayed above it throughout",
+              "zh": "一直高于界线"
+            }
+          ],
+          "correct": "B"
+        }
+      ],
+      "rationale": {
+        "correct": {
+          "en": "Follow the curve across the dashed line at 70 mg/dL. It crosses upward after minute 15 and back down after minute 45. The readings at the start and finish are both low, but there is an interval above the threshold in between.",
+          "zh": "沿血糖曲线观察它与 70 mg/dL 虚线的交点。曲线在第 15 分钟后向上越过虚线，第 45 分钟后又降到虚线以下。虽然开始和结束时血糖都偏低，中间却有一段时间高于界线。"
+        },
+        "byChoice": [
+          {
+            "refId": "1",
+            "en": "The curve is still below the line at 15 minutes and above it by 30 minutes. That places the rise across the threshold in the second quarter hour and rules out an earlier crossing or a continuous low.",
+            "zh": "第 15 分钟时曲线仍在虚线下方，第 30 分钟时已在上方。可见曲线在第二个 15 分钟内向上越过界线，既没有提前越过，也没有一直处于低值。"
+          },
+          {
+            "refId": "2",
+            "en": "The curve is above the line at both 30 and 45 minutes, then below it before the hour ends. The fall across the line occurs in the final quarter hour. Neither side of the line describes this entire half hour.",
+            "zh": "第 30 和第 45 分钟时曲线都在虚线上方，一小时结束前已降到虚线下方。向下越过界线发生在最后 15 分钟内，并未提前发生，也没有整整半小时都停留在界线同一侧。"
+          }
+        ]
+      },
+      "testTakingStrategy": {
+        "en": "Use the time ticks to bracket each crossing. A change in slope alone does not tell you whether the threshold was crossed.",
+        "zh": "借助时间刻度确定每个交点所在的时段。曲线转向不一定表示已经越过界线。"
+      },
+      "glossary": [
+        {
+          "termEn": "threshold",
+          "termZh": "阈值",
+          "defZh": "方案中用来区分不同处理情况的界限值。"
+        },
+        {
+          "termEn": "mg/dL",
+          "termZh": "毫克/分升",
+          "defZh": "表示每分升液体中含有多少毫克某种物质的浓度单位。"
+        }
+      ]
+    },
+    {
+      "id": "gpt_picture_2_09",
+      "itemType": "select_all",
+      "category": "Health Promotion and Maintenance",
+      "topic": "Pediatric & Toddler Safety",
+      "difficulty": "medium",
+      "ngnSkill": "take_action",
+      "stem": {
+        "en": "During a home visit, the nurse sees a healthy 3-month-old asleep in a crib. Feeding is well established. Which numbered items should the nurse ask the parent to remove from the infant’s sleep space? Select all that apply.",
+        "zh": "家庭访视时，护士看到一名健康的 3 月龄婴儿正在婴儿床里熟睡，平时喂养顺利。护士应请家长将哪些带编号的物品移出婴儿的睡眠区域？请选择所有适用项。"
+      },
+      "visual": {
+        "kind": "clinical_scene",
+        "scene": "crib",
+        "shrimp": "crib"
+      },
+      "meta": {
+        "visual_justification": "Only the drawing maps numbers to objects and places each object inside or outside the rails.",
+        "expected": {
+          "scene": "crib",
+          "shrimp": "crib"
+        },
+        "source": "https://safetosleep.nichd.nih.gov/reduce-risk/reduce · https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/a-parents-guide-to-safe-sleep.aspx"
+      },
+      "options": [
+        {
+          "id": "D",
+          "en": "Item 4",
+          "zh": "4 号物品"
+        },
+        {
+          "id": "B",
+          "en": "Item 2",
+          "zh": "2 号物品"
+        },
+        {
+          "id": "C",
+          "en": "Item 3",
+          "zh": "3 号物品"
+        },
+        {
+          "id": "E",
+          "en": "Item 5",
+          "zh": "5 号物品"
+        },
+        {
+          "id": "A",
+          "en": "Item 1",
+          "zh": "1 号物品"
+        }
+      ],
+      "correct": [
+        "B",
+        "D"
+      ],
+      "rationale": {
+        "correct": {
+          "en": "Follow the inside of the crib rails. The loose quilt by the legs and the plush shrimp by the head are soft objects within the sleep space. Remove both to reduce the risk of suffocation. The baby is on the back with an unattached pacifier in the mouth.",
+          "zh": "沿着床栏内侧看，婴儿腿旁有一条松散的小被子，头旁有一只毛绒小虾。两件松软物品都在睡眠区域内，应移走以降低窒息风险。婴儿仰卧，嘴里的安抚奶嘴没有系挂任何东西。"
+        },
+        "byChoice": [
+          {
+            "refId": "D",
+            "en": "The plush shrimp is inside the rails near the infant’s head. Stuffed toys belong outside the sleep space.",
+            "zh": "毛绒小虾在床栏内，靠近婴儿的头。毛绒玩具应放在睡眠区域之外。"
+          },
+          {
+            "refId": "A",
+            "en": "The fitted sheet lies smooth and snug around the mattress. It can stay in place.",
+            "zh": "床笠平整地紧包住床垫，可以保留。"
+          },
+          {
+            "refId": "C",
+            "en": "The baby is sucking a pacifier with no cord, clip or toy attached. A pacifier may be offered for sleep once feeding is established.",
+            "zh": "婴儿嘴里的安抚奶嘴没有连接绳子、夹子或玩具。喂养顺利后，可在入睡时给婴儿使用安抚奶嘴。"
+          },
+          {
+            "refId": "B",
+            "en": "The loose quilt is inside the crib. It could move over the infant’s face even though it starts near the feet.",
+            "zh": "松散的小被子放在床内，即使现在靠近脚部，也可能移到婴儿脸上。"
+          },
+          {
+            "refId": "E",
+            "en": "The folded blanket is already on the shelf outside the crib. It is not part of the baby’s bedding.",
+            "zh": "叠好的毯子已经放在床外的置物架上，婴儿睡觉时没有使用它。"
+          }
+        ]
+      },
+      "testTakingStrategy": {
+        "en": "Trace the rails first. For each number, check both what the item is and where it sits.",
+        "zh": "先看清床栏的位置，再逐个核对编号所指的物品以及它所在的位置。"
+      },
+      "glossary": [
+        {
+          "termEn": "crib",
+          "termZh": "婴儿床",
+          "defZh": "四周设有护栏、供婴儿睡眠的床。"
+        },
+        {
+          "termEn": "shelf",
+          "termZh": "置物架",
+          "defZh": "放置物品的平台。"
         }
       ]
     }
