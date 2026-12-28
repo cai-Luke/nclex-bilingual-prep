@@ -7306,3 +7306,17 @@ Patch: [gpt r2](scripts/patches/2026-12-25-fb01-s28-ppe-r2-gpt.ts), 1 op, genera
 **Patches:** [gemini](scripts/patches/2026-12-27-fb01-w10-consensus-gemini.ts) (29 ops), [gpt](scripts/patches/2026-12-27-fb01-w10-consensus-gpt.ts) (6 ops). **Evidence:** `docs/evidence/MAINT-2026-12-27-FB01-W10-CONSENSUS/` (13 records, 138 leaves; history ALL PASS; A3 32-subset probe; 13/13 Preview Lab captures). No retroactive credit (A5, C skips stay uncredited).
 
 **r2:** Astra Pro RETURN on `db289eb` (12 ACCEPT, 1 RETURN; `ASTRA-PRO-PR260-RETURN-db289eb.md`). A3 `highlight.segments[4]` (s5/H4) EN/ZH replaced with the reviewer's exact text (a single clinic-advised 650 mg acetaminophen dose last night). s2 stays selectable, key s3,s4, max 2; B6 held. Evidence regenerated.
+
+## 2026-12-28 — Drawn picture questions, batch 1
+
+**Status — pending independent review.** Luke authorized a branch-only candidate under the
+[2026-12-28 P6 decision](DECISIONS.md#p6--application-drawn-questions-and-fundal-position).
+Independent clinical review of all rendered items and Luke’s approval are outstanding.
+
+Chain: Codex produced the questions and drawings and ran the mechanical promotion gates.
+Neon is the requested independent reviewer. No review outcome has been recorded.
+
+- `banks/banks-raw/gpt-picture-questions-1.json` → `banks/gpt-canonical.json` on `codex/picture-questions-1` only. The source was removed after consolidation, audit and this ledger entry.
+- `gpt_picture_1_01` through `gpt_picture_1_18` add 18 standalone candidates, bringing this bank from 797 to 815. Only its envelope moves from `2.1` to `2.2`. All prior question objects and registered pictures match `37f0308a`.
+- Raw SHA-256 `a276a683e51a4803836708b4f5e398c6fa4faa93bda8c629aa89c40766f478d0`. Promoted SHA-256 `fde2650c58557b78b3c230f72af68577906b3efc0b97419502fa5ebe83d023e4`.
+- [Bilingual packet, source passages and picture swaps](docs/evidence/picture-questions-1/README.md). Item 07 asks about delivery risk because the relative volumes cannot be inferred from the setup.
