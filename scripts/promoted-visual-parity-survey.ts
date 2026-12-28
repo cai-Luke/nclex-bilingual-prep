@@ -29,7 +29,8 @@ const LOAD_BEARING_ARITHMETIC = new Set([
   "io_trend",
 ]);
 const CHART_TREND = new Set(["vitals_trend", "lab_trend", "io_trend"]);
-const SPATIAL_ANATOMICAL = new Set(["injection_site", "burn_map"]);
+const DRAWN_KINDS = new Set(["chest_drain", "equipment_setup", "fundal_position"]);
+const SPATIAL_ANATOMICAL = new Set(["injection_site", "burn_map", ...DRAWN_KINDS]);
 const STRUCTURED_DOCUMENT = new Set(["mar"]);
 const EXACT_ARITHMETIC = new Set(["io_record", "medication_label", "burn_map"]);
 
@@ -185,7 +186,13 @@ const tiersFor = (kind: string): string[] => [
   ...(STRUCTURED_DOCUMENT.has(kind) ? ["structured-document"] : []),
 ];
 
-const rendererModuleFor = (kind: string): string => {
+const rendererModuleFor = (visual: PromotedVisualRecord["ref"]["visual"]): string => {
+  const { kind } = visual;
+  // The calibrated ST and T/U path is separate from the legacy trace.
+  if (kind === "rhythm_strip" && (visual.stOffsetMv !== undefined || visual.tWave !== undefined)) {
+    return "src/visuals/kinds/repolarization.ts";
+  }
+  if (DRAWN_KINDS.has(kind)) return `src/visuals/kinds/${kind}.ts`;
   const directory = kind === "rhythm_strip" ? "rhythmStrip" : kind;
   return `src/visuals/kinds/${directory}/index.ts`;
 };
@@ -221,7 +228,7 @@ const buildSurveyRecord = (record: PromotedVisualRecord) => {
     ownerId: record.ref.ownerId,
     carrierQuestionId: record.carrierQuestionId,
     carrierRoute: record.carrierRoute,
-    rendererModule: rendererModuleFor(record.ref.visual.kind),
+    rendererModule: rendererModuleFor(record.ref.visual),
     proposedTiers: tiersFor(record.ref.visual.kind),
     renderDeterministic: renderError === null && firstRender === secondRender,
     renderError,

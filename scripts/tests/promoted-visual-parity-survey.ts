@@ -262,8 +262,26 @@ assert.equal(survey.population.scannedBanks, 13);
 assert.equal(survey.population.banksWithVisuals, 13);
 assert.equal(survey.population.scannedBankFiles.length, 13);
 assert.deepEqual(survey.population.scannedBankFiles, [...survey.population.scannedBankFiles].sort());
-assert.equal(survey.population.records, 192);
-assert.equal(survey.population.registeredKinds, 12);
+assert.equal(survey.population.records, 210);
+assert.equal(survey.population.registeredKinds, 15);
+assert.equal(survey.population.representedKinds, 15);
+assert.equal(survey.counts.byTier["spatial-anatomical"], 32);
+assert.equal(survey.counts.byTier["calibrated-tracing"], 78);
+assert.equal(survey.counts.byKind.rhythm_strip, 47);
+const calibratedStrips = survey.records.filter(record => record.rendererModule === "src/visuals/kinds/repolarization.ts");
+assert.equal(calibratedStrips.length, 4);
+for (const record of calibratedStrips) {
+  assert.equal(record.kind, "rhythm_strip");
+  assert.deepEqual(record.proposedTiers, ["calibrated-tracing"]);
+}
+for (const [kind, count] of Object.entries({ chest_drain: 5, equipment_setup: 7, fundal_position: 2 })) {
+  assert.equal(survey.counts.byKind[kind], count);
+  assert.equal(survey.counts.byKindAndLocation[kind].question, count);
+  for (const record of survey.records.filter(record => record.kind === kind)) {
+    assert.deepEqual(record.proposedTiers, ["spatial-anatomical"]);
+    assert.equal(record.rendererModule, `src/visuals/kinds/${kind}.ts`);
+  }
+}
 assert.equal(survey.findings.identityCollisions.length, 0);
 assert.equal(survey.findings.selfCheckFailures.length, 0);
 assert.equal(survey.findings.nondeterministicRenders.length, 0);
@@ -273,7 +291,7 @@ assert.equal(survey.findings.ioTrendRecordsWithoutProof.length, 0);
 assert.equal(survey.findings.marRecordsWithoutProof.length, 0);
 assert.deepEqual(survey.findings.unclassifiedKinds, []);
 assert.deepEqual(survey.counts.byLocation, {
-  question: 188,
+  question: 206,
   questionRationale: 0,
   caseExhibit: 1,
   caseStageExhibit: 1,
