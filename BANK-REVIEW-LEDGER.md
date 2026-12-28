@@ -7313,7 +7313,7 @@ Patch: [gpt r2](scripts/patches/2026-12-25-fb01-s28-ppe-r2-gpt.ts), 1 op, genera
 [2026-12-28 P6 decision](DECISIONS.md#p6--application-drawn-questions-and-fundal-position).
 Independent clinical review of all rendered items and Luke’s approval are outstanding.
 
-Chain: Codex produced the questions and drawings and ran the mechanical promotion gates.
+Codex produced the questions and drawings and ran the mechanical promotion gates.
 Neon is the requested independent reviewer. No review outcome has been recorded.
 
 - `banks/banks-raw/gpt-picture-questions-1.json` → `banks/gpt-canonical.json` on `codex/picture-questions-1` only. The source was removed after consolidation, audit and this ledger entry.

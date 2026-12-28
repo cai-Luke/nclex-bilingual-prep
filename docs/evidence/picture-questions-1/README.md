@@ -4,7 +4,9 @@
 
 The 18 standalones include 11 multiple choice, three select-all, three matrix and one cloze. Two are easy, seven medium and nine hard. All reuse existing topics.
 
-These are the authored versions before bank promotion. Display order and images will be tied to the built candidate during the bank step.
+[Built-app checks](checks.md) · [Drain recording](pictures/drain.webm) · [Swap regression](../../../scripts/tests/picture-question-swaps.ts)
+
+Open an item to compare its rendered pictures, proposed keys, full learner text, feedback and short source excerpts. The letters and row numbers match the bundled display order after promotion. The linked screenshots show actual study and answer states. The drain pairs use the paused storyboard so the timing remains visible in a static review.
 
 ## Questions
 
