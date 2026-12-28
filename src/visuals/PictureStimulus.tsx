@@ -67,15 +67,19 @@ export function PictureStimulus({
 
   useLayoutEffect(() => {
     if (!storyboard || !playing) return;
-    // Nested chambers have independent SMIL clocks. Seeking them during
-    // insertion can freeze the painted frame in Chromium while time advances.
-    // Restore the master now (even a quick close needs it), then sync the
-    // chambers on their first animation frame, before the browser paints.
+    // Each nested chamber has its own SMIL clock. Restore the master
+    // immediately so a quick close can capture it. Chromium can register
+    // the nested animations after the first callback when a dialog closes
+    // quickly. Set their phase before paint and confirm it after one paint.
     const svg = graphic.current!.querySelector<SVGSVGElement>(".sample-image > svg")!;
     if (elapsed.current) svg.setCurrentTime(elapsed.current);
-    const frame = requestAnimationFrame(() => {
+    const sync = () => {
       const time = svg.getCurrentTime();
       svg.querySelectorAll("svg").forEach(chamber => chamber.setCurrentTime(time));
+    };
+    let frame = requestAnimationFrame(() => {
+      sync();
+      frame = requestAnimationFrame(sync);
     });
     return () => cancelAnimationFrame(frame);
   }, [expanded, playing, storyboard, markup]);
