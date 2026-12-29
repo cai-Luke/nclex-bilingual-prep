@@ -34,7 +34,7 @@ Current canonical banks and their roles. Per-file counts and schema versions are
 - `banks/visual-canonical.json` — reviewed rhythm/EKG items; carries pacer-overlay `rhythm_strip` items; the dedicated home for the rhythm_strip kind, formerly `banks/rhythm-canonical`
 - `banks/vitals-canonical.json` — vitals-trend visual items; dedicated home for the vitals_trend kind
 
-Current default authoring version is `2.0` (`bound` and structured-measurement `population`, PR #23, merged 2026-07-11). Schema `2.1` (explicit typed-baseline `answerableAfterStageId: {"kind":"baseline"}` boundaries) is supported and does not change the `2.0` authoring default; the four bilingual canonical banks (`claude-`, `gemini-`, `gpt-`, `hard-cases-canonical.json`) already declare `meta.schemaVersion: "2.1"` (predating the 2026-09-13 entry below; this line was stale and is corrected here, not by that work). Per-bank versions are generated in `BANK-CENSUS.md`. `NCLEX-Question-Schema.md` owns the complete feature-floor ladder; this file does not restate it.
+Current default authoring version is `2.0` (`bound` and structured-measurement `population`, PR #23, merged 2026-07-11). Schema `2.1` (explicit typed-baseline `answerableAfterStageId: {"kind":"baseline"}` boundaries) is supported and does not change the `2.0` authoring default; the four bilingual canonical banks (`claude-`, `gemini-`, `gpt-`, `hard-cases-canonical.json`) already declared `meta.schemaVersion: "2.1"` before the 2026-09-13 entry below. Schemas `2.2` and `2.3` add the drawn picture questions; `gpt-canonical.json` is now at `2.3`, the other three remain at `2.1`. Per-bank versions are generated in `BANK-CENSUS.md`. `NCLEX-Question-Schema.md` owns the complete feature-floor ladder; this file does not restate it.
 
 Schema 2.0 is current. The structured-measurement flowsheet migration — including the refeeding-syndrome PACU baseline unit clarification, the multi-column staging contract, and the authoritative Batch 20 serial redo with its R9 age-marker fixes (week-unit and day-unit) — is closed with no open holds or flagged tag disputes. Failed Batch 19 is retained only as failure provenance; Batch 20 is the authoritative serial-lane redo. Detailed batch-by-batch chronology lives in the dated archive (`Archive/exhibit-flowsheet-migration-2026-07-13/`) and `EXHIBIT-FLOWSHEET-MIGRATION-LEDGER-2026-07-05.md`; the executable gate (`scripts/exhibit-flowsheet-gate.ts`) and applicator (`scripts/apply-structured-measurements.ts`) own current behavior.
 
@@ -55,6 +55,18 @@ The committed NGN item-type set is complete. Rationale/dyad scoring and an expli
 ## Milestones
 
 > Milestones dated **2026-06-23 and earlier** are archived in [`Archive/PROJECT-HISTORY-ARCHIVE.md`](Archive/PROJECT-HISTORY-ARCHIVE.md). Only the current arc (2026-06-24 onward) is kept here.
+
+### Drawn Picture Questions (Dec 27–28)
+
+Twenty-seven bilingual questions that depend on a drawing the learner has to read. Codex produced the questions and drawings from Claude's work orders and intended answers. Neon independently reviewed both batches, and Luke approved each merge. The pictures are deterministic SVG under [P6](DECISIONS.md#p6--application-drawn-questions-and-fundal-position); no AI-generated clinical images.
+
+- **#262, `37f0308`, samples.** Developer-only previews of chest drains, piggyback setups and lead II strips. No bank change.
+- **#263, `58004a7`, batch 1.** `gpt_picture_1_01`–`18`, schema 2.2, and three new kinds: `chest_drain`, `equipment_setup` and `fundal_position`. Review recorded by #264, `7d7955d`.
+- **#265, `33b3abf`, batch 2, "One More Look".** `gpt_picture_2_01`–`09`, schema 2.3, the new `clinical_scene` kind, and opt-in pictures in the burn map, fetal strip and lab trend kinds.
+
+After #265 there are 1,993 study units, 219 pictures and 16 registered kinds. The Pages build matched a local build of `33b3abf`. The release smoke passed 72/72 hosted and 72/72 over `file://`, all nine new questions were answered in both, and a half-finished set carried over from `7d7955d`. These checks used Chromium.
+
+The release checks did not include a live screen reader or a physical phone. Three local audit tests that are not part of the Promotion Gate already failed before batch 2 and still fail: `test:rhythm-strip-audit`, `test:vital-sanity-bounds` and `test:single-row-lab-panels`. Reviewer scope for each batch is in [the bank review ledger](BANK-REVIEW-LEDGER.md).
 
 ### FULLBANK-01 Waves 9–14 Repairs (Dec 18–22)
 

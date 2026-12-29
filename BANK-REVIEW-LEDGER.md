@@ -7329,9 +7329,20 @@ The evidence packet was written before the review and still describes the batch 
 
 ## 2026-12-28 — One More Look, picture questions batch 2
 
-**Status — pending independent review.** Under [Luke’s P6 decision](DECISIONS.md#p6--application-one-more-look), these nine candidates are bundled only on the draft branch `codex/one-more-look`. Codex produced the bilingual questions and drawings and ran the mechanical checks. Claude specified the intended answers. Neon is the requested independent clinical reviewer. Luke still needs to inspect the rendered questions and decide on a merge.
+**Status — accepted and merged.** Neon (Gemini) accepted all nine items at `46596b4d` with no required
+fixes. Luke approved the merge on 2026-12-28 under the
+[P6 decision](DECISIONS.md#p6--application-one-more-look).
+PR #265 merged as `33b3abf6`, with a tree identical to the reviewed head.
 
-- `banks/banks-raw/gpt-picture-questions-2-2026-12-28.json` → `banks/gpt-canonical.json`. The temporary draft was removed after the staged and bundled audits, consolidation and this entry.
+- **Producer:** Codex wrote the questions and drawings and ran the mechanical promotion gates. Claude wrote the work order, including the intended answers, so it did not act as reviewer.
+- **Independent reviewer:** Neon, relayed by Workasaurus on 2026-12-28. Verdict ACCEPT 9/9.
+- **What Neon viewed:** all 139 changed files, all 24 question, swap and control pictures, the contact sheet and 12 of the 45 full-page screenshots.
+- **Not covered by that review:** Neon did not play the airflow recording (it inspected the still storyboard and the motion code), view the other 33 full-page screenshots, rerun the browser tests or use a screen reader. No one has listened to these items with a live screen reader.
+- **Known local failures, already present before this batch:** `test:rhythm-strip-audit`, `test:vital-sanity-bounds` and `test:single-row-lab-panels` fail on both `7d7955dd` and the reviewed head, as reported in the [checks](docs/evidence/picture-questions-2/checks.md#failures-reproduced-on-fetched-main). In the last one, this batch adds `gpt_picture_2_08` to the existing survey drift and changes the enclosing schema version on five earlier GPT records.
+
+The evidence packet was written before the review and still describes the batch as pending. This entry supersedes that status.
+
+- `banks/banks-raw/gpt-picture-questions-2-2026-12-28.json` → `banks/gpt-canonical.json`, prepared on `codex/one-more-look` and merged by PR #265. The temporary draft was removed after the staged and bundled audits, consolidation and this entry.
 - `gpt_picture_2_01` through `gpt_picture_2_09` take this bank from 815 to 824 standalone and case units combined. Only this envelope moves from 2.2 to 2.3. The 1,984 existing units and 210 pictures match fetched main `7d7955dd`.
 - Raw SHA-256 `a38a2f3c63be1915577b6f4dddfe69a3190aee07cbffa552da18d971084961ea`. Promoted SHA-256 `31f2bd8851a8b8272ed7f00e9f3cccce9082b66ff3c6d9850af8e1a08b68a520`.
 - [Bilingual questions, sources and swaps](docs/evidence/picture-questions-2/README.md) · [Checks](docs/evidence/picture-questions-2/checks.md)
