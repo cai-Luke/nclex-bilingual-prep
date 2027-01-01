@@ -1,0 +1,256 @@
+--- claude:opus22_case_postpartum_intrusive_thoughts_01 (case_study)
+PASS item type unchanged (case_study / case_study)
+     fingerprint fnv1a64-v1:f9d95097bc6097d0 -> fnv1a64-v1:034e9e20ccbbe884 (changed)
+PASS canonical (old 18/18): completed-set entry vs new record = changed
+PASS canonical: stored score kept 18/18 (never regraded)
+PASS canonical: in-progress resume sees fingerprint mismatch -> recovery
+PASS canonical: same score on old and new record (18/18)
+PASS canonical: saved answer IDs still fit the new record
+PASS partial (old 17/18): completed-set entry vs new record = changed
+PASS partial: stored score kept 17/18 (never regraded)
+PASS partial: in-progress resume sees fingerprint mismatch -> recovery
+PASS partial: same score on old and new record (17/18)
+PASS partial: saved answer IDs still fit the new record
+PASS exhaustive (per part, others keyed): 868/868 response sets score identically on old and new record (5 full-credit sets)
+PASS stored key unchanged [["opus22_case_postpartum_intrusive_thoughts_01_q1",[{"rowId":"r1","columnIds":["c1"]},{"rowId":"r2","columnIds":["c1"]},{"rowId":"r3","columnIds":["c1"]},{"rowId":"r4","columnIds":["c2"]},{"rowId":"r5","columnIds":["c1"]},{"rowId":"r6","columnIds":["c3"]}]],["opus22_case_postpartum_intrusive_thoughts_01_q2",["A","C","D","F"]],["opus22_case_postpartum_intrusive_thoughts_01_q3",[["1","o2"],["2","o1"]]],["opus22_case_postpartum_intrusive_thoughts_01_q4",["B"]],["opus22_case_postpartum_intrusive_thoughts_01_q5",["A","B","C","E","F"]]]
+PASS stored option/row/column ID order unchanged [["opus22_case_postpartum_intrusive_thoughts_01_q1",[["r1","r2","r3","r4","r5","r6"],["c2","c3","c1"]]],["opus22_case_postpartum_intrusive_thoughts_01_q2",["F","E","C","B","A","D"]],["opus22_case_postpartum_intrusive_thoughts_01_q3",[["o2","o3","o1"],["o2","o1","o3"]]],["opus22_case_postpartum_intrusive_thoughts_01_q4",["D","C","B","A"]],["opus22_case_postpartum_intrusive_thoughts_01_q5",["F","B","C","A","D","E"]]]
+PASS new record canonical answer = 18/18
+--- gemini:gemini_gap_case_palliative_care_03 (case_study)
+PASS item type unchanged (case_study / case_study)
+     fingerprint fnv1a64-v1:ac32fdd9db3d2c45 -> fnv1a64-v1:878929f04e814de2 (changed)
+PASS canonical (old 9/9): completed-set entry vs new record = changed
+PASS canonical: stored score kept 9/9 (never regraded)
+PASS canonical: in-progress resume sees fingerprint mismatch -> recovery
+PASS canonical: same score on old and new record (9/9)
+PASS canonical: saved answer IDs still fit the new record
+PASS partial (old 8/9): completed-set entry vs new record = changed
+PASS partial: stored score kept 8/9 (never regraded)
+PASS partial: in-progress resume sees fingerprint mismatch -> recovery
+PASS partial: same score on old and new record (8/9)
+PASS partial: saved answer IDs still fit the new record
+PASS exhaustive (per part, others keyed): 47/47 response sets score identically on old and new record (4 full-credit sets)
+PASS stored key unchanged [["gemini_gap_case_palliative_care_03_q1",["A"]],["gemini_gap_case_palliative_care_03_q2",["A"]],["gemini_gap_case_palliative_care_03_q3",[{"rowId":"r1","columnIds":["c1"]},{"rowId":"r2","columnIds":["c2"]},{"rowId":"r3","columnIds":["c1"]}]],["gemini_gap_case_palliative_care_03_q4",["A","B","C","D"]]]
+PASS stored option/row/column ID order unchanged [["gemini_gap_case_palliative_care_03_q1",["A","B","D","C"]],["gemini_gap_case_palliative_care_03_q2",["A","B","C","D"]],["gemini_gap_case_palliative_care_03_q3",[["r1","r2","r3"],["c2","c1"]]],["gemini_gap_case_palliative_care_03_q4",["E","D","C","A","B"]]]
+PASS new record canonical answer = 9/9
+--- gemini:gemini_gap_case_pediatric_croup_02 (case_study)
+PASS item type unchanged (case_study / case_study)
+     fingerprint fnv1a64-v1:1a6cf7925f1cbb3a -> fnv1a64-v1:d870575f0d804829 (changed)
+PASS canonical (old 10/10): completed-set entry vs new record = changed
+PASS canonical: stored score kept 10/10 (never regraded)
+PASS canonical: in-progress resume sees fingerprint mismatch -> recovery
+PASS canonical: same score on old and new record (10/10)
+PASS canonical: saved answer IDs still fit the new record
+PASS partial (old 9/10): completed-set entry vs new record = changed
+PASS partial: stored score kept 9/10 (never regraded)
+PASS partial: in-progress resume sees fingerprint mismatch -> recovery
+PASS partial: same score on old and new record (9/10)
+PASS partial: saved answer IDs still fit the new record
+PASS exhaustive (per part, others keyed): 52/52 response sets score identically on old and new record (4 full-credit sets)
+PASS stored key unchanged [["gemini_gap_case_pediatric_croup_02_q1",["A"]],["gemini_gap_case_pediatric_croup_02_q2",[{"rowId":"r1","columnIds":["c1"]},{"rowId":"r2","columnIds":["c1"]},{"rowId":"r3","columnIds":["c2"]}]],["gemini_gap_case_pediatric_croup_02_q3",[["1","o1"],["2","o1"]]],["gemini_gap_case_pediatric_croup_02_q4",["A","B","C","D"]]]
+PASS stored option/row/column ID order unchanged [["gemini_gap_case_pediatric_croup_02_q1",["A","B","C","D"]],["gemini_gap_case_pediatric_croup_02_q2",[["r1","r2","r3"],["c2","c1"]]],["gemini_gap_case_pediatric_croup_02_q3",[["o1","o2","o3"],["o2","o3","o1"]]],["gemini_gap_case_pediatric_croup_02_q4",["E","D","B","A","C"]]]
+PASS new record canonical answer = 10/10
+--- gemini:gemini_gapfill_case_2026_06_10_case_sleep_05 (case_study)
+PASS item type unchanged (case_study / case_study)
+     fingerprint fnv1a64-v1:52e717eb458cf61e -> fnv1a64-v1:15636f4b80e9cc28 (changed)
+PASS canonical (old 11/11): completed-set entry vs new record = changed
+PASS canonical: stored score kept 11/11 (never regraded)
+PASS canonical: in-progress resume sees fingerprint mismatch -> recovery
+PASS canonical: same score on old and new record (11/11)
+PASS canonical: saved answer IDs still fit the new record
+PASS partial (old 10/11): completed-set entry vs new record = changed
+PASS partial: stored score kept 10/11 (never regraded)
+PASS partial: in-progress resume sees fingerprint mismatch -> recovery
+PASS partial: same score on old and new record (10/11)
+PASS partial: saved answer IDs still fit the new record
+PASS exhaustive (per part, others keyed): 55/55 response sets score identically on old and new record (4 full-credit sets)
+PASS stored key unchanged [["gemini_gapfill_case_2026_06_10_case_sleep_05_q1",["o1","o2","o3","o4"]],["gemini_gapfill_case_2026_06_10_case_sleep_05_q2",[{"rowId":"r1","columnIds":["c1"]},{"rowId":"r2","columnIds":["c1"]},{"rowId":"r3","columnIds":["c2"]},{"rowId":"r4","columnIds":["c2"]}]],["gemini_gapfill_case_2026_06_10_case_sleep_05_q3",["o4"]],["gemini_gapfill_case_2026_06_10_case_sleep_05_q4",[["1","o1"],["2","o1"]]]]
+PASS stored option/row/column ID order unchanged [["gemini_gapfill_case_2026_06_10_case_sleep_05_q1",["o3","o2","o4","o5","o1"]],["gemini_gapfill_case_2026_06_10_case_sleep_05_q2",[["r1","r2","r3","r4"],["c1","c2"]]],["gemini_gapfill_case_2026_06_10_case_sleep_05_q3",["o2","o1","o4","o3"]],["gemini_gapfill_case_2026_06_10_case_sleep_05_q4",[["o1","o2"],["o1","o2"]]]]
+PASS new record canonical answer = 11/11
+--- gpt:gpt_case_client_advocacy_refusal_01 (case_study)
+PASS item type unchanged (case_study / case_study)
+     fingerprint fnv1a64-v1:36c71984855c1392 -> fnv1a64-v1:6dea97f4698e1a44 (changed)
+PASS canonical (old 17/17): completed-set entry vs new record = changed
+PASS canonical: stored score kept 17/17 (never regraded)
+PASS canonical: in-progress resume sees fingerprint mismatch -> recovery
+PASS canonical: same score on old and new record (17/17)
+PASS canonical: saved answer IDs still fit the new record
+PASS partial (old 16/17): completed-set entry vs new record = changed
+PASS partial: stored score kept 16/17 (never regraded)
+PASS partial: in-progress resume sees fingerprint mismatch -> recovery
+PASS partial: same score on old and new record (16/17)
+PASS partial: saved answer IDs still fit the new record
+PASS exhaustive (per part, others keyed): 397/397 response sets score identically on old and new record (6 full-credit sets)
+PASS stored key unchanged [["gpt_case_client_advocacy_refusal_01_q1",["s2","s3","s4","s5"]],["gpt_case_client_advocacy_refusal_01_q2",["A"]],["gpt_case_client_advocacy_refusal_01_q3",["A"]],["gpt_case_client_advocacy_refusal_01_q4",["A","B","C","D"]],["gpt_case_client_advocacy_refusal_01_q5",["A"]],["gpt_case_client_advocacy_refusal_01_q6",[{"rowId":"r1","columnIds":["effective"]},{"rowId":"r2","columnIds":["effective"]},{"rowId":"r3","columnIds":["effective"]},{"rowId":"r4","columnIds":["effective"]},{"rowId":"r5","columnIds":["not_indicator"]},{"rowId":"r6","columnIds":["not_indicator"]}]]]
+PASS stored option/row/column ID order unchanged [["gpt_case_client_advocacy_refusal_01_q1",["s1","s2","s3","s4","s5","s6","s7","s8","s9"]],["gpt_case_client_advocacy_refusal_01_q2",["E","A","B","D","C"]],["gpt_case_client_advocacy_refusal_01_q3",["A","D","B","E","C"]],["gpt_case_client_advocacy_refusal_01_q4",["C","A","E","B","F","D"]],["gpt_case_client_advocacy_refusal_01_q5",["B","D","A","C","E"]],["gpt_case_client_advocacy_refusal_01_q6",[["r1","r2","r3","r4","r5","r6"],["effective","not_indicator"]]]]
+PASS new record canonical answer = 17/17
+--- gpt:gpt_case_gap_2026_06_11_case_preventive_screening_navigation_06 (case_study)
+PASS item type unchanged (case_study / case_study)
+     fingerprint fnv1a64-v1:cb122d1faf07fbaa -> fnv1a64-v1:5619ee6471eedb1d (changed)
+PASS canonical (old 13/13): completed-set entry vs new record = changed
+PASS canonical: stored score kept 13/13 (never regraded)
+PASS canonical: in-progress resume sees fingerprint mismatch -> recovery
+PASS canonical: same score on old and new record (13/13)
+PASS canonical: saved answer IDs still fit the new record
+PASS partial (old 12/13): completed-set entry vs new record = changed
+PASS partial: stored score kept 12/13 (never regraded)
+PASS partial: in-progress resume sees fingerprint mismatch -> recovery
+PASS partial: same score on old and new record (12/13)
+PASS partial: saved answer IDs still fit the new record
+PASS exhaustive (per part, others keyed): 328/328 response sets score identically on old and new record (7 full-credit sets)
+PASS stored key unchanged [["gpt_case_gap_2026_06_11_screening_navigation_part_1_cloze_followup",[["1","o1"],["2","o1"]]],["gpt_case_gap_2026_06_11_screening_navigation_part_2_matrix_barriers",[{"rowId":"r1","columnIds":["c1"]},{"rowId":"r2","columnIds":["c2"]},{"rowId":"r3","columnIds":["c2"]},{"rowId":"r4","columnIds":["c3"]},{"rowId":"r5","columnIds":["c2"]}]],["gpt_case_gap_2026_06_11_screening_navigation_part_3_fib_days",[["b1",["17","17 days"],{"value":17,"tolerance":0,"unit":"days"}]]],["gpt_case_gap_2026_06_11_screening_navigation_part_4_sata_navigation",["A","B","C","D","F"]]]
+PASS stored option/row/column ID order unchanged [["gpt_case_gap_2026_06_11_screening_navigation_part_1_cloze_followup",[["o1","o3","o2"],["o1","o2","o3"]]],["gpt_case_gap_2026_06_11_screening_navigation_part_2_matrix_barriers",[["r1","r2","r3","r4","r5"],["c1","c3","c2"]]],["gpt_case_gap_2026_06_11_screening_navigation_part_3_fib_days",["b1"]],["gpt_case_gap_2026_06_11_screening_navigation_part_4_sata_navigation",["A","E","D","F","B","C"]]]
+PASS new record canonical answer = 13/13
+--- gpt:gpt_case_lateral_incivility_01 (case_study)
+PASS item type unchanged (case_study / case_study)
+     fingerprint fnv1a64-v1:c8af9110df807da7 -> fnv1a64-v1:1309adf711ee29b7 (changed)
+PASS canonical (old 24/24): completed-set entry vs new record = changed
+PASS canonical: stored score kept 24/24 (never regraded)
+PASS canonical: in-progress resume sees fingerprint mismatch -> recovery
+PASS canonical: same score on old and new record (24/24)
+PASS canonical: saved answer IDs still fit the new record
+PASS partial (old 23/24): completed-set entry vs new record = changed
+PASS partial: stored score kept 23/24 (never regraded)
+PASS partial: in-progress resume sees fingerprint mismatch -> recovery
+PASS partial: same score on old and new record (23/24)
+PASS partial: saved answer IDs still fit the new record
+PASS exhaustive (per part, others keyed): 1887/1887 response sets score identically on old and new record (6 full-credit sets)
+PASS stored key unchanged [["gpt_case_lateral_incivility_01_q1",["s3","s4","s5","s6","s7","s8","s9","s10"]],["gpt_case_lateral_incivility_01_q2",[{"rowId":"r1","columnIds":["c_incivility"]},{"rowId":"r2","columnIds":["c_incivility"]},{"rowId":"r3","columnIds":["c_incivility"]},{"rowId":"r4","columnIds":["c_safety"]},{"rowId":"r5","columnIds":["c_assertive"]},{"rowId":"r6","columnIds":["c_assertive"]}]],["gpt_case_lateral_incivility_01_q3",["B"]],["gpt_case_lateral_incivility_01_q4",["A","B","C","D"]],["gpt_case_lateral_incivility_01_q5",["A"]],["gpt_case_lateral_incivility_01_q6",["A","B","C","D"]]]
+PASS stored option/row/column ID order unchanged [["gpt_case_lateral_incivility_01_q1",["s1","s2","s3","s4","s5","s6","s7","s8","s9","s10"]],["gpt_case_lateral_incivility_01_q2",[["r1","r2","r3","r4","r5","r6"],["c_safety","c_incivility","c_assertive"]]],["gpt_case_lateral_incivility_01_q3",["D","B","C","A"]],["gpt_case_lateral_incivility_01_q4",["C","E","A","F","B","D"]],["gpt_case_lateral_incivility_01_q5",["E","A","C","B","D"]],["gpt_case_lateral_incivility_01_q6",["E","C","A","D","B","F"]]]
+PASS new record canonical answer = 24/24
+--- gpt:gpt_case_overdue_preventive_screening_01 (case_study)
+PASS item type unchanged (case_study / case_study)
+     fingerprint fnv1a64-v1:26f4f4cd38b41e33 -> fnv1a64-v1:29d50fb6c0c15576 (changed)
+PASS canonical (old 18/18): completed-set entry vs new record = changed
+PASS canonical: stored score kept 18/18 (never regraded)
+PASS canonical: in-progress resume sees fingerprint mismatch -> recovery
+PASS canonical: same score on old and new record (18/18)
+PASS canonical: saved answer IDs still fit the new record
+PASS partial (old 17/18): completed-set entry vs new record = changed
+PASS partial: stored score kept 17/18 (never regraded)
+PASS partial: in-progress resume sees fingerprint mismatch -> recovery
+PASS partial: same score on old and new record (17/18)
+PASS partial: saved answer IDs still fit the new record
+PASS exhaustive (per part, others keyed): 365/365 response sets score identically on old and new record (6 full-credit sets)
+PASS stored key unchanged [["gpt_case_overdue_preventive_screening_01_q1",["q1_s1","q1_s2","q1_s3","q1_s4","q1_s5"]],["gpt_case_overdue_preventive_screening_01_q2",["A"]],["gpt_case_overdue_preventive_screening_01_q3",["A"]],["gpt_case_overdue_preventive_screening_01_q4",[{"rowId":"q4_r1","columnIds":["adequate"]},{"rowId":"q4_r2","columnIds":["reteach"]},{"rowId":"q4_r3","columnIds":["adequate"]},{"rowId":"q4_r4","columnIds":["reteach"]},{"rowId":"q4_r5","columnIds":["reteach"]}]],["gpt_case_overdue_preventive_screening_01_q5",["A","B","C","D","E"]],["gpt_case_overdue_preventive_screening_01_q6",["A"]]]
+PASS stored option/row/column ID order unchanged [["gpt_case_overdue_preventive_screening_01_q1",["q1_static_1","q1_s1","q1_s2","q1_s3","q1_s4","q1_s5","q1_s6","q1_s7","q1_s8"]],["gpt_case_overdue_preventive_screening_01_q2",["A","B","E","C","D"]],["gpt_case_overdue_preventive_screening_01_q3",["B","D","E","C","A"]],["gpt_case_overdue_preventive_screening_01_q4",[["q4_r1","q4_r2","q4_r3","q4_r4","q4_r5"],["reteach","adequate"]]],["gpt_case_overdue_preventive_screening_01_q5",["C","F","E","D","A","B"]],["gpt_case_overdue_preventive_screening_01_q6",["A","E","D","C","B"]]]
+PASS new record canonical answer = 18/18
+--- gpt:gpt_case_premium_2026_06_10_case05_health_literacy_adherence (case_study)
+PASS item type unchanged (case_study / case_study)
+     fingerprint fnv1a64-v1:b4b60baeac80231c -> fnv1a64-v1:d29fbdebf2146938 (changed)
+PASS canonical (old 13/13): completed-set entry vs new record = changed
+PASS canonical: stored score kept 13/13 (never regraded)
+PASS canonical: in-progress resume sees fingerprint mismatch -> recovery
+PASS canonical: same score on old and new record (13/13)
+PASS canonical: saved answer IDs still fit the new record
+PASS partial (old 12/13): completed-set entry vs new record = changed
+PASS partial: stored score kept 12/13 (never regraded)
+PASS partial: in-progress resume sees fingerprint mismatch -> recovery
+PASS partial: same score on old and new record (12/13)
+PASS partial: saved answer IDs still fit the new record
+PASS exhaustive (per part, others keyed): 112/112 response sets score identically on old and new record (5 full-credit sets)
+PASS stored key unchanged [["gpt_case_premium_2026_06_10_case05_mc_assessment_01",["B"]],["gpt_case_premium_2026_06_10_case05_matrix_understanding_02",[{"rowId":"r1","columnIds":["c1"]},{"rowId":"r2","columnIds":["c1"]},{"rowId":"r3","columnIds":["c1"]},{"rowId":"r4","columnIds":["c2"]},{"rowId":"r5","columnIds":["c2"]}]],["gpt_case_premium_2026_06_10_case05_cloze_teaching_03",[["1","o1"],["2","o1"]]],["gpt_case_premium_2026_06_10_case05_sata_adherence_04",["A","B","C","E"]],["gpt_case_premium_2026_06_10_case05_mc_evaluate_05",["A"]]]
+PASS stored option/row/column ID order unchanged [["gpt_case_premium_2026_06_10_case05_mc_assessment_01",["D","A","C","B"]],["gpt_case_premium_2026_06_10_case05_matrix_understanding_02",[["r1","r2","r3","r4","r5"],["c1","c2"]]],["gpt_case_premium_2026_06_10_case05_cloze_teaching_03",[["o3","o2","o1"],["o3","o2","o1"]]],["gpt_case_premium_2026_06_10_case05_sata_adherence_04",["F","C","D","B","A","E"]],["gpt_case_premium_2026_06_10_case05_mc_evaluate_05",["D","A","C","B"]]]
+PASS new record canonical answer = 13/13
+--- gpt:gpt_case_svc_syndrome_01 (case_study)
+PASS item type unchanged (case_study / case_study)
+     fingerprint fnv1a64-v1:2c7c09c9e97bc73b -> fnv1a64-v1:123ed70d7c58b752 (changed)
+PASS canonical (old 19/19): completed-set entry vs new record = changed
+PASS canonical: stored score kept 19/19 (never regraded)
+PASS canonical: in-progress resume sees fingerprint mismatch -> recovery
+PASS canonical: same score on old and new record (19/19)
+PASS canonical: saved answer IDs still fit the new record
+PASS partial (old 18/19): completed-set entry vs new record = changed
+PASS partial: stored score kept 18/19 (never regraded)
+PASS partial: in-progress resume sees fingerprint mismatch -> recovery
+PASS partial: same score on old and new record (18/19)
+PASS partial: saved answer IDs still fit the new record
+PASS exhaustive (per part, others keyed): 4413/4413 response sets score identically on old and new record (6 full-credit sets)
+PASS stored key unchanged [["gpt_case_svc_syndrome_01_q1",["s1","s2","s3","s4","s5","s6","s7"]],["gpt_case_svc_syndrome_01_q2",["A"]],["gpt_case_svc_syndrome_01_q3",["A"]],["gpt_case_svc_syndrome_01_q4",["A","B","C","D"]],["gpt_case_svc_syndrome_01_q5",["A"]],["gpt_case_svc_syndrome_01_q6",[{"rowId":"r1","columnIds":["c_improve"]},{"rowId":"r2","columnIds":["c_risk"]},{"rowId":"r3","columnIds":["c_risk"]},{"rowId":"r4","columnIds":["c_risk"]},{"rowId":"r5","columnIds":["c_not_primary"]}]]]
+PASS stored option/row/column ID order unchanged [["gpt_case_svc_syndrome_01_q1",["s1","s2","s3","s4","s5","s6","s7","s8","s9","s10","s11","s12"]],["gpt_case_svc_syndrome_01_q2",["D","C","A","B"]],["gpt_case_svc_syndrome_01_q3",["B","A","C","D"]],["gpt_case_svc_syndrome_01_q4",["F","B","C","A","D","E"]],["gpt_case_svc_syndrome_01_q5",["A","C","D","B"]],["gpt_case_svc_syndrome_01_q6",[["r1","r2","r3","r4","r5"],["c_improve","c_risk","c_not_primary"]]]]
+PASS new record canonical answer = 19/19
+--- hard-cases:case_dka_01 (case_study)
+PASS item type unchanged (case_study / case_study)
+     fingerprint fnv1a64-v1:da29d63c64050713 -> fnv1a64-v1:2c370fb8b8cda6b3 (changed)
+PASS canonical (old 11/11): completed-set entry vs new record = changed
+PASS canonical: stored score kept 11/11 (never regraded)
+PASS canonical: in-progress resume sees fingerprint mismatch -> recovery
+PASS canonical: same score on old and new record (11/11)
+PASS canonical: saved answer IDs still fit the new record
+PASS partial (old 10/11): completed-set entry vs new record = changed
+PASS partial: stored score kept 10/11 (never regraded)
+PASS partial: in-progress resume sees fingerprint mismatch -> recovery
+PASS partial: same score on old and new record (10/11)
+PASS partial: saved answer IDs still fit the new record
+PASS exhaustive (per part, others keyed): 60/60 response sets score identically on old and new record (8 full-credit sets)
+PASS stored key unchanged [["case_dka_01_q1",[{"rowId":"r1","columnIds":["c1"]},{"rowId":"r2","columnIds":["c1"]},{"rowId":"r3","columnIds":["c1"]}]],["case_dka_01_q2",[["1","o1"],["2","o1"]]],["case_dka_01_q3",["C"]],["case_dka_01_q4",["A","B","C","D"]],["case_dka_01_q5",[["b1",["6","6 units"],{"value":6,"tolerance":0,"unit":"units"}]]]]
+PASS stored option/row/column ID order unchanged [["case_dka_01_q1",[["r1","r2","r3"],["c1","c2"]]],["case_dka_01_q2",[["o2","o1"],["o2","o1"]]],["case_dka_01_q3",["A","D","B","C"]],["case_dka_01_q4",["A","E","D","B","C"]],["case_dka_01_q5",["b1"]]]
+PASS new record canonical answer = 11/11
+--- hard-cases:cs_ngn_002_disaster (case_study)
+PASS item type unchanged (case_study / case_study)
+     fingerprint fnv1a64-v1:854db0433b10998e -> fnv1a64-v1:5a70a48d346ec072 (changed)
+PASS canonical (old 7/7): completed-set entry vs new record = changed
+PASS canonical: stored score kept 7/7 (never regraded)
+PASS canonical: in-progress resume sees fingerprint mismatch -> recovery
+PASS canonical: same score on old and new record (7/7)
+PASS canonical: saved answer IDs still fit the new record
+PASS partial (old 6/7): completed-set entry vs new record = changed
+PASS partial: stored score kept 6/7 (never regraded)
+PASS partial: in-progress resume sees fingerprint mismatch -> recovery
+PASS partial: same score on old and new record (6/7)
+PASS partial: saved answer IDs still fit the new record
+PASS exhaustive (per part, others keyed): 43/43 response sets score identically on old and new record (5 full-credit sets)
+PASS stored key unchanged [["q2_1",["C"]],["q2_2",["B"]],["q2_3",["C"]],["q2_4",["A","B","C"]],["q2_5",["B"]]]
+PASS stored option/row/column ID order unchanged [["q2_1",["B","C","A"]],["q2_2",["A","C","B"]],["q2_3",["C","A","B"]],["q2_4",["K","B","D","C","A"]],["q2_5",["A","C","B"]]]
+PASS new record canonical answer = 7/7
+--- hard-cases:cs_ngn_006_tbi (case_study)
+PASS item type unchanged (case_study / case_study)
+     fingerprint fnv1a64-v1:3bde666c37edaa48 -> fnv1a64-v1:a1b16f0575925d47 (changed)
+PASS canonical (old 7/7): completed-set entry vs new record = changed
+PASS canonical: stored score kept 7/7 (never regraded)
+PASS canonical: in-progress resume sees fingerprint mismatch -> recovery
+PASS canonical: same score on old and new record (7/7)
+PASS canonical: saved answer IDs still fit the new record
+PASS partial (old 6/7): completed-set entry vs new record = changed
+PASS partial: stored score kept 6/7 (never regraded)
+PASS partial: in-progress resume sees fingerprint mismatch -> recovery
+PASS partial: same score on old and new record (6/7)
+PASS partial: saved answer IDs still fit the new record
+PASS exhaustive (per part, others keyed): 43/43 response sets score identically on old and new record (5 full-credit sets)
+PASS stored key unchanged [["q6_1",["C"]],["q6_2",["B"]],["q6_3",["A"]],["q6_4",["A","B","C"]],["q6_5",["B"]]]
+PASS stored option/row/column ID order unchanged [["q6_1",["A","B","C"]],["q6_2",["B","A","C"]],["q6_3",["C","B","A"]],["q6_4",["D","C","B","K","A"]],["q6_5",["B","A","C"]]]
+PASS new record canonical answer = 7/7
+--- hard-cases:cs_ngn_008_peds (case_study)
+PASS item type unchanged (case_study / case_study)
+     fingerprint fnv1a64-v1:620d92a1c4e0e3ad -> fnv1a64-v1:78c5e6756287ae13 (changed)
+PASS canonical (old 7/7): completed-set entry vs new record = changed
+PASS canonical: stored score kept 7/7 (never regraded)
+PASS canonical: in-progress resume sees fingerprint mismatch -> recovery
+PASS canonical: same score on old and new record (7/7)
+PASS canonical: saved answer IDs still fit the new record
+PASS partial (old 6/7): completed-set entry vs new record = changed
+PASS partial: stored score kept 6/7 (never regraded)
+PASS partial: in-progress resume sees fingerprint mismatch -> recovery
+PASS partial: same score on old and new record (6/7)
+PASS partial: saved answer IDs still fit the new record
+PASS exhaustive (per part, others keyed): 43/43 response sets score identically on old and new record (5 full-credit sets)
+PASS stored key unchanged [["q8_1",["C"]],["q8_2",["C"]],["q8_3",["C"]],["q8_4",["A","B","C"]],["q8_5",["C"]]]
+PASS stored option/row/column ID order unchanged [["q8_1",["B","C","A"]],["q8_2",["A","B","C"]],["q8_3",["C","B","A"]],["q8_4",["B","K","C","D","A"]],["q8_5",["B","C","A"]]]
+PASS new record canonical answer = 7/7
+--- hard-cases:gpt_case_variceal_hemorrhage_cirrhosis_2026_06_16_01 (case_study)
+PASS item type unchanged (case_study / case_study)
+     fingerprint fnv1a64-v1:30c2ec3ca39e34ad -> fnv1a64-v1:011d43ed8e17f022 (changed)
+PASS canonical (old 30/30): completed-set entry vs new record = changed
+PASS canonical: stored score kept 30/30 (never regraded)
+PASS canonical: in-progress resume sees fingerprint mismatch -> recovery
+PASS canonical: same score on old and new record (30/30)
+PASS canonical: saved answer IDs still fit the new record
+PASS partial (old 29/30): completed-set entry vs new record = changed
+PASS partial: stored score kept 29/30 (never regraded)
+PASS partial: in-progress resume sees fingerprint mismatch -> recovery
+PASS partial: same score on old and new record (29/30)
+PASS partial: saved answer IDs still fit the new record
+PASS exhaustive (per part, others keyed): 65756/65756 response sets score identically on old and new record (6 full-credit sets)
+PASS stored key unchanged [["gpt_case_variceal_hemorrhage_cirrhosis_2026_06_16_01_q1",["s1","s2","s3","s4","s5","s8","s9","s10","s11","s13","s14","s15"]],["gpt_case_variceal_hemorrhage_cirrhosis_2026_06_16_01_q2",[["1","o1"],["2","o1"],["3","o1"]]],["gpt_case_variceal_hemorrhage_cirrhosis_2026_06_16_01_q3",["A"]],["gpt_case_variceal_hemorrhage_cirrhosis_2026_06_16_01_q4",["A","B","C","D"]],["gpt_case_variceal_hemorrhage_cirrhosis_2026_06_16_01_q5",[{"rowId":"r1","columnIds":["c1"]},{"rowId":"r2","columnIds":["c1"]},{"rowId":"r3","columnIds":["c2"]},{"rowId":"r4","columnIds":["c2"]},{"rowId":"r5","columnIds":["c1"]},{"rowId":"r6","columnIds":["c2"]}]],["gpt_case_variceal_hemorrhage_cirrhosis_2026_06_16_01_q6",["A","B","C","D"]]]
+PASS stored option/row/column ID order unchanged [["gpt_case_variceal_hemorrhage_cirrhosis_2026_06_16_01_q1",["s1","s2","s3","s4","s5","s6","s7","s8","s9","s10","s11","s12","s13","s14","s15","s16"]],["gpt_case_variceal_hemorrhage_cirrhosis_2026_06_16_01_q2",[["o2","o1","o3"],["o1","o2","o3"],["o1","o3","o2"]]],["gpt_case_variceal_hemorrhage_cirrhosis_2026_06_16_01_q3",["C","D","A","B"]],["gpt_case_variceal_hemorrhage_cirrhosis_2026_06_16_01_q4",["C","E","B","D","F","A"]],["gpt_case_variceal_hemorrhage_cirrhosis_2026_06_16_01_q5",[["r1","r2","r3","r4","r5","r6"],["c2","c1"]]],["gpt_case_variceal_hemorrhage_cirrhosis_2026_06_16_01_q6",["B","A","D","E","C","F"]]]
+PASS new record canonical answer = 30/30
+ALL PASS
