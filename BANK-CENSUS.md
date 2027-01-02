@@ -2,8 +2,8 @@
 
 # NCLEX Bank Census
 
-Generated: 2026-12-28T19:00:01.365Z
-Input Git SHA: fdd75259d9b796211d49e7fd74902b92ae5acf31
+Generated: 2027-01-02T03:34:27.074Z
+Input Git SHA: dec70ef94b18f5476906d748c10d38c18931ae64
 
 ## Session-Unit Inventory and Delivery Capacity
 
@@ -58,14 +58,14 @@ Population basis: top-level delivery units. Category, topic, item-type, and diff
 ### Session-Unit Item-Type Inventory
 
 - case_study: 145
-- bowtie: 164
-- ordered_response: 165
+- ordered_response: 162
+- bowtie: 163
 - fill_in_blank: 195
 - highlight: 195
 - dropdown_cloze: 201
-- matrix: 206
-- select_all: 237
-- multiple_choice: 485
+- matrix: 208
+- select_all: 238
+- multiple_choice: 486
 
 `case_study` is a delivery container here, not a scored item type.
 
@@ -296,14 +296,14 @@ Population basis: standalone top-level questions plus embedded case-study questi
 
 ### Scored-Leaf Item-Type Distribution
 
-- bowtie: 164
+- bowtie: 163
+- ordered_response: 215
 - highlight: 217
-- ordered_response: 218
 - fill_in_blank: 221
 - dropdown_cloze: 292
-- matrix: 350
-- select_all: 396
-- multiple_choice: 721
+- matrix: 352
+- select_all: 397
+- multiple_choice: 722
 
 ### Scored-Leaf Difficulty Distribution
 
@@ -332,9 +332,9 @@ Over-served categories:
 - Physiological Adaptation: 464
 
 Under-served scored item types:
-- bowtie: 164
+- bowtie: 163
+- ordered_response: 215
 - highlight: 217
-- ordered_response: 218
 - fill_in_blank: 221
 - dropdown_cloze: 292
 
@@ -347,9 +347,9 @@ PRIORITIZE_TOPICS:
 - Electroconvulsive Therapy (ECT) — add: ordered_response
 - ABG & Acid-Base Interpretation — add: select_all
 - Management of Care (380 vs target 464)
-- bowtie (164 vs target 322.4)
+- bowtie (163 vs target 322.4)
+- ordered_response (215 vs target 322.4)
 - highlight (217 vs target 322.4)
-- ordered_response (218 vs target 322.4)
 - fill_in_blank (221 vs target 322.4)
 - dropdown_cloze (292 vs target 322.4)
 - Anticonvulsant & Neurological Medications
