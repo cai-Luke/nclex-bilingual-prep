@@ -31,5 +31,5 @@ Both new questions use the same subcutaneous diagram and the same four options. 
 ## Evidence
 - `field-delta-check.txt`: only those two records removed and two added. Every other record and the order are unchanged.
 - Raw file passed `gate:raw`, then `promote` and `consolidate`. Raw SHA-256 `f9082e1d5b3e906d8fe5a87e61ddaf7e0a4bdb0f43f7dfcc438a177d73da548b`, promoted SHA-256 `038271da0ba85b4204ec665f5d0e79be8997e97b375602e9f06b8faaf9aef78b`.
-- Visual parity receipt: `audit/visual-parity-rebaseline-2027-01-02T03-42-09-312Z/receipt.json`. Two entries removed, two added, none changed.
+- Visual parity receipt: `audit/visual-parity-rebaseline-2027-01-02T03-42-09-312Z/receipt.json`. Two entries removed, two added, none changed. The promoted-visual survey manifest was regenerated for the same swap.
 - Local Promotion Gate steps, strict `validate-bank`, `test:grading` and `test:glossary-match`.
