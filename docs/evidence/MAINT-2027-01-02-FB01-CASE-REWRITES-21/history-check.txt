@@ -1,0 +1,358 @@
+--- hard-cases:cs_adhf_pulm_edema_01 (case_study)
+PASS item type unchanged (case_study / case_study)
+     fingerprint fnv1a64-v1:85e4e6e8bd84a06d -> fnv1a64-v1:9de575e1a198385d (changed)
+PASS canonical (old 8/8): completed-set entry vs new record = changed
+PASS canonical: stored score kept 8/8 (never regraded)
+PASS canonical: in-progress resume sees fingerprint mismatch -> recovery
+PASS canonical: same score on old and new record (8/8)
+PASS canonical: saved answer IDs still fit the new record
+PASS partial (old 7/8): completed-set entry vs new record = changed
+PASS partial: stored score kept 7/8 (never regraded)
+PASS partial: in-progress resume sees fingerprint mismatch -> recovery
+PASS partial: same score on old and new record (7/8)
+PASS partial: saved answer IDs still fit the new record
+PASS exhaustive (per part, others keyed): 100/100 response sets score identically on old and new record (4 full-credit sets)
+PASS stored key unchanged [["cs_adhf_pulm_edema_01_part_1",["A","B","E","F"]],["cs_adhf_pulm_edema_01_part_2",["B","C","D","A"]],["cs_adhf_pulm_edema_01_part_3",[["1","o1"],["2","o1"]]],["cs_adhf_pulm_edema_01_part_4",["C"]]]
+PASS stored option/row/column ID order unchanged [["cs_adhf_pulm_edema_01_part_1",["F","A","E","B","C","D"]],["cs_adhf_pulm_edema_01_part_2",["B","C","A","D"]],["cs_adhf_pulm_edema_01_part_3",[["o3","o1","o2"],["o3","o1","o2"]]],["cs_adhf_pulm_edema_01_part_4",["D","C","A","B"]]]
+PASS new record canonical answer = 8/8
+--- hard-cases:case_preeclampsia_magnesium_01 (case_study)
+PASS item type unchanged (case_study / case_study)
+     fingerprint fnv1a64-v1:bfe1f5a236b393a2 -> fnv1a64-v1:da0ca71da78be95d (changed)
+PASS canonical (old 10/10): completed-set entry vs new record = changed
+PASS canonical: stored score kept 10/10 (never regraded)
+PASS canonical: in-progress resume sees fingerprint mismatch -> recovery
+PASS canonical: same score on old and new record (10/10)
+PASS canonical: saved answer IDs still fit the new record
+PASS partial (old 9/10): completed-set entry vs new record = changed
+PASS partial: stored score kept 9/10 (never regraded)
+PASS partial: in-progress resume sees fingerprint mismatch -> recovery
+PASS partial: same score on old and new record (9/10)
+PASS partial: saved answer IDs still fit the new record
+PASS exhaustive (per part, others keyed): 203/203 response sets score identically on old and new record (4 full-credit sets)
+PASS stored key unchanged [["preeclampsia_severe_features_sata",["A","B","C","D"]],["preeclampsia_initial_priority_mc",["D"]],["preeclampsia_mag_toxicity_matrix",[{"rowId":"r1","columnIds":["c2"]},{"rowId":"r2","columnIds":["c2"]},{"rowId":"r3","columnIds":["c2"]},{"rowId":"r4","columnIds":["c1"]}]],["preeclampsia_mag_toxicity_order",["A","B","C","D","E"]]]
+PASS stored option/row/column ID order unchanged [["preeclampsia_severe_features_sata",["A","B","D","F","C","E"]],["preeclampsia_initial_priority_mc",["D","A","C","B"]],["preeclampsia_mag_toxicity_matrix",[["r1","r2","r3","r4"],["c1","c2"]]],["preeclampsia_mag_toxicity_order",["E","D","C","A","B"]]]
+PASS new record canonical answer = 10/10
+--- gpt:gpt_case_premium_next_case_occupational_exposure_vaccine_04 (case_study)
+PASS item type unchanged (case_study / case_study)
+     fingerprint fnv1a64-v1:f40897c09f9799c3 -> fnv1a64-v1:a1d00d8ffe4d4491 (changed)
+PASS canonical (old 14/14): completed-set entry vs new record = changed
+PASS canonical: stored score kept 14/14 (never regraded)
+PASS canonical: in-progress resume sees fingerprint mismatch -> recovery
+PASS canonical: same score on old and new record (14/14)
+PASS canonical: saved answer IDs still fit the new record
+PASS partial (old 13/14): completed-set entry vs new record = changed
+PASS partial: stored score kept 13/14 (never regraded)
+PASS partial: in-progress resume sees fingerprint mismatch -> recovery
+PASS partial: same score on old and new record (13/14)
+PASS partial: saved answer IDs still fit the new record
+PASS exhaustive (per part, others keyed): 16998/16998 response sets score identically on old and new record (8 full-credit sets)
+PASS stored key unchanged [["gpt_case_premium_next_case_occupational_exposure_vaccine_04_or_initial",["A","B","C","D","E"]],["gpt_case_premium_next_case_occupational_exposure_vaccine_04_matrix_practices",[{"rowId":"r1","columnIds":["c1"]},{"rowId":"r2","columnIds":["c1"]},{"rowId":"r3","columnIds":["c2"]},{"rowId":"r4","columnIds":["c1"]},{"rowId":"r5","columnIds":["c2"]}]],["gpt_case_premium_next_case_occupational_exposure_vaccine_04_sata_qi",["A","B","C","E"]],["gpt_case_premium_next_case_occupational_exposure_vaccine_04_cloze_exposure",[["1","o1"],["2","o1"],["3","o1"]]],["gpt_case_premium_next_case_occupational_exposure_vaccine_04_fib_supplies",[["b1",["3"],{"value":3,"tolerance":0,"unit":"boxes"}]]]]
+PASS stored option/row/column ID order unchanged [["gpt_case_premium_next_case_occupational_exposure_vaccine_04_or_initial",["D","C","B","A","E"]],["gpt_case_premium_next_case_occupational_exposure_vaccine_04_matrix_practices",[["r1","r2","r3","r4","r5"],["c2","c1","c3"]]],["gpt_case_premium_next_case_occupational_exposure_vaccine_04_sata_qi",["A","B","D","C","E"]],["gpt_case_premium_next_case_occupational_exposure_vaccine_04_cloze_exposure",[["o1","o3","o2"],["o1","o2","o3"],["o1","o2","o3"]]],["gpt_case_premium_next_case_occupational_exposure_vaccine_04_fib_supplies",["b1"]]]
+PASS new record canonical answer = 14/14
+--- gpt:gpt_gap_2026_06_12_nonmcq_balanced_b_case_peds_dehydration_03 (case_study)
+PASS item type unchanged (case_study / case_study)
+     fingerprint fnv1a64-v1:e8b4279219e3abd5 -> fnv1a64-v1:fe1e2221d62c83b8 (changed)
+PASS canonical (old 12/12): completed-set entry vs new record = changed
+PASS canonical: stored score kept 12/12 (never regraded)
+PASS canonical: in-progress resume sees fingerprint mismatch -> recovery
+PASS canonical: same score on old and new record (12/12)
+PASS canonical: saved answer IDs still fit the new record
+PASS partial (old 11/12): completed-set entry vs new record = changed
+PASS partial: stored score kept 11/12 (never regraded)
+PASS partial: in-progress resume sees fingerprint mismatch -> recovery
+PASS partial: same score on old and new record (11/12)
+PASS partial: saved answer IDs still fit the new record
+PASS exhaustive (per part, others keyed): 205/205 response sets score identically on old and new record (8 full-credit sets)
+PASS stored key unchanged [["gpt_gap_2026_06_12_nonmcq_balanced_b_case_peds_dehydration_03_q1",[{"rowId":"r1","columnIds":["c1"]},{"rowId":"r2","columnIds":["c1"]},{"rowId":"r3","columnIds":["c2"]},{"rowId":"r4","columnIds":["c2"]},{"rowId":"r5","columnIds":["c1"]}]],["gpt_gap_2026_06_12_nonmcq_balanced_b_case_peds_dehydration_03_q2",[["b1",["825","825 mL"],{"value":825,"tolerance":0,"unit":"mL"}]]],["gpt_gap_2026_06_12_nonmcq_balanced_b_case_peds_dehydration_03_q3",[["1","o1"],["2","o1"]]],["gpt_gap_2026_06_12_nonmcq_balanced_b_case_peds_dehydration_03_q4",["A","B","C","D","E"]],["gpt_gap_2026_06_12_nonmcq_balanced_b_case_peds_dehydration_03_q5",["A","C","D"]]]
+PASS stored option/row/column ID order unchanged [["gpt_gap_2026_06_12_nonmcq_balanced_b_case_peds_dehydration_03_q1",[["r1","r2","r3","r4","r5"],["c1","c2"]]],["gpt_gap_2026_06_12_nonmcq_balanced_b_case_peds_dehydration_03_q2",["b1"]],["gpt_gap_2026_06_12_nonmcq_balanced_b_case_peds_dehydration_03_q3",[["o2","o3","o1"],["o2","o3","o1"]]],["gpt_gap_2026_06_12_nonmcq_balanced_b_case_peds_dehydration_03_q4",["A","C","E","B","D"]],["gpt_gap_2026_06_12_nonmcq_balanced_b_case_peds_dehydration_03_q5",["D","C","A","B","E"]]]
+PASS new record canonical answer = 12/12
+--- gpt:gpt_gap_2026_06_12_nonmcq_balanced_case_copd_home_oxygen_01 (case_study)
+PASS item type unchanged (case_study / case_study)
+     fingerprint fnv1a64-v1:dfc7ef977eba6acf -> fnv1a64-v1:d96612e5e2890fde (changed)
+PASS canonical (old 10/10): completed-set entry vs new record = changed
+PASS canonical: stored score kept 10/10 (never regraded)
+PASS canonical: in-progress resume sees fingerprint mismatch -> recovery
+PASS canonical: same score on old and new record (10/10)
+PASS canonical: saved answer IDs still fit the new record
+PASS partial (old 9/10): completed-set entry vs new record = changed
+PASS partial: stored score kept 9/10 (never regraded)
+PASS partial: in-progress resume sees fingerprint mismatch -> recovery
+PASS partial: same score on old and new record (9/10)
+PASS partial: saved answer IDs still fit the new record
+PASS exhaustive (per part, others keyed): 82/82 response sets score identically on old and new record (8 full-credit sets)
+PASS stored key unchanged [["gpt_gap_2026_06_12_nonmcq_balanced_case_copd_home_oxygen_01_q1",[{"rowId":"r1","columnIds":["c1"]},{"rowId":"r2","columnIds":["c1"]},{"rowId":"r3","columnIds":["c2"]},{"rowId":"r4","columnIds":["c1"]},{"rowId":"r5","columnIds":["c2"]}]],["gpt_gap_2026_06_12_nonmcq_balanced_case_copd_home_oxygen_01_q2",[["1","o1"],["2","o1"]]],["gpt_gap_2026_06_12_nonmcq_balanced_case_copd_home_oxygen_01_q3",["A","B","C","D"]],["gpt_gap_2026_06_12_nonmcq_balanced_case_copd_home_oxygen_01_q4",["B"]],["gpt_gap_2026_06_12_nonmcq_balanced_case_copd_home_oxygen_01_q5",[["b1",["300","300 minutes"],{"value":300,"tolerance":0,"unit":"minutes"}]]]]
+PASS stored option/row/column ID order unchanged [["gpt_gap_2026_06_12_nonmcq_balanced_case_copd_home_oxygen_01_q1",[["r1","r2","r3","r4","r5"],["c1","c2"]]],["gpt_gap_2026_06_12_nonmcq_balanced_case_copd_home_oxygen_01_q2",[["o1","o2","o3"],["o2","o3","o1"]]],["gpt_gap_2026_06_12_nonmcq_balanced_case_copd_home_oxygen_01_q3",["D","B","C","A"]],["gpt_gap_2026_06_12_nonmcq_balanced_case_copd_home_oxygen_01_q4",["B","A","C","D"]],["gpt_gap_2026_06_12_nonmcq_balanced_case_copd_home_oxygen_01_q5",["b1"]]]
+PASS new record canonical answer = 10/10
+--- gpt:gpt_case_premium_next_case_rehab_pressure_bowel_02 (case_study)
+PASS item type unchanged (case_study / case_study)
+     fingerprint fnv1a64-v1:8972856baac91135 -> fnv1a64-v1:65caf8db90979289 (changed)
+PASS canonical (old 17/17): completed-set entry vs new record = changed
+PASS canonical: stored score kept 17/17 (never regraded)
+PASS canonical: in-progress resume sees fingerprint mismatch -> recovery
+PASS canonical: same score on old and new record (17/17)
+PASS canonical: saved answer IDs still fit the new record
+PASS partial (old 16/17): completed-set entry vs new record = changed
+PASS partial: stored score kept 16/17 (never regraded)
+PASS partial: in-progress resume sees fingerprint mismatch -> recovery
+PASS partial: same score on old and new record (16/17)
+PASS partial: saved answer IDs still fit the new record
+PASS exhaustive (per part, others keyed): 17991/17991 response sets score identically on old and new record (8 full-credit sets)
+PASS stored key unchanged [["gpt_case_premium_next_case_rehab_pressure_bowel_02_matrix_risk",[{"rowId":"r1","columnIds":["c1"]},{"rowId":"r2","columnIds":["c1","c2"]},{"rowId":"r3","columnIds":["c2"]},{"rowId":"r4","columnIds":["c1","c3"]},{"rowId":"r5","columnIds":["c3"]}]],["gpt_case_premium_next_case_rehab_pressure_bowel_02_or_transfer",["B","A","C","D","E"]],["gpt_case_premium_next_case_rehab_pressure_bowel_02_cloze_skin",[["1","o1"],["2","o1"],["3","o1"]]],["gpt_case_premium_next_case_rehab_pressure_bowel_02_fib_intake",[["b1",["1340"],{"value":1340,"tolerance":0,"unit":"mL"}]]],["gpt_case_premium_next_case_rehab_pressure_bowel_02_matrix_delegation",[{"rowId":"r1","columnIds":["c1"]},{"rowId":"r2","columnIds":["c2"]},{"rowId":"r3","columnIds":["c4"]},{"rowId":"r4","columnIds":["c3"]},{"rowId":"r5","columnIds":["c2"]}]]]
+PASS stored option/row/column ID order unchanged [["gpt_case_premium_next_case_rehab_pressure_bowel_02_matrix_risk",[["r1","r2","r3","r4","r5"],["c1","c3","c2"]]],["gpt_case_premium_next_case_rehab_pressure_bowel_02_or_transfer",["A","C","E","B","D"]],["gpt_case_premium_next_case_rehab_pressure_bowel_02_cloze_skin",[["o2","o1","o3"],["o2","o3","o1"],["o3","o2","o1"]]],["gpt_case_premium_next_case_rehab_pressure_bowel_02_fib_intake",["b1"]],["gpt_case_premium_next_case_rehab_pressure_bowel_02_matrix_delegation",[["r1","r2","r3","r4","r5"],["c1","c4","c2","c3"]]]]
+PASS new record canonical answer = 17/17
+--- hard-cases:opus5_case_consent_interpreter_01 (case_study)
+PASS item type unchanged (case_study / case_study)
+     fingerprint fnv1a64-v1:e41825996ece1ce5 -> fnv1a64-v1:1064a161b4c0ab2f (changed)
+PASS canonical (old 9/9): completed-set entry vs new record = changed
+PASS canonical: stored score kept 9/9 (never regraded)
+PASS canonical: in-progress resume sees fingerprint mismatch -> recovery
+PASS canonical: same score on old and new record (9/9)
+PASS canonical: saved answer IDs still fit the new record
+PASS partial (old 8/9): completed-set entry vs new record = changed
+PASS partial: stored score kept 8/9 (never regraded)
+PASS partial: in-progress resume sees fingerprint mismatch -> recovery
+PASS partial: same score on old and new record (8/9)
+PASS partial: saved answer IDs still fit the new record
+PASS exhaustive (per part, others keyed): 200/200 response sets score identically on old and new record (5 full-credit sets)
+PASS stored key unchanged [["opus5_case_consent_interpreter_01_q1",["B"]],["opus5_case_consent_interpreter_01_q2",["A","B","C","F"]],["opus5_case_consent_interpreter_01_q3",["A","B","C","D","E"]],["opus5_case_consent_interpreter_01_q4",["B"]],["opus5_case_consent_interpreter_01_q5",[["1","o1"],["2","o1"]]]]
+PASS stored option/row/column ID order unchanged [["opus5_case_consent_interpreter_01_q1",["B","D","C","A"]],["opus5_case_consent_interpreter_01_q2",["D","C","E","F","B","A"]],["opus5_case_consent_interpreter_01_q3",["B","D","C","A","E"]],["opus5_case_consent_interpreter_01_q4",["D","C","A","B"]],["opus5_case_consent_interpreter_01_q5",[["o3","o2","o1"],["o3","o2","o1"]]]]
+PASS new record canonical answer = 9/9
+--- hard-cases:opus1_case_discharge_med_rec_anticoag_01 (case_study)
+PASS item type unchanged (case_study / case_study)
+     fingerprint fnv1a64-v1:49f4efa95bb9186a -> fnv1a64-v1:b21228416fc7f6e5 (changed)
+PASS canonical (old 15/15): completed-set entry vs new record = changed
+PASS canonical: stored score kept 15/15 (never regraded)
+PASS canonical: in-progress resume sees fingerprint mismatch -> recovery
+PASS canonical: same score on old and new record (15/15)
+PASS canonical: saved answer IDs still fit the new record
+PASS partial (old 14/15): completed-set entry vs new record = changed
+PASS partial: stored score kept 14/15 (never regraded)
+PASS partial: in-progress resume sees fingerprint mismatch -> recovery
+PASS partial: same score on old and new record (14/15)
+PASS partial: saved answer IDs still fit the new record
+PASS exhaustive (per part, others keyed): 250/250 response sets score identically on old and new record (6 full-credit sets)
+PASS stored key unchanged [["opus1_case_discharge_med_rec_anticoag_01_q1",[{"rowId":"r1","columnIds":["c1"]},{"rowId":"r2","columnIds":["c1"]},{"rowId":"r3","columnIds":["c2"]},{"rowId":"r4","columnIds":["c2"]},{"rowId":"r5","columnIds":["c2"]}]],["opus1_case_discharge_med_rec_anticoag_01_q2",["B"]],["opus1_case_discharge_med_rec_anticoag_01_q3",["A","B","C","E"]],["opus1_case_discharge_med_rec_anticoag_01_q4",["A","B","C","D","E"]],["opus1_case_discharge_med_rec_anticoag_01_q5",[["1","o1"],["2","o1"],["3","o1"]]],["opus1_case_discharge_med_rec_anticoag_01_q6",["B"]]]
+PASS stored option/row/column ID order unchanged [["opus1_case_discharge_med_rec_anticoag_01_q1",[["r1","r2","r3","r4","r5"],["c2","c1"]]],["opus1_case_discharge_med_rec_anticoag_01_q2",["C","D","A","B"]],["opus1_case_discharge_med_rec_anticoag_01_q3",["E","A","D","C","F","B"]],["opus1_case_discharge_med_rec_anticoag_01_q4",["D","A","B","C","E"]],["opus1_case_discharge_med_rec_anticoag_01_q5",[["o1","o3","o2"],["o2","o3","o1"],["o3","o2","o1"]]],["opus1_case_discharge_med_rec_anticoag_01_q6",["A","C","D","B"]]]
+PASS new record canonical answer = 15/15
+--- gpt:gpt_case_hipaa_disclosure_breach_01 (case_study)
+PASS item type unchanged (case_study / case_study)
+     fingerprint fnv1a64-v1:206b2c279f30af46 -> fnv1a64-v1:9f282701db0917f4 (changed)
+PASS canonical (old 19/19): completed-set entry vs new record = changed
+PASS canonical: stored score kept 19/19 (never regraded)
+PASS canonical: in-progress resume sees fingerprint mismatch -> recovery
+PASS canonical: same score on old and new record (19/19)
+PASS canonical: saved answer IDs still fit the new record
+PASS partial (old 18/19): completed-set entry vs new record = changed
+PASS partial: stored score kept 18/19 (never regraded)
+PASS partial: in-progress resume sees fingerprint mismatch -> recovery
+PASS partial: same score on old and new record (18/19)
+PASS partial: saved answer IDs still fit the new record
+PASS exhaustive (per part, others keyed): 441/441 response sets score identically on old and new record (6 full-credit sets)
+PASS stored key unchanged [["gpt_case_hipaa_disclosure_breach_01_q1",["q1_a","q1_b","q1_c","q1_d","q1_e"]],["gpt_case_hipaa_disclosure_breach_01_q2",[{"rowId":"q2_r1","columnIds":["q2_c1"]},{"rowId":"q2_r2","columnIds":["q2_c1"]},{"rowId":"q2_r3","columnIds":["q2_c2"]},{"rowId":"q2_r4","columnIds":["q2_c2"]},{"rowId":"q2_r5","columnIds":["q2_c3"]}]],["gpt_case_hipaa_disclosure_breach_01_q3",["q3_a"]],["gpt_case_hipaa_disclosure_breach_01_q4",["q4_a","q4_b","q4_c","q4_d","q4_e"]],["gpt_case_hipaa_disclosure_breach_01_q5",["q5_a"]],["gpt_case_hipaa_disclosure_breach_01_q6",["q6_b","q6_c"]]]
+PASS stored option/row/column ID order unchanged [["gpt_case_hipaa_disclosure_breach_01_q1",["q1_f","q1_b","q1_a","q1_d","q1_c","q1_e"]],["gpt_case_hipaa_disclosure_breach_01_q2",[["q2_r1","q2_r2","q2_r3","q2_r4","q2_r5"],["q2_c1","q2_c2","q2_c3"]]],["gpt_case_hipaa_disclosure_breach_01_q3",["q3_e","q3_a","q3_b","q3_d","q3_c"]],["gpt_case_hipaa_disclosure_breach_01_q4",["q4_c","q4_d","q4_f","q4_e","q4_a","q4_b"]],["gpt_case_hipaa_disclosure_breach_01_q5",["q5_a","q5_c","q5_b","q5_d"]],["gpt_case_hipaa_disclosure_breach_01_q6",["q6_e","q6_b","q6_f","q6_c","q6_d","q6_g"]]]
+PASS new record canonical answer = 19/19
+--- gpt:gpt_case_neutropenic_fever_nadir_01 (case_study)
+PASS item type unchanged (case_study / case_study)
+     fingerprint fnv1a64-v1:5f058889fd88bdbf -> fnv1a64-v1:e76209d40b5b4a59 (changed)
+PASS canonical (old 25/25): completed-set entry vs new record = changed
+PASS canonical: stored score kept 25/25 (never regraded)
+PASS canonical: in-progress resume sees fingerprint mismatch -> recovery
+PASS canonical: same score on old and new record (25/25)
+PASS canonical: saved answer IDs still fit the new record
+PASS partial (old 24/25): completed-set entry vs new record = changed
+PASS partial: stored score kept 24/25 (never regraded)
+PASS partial: in-progress resume sees fingerprint mismatch -> recovery
+PASS partial: same score on old and new record (24/25)
+PASS partial: saved answer IDs still fit the new record
+PASS exhaustive (per part, others keyed): 3387/3387 response sets score identically on old and new record (6 full-credit sets)
+PASS stored key unchanged [["gpt_case_neutropenic_fever_nadir_01_q1",["s1","s2","s3","s5","s9"]],["gpt_case_neutropenic_fever_nadir_01_q2",[["d1","d1o1"],["d2","d2o1"],["d3","d3o1"]]],["gpt_case_neutropenic_fever_nadir_01_q3",["q3_a","q3_b","q3_c","q3_d"]],["gpt_case_neutropenic_fever_nadir_01_q4",["q4_a","q4_b","q4_d","q4_e","q4_f"]],["gpt_case_neutropenic_fever_nadir_01_q5",[{"rowId":"r1","columnIds":["c1"]},{"rowId":"r2","columnIds":["c1"]},{"rowId":"r3","columnIds":["c1"]},{"rowId":"r4","columnIds":["c1"]},{"rowId":"r5","columnIds":["c1"]},{"rowId":"r6","columnIds":["c1"]},{"rowId":"r7","columnIds":["c2"]}]],["gpt_case_neutropenic_fever_nadir_01_q6",["q6_a","q6_b","q6_d","q6_e"]]]
+PASS stored option/row/column ID order unchanged [["gpt_case_neutropenic_fever_nadir_01_q1",["s1","s2","s3","s4","s5","s6","s7","s8","s9","s10"]],["gpt_case_neutropenic_fever_nadir_01_q2",[["d1o2","d1o3","d1o1"],["d2o1","d2o2","d2o3"],["d3o3","d3o2","d3o1"]]],["gpt_case_neutropenic_fever_nadir_01_q3",["q3_c","q3_a","q3_d","q3_b"]],["gpt_case_neutropenic_fever_nadir_01_q4",["q4_c","q4_d","q4_b","q4_f","q4_e","q4_a"]],["gpt_case_neutropenic_fever_nadir_01_q5",[["r1","r2","r3","r4","r5","r6","r7"],["c2","c1","c3"]]],["gpt_case_neutropenic_fever_nadir_01_q6",["q6_c","q6_e","q6_d","q6_f","q6_a","q6_b"]]]
+PASS new record canonical answer = 25/25
+--- gpt:gpt_case_unsafe_assignment_01 (case_study)
+PASS item type unchanged (case_study / case_study)
+     fingerprint fnv1a64-v1:7bdee016b63d0e4f -> fnv1a64-v1:0c121473ca471fae (changed)
+PASS canonical (old 13/13): completed-set entry vs new record = changed
+PASS canonical: stored score kept 13/13 (never regraded)
+PASS canonical: in-progress resume sees fingerprint mismatch -> recovery
+PASS canonical: same score on old and new record (13/13)
+PASS canonical: saved answer IDs still fit the new record
+PASS partial (old 12/13): completed-set entry vs new record = changed
+PASS partial: stored score kept 12/13 (never regraded)
+PASS partial: in-progress resume sees fingerprint mismatch -> recovery
+PASS partial: same score on old and new record (12/13)
+PASS partial: saved answer IDs still fit the new record
+PASS exhaustive (per part, others keyed): 90/90 response sets score identically on old and new record (6 full-credit sets)
+PASS stored key unchanged [["gpt_case_unsafe_assignment_01_q1",["q1_o1","q1_o2","q1_o4"]],["gpt_case_unsafe_assignment_01_q2",["q2_o1"]],["gpt_case_unsafe_assignment_01_q3",["q3_o3"]],["gpt_case_unsafe_assignment_01_q4",["q4_o1","q4_o3","q4_o5"]],["gpt_case_unsafe_assignment_01_q5",[{"rowId":"row_1","columnIds":["col_app"]},{"rowId":"row_2","columnIds":["col_inapp"]},{"rowId":"row_3","columnIds":["col_app"]},{"rowId":"row_4","columnIds":["col_app"]}]],["gpt_case_unsafe_assignment_01_q6",["q6_o2"]]]
+PASS stored option/row/column ID order unchanged [["gpt_case_unsafe_assignment_01_q1",["q1_o4","q1_o2","q1_o5","q1_o3","q1_o1"]],["gpt_case_unsafe_assignment_01_q2",["q2_o1","q2_o4","q2_o2","q2_o3"]],["gpt_case_unsafe_assignment_01_q3",["q3_o1","q3_o4","q3_o3","q3_o2"]],["gpt_case_unsafe_assignment_01_q4",["q4_o5","q4_o1","q4_o2","q4_o4","q4_o3"]],["gpt_case_unsafe_assignment_01_q5",[["row_1","row_2","row_3","row_4"],["col_app","col_inapp"]]],["gpt_case_unsafe_assignment_01_q6",["q6_o1","q6_o2","q6_o3","q6_o4"]]]
+PASS new record canonical answer = 13/13
+--- gpt:gpt_2026_06_19_case_ici_pneumonitis_01 (case_study)
+PASS item type unchanged (case_study / case_study)
+     fingerprint fnv1a64-v1:44dabbbf05d59793 -> fnv1a64-v1:dc65e6bdd86c0556 (changed)
+PASS canonical (old 19/19): completed-set entry vs new record = changed
+PASS canonical: stored score kept 19/19 (never regraded)
+PASS canonical: in-progress resume sees fingerprint mismatch -> recovery
+PASS canonical: same score on old and new record (19/19)
+PASS canonical: saved answer IDs still fit the new record
+PASS partial (old 18/19): completed-set entry vs new record = changed
+PASS partial: stored score kept 18/19 (never regraded)
+PASS partial: in-progress resume sees fingerprint mismatch -> recovery
+PASS partial: same score on old and new record (18/19)
+PASS partial: saved answer IDs still fit the new record
+PASS exhaustive (per part, others keyed): 675/675 response sets score identically on old and new record (6 full-credit sets)
+PASS stored key unchanged [["gpt_2026_06_19_case_ici_pneumonitis_01_q1",["s1","s3","s4","s5","s7"]],["gpt_2026_06_19_case_ici_pneumonitis_01_q2",[["d1","d1_a"],["d2","d2_a"]]],["gpt_2026_06_19_case_ici_pneumonitis_01_q3",["q3_a"]],["gpt_2026_06_19_case_ici_pneumonitis_01_q4",["q4_a","q4_b","q4_d","q4_e"]],["gpt_2026_06_19_case_ici_pneumonitis_01_q5",["q5_a","q5_b","q5_c","q5_d"]],["gpt_2026_06_19_case_ici_pneumonitis_01_q6",[{"rowId":"r1","columnIds":["c1"]},{"rowId":"r2","columnIds":["c1"]},{"rowId":"r3","columnIds":["c1"]},{"rowId":"r4","columnIds":["c1"]},{"rowId":"r5","columnIds":["c1"]},{"rowId":"r6","columnIds":["c2"]}]]]
+PASS stored option/row/column ID order unchanged [["gpt_2026_06_19_case_ici_pneumonitis_01_q1",["s1","s2","s3","s4","s5","s6","s7","s8","s9"]],["gpt_2026_06_19_case_ici_pneumonitis_01_q2",[["d1_a","d1_c","d1_b"],["d2_a","d2_c","d2_b"]]],["gpt_2026_06_19_case_ici_pneumonitis_01_q3",["q3_a","q3_c","q3_d","q3_b"]],["gpt_2026_06_19_case_ici_pneumonitis_01_q4",["q4_c","q4_b","q4_d","q4_e","q4_a","q4_f"]],["gpt_2026_06_19_case_ici_pneumonitis_01_q5",["q5_c","q5_d","q5_b","q5_a"]],["gpt_2026_06_19_case_ici_pneumonitis_01_q6",[["r1","r2","r3","r4","r5","r6"],["c2","c1"]]]]
+PASS new record canonical answer = 19/19
+--- hard-cases:gpt_case_pe_2026_06_16_case_pulmonary_embolism_01 (case_study)
+PASS item type unchanged (case_study / case_study)
+     fingerprint fnv1a64-v1:2a73d5408aa16aa2 -> fnv1a64-v1:683ec55590877489 (changed)
+PASS canonical (old 29/29): completed-set entry vs new record = changed
+PASS canonical: stored score kept 29/29 (never regraded)
+PASS canonical: in-progress resume sees fingerprint mismatch -> recovery
+PASS canonical: same score on old and new record (29/29)
+PASS canonical: saved answer IDs still fit the new record
+PASS partial (old 28/29): completed-set entry vs new record = changed
+PASS partial: stored score kept 28/29 (never regraded)
+PASS partial: in-progress resume sees fingerprint mismatch -> recovery
+PASS partial: same score on old and new record (28/29)
+PASS partial: saved answer IDs still fit the new record
+PASS exhaustive (per part, others keyed): 5035/5035 response sets score identically on old and new record (6 full-credit sets)
+PASS stored key unchanged [["gpt_case_pe_2026_06_16_case_pulmonary_embolism_01_q1",["s1","s2","s3","s5","s6","s7","s9","s11","s12"]],["gpt_case_pe_2026_06_16_case_pulmonary_embolism_01_q2",[{"rowId":"r1","columnIds":["c1"]},{"rowId":"r2","columnIds":["c1"]},{"rowId":"r3","columnIds":["c1"]},{"rowId":"r4","columnIds":["c1"]},{"rowId":"r5","columnIds":["c2"]},{"rowId":"r6","columnIds":["c3"]}]],["gpt_case_pe_2026_06_16_case_pulmonary_embolism_01_q3",["A"]],["gpt_case_pe_2026_06_16_case_pulmonary_embolism_01_q4",["A","B","D","E"]],["gpt_case_pe_2026_06_16_case_pulmonary_embolism_01_q5",["A","B","C","D","F"]],["gpt_case_pe_2026_06_16_case_pulmonary_embolism_01_q6",[["1","o1"],["2","o1"],["3","o1"],["4","o1"]]]]
+PASS stored option/row/column ID order unchanged [["gpt_case_pe_2026_06_16_case_pulmonary_embolism_01_q1",["s1","s2","s3","s4","s5","s6","s7","s8","s9","s10","s11","s12"]],["gpt_case_pe_2026_06_16_case_pulmonary_embolism_01_q2",[["r1","r2","r3","r4","r5","r6"],["c3","c1","c2"]]],["gpt_case_pe_2026_06_16_case_pulmonary_embolism_01_q3",["B","C","A","D"]],["gpt_case_pe_2026_06_16_case_pulmonary_embolism_01_q4",["D","B","C","F","A","E"]],["gpt_case_pe_2026_06_16_case_pulmonary_embolism_01_q5",["F","A","E","B","C","D"]],["gpt_case_pe_2026_06_16_case_pulmonary_embolism_01_q6",[["o3","o2","o1"],["o1","o2","o3"],["o1","o2","o3"],["o1","o2","o3"]]]]
+PASS new record canonical answer = 29/29
+--- claude:opus26_case_refeeding_syndrome_01 (case_study)
+PASS item type unchanged (case_study / case_study)
+     fingerprint fnv1a64-v1:5aa3400fa0c8e60a -> fnv1a64-v1:e6340cfbdee913f3 (changed)
+PASS canonical (old 12/12): completed-set entry vs new record = changed
+PASS canonical: stored score kept 12/12 (never regraded)
+PASS canonical: in-progress resume sees fingerprint mismatch -> recovery
+PASS canonical: same score on old and new record (12/12)
+PASS canonical: saved answer IDs still fit the new record
+PASS partial (old 11/12): completed-set entry vs new record = changed
+PASS partial: stored score kept 11/12 (never regraded)
+PASS partial: in-progress resume sees fingerprint mismatch -> recovery
+PASS partial: same score on old and new record (11/12)
+PASS partial: saved answer IDs still fit the new record
+PASS exhaustive (per part, others keyed): 147/147 response sets score identically on old and new record (6 full-credit sets)
+PASS stored key unchanged [["opus26_case_refeeding_syndrome_01_q1",["A","B","C"]],["opus26_case_refeeding_syndrome_01_q2",["A"]],["opus26_case_refeeding_syndrome_01_q3",["A"]],["opus26_case_refeeding_syndrome_01_q4",["A","B","C","F"]],["opus26_case_refeeding_syndrome_01_q5",["A"]],["opus26_case_refeeding_syndrome_01_q6",[["1","o1"],["2","o1"]]]]
+PASS stored option/row/column ID order unchanged [["opus26_case_refeeding_syndrome_01_q1",["A","F","E","C","B","D"]],["opus26_case_refeeding_syndrome_01_q2",["A","D","B","C"]],["opus26_case_refeeding_syndrome_01_q3",["B","D","C","A"]],["opus26_case_refeeding_syndrome_01_q4",["F","B","C","D","A","E"]],["opus26_case_refeeding_syndrome_01_q5",["B","D","A","C"]],["opus26_case_refeeding_syndrome_01_q6",[["o1","o3","o2"],["o2","o3","o1"]]]]
+PASS new record canonical answer = 12/12
+--- claude:opus24_case_elder_neglect_med_mismanagement_01 (case_study)
+PASS item type unchanged (case_study / case_study)
+     fingerprint fnv1a64-v1:a560445acd4ec6eb -> fnv1a64-v1:2b1dab70c44e4ab7 (changed)
+PASS canonical (old 21/21): completed-set entry vs new record = changed
+PASS canonical: stored score kept 21/21 (never regraded)
+PASS canonical: in-progress resume sees fingerprint mismatch -> recovery
+PASS canonical: same score on old and new record (21/21)
+PASS canonical: saved answer IDs still fit the new record
+PASS partial (old 20/21): completed-set entry vs new record = changed
+PASS partial: stored score kept 20/21 (never regraded)
+PASS partial: in-progress resume sees fingerprint mismatch -> recovery
+PASS partial: same score on old and new record (20/21)
+PASS partial: saved answer IDs still fit the new record
+PASS exhaustive (per part, others keyed): 261/261 response sets score identically on old and new record (6 full-credit sets)
+PASS stored key unchanged [["opus24_case_elder_neglect_med_mismanagement_01_q1",[{"rowId":"r1","columnIds":["c1"]},{"rowId":"r2","columnIds":["c1"]},{"rowId":"r3","columnIds":["c1"]},{"rowId":"r4","columnIds":["c2"]},{"rowId":"r5","columnIds":["c1"]},{"rowId":"r6","columnIds":["c2"]}]],["opus24_case_elder_neglect_med_mismanagement_01_q2",["A"]],["opus24_case_elder_neglect_med_mismanagement_01_q3",["A","B","C","E"]],["opus24_case_elder_neglect_med_mismanagement_01_q4",["A","B","C","E","F"]],["opus24_case_elder_neglect_med_mismanagement_01_q5",["A"]],["opus24_case_elder_neglect_med_mismanagement_01_q6",["A","C","D","E"]]]
+PASS stored option/row/column ID order unchanged [["opus24_case_elder_neglect_med_mismanagement_01_q1",[["r1","r2","r3","r4","r5","r6"],["c1","c2"]]],["opus24_case_elder_neglect_med_mismanagement_01_q2",["D","B","C","A"]],["opus24_case_elder_neglect_med_mismanagement_01_q3",["E","F","D","C","A","B"]],["opus24_case_elder_neglect_med_mismanagement_01_q4",["A","F","E","D","C","B"]],["opus24_case_elder_neglect_med_mismanagement_01_q5",["A","B","D","C"]],["opus24_case_elder_neglect_med_mismanagement_01_q6",["B","F","E","A","C","D"]]]
+PASS new record canonical answer = 21/21
+--- hard-cases:gpt_pph_2026_06_16_case_01 (case_study)
+PASS item type unchanged (case_study / case_study)
+     fingerprint fnv1a64-v1:394a11ee132fab1b -> fnv1a64-v1:a935b099742ebef2 (changed)
+PASS canonical (old 29/29): completed-set entry vs new record = changed
+PASS canonical: stored score kept 29/29 (never regraded)
+PASS canonical: in-progress resume sees fingerprint mismatch -> recovery
+PASS canonical: same score on old and new record (29/29)
+PASS canonical: saved answer IDs still fit the new record
+PASS partial (old 28/29): completed-set entry vs new record = changed
+PASS partial: stored score kept 28/29 (never regraded)
+PASS partial: in-progress resume sees fingerprint mismatch -> recovery
+PASS partial: same score on old and new record (28/29)
+PASS partial: saved answer IDs still fit the new record
+PASS exhaustive (per part, others keyed): 4801/4801 response sets score identically on old and new record (6 full-credit sets)
+PASS stored key unchanged [["gpt_pph_2026_06_16_case_01_q1",["seg_hr","seg_bp","seg_fundus","seg_relax","seg_lochia","seg_bladder","seg_skin","seg_ebl"]],["gpt_pph_2026_06_16_case_01_q2",[["dd_condition","dd_condition_atony"],["dd_best_evidence","dd_evidence_boggy"],["dd_inversion_ruleout","dd_ruleout_fundus"]]],["gpt_pph_2026_06_16_case_01_q3",["med_misoprostol"]],["gpt_pph_2026_06_16_case_01_q4",["act_massage","act_uterotonic","act_fluids","act_txa","act_crossmatch"]],["gpt_pph_2026_06_16_case_01_q5",[{"rowId":"row_firm_uterus","columnIds":["improving"]},{"rowId":"row_moderate_lochia","columnIds":["improving"]},{"rowId":"row_qbl_plateau","columnIds":["improving"]},{"rowId":"row_mentation","columnIds":["improving"]},{"rowId":"row_bp","columnIds":["improving"]},{"rowId":"row_hgb","columnIds":["concern"]},{"rowId":"row_fibrinogen","columnIds":["concern"]},{"rowId":"row_uop","columnIds":["concern"]},{"rowId":"row_hr","columnIds":["concern"]}]],["gpt_pph_2026_06_16_case_01_q6",["esc_boggy_again","esc_qbl_rising","esc_fibrinogen_low"]]]
+PASS stored option/row/column ID order unchanged [["gpt_pph_2026_06_16_case_01_q1",["seg_temp","seg_hr","seg_bp","seg_spo2","seg_fundus","seg_relax","seg_lochia","seg_repair","seg_bladder","seg_skin","seg_ebl","seg_resp"]],["gpt_pph_2026_06_16_case_01_q2",[["dd_condition_inversion","dd_condition_retained","dd_condition_atony","dd_condition_laceration"],["dd_evidence_boggy","dd_evidence_type","dd_evidence_protein","dd_evidence_repair"],["dd_ruleout_clots","dd_ruleout_fundus","dd_ruleout_macrosomia","dd_ruleout_oxytocin"]]],["gpt_pph_2026_06_16_case_01_q3",["med_carboprost","med_methergine","med_misoprostol","med_wait"]],["gpt_pph_2026_06_16_case_01_q4",["act_crossmatch","act_massage","act_stop_massage","act_txa","act_fluids","act_uterotonic"]],["gpt_pph_2026_06_16_case_01_q5",[["row_firm_uterus","row_moderate_lochia","row_qbl_plateau","row_mentation","row_bp","row_hgb","row_fibrinogen","row_uop","row_hr"],["improving","concern"]]],["gpt_pph_2026_06_16_case_01_q6",["esc_qbl_rising","esc_uop_only","esc_boggy_again","esc_fibrinogen_low","esc_hgb_only","esc_hr_improved"]]]
+PASS new record canonical answer = 29/29
+--- hard-cases:gpt_stroke_2026_06_16_case_acute_ischemic_stroke_warfarin_01 (case_study)
+PASS item type unchanged (case_study / case_study)
+     fingerprint fnv1a64-v1:73f4a59dfc95f96f -> fnv1a64-v1:df8974a32db0f0de (changed)
+PASS canonical (old 23/23): completed-set entry vs new record = changed
+PASS canonical: stored score kept 23/23 (never regraded)
+PASS canonical: in-progress resume sees fingerprint mismatch -> recovery
+PASS canonical: same score on old and new record (23/23)
+PASS canonical: saved answer IDs still fit the new record
+PASS partial (old 22/23): completed-set entry vs new record = changed
+PASS partial: stored score kept 22/23 (never regraded)
+PASS partial: in-progress resume sees fingerprint mismatch -> recovery
+PASS partial: same score on old and new record (22/23)
+PASS partial: saved answer IDs still fit the new record
+PASS exhaustive (per part, others keyed): 444/444 response sets score identically on old and new record (6 full-credit sets)
+PASS stored key unchanged [["gpt_stroke_2026_06_16_case_acute_ischemic_stroke_warfarin_01_q1",[{"rowId":"r1","columnIds":["c1"]},{"rowId":"r2","columnIds":["c1"]},{"rowId":"r3","columnIds":["c1"]},{"rowId":"r4","columnIds":["c1"]},{"rowId":"r5","columnIds":["c1"]},{"rowId":"r6","columnIds":["c2"]},{"rowId":"r7","columnIds":["c2"]},{"rowId":"r8","columnIds":["c2"]}]],["gpt_stroke_2026_06_16_case_acute_ischemic_stroke_warfarin_01_q2",[["1","o1"],["2","o1"],["3","o1"]]],["gpt_stroke_2026_06_16_case_acute_ischemic_stroke_warfarin_01_q3",["A"]],["gpt_stroke_2026_06_16_case_acute_ischemic_stroke_warfarin_01_q4",["A","B","C","D"]],["gpt_stroke_2026_06_16_case_acute_ischemic_stroke_warfarin_01_q5",["A","B","C","D","E"]],["gpt_stroke_2026_06_16_case_acute_ischemic_stroke_warfarin_01_q6",["A","B"]]]
+PASS stored option/row/column ID order unchanged [["gpt_stroke_2026_06_16_case_acute_ischemic_stroke_warfarin_01_q1",[["r1","r2","r3","r4","r5","r6","r7","r8"],["c2","c1"]]],["gpt_stroke_2026_06_16_case_acute_ischemic_stroke_warfarin_01_q2",[["o1","o3","o2"],["o2","o1","o3"],["o1","o3","o2"]]],["gpt_stroke_2026_06_16_case_acute_ischemic_stroke_warfarin_01_q3",["B","D","A","C"]],["gpt_stroke_2026_06_16_case_acute_ischemic_stroke_warfarin_01_q4",["B","A","F","C","D","E"]],["gpt_stroke_2026_06_16_case_acute_ischemic_stroke_warfarin_01_q5",["D","F","E","B","C","A"]],["gpt_stroke_2026_06_16_case_acute_ischemic_stroke_warfarin_01_q6",["B","E","D","C","A"]]]
+PASS new record canonical answer = 23/23
+--- hard-cases:gpt_case_gbs_respiratory_compromise_01 (case_study)
+PASS item type unchanged (case_study / case_study)
+     fingerprint fnv1a64-v1:6083829066d1cd9c -> fnv1a64-v1:d06649fcc32bf8a2 (changed)
+PASS canonical (old 26/26): completed-set entry vs new record = changed
+PASS canonical: stored score kept 26/26 (never regraded)
+PASS canonical: in-progress resume sees fingerprint mismatch -> recovery
+PASS canonical: same score on old and new record (26/26)
+PASS canonical: saved answer IDs still fit the new record
+PASS partial (old 25/26): completed-set entry vs new record = changed
+PASS partial: stored score kept 25/26 (never regraded)
+PASS partial: in-progress resume sees fingerprint mismatch -> recovery
+PASS partial: same score on old and new record (25/26)
+PASS partial: saved answer IDs still fit the new record
+PASS exhaustive (per part, others keyed): 2420/2420 response sets score identically on old and new record (6 full-credit sets)
+PASS stored key unchanged [["gpt_case_gbs_respiratory_compromise_01_q1",["h1","h2","h3","h6","h7","h8","h9"]],["gpt_case_gbs_respiratory_compromise_01_q2",[{"rowId":"r1","columnIds":["c1"]},{"rowId":"r2","columnIds":["c1"]},{"rowId":"r3","columnIds":["c2"]},{"rowId":"r4","columnIds":["c3"]},{"rowId":"r5","columnIds":["c2"]}]],["gpt_case_gbs_respiratory_compromise_01_q3",["A"]],["gpt_case_gbs_respiratory_compromise_01_q4",["A","C","D","F"]],["gpt_case_gbs_respiratory_compromise_01_q5",["A","C","D","F"]],["gpt_case_gbs_respiratory_compromise_01_q6",[["1","o1"],["2","o1"],["3","o1"],["4","o1"],["5","o1"]]]]
+PASS stored option/row/column ID order unchanged [["gpt_case_gbs_respiratory_compromise_01_q1",["h1","h2","h3","h4","h5","h6","h7","h8","h9","h10"]],["gpt_case_gbs_respiratory_compromise_01_q2",[["r1","r2","r3","r4","r5"],["c2","c4","c1","c3"]]],["gpt_case_gbs_respiratory_compromise_01_q3",["D","C","B","A"]],["gpt_case_gbs_respiratory_compromise_01_q4",["D","F","C","A","E","B"]],["gpt_case_gbs_respiratory_compromise_01_q5",["F","A","C","D","E","B"]],["gpt_case_gbs_respiratory_compromise_01_q6",[["o3","o1","o2"],["o3","o1","o2"],["o3","o1","o2"],["o3","o2","o1"],["o2","o1","o3"]]]]
+PASS new record canonical answer = 26/26
+--- hard-cases:opus_icit_case_01 (case_study)
+PASS item type unchanged (case_study / case_study)
+     fingerprint fnv1a64-v1:ab9ad7adbd3d51c6 -> fnv1a64-v1:3cbe6b5dd00f63d0 (changed)
+PASS canonical (old 14/14): completed-set entry vs new record = changed
+PASS canonical: stored score kept 14/14 (never regraded)
+PASS canonical: in-progress resume sees fingerprint mismatch -> recovery
+PASS canonical: same score on old and new record (14/14)
+PASS canonical: saved answer IDs still fit the new record
+PASS partial (old 13/14): completed-set entry vs new record = changed
+PASS partial: stored score kept 13/14 (never regraded)
+PASS partial: in-progress resume sees fingerprint mismatch -> recovery
+PASS partial: same score on old and new record (13/14)
+PASS partial: saved answer IDs still fit the new record
+PASS exhaustive (per part, others keyed): 114/114 response sets score identically on old and new record (6 full-credit sets)
+PASS stored key unchanged [["opus_icit_case_01_q1",["opt_hold"]],["opus_icit_case_01_q2",["opt_ici_myocarditis"]],["opus_icit_case_01_q3",["ord_oxygen","ord_telemetry","ord_steroids","ord_transfer"]],["opus_icit_case_01_q4",["opt_arrhythmias","opt_biomarkers","opt_glucose","opt_myositis"]],["opus_icit_case_01_q5",["opt_verify"]],["opus_icit_case_01_q6",[{"rowId":"row_trop","columnIds":["col_positive"]},{"rowId":"row_pvc","columnIds":["col_positive"]},{"rowId":"row_glucose","columnIds":["col_adverse"]}]]]
+PASS stored option/row/column ID order unchanged [["opus_icit_case_01_q1",["opt_antiemetic","opt_hold","opt_proceed","opt_rounds"]],["opus_icit_case_01_q2",["opt_mets","opt_ici_myocarditis","opt_viral","opt_acs"]],["opus_icit_case_01_q3",["ord_telemetry","ord_steroids","ord_oxygen","ord_transfer","ord_wait_mri","ord_stop_monitor"]],["opus_icit_case_01_q4",["opt_biomarkers","opt_glucose","opt_discontinue_tele","opt_myositis","opt_arrhythmias"]],["opus_icit_case_01_q5",["opt_temporary","opt_verify","opt_delete","opt_transition"]],["opus_icit_case_01_q6",[["row_trop","row_pvc","row_glucose"],["col_adverse","col_positive"]]]]
+PASS new record canonical answer = 14/14
+--- hard-cases:opus_case_se_01 (case_study)
+PASS item type unchanged (case_study / case_study)
+     fingerprint fnv1a64-v1:e52e8b28bc6b5998 -> fnv1a64-v1:f94164fbb6aba1bc (changed)
+PASS canonical (old 13/13): completed-set entry vs new record = changed
+PASS canonical: stored score kept 13/13 (never regraded)
+PASS canonical: in-progress resume sees fingerprint mismatch -> recovery
+PASS canonical: same score on old and new record (13/13)
+PASS canonical: saved answer IDs still fit the new record
+PASS partial (old 12/13): completed-set entry vs new record = changed
+PASS partial: stored score kept 12/13 (never regraded)
+PASS partial: in-progress resume sees fingerprint mismatch -> recovery
+PASS partial: same score on old and new record (12/13)
+PASS partial: saved answer IDs still fit the new record
+PASS exhaustive (per part, others keyed): 68/68 response sets score identically on old and new record (6 full-credit sets)
+PASS stored key unchanged [["opus_case_se_01_q1",["B"]],["opus_case_se_01_q2",[{"rowId":"r1","columnIds":["c1"]},{"rowId":"r2","columnIds":["c2"]},{"rowId":"r3","columnIds":["c2"]},{"rowId":"r4","columnIds":["c2"]}]],["opus_case_se_01_q3",["A","B","C","E"]],["opus_case_se_01_q4",["C"]],["opus_case_se_01_q5",[["1","o2"],["2","o1"]]],["opus_case_se_01_q6",["B"]]]
+PASS stored option/row/column ID order unchanged [["opus_case_se_01_q1",["C","A","D","B"]],["opus_case_se_01_q2",[["r1","r2","r3","r4"],["c2","c1"]]],["opus_case_se_01_q3",["D","B","C","A","E"]],["opus_case_se_01_q4",["D","B","C","A"]],["opus_case_se_01_q5",[["o3","o1","o2"],["o1","o2","o3"]]],["opus_case_se_01_q6",["C","B","D","A"]]]
+PASS new record canonical answer = 13/13
+--- hard-cases:gpt_case_major_burn_inhalation_fluid_creep_01 (case_study)
+PASS item type unchanged (case_study / case_study)
+     fingerprint fnv1a64-v1:7f085523c2433310 -> fnv1a64-v1:84ddf30516a995c4 (changed)
+PASS canonical (old 15/15): completed-set entry vs new record = changed
+PASS canonical: stored score kept 15/15 (never regraded)
+PASS canonical: in-progress resume sees fingerprint mismatch -> recovery
+PASS canonical: same score on old and new record (15/15)
+PASS canonical: saved answer IDs still fit the new record
+PASS partial (old 14/15): completed-set entry vs new record = changed
+PASS partial: stored score kept 14/15 (never regraded)
+PASS partial: in-progress resume sees fingerprint mismatch -> recovery
+PASS partial: same score on old and new record (14/15)
+PASS partial: saved answer IDs still fit the new record
+PASS exhaustive (per part, others keyed): 1133/1133 response sets score identically on old and new record (21 full-credit sets)
+PASS stored key unchanged [["gpt_case_major_burn_inhalation_fluid_creep_01_q1",[["b1",["31.5","31.5%","31.5 %"],{"value":31.5,"tolerance":0,"unit":"%"}]]],["gpt_case_major_burn_inhalation_fluid_creep_01_q2",["h1","h3","h4","h5","h6","h7","h8"]],["gpt_case_major_burn_inhalation_fluid_creep_01_q3",[["b1",["10080","10,080","10080 mL","10,080 mL"],{"value":10080,"tolerance":0,"unit":"mL"}],["b2",["687","687 mL/hr","688","690"],{"value":687,"tolerance":3,"unit":"mL/hr"}]]],["gpt_case_major_burn_inhalation_fluid_creep_01_q4",["A"]],["gpt_case_major_burn_inhalation_fluid_creep_01_q5",["A","B","C","D"]]]
+PASS stored option/row/column ID order unchanged [["gpt_case_major_burn_inhalation_fluid_creep_01_q1",["b1"]],["gpt_case_major_burn_inhalation_fluid_creep_01_q2",["h1","h2","h3","h4","h5","h6","h7","h8","h9","h10"]],["gpt_case_major_burn_inhalation_fluid_creep_01_q3",["b1","b2"]],["gpt_case_major_burn_inhalation_fluid_creep_01_q4",["A","B","C","D"]],["gpt_case_major_burn_inhalation_fluid_creep_01_q5",["D","C","B","E","F","A"]]]
+PASS new record canonical answer = 15/15
+ALL PASS
