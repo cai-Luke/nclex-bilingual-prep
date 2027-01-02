@@ -7356,3 +7356,11 @@ The evidence packet was written before the review and still describes the batch 
 - Held for coordinated authoring (21 cases, reviewer's route): A6/A6b, A7+X3, A8, A10+X5+X14, A11, A12, A14+M1, A15, A17, A18, A20, A21, B1, B2+X6, P2+X8, P3+X9, P4, P6+X10, P7+X11, S3, M2+X12+X13. Not implemented.
 
 **Patches:** [hard-cases](scripts/patches/2027-01-01-fb01-case-giveaways-hard-cases.ts), [gpt](scripts/patches/2027-01-01-fb01-case-giveaways-gpt.ts), [gemini](scripts/patches/2027-01-01-fb01-case-giveaways-gemini.ts), [claude](scripts/patches/2027-01-01-fb01-case-giveaways-claude.ts). **Evidence:** `docs/evidence/MAINT-2027-01-01-FB01-CASE-GIVEAWAYS/`.
+
+## MAINT-2027-01-02-FB01-MUSCULOSKELETAL: Musculoskeletal Disorders topic (1 question moved)
+
+**Date:** 2027-01-02. **Base:** `dec70ef94b18f5476906d748c10d38c18931ae64`. **Producer:** Claude. **Authority:** Luke chose "Yes, draft them all" on the December 27 picks (2027-01-01 22:24 ET). Draft only: needs a non-Claude exact-head review and Luke's merge clearance.
+
+- Adds the STRICT topic **Musculoskeletal Disorders** under Physiological Adaptation and moves `sa_arthritis_matrix_01` to it from Cardiovascular Disorders. Topic metadata only; text, key, score and fingerprint unchanged. Census and topic vocabulary regenerated.
+
+**Patch:** [hard-cases](scripts/patches/maint-2027-01-02-fb01-musculoskeletal-hard-cases.ts). **Evidence:** `docs/evidence/MAINT-2027-01-02-FB01-MUSCULOSKELETAL/`.

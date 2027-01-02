@@ -2,8 +2,8 @@
 
 # NCLEX Bank Census
 
-Generated: 2026-12-28T19:00:01.365Z
-Input Git SHA: fdd75259d9b796211d49e7fd74902b92ae5acf31
+Generated: 2027-01-02T03:36:02.748Z
+Input Git SHA: dec70ef94b18f5476906d748c10d38c18931ae64
 
 ## Session-Unit Inventory and Delivery Capacity
 
@@ -53,7 +53,7 @@ Population basis: top-level delivery units. Category, topic, item-type, and diff
 - Basic Care and Comfort: Nutritional & Fluid Support (61), Mobility & Immobility (35), Elimination & Comfort (34), Palliative & Supportive Care (23), Skin & Wound Care (18), Sleep & Rest (18)
 - Pharmacological and Parenteral Therapies: Medication Safety & Admin (101), Dosage Calculations (50), Anticoagulant Therapy (46), Cardiovascular & Endocrine Medications (42), Psychotropic Medications (30), Parenteral Nutrition (24), Burn Management (16), IV Fluid Calculations (11), Transfusion & Blood Products (7), Anticonvulsant & Neurological Medications (1)
 - Reduction of Risk Potential: Procedural Complications & Dialysis (65), Laboratory & Diagnostic Tests (50), Perioperative Care (43), Intrapartum Fetal Monitoring (19), ABG & Acid-Base Interpretation (17), Maternal-Newborn Care & Teaching (10), Burn Management (8), Oncology & Immunotherapy Complications (4), Skin & Wound Care (3), Transfusion & Blood Products (2)
-- Physiological Adaptation: Cardiovascular Disorders (101), Endocrine & Neurological Disorders (53), Respiratory & Infectious Disorders (48), Renal & Gastrointestinal Disorders (45), Electrolyte Imbalances (32), Sepsis & Septic Shock (21), Diabetic Ketoacidosis (DKA) (18), Oncology & Immunotherapy Complications (13), Burn Management (10), Maternal-Newborn Care & Teaching (8)
+- Physiological Adaptation: Cardiovascular Disorders (100), Endocrine & Neurological Disorders (53), Respiratory & Infectious Disorders (48), Renal & Gastrointestinal Disorders (45), Electrolyte Imbalances (32), Sepsis & Septic Shock (21), Diabetic Ketoacidosis (DKA) (18), Oncology & Immunotherapy Complications (13), Burn Management (10), Maternal-Newborn Care & Teaching (8)
 
 ### Session-Unit Item-Type Inventory
 
@@ -292,7 +292,7 @@ Population basis: standalone top-level questions plus embedded case-study questi
 - Basic Care and Comfort: Nutritional & Fluid Support (70), Mobility & Immobility (48), Elimination & Comfort (43), Palliative & Supportive Care (28), Sleep & Rest (25), Skin & Wound Care (24)
 - Pharmacological and Parenteral Therapies: Medication Safety & Admin (127), Dosage Calculations (65), Anticoagulant Therapy (56), Cardiovascular & Endocrine Medications (54), Psychotropic Medications (42), Parenteral Nutrition (30), Burn Management (17), IV Fluid Calculations (12), Transfusion & Blood Products (8), Laboratory & Diagnostic Tests (2)
 - Reduction of Risk Potential: Laboratory & Diagnostic Tests (81), Procedural Complications & Dialysis (68), Perioperative Care (54), Intrapartum Fetal Monitoring (23), ABG & Acid-Base Interpretation (21), Maternal-Newborn Care & Teaching (13), Burn Management (9), Oncology & Immunotherapy Complications (7), Skin & Wound Care (3), Transfusion & Blood Products (2)
-- Physiological Adaptation: Cardiovascular Disorders (117), Endocrine & Neurological Disorders (68), Renal & Gastrointestinal Disorders (61), Respiratory & Infectious Disorders (55), Electrolyte Imbalances (54), Sepsis & Septic Shock (29), Oncology & Immunotherapy Complications (28), Diabetic Ketoacidosis (DKA) (21), Maternal-Newborn Care & Teaching (13), Burn Management (12)
+- Physiological Adaptation: Cardiovascular Disorders (116), Endocrine & Neurological Disorders (68), Renal & Gastrointestinal Disorders (61), Respiratory & Infectious Disorders (55), Electrolyte Imbalances (54), Sepsis & Septic Shock (29), Oncology & Immunotherapy Complications (28), Diabetic Ketoacidosis (DKA) (21), Maternal-Newborn Care & Teaching (13), Burn Management (12)
 
 ### Scored-Leaf Item-Type Distribution
 
@@ -353,6 +353,7 @@ PRIORITIZE_TOPICS:
 - fill_in_blank (221 vs target 322.4)
 - dropdown_cloze (292 vs target 322.4)
 - Anticonvulsant & Neurological Medications
+- Musculoskeletal Disorders
 - Eye & Sensory Disorders
 - IV Fluid Calculations
 - Electroconvulsive Therapy (ECT)
@@ -363,11 +364,10 @@ PRIORITIZE_TOPICS:
 - Sleep & Rest
 - Palliative & Supportive Care
 - Pediatric & Toddler Safety
-- Sepsis & Septic Shock
 
 AVOID_TOPICS:
 - Medication Safety & Admin (133)
-- Cardiovascular Disorders (117)
+- Cardiovascular Disorders (116)
 - Prioritization & Delegation (105)
 - Patient & Environment Safety (84)
 - Laboratory & Diagnostic Tests (83)
