@@ -1,0 +1,1127 @@
+[
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_jun05_a_or_trach_suction_51",
+  "path": [
+   "correct"
+  ],
+  "before": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E"
+  ],
+  "after": [
+   {
+    "rowId": "r1",
+    "columnIds": [
+     "c1"
+    ]
+   },
+   {
+    "rowId": "r2",
+    "columnIds": [
+     "c2"
+    ]
+   },
+   {
+    "rowId": "r3",
+    "columnIds": [
+     "c2"
+    ]
+   },
+   {
+    "rowId": "r4",
+    "columnIds": [
+     "c1"
+    ]
+   },
+   {
+    "rowId": "r5",
+    "columnIds": [
+     "c2"
+    ]
+   },
+   {
+    "rowId": "r6",
+    "columnIds": [
+     "c1"
+    ]
+   }
+  ]
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_jun05_a_or_trach_suction_51",
+  "path": [
+   "glossary"
+  ],
+  "before": [
+   {
+    "termEn": "hyperoxygenation",
+    "termZh": "过度给氧/预给氧",
+    "defZh": "在吸痰等可能会引起缺氧的操作前，短时间内给予患者高浓度（通常为100%）氧气的操作。"
+   },
+   {
+    "termEn": "intermittent suction",
+    "termZh": "间歇性吸引/间歇负压",
+    "defZh": "通过间断按压控制孔来交替产生和释放吸痰管负压，以减少气道黏膜损伤的方法。"
+   }
+  ],
+  "after": [
+   {
+    "termEn": "preoxygenation",
+    "termZh": "预先给氧",
+    "defZh": "在可能导致血氧下降的操作前，根据患者需要预先给予氧气，以增加氧储备。"
+   }
+  ]
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_jun05_a_or_trach_suction_51",
+  "path": [
+   "itemType"
+  ],
+  "before": "ordered_response",
+  "after": "matrix"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_jun05_a_or_trach_suction_51",
+  "path": [
+   "matrix"
+  ],
+  "before": null,
+  "after": {
+   "rows": [
+    {
+     "id": "r1",
+     "en": "Advance the catheter gently to the premeasured depth without applying suction",
+     "zh": "不施加负压，将吸痰管轻柔送至预先测定的深度"
+    },
+    {
+     "id": "r2",
+     "en": "Put on sterile gloves, then adjust the oxygen flowmeter with the hand that will hold the catheter",
+     "zh": "戴好无菌手套后，用将要持吸痰管的手调节氧流量表"
+    },
+    {
+     "id": "r3",
+     "en": "Repeat passes one after another without a pause until no secretions return",
+     "zh": "连续反复吸痰，中间不停顿，直至不再吸出分泌物"
+    },
+    {
+     "id": "r4",
+     "en": "Apply suction only while withdrawing the catheter, for no longer than 15 seconds",
+     "zh": "仅在退出吸痰管时施加负压，时间不超过 15 秒"
+    },
+    {
+     "id": "r5",
+     "en": "Push the catheter in until it meets resistance, then start suctioning",
+     "zh": "将吸痰管推进至遇到阻力，然后开始吸引"
+    },
+    {
+     "id": "r6",
+     "en": "Let the client recover and reassess oxygen saturation and breath sounds before deciding on another pass",
+     "zh": "让患者恢复，重新评估血氧饱和度和呼吸音后，再决定是否再次吸痰"
+    }
+   ],
+   "columns": [
+    {
+     "id": "c1",
+     "en": "Safe technique",
+     "zh": "安全操作"
+    },
+    {
+     "id": "c2",
+     "en": "Unsafe technique",
+     "zh": "不安全操作"
+    }
+   ],
+   "selectionMode": "single_per_row"
+  }
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_jun05_a_or_trach_suction_51",
+  "path": [
+   "options"
+  ],
+  "before": [
+   {
+    "id": "C",
+    "en": "Insert the suction catheter gently into the tracheostomy until resistance is met.",
+    "zh": "将吸痰管轻轻插入气管套管，直至遇到阻力。"
+   },
+   {
+    "id": "B",
+    "en": "Hyperoxygenate the client with 100% oxygen.",
+    "zh": "用 100% 氧气对患者进行过度给氧。"
+   },
+   {
+    "id": "E",
+    "en": "Auscultate lung sounds and reassess the client's oxygen saturation.",
+    "zh": "听诊肺部音并重新评估患者的血氧饱和度。"
+   },
+   {
+    "id": "D",
+    "en": "Apply intermittent suction and rotate the catheter while withdrawing it over 10-15 seconds.",
+    "zh": "施加间歇性负压，并在 10-15 秒内旋转吸痰管将其缓慢退出。"
+   },
+   {
+    "id": "A",
+    "en": "Perform hand hygiene and don sterile gloves.",
+    "zh": "进行手卫生并戴上无菌手套。"
+   }
+  ],
+  "after": null
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_jun05_a_or_trach_suction_51",
+  "path": [
+   "rationale",
+   "byChoice"
+  ],
+  "before": [
+   {
+    "refId": "A",
+    "en": "Asepsis is the first priority; hand hygiene and sterile gloves must be completed before handling sterile equipment.",
+    "zh": "无菌是首要任务；在处理无菌设备之前必须先进行手卫生并戴上无菌手套。"
+   },
+   {
+    "refId": "B",
+    "en": "Hyperoxygenation must occur prior to introducing the catheter to build an oxygen reserve.",
+    "zh": "在引入吸痰管之前，必须先过度给氧，以建立血氧储备。"
+   },
+   {
+    "refId": "C",
+    "en": "The catheter must be advanced without suction to prevent mucosal irritation and oxygen depletion during insertion.",
+    "zh": "插入吸痰管时不能带负压抽吸，以防插入期间黏膜受刺激和氧气流失。"
+   },
+   {
+    "refId": "D",
+    "en": "Suction is only applied during withdrawal, using rotation to clear secretions from all sides of the airway.",
+    "zh": "仅在退出时施加负压，并进行旋转以清除气道各侧的分泌物。"
+   },
+   {
+    "refId": "E",
+    "en": "Auscultation and vital sign assessment are completed at the end to evaluate client tolerance and intervention success.",
+    "zh": "最后进行听诊 and 生命体征评估，以评价患者的耐受性和护理措施的效果。"
+   }
+  ],
+  "after": [
+   {
+    "refId": "r1",
+    "en": "Use the measured depth for a shallow pass. Leaving suction off during insertion limits oxygen loss and airway injury.",
+    "zh": "浅吸痰时按预先测定的深度插管。插入时不施加负压，可减少氧气损失和气道损伤。"
+   },
+   {
+    "refId": "r2",
+    "en": "The flowmeter is not sterile, so the glove is contaminated. Adjust the oxygen before putting on sterile gloves.",
+    "zh": "氧流量表不是无菌物品，触碰后手套即被污染。应在戴无菌手套前调节给氧。"
+   },
+   {
+    "refId": "r3",
+    "en": "Back-to-back passes can cause hypoxemia and airway injury. Allow recovery between passes.",
+    "zh": "连续吸痰可能引起低氧血症和气道损伤。两次吸痰之间应让患者恢复。"
+   },
+   {
+    "refId": "r4",
+    "en": "Fifteen seconds is the maximum per pass. Stop sooner if the client does not tolerate it.",
+    "zh": "每次吸引最长为 15 秒。若患者不能耐受，应提前停止。"
+   },
+   {
+    "refId": "r5",
+    "en": "Pushing to resistance can injure the airway. Use the measured depth and never force the catheter.",
+    "zh": "推进至遇到阻力可能损伤气道。应按测定的深度插入，不可强行推进。"
+   },
+   {
+    "refId": "r6",
+    "en": "Reassessment shows how the client tolerated the pass and whether more suctioning is needed.",
+    "zh": "重新评估可了解患者对吸痰的耐受情况，以及是否需要继续吸痰。"
+   }
+  ]
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_jun05_a_or_trach_suction_51",
+  "path": [
+   "rationale",
+   "correct",
+   "en"
+  ],
+  "before": "The correct sequence for tracheostomy suctioning begins with performing hand hygiene and donning sterile gloves to maintain asepsis. The nurse then hyperoxygenates the client to prevent hypoxemia during the procedure. The catheter is inserted gently without suction until resistance is met or the client coughs. Intermittent suction is applied while withdrawing and rotating the catheter to prevent mucosal damage, limiting suction to 10-15 seconds. Finally, the nurse auscultates the lungs to evaluate the effectiveness of the suctioning and checks oxygen saturation.",
+  "after": "Preoxygenate and maintain sterile technique for open suctioning. Use a measured shallow pass first. Apply suction only during withdrawal, limit it to 15 seconds or less and reassess promptly. Consider deeper suction only if shallow suction is ineffective."
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_jun05_a_or_trach_suction_51",
+  "path": [
+   "rationale",
+   "correct",
+   "zh"
+  ],
+  "before": "气管套管吸痰的正确顺序是：首先进行手卫生并戴上无菌手套以维持无菌操作。随后，护士对患者进行过度给氧以预防吸痰过程中的低氧血症。在不施加负压的情况下，轻轻插入吸痰管直到遇到阻力或患者咳嗽。在缓慢退出吸痰管时进行间歇性抽吸并旋转吸痰管，以防粘膜损伤，时间限制在10-15秒内。最后，护士听诊肺部评估吸痰效果，并检查血氧饱和度。",
+  "after": "开放式吸痰前应预先给氧，并保持无菌操作。先按测定深度进行浅吸痰。仅在退出时施加负压，吸引不超过 15 秒，随后立即重新评估。仅在浅吸痰无效时才考虑深部吸痰。"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_jun05_a_or_trach_suction_51",
+  "path": [
+   "stem",
+   "en"
+  ],
+  "before": "A client with a tracheostomy has thick, copious secretions and requires suctioning. Put the nurse's actions in the correct chronological order.",
+  "after": "An adult with a tracheostomy needs open suctioning for retained secretions. Equipment is ready, monitoring is continuous and the nurse has measured the distance to the tube tip. For each action, select whether the technique is safe or unsafe."
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_jun05_a_or_trach_suction_51",
+  "path": [
+   "stem",
+   "zh"
+  ],
+  "before": "一名配有气管套管的患者气道内有大量粘稠分泌物，需要进行吸痰。请将护士的护理操作按正确的先后顺序进行排列。",
+  "after": "一名留置气管切开套管的成人因分泌物潴留需要开放式吸痰。设备已备妥，患者正接受持续监测，护士已测定至套管末端的距离。请判断每项操作是否安全。"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_jun05_a_or_trach_suction_51",
+  "path": [
+   "testTakingStrategy",
+   "en"
+  ],
+  "before": "Order actions logically: prioritize safety and sterile technique (prep first), prepare the patient (hyperoxygenate), perform the core action (insert then withdraw), and evaluate results (auscultate).",
+  "after": "Protect oxygenation and sterility, limit airway trauma and reassess after each pass."
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_jun05_a_or_trach_suction_51",
+  "path": [
+   "testTakingStrategy",
+   "zh"
+  ],
+  "before": "按逻辑排列操作：优先考虑安全和无菌技术（先准备），准备好患者（过度给氧），执行核心操作（先插入后退出），并评估结果（听诊）。",
+  "after": "维持氧合和无菌操作，减少气道损伤，每次吸痰后均重新评估。"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_gap_bt_delegation_01",
+  "path": [
+   "bowtie"
+  ],
+  "before": {
+   "condition": {
+    "prompt": {
+     "en": "Most likely assignment priority",
+     "zh": "最可能的分配优先级"
+    },
+    "tokens": [
+     {
+      "id": "c1",
+      "en": "Appropriate delegation of care",
+      "zh": "适当的照护分配"
+     },
+     {
+      "id": "c3",
+      "en": "Overdelegation of nursing process",
+      "zh": "过度分配护理程序"
+     },
+     {
+      "id": "c2",
+      "en": "Unsafe delegation of assessment",
+      "zh": "不安全的评估分配"
+     }
+    ],
+    "correct": "c1"
+   },
+   "actions": {
+    "prompt": {
+     "en": "Actions to delegate",
+     "zh": "应分配的措施"
+    },
+    "tokens": [
+     {
+      "id": "a4",
+      "en": "Delegate evaluating the client's response to pain teaching to the UAP",
+      "zh": "分配 UAP 评估患者对疼痛指导的反应"
+     },
+     {
+      "id": "a2",
+      "en": "Delegate administering scheduled oral medications to the LPN",
+      "zh": "分配 LPN 给予计划的口服药物"
+     },
+     {
+      "id": "a1",
+      "en": "Delegate obtaining scheduled blood glucose measurements to the UAP",
+      "zh": "分配 UAP 获取计划的血糖测量值"
+     },
+     {
+      "id": "a3",
+      "en": "Delegate performing an initial admission assessment to the LPN",
+      "zh": "分配 LPN 执行首次入院评估"
+     }
+    ],
+    "correct": [
+     "a1",
+     "a2"
+    ]
+   },
+   "parameters": {
+    "prompt": {
+     "en": "Parameters to monitor",
+     "zh": "应监测的指标"
+    },
+    "tokens": [
+     {
+      "id": "p1",
+      "en": "Clinical stability of the assigned clients",
+      "zh": "所分配患者的临床稳定性"
+     },
+     {
+      "id": "p4",
+      "en": "Hospital financial performance and billing codes",
+      "zh": "医院财务业绩和计费代码"
+     },
+     {
+      "id": "p2",
+      "en": "Scope of practice and competency of each team member",
+      "zh": "每位团队成员的执业范围和能力"
+     },
+     {
+      "id": "p3",
+      "en": "Personal preferences of the team members",
+      "zh": "团队成员的个人偏好"
+     }
+    ],
+    "correct": [
+     "p1",
+     "p2"
+    ]
+   }
+  },
+  "after": null
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_gap_bt_delegation_01",
+  "path": [
+   "correct"
+  ],
+  "before": null,
+  "after": [
+   {
+    "rowId": "r1",
+    "columnIds": [
+     "c3"
+    ]
+   },
+   {
+    "rowId": "r2",
+    "columnIds": [
+     "c1"
+    ]
+   },
+   {
+    "rowId": "r3",
+    "columnIds": [
+     "c2"
+    ]
+   },
+   {
+    "rowId": "r4",
+    "columnIds": [
+     "c2"
+    ]
+   },
+   {
+    "rowId": "r5",
+    "columnIds": [
+     "c3"
+    ]
+   },
+   {
+    "rowId": "r6",
+    "columnIds": [
+     "c1"
+    ]
+   }
+  ]
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_gap_bt_delegation_01",
+  "path": [
+   "glossary",
+   0,
+   "defZh"
+  ],
+  "before": "在保留对结果责任的前提下，将特定护理任务授权给合适的护理人员（如 LPN 或 UAP）执行的过程。",
+  "after": "在法规和机构政策允许时，将特定护理任务委派给能胜任的人员执行，由护士负责委派决定、监督和评价。"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_gap_bt_delegation_01",
+  "path": [
+   "glossary",
+   2,
+   "defZh"
+  ],
+  "before": "在注册护士监督下执行标准化基础护理任务（如测量生命体征、血糖）的人员。",
+  "after": "在护士指导和监督下，按法规、机构政策和已验证的能力执行指定辅助护理任务的人员。"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_gap_bt_delegation_01",
+  "path": [
+   "itemType"
+  ],
+  "before": "bowtie",
+  "after": "matrix"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_gap_bt_delegation_01",
+  "path": [
+   "matrix"
+  ],
+  "before": null,
+  "after": {
+   "rows": [
+    {
+     "id": "r1",
+     "en": "Complete the initial comprehensive admission assessment",
+     "zh": "完成入院时的首次综合评估"
+    },
+    {
+     "id": "r2",
+     "en": "Obtain and report scheduled fingerstick glucose results",
+     "zh": "按时测量指尖血糖并报告结果"
+    },
+    {
+     "id": "r3",
+     "en": "Reinforce discharge teaching that the RN has already provided",
+     "zh": "强化 RN 已完成的出院宣教内容"
+    },
+    {
+     "id": "r4",
+     "en": "Give scheduled routine oral medications",
+     "zh": "按时给予常规口服药"
+    },
+    {
+     "id": "r5",
+     "en": "Evaluate whether a client understood new teaching about pain control",
+     "zh": "评价患者是否理解新的疼痛控制宣教"
+    },
+    {
+     "id": "r6",
+     "en": "Measure and record oral intake and urine output",
+     "zh": "测量并记录经口摄入量和尿量"
+    }
+   ],
+   "columns": [
+    {
+     "id": "c1",
+     "en": "UAP (unlicensed assistive personnel)",
+     "zh": "UAP（无证辅助人员）"
+    },
+    {
+     "id": "c2",
+     "en": "LPN (licensed practical nurse)",
+     "zh": "LPN（执业助理护士）"
+    },
+    {
+     "id": "c3",
+     "en": "RN (registered nurse)",
+     "zh": "RN（注册护士）"
+    }
+   ],
+   "selectionMode": "single_per_row"
+  }
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_gap_bt_delegation_01",
+  "path": [
+   "rationale",
+   "byChoice"
+  ],
+  "before": [
+   {
+    "refId": "c1",
+    "en": "Appropriate delegation of care is the goal, ensuring tasks are divided safely according to scope.",
+    "zh": "适当的照护分配是目标，确保根据执业范围安全地划分任务。"
+   },
+   {
+    "refId": "c2",
+    "en": "Unsafe delegation of assessment is a violation of nursing guidelines, not the priority plan.",
+    "zh": "不安全的评估分配违反了护理指南，而不是首要计划。"
+   },
+   {
+    "refId": "c3",
+    "en": "Overdelegation of the nursing process occurs when RN tasks (assessment, evaluation) are assigned away, which is incorrect.",
+    "zh": "当分配了 RN 任务（评估、评价）时，就会发生护理程序的过度分配，这是错误的。"
+   },
+   {
+    "refId": "a1",
+    "en": "UAPs can perform blood glucose checks as they are trained, standard, non-invasive tasks.",
+    "zh": "UAP 可以进行血糖检查，因为这是经过培训的、标准的、无创的任务。"
+   },
+   {
+    "refId": "a2",
+    "en": "LPNs are licensed to administer oral and standard subcutaneous medications to stable clients.",
+    "zh": "LPN 获得许可向稳定患者给予口服和标准皮下注射药物。"
+   },
+   {
+    "refId": "a3",
+    "en": "RNs cannot delegate the initial admission assessment, as it requires clinical judgment to establish a baseline.",
+    "zh": "RN 不能分配首次入院评估，因为这需要临床判断来建立基线。"
+   },
+   {
+    "refId": "a4",
+    "en": "Evaluation of educational outcomes requires RN-level clinical judgment and cannot be delegated.",
+    "zh": "评估教育成果需要 RN 级别的临床判断，不能分配。"
+   },
+   {
+    "refId": "p1",
+    "en": "Client stability determines whether it is safe to assign them to LPNs or UAPs; unstable clients require RN care.",
+    "zh": "患者稳定性决定了将其分配给 LPN 或 UAP 是否安全；不稳定的患者需要 RN 照护。"
+   },
+   {
+    "refId": "p2",
+    "en": "The nurse must verify each member's scope of practice and demonstrated competency to ensure safety.",
+    "zh": "护士必须验证每位成员的执业范围和证明的能力，以确保安全。"
+   },
+   {
+    "refId": "p3",
+    "en": "Personal preferences do not dictate safety or legal delegation guidelines.",
+    "zh": "个人偏好不决定安全或法律分配指南。"
+   },
+   {
+    "refId": "p4",
+    "en": "Hospital financial codes are administrative and have no clinical safety bearing.",
+    "zh": "医院财务代码是行政性的，与临床安全无关。"
+   }
+  ],
+  "after": [
+   {
+    "refId": "r1",
+    "en": "The RN integrates findings and sets the baseline in the initial comprehensive assessment. The LPN can contribute data within scope.",
+    "zh": "RN 在首次综合评估中整合资料并确定基线。LPN 可在执业范围内协助收集资料。"
+   },
+   {
+    "refId": "r2",
+    "en": "The UAP on this unit is authorized for routine point-of-care testing. Obtaining and reporting a result is data collection. Use a single-use safety lancet. The RN interprets the result.",
+    "zh": "本病区的 UAP 已获准进行常规床旁检测。测量并报告结果属于数据收集。应使用一次性安全采血针。结果由 RN 解读。"
+   },
+   {
+    "refId": "r3",
+    "en": "An LPN may reinforce an established teaching plan within scope. The RN provides the initial teaching and evaluates learning.",
+    "zh": "LPN 可在执业范围内按既定计划强化宣教。首次宣教和学习效果评价由 RN 负责。"
+   },
+   {
+    "refId": "r4",
+    "en": "The UAP on this unit has no medication privileges, so the LPN is the least advanced role that can give these medications. The RN stays responsible for supervision and follow-up.",
+    "zh": "本病区的 UAP 没有给药权限，因此能够给予这些药物的最基层岗位人员是 LPN。RN 仍负责监督和跟进。"
+   },
+   {
+    "refId": "r5",
+    "en": "Evaluating learning requires nursing judgment and guides the next step in teaching, so the RN keeps this task.",
+    "zh": "评价学习效果需要护理判断，并决定下一步宣教，因此应由 RN 完成。"
+   },
+   {
+    "refId": "r6",
+    "en": "Measuring and recording intake and output is routine data collection for a competent UAP. The RN interprets the totals.",
+    "zh": "测量并记录出入量属于常规数据收集，可由能胜任的 UAP 完成。结果由 RN 解读。"
+   }
+  ]
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_gap_bt_delegation_01",
+  "path": [
+   "rationale",
+   "correct",
+   "en"
+  ],
+  "before": "Appropriate delegation of care requires matching the task with the right person based on their legal scope of practice and clinical competency. UAPs can perform standardized, non-invasive tasks like obtaining fingerstick blood glucose measurements. LPNs can administer scheduled oral and subcutaneous medications. However, LPNs and UAPs cannot perform initial assessments, clinical evaluations, or patient teaching, which are exclusive RN responsibilities (EAT: Evaluate, Assess, Teach). Key parameters to monitor include client clinical stability (only stable, predictable clients should be delegated to LPNs/UAPs) and the team members' scopes/competencies. Personal preference and billing codes are not clinical safety parameters.",
+  "after": "For stable clients, assign permitted routine oral medications to a competent LPN. A trained UAP may perform and report scheduled fingerstick glucose checks when permitted. The RN interprets results, performs the initial comprehensive assessment, evaluates teaching and supervises delegated care. An LPN may perform focused assessments and reinforce established teaching within scope."
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_gap_bt_delegation_01",
+  "path": [
+   "rationale",
+   "correct",
+   "zh"
+  ],
+  "before": "适当的照护分配需要根据法律执业范围和临床能力将任务与合适的人员相匹配。UAP 可以执行标准化、无创任务，例如获取指尖血血糖测量值。LPN 可以给予计划的口服和皮下注射药物。然而，LPN 和 UAP 不能执行首次评估、临床评估或患者教学，这些是 RN 的专属职责（EAT：评估、估量、教学）。要监测的关键参数包括患者的临床稳定性（只有稳定、可预测的患者才能分配给 LPN/UAP）以及团队成员的执业范围/能力。个人偏好和计费代码不是临床安全参数。",
+  "after": "对于病情稳定的患者，可将获准的常规口服给药任务分配给能胜任的 LPN。在规定允许时，受训的 UAP 可按时测量指尖血糖并报告结果。RN 负责解读结果、完成入院首次综合评估、评价宣教效果并监督所委派的护理任务。LPN 可在执业范围内进行针对性评估，并按既定计划强化宣教。"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_gap_bt_delegation_01",
+  "path": [
+   "stem",
+   "en"
+  ],
+  "before": "The registered nurse (RN) is planning the daily shift assignments for a medical-surgical unit. The care team includes one RN, one Licensed Practical Nurse (LPN), and one Unlicensed Assistive Personnel (UAP). The nurse is delegating tasks for the shift.",
+  "after": "An RN is planning care for stable adult medical-surgical clients. The UAP is a bedside aide who is authorized for routine point-of-care testing and has no medication privileges. The LPN is qualified for ordinary LPN duties on this unit, including medication administration and work under an established teaching plan. Both have documented competency. The RN is available for supervision and follow-up. For each task, select the team member with the least advanced role who can safely complete it."
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_gap_bt_delegation_01",
+  "path": [
+   "stem",
+   "zh"
+  ],
+  "before": "注册护士 (RN) 正在制定内外科病房的每日班次分配。护理团队包括一名 RN、一名执业助理护士 (LPN) 和一名无证辅助人员 (UAP)。护士正在分配本班的任务。",
+  "after": "RN 正为病情稳定的内外科成人患者安排护理。UAP 是床旁护理员，已获准进行常规床旁检测，但没有给药权限。LPN 具备在本病区履行 LPN 常规职责的资格，包括给药以及按既定宣教计划开展工作。两人均有能力验证记录。RN 可提供监督并跟进结果。请为每项任务选择能够安全完成该任务的最基层岗位人员。"
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_gap_bt_delegation_01",
+  "path": [
+   "testTakingStrategy",
+   "en"
+  ],
+  "before": "Remember the delegation mnemonic 'TAPE' (Teaching, Assessment, Planning, Evaluation cannot be delegated). Match standard tasks to UAPs and oral medications to LPNs, while monitoring stability and legal scopes.",
+  "after": "Check the task, client stability, legal scope, competence, reporting and supervision. Retain nursing judgment."
+ },
+ {
+  "bank": "gemini-canonical.json",
+  "id": "gemini_gap_bt_delegation_01",
+  "path": [
+   "testTakingStrategy",
+   "zh"
+  ],
+  "before": "记住分配助记词“TAPE”（教学、评估、计划、评价不能被分配）。将标准任务与 UAP 相匹配，将口服药物与 LPN 相匹配，同时监测稳定性和法律范围。",
+  "after": "核对任务、病情稳定性、法定执业范围、胜任能力、报告要求和监督安排。护理判断须由护士负责。"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_deepen_2026_06_22_b_moc1_07",
+  "path": [
+   "correct"
+  ],
+  "before": [
+   "B",
+   "D",
+   "E",
+   "A",
+   "C"
+  ],
+  "after": [
+   "A",
+   "B",
+   "D",
+   "E"
+  ]
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_deepen_2026_06_22_b_moc1_07",
+  "path": [
+   "itemType"
+  ],
+  "before": "ordered_response",
+  "after": "select_all"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_deepen_2026_06_22_b_moc1_07",
+  "path": [
+   "options"
+  ],
+  "before": [
+   {
+    "id": "A",
+    "en": "Communicate the perioperative code-status plan and location of documents during the pre-op handoff",
+    "zh": "术前交接时沟通围手术期抢救状态计划和文件位置"
+   },
+   {
+    "id": "E",
+    "en": "Confirm that the agreed perioperative code-status plan is entered as a provider order/documentation",
+    "zh": "确认约定的围手术期抢救状态计划已作为医嘱/记录录入"
+   },
+   {
+    "id": "D",
+    "en": "Notify the surgeon and anesthesia team that required reconsideration is needed because DNR is not automatically suspended",
+    "zh": "通知外科和麻醉团队：因 DNR 不会自动暂停，需要进行重新考虑讨论"
+   },
+   {
+    "id": "C",
+    "en": "Ensure the EHR status, wristband, and documents sent with the client match the agreed plan before transport",
+    "zh": "转运前确保电子病历状态、腕带和随行文件与约定计划一致"
+   },
+   {
+    "id": "B",
+    "en": "Verify the active DNR/directive with the alert client and ask whether the client's wishes remain unchanged",
+    "zh": "与清醒患者核实有效 DNR/预立指示，并询问其意愿是否仍未改变"
+   }
+  ],
+  "after": [
+   {
+    "id": "F",
+    "en": "Explain to the client that the DNR order is suspended automatically when anesthesia begins.",
+    "zh": "向患者说明，麻醉开始后 DNR 医嘱会自动暂停。"
+   },
+   {
+    "id": "B",
+    "en": "Ask the client about current wishes for resuscitation during and after surgery.",
+    "zh": "询问患者目前对术中和术后复苏的意愿。"
+   },
+   {
+    "id": "E",
+    "en": "Confirm before transport that the agreed plan has been entered as an order.",
+    "zh": "转运前确认商定的计划已录入为医嘱。"
+   },
+   {
+    "id": "G",
+    "en": "Ask the client to revoke the DNR order so that the surgery can go ahead.",
+    "zh": "请患者撤销 DNR 医嘱，以便手术能够进行。"
+   },
+   {
+    "id": "D",
+    "en": "Notify the surgeon and anesthesia team now that the plan still needs to be discussed with the client.",
+    "zh": "立即告知外科医生和麻醉团队，仍需与患者讨论该计划。"
+   },
+   {
+    "id": "A",
+    "en": "Include the agreed plan in the handoff to the perioperative team.",
+    "zh": "向围手术期团队交接时说明商定的计划。"
+   }
+  ]
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_deepen_2026_06_22_b_moc1_07",
+  "path": [
+   "rationale",
+   "byChoice"
+  ],
+  "before": [
+   {
+    "refId": "A",
+    "en": "Handoff comes after the plan has been documented; otherwise the receiving team may get an unverified plan.",
+    "zh": "交接应在计划已记录后进行；否则接收团队可能得到未经确认的计划。"
+   },
+   {
+    "refId": "C",
+    "en": "This is last before transport because final identifiers and documents must reflect the completed, communicated plan.",
+    "zh": "这是转运前最后一步，因为最终标识和文件必须反映已完成并已沟通的计划。"
+   },
+   {
+    "refId": "E",
+    "en": "Documentation of the agreed plan is needed before handoff and transport so staff have an actionable order.",
+    "zh": "在交接和转运前需要记录约定计划，使工作人员有可执行医嘱。"
+   },
+   {
+    "refId": "D",
+    "en": "This follows client verification and triggers the required surgeon/anesthesia reconsideration discussion.",
+    "zh": "这一步在核实患者意愿后进行，并启动外科/麻醉的重新考虑讨论。"
+   },
+   {
+    "refId": "B",
+    "en": "This is first because the alert client's current wishes guide the perioperative reconsideration process.",
+    "zh": "这是第一步，因为清醒患者的当前意愿决定围手术期重新考虑流程。"
+   }
+  ],
+  "after": [
+   {
+    "refId": "A",
+    "en": "The receiving team needs the agreed plan to act on the client's decisions during and after surgery.",
+    "zh": "接收团队需要了解商定的计划，才能在术中和术后按照患者的决定采取行动。"
+   },
+   {
+    "refId": "B",
+    "en": "The client can make decisions, so current wishes guide the discussion.",
+    "zh": "患者具有决策能力，其目前的意愿是讨论的依据。"
+   },
+   {
+    "refId": "D",
+    "en": "The responsible physicians must discuss the plan with the client. With surgery in two hours, notify them promptly.",
+    "zh": "负责的医生必须与患者讨论该计划。距手术仅 2 小时，应尽快通知他们。"
+   },
+   {
+    "refId": "E",
+    "en": "The facility requires the agreed plan to be documented as an order before transport.",
+    "zh": "机构要求转运前以医嘱记录商定的计划。"
+   },
+   {
+    "refId": "F",
+    "en": "Anesthesia does not suspend a DNR order automatically. Any change follows a discussion with the client.",
+    "zh": "麻醉不会使 DNR 医嘱自动暂停。任何更改都应在与患者讨论后作出。"
+   },
+   {
+    "refId": "G",
+    "en": "Having surgery does not require the client to give up the DNR order. Pressing for this undermines the client's right to decide.",
+    "zh": "接受手术并不要求患者放弃 DNR 医嘱。施压要求撤销会损害患者的自主决定权。"
+   }
+  ]
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_deepen_2026_06_22_b_moc1_07",
+  "path": [
+   "rationale",
+   "correct",
+   "en"
+  ],
+  "before": "Because the client is alert and the policy prohibits automatic suspension, the nurse first verifies the client's current wishes. The surgeon/anesthesia team must then complete the required reconsideration discussion. The resulting plan must be documented as an order before handoff, and identifiers/documents must match before transport.",
+  "after": "A DNR order is neither ignored nor suspended automatically for surgery. The client, surgeon and anesthesia team need to reconsider it together as early as practical. They may keep, modify or temporarily suspend its limits. The nurse clarifies the client's wishes, alerts the team, confirms that the agreed plan is ordered before transport and communicates it in handoff. Some of these steps may overlap."
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_deepen_2026_06_22_b_moc1_07",
+  "path": [
+   "rationale",
+   "correct",
+   "zh"
+  ],
+  "before": "由于患者清醒且政策禁止自动暂停 DNR，护士先核实患者当前意愿。随后外科/麻醉团队必须完成重新考虑讨论。讨论后的计划必须先作为医嘱记录，再进行交接；转运前标识和文件必须一致。",
+  "after": "手术时既不能忽视 DNR 医嘱，也不会自动暂停该医嘱。患者、外科医生和麻醉团队应尽早共同重新讨论，可以维持、修改或暂时中止其中的限制。护士应了解患者的意愿，通知团队，确认转运前已将商定的计划录入为医嘱，并在交接时说明。其中一些步骤可以同时进行。"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_deepen_2026_06_22_b_moc1_07",
+  "path": [
+   "stem",
+   "en"
+  ],
+  "before": "An alert, oriented client with a current DNR order is scheduled for urgent surgery in 2 hours. The facility perioperative policy states: DNR orders are not automatically suspended for surgery. Before transport, the nurse must verify the active directive with the client, notify the surgeon/anesthesia team that a required reconsideration discussion is needed, confirm that the resulting perioperative code-status plan is documented as an order, communicate the plan in handoff, and ensure the EHR/wristband/documents match the agreed plan. Place the nurse's actions in the correct order.",
+  "after": "An alert adult who can make decisions has an active DNR order and is scheduled for urgent surgery in two hours. The perioperative resuscitation plan has not been discussed. The facility requires an order documenting the agreed plan before transport. Which actions should the nurse take? Select all that apply."
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_deepen_2026_06_22_b_moc1_07",
+  "path": [
+   "stem",
+   "zh"
+  ],
+  "before": "一名清醒、定向正常且有当前 DNR 医嘱的患者计划 2 小时后接受紧急手术。机构围手术期政策规定：DNR 医嘱不会因手术自动暂停。转运前，护士必须与患者核实有效预立指示，通知外科/麻醉团队需要进行“重新考虑”讨论，确认讨论后的围手术期抢救状态计划已作为医嘱记录，交接时沟通该计划，并确保电子病历、腕带和随行文件与约定计划一致。请将护士的行动按正确顺序排列。",
+  "after": "一名清醒且具有决策能力的成人已有有效的不实施心肺复苏（DNR）医嘱，计划于 2 小时后接受紧急手术。团队尚未与患者讨论围手术期的复苏计划。机构要求转运前以医嘱记录商定的计划。护士应采取哪些措施？选择所有适用项。"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_deepen_2026_06_22_b_moc1_07",
+  "path": [
+   "testTakingStrategy",
+   "en"
+  ],
+  "before": "For perioperative DNR questions, reject automatic suspension. Look for verification of the client's wishes, team discussion, documented order, handoff, then matching identifiers.",
+  "after": "Look for actions that bring the client's wishes into a team discussion and carry the agreed plan forward. Reject automatic suspension."
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_deepen_2026_06_22_b_moc1_07",
+  "path": [
+   "testTakingStrategy",
+   "zh"
+  ],
+  "before": "遇到围手术期 DNR 题，排除“自动暂停”。寻找顺序：核实患者意愿、团队讨论、记录医嘱、交接、再核对标识一致。",
+  "after": "选择能让团队讨论患者意愿并落实商定计划的措施。排除自动暂停 DNR 医嘱的说法。"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_deepen_2026_06_22_b_pharm_03",
+  "path": [
+   "correct"
+  ],
+  "before": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E"
+  ],
+  "after": [
+   "A"
+  ]
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_deepen_2026_06_22_b_pharm_03",
+  "path": [
+   "itemType"
+  ],
+  "before": "ordered_response",
+  "after": "multiple_choice"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_deepen_2026_06_22_b_pharm_03",
+  "path": [
+   "options"
+  ],
+  "before": [
+   {
+    "id": "E",
+    "en": "Notify the prescriber with the apical pulse, potassium, symptoms, and held-dose status.",
+    "zh": "向开方者报告心尖脉、血钾、症状以及已暂停给药的情况。"
+   },
+   {
+    "id": "D",
+    "en": "Assess for digoxin-toxicity symptoms such as nausea, visual changes, and worsening bradycardia.",
+    "zh": "评估地高辛中毒症状，如恶心、视觉改变和心动过缓加重。"
+   },
+   {
+    "id": "B",
+    "en": "Review the current potassium result before giving the dose.",
+    "zh": "给药前查看当前血钾结果。"
+   },
+   {
+    "id": "A",
+    "en": "Measure the apical pulse for 1 full minute and compare it with the hold parameter.",
+    "zh": "测量心尖脉 1 整分钟，并与暂停给药参数比较。"
+   },
+   {
+    "id": "C",
+    "en": "Hold the scheduled digoxin dose.",
+    "zh": "暂停本次地高辛。"
+   }
+  ],
+  "after": [
+   {
+    "id": "B",
+    "en": "Withhold the dose, recheck the apical pulse in 1 hour and give the dose if the pulse is 60/min or higher.",
+    "zh": "暂停给药，1 小时后复测心尖脉，若达到 60 次/分或以上则给药。"
+   },
+   {
+    "id": "D",
+    "en": "Give the dose with food to ease the nausea and ask the laboratory to repeat the potassium level.",
+    "zh": "让患者随餐服药以减轻恶心，并请检验科复查血钾。"
+   },
+   {
+    "id": "A",
+    "en": "Withhold the dose, assess for other signs of toxicity and notify the prescriber now with the findings.",
+    "zh": "暂停给药，评估有无其他中毒表现，并立即将这些情况报告开方者。"
+   },
+   {
+    "id": "C",
+    "en": "Withhold the dose, document the findings and report them to the prescriber at the next scheduled rounds.",
+    "zh": "暂停给药，记录这些情况，待下次例行查房时再报告开方者。"
+   }
+  ]
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_deepen_2026_06_22_b_pharm_03",
+  "path": [
+   "rationale",
+   "byChoice"
+  ],
+  "before": [
+   {
+    "refId": "E",
+    "en": "Notification is most complete after the nurse has the vital sign, lab value, toxicity assessment, and medication action.",
+    "zh": "护士掌握生命体征、化验值、中毒评估和用药处理后，再通知开方者最完整。"
+   },
+   {
+    "refId": "B",
+    "en": "Potassium is checked before the dose because hypokalemia increases digoxin-toxicity risk and is a stated hold parameter.",
+    "zh": "给药前需查看血钾，因为低钾会增加地高辛中毒风险，也是题干规定的暂停条件。"
+   },
+   {
+    "refId": "D",
+    "en": "Toxicity assessment follows the hold and clarifies whether nausea and visual changes are part of digoxin toxicity.",
+    "zh": "暂停给药后评估中毒症状，可判断恶心和视觉改变是否属于地高辛中毒表现。"
+   },
+   {
+    "refId": "C",
+    "en": "The dose is held because the apical pulse is below 60/min and potassium is below 3.5 mEq/L.",
+    "zh": "应暂停给药，因为心尖脉低于 60 次/分且血钾低于 3.5 mEq/L。"
+   },
+   {
+    "refId": "A",
+    "en": "Apical pulse for a full minute is the first required pre-dose assessment for digoxin.",
+    "zh": "测量 1 整分钟心尖脉是地高辛给药前首先需要完成的评估。"
+   }
+  ],
+  "after": [
+   {
+    "refId": "A",
+    "en": "Both hold parameters are met and the client has possible toxicity symptoms, so the prescriber needs this information now.",
+    "zh": "两项暂停条件均已达到，且患者有可能的中毒症状，开方者需要立即了解这些情况。"
+   },
+   {
+    "refId": "B",
+    "en": "A later pulse of 60/min or higher would not correct the low potassium or explain the nausea and visual symptoms.",
+    "zh": "即使稍后心尖脉达到 60 次/分或以上，血钾仍然偏低，恶心和视觉症状的原因也未查明。"
+   },
+   {
+    "refId": "C",
+    "en": "Withholding the dose is correct, but possible digoxin toxicity with hypokalemia should not wait for scheduled rounds.",
+    "zh": "暂停给药是正确的，但可能的地高辛中毒合并低钾血症不应等到例行查房时才报告。"
+   },
+   {
+    "refId": "D",
+    "en": "The order says to withhold the dose. More digoxin could worsen toxicity, and food does not address the cause of the symptoms.",
+    "zh": "医嘱要求此时暂停给药。继续给予地高辛可能加重中毒，随餐服药也不能解决症状的原因。"
+   }
+  ]
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_deepen_2026_06_22_b_pharm_03",
+  "path": [
+   "rationale",
+   "correct",
+   "en"
+  ],
+  "before": "The protocol requires both pre-dose checks before administration. The apical pulse and potassium each meet a hold condition, so the nurse withholds digoxin. Toxicity assessment then supplies clinically important data for the notification.",
+  "after": "The pulse and the potassium each meet a hold parameter, so the dose is withheld. Nausea and yellow halos can be signs of digoxin toxicity, and hypokalemia increases that risk. Assess the client further and notify the prescriber promptly with the pulse, potassium, symptoms and held dose. Assessment should not delay that report."
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_deepen_2026_06_22_b_pharm_03",
+  "path": [
+   "rationale",
+   "correct",
+   "zh"
+  ],
+  "before": "流程要求给药前完成两项检查。心尖脉和血钾都达到暂停条件，因此护士应暂停地高辛。随后评估中毒症状，为报告提供关键临床资料。",
+  "after": "心尖脉和血钾均达到暂停给药的条件，因此应暂停本次给药。恶心和看见黄色光圈可能是地高辛中毒的表现，低钾血症会增加中毒风险。应进一步评估患者，并尽快向开方者报告心尖脉、血钾、症状和已暂停给药的情况。评估不应延误报告。"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_deepen_2026_06_22_b_pharm_03",
+  "path": [
+   "stem",
+   "en"
+  ],
+  "before": "The nurse is preparing to administer digoxin 0.125 mg PO. The medication safety protocol states: before each dose, measure the apical pulse for 1 full minute and review the current potassium; hold digoxin for apical pulse less than 60/min or potassium less than 3.5 mEq/L; if held, assess for toxicity symptoms and notify the prescriber with the held-dose reason. The client's apical pulse is 56/min, potassium is 3.2 mEq/L, and the client reports nausea and yellow halos. Place the nursing actions in order.",
+  "after": "The scheduled dose is digoxin 0.125 mg PO. The order directs the nurse to withhold it for an apical pulse below 60/min or potassium below 3.5 mEq/L. The apical pulse counted for one full minute is 56/min, potassium is 3.2 mEq/L and the client reports nausea and yellow halos. Which response is appropriate now?"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_deepen_2026_06_22_b_pharm_03",
+  "path": [
+   "stem",
+   "zh"
+  ],
+  "before": "护士准备给予地高辛 0.125 mg 口服。用药安全流程规定：每次给药前测量心尖脉 1 整分钟并查看当前血钾；若心尖脉低于 60 次/分或血钾低于 3.5 mEq/L，应暂停地高辛；若暂停给药，需评估中毒症状，并将暂停原因报告开方者。患者心尖脉 56 次/分，血钾 3.2 mEq/L，并诉恶心和看见黄色光圈。请按顺序排列护理措施。",
+  "after": "患者计划口服地高辛 0.125 mg。医嘱规定，心尖脉低于 60 次/分或血钾低于 3.5 mEq/L 时暂停本次给药。护士测量心尖脉整整 1 分钟，结果为 56 次/分，血钾为 3.2 mEq/L，患者诉恶心并看见黄色光圈。此时应如何处理？"
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_deepen_2026_06_22_b_pharm_03",
+  "path": [
+   "testTakingStrategy",
+   "en"
+  ],
+  "before": "For pre-dose safety items, identify the parameters the nurse must check before administration, then apply the stated hold rule before escalating.",
+  "after": "Compare each finding with its hold parameter, then ask whether the symptoms make the report urgent."
+ },
+ {
+  "bank": "gpt-canonical.json",
+  "id": "gpt_deepen_2026_06_22_b_pharm_03",
+  "path": [
+   "testTakingStrategy",
+   "zh"
+  ],
+  "before": "遇到给药前安全题，先找护士给药前必须检查的参数，再按题干给出的暂停规则处理，最后再升级报告。",
+  "after": "将每项结果与相应的暂停条件比较，再判断患者的症状是否需要立即报告。"
+ }
+]

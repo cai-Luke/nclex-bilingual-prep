@@ -7356,3 +7356,21 @@ The evidence packet was written before the review and still describes the batch 
 - Held for coordinated authoring (21 cases, reviewer's route): A6/A6b, A7+X3, A8, A10+X5+X14, A11, A12, A14+M1, A15, A17, A18, A20, A21, B1, B2+X6, P2+X8, P3+X9, P4, P6+X10, P7+X11, S3, M2+X12+X13. Not implemented.
 
 **Patches:** [hard-cases](scripts/patches/2027-01-01-fb01-case-giveaways-hard-cases.ts), [gpt](scripts/patches/2027-01-01-fb01-case-giveaways-gpt.ts), [gemini](scripts/patches/2027-01-01-fb01-case-giveaways-gemini.ts), [claude](scripts/patches/2027-01-01-fb01-case-giveaways-claude.ts). **Evidence:** `docs/evidence/MAINT-2027-01-01-FB01-CASE-GIVEAWAYS/`.
+
+## MAINT-2027-01-02-FB01-S32-CONVERT: shard 32 format conversions (4 questions)
+
+**Date:** 2027-01-02. **Base:** `dec70ef94b18f5476906d748c10d38c18931ae64`. **Producer:** Claude (format and new wording), using Astra Pro's stems, scenarios and teaching text. **Adjudication:** `Project-Shrimp-S32-Independent-Adjudication-604054b.md`. **Authority:** Luke chose "Yes, draft them all" on the December 27 picks (2027-01-01 22:24 ET). Draft only: needs a non-Claude exact-head review and Luke's merge clearance.
+
+| Question | Pick | Format | Key and maximum |
+|---|---|---|---|
+| gpt_deepen_2026_06_22_b_pharm_03, digoxin hold (Q4) | C2 | ordering to multiple choice | A, max 1 (was 1) |
+| gpt_deepen_2026_06_22_b_moc1_07, DNR before surgery (Q53) | C2 | ordering to select-all | A, B, D, E, max 4 (was 1) |
+| gemini_jun05_a_or_trach_suction_51, trach suctioning (Q9) | C3 | ordering to safe/unsafe table | r1, r4, r6 safe; r2, r3, r5 unsafe; max 6 (was 1) |
+| gemini_gap_bt_delegation_01, delegation (Q63) | C6 | bowtie to task-by-role table | r2, r6 UAP; r3, r4 LPN; r1, r5 RN; max 6 (was 5) |
+
+- Exact-order scoring removed from three questions whose steps have no single safe order. The delegation bowtie no longer names its own answer or calls fingersticks non-invasive.
+- r1 review at `7ecc6ad` (Workasaurus): RETURN. r2 states the UAP's and LPN's authority in the delegation scenario and in feedback r2 and r4 (new Claude wording). Keys and maxima passed and are unchanged.
+- **Independent review: pending** for the r2 delegation wording, and a cross-family review (Neon) for the Astra passages listed in the evidence README.
+- Saved work: submitted scores and maxima are kept and never regraded. Fingerprinted in-progress sets open recovery. Older sets without a fingerprint recover for digoxin and DNR, and reopen as a blank table with a warning for trach suctioning and delegation (existing fallback, unchanged).
+
+**Patches:** [gpt](scripts/patches/maint-2027-01-02-fb01-s32-convert-gpt.ts), [gemini](scripts/patches/maint-2027-01-02-fb01-s32-convert-gemini.ts). **Evidence:** `docs/evidence/MAINT-2027-01-02-FB01-S32-CONVERT/`.
