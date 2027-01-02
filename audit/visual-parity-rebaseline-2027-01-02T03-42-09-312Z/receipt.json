@@ -1,0 +1,61 @@
+{
+  "added": [
+    {
+      "after": "ea8ef1f7ab948a8ffb9bf79dec11cd8f5947a9030d0b9ac2421c03b9997f8660",
+      "bank": "claude-canonical.json",
+      "cause": "content",
+      "kind": "injection_site",
+      "location": "question",
+      "parityId": "inj_claude_2027_01_02_heparin_placement_01"
+    },
+    {
+      "after": "ea8ef1f7ab948a8ffb9bf79dec11cd8f5947a9030d0b9ac2421c03b9997f8660",
+      "bank": "claude-canonical.json",
+      "cause": "content",
+      "kind": "injection_site",
+      "location": "question",
+      "parityId": "inj_claude_2027_01_02_hepatitis_b_placement_02"
+    }
+  ],
+  "arithmeticEvidence": [],
+  "beforeRef": "dec70ef94b18f5476906d748c10d38c18931ae64",
+  "changed": [],
+  "generatedAt": "2027-01-02T03:42:09.312Z",
+  "inputGitSha": "dec70ef94b18f5476906d748c10d38c18931ae64",
+  "reason": "Two promoted injection_site questions retired and two drug-and-route questions added with the unchanged subcutaneous diagram; renderer unchanged",
+  "removed": [
+    {
+      "bank": "gpt-canonical.json",
+      "before": "e9a50ffdccad8148ab6e1126bfb9e9bb50851a7d7e6bf921d33a8fde544a23de",
+      "cause": "content",
+      "kind": "injection_site",
+      "location": "question",
+      "parityId": "gpt_injection_smoke_2026_06_15_mc_layer_highlight_05",
+      "priorProofSurface": [
+        "universal_self_check"
+      ],
+      "removalReason": "record removed from banks/gpt-canonical.json"
+    },
+    {
+      "bank": "gpt-canonical.json",
+      "before": "e9a50ffdccad8148ab6e1126bfb9e9bb50851a7d7e6bf921d33a8fde544a23de",
+      "cause": "content",
+      "kind": "injection_site",
+      "location": "question",
+      "parityId": "gpt_injection_smoke_2026_06_15_mc_subcutaneous_02",
+      "priorProofSurface": [
+        "universal_self_check"
+      ],
+      "removalReason": "record removed from banks/gpt-canonical.json"
+    }
+  ],
+  "scope": [
+    "injection_site"
+  ],
+  "totals": {
+    "added": 2,
+    "changed": 0,
+    "removed": 2,
+    "unchangedTotal": 217
+  }
+}

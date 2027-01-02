@@ -2,8 +2,8 @@
 
 # NCLEX Bank Census
 
-Generated: 2026-12-28T19:00:01.365Z
-Input Git SHA: fdd75259d9b796211d49e7fd74902b92ae5acf31
+Generated: 2027-01-02T03:44:07.199Z
+Input Git SHA: dec70ef94b18f5476906d748c10d38c18931ae64
 
 ## Session-Unit Inventory and Delivery Capacity
 
@@ -21,10 +21,10 @@ Population basis: top-level delivery units. Category, topic, item-type, and diff
 |------|--------|-----------|---------------|----------|
 | burn-canonical.json | 1.2 | 8 | 8 | — |
 | capnography-canonical.json | 1.2 | 7 | 7 | — |
-| claude-canonical.json | 2.1 | 98 | 98 | — |
+| claude-canonical.json | 2.1 | 100 | 100 | — |
 | device-canonical.json | 1.2 | 8 | 8 | — |
 | gemini-canonical.json | 2.1 | 871 | 871 | — |
-| gpt-canonical.json | 2.3 | 824 | 824 | — |
+| gpt-canonical.json | 2.3 | 822 | 822 | — |
 | hard-cases-canonical.json | 2.1 | 66 | 66 | — |
 | io-canonical.json | 1.2 | 8 | 8 | — |
 | lab-canonical.json | 1.2 | 20 | 20 | — |
@@ -71,9 +71,9 @@ Population basis: top-level delivery units. Category, topic, item-type, and diff
 
 ### Session-Unit Difficulty Inventory
 
-- easy: 287
+- easy: 285
 - hard: 662
-- medium: 1044
+- medium: 1046
 
 ### Standalone Draw Capacity (requested session size 50)
 
@@ -97,15 +97,15 @@ Operational shortfalls:
 ### Session-Unit Schema and Source Inventory
 
 - Schema v1.2: 77 session units (burn-canonical.json, capnography-canonical.json, device-canonical.json, io-canonical.json, lab-canonical.json, mar-canonical.json, medlabel-canonical.json, vitals-canonical.json)
-- Schema v2.1: 1035 session units (claude-canonical.json, gemini-canonical.json, hard-cases-canonical.json)
-- Schema v2.3: 824 session units (gpt-canonical.json)
+- Schema v2.1: 1037 session units (claude-canonical.json, gemini-canonical.json, hard-cases-canonical.json)
+- Schema v2.3: 822 session units (gpt-canonical.json)
 - Schema v2.0: 57 session units (visual-canonical.json)
 - burn-canonical.json: 8
 - capnography-canonical.json: 7
-- claude-canonical.json: 98
+- claude-canonical.json: 100
 - device-canonical.json: 8
 - gemini-canonical.json: 871
-- gpt-canonical.json: 824
+- gpt-canonical.json: 822
 - hard-cases-canonical.json: 66
 - io-canonical.json: 8
 - lab-canonical.json: 20
@@ -307,9 +307,9 @@ Population basis: standalone top-level questions plus embedded case-study questi
 
 ### Scored-Leaf Difficulty Distribution
 
-- easy: 290
+- easy: 288
 - hard: 1001
-- medium: 1288
+- medium: 1290
 
 ### Targets
 
