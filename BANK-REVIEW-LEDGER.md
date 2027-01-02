@@ -7369,5 +7369,8 @@ The evidence packet was written before the review and still describes the batch 
 | gemini_gap_bt_delegation_01, delegation (Q63) | C6 | bowtie to task-by-role table | r2, r6 UAP; r3, r4 LPN; r1, r5 RN; max 6 (was 5) |
 
 - Exact-order scoring removed from three questions whose steps have no single safe order. The delegation bowtie no longer names its own answer or calls fingersticks non-invasive.
+- r1 review at `7ecc6ad` (Workasaurus): RETURN. r2 states the UAP's and LPN's authority in the delegation scenario and in feedback r2 and r4 (new Claude wording). Keys and maxima passed and are unchanged.
+- **Independent review: pending** for the r2 delegation wording, and a cross-family review (Neon) for the Astra passages listed in the evidence README.
+- Saved work: submitted scores and maxima are kept and never regraded. Fingerprinted in-progress sets open recovery. Older sets without a fingerprint recover for digoxin and DNR, and reopen as a blank table with a warning for trach suctioning and delegation (existing fallback, unchanged).
 
 **Patches:** [gpt](scripts/patches/maint-2027-01-02-fb01-s32-convert-gpt.ts), [gemini](scripts/patches/maint-2027-01-02-fb01-s32-convert-gemini.ts). **Evidence:** `docs/evidence/MAINT-2027-01-02-FB01-S32-CONVERT/`.

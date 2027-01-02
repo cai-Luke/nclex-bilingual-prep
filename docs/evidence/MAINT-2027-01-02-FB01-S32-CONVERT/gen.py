@@ -68,14 +68,14 @@ setall('gemini','gemini_jun05_a_or_trach_suction_51',n,itemType='matrix',
  testTakingStrategy=SP('Q9','strategy'),
  glossary=[dict(termEn='preoxygenation',termZh='预先给氧',defZh='在可能导致血氧下降的操作前，根据患者需要预先给予氧气，以增加氧储备。')])
 # delegation
-n='S32 Q63 (C6): owner approved a task-by-role table. Scenario, correct text, strategy and glossary definitions follow the independent reviewer; task rows and most row feedback are NEW CLAUDE WORDING.'
+n='S32 Q63 (C6): owner approved a task-by-role table. Correct text, strategy, glossary definitions and the admission-assessment feedback follow Astra Pro; the scenario states role authority after the 2027-01-01 exact-head review and, with the task rows and other feedback, is NEW CLAUDE WORDING.'
 sc=S['Q63']['rows']['scenario if retained']
 old=g.rec('gemini','gemini_gap_bt_delegation_01')['glossary']
 gl=[dict(x) for x in old]
 gl[0]['defZh']='在法规和机构政策允许时，将特定护理任务委派给能胜任的人员执行，由护士负责委派决定、监督和评价。'
 gl[2]['defZh']='在护士指导和监督下，按法规、机构政策和已验证的能力执行指定辅助护理任务的人员。'
 setall('gemini','gemini_gap_bt_delegation_01',n,itemType='matrix',
- stem=T(sc[0]+" For each task, select the team member with the least advanced role who can safely complete it.",sc[1]+"请为每项任务选择能够安全完成该任务的最基层岗位人员。"),
+ stem=T("An RN is planning care for stable adult medical-surgical clients. The UAP is a bedside aide who is authorized for routine point-of-care testing and has no medication privileges. The LPN is qualified for ordinary LPN duties on this unit, including medication administration and work under an established teaching plan. Both have documented competency. The RN is available for supervision and follow-up. For each task, select the team member with the least advanced role who can safely complete it.","RN 正为病情稳定的内外科成人患者安排护理。UAP 是床旁护理员，已获准进行常规床旁检测，但没有给药权限。LPN 具备在本病区履行 LPN 常规职责的资格，包括给药以及按既定宣教计划开展工作。两人均有能力验证记录。RN 可提供监督并跟进结果。请为每项任务选择能够安全完成该任务的最基层岗位人员。"),
  bowtie=DEL,
  matrix=dict(rows=[O('r1',"Complete the initial comprehensive admission assessment","完成入院时的首次综合评估"),
   O('r2',"Obtain and report scheduled fingerstick glucose results","按时测量指尖血糖并报告结果"),
@@ -86,9 +86,9 @@ setall('gemini','gemini_gap_bt_delegation_01',n,itemType='matrix',
   columns=[O('c1','UAP (unlicensed assistive personnel)','UAP（无证辅助人员）'),O('c2','LPN (licensed practical nurse)','LPN（执业助理护士）'),O('c3','RN (registered nurse)','RN（注册护士）')],selectionMode='single_per_row'),
  correct=C(dict(r1='c3',r2='c1',r3='c2',r4='c2',r5='c3',r6='c1')),
  rationale=dict(correct=SP('Q63','correct text'),byChoice=[
-  F('r1',*S['Q63']['rows']['feedback[a3]']),F('r2',*S['Q63']['rows']['feedback[a1]']),
+  F('r1',*S['Q63']['rows']['feedback[a3]']),F('r2',"The UAP on this unit is authorized for routine point-of-care testing. Obtaining and reporting a result is data collection. Use a single-use safety lancet. The RN interprets the result.","本病区的 UAP 已获准进行常规床旁检测。测量并报告结果属于数据收集。应使用一次性安全采血针。结果由 RN 解读。"),
   F('r3',"An LPN may reinforce an established teaching plan within scope. The RN provides the initial teaching and evaluates learning.","LPN 可在执业范围内按既定计划强化宣教。首次宣教和学习效果评价由 RN 负责。"),
-  F('r4',*S['Q63']['rows']['feedback[a2]']),
+  F('r4',"The UAP on this unit has no medication privileges, so the LPN is the least advanced role that can give these medications. The RN stays responsible for supervision and follow-up.","本病区的 UAP 没有给药权限，因此能够给予这些药物的最基层岗位人员是 LPN。RN 仍负责监督和跟进。"),
   F('r5',"Evaluating learning requires nursing judgment and guides the next step in teaching, so the RN keeps this task.","评价学习效果需要护理判断，并决定下一步宣教，因此应由 RN 完成。"),
   F('r6',"Measuring and recording intake and output is routine data collection for a competent UAP. The RN interprets the totals.","测量并记录出入量属于常规数据收集，可由能胜任的 UAP 完成。结果由 RN 解读。")]),
  testTakingStrategy=SP('Q63','strategy'),glossary=gl)
