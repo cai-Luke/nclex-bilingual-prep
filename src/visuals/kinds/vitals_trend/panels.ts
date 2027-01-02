@@ -91,6 +91,7 @@ export type VitalsPanelsModel = {
   height: number;
   plotLeft: number;
   plotRight: number;
+  timeHitPad: number;
   plotTop: number;
   plotBottom: number;
   panels: VitalsPanelModel[];
@@ -111,13 +112,34 @@ const TIME_LABEL_ROW = 14;
 const TIME_LABEL_CHAR = 7.2;
 const TIME_LABEL_GAP = 4;
 const TIME_LABEL_EDGE = 2;
+/** Labels on different rows need this much sideways distance to read as separate columns. */
+const TIME_LABEL_MIN_STEP = 8;
+/** End columns reach this far past the plot so that the whole end point can be tapped. */
+const TIME_HIT_PAD = 6;
 
 export type VitalsTimeLabel = { index: number; text: string; x: number; row: 0 | 1; width: number };
 
+const timeLabelWidth = (value: number) => fmtNum(value).length * TIME_LABEL_CHAR;
+
 /**
- * Places time labels so that none overlap or leave the chart. Crowded labels
- * drop to a second row, and a label that fits in neither row is left out. Its
- * gridline, point, readout and table column all stay.
+ * Narrows the plot only as far as the first and last time labels need to stay
+ * inside the chart while centered on their own columns. Points, gridlines, the
+ * guide and the tap columns all use these limits.
+ */
+const plotLimits = (times: number[], layout: { width: number; plotLeft: number; plotRight: number }) => {
+  if (times.length < 2) return { plotLeft: layout.plotLeft, plotRight: layout.plotRight };
+  return {
+    plotLeft: Math.max(layout.plotLeft, TIME_LABEL_EDGE + timeLabelWidth(times[0]) / 2),
+    plotRight: Math.min(layout.plotRight, layout.width - TIME_LABEL_EDGE - timeLabelWidth(times[times.length - 1]) / 2),
+  };
+};
+
+/**
+ * Chooses which time labels to show. A label is always centered on its own
+ * column and is never moved sideways, so labels keep the order of their times.
+ * Crowded labels drop to a second row. The first and last always show. Another
+ * label is left out if it fits in neither row or sits almost under a neighbor;
+ * its gridline, point, readout and table column all stay.
  */
 export const placeTimeLabels = (times: number[], mapX: (value: number) => number, chartWidth: number): VitalsTimeLabel[] => {
   const placed: VitalsTimeLabel[] = [];
@@ -126,12 +148,14 @@ export const placeTimeLabels = (times: number[], mapX: (value: number) => number
   const order = [0, ...(last > 0 ? [last] : []), ...times.map((_, index) => index).slice(1, Math.max(1, last))];
   for (const index of order) {
     if (index > last) continue;
-    const label = fmtNum(times[index]);
-    const width = label.length * TIME_LABEL_CHAR;
-    const x = Math.min(chartWidth - TIME_LABEL_EDGE - width / 2, Math.max(TIME_LABEL_EDGE + width / 2, mapX(times[index])));
+    const width = timeLabelWidth(times[index]);
+    const x = mapX(times[index]);
+    const isEnd = index === 0 || index === last;
+    if (!isEnd && (x - width / 2 < TIME_LABEL_EDGE || x + width / 2 > chartWidth - TIME_LABEL_EDGE)) continue;
+    if (!isEnd && placed.some((other) => Math.abs(other.x - x) < TIME_LABEL_MIN_STEP)) continue;
     const row = ([0, 1] as const).find((candidate) => placed.every((other) =>
       other.row !== candidate || Math.abs(other.x - x) >= (other.width + width) / 2 + TIME_LABEL_GAP));
-    if (row !== undefined) placed.push({ index, text: label, x, row, width });
+    if (row !== undefined) placed.push({ index, text: fmtNum(times[index]), x, row, width });
   }
   return placed.sort((left, right) => left.index - right.index);
 };
@@ -199,14 +223,16 @@ export const buildVitalsPanelsModel = (
   const plotTop = panels[0]?.plotTop ?? TOP_PAD;
   const plotBottom = panels[panels.length - 1]?.plotBottom ?? TOP_PAD;
   const times = model.timepoints.map((point) => point.value);
-  const timeLabels = placeTimeLabels(times, timeScale(times, layout.plotLeft, layout.plotRight), layout.width);
+  const { plotLeft, plotRight } = plotLimits(times, layout);
+  const timeLabels = placeTimeLabels(times, timeScale(times, plotLeft, plotRight), layout.width);
   const extraRow = timeLabels.some((label) => label.row === 1) ? TIME_LABEL_ROW : 0;
   return {
     model,
     width: layout.width,
     height: plotBottom + TIME_AXIS_HEIGHT + extraRow,
-    plotLeft: layout.plotLeft,
-    plotRight: layout.plotRight,
+    plotLeft,
+    plotRight,
+    timeHitPad: TIME_HIT_PAD,
     plotTop,
     plotBottom,
     panels,

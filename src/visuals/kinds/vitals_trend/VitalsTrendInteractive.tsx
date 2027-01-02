@@ -46,6 +46,8 @@ type VitalsGraphicLayout = {
   height: number;
   plotLeft: number;
   plotRight: number;
+  /** How far the first and last tap columns reach past the plot. */
+  timeHitPad?: number;
   plotTop: number;
   plotBottom: number;
   legend: Array<{ entry: VitalsEmphasisTarget; left: number; top: number; width: number; height: number }>;
@@ -104,8 +106,8 @@ const timepointGeometry = (layout: VitalsGraphicLayout, index: number) => {
   const nextX = index < values.length - 1 ? mapX(values[index + 1]) : layout.plotRight;
   return {
     x,
-    left: index === 0 ? layout.plotLeft : (priorX + x) / 2,
-    right: index === values.length - 1 ? layout.plotRight : (x + nextX) / 2,
+    left: index === 0 ? layout.plotLeft - (layout.timeHitPad ?? 0) : (priorX + x) / 2,
+    right: index === values.length - 1 ? layout.plotRight + (layout.timeHitPad ?? 0) : (x + nextX) / 2,
   };
 };
 

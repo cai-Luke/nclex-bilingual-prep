@@ -24,6 +24,7 @@ import {
   renderVitalsPanelsSvg,
   VITALS_FAMILY_ORDER,
 } from "../../src/visuals/kinds/vitals_trend/panels";
+import { fmt } from "../../src/visuals/primitives/graphPaper";
 import { renderLineChart } from "../../src/visuals/primitives/lineChart";
 import type { VitalsTrendSpec } from "../../src/visuals/kinds/vitals_trend/types";
 import { loadPromotedVisualRecords } from "../promoted-visual-parity";
@@ -622,23 +623,51 @@ assert(opacityForVital("map", "bp_family", [bothPressures.heading!.entry]) === 1
 const mapOnly = buildVitalsPanelsModel({ kind: "vitals_trend", timepointsHr: [0, 1], series: [{ vital: "map", values: [80, 70] }] }).panels[0];
 assert(mapOnly.heading === undefined && mapOnly.legend[0].left <= 60 && mapOnly.legend[0].entry.key === "map", "a MAP-only title must share the MAP target");
 
-// Valid imports with crowded or wide time labels (PR #272 review, r1).
-const crowdedTimes: VitalsTrendSpec = { kind: "vitals_trend", time: { unit: "min", values: [0, 10, 15, 30, 60, 150] }, series: [{ vital: "hr", values: [100, 113, 122, 135, 120, 110] }, { vital: "spo2", values: [95, 92, 90, 93, 94, 94] }] };
-const wideTimes: VitalsTrendSpec = { kind: "vitals_trend", time: { unit: "min", values: [0, 1440, 2880, 4320, 10080] }, series: [{ vital: "hr", values: [98, 122, 110, 103, 100] }] };
-const denseTimes: VitalsTrendSpec = { kind: "vitals_trend", time: { unit: "min", values: Array.from({ length: 40 }, (_, index) => 1000 + index * 5) }, series: [{ vital: "hr", values: Array.from({ length: 40 }, () => 90) }] };
-for (const [name, visual, expectedLabels] of [["crowded", crowdedTimes, 6], ["wide", wideTimes, 5], ["dense", denseTimes, undefined]] as const) {
+// Valid imports with crowded or wide time labels (PR #272 reviews, r1 and r2).
+const minutes = (values: number[]) => ({ unit: "min" as const, values });
+const hours = (values: number[]) => ({ unit: "hr" as const, values });
+const timeLabelCases: Array<[name: string, time: NonNullable<VitalsTrendSpec["time"]>, keepsAll: boolean]> = [
+  ["crowded start", minutes([0, 10, 15, 30, 60, 150]), true],
+  ["wide end", minutes([0, 1440, 2880, 4320, 10080]), true],
+  ["late wide end", minutes([0, 1440, 2880, 4320, 9900, 10080]), false],
+  ["quarter-hour end", hours([0, 6, 12, 18, 24, 24.25]), false],
+  ["fractional end", hours([0, 1, 2, 3, 4, 4.333333333333333]), true],
+  ["five-minute end", hours([0, 1, 2, 3, 4, 4 + 5 / 60]), false],
+  ["fractional start", hours([1.333333333333333, 1.5, 3, 6]), false],
+  ["wide both ends", minutes([100000, 100001, 109999, 110000]), false],
+  ["longest numbers", minutes([1e20, 2e20, 3e20]), false],
+  ["forty readings", minutes(Array.from({ length: 40 }, (_, index) => 1000 + index * 5)), false],
+  ["one reading", hours([12.333333333333334]), true],
+];
+// Every pair of a long and a short interval near either end, not only the reported ones.
+for (const end of [24, 150, 10080]) for (const share of [0.001, 0.01, 0.03, 0.06, 0.1, 0.2]) {
+  timeLabelCases.push([`gap ${share} before ${end}`, minutes([0, end / 2, end * (1 - share), end]), false]);
+  timeLabelCases.push([`gap ${share} after start, ends ${end}`, minutes([0, end * share, end / 2, end]), false]);
+}
+for (const [name, time, keepsAll] of timeLabelCases) {
+  const count = time.values.length;
+  const visual: VitalsTrendSpec = { kind: "vitals_trend", time, series: [{ vital: "hr", values: time.values.map((_, index) => 60 + index) }] };
+  assert(validateVitalsTrend(visual).length === 0, `${name}: the case must be a valid record`);
   for (const size of ["regular", "compact"] as const) {
+    const ctx = `${name} ${size}`;
     const layout = buildVitalsPanelsModel(visual, size);
     const labels = layout.timeLabels;
-    const count = visual.time!.values.length;
-    if (expectedLabels) assert(labels.length === expectedLabels, `${name} ${size}: every time label must be kept`);
-    assert(labels[0].index === 0 && labels[labels.length - 1].index === count - 1, `${name} ${size}: the first and last times must be labeled`);
-    assert(labels.every((label) => label.x - label.width / 2 >= 0 && label.x + label.width / 2 <= layout.width), `${name} ${size}: time labels must stay inside the chart`);
+    const svg = renderVitalsPanelsSvg(visual, size);
+    const points = [...svg.slice(svg.indexOf('data-vital="hr"')).matchAll(/<circle cx="([^"]+)"/g)].map((match) => Number(match[1]));
+    assert(points.length === count, `${ctx}: every point must be drawn`);
+    assert(labels[0].index === 0 && labels[labels.length - 1].index === count - 1, `${ctx}: the first and last times must be labeled`);
+    if (keepsAll) assert(labels.length === count, `${ctx}: every time label must be kept`);
+    for (const label of labels) {
+      assert(Math.abs(label.x - points[label.index]) < 0.01, `${ctx}: "${label.text}" must be centered on its own column`);
+      assert(svg.includes(`<text x="${fmt(label.x)}" y="${fmt(layout.plotBottom + 16 + label.row * 14)}"`), `${ctx}: "${label.text}" must be drawn where it was placed`);
+      assert(label.x - label.width / 2 >= 0 && label.x + label.width / 2 <= layout.width, `${ctx}: "${label.text}" must stay inside the chart`);
+    }
+    // Across both rows, not only within one.
+    assert(labels.every((label, index) => index === 0 || label.x - labels[index - 1].x >= 8), `${ctx}: labels must run left to right in time order`);
     for (const row of [0, 1]) {
       const inRow = labels.filter((label) => label.row === row);
-      assert(inRow.every((label, index) => index === 0 || inRow[index - 1].x + inRow[index - 1].width / 2 < label.x - label.width / 2), `${name} ${size}: time labels must not overlap`);
+      assert(inRow.every((label, index) => index === 0 || inRow[index - 1].x + inRow[index - 1].width / 2 < label.x - label.width / 2), `${ctx}: time labels must not overlap`);
     }
-    assert(countOccurrences(renderVitalsPanelsSvg(visual, size), "<circle ") === visual.series.length * (count + 1), `${name} ${size}: every point must be drawn`);
   }
 }
 
