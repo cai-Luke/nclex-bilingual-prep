@@ -98,6 +98,7 @@ reviewed and approved into an execution manifest. See `Archive/root-specs-2026-0
 | Renal & Gastrointestinal Disorders | STRICT | keep; STRICT |
 | Endocrine & Neurological Disorders | STRICT | keep; STRICT |
 | Eye & Sensory Disorders | STRICT | added 2026-12-27 (Luke, FB01 held item #20: add a topic only where nothing fits; eye) |
+| Musculoskeletal Disorders | STRICT | added 2027-01-02 (Luke, December 27 picks: arthritis question had no fitting topic) |
 | Electrolyte Imbalances | STRICT | keep; STRICT |
 | Diabetic Ketoacidosis (DKA) | STRICT | keep; STRICT |
 | Sepsis & Septic Shock | STRICT | keep; STRICT |

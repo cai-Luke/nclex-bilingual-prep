@@ -1,0 +1,16 @@
+--- hard-cases:sa_arthritis_matrix_01 (matrix)
+PASS item type unchanged (matrix / matrix)
+     fingerprint fnv1a64-v1:791e460e1e15b3e7 -> fnv1a64-v1:791e460e1e15b3e7 (same)
+PASS canonical (old 3/3): completed-set entry vs new record = match
+PASS canonical: stored score kept 3/3 (never regraded)
+PASS canonical: same score on old and new record (3/3)
+PASS canonical: saved answer IDs still fit the new record
+PASS partial (old 2/3): completed-set entry vs new record = match
+PASS partial: stored score kept 2/3 (never regraded)
+PASS partial: same score on old and new record (2/3)
+PASS partial: saved answer IDs still fit the new record
+PASS exhaustive: 8/8 response sets score identically on old and new record (1 full-credit set)
+PASS stored key unchanged [{"rowId":"r1","columnIds":["c1"]},{"rowId":"r2","columnIds":["c2"]},{"rowId":"r3","columnIds":["c2"]}]
+PASS stored option/row/column ID order unchanged [["r1","r2","r3"],["c2","c1"]]
+PASS new record canonical answer = 3/3
+ALL PASS
