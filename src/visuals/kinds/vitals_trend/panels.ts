@@ -1,6 +1,7 @@
 import { escapeXml } from "../../primitives/escapeXml";
 import { fmt, fmtNum } from "../../primitives/graphPaper";
-import { buildEpicModel, colorForStyleRole, type EpicVitalsLegendEntry, type EpicVitalsModel } from "./index";
+import { buildEpicModel, colorForStyleRole, type EpicVitalsModel } from "./index";
+import type { VitalsEmphasisTarget } from "./interaction";
 import type { VitalKey, VitalsTrendSpec } from "./types";
 
 /**
@@ -62,8 +63,8 @@ export const familyAxis = (def: FamilyDef, values: number[]): { min: number; max
   return { min, max, ticks };
 };
 
-export type VitalsPanelLegendBox = {
-  entry: EpicVitalsLegendEntry;
+export type VitalsPanelLegendBox<Entry extends VitalsEmphasisTarget = VitalsEmphasisTarget> = {
+  entry: Entry;
   left: number;
   top: number;
   width: number;
@@ -77,7 +78,9 @@ export type VitalsPanelModel = {
   plotTop: number;
   plotBottom: number;
   headerTop: number;
-  legend: VitalsPanelLegendBox[];
+  legend: VitalsPanelLegendBox<EpicVitalsModel["legend"][number]>[];
+  /** Click target over the "BP (mmHg)" title when the panel also has separate legend entries. */
+  heading?: VitalsPanelLegendBox;
   series: EpicVitalsModel["series"];
   referenceBand?: { low: number; high: number };
 };
@@ -91,6 +94,7 @@ export type VitalsPanelsModel = {
   plotTop: number;
   plotBottom: number;
   panels: VitalsPanelModel[];
+  timeLabels: VitalsTimeLabel[];
 };
 
 export type VitalsPanelsSize = "regular" | "compact";
@@ -103,6 +107,42 @@ const HEADER_HEIGHT = 26;
 const PANEL_GAP = 12;
 const TOP_PAD = 4;
 const TIME_AXIS_HEIGHT = 44;
+const TIME_LABEL_ROW = 14;
+const TIME_LABEL_CHAR = 7.2;
+const TIME_LABEL_GAP = 4;
+const TIME_LABEL_EDGE = 2;
+
+export type VitalsTimeLabel = { index: number; text: string; x: number; row: 0 | 1; width: number };
+
+/**
+ * Places time labels so that none overlap or leave the chart. Crowded labels
+ * drop to a second row, and a label that fits in neither row is left out. Its
+ * gridline, point, readout and table column all stay.
+ */
+export const placeTimeLabels = (times: number[], mapX: (value: number) => number, chartWidth: number): VitalsTimeLabel[] => {
+  const placed: VitalsTimeLabel[] = [];
+  const last = times.length - 1;
+  // The ends name the range, so they are placed first.
+  const order = [0, ...(last > 0 ? [last] : []), ...times.map((_, index) => index).slice(1, Math.max(1, last))];
+  for (const index of order) {
+    if (index > last) continue;
+    const label = fmtNum(times[index]);
+    const width = label.length * TIME_LABEL_CHAR;
+    const x = Math.min(chartWidth - TIME_LABEL_EDGE - width / 2, Math.max(TIME_LABEL_EDGE + width / 2, mapX(times[index])));
+    const row = ([0, 1] as const).find((candidate) => placed.every((other) =>
+      other.row !== candidate || Math.abs(other.x - x) >= (other.width + width) / 2 + TIME_LABEL_GAP));
+    if (row !== undefined) placed.push({ index, text: label, x, row, width });
+  }
+  return placed.sort((left, right) => left.index - right.index);
+};
+
+const timeScale = (times: number[], plotLeft: number, plotRight: number) => {
+  const first = times[0] ?? 0;
+  const span = (times[times.length - 1] ?? first) - first;
+  return (value: number) => span <= 0
+    ? (plotLeft + plotRight) / 2
+    : plotLeft + ((value - first) / span) * (plotRight - plotLeft);
+};
 
 export const buildVitalsPanelsModel = (
   spec: VitalsTrendSpec,
@@ -133,22 +173,44 @@ export const buildVitalsPanelsModel = (
       left += width + 4;
       return box;
     });
+    // The pressure title sits left of its entries. It must be a target itself,
+    // or a click on it would fall through to the time column behind it.
+    let heading: VitalsPanelLegendBox | undefined;
+    if (family === "bp") {
+      const headingLeft = layout.titleLeft - 4;
+      if (legend.length === 1) {
+        legend[0].width += legend[0].left - headingLeft;
+        legend[0].left = headingLeft;
+      } else {
+        heading = {
+          entry: { key: "bp_family", label: "all blood pressure values", unit: "mmHg", vitals: series.map((item) => item.vital) },
+          left: headingLeft,
+          top: y,
+          width: layout.groupLeft - 4 - headingLeft,
+          height: HEADER_HEIGHT - 4,
+        };
+      }
+    }
     const plotTop = y + HEADER_HEIGHT;
     const plotBottom = plotTop + def.plotHeight;
-    panels.push({ family, title, axis, plotTop, plotBottom, headerTop: y, legend, series, ...(referenceBand ? { referenceBand } : {}) });
+    panels.push({ family, title, axis, plotTop, plotBottom, headerTop: y, legend, ...(heading ? { heading } : {}), series, ...(referenceBand ? { referenceBand } : {}) });
     y = plotBottom + PANEL_GAP;
   }
   const plotTop = panels[0]?.plotTop ?? TOP_PAD;
   const plotBottom = panels[panels.length - 1]?.plotBottom ?? TOP_PAD;
+  const times = model.timepoints.map((point) => point.value);
+  const timeLabels = placeTimeLabels(times, timeScale(times, layout.plotLeft, layout.plotRight), layout.width);
+  const extraRow = timeLabels.some((label) => label.row === 1) ? TIME_LABEL_ROW : 0;
   return {
     model,
     width: layout.width,
-    height: plotBottom + TIME_AXIS_HEIGHT,
+    height: plotBottom + TIME_AXIS_HEIGHT + extraRow,
     plotLeft: layout.plotLeft,
     plotRight: layout.plotRight,
     plotTop,
     plotBottom,
     panels,
+    timeLabels,
   };
 };
 
@@ -167,11 +229,7 @@ export const renderVitalsPanelsSvg = (spec: VitalsTrendSpec, size: VitalsPanelsS
   const layout = buildVitalsPanelsModel(spec, size);
   const { model, plotLeft, plotRight } = layout;
   const times = model.timepoints.map((point) => point.value);
-  const first = times[0] ?? 0;
-  const span = (times[times.length - 1] ?? first) - first;
-  const mapX = (value: number) => span <= 0
-    ? (plotLeft + plotRight) / 2
-    : plotLeft + ((value - first) / span) * (plotRight - plotLeft);
+  const mapX = timeScale(times, plotLeft, plotRight);
   const out: string[] = [];
 
   for (const panel of layout.panels) {
@@ -197,7 +255,7 @@ export const renderVitalsPanelsSvg = (spec: VitalsTrendSpec, size: VitalsPanelsS
     if (panel.family === "bp") body.push(text(SIZES[size].titleLeft, headerY, panel.title, titleStyle));
     for (const { entry, left } of panel.legend) {
       const color = colorForStyleRole(entry.colorRole);
-      const x = left + 4;
+      const x = panel.family === "bp" && panel.legend.length === 1 ? SIZES[size].groupLeft : left + 4;
       const parts: string[] = [];
       if (panel.family !== "bp") {
         parts.push(marker(x, headerY - 4, color, false), text(x + 24, headerY, panel.title, titleStyle));
@@ -225,8 +283,8 @@ export const renderVitalsPanelsSvg = (spec: VitalsTrendSpec, size: VitalsPanelsS
     out.push(`<g data-vitals-family="${panel.family}" data-axis-min="${panel.axis.min}" data-axis-max="${panel.axis.max}">\n${body.join("\n")}\n</g>`);
   }
 
-  for (const time of times) {
-    out.push(text(mapX(time), layout.plotBottom + 16, fmtNum(time), `font-size="12" fill="#475569" text-anchor="middle"`));
+  for (const label of layout.timeLabels) {
+    out.push(text(label.x, layout.plotBottom + 16 + label.row * TIME_LABEL_ROW, label.text, `font-size="12" fill="#475569" text-anchor="middle"`));
   }
   out.push(text((plotLeft + plotRight) / 2, layout.height - 8, model.timeUnit === "min" ? "Time (Minutes)" : "Time (Hours)", `font-size="13" font-weight="500" fill="#334155" text-anchor="middle"`));
   out.push(`<line x1="0" y1="${fmt(layout.plotTop)}" x2="0" y2="${fmt(layout.plotBottom)}" stroke="#475569" stroke-width="1.5" stroke-dasharray="4 3" opacity="0" data-guide-line="true"/>`);

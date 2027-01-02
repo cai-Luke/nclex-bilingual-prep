@@ -15,7 +15,6 @@ import {
   buildEpicModel,
   EPIC_VITALS_LAYOUT,
   renderVitalsTrendSvg,
-  type EpicVitalsLegendEntry,
   type EpicVitalsModel,
 } from "./index";
 import { buildVitalsPanelsModel, renderVitalsPanelsSvg, type VitalsPanelsSize } from "./panels";
@@ -26,6 +25,7 @@ import {
   resolveActiveLegend,
   resolveActiveTimepoint,
   transitionVitalsTrendInteraction,
+  type VitalsEmphasisTarget,
   type VitalsTrendInteractionEvent,
 } from "./interaction";
 
@@ -48,12 +48,12 @@ type VitalsGraphicLayout = {
   plotRight: number;
   plotTop: number;
   plotBottom: number;
-  legend: Array<{ entry: EpicVitalsLegendEntry; left: number; top: number; width: number; height: number }>;
+  legend: Array<{ entry: VitalsEmphasisTarget; left: number; top: number; width: number; height: number }>;
 };
 
 const panelsGraphic = (visual: VitalsTrendSpec, size: VitalsPanelsSize): VitalsGraphicLayout => {
   const layout = buildVitalsPanelsModel(visual, size);
-  return { ...layout, svg: renderVitalsPanelsSvg(visual, size), legend: layout.panels.flatMap((panel) => panel.legend) };
+  return { ...layout, svg: renderVitalsPanelsSvg(visual, size), legend: layout.panels.flatMap((panel) => [...(panel.heading ? [panel.heading] : []), ...panel.legend]) };
 };
 
 const epicGraphic = (visual: VitalsTrendSpec): VitalsGraphicLayout => {
@@ -137,7 +137,7 @@ function VitalsGraphic({
     if (!stage) return;
     stage.querySelectorAll<SVGGElement>("[data-vital]").forEach((group) => {
       const vital = group.dataset.vital ?? "";
-      group.setAttribute("opacity", String(opacityForVital(vital, activeLegend, model.legend)));
+      group.setAttribute("opacity", String(opacityForVital(vital, activeLegend, graphic.legend.map(({ entry }) => entry))));
     });
     const guide = stage.querySelector<SVGLineElement>("[data-guide-line='true']");
     if (!guide) return;
@@ -151,9 +151,9 @@ function VitalsGraphic({
     guide.setAttribute("opacity", "1");
   });
 
-  const handleLegendEnter = (entry: EpicVitalsLegendEntry) =>
+  const handleLegendEnter = (entry: VitalsEmphasisTarget) =>
     dispatch({ type: "legend-enter", key: entry.key });
-  const handleLegendLeave = (entry: EpicVitalsLegendEntry) =>
+  const handleLegendLeave = (entry: VitalsEmphasisTarget) =>
     dispatch({ type: "legend-leave", key: entry.key });
 
   return (

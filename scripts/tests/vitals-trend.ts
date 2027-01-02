@@ -615,6 +615,33 @@ assert(
   "pediatric record must not show the adult band",
 );
 
+// Every drawn title and legend word sits on a target that emphasizes its own family.
+const bothPressures = fullPanels.panels.find((panel) => panel.family === "bp")!;
+assert(bothPressures.heading?.entry.vitals.join() === "sbp,dbp,map", "the pressure title must emphasize SBP, DBP and MAP together");
+assert(opacityForVital("map", "bp_family", [bothPressures.heading!.entry]) === 1 && opacityForVital("hr", "bp_family", [bothPressures.heading!.entry]) < 1, "the pressure title must dim only other families");
+const mapOnly = buildVitalsPanelsModel({ kind: "vitals_trend", timepointsHr: [0, 1], series: [{ vital: "map", values: [80, 70] }] }).panels[0];
+assert(mapOnly.heading === undefined && mapOnly.legend[0].left <= 60 && mapOnly.legend[0].entry.key === "map", "a MAP-only title must share the MAP target");
+
+// Valid imports with crowded or wide time labels (PR #272 review, r1).
+const crowdedTimes: VitalsTrendSpec = { kind: "vitals_trend", time: { unit: "min", values: [0, 10, 15, 30, 60, 150] }, series: [{ vital: "hr", values: [100, 113, 122, 135, 120, 110] }, { vital: "spo2", values: [95, 92, 90, 93, 94, 94] }] };
+const wideTimes: VitalsTrendSpec = { kind: "vitals_trend", time: { unit: "min", values: [0, 1440, 2880, 4320, 10080] }, series: [{ vital: "hr", values: [98, 122, 110, 103, 100] }] };
+const denseTimes: VitalsTrendSpec = { kind: "vitals_trend", time: { unit: "min", values: Array.from({ length: 40 }, (_, index) => 1000 + index * 5) }, series: [{ vital: "hr", values: Array.from({ length: 40 }, () => 90) }] };
+for (const [name, visual, expectedLabels] of [["crowded", crowdedTimes, 6], ["wide", wideTimes, 5], ["dense", denseTimes, undefined]] as const) {
+  for (const size of ["regular", "compact"] as const) {
+    const layout = buildVitalsPanelsModel(visual, size);
+    const labels = layout.timeLabels;
+    const count = visual.time!.values.length;
+    if (expectedLabels) assert(labels.length === expectedLabels, `${name} ${size}: every time label must be kept`);
+    assert(labels[0].index === 0 && labels[labels.length - 1].index === count - 1, `${name} ${size}: the first and last times must be labeled`);
+    assert(labels.every((label) => label.x - label.width / 2 >= 0 && label.x + label.width / 2 <= layout.width), `${name} ${size}: time labels must stay inside the chart`);
+    for (const row of [0, 1]) {
+      const inRow = labels.filter((label) => label.row === row);
+      assert(inRow.every((label, index) => index === 0 || inRow[index - 1].x + inRow[index - 1].width / 2 < label.x - label.width / 2), `${name} ${size}: time labels must not overlap`);
+    }
+    assert(countOccurrences(renderVitalsPanelsSvg(visual, size), "<circle ") === visual.series.length * (count + 1), `${name} ${size}: every point must be drawn`);
+  }
+}
+
 const panelsSnapshotRecords = promotedVitals.map((record) => {
   const visual = record.ref.visual as VitalsTrendSpec;
   for (const size of ["regular", "compact"] as const) {
