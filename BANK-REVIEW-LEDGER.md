@@ -7356,3 +7356,17 @@ The evidence packet was written before the review and still describes the batch 
 - Held for coordinated authoring (21 cases, reviewer's route): A6/A6b, A7+X3, A8, A10+X5+X14, A11, A12, A14+M1, A15, A17, A18, A20, A21, B1, B2+X6, P2+X8, P3+X9, P4, P6+X10, P7+X11, S3, M2+X12+X13. Not implemented.
 
 **Patches:** [hard-cases](scripts/patches/2027-01-01-fb01-case-giveaways-hard-cases.ts), [gpt](scripts/patches/2027-01-01-fb01-case-giveaways-gpt.ts), [gemini](scripts/patches/2027-01-01-fb01-case-giveaways-gemini.ts), [claude](scripts/patches/2027-01-01-fb01-case-giveaways-claude.ts). **Evidence:** `docs/evidence/MAINT-2027-01-01-FB01-CASE-GIVEAWAYS/`.
+
+## MAINT-2027-01-02-FB01-SMALL-CALLS: blood gas, overdue screening and constructive coping (3 questions)
+
+**Date:** 2027-01-02. **Base:** `dec70ef94b18f5476906d748c10d38c18931ae64`. **Producer:** Claude, using Workasaurus and Astra Pro text where noted. **Authority:** Luke chose "Yes, draft them all" on the December 27 picks (2027-01-01 22:24 ET). Draft only: needs a non-Claude exact-head review and Luke's merge clearance.
+
+| Question | Approved pick | Who wrote the text |
+|---|---|---|
+| gemini_d8_08, blood gas interpretation | Workasaurus's version (W10 B6) | Workasaurus, exact EN/ZH; the one glossary definition is Claude's |
+| gpt_case_overdue_preventive_screening_01_bowtie, overdue screening | drop "limited health literacy" (s24 D3) | Claude, except action bt_a3 and feedback bt_a3 and bt_c3, which are Astra Pro's exact text from the PR 211 review |
+| gemini_c2_09, constructive coping | replace the debatable keyed choice (s21 Q29) | question sentence and option B are Workasaurus's; the other options, rationale, feedback, strategy and glossary are Claude's |
+
+- Keys, IDs, order, types and maxima unchanged.
+
+**Patches:** [gemini](scripts/patches/maint-2027-01-02-fb01-small-calls-gemini.ts), [gpt](scripts/patches/maint-2027-01-02-fb01-small-calls-gpt.ts). **Evidence:** `docs/evidence/MAINT-2027-01-02-FB01-SMALL-CALLS/`.
