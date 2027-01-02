@@ -15,9 +15,9 @@ import {
   buildEpicModel,
   EPIC_VITALS_LAYOUT,
   renderVitalsTrendSvg,
-  type EpicVitalsLegendEntry,
   type EpicVitalsModel,
 } from "./index";
+import { buildVitalsPanelsModel, renderVitalsPanelsSvg, type VitalsPanelsSize } from "./panels";
 import type { VitalsTrendSpec } from "./types";
 import {
   EMPTY_VITALS_TREND_INTERACTION,
@@ -25,6 +25,7 @@ import {
   resolveActiveLegend,
   resolveActiveTimepoint,
   transitionVitalsTrendInteraction,
+  type VitalsEmphasisTarget,
   type VitalsTrendInteractionEvent,
 } from "./interaction";
 
@@ -38,9 +39,63 @@ const stopKeyboardPropagation = (event: KeyboardEvent<HTMLElement>) => event.sto
 
 const percent = (value: number, total: number) => `${(value / total) * 100}%`;
 
-const timepointGeometry = (model: EpicVitalsModel, index: number) => {
+type VitalsGraphicLayout = {
+  svg: string;
+  model: EpicVitalsModel;
+  width: number;
+  height: number;
+  plotLeft: number;
+  plotRight: number;
+  /** How far the first and last tap columns reach past the plot. */
+  timeHitPad?: number;
+  plotTop: number;
+  plotBottom: number;
+  legend: Array<{ entry: VitalsEmphasisTarget; left: number; top: number; width: number; height: number }>;
+};
+
+const panelsGraphic = (visual: VitalsTrendSpec, size: VitalsPanelsSize): VitalsGraphicLayout => {
+  const layout = buildVitalsPanelsModel(visual, size);
+  return { ...layout, svg: renderVitalsPanelsSvg(visual, size), legend: layout.panels.flatMap((panel) => [...(panel.heading ? [panel.heading] : []), ...panel.legend]) };
+};
+
+const epicGraphic = (visual: VitalsTrendSpec): VitalsGraphicLayout => {
   const layout = EPIC_VITALS_LAYOUT;
-  const values = model.timepoints.map((timepoint) => timepoint.value);
+  const model = buildEpicModel(visual);
+  return {
+    ...layout,
+    svg: renderVitalsTrendSvg(visual, { variant: "epic" }),
+    model,
+    legend: model.legend.map((entry, index) => ({
+      entry,
+      left: layout.legendLeft + (index % layout.legendColumns) * layout.legendCellWidth,
+      top: layout.legendTop + Math.floor(index / layout.legendColumns) * layout.legendCellHeight,
+      width: layout.legendCellWidth,
+      height: layout.legendCellHeight,
+    })),
+  };
+};
+
+// The former single-axis chart, for comparison in Preview Lab: ?dev=1&vitals=epic
+const showsEpicComparison = () => {
+  const params = new URLSearchParams(window.location.search);
+  return params.get("dev") === "1" && params.get("vitals") === "epic";
+};
+
+const COMPACT_QUERY = "(max-width: 480px)";
+const useCompactScreen = () => {
+  const [isCompact, setIsCompact] = useState(() => window.matchMedia(COMPACT_QUERY).matches);
+  useEffect(() => {
+    const query = window.matchMedia(COMPACT_QUERY);
+    const update = () => setIsCompact(query.matches);
+    update();
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
+  return isCompact;
+};
+
+const timepointGeometry = (layout: VitalsGraphicLayout, index: number) => {
+  const values = layout.model.timepoints.map((timepoint) => timepoint.value);
   const min = values.length > 0 ? Math.min(...values) : 0;
   const max = values.length > 0 ? Math.max(...values) : 1;
   const mapX = (value: number) => max <= min
@@ -51,18 +106,22 @@ const timepointGeometry = (model: EpicVitalsModel, index: number) => {
   const nextX = index < values.length - 1 ? mapX(values[index + 1]) : layout.plotRight;
   return {
     x,
-    left: index === 0 ? layout.plotLeft : (priorX + x) / 2,
-    right: index === values.length - 1 ? layout.plotRight : (x + nextX) / 2,
+    left: index === 0 ? layout.plotLeft - (layout.timeHitPad ?? 0) : (priorX + x) / 2,
+    right: index === values.length - 1 ? layout.plotRight + (layout.timeHitPad ?? 0) : (x + nextX) / 2,
   };
 };
 
-function EpicVitalsGraphic({
+function VitalsGraphic({
   visual,
   caption,
   onActivate,
-}: VitalsTrendInteractiveProps & { onActivate?: () => void }) {
-  const model = useMemo(() => buildEpicModel(visual), [visual]);
-  const svg = useMemo(() => renderVitalsTrendSvg(visual, { variant: "epic" }), [visual]);
+  size,
+}: VitalsTrendInteractiveProps & { onActivate?: () => void; size: VitalsPanelsSize }) {
+  const graphic = useMemo(
+    () => showsEpicComparison() ? epicGraphic(visual) : panelsGraphic(visual, size),
+    [visual, size],
+  );
+  const { model, svg } = graphic;
   const [interaction, setInteraction] = useState(EMPTY_VITALS_TREND_INTERACTION);
   const stageRef = useRef<HTMLDivElement | null>(null);
   const activeTimepoint = resolveActiveTimepoint(interaction);
@@ -80,7 +139,7 @@ function EpicVitalsGraphic({
     if (!stage) return;
     stage.querySelectorAll<SVGGElement>("[data-vital]").forEach((group) => {
       const vital = group.dataset.vital ?? "";
-      group.setAttribute("opacity", String(opacityForVital(vital, activeLegend, model.legend)));
+      group.setAttribute("opacity", String(opacityForVital(vital, activeLegend, graphic.legend.map(({ entry }) => entry))));
     });
     const guide = stage.querySelector<SVGLineElement>("[data-guide-line='true']");
     if (!guide) return;
@@ -88,15 +147,15 @@ function EpicVitalsGraphic({
       guide.setAttribute("opacity", "0");
       return;
     }
-    const { x } = timepointGeometry(model, activeTimepoint);
+    const { x } = timepointGeometry(graphic, activeTimepoint);
     guide.setAttribute("x1", String(x));
     guide.setAttribute("x2", String(x));
     guide.setAttribute("opacity", "1");
   });
 
-  const handleLegendEnter = (entry: EpicVitalsLegendEntry) =>
+  const handleLegendEnter = (entry: VitalsEmphasisTarget) =>
     dispatch({ type: "legend-enter", key: entry.key });
-  const handleLegendLeave = (entry: EpicVitalsLegendEntry) =>
+  const handleLegendLeave = (entry: VitalsEmphasisTarget) =>
     dispatch({ type: "legend-leave", key: entry.key });
 
   return (
@@ -111,11 +170,7 @@ function EpicVitalsGraphic({
             dangerouslySetInnerHTML={{ __html: svg }}
           />
           <div className="vitals-epic-controls" aria-label="Interactive vital trends controls">
-          {model.legend.map((entry, index) => {
-            const column = index % EPIC_VITALS_LAYOUT.legendColumns;
-            const row = Math.floor(index / EPIC_VITALS_LAYOUT.legendColumns);
-            const left = EPIC_VITALS_LAYOUT.legendLeft + column * EPIC_VITALS_LAYOUT.legendCellWidth;
-            const top = EPIC_VITALS_LAYOUT.legendTop + row * EPIC_VITALS_LAYOUT.legendCellHeight;
+          {graphic.legend.map(({ entry, left, top, width, height }) => {
             return (
               <button
                 className="vitals-epic-legend-button"
@@ -124,10 +179,10 @@ function EpicVitalsGraphic({
                 aria-label={`Emphasize ${entry.label} (${entry.unit})`}
                 aria-pressed={interaction.pinnedLegend === entry.key}
                 style={{
-                  left: percent(left, EPIC_VITALS_LAYOUT.width),
-                  top: percent(top, EPIC_VITALS_LAYOUT.height),
-                  width: percent(EPIC_VITALS_LAYOUT.legendCellWidth, EPIC_VITALS_LAYOUT.width),
-                  height: percent(EPIC_VITALS_LAYOUT.legendCellHeight, EPIC_VITALS_LAYOUT.height),
+                  left: percent(left, graphic.width),
+                  top: percent(top, graphic.height),
+                  width: percent(width, graphic.width),
+                  height: percent(height, graphic.height),
                 }}
                 onPointerEnter={(event) => { event.stopPropagation(); handleLegendEnter(entry); }}
                 onPointerLeave={(event) => { event.stopPropagation(); handleLegendLeave(entry); }}
@@ -149,7 +204,7 @@ function EpicVitalsGraphic({
             );
           })}
           {model.timepoints.map((timepoint) => {
-            const geometry = timepointGeometry(model, timepoint.index);
+            const geometry = timepointGeometry(graphic, timepoint.index);
             return (
               <button
                 className="vitals-epic-timepoint-button"
@@ -158,12 +213,12 @@ function EpicVitalsGraphic({
                 aria-label={`Show all vital signs at ${timepoint.label}`}
                 aria-pressed={interaction.pinnedTimepoint === timepoint.index}
                 style={{
-                  left: percent(geometry.left, EPIC_VITALS_LAYOUT.width),
-                  top: percent(EPIC_VITALS_LAYOUT.plotTop, EPIC_VITALS_LAYOUT.height),
-                  width: percent(geometry.right - geometry.left, EPIC_VITALS_LAYOUT.width),
+                  left: percent(geometry.left, graphic.width),
+                  top: percent(graphic.plotTop, graphic.height),
+                  width: percent(geometry.right - geometry.left, graphic.width),
                   height: percent(
-                    EPIC_VITALS_LAYOUT.plotBottom - EPIC_VITALS_LAYOUT.plotTop,
-                    EPIC_VITALS_LAYOUT.height,
+                    graphic.plotBottom - graphic.plotTop,
+                    graphic.height,
                   ),
                 }}
                 onPointerEnter={(event) => {
@@ -257,6 +312,7 @@ function EpicVitalsGraphic({
 
 export function VitalsTrendInteractiveStimulus({ visual, caption }: VitalsTrendInteractiveProps) {
   const [isOpen, setIsOpen] = useState(false);
+  const isCompact = useCompactScreen();
   const [placeholderHeight, setPlaceholderHeight] = useState(0);
   const shellRef = useRef<HTMLDivElement | null>(null);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
@@ -329,7 +385,7 @@ export function VitalsTrendInteractiveStimulus({ visual, caption }: VitalsTrendI
               <Maximize2 aria-hidden="true" />
               <span>Enlarge visual / <span lang="zh-Hans">放大图像</span></span>
             </button>
-            <EpicVitalsGraphic visual={visual} caption={caption} onActivate={openVisual} />
+            <VitalsGraphic visual={visual} caption={caption} onActivate={openVisual} size={isCompact ? "compact" : "regular"} />
           </>
         )}
       </div>
@@ -351,7 +407,7 @@ export function VitalsTrendInteractiveStimulus({ visual, caption }: VitalsTrendI
               </button>
             </header>
             <div className="visual-focus-body">
-              <EpicVitalsGraphic visual={visual} caption={caption} />
+              <VitalsGraphic visual={visual} caption={caption} size="regular" />
             </div>
           </div>
         </dialog>

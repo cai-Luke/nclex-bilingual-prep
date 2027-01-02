@@ -1,10 +1,15 @@
 import type { EpicVitalsLegendEntry } from "./index";
 
+/** A legend entry, or the pressure title, which emphasizes SBP, DBP and MAP together. */
+export type VitalsEmphasisTarget = Pick<EpicVitalsLegendEntry, "label" | "unit" | "vitals"> & {
+  key: EpicVitalsLegendEntry["key"] | "bp_family";
+};
+
 export type VitalsTrendInteractionState = {
   hoveredTimepoint: number | null;
   pinnedTimepoint: number | null;
-  hoveredLegend: EpicVitalsLegendEntry["key"] | null;
-  pinnedLegend: EpicVitalsLegendEntry["key"] | null;
+  hoveredLegend: VitalsEmphasisTarget["key"] | null;
+  pinnedLegend: VitalsEmphasisTarget["key"] | null;
 };
 
 export type VitalsTrendInteractionEvent =
@@ -12,9 +17,9 @@ export type VitalsTrendInteractionEvent =
   | { type: "timepoint-leave"; index: number }
   | { type: "timepoint-activate"; index: number }
   | { type: "timepoint-clear" }
-  | { type: "legend-enter"; key: EpicVitalsLegendEntry["key"] }
-  | { type: "legend-leave"; key: EpicVitalsLegendEntry["key"] }
-  | { type: "legend-activate"; key: EpicVitalsLegendEntry["key"] }
+  | { type: "legend-enter"; key: VitalsEmphasisTarget["key"] }
+  | { type: "legend-leave"; key: VitalsEmphasisTarget["key"] }
+  | { type: "legend-activate"; key: VitalsEmphasisTarget["key"] }
   | { type: "legend-clear" };
 
 export const EMPTY_VITALS_TREND_INTERACTION: VitalsTrendInteractionState = {
@@ -59,12 +64,12 @@ export const resolveActiveTimepoint = (state: VitalsTrendInteractionState): numb
 
 export const resolveActiveLegend = (
   state: VitalsTrendInteractionState,
-): EpicVitalsLegendEntry["key"] | null => state.hoveredLegend ?? state.pinnedLegend;
+): VitalsEmphasisTarget["key"] | null => state.hoveredLegend ?? state.pinnedLegend;
 
 export const opacityForVital = (
   vital: string,
-  activeLegend: EpicVitalsLegendEntry["key"] | null,
-  legend: EpicVitalsLegendEntry[],
+  activeLegend: VitalsEmphasisTarget["key"] | null,
+  legend: VitalsEmphasisTarget[],
 ): number => {
   if (activeLegend === null) return 1;
   const entry = legend.find((candidate) => candidate.key === activeLegend);

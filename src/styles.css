@@ -1249,6 +1249,11 @@ h4 {
   background: transparent;
 }
 
+/* Panel titles sit inside the full-height time columns, so they stay on top. */
+.vitals-epic-controls .vitals-epic-legend-button {
+  z-index: 2;
+}
+
 .vitals-epic-controls button:hover {
   border-color: rgba(37, 99, 235, 0.35);
   background: rgba(37, 99, 235, 0.05);

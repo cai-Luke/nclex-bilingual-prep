@@ -126,6 +126,7 @@ retains the recorded statuses of those entries.
 | P25 | P | ACTIVE | BINDING | Application: composite trend artifacts |
 | P25 | P | ACTIVE | BINDING | Amendment: unified single-axis vitals trend with retained flowsheet |
 | P25 | P | ACTIVE | BINDING | Application: reinstate the visible flowsheet beneath the unified chart |
+| P25 | P | ACTIVE | BINDING | Amendment: one vitals panel per family with fixed windows |
 | P26 | P | ACTIVE | BINDING | A disposition that suppresses a check must itself be checked |
 | P27 | P | ACTIVE | BINDING | An invariant softens only by naming its forcing incident |
 | P27 | P | ACTIVE | AUTHORIZING | Application: named-model restrictions are generation-scoped and requalified against their forcing incident |
@@ -164,7 +165,7 @@ retains the recorded statuses of those entries.
 | — | T | PARKED | ADVISORY | Exam-condition test and adaptive modes |
 | — | T | REVISIT | ADVISORY | Unresolved vital sanity bounds |
 
-**Declared total:** 73 entry blocks.
+**Declared total:** 74 entry blocks.
 
 ## 4. Governing principles
 
@@ -660,6 +661,23 @@ agreement with the ratified model. No further architect input is required.
 - **Status:** ACTIVE
 - **Force:** BINDING
 - **Date:** 2026-07-19
+- **Execution:** EXECUTED
+
+#### P25 — Amendment: one vitals panel per family with fixed windows
+
+By owner decision under `R7`, the learner `vitals_trend` chart draws one panel per vital family on a
+shared proportional time axis, each with its own labeled axis and a fixed plotting window that only
+widens, in place of the single zero-based numeric axis, which drew real temperature and oxygen
+saturation changes as nearly level lines. This amends only that axis rule in *Amendment: unified
+single-axis vitals trend with retained flowsheet*: the visible flowsheet, the per-timepoint readout,
+and the single-series adult-only reference band all stay, and a multi-series record still shows no
+band. The windows are plotting scales rather than normal ranges, no schema, bank-content, or
+clinical-range change follows, and the unified chart stays for Preview Lab comparison.
+
+- **Kind:** P
+- **Status:** ACTIVE
+- **Force:** BINDING
+- **Date:** 2027-01-01
 - **Execution:** EXECUTED
 
 ### P26 — A disposition that suppresses a check must itself be checked
