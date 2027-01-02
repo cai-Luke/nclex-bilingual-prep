@@ -7356,3 +7356,15 @@ The evidence packet was written before the review and still describes the batch 
 - Held for coordinated authoring (21 cases, reviewer's route): A6/A6b, A7+X3, A8, A10+X5+X14, A11, A12, A14+M1, A15, A17, A18, A20, A21, B1, B2+X6, P2+X8, P3+X9, P4, P6+X10, P7+X11, S3, M2+X12+X13. Not implemented.
 
 **Patches:** [hard-cases](scripts/patches/2027-01-01-fb01-case-giveaways-hard-cases.ts), [gpt](scripts/patches/2027-01-01-fb01-case-giveaways-gpt.ts), [gemini](scripts/patches/2027-01-01-fb01-case-giveaways-gemini.ts), [claude](scripts/patches/2027-01-01-fb01-case-giveaways-claude.ts). **Evidence:** `docs/evidence/MAINT-2027-01-01-FB01-CASE-GIVEAWAYS/`.
+
+**Review and release (recorded 2027-01-02 from project notes).** A fresh, separate, read-only Astra Pro review accepted PR #267 at its exact head `0e27bbf` against `e5fc810` (gate 53089370149). It reconciled 95 paths and 189 strings, found the hospice wording deviation equivalent, and compared 74,469 scoring results and 684 rendered views, including all 30 feedback paths. Luke approved the merge on 2027-01-01 at 05:00Z. It merged as `dec70ef` (Pages 53091703578). No extra audit credit was taken.
+
+## MAINT-2027-01-02-FB01-CASE-REWRITES-21: the 21 held case studies, rewritten
+
+**Date:** 2027-01-02. **Base:** `dec70ef94b18f5476906d748c10d38c18931ae64`. **Producer:** Claude wrote the English and Chinese, except most of the postpartum hemorrhage case, which is Astra Pro's A10/X5 wording. **Source of the holds:** `Project-Shrimp-Case-Review-e5fc810.md` (SHA-256 `a5f972256a8c7c7e51c1f513483eeba57d3a4c70dedbf18913409afa7a0d52f6`). **Authority:** Luke chose "Batch 7 now, rewrites alongside" on 2027-01-02. **Status:** draft. It needs an independent review that is neither Claude nor the author of the borrowed wording, the end of case batch 7, and Luke's merge approval.
+
+- Scope: 21 cases (A6/A6b, A7+X3, A8, A10+X5+X14, A11, A12, A14+M1, A15, A17, A18, A20, A21, B1, B2+X6, P2+X8, P3+X9, P4, P6+X10, P7+X11, S3, M2+X12+X13), 1,152 language strings in the hard-cases, gpt and claude banks.
+- Text only. Keys, points, IDs, item types, gates, visuals and order are unchanged. M1 and M2/X13 were settled by rewording so that the existing keys are fair.
+- One chart value changed for clinical accuracy: the pulmonary embolism case's preoperative BP is 130/80 instead of 138/82, because a 40 mmHg drop would itself meet the high-risk definition.
+
+**Patches:** [hard-cases](scripts/patches/2027-01-02-fb01-case-rewrites-21-hard-cases.ts), [gpt](scripts/patches/2027-01-02-fb01-case-rewrites-21-gpt.ts), [claude](scripts/patches/2027-01-02-fb01-case-rewrites-21-claude.ts). **Evidence:** `docs/evidence/MAINT-2027-01-02-FB01-CASE-REWRITES-21/`.
