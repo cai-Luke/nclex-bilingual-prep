@@ -7356,3 +7356,25 @@ The evidence packet was written before the review and still describes the batch 
 - Held for coordinated authoring (21 cases, reviewer's route): A6/A6b, A7+X3, A8, A10+X5+X14, A11, A12, A14+M1, A15, A17, A18, A20, A21, B1, B2+X6, P2+X8, P3+X9, P4, P6+X10, P7+X11, S3, M2+X12+X13. Not implemented.
 
 **Patches:** [hard-cases](scripts/patches/2027-01-01-fb01-case-giveaways-hard-cases.ts), [gpt](scripts/patches/2027-01-01-fb01-case-giveaways-gpt.ts), [gemini](scripts/patches/2027-01-01-fb01-case-giveaways-gemini.ts), [claude](scripts/patches/2027-01-01-fb01-case-giveaways-claude.ts). **Evidence:** `docs/evidence/MAINT-2027-01-01-FB01-CASE-GIVEAWAYS/`.
+
+## MAINT-2027-01-02-FB01-S32-TEXT: shard 32 independent reviewer wording (11 questions)
+
+**Date:** 2027-01-02. **Base:** `dec70ef94b18f5476906d748c10d38c18931ae64`. **Producer:** Astra Pro (independent, non-Claude) wrote the replacement text; Claude applied it mechanically. **Adjudication:** `Project-Shrimp-S32-Independent-Adjudication-604054b.md`. **Authority:** Luke chose "Yes, draft them all" on the December 27 picks (2027-01-01 22:24 ET). Draft only: needs a non-Claude exact-head review and Luke's merge clearance.
+
+| Question | Shard 32 pick | Change |
+|---|---|---|
+| gpt_2026_07_03_2114_t3_post_thyroidectomy_hypocalcemia_highlight_03 (Q2) | B1 | Chinese stem and s6 feedback |
+| vit_gpt_2026_07_02_t02_001 (Q12) | B3 | Chinese stem |
+| cap_gpt_2026_07_02_t03_003 (Q18) | B4 | glossary definition (Chinese) |
+| gemini_gap_bt_hepatic_encephalopathy_01 (Q37) | B5, C7 | stem adds alert and passed swallow screen; action a3 is now "Restrict dietary protein until the confusion resolves" (still wrong); rationale, feedback c2/a2/a3/a4, strategy |
+| gemini_b9_08 (Q15) | B6 | oxygen supports combustion but does not itself burn; 激励性肺量计 |
+| gemini_b7_02 (Q54) | B7 | burn time, no fluid given yet, prescribed formula and infusion window stated |
+| gpt_deepen_2026_06_23_bow_07 (Q56) | B8, C8 | "item rule" removed; lactulose by a safe route; parameter is stool frequency and consistency, no ammonia trend |
+| cap_05 (Q61) | B9, C9 | key option B no longer says the waveform rules out bronchospasm; rationale, feedback, strategy, meta |
+| gemini_c6_04 (Q31) | C1 | CDC N95 ensemble named; five corrected milestones, rationale, feedback, strategy |
+| gemini_d2_insulin_02 (Q52) | C4 | NovoLog named; D is 5 to 10 minutes after the injection |
+| gemini_d8_01 (Q39) | C5 | columns are pause versus proceed with specified precautions; rows, feedback, glossary |
+
+- Keys, IDs, order, types, maxima and accepted answers unchanged. One Claude-written metadata string: `cap_05` `meta.skill_signature`.
+
+**Patches:** [gemini](scripts/patches/maint-2027-01-02-fb01-s32-text-gemini.ts), [gpt](scripts/patches/maint-2027-01-02-fb01-s32-text-gpt.ts), [capnography](scripts/patches/maint-2027-01-02-fb01-s32-text-capnography.ts). **Evidence:** `docs/evidence/MAINT-2027-01-02-FB01-S32-TEXT/`.
