@@ -1,0 +1,118 @@
+// MAINT-2027-01-02-FB01-S32-TEXT · shard 32 reviewer wording (capnography-canonical)
+// Preconditions from dec70ef
+import { runPatch, setValue } from "../patch-raw";
+
+runPatch([
+  setValue({
+    id: "cap_05",
+    path: ["options", {"id": "B"}, "en"],
+    before: "The crisp rectangular waveform confirms an absence of severe lower airway bronchospasm.",
+    after: "The waveform lacks the marked expiratory upslope typical of severe airflow obstruction, but cannot exclude bronchospasm.",
+    note: "S32 Q61: independent reviewer wording",
+  }),
+  setValue({
+    id: "cap_05",
+    path: ["options", {"id": "B"}, "zh"],
+    before: "清晰的矩形波形证实不存在严重的下气道支气管痉挛。",
+    after: "波形未见严重气流受阻时典型的呼气相明显上斜，但仅凭该波形无法排除支气管痉挛。",
+    note: "S32 Q61: independent reviewer wording",
+  }),
+  setValue({
+    id: "cap_05",
+    path: ["rationale", "correct", "en"],
+    before: "The capnogram displays a 'normal' morphology (crisp upright waveform with a flat alveolar plateau), despite the patient's severe respiratory distress from pulmonary edema (indicated by orthopnea and pink frothy sputum). A crisp waveform means there is no significant bronchospasm. Asthma or COPD would cause a sloped 'shark-fin' waveform.",
+    after: "The steep upstroke and nearly level plateau do not show a typical obstructive pattern. Orthopnea and pink frothy sputum suggest pulmonary edema. Urgently assess oxygenation, breathing and possible coexisting airflow obstruction.",
+    note: "S32 Q61: independent reviewer wording",
+  }),
+  setValue({
+    id: "cap_05",
+    path: ["rationale", "correct", "zh"],
+    before: "尽管患者因肺水肿（以端坐呼吸和粉红色泡沫痰为标志）而出现严重的呼吸窘迫，但二氧化碳波形图显示了“正常”的形态（清晰直立的波形，带有平坦的肺泡平台）。清晰的波形意味着不存在明显的支气管痉挛。哮喘或慢性阻塞性肺疾病会导致倾斜的“鲨鱼鳍”波形。",
+    after: "波形上升陡峭，平台近乎水平，未呈现典型的气流受阻表现。端坐呼吸和粉红色泡沫痰提示肺水肿。应立即评估氧合、呼吸情况及是否合并气流受阻。",
+    note: "S32 Q61: independent reviewer wording",
+  }),
+  setValue({
+    id: "cap_05",
+    path: ["rationale", "byChoice", {"refId": "A"}, "en"],
+    before: "Asthma causes a sloped 'shark-fin' waveform, not a crisp rectangular one.",
+    after: "A sloping expiratory plateau can suggest obstruction. This tracing does not establish a severe asthma exacerbation.",
+    note: "S32 Q61: independent reviewer wording",
+  }),
+  setValue({
+    id: "cap_05",
+    path: ["rationale", "byChoice", {"refId": "A"}, "zh"],
+    before: "哮喘导致倾斜的“鲨鱼鳍”波形，而不是清晰的矩形波形。",
+    after: "呼气平台上斜可提示气流受阻。该波形不足以确定为重度哮喘急性发作。",
+    note: "S32 Q61: independent reviewer wording",
+  }),
+  setValue({
+    id: "cap_05",
+    path: ["rationale", "byChoice", {"refId": "B"}, "en"],
+    before: "A crisp, rectangular waveform signifies normal alveolar emptying and excludes severe bronchospasm.",
+    after: "The plateau is nearly level. Waveform shape alone cannot exclude bronchospasm.",
+    note: "S32 Q61: independent reviewer wording",
+  }),
+  setValue({
+    id: "cap_05",
+    path: ["rationale", "byChoice", {"refId": "B"}, "zh"],
+    before: "清晰的矩形波形标志着肺泡排空正常，排除了严重的支气管痉挛。",
+    after: "平台近乎水平。仅凭波形不能排除支气管痉挛。",
+    note: "S32 Q61: independent reviewer wording",
+  }),
+  setValue({
+    id: "cap_05",
+    path: ["rationale", "byChoice", {"refId": "C"}, "en"],
+    before: "Esophageal placement produces a flat trace (EtCO2 = 0).",
+    after: "No intubation is described. The repeated expiratory CO₂ waveforms do not suggest esophageal placement.",
+    note: "S32 Q61: independent reviewer wording",
+  }),
+  setValue({
+    id: "cap_05",
+    path: ["rationale", "byChoice", {"refId": "C"}, "zh"],
+    before: "食管内插管会产生平坦的轨迹（EtCO2 = 0）。",
+    after: "题干未提及气管插管。反复出现的呼气二氧化碳波形不提示导管位于食管内。",
+    note: "S32 Q61: independent reviewer wording",
+  }),
+  setValue({
+    id: "cap_05",
+    path: ["rationale", "byChoice", {"refId": "D"}, "en"],
+    before: "The stem indicates pulmonary edema. Hyperventilation would not cause pink frothy sputum.",
+    after: "Orthopnea and pink frothy sputum require urgent evaluation for pulmonary edema. The tracing does not establish hyperventilation syndrome.",
+    note: "S32 Q61: independent reviewer wording",
+  }),
+  setValue({
+    id: "cap_05",
+    path: ["rationale", "byChoice", {"refId": "D"}, "zh"],
+    before: "题干提示肺水肿。过度换气不会引起粉红色泡沫痰。",
+    after: "端坐呼吸和粉红色泡沫痰需要立即评估是否存在肺水肿。该波形不足以诊断过度换气综合征。",
+    note: "S32 Q61: independent reviewer wording",
+  }),
+  setValue({
+    id: "cap_05",
+    path: ["testTakingStrategy", "en"],
+    before: "Recognize that a normal rectangular capnogram rules out bronchospasm (like asthma). The patient's symptoms point to heart failure/pulmonary edema.",
+    after: "Describe the waveform first, then integrate it with the symptoms and bedside assessment.",
+    note: "S32 Q61: independent reviewer wording",
+  }),
+  setValue({
+    id: "cap_05",
+    path: ["testTakingStrategy", "zh"],
+    before: "认识到正常的矩形二氧化碳波形排除了支气管痉挛（如哮喘）。患者的症状指向心力衰竭/肺水肿。",
+    after: "先描述波形，再结合症状和床旁评估进行判断。",
+    note: "S32 Q61: independent reviewer wording",
+  }),
+  setValue({
+    id: "cap_05",
+    path: ["meta", "visual_justification"],
+    before: "The visual is required to confirm the absence of bronchospasm (crisp waveform vs shark-fin), distinguishing it from mixed obstructive/restrictive pathologies.",
+    after: "The tracing is needed to assess expiratory morphology. Its shape alone cannot exclude bronchospasm.",
+    note: "S32 Q61: reviewer metadata",
+  }),
+  setValue({
+    id: "cap_05",
+    path: ["meta", "skill_signature"],
+    before: "cap:normal/rule-out-bronchospasm",
+    after: "cap:normal/describe-expiratory-morphology",
+    note: "S32 Q61: signature follows the corrected claim",
+  }),
+]);
