@@ -1,0 +1,27 @@
+# Vital-sign trend charts: one panel per vital (U4)
+
+Luke approved this design on 2027-01-01: one panel per vital family, fixed ranges, labeled axes. Base `dec70ef94b18f5476906d748c10d38c18931ae64`. Producer: Claude. Display code only. No question, answer key, score or stored data changes.
+
+**This replaces an earlier choice.** `PROJECT-HISTORY.md` records that in July a real-user comparison picked the single unified chart. Finder runs later showed that its one shared axis flattens temperature and SpO₂, so a rise from 37 to 40.8 °C looks almost level.
+
+## What changes
+- Learners see stacked panels that share one time axis: HR, BP with MAP, RR, SpO₂, temperature. Only the vitals in the question appear.
+- Fixed ranges: HR 40 to 160, BP 40 to 200, RR 0 to 40, SpO₂ 80 to 100, temperature 35 to 41 °C or 95 to 106 °F. If a value falls outside, that panel grows by whole steps and nothing is clipped. Of the 29 charts in the live set, only `vit_05` (HR 38) needs that.
+- Narrow screens get a layout drawn for 360 px. Enlarge uses the 600 px layout.
+- The hover, tap and keyboard readout, vital focus, value table and spoken description keep working as before.
+- The older charts remain in the code, and their parity baselines are unchanged. The unified chart can be seen in Preview Lab with `?dev=1&vitals=epic`.
+
+## Pictures
+- [All vitals](all-seven-vitals.png) · [Rising temperature](rising-temperature-vit_10.png) · [Falling SpO₂](falling-spo2-vit_09.png) · [BP and HR](bp-and-hr-vit_01.png) · [Child](child-temperature-hr-vit_08.png) · [Phone](phone.png)
+
+## For the reviewer
+- Are the fixed ranges clinically sensible, and does any panel make a normal change look alarming or hide an important one? SpO₂ starts at 80, so a small fall looks larger than it did.
+- One set of ranges serves adults and children. Is that fair for the child records?
+- Does any panel give away an answer that the table alone would not?
+- Chart labels are English in every language mode, as before.
+
+## Checks
+- `scripts/tests/vitals-trend.ts`: axis ranges, widening, point positions and a snapshot of every live record.
+- `scripts/tests/vitals-panels-browser.mjs`: 6 records at 1280, 390 and 320 px. No overlapping or cut-off labels, no sideways page scroll, readout equals the table, every panel title can be clicked, enlarged chart keeps full width, no page errors.
+- Looked at by eye: Large text at 390 px and the print layout for the all-vitals record.
+- Not tested: a physical phone, or a screen reader.

@@ -1,0 +1,240 @@
+import { escapeXml } from "../../primitives/escapeXml";
+import { fmt, fmtNum } from "../../primitives/graphPaper";
+import { buildEpicModel, colorForStyleRole, type EpicVitalsLegendEntry, type EpicVitalsModel } from "./index";
+import type { VitalKey, VitalsTrendSpec } from "./types";
+
+/**
+ * Learner presentation for `vitals_trend`: one stacked panel per vital family,
+ * one labeled axis per panel, one shared time axis.
+ *
+ * Each panel starts from a fixed clinical window and only widens, in whole
+ * steps, to hold a value or reference band outside it. It never narrows to fit
+ * the data, so a stable vital sign looks stable.
+ */
+export type VitalsFamily = "hr" | "bp" | "rr" | "spo2" | "temp";
+
+type FamilyDef = {
+  vitals: readonly VitalKey[];
+  plotHeight: number;
+  window: { min: number; max: number };
+  /** Widening step, and the base tick interval. */
+  step: number;
+  /** Ticks fall on `anchor` plus whole multiples of the tick interval. */
+  anchor: number;
+  /** Limits that no reading can pass. */
+  floor: number;
+  ceiling?: number;
+};
+
+export const VITALS_FAMILY_ORDER: readonly VitalsFamily[] = ["hr", "bp", "rr", "spo2", "temp"];
+
+export const familyDef = (family: VitalsFamily, tempUnit?: "C" | "F"): FamilyDef => {
+  switch (family) {
+    case "hr":
+      return { vitals: ["hr"], plotHeight: 104, window: { min: 40, max: 160 }, step: 20, anchor: 40, floor: 0 };
+    case "bp":
+      return { vitals: ["sbp", "dbp", "map"], plotHeight: 150, window: { min: 40, max: 200 }, step: 20, anchor: 40, floor: 0 };
+    case "rr":
+      return { vitals: ["rr"], plotHeight: 88, window: { min: 0, max: 40 }, step: 10, anchor: 0, floor: 0 };
+    case "spo2":
+      return { vitals: ["spo2"], plotHeight: 88, window: { min: 80, max: 100 }, step: 5, anchor: 80, floor: 0, ceiling: 100 };
+    case "temp":
+      return tempUnit === "F"
+        ? { vitals: ["temp"], plotHeight: 104, window: { min: 95, max: 106 }, step: 1, anchor: 96, floor: 0 }
+        : { vitals: ["temp"], plotHeight: 104, window: { min: 35, max: 41 }, step: 1, anchor: 35, floor: 0 };
+  }
+};
+
+const MIN_TICK_GAP = 14;
+
+export const familyAxis = (def: FamilyDef, values: number[]): { min: number; max: number; ticks: number[] } => {
+  let { min, max } = def.window;
+  const low = Math.min(min, ...values);
+  const high = Math.max(max, ...values);
+  while (min > low) min = Math.max(def.floor, min - def.step);
+  while (max < high) max = def.ceiling === undefined ? max + def.step : Math.min(def.ceiling, max + def.step);
+  let interval = def.step;
+  while ((interval / (max - min)) * def.plotHeight < MIN_TICK_GAP) interval *= 2;
+  const ticks: number[] = [];
+  for (let tick = def.anchor + Math.ceil((min - def.anchor) / interval) * interval; tick <= max; tick += interval) {
+    ticks.push(tick);
+  }
+  return { min, max, ticks };
+};
+
+export type VitalsPanelLegendBox = {
+  entry: EpicVitalsLegendEntry;
+  left: number;
+  top: number;
+  width: number;
+  height: number;
+};
+
+export type VitalsPanelModel = {
+  family: VitalsFamily;
+  title: string;
+  axis: { min: number; max: number; ticks: number[] };
+  plotTop: number;
+  plotBottom: number;
+  headerTop: number;
+  legend: VitalsPanelLegendBox[];
+  series: EpicVitalsModel["series"];
+  referenceBand?: { low: number; high: number };
+};
+
+export type VitalsPanelsModel = {
+  model: EpicVitalsModel;
+  width: number;
+  height: number;
+  plotLeft: number;
+  plotRight: number;
+  plotTop: number;
+  plotBottom: number;
+  panels: VitalsPanelModel[];
+};
+
+export type VitalsPanelsSize = "regular" | "compact";
+
+const SIZES = {
+  regular: { width: 600, plotLeft: 60, plotRight: 570, titleLeft: 60, groupLeft: 156 },
+  compact: { width: 360, plotLeft: 42, plotRight: 344, titleLeft: 42, groupLeft: 124 },
+} as const;
+const HEADER_HEIGHT = 26;
+const PANEL_GAP = 12;
+const TOP_PAD = 4;
+const TIME_AXIS_HEIGHT = 44;
+
+export const buildVitalsPanelsModel = (
+  spec: VitalsTrendSpec,
+  size: VitalsPanelsSize = "regular",
+): VitalsPanelsModel => {
+  const model = buildEpicModel(spec);
+  const layout = SIZES[size];
+  const panels: VitalsPanelModel[] = [];
+  let y = TOP_PAD;
+  for (const family of VITALS_FAMILY_ORDER) {
+    const def = familyDef(family, spec.tempUnit);
+    const series = model.series.filter((entry) => def.vitals.includes(entry.vital));
+    if (series.length === 0) continue;
+    // buildEpicModel allows a band only for an adult record with one series.
+    const referenceBand = model.referenceBand;
+    const axis = familyAxis(def, [
+      ...series.flatMap((entry) => entry.points.map((point) => point.value)),
+      ...(referenceBand ? [referenceBand.low, referenceBand.high] : []),
+    ]);
+    const entries = model.legend.filter((entry) => entry.vitals.some((vital) => def.vitals.includes(vital)));
+    const title = family === "bp"
+      ? "BP (mmHg)"
+      : `${entries[0].label} (${entries[0].unit})`;
+    let left: number = family === "bp" ? layout.groupLeft : layout.titleLeft;
+    const legend = entries.map((entry) => {
+      const width = family !== "bp" ? 176 : entry.vitals.length === 2 ? 124 : 72;
+      const box = { entry, left: left - 4, top: y, width, height: HEADER_HEIGHT - 4 };
+      left += width + 4;
+      return box;
+    });
+    const plotTop = y + HEADER_HEIGHT;
+    const plotBottom = plotTop + def.plotHeight;
+    panels.push({ family, title, axis, plotTop, plotBottom, headerTop: y, legend, series, ...(referenceBand ? { referenceBand } : {}) });
+    y = plotBottom + PANEL_GAP;
+  }
+  const plotTop = panels[0]?.plotTop ?? TOP_PAD;
+  const plotBottom = panels[panels.length - 1]?.plotBottom ?? TOP_PAD;
+  return {
+    model,
+    width: layout.width,
+    height: plotBottom + TIME_AXIS_HEIGHT,
+    plotLeft: layout.plotLeft,
+    plotRight: layout.plotRight,
+    plotTop,
+    plotBottom,
+    panels,
+  };
+};
+
+export const panelY = (panel: VitalsPanelModel, value: number): number =>
+  panel.plotBottom - ((value - panel.axis.min) / (panel.axis.max - panel.axis.min)) * (panel.plotBottom - panel.plotTop);
+
+const text = (x: number, y: number, body: string, attributes: string): string =>
+  `<text x="${fmt(x)}" y="${fmt(y)}" font-family="sans-serif" ${attributes}>${escapeXml(body)}</text>`;
+
+const marker = (x: number, y: number, color: string, dashed: boolean): string =>
+  `<line x1="${fmt(x)}" y1="${fmt(y)}" x2="${fmt(x + 18)}" y2="${fmt(y)}" stroke="${color}" stroke-width="2.5"${dashed ? ` stroke-dasharray="6 4"` : ""}/>` +
+  // A point marker would hide the gaps that tell the dashed line apart.
+  (dashed ? "" : `<circle cx="${fmt(x + 9)}" cy="${fmt(y)}" r="3" fill="#ffffff" stroke="${color}" stroke-width="2"/>`);
+
+export const renderVitalsPanelsSvg = (spec: VitalsTrendSpec, size: VitalsPanelsSize = "regular"): string => {
+  const layout = buildVitalsPanelsModel(spec, size);
+  const { model, plotLeft, plotRight } = layout;
+  const times = model.timepoints.map((point) => point.value);
+  const first = times[0] ?? 0;
+  const span = (times[times.length - 1] ?? first) - first;
+  const mapX = (value: number) => span <= 0
+    ? (plotLeft + plotRight) / 2
+    : plotLeft + ((value - first) / span) * (plotRight - plotLeft);
+  const out: string[] = [];
+
+  for (const panel of layout.panels) {
+    const body: string[] = [];
+    if (panel.referenceBand) {
+      const top = panelY(panel, panel.referenceBand.high);
+      const bottom = panelY(panel, panel.referenceBand.low);
+      body.push(`<rect x="${fmt(plotLeft)}" y="${fmt(top)}" width="${fmt(plotRight - plotLeft)}" height="${fmt(bottom - top)}" fill="#f1f5f9" data-reference-band="true"/>`);
+    }
+    for (const tick of panel.axis.ticks) {
+      const y = panelY(panel, tick);
+      body.push(`<line x1="${fmt(plotLeft)}" y1="${fmt(y)}" x2="${fmt(plotRight)}" y2="${fmt(y)}" stroke="#e2e8f0" stroke-width="1"/>`);
+      body.push(text(plotLeft - 7, y + 4, fmtNum(tick), `font-size="11" fill="#475569" text-anchor="end"`));
+    }
+    for (const time of times) {
+      const x = mapX(time);
+      body.push(`<line x1="${fmt(x)}" y1="${fmt(panel.plotTop)}" x2="${fmt(x)}" y2="${fmt(panel.plotBottom)}" stroke="#e2e8f0" stroke-width="1"/>`);
+    }
+    body.push(`<path d="M${fmt(plotLeft)} ${fmt(panel.plotTop)}V${fmt(panel.plotBottom)}H${fmt(plotRight)}" fill="none" stroke="#94a3b8" stroke-width="1.5"/>`);
+
+    const headerY = panel.headerTop + 15;
+    const titleStyle = `font-size="13" font-weight="600" fill="#1e293b"`;
+    if (panel.family === "bp") body.push(text(SIZES[size].titleLeft, headerY, panel.title, titleStyle));
+    for (const { entry, left } of panel.legend) {
+      const color = colorForStyleRole(entry.colorRole);
+      const x = left + 4;
+      const parts: string[] = [];
+      if (panel.family !== "bp") {
+        parts.push(marker(x, headerY - 4, color, false), text(x + 24, headerY, panel.title, titleStyle));
+      } else {
+        entry.vitals.forEach((vital, index) => {
+          const offset = x + index * 60;
+          parts.push(
+            marker(offset, headerY - 4, color, vital === "dbp"),
+            text(offset + 23, headerY, vital.toUpperCase(), `font-size="12" fill="#334155"`),
+          );
+        });
+      }
+      body.push(`<g class="vitals-panels-legend-entry" data-legend="${entry.key}">${parts.join("")}</g>`);
+    }
+    for (const series of panel.series) {
+      const color = colorForStyleRole(series.colorRole);
+      const points = series.points.map((point) => ({ x: mapX(times[point.timeIndex]), y: panelY(panel, point.value) }));
+      body.push(
+        `<g class="vitals-panels-series" data-vital="${series.vital}">` +
+        `<polyline points="${points.map((point) => `${fmt(point.x)},${fmt(point.y)}`).join(" ")}" fill="none" stroke="${color}" stroke-width="2.5"${series.dashed ? ` stroke-dasharray="6 4"` : ""} stroke-linecap="round" stroke-linejoin="round"/>` +
+        points.map((point) => `<circle cx="${fmt(point.x)}" cy="${fmt(point.y)}" r="3.5" fill="#ffffff" stroke="${color}" stroke-width="2"/>`).join("") +
+        `</g>`,
+      );
+    }
+    out.push(`<g data-vitals-family="${panel.family}" data-axis-min="${panel.axis.min}" data-axis-max="${panel.axis.max}">\n${body.join("\n")}\n</g>`);
+  }
+
+  for (const time of times) {
+    out.push(text(mapX(time), layout.plotBottom + 16, fmtNum(time), `font-size="12" fill="#475569" text-anchor="middle"`));
+  }
+  out.push(text((plotLeft + plotRight) / 2, layout.height - 8, model.timeUnit === "min" ? "Time (Minutes)" : "Time (Hours)", `font-size="13" font-weight="500" fill="#334155" text-anchor="middle"`));
+  out.push(`<line x1="0" y1="${fmt(layout.plotTop)}" x2="0" y2="${fmt(layout.plotBottom)}" stroke="#475569" stroke-width="1.5" stroke-dasharray="4 3" opacity="0" data-guide-line="true"/>`);
+
+  const label = `Vital signs trend: ${layout.panels.map((panel) => panel.title).join(", ")}`;
+  return [
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${layout.width} ${fmt(layout.height)}" role="img" aria-label="${escapeXml(label)}" data-kind="vitals_trend" data-variant="panels">`,
+    ...out,
+    `</svg>`,
+  ].join("\n");
+};

@@ -288,7 +288,7 @@ export const EPIC_VITALS_LAYOUT = {
   legendColumns: 3,
 } as const;
 
-const colorForStyleRole = (role?: string): string => {
+export const colorForStyleRole = (role?: string): string => {
   switch (role) {
     case "red": return "#ef4444";
     case "blue": return "#3b82f6";

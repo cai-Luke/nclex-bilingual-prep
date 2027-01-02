@@ -16,6 +16,14 @@ import {
   resolveActiveTimepoint,
   transitionVitalsTrendInteraction,
 } from "../../src/visuals/kinds/vitals_trend/interaction";
+import {
+  buildVitalsPanelsModel,
+  familyAxis,
+  familyDef,
+  panelY,
+  renderVitalsPanelsSvg,
+  VITALS_FAMILY_ORDER,
+} from "../../src/visuals/kinds/vitals_trend/panels";
 import { renderLineChart } from "../../src/visuals/primitives/lineChart";
 import type { VitalsTrendSpec } from "../../src/visuals/kinds/vitals_trend/types";
 import { loadPromotedVisualRecords } from "../promoted-visual-parity";
@@ -578,5 +586,66 @@ assert(
   JSON.stringify(committedEpicSnapshot.records) === JSON.stringify(epicSnapshotRecords),
   "Epic snapshot must match byte-sorted promoted IDs and SVG hashes",
 );
+
+// --- Learner panels: one family and one unit per axis, fixed windows -------
+const FIXED_WINDOWS = { hr: [40, 160], bp: [40, 200], rr: [0, 40], spo2: [80, 100], temp: [35, 41] } as const;
+for (const family of VITALS_FAMILY_ORDER) {
+  const axis = familyAxis(familyDef(family, "C"), []);
+  assert(JSON.stringify([axis.min, axis.max]) === JSON.stringify(FIXED_WINDOWS[family]), `${family} must start from its fixed window`);
+}
+const fahrenheitAxis = familyAxis(familyDef("temp", "F"), [98.6]);
+assert(fahrenheitAxis.min === 95 && fahrenheitAxis.max === 106, "Fahrenheit must start from 95–106");
+assert(JSON.stringify(fahrenheitAxis.ticks) === "[96,98,100,102,104,106]", "Fahrenheit ticks must stay readable and even");
+const widenedHr = familyAxis(familyDef("hr"), [39, 161]);
+assert(widenedHr.min === 20 && widenedHr.max === 180, "HR must widen by whole steps on both sides");
+assert(familyAxis(familyDef("spo2"), [79]).min === 75 && familyAxis(familyDef("spo2"), [79]).max === 100, "SpO₂ must widen down only and never pass 100");
+assert(familyAxis(familyDef("bp"), [10]).min === 0, "pressure must not widen below zero");
+assert(familyAxis(familyDef("hr"), [80, 82]).max - familyAxis(familyDef("hr"), [80, 82]).min === 120, "a window must never narrow to fit stable data");
+
+const fullPanels = buildVitalsPanelsModel(fullSeven);
+assert(fullPanels.panels.map((panel) => panel.family).join() === "hr,bp,rr,spo2,temp", "all five families must stack in a fixed order");
+assert(fullPanels.panels.map((panel) => panel.title).join("|") === "HR (bpm)|BP (mmHg)|RR (/min)|SpO₂ (%)|Temperature (°C)", "each panel title must name the vital and its unit");
+assert(fullPanels.panels.every((panel) => panel.referenceBand === undefined), "multi-series records must not gain reference bands");
+const stableTemp = fullPanels.panels.find((panel) => panel.family === "temp")!;
+assert(Math.abs(panelY(stableTemp, 37.2) - panelY(stableTemp, 37.05)) < 4, "a stable temperature must look stable");
+const bandPanel = buildVitalsPanelsModel({ kind: "vitals_trend", timepointsHr: [0, 1], series: [{ vital: "hr", values: [80, 90] }] }).panels[0];
+assert(JSON.stringify(bandPanel.referenceBand) === JSON.stringify({ low: 60, high: 100 }), "one-series adult record must keep its band");
+assert(
+  buildVitalsPanelsModel({ kind: "vitals_trend", population: "peds_child", timepointsHr: [0, 1], series: [{ vital: "hr", values: [110, 105] }] }).panels[0].referenceBand === undefined,
+  "pediatric record must not show the adult band",
+);
+
+const panelsSnapshotRecords = promotedVitals.map((record) => {
+  const visual = record.ref.visual as VitalsTrendSpec;
+  for (const size of ["regular", "compact"] as const) {
+    const layout = buildVitalsPanelsModel(visual, size);
+    assert(layout.panels.flatMap((panel) => panel.series).length === visual.series.length, `${record.parityId} must draw every series once`);
+    for (const panel of layout.panels) {
+      assert(new Set(panel.series.map((series) => series.unit)).size === 1, `${record.parityId} ${panel.family} axis must carry one unit`);
+      for (const series of panel.series) {
+        const source = visual.series.find((entry) => entry.vital === series.vital)!;
+        assert(JSON.stringify(series.points.map((point) => point.value)) === JSON.stringify(source.values), `${record.parityId} ${series.vital} must plot source values`);
+        assert(series.points.every(({ value }) => value >= panel.axis.min && value <= panel.axis.max), `${record.parityId} ${series.vital} must stay inside its window`);
+      }
+      assert(
+        panel.legend.every((box) => box.left >= 0 && box.left + box.width <= layout.width),
+        `${record.parityId} ${panel.family} legend targets must stay inside the ${size} chart`,
+      );
+    }
+    assert(renderVitalsPanelsSvg(visual, size) === renderVitalsPanelsSvg(visual, size), `${record.parityId} ${size} panels must be deterministic`);
+  }
+  return {
+    parityId: record.parityId,
+    svgHash: sha256(renderVitalsPanelsSvg(visual)),
+    compactSvgHash: sha256(renderVitalsPanelsSvg(visual, "compact")),
+  };
+});
+const committedPanelsSnapshot = JSON.parse(
+  await readFile("scripts/tests/__snapshots__/vitals-trend-panels.json", "utf8"),
+) as { kind: string; variant: string; records: typeof panelsSnapshotRecords };
+assert(committedPanelsSnapshot.kind === "vitals_trend" && committedPanelsSnapshot.variant === "panels", "panels snapshot header must be exact");
+if (JSON.stringify(committedPanelsSnapshot.records) !== JSON.stringify(panelsSnapshotRecords)) {
+  throw new Error(`panels snapshot must match promoted IDs and SVG hashes; rendered now:\n${JSON.stringify(panelsSnapshotRecords, null, 2)}`);
+}
 
 console.log("vitals-trend tests passed");
