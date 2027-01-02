@@ -1,7 +1,7 @@
 {
   "meta": {
     "schemaVersion": "2.1",
-    "count": 98,
+    "count": 100,
     "exam": "NCLEX-RN",
     "topic": "assorted NCLEX-RN Claude canonical bank",
     "category": "mixed",
@@ -22170,6 +22170,206 @@
           "defZh": "事先充满液体并排出空气的输液管路。"
         }
       ]
+    },
+    {
+      "id": "inj_claude_2027_01_02_heparin_placement_01",
+      "itemType": "multiple_choice",
+      "category": "Pharmacological and Parenteral Therapies",
+      "topic": "Medication Safety & Admin",
+      "difficulty": "medium",
+      "ngnSkill": "take_action",
+      "stem": {
+        "en": "An adult in the hospital is prescribed heparin 5,000 units every 8 hours to prevent venous thromboembolism. The diagram shows the needle position the nurse plans to use in the abdomen. What should the nurse do?",
+        "zh": "一名住院成人的医嘱为每 8 小时注射肝素 5,000 单位，以预防静脉血栓栓塞。下图显示护士计划在腹部采用的针头位置。护士应如何处理？"
+      },
+      "visual": {
+        "kind": "injection_site",
+        "route": "subcutaneous",
+        "caption": {
+          "en": "Diagram of a needle and its planned position in a cross-section of the skin.",
+          "zh": "皮肤横截面示意图，显示针头的计划位置。"
+        }
+      },
+      "options": [
+        {
+          "id": "C",
+          "en": "Use a 90-degree angle and a needle long enough for the tip to reach muscle.",
+          "zh": "以 90 度角进针，并选用足够长的针头，使针尖到达肌肉。"
+        },
+        {
+          "id": "A",
+          "en": "Give the injection as planned because the tip will rest in the correct tissue.",
+          "zh": "按计划注射，因为针尖所在的组织层正确。"
+        },
+        {
+          "id": "D",
+          "en": "Redirect the needle so that the tip will enter a vein.",
+          "zh": "调整进针方向，使针尖进入静脉。"
+        },
+        {
+          "id": "B",
+          "en": "Use a shallower angle so that the tip will rest in the dermis.",
+          "zh": "减小进针角度，使针尖停留在真皮内。"
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "rationale": {
+        "correct": {
+          "en": "Heparin for prevention is given by deep subcutaneous injection, commonly into abdominal fat. The diagram shows the tip in the subcutaneous tissue, above the muscle, so the plan is correct. Heparin is not given intramuscularly because it can cause a hematoma.",
+          "zh": "预防用肝素应深部皮下注射，常用部位为腹部脂肪层。图中针尖位于肌肉上方的皮下组织，因此计划正确。肝素不应肌内注射，因为可能引起血肿。"
+        },
+        "byChoice": [
+          {
+            "refId": "D",
+            "en": "Some heparin doses are given intravenously, but this preventive dose is injected into subcutaneous fat.",
+            "zh": "某些情况下肝素经静脉给药，但本次预防剂量应注入皮下脂肪。"
+          },
+          {
+            "refId": "B",
+            "en": "The dermis is too shallow. Preventive heparin goes into the deeper fat layer.",
+            "zh": "真皮层过浅。预防用肝素应注入更深的脂肪层。"
+          },
+          {
+            "refId": "C",
+            "en": "Reaching muscle would increase the risk of a hematoma.",
+            "zh": "针尖到达肌肉会增加血肿风险。"
+          },
+          {
+            "refId": "A",
+            "en": "The tip rests in subcutaneous fat, which is the correct tissue for this dose.",
+            "zh": "针尖位于皮下脂肪内，这正是本次用药应到达的组织。"
+          }
+        ]
+      },
+      "testTakingStrategy": {
+        "en": "Decide which tissue the drug needs, then check where the tip rests in the diagram.",
+        "zh": "先确定该药物应注入哪一层组织，再查看图中针尖的位置。"
+      },
+      "glossary": [
+        {
+          "termEn": "Subcutaneous tissue",
+          "termZh": "皮下组织",
+          "defZh": "位于真皮下方、肌肉上方的脂肪和结缔组织层。"
+        },
+        {
+          "termEn": "Hematoma",
+          "termZh": "血肿",
+          "defZh": "血液在血管外的组织内积聚形成的肿块。"
+        }
+      ],
+      "meta": {
+        "visual_justification": "The stem does not say which tissue the tip reaches. The learner must read it from the diagram and match it to the drug. With an intramuscular diagram the keyed answer would change.",
+        "tier": "strictest",
+        "source": "FDA heparin sodium injection label, sections 2.1 and 2.7 (DailyMed).",
+        "skill_signature": "inj:match-drug-to-placement/heparin-subcutaneous",
+        "expected": {
+          "route": "subcutaneous",
+          "target": "subcutaneous",
+          "vesselEntry": false
+        }
+      }
+    },
+    {
+      "id": "inj_claude_2027_01_02_hepatitis_b_placement_02",
+      "itemType": "multiple_choice",
+      "category": "Pharmacological and Parenteral Therapies",
+      "topic": "Medication Safety & Admin",
+      "difficulty": "medium",
+      "ngnSkill": "take_action",
+      "stem": {
+        "en": "An adult is due for a dose of hepatitis B vaccine. The diagram shows the needle position the nurse plans to use over the deltoid. What should the nurse do?",
+        "zh": "一名成人需接种一剂乙型肝炎疫苗。下图显示护士计划在三角肌部位采用的针头位置。护士应如何处理？"
+      },
+      "visual": {
+        "kind": "injection_site",
+        "route": "subcutaneous",
+        "caption": {
+          "en": "Diagram of a needle and its planned position in a cross-section of the skin.",
+          "zh": "皮肤横截面示意图，显示针头的计划位置。"
+        }
+      },
+      "options": [
+        {
+          "id": "C",
+          "en": "Use a 90-degree angle and a needle long enough for the tip to reach muscle.",
+          "zh": "以 90 度角进针，并选用足够长的针头，使针尖到达肌肉。"
+        },
+        {
+          "id": "B",
+          "en": "Use a shallower angle so that the tip will rest in the dermis.",
+          "zh": "减小进针角度，使针尖停留在真皮内。"
+        },
+        {
+          "id": "A",
+          "en": "Give the injection as planned because the tip will rest in the correct tissue.",
+          "zh": "按计划注射，因为针尖所在的组织层正确。"
+        },
+        {
+          "id": "D",
+          "en": "Redirect the needle so that the tip will enter a vein.",
+          "zh": "调整进针方向，使针尖进入静脉。"
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "rationale": {
+        "correct": {
+          "en": "Hepatitis B vaccine is given to adults by intramuscular injection. The diagram shows the tip stopping in subcutaneous tissue, above the muscle. Use a 90-degree angle and choose a needle length that suits the client's size, so that the vaccine reaches the deltoid muscle. A dose given by another route does not count and should be repeated.",
+          "zh": "成人乙型肝炎疫苗应肌内注射。图中针尖停留在肌肉上方的皮下组织。应以 90 度角进针，并根据患者体型选择合适的针头长度，使疫苗进入三角肌。经其他途径接种的剂次无效，需要补种。"
+        },
+        "byChoice": [
+          {
+            "refId": "D",
+            "en": "Hepatitis B vaccine is never given intravenously.",
+            "zh": "乙型肝炎疫苗不得静脉注射。"
+          },
+          {
+            "refId": "B",
+            "en": "The dermis is even farther from the muscle.",
+            "zh": "真皮层离肌肉更远。"
+          },
+          {
+            "refId": "C",
+            "en": "This placement delivers the vaccine into the deltoid muscle.",
+            "zh": "这样可将疫苗注入三角肌。"
+          },
+          {
+            "refId": "A",
+            "en": "The tip stops in subcutaneous fat. This vaccine must reach muscle.",
+            "zh": "针尖停留在皮下脂肪内，而该疫苗必须进入肌肉。"
+          }
+        ]
+      },
+      "testTakingStrategy": {
+        "en": "Decide which tissue the drug needs, then check where the tip rests in the diagram.",
+        "zh": "先确定该药物应注入哪一层组织，再查看图中针尖的位置。"
+      },
+      "glossary": [
+        {
+          "termEn": "Subcutaneous tissue",
+          "termZh": "皮下组织",
+          "defZh": "位于真皮下方、肌肉上方的脂肪和结缔组织层。"
+        },
+        {
+          "termEn": "Deltoid muscle",
+          "termZh": "三角肌",
+          "defZh": "覆盖肩部外侧的肌肉，是成人疫苗肌内注射的常用部位。"
+        }
+      ],
+      "meta": {
+        "visual_justification": "The stem does not say which tissue the tip reaches. The learner must read it from the diagram and match it to the drug. With an intramuscular diagram the nurse would proceed as planned.",
+        "tier": "strictest",
+        "source": "CDC General Best Practice Guidelines for Immunization, Vaccine Administration.",
+        "skill_signature": "inj:match-drug-to-placement/hepatitis-b-intramuscular",
+        "expected": {
+          "route": "subcutaneous",
+          "target": "subcutaneous",
+          "vesselEntry": false
+        }
+      }
     }
   ]
 }

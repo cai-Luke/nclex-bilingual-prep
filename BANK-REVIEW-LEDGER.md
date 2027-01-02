@@ -7356,3 +7356,14 @@ The evidence packet was written before the review and still describes the batch 
 - Held for coordinated authoring (21 cases, reviewer's route): A6/A6b, A7+X3, A8, A10+X5+X14, A11, A12, A14+M1, A15, A17, A18, A20, A21, B1, B2+X6, P2+X8, P3+X9, P4, P6+X10, P7+X11, S3, M2+X12+X13. Not implemented.
 
 **Patches:** [hard-cases](scripts/patches/2027-01-01-fb01-case-giveaways-hard-cases.ts), [gpt](scripts/patches/2027-01-01-fb01-case-giveaways-gpt.ts), [gemini](scripts/patches/2027-01-01-fb01-case-giveaways-gemini.ts), [claude](scripts/patches/2027-01-01-fb01-case-giveaways-claude.ts). **Evidence:** `docs/evidence/MAINT-2027-01-01-FB01-CASE-GIVEAWAYS/`.
+
+## MAINT-2027-01-02-FB01-INJECTION-DRUG-ROUTE: two drug-and-route injection questions replace two label-the-picture questions
+
+**Date:** 2027-01-02. **Base:** `dec70ef94b18f5476906d748c10d38c18931ae64`. **Producer:** Claude (all wording new). **Authority:** Luke chose "Yes, draft them all" on the December 27 picks (2027-01-01 22:24 ET). Draft only: needs a non-Claude exact-head review and Luke's merge clearance.
+
+- Retires `gpt_injection_smoke_2026_06_15_mc_subcutaneous_02` and `gpt_injection_smoke_2026_06_15_mc_layer_highlight_05` (gpt-canonical, 824 to 822).
+- Promotes `claude-injection-drug-route.json` into claude-canonical (98 to 100): `inj_claude_2027_01_02_heparin_placement_01` (key A) and `inj_claude_2027_01_02_hepatitis_b_placement_02` (key C). Same subcutaneous diagram, opposite conclusions. Raw SHA-256 `f9082e1d5b3e906d8fe5a87e61ddaf7e0a4bdb0f43f7dfcc438a177d73da548b`. Promoted SHA-256 `038271da0ba85b4204ec665f5d0e79be8997e97b375602e9f06b8faaf9aef78b`. Raw source deleted after this entry.
+- Independent clinical and bilingual review: **pending**. New IDs carry no finder credit.
+- injection_site parity rebaselined for the record swap only; the renderer is unchanged. Census regenerated.
+
+**Patch:** [gpt](scripts/patches/maint-2027-01-02-fb01-injection-drug-route-gpt.ts). **Evidence:** `docs/evidence/MAINT-2027-01-02-FB01-INJECTION-DRUG-ROUTE/`.
